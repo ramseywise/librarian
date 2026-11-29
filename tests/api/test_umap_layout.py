@@ -32,7 +32,9 @@ def pages(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[str]:
     monkeypatch.setattr(
         umap_layout, "compute_embeddings", lambda: (list(ids), np.zeros((len(ids), 3)))
     )
-    monkeypatch.setitem(sys.modules, "umap", types.SimpleNamespace(UMAP=_FakeUMAP))
+    fake = types.SimpleNamespace(UMAP=_FakeUMAP)
+    monkeypatch.setitem(sys.modules, "umap", fake)
+    monkeypatch.setitem(sys.modules, "umap.umap_", fake)  # where umap_layout imports UMAP from
     _FakeUMAP.fits = 0
     return ids
 
@@ -75,7 +77,8 @@ def test_cache_hit_needs_neither_umap_nor_embeddings(
         raise AssertionError("a cache hit must not read embeddings")
 
     monkeypatch.setattr(umap_layout, "compute_embeddings", boom)
-    monkeypatch.setitem(sys.modules, "umap", None)  # `import umap` now raises ImportError
+    monkeypatch.setitem(sys.modules, "umap", None)  # importing umap now raises ImportError
+    monkeypatch.setitem(sys.modules, "umap.umap_", None)
     assert umap_layout.compute_umap_positions() == first
 
 

@@ -106,10 +106,13 @@ def test_graph_tab(page: Page) -> None:
     for label, _ in sectors.values():
         expect(page.locator(".atlas-label", has_text=label).first).to_be_visible()
 
-    # The filters, docked under the chat, list every wiki directory with its page count under
-    # Browse by: Wiki, and nothing private.
+    # The filters, docked under the chat behind "Browse & filter", list every wiki directory
+    # with its page count under Browse by: Wiki, and nothing private.
+    page.get_by_role("button", name="Browse & filter", exact=True).click()
     filters = page.get_by_role("region", name="Filters")
-    page.get_by_role("button", name="Wiki", exact=True).click()
+    page.get_by_role("group", name="Browse by").get_by_role(
+        "button", name="Wiki", exact=True
+    ).click()
     dirs = filters.get_by_role("group", name="Wiki topics", exact=True)
     per_dir = Counter(
         (n["data"].get("path") or "").split("/")[0]
@@ -233,7 +236,8 @@ def test_courses_tab_and_concept_jump(page: Page) -> None:
     page.get_by_role("button", name=concept["title"]).first.click()
     # Back on the graph with the concept's detail panel open (focusPage applied).
     expect(page).to_have_title("Graph · Librarian")
-    expect(page.get_by_role("button", name="Close")).to_be_visible(timeout=15_000)
+    # The page level lays out its neighbourhood first; on a CI runner that took over 15 s.
+    expect(page.get_by_role("button", name="Close")).to_be_visible(timeout=60_000)
 
 
 def test_sidebar_lists_modules_and_the_topic_page_has_a_wiki_graph_link(page: Page) -> None:

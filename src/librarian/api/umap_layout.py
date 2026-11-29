@@ -90,7 +90,7 @@ def compute_umap_positions(n_neighbors: int = 10, min_dist: float = 0.3) -> dict
             return covered
 
     # Imported here: umap pulls in numba, seconds of startup that only a refit needs.
-    from umap import UMAP
+    from umap.umap_ import UMAP  # 0.6 ships py.typed and no explicit re-export from umap
 
     page_ids, vecs = compute_embeddings()
     reducer = UMAP(

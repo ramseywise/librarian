@@ -177,14 +177,8 @@ cards:
 - front: What is inverted dropout?
   back: Zero units at random with $p$, and divide survivors by $1-p$ so the expected activation matches test time, where nothing is dropped.
   lesson: data-science/02-deep-learning/notes/02-optimisation-and-regularisation
-- front: Dropout in an underfitting model?
-  back: It hurts. Standard dropout lowered accuracy here and on ViT-T in Liu et al. Early dropout can help or at least not harm.
-  lesson: data-science/02-deep-learning/notes/02-optimisation-and-regularisation
 - front: Regularising first, or learning rate first?
   back: Learning rate. Regularisation is for a model that fits and doesn't generalise.
-  lesson: data-science/02-deep-learning/notes/02-optimisation-and-regularisation
-- front: How do you compare two optimisers fairly?
-  back: Several seeds, an equal tuning budget and more than one workload, measured by time to a target. That's the AlgoPerf design.
   lesson: data-science/02-deep-learning/notes/02-optimisation-and-regularisation
 - front: Which regularisation techniques do you know?
   back: Early stopping, weight decay, dropout and more data. Reach for them once training is good and test is poor, after the learning rate and optimiser are tuned.
@@ -204,6 +198,24 @@ cards:
 - front: How does SGD differ from full-batch gradient descent?
   back: Full batch takes one exact step per pass over the data. SGD takes many noisy steps per pass. Gradient noise falls only as 1/√B, so 100 times the batch buys 10 times less noise, and mini-batches win.
   lesson: data-science/02-deep-learning/notes/02-optimisation-and-regularisation
+- front: How do you compare two optimisers fairly?
+  back: Several seeds, an equal tuning budget and more than one workload, measured by time to a target. That's the AlgoPerf design.
+  lesson: data-science/02-deep-learning/notes/02b-what-the-training-papers-measured
+- front: Dropout in an underfitting model?
+  back: It hurts. Standard dropout lowered accuracy here and on ViT-T in Liu et al. Early dropout can help or at least not harm.
+  lesson: data-science/02-deep-learning/notes/02b-what-the-training-papers-measured
+- front: How much of batch norm's speedup is the layer?
+  back: Under half the steps to the baseline's accuracy, 13.3M against 31.0M on Inception. The 14× figure also changed the learning rate, dropout, L2 and the data pipeline, with no breakdown by change.
+  lesson: data-science/02-deep-learning/notes/02b-what-the-training-papers-measured
+- front: Does Adam's paper show that it generalises better?
+  back: No. It reports training cost and no test error, and it tied SGD with Nesterov momentum on MNIST logistic regression.
+  lesson: data-science/02-deep-learning/notes/02b-what-the-training-papers-measured
+- front: What does a learning-rate-free optimiser guarantee?
+  back: D-Adaptation's proof covers convex Lipschitz problems with deterministic gradients. On a small MLP here it failed on one seed in five, so it still needs a control run.
+  lesson: data-science/02-deep-learning/notes/02b-what-the-training-papers-measured
+- front: How is dropout related to ridge regression?
+  back: In linear least squares, dropping predictors with probability $\phi$ and rescaling gives a generalised ridge estimate, which is plain ridge once the variables are standardised. With a nonlinear activation it holds only approximately.
+  lesson: data-science/02-deep-learning/notes/02b-what-the-training-papers-measured
 - front: What is orthogonalisation?
   back: 'Controls that each affect one thing: fit train, then dev, then test, then the real world.'
   lesson: data-science/02-deep-learning/notes/03-structuring-ml-projects

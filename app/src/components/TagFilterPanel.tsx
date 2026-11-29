@@ -286,7 +286,7 @@ interface Topic {
  * glossary terms as one list by page count. A tag or term named like a directory is the directory,
  * and one on fewer than two pages filters nothing worth a chip.
  */
-export function wikiTopics(facets: Facets, glossary: Glossary | null, theme?: ReturnType<typeof useTheme>): { dirs: Topic[]; rest: Topic[] } {
+function wikiTopics(facets: Facets, glossary: Glossary | null, theme?: ReturnType<typeof useTheme>): { dirs: Topic[]; rest: Topic[] } {
   const dirs: Topic[] = [];
   const seen = new Set<string>();
   for (const [id, pages] of facets) {
