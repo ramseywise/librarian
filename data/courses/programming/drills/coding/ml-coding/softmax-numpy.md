@@ -1,5 +1,5 @@
 ---
-imported_hash: 7cf5b368d49c3a6f
+imported_hash: 3da2640cb702fb59
 title: Softmax in NumPy
 summary: Implement the softmax function from scratch in NumPy so it is numerically stable and works row-wise on a 2-D batch of logits.
 order: 246
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - ml-coding
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/ml-coding/softmax-numpy.md
 ---
 

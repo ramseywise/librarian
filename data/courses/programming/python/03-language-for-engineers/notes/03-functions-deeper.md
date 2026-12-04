@@ -1,10 +1,21 @@
 ---
-imported_hash: 7bdc5399a872e2cf
+imported_hash: e0e0df189ddae149
 title: 3 — Functions, closures and decorators
 summary: 'Classic trap: closures capture variables, not values.'
 order: 14
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-closures
+- python-decorators
+- python-args-kwargs
+- python-first-class-functions
+- python-functools
+origin: curated
+sources:
+- Jake VanderPlas, A Whirlwind Tour of Python — https://github.com/jakevdp/WhirlwindTourOfPython (CC0)
+- Python docs, functools — https://docs.python.org/3/library/functools.html
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/03-functions-deeper.md
 ---
 

@@ -1,10 +1,32 @@
 ---
-imported_hash: baa04899ced0d7c0
+imported_hash: ffc9b5bf3261b398
 title: 5 — Processes, threads and I/O
 summary: 'A process is what the OS gives a program to run in: an address space, some open files, and at least one thread of execution.'
 order: 6
 kind: reading
 section: Notes
+wiki:
+- process
+- thread
+- system-call
+- context-switch
+- race-condition
+- critical-section
+- lock
+- deadlock
+- blocking-io
+- event-loop
+- buffering
+- littles-law
+- backpressure
+- amdahls-law
+origin: synthesis
+sources:
+- 'Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters cpu-api, cpu-mechanisms, threads-intro, threads-locks, threads-bugs, threads-events, file-devices — https://pages.cs.wisc.edu/~remzi/OSTEP/'
+- Gene Amdahl, Validity of the single processor approach, AFIPS 1967 — https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf
+- 'Python docs: multiprocessing start methods, threading, selectors, os, glossary (free-threaded) — https://docs.python.org/3.14/library/multiprocessing.html'
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/notes/05-processes-threads-and-io.md
 ---
 

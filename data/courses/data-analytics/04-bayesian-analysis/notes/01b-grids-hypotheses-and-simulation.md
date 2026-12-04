@@ -1,10 +1,19 @@
 ---
-imported_hash: 2a7e0f20c755861e
+imported_hash: 02ab1acd34883e15
 title: 1b — Grids, hypotheses and simulation
 summary: Larkspur's analyst has now met the update, the Beta-Binomial and a sampler, and then a question arrives that none of them answers directly.
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 6 and 13
+- Downey, Think Bayes (Green Tea Press, 2012; first edition), https://greenteapress.com/wp/think-bayes/ (ch. 9 to 15)
+- Downey, Think Stats (Green Tea Press, 2nd ed.), https://greenteapress.com/wp/think-stats-2e/ (ch. 8)
+- McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 2 and 3)
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/01b-grids-hypotheses-and-simulation.md
 ---
 

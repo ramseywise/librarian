@@ -1,5 +1,5 @@
 ---
-imported_hash: 707a3bd3afca52b3
+imported_hash: ab667401f894370b
 title: LC 102 — Binary Tree Level Order Traversal
 summary: 'Given the root of a binary tree, return its level-order traversal: a list of lists where each inner list holds the node values at one depth, read left to right, ordered from the root level downward.'
 order: 50
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - trees
+url: https://leetcode.com/problems/binary-tree-level-order-traversal/
 source: learn-ai-engineering/programming/drills/coding/algorithms/102-binary-tree-level-order-traversal.md
 ---
 

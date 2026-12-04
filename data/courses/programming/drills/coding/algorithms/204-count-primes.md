@@ -1,5 +1,5 @@
 ---
-imported_hash: 1d388110225c113c
+imported_hash: afcaefd02744da14
 title: LC 204 — Count Primes
 summary: Given an integer n, return the number of prime numbers that are strictly less than n.
 order: 66
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - math-strings
+url: https://leetcode.com/problems/count-primes/
 source: learn-ai-engineering/programming/drills/coding/algorithms/204-count-primes.md
 ---
 

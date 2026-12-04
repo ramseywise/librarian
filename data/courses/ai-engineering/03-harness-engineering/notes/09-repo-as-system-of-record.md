@@ -1,10 +1,26 @@
 ---
-imported_hash: 9c030a9b8f1a2640
+imported_hash: 781b6ec33747d9a0
 title: 9 — The Repo as System of Record
 summary: Notes 01–08 describe the harness as components.
 order: 12
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://openai.com/index/harness-engineering/
+- https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- https://arxiv.org/abs/2307.03172
+- https://humanlayer.dev/articles/harness-engineering-for-coding-agents/
+- https://github.com/walkinglabs/learn-harness-engineering
+- https://addyosmani.com/blog/agent-harness-engineering/
+- 'Karpathy, AISN 2026 talk (secondary: YouTube breakdown)'
+- https://arxiv.org/abs/2602.11988
+- https://arxiv.org/abs/2607.13285
+- https://arxiv.org/abs/2609.05364
+- https://arxiv.org/abs/2608.11095
+- https://arxiv.org/abs/2602.20478
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/09-repo-as-system-of-record.md
 ---
 

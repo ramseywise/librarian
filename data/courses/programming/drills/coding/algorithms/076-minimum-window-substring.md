@@ -1,5 +1,5 @@
 ---
-imported_hash: 786864e7bfa460f6
+imported_hash: 6545577d1bb11f83
 title: LC 76 — Minimum Window Substring
 summary: Given two strings s and t, return the shortest substring of s that contains every character of t including duplicates (counting multiplicity).
 order: 38
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - sliding-window
+url: https://leetcode.com/problems/minimum-window-substring/
 source: learn-ai-engineering/programming/drills/coding/algorithms/076-minimum-window-substring.md
 ---
 

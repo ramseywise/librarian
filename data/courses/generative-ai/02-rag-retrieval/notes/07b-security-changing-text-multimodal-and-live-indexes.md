@@ -1,10 +1,23 @@
 ---
-imported_hash: 0e94308ab06f5daa
+imported_hash: 70231a7bbde319ef
 title: 7b — Security, changing text, multimodal RAG and live indexes
 summary: Tallybook's bot leaked a runbook because nobody checked who could retrieve what, and the same support team will soon face a rulebook that changes every quarter, scanned invoices, and an index that must stay in step with a changing wiki.
 order: 14
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 20
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 5, "RAG Systems in Production" + ungraded lab "Tracing a RAG system" + Assignment 5 "Improving a RAG System")
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- Rothman, *Context Engineering for Multi-Agent Systems* (Packt, 2025), ch. 3, ch. 7
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2
+- Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4
+- https://arxiv.org/abs/2402.07867
+- https://arxiv.org/abs/2504.20734
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/07b-security-changing-text-multimodal-and-live-indexes.md
 ---
 

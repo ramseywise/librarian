@@ -1,10 +1,23 @@
 ---
-imported_hash: 9f2df01f2ea7d2b5
+imported_hash: 8ab2b5cd06f47009
 title: 11 — Applications
 summary: Ask a model for a thousand training stories and you get a thousand near-duplicates, even at high temperature.
 order: 15
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.promptingguide.ai/applications/generating
+- https://www.promptingguide.ai/applications/generating_textbooks
+- https://www.promptingguide.ai/applications/synthetic_rag
+- https://www.promptingguide.ai/applications/coding
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 7, Ch 8, Ch 11
+- https://arxiv.org/abs/2306.11644
+- https://arxiv.org/abs/2305.07759
+- https://arxiv.org/abs/2209.11755
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 8
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/11-applications.md
 ---
 

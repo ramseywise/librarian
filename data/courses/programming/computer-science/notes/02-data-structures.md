@@ -1,10 +1,40 @@
 ---
-imported_hash: 5ca3bf22e75755e6
+imported_hash: 544df5429e88bb09
 title: 2 — Data structures
 summary: 'A Python list holds a C array of pointers plus two numbers: the length, and how many slots are allocated.'
 order: 3
 kind: reading
 section: Notes
+wiki:
+- arrays-hashing
+- linked-list
+- stack
+- heap
+- trees
+- tries
+- design
+- dynamic-array
+- hash-table
+- open-addressing
+- cpython-list
+- cpython-dict
+- hash-flooding
+- powersort
+- key-sharing-dict
+origin: synthesis
+sources:
+- CPython 3.14.7, Objects/dictobject.c — https://github.com/python/cpython/blob/v3.14.7/Objects/dictobject.c
+- CPython 3.14.7, Objects/dictnotes.txt — https://github.com/python/cpython/blob/v3.14.7/Objects/dictnotes.txt
+- CPython 3.14.7, Objects/listobject.c — https://github.com/python/cpython/blob/v3.14.7/Objects/listobject.c
+- CPython 3.14.7, Objects/listsort.txt — https://github.com/python/cpython/blob/v3.14.7/Objects/listsort.txt
+- Raymond Hettinger, More compact dictionaries with faster iteration, python-dev 2012 — https://mail.python.org/pipermail/python-dev/2012-December/123028.html
+- Crosby and Wallach, Denial of Service via Algorithmic Complexity Attacks, USENIX Security 2003 — https://www.usenix.org/legacy/events/sec03/tech/full_papers/crosby/crosby.pdf
+- PEP 456, Secure and interchangeable hash algorithm — https://peps.python.org/pep-0456/
+- PEP 412, Key-Sharing Dictionary — https://peps.python.org/pep-0412/
+- 'Python docs: Time complexity, collections, heapq, bisect, Sorting techniques — https://docs.python.org/3/builtins/time-complexity.html'
+- https://arxiv.org/abs/1805.04154
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/notes/02-data-structures.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: f1054f29e4aecd4d
+imported_hash: 04905b7b92bdfbf7
 title: LC 23 — Merge k Sorted Lists
 summary: Given an array of k linked lists, each already sorted in ascending order, merge them into a single sorted linked list and return its head.
 order: 17
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - linked-list
+url: https://leetcode.com/problems/merge-k-sorted-lists/
 source: learn-ai-engineering/programming/drills/coding/algorithms/023-merge-k-sorted-lists.md
 ---
 

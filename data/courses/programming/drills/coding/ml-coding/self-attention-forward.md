@@ -1,5 +1,5 @@
 ---
-imported_hash: 3cc2efb1b1e51c1f
+imported_hash: 98dd0614090427a1
 title: Self-attention forward pass
 summary: Implement a single self-attention forward pass (scaled dot-product attention) in NumPy.
 order: 244
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - ml-coding
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/ml-coding/self-attention-forward.md
 ---
 

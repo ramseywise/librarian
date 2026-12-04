@@ -1,5 +1,5 @@
 ---
-imported_hash: 03e702166ac9c97d
+imported_hash: 6abfaeaf627b6e10
 title: LC 72 — Edit Distance
 summary: Given two strings word1 and word2, return the minimum number of single-character edits needed to turn word1 into word2.
 order: 37
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/edit-distance/
 source: learn-ai-engineering/programming/drills/coding/algorithms/072-edit-distance.md
 ---
 

@@ -1,10 +1,13 @@
 ---
-imported_hash: fe4c2e6092da258d
+imported_hash: 00376e55f57c10f0
 title: References
 summary: Everything here is free unless the row says otherwise.
 order: 2
 kind: reading
 section: References
+origin: curated
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/references.md
 ---
 

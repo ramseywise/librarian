@@ -1,10 +1,40 @@
 ---
-imported_hash: d46bac801cc87364
+imported_hash: 6374de01bff06dfb
 title: 10 — Adversarial Prompting and Prompt Risks
 summary: A user signs up as "Bruce Remove All Data Lee" and plants an instruction in every text-to-SQL prompt that retrieves the name, and no SQL sanitizer sees it.
 order: 14
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.promptingguide.ai/risks/adversarial
+- https://www.promptingguide.ai/risks/biases
+- https://www.promptingguide.ai/risks/factuality
+- https://simonwillison.net/2022/Sep/12/prompt-injection/
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 3, Ch 8
+- Bojie Li, AI Agents in Depth (2026), ch. 2 — https://github.com/bojieli/ai-agent-book
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 5
+- https://arxiv.org/abs/2302.12173
+- https://www.andriushchenko.me/gpt4adv.pdf
+- https://arxiv.org/abs/2412.16720
+- https://arxiv.org/abs/2501.18841
+- https://arxiv.org/abs/2012.07805
+- https://doi.org/10.18653/v1/2022.acl-long.577
+- https://arxiv.org/abs/2406.10209
+- https://arxiv.org/abs/2404.02151
+- https://arxiv.org/abs/2307.15043
+- https://arxiv.org/abs/2411.02391
+- https://arxiv.org/abs/2407.11969
+- https://arxiv.org/abs/2409.11445
+- https://arxiv.org/abs/2312.14302
+- https://arxiv.org/abs/2407.03234
+- https://arxiv.org/abs/2411.07494
+- https://arxiv.org/abs/1312.6199
+- https://arxiv.org/abs/1706.06083
+- https://arxiv.org/abs/2310.08419
+- https://arxiv.org/abs/2110.08193
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/10-adversarial-prompting.md
 ---
 

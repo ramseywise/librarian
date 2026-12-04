@@ -1,10 +1,64 @@
 ---
-imported_hash: e45af4eeeed59ff2
+imported_hash: 031ef664d5d6b982
 title: '6b — Pretraining data: what goes in'
 summary: Most pretraining text starts as Common Crawl, a scrape of billions of web pages, usually filtered into something like Google's C4.
 order: 11
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1911.02116
+- https://arxiv.org/abs/1803.02324
+- https://arxiv.org/abs/2306.09212
+- https://arxiv.org/abs/1506.06724
+- https://arxiv.org/abs/1910.10683
+- https://arxiv.org/abs/1911.00359
+- https://arxiv.org/abs/2201.11990
+- https://arxiv.org/abs/2302.03169
+- https://arxiv.org/abs/2303.17564
+- https://arxiv.org/abs/2305.06161
+- https://arxiv.org/abs/2305.10266
+- https://arxiv.org/abs/2305.10429
+- https://arxiv.org/abs/2306.11644
+- https://arxiv.org/abs/2309.05463
+- https://arxiv.org/abs/2311.07989
+- https://arxiv.org/abs/2401.00812
+- https://arxiv.org/abs/2401.02412
+- https://arxiv.org/abs/2401.16380
+- https://arxiv.org/abs/2404.14219
+- https://arxiv.org/abs/2411.04905
+- https://arxiv.org/abs/2411.12580
+- https://arxiv.org/abs/2412.15115
+- https://arxiv.org/abs/2504.04022
+- https://arxiv.org/abs/2601.21343
+- https://arxiv.org/abs/2601.21571
+- https://doi.org/10.18653/v1/2021.naacl-main.41
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 2
+- https://arxiv.org/abs/1805.00932
+- https://doi.org/10.18653/v1/d18-1206
+- https://arxiv.org/abs/1910.14599
+- https://arxiv.org/abs/1805.12471
+- https://arxiv.org/abs/1505.00468
+- https://arxiv.org/abs/2305.08322
+- https://doi.org/10.18653/v1/2024.acl-long.840
+- https://doi.org/10.18653/v1/2024.naacl-long.179
+- https://arxiv.org/abs/2109.07445
+- https://doi.org/10.18653/v1/2021.naacl-main.190
+- https://arxiv.org/abs/2203.09509
+- https://doi.org/10.1609/icwsm.v14i1.7347
+- https://doi.org/10.18653/v1/2020.acl-main.447
+- https://arxiv.org/abs/1511.06709
+- https://doi.org/10.18653/v1/d18-1045
+- https://doi.org/10.18653/v1/2021.findings-emnlp.192
+- https://arxiv.org/abs/1904.12848
+- https://arxiv.org/abs/1312.3005
+- https://arxiv.org/abs/1703.04730
+- https://arxiv.org/abs/2101.05783
+- https://arxiv.org/abs/2010.00133
+- https://arxiv.org/abs/1707.09457
+- https://arxiv.org/abs/2106.13219
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/06b-pretraining-data.md
 ---
 

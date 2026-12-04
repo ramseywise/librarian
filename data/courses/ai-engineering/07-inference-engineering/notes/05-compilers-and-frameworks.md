@@ -1,10 +1,18 @@
 ---
-imported_hash: c0a0842858963b2a
+imported_hash: e2c380d0b81fb016
 title: 5 — Compilers and Frameworks
 summary: 'A torch.compile that worked in a demo can quietly stop helping in production: a graph break leaves eager Python between fragments, a new sequence length triggers a recompile, and a dynamic shape disables CUDA graphs for that region.'
 order: 6
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 13–14
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 9
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 8
+- https://pytorch.org/docs/stable/torch.compiler.html
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/05-compilers-and-frameworks.md
 ---
 

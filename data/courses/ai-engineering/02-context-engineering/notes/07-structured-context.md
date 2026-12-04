@@ -1,10 +1,20 @@
 ---
-imported_hash: d13f04ccd8ff2c3c
+imported_hash: 050f7b335171cd88
 title: 7 — Structured Context and Schemas
 summary: 'A model reading unstructured context has to infer the role of each span: whether it''s an instruction or data, a fact or an example, current or stale.'
 order: 9
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/davidkimai/Context-Engineering (40_reference/schema_cookbook.md, cognitive-tools/cognitive-schemas/, 00_COURSE/02_context_processing/04_structured_context.md, 00_foundations/05_cognitive_tools.md § Context Schemas — snapshot 2026-08-14)
+- https://openreview.net/forum?id=y1SnRPDWx4
+- https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags
+- https://arxiv.org/abs/2608.26263
+- https://arxiv.org/abs/2407.09025
+- https://aclanthology.org/D18-1425/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/07-structured-context.md
 ---
 

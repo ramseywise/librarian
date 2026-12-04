@@ -1,10 +1,22 @@
 ---
-imported_hash: 8e8737d8e8b978b2
+imported_hash: 160adf0d74bb2253
 title: 6 — Window Functions
 summary: Window functions are evaluated after WHERE, GROUP BY and HAVING, so you can't filter on them in the same query.
 order: 7
 kind: reading
 section: Notes
+wiki:
+- sql-window-functions
+- sql-ranking
+- sql-running-total
+- sql-lag-lead
+- sql-moving-average
+- sql-top-n-per-group
+origin: curated
+sources:
+- PGExercises, Aggregation (window-function questions) — https://pgexercises.com/questions/aggregates/ (CC BY-SA 3.0)
+- SQLite, Window Functions — https://www.sqlite.org/windowfunctions.html
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/06-window-functions.md
 ---
 

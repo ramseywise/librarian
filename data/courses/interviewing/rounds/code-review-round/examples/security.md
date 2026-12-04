@@ -1,10 +1,13 @@
 ---
-imported_hash: 012b4ffb73620a89
+imported_hash: 661945914ea75a03
 title: Security & Trust Boundaries
 summary: '+ @router.get("/admin/users/{user_id}/export") + async def export_user_data(user_id: int, db: Database = Depends(get_db)): + user = await db.fetch_one("SELECT  FROM users WHERE id = :id", {"id": user_id}) + return {"data": user, "exported_a…'
 order: 22
 kind: reading
 section: Code review round / Examples
+units:
+- ai-engineering/09-safety-and-security
+- generative-ai/03-agentic-foundations/notes/07-guardrails-and-autonomy.md
 source: learn-ai-engineering/practice/interviewing/rounds/code-review-round/examples/security.md
 ---
 

@@ -1,10 +1,21 @@
 ---
-imported_hash: 2ad50b1c25eee84f
+imported_hash: 11104076c432fd29
 title: Technical Questions — ML/LLM Breadth Round
 summary: 'Rapid-fire conceptual fluency: can you explain core mechanisms in 60 seconds with one level of depth in reserve?'
 order: 73
 kind: reading
 section: Technical questions
+units:
+- generative-ai/01-llm-fundamentals
+- generative-ai/05-RL
+- generative-ai/09-llms-from-scratch
+- ai-engineering/01-prompt-engineering
+- data-science/03-nlp
+- data-science/01-classical-ml
+- data-science/02-deep-learning
+- data-analytics/02-probability-and-statistics
+- data-analytics/03-experimentation-and-causality
+- data-analytics/04-bayesian-analysis
 source: learn-ai-engineering/practice/interviewing/rounds/technical-questions/README.md
 ---
 

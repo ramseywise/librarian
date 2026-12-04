@@ -1,10 +1,15 @@
 ---
-imported_hash: 635f799ad05c7bea
+imported_hash: 305169bb1e754d5c
 title: '9 — Protocols: Context Engineering Without Code'
 summary: '"Protocol" here means a prompt pattern. Wire protocols that carry context between programs, such as the Model Context Protocol (MCP), are in 10.'
 order: 11
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/davidkimai/Context-Engineering (NOCODE/README.md, NOCODE/00_foundations/03_protocol_shells.md, 04_pareto_lang.md, NOCODE/20_practical_protocols/01–09 — snapshot 2026-08-14)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/09-protocols.md
 ---
 

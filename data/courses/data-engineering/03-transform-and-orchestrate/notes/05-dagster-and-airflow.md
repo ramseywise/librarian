@@ -1,10 +1,23 @@
 ---
-imported_hash: f720ff3167114311
+imported_hash: 25943ed3c5d51273
 title: 5 — Dagster and Airflow
 summary: Two orchestrators can run the same four steps on the same schedule and still disagree about what the pipeline is.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://docs.dagster.io/guides/build/partitions-and-backfills/partitioning-assets
+- https://docs.dagster.io/guides/build/partitions-and-backfills/backfilling-data
+- https://docs.dagster.io/guides/test/asset-checks
+- https://docs.dagster.io/integrations/libraries/dbt
+- https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html
+- https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html
+- https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html
+- https://airflow.apache.org/docs/apache-airflow/3.0.0/release_notes.html
+- https://astronomer.github.io/astronomer-cosmos/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/03-transform-and-orchestrate/notes/05-dagster-and-airflow.md
 ---
 

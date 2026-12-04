@@ -1,10 +1,40 @@
 ---
-imported_hash: aaf81d9a466f6937
+imported_hash: a445faddd60dc7c2
 title: 2 — Tool use and the ReAct loop
 summary: The restock agent from 01 can only recommend an order until it can see stock and place one.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+- 'Lakshmanan & Hapke, Generative AI Design Patterns (O''Reilly 2025), ch 7: P21 Tool Calling, P22 Code Execution'
+- 'Lakshmanan & Hapke, Generative AI Design Patterns (O''Reilly 2025), ch 5: P13 Chain of Thought; ch 9: P32 Guardrails'
+- 'DeepLearning.AI, LLMs as Operating Systems: Agent Memory, Lab 1 (self-editing memory from scratch) — https://github.com/frankwwu/LLMs-as-Operating-Systems--Agent-Memory'
+- DeepLearning.AI, AI Agentic Design Patterns with AutoGen, L4 tool use and L5 coding — https://github.com/ksm26/AI-Agentic-Design-Patterns-with-AutoGen
+- 'adv-11/AgenticAIFrameworks: AutoGen/react_prompting.py, AutoGen/tool_use_calculator.py, MCP/server.py, MCP/chatbot.py — https://github.com/adv-11/AgenticAIFrameworks'
+- Yao et al. 2022, ReAct — https://arxiv.org/abs/2210.03629
+- Schick et al. 2023, Toolformer — https://arxiv.org/abs/2302.04761
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 6
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
+- 'Nicole Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 1'
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 2
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 11
+- 'Bran et al. 2023, ChemCrow: Augmenting large-language models with chemistry tools — https://arxiv.org/abs/2304.05376'
+- https://arxiv.org/abs/2305.11554
+- https://arxiv.org/abs/2412.00722
+- https://arxiv.org/abs/2502.08235
+- https://arxiv.org/abs/2504.03553
+- https://arxiv.org/abs/2205.12255
+- Zhu et al. 2024, KnowAgent — https://arxiv.org/abs/2403.03101
+- Zhang et al. 2023, Igniting Language Intelligence — https://arxiv.org/abs/2311.11797
+- Zhou et al. 2024, Self-Discover — https://arxiv.org/abs/2402.03620
+- Yang et al. 2024, Buffer of Thoughts — https://arxiv.org/abs/2406.04271
+- Valmeekam et al. 2024, LLMs Still Can't Plan; Can LRMs? — https://arxiv.org/abs/2409.13373
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 9
+- 'Li et al. 2023, API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs — https://arxiv.org/abs/2304.08244'
+confidence: high
+cleaned: '2026-11-01'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/02-tool-use-and-react.md
 ---
 

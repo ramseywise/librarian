@@ -1,5 +1,5 @@
 ---
-imported_hash: 7a06652588a957fd
+imported_hash: 2e4fb4a3f508d584
 title: LC 236 — Lowest Common Ancestor of a Binary Tree
 summary: 'Given the root of a binary tree (not necessarily a BST) and two nodes p and q present in it, return their lowest common ancestor: the deepest node having both p and q as descendants, where a node may be a descendant of itself.'
 order: 74
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - trees
+url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
 source: learn-ai-engineering/programming/drills/coding/algorithms/236-lowest-common-ancestor-of-a-binary-tree.md
 ---
 

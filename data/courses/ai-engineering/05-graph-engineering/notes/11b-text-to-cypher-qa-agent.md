@@ -1,10 +1,16 @@
 ---
-imported_hash: 7d4fd2e3fb6ece9c
+imported_hash: b3996008bdd98879
 title: 11b — A Text-to-Cypher QA Agent as a Graph
 summary: A text-to-Cypher prompt alone leaves a user staring at one failed query or at a clean empty result.
 order: 16
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- https://arxiv.org/abs/2507.21892
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 15
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/11b-text-to-cypher-qa-agent.md
 ---
 

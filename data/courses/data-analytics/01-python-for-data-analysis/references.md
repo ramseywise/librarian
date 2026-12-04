@@ -1,10 +1,16 @@
 ---
-imported_hash: cd6c6a3523384fcb
+imported_hash: 58a7538d3bce05ef
 title: References
 summary: Every source behind the notes in this pillar.
 order: 25
 kind: reading
 section: References
+origin: curated
+sources:
+- data-analytics/sources/Python for Data Analysis 2nd edition.pdf
+- data-analytics/sources/Python_Datascience.pdf
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/references.md
 ---
 

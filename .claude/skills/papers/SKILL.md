@@ -1,8 +1,8 @@
 ---
 name: papers
-description: "Integrate queued or downloaded papers (DAIR AI Papers of the Week and PDFs already in the repo) into the course: read each PDF in its home's sources/, add a row to that home's references.md, write the finding into the note it maps to, and pull the key figure into sources/images/. Works for ai-engineering and generative-ai pillars and the subject homes (data-analytics, data-science, data-engineering, programming). Optional filter: /papers loop, /papers rag, /papers rag tier:1, /papers 2610.28577, /papers cited (audit papers the notes already cite), /papers filed. Run from the librarian repo; its pipeline commands run in `../learn-ai-engineering`."
+description: "Integrate queued or downloaded papers (DAIR AI Papers of the Week and PDFs already in the repo) into the course: read each PDF in its home's sources/, add a row to that home's references.md, write the finding into the note it maps to, and pull the key figure into the private assets/sources/images/. Works for ai-engineering and generative-ai pillars and the subject homes (data-analytics, data-science, data-engineering, programming). Optional filter: /papers loop, /papers rag, /papers rag tier:1, /papers 2610.28577, /papers cited (audit papers the notes already cite), /papers filed. Run from the librarian repo."
 ---
-<!-- Generated from .claude/skills/_shared/papers.md in the librarian repo (uv run python -m librarian.tools.skillsync sync). Edit the template, not this file. -->
+<!-- Generated from .claude/skills/_shared/papers.md (uv run python -m librarian.tools.skillsync sync). Edit the template, not this file. -->
 
 You are integrating research papers into the AI-engineering course notes. The weekly job
 (`scripts/papers/potw.py run`, launchd `com.wiseer.potw`) has already fetched DAIR's AI
@@ -17,23 +17,17 @@ paper into citations and findings in the notes.
 
 ## Where commands run
 
-This skill spans two checkouts. The reading pipeline exists only in the sibling `learn-ai-engineering` repo
-(`../learn-ai-engineering`, the same checkout as `COURSE_SOURCES_DIR`): `scripts/papers/` (`potw.py`, the ledger,
-`extract.py`, `figures.py`, `citegraph.py`), the PDFs under `<home>/sources/` and the extractions. The notes are
-authored there too and mirrored here. Paths below are written as the ledger gives them, relative to the sibling.
+Run everything from the librarian repo root. `scripts/papers/` holds the reading pipeline (`potw.py`, the ledger,
+`extract.py`, `figures.py`, `citegraph.py`) and the extractions. The notes, `references.md` and `README.md` are
+edited in place under `data/courses/`; there is no other copy to import from.
 
-- **In the sibling** (`cd ../learn-ai-engineering` first): every `scripts/papers/` command, every `make papers*`,
-  `ledger-check` and `extract-*` target, and every `sources/` path.
-- **Edit the sibling's note**, `references.md` and `README.md` (a ledger `note` path such as
-  `ai-engineering/02-context-engineering/notes/05-x.md` is relative to the sibling), then mirror them here with
-  `uv run librarian courses import --subject <course>`. The mirror lands at `data/courses/<same path>` (modules are
-  lower-cased); a file edited in `data/courses/` is never overwritten and stops following the sibling, so do not
-  edit the mirror. `make chapter-check`, `make link-check` and `/curriculum` run here, after the import.
-- **`mark integrated`** runs in the sibling and finds the citation in the sibling's note and `references.md`.
-- **The `source-reader` agent** in this repo is read-only and writes no extraction. The reader that writes
-  `scripts/papers/extractions/<key>.json` is the sibling's (it has the Write tool). Where a step below says the reader
-  writes or checks an extraction, run that step in a session started in the sibling, or note in the report that the
-  extraction is missing and the key needs `/extract <key>` there.
+- **Paths.** A ledger `note` path (`ai-engineering/02-context-engineering/notes/05-x.md`) is relative to
+  `data/courses/`. A `local_pdf` path (`<home>/sources/<file>.pdf`) is relative to the PDF library,
+  `PAPERS_PDF_DIR` (default `COURSE_SOURCES_DIR`), which keeps the `<home>/sources/` layout; `potw.py where` and
+  `extract.py next` print the full path. A "home's `sources/`" below means that folder in the PDF library.
+- **Figures** derived from a PDF have no licence to share: they go to the private tree,
+  `data/courses/private/<home>/assets/sources/images/`, never to a tracked path.
+- **The `source-reader` agent** reads the PDF and writes `scripts/papers/extractions/<key>.json` itself.
 
 The notes are the product. A paper earns a place by changing, sharpening, or evidencing a
 claim a note makes. It never earns a "Recent papers" list bolted onto the end.
@@ -172,13 +166,12 @@ Use **★** only for papers that change a claim (contradicts / strong extends).
   uv run -q --with pymupdf python scripts/papers/figures.py captions <pdf>
   uv run -q --with pymupdf python scripts/papers/figures.py list <pdf> --pages 1-8
   uv run -q --with pymupdf python scripts/papers/figures.py extract <pdf> --page P --xref X \
-      --out <home>/sources/images/<author>-<short-title>-fig<N>.png
+      --out data/courses/private/<home>/assets/sources/images/<author>-<short-title>-fig<N>.png
   ```
   Use `crop --clip x0,y0,x1,y1` for vector figures (no xref); render the page with `page`
   first and look at it with Read to choose the box. Look at the saved PNG before embedding
   it.
-  Then copy a kept PNG to `data/courses/<home>/assets/sources/images/` in this repo's private mirror
-  (`data/courses/private/...`, no licence to share) and embed it as `../assets/sources/images/<file>`.
+  The PNG goes to the private tree (no licence to share); embed it as `../assets/sources/images/<file>`.
   Caption it the way the notes already do:
   `*Image Source: <Author>, [<Title>](https://...) (<year>), Fig. <N>*`, plus the licence when there is one.
   At most one figure per paper; none is fine.
@@ -189,7 +182,7 @@ Use **★** only for papers that change a claim (contradicts / strong extends).
 python3 scripts/papers/extract.py check <key> [<key> ...]          # every paper you read has a passing extraction
 python3 scripts/papers/potw.py mark integrated <key> [<key> ...]
 python3 scripts/papers/citegraph.py refs --home <home> --write   # refresh "Where the ideas come from"
-make link-check   # run here: checks data/courses/ (the sibling's own script checks only the sibling)
+make link-check   # checks data/courses/
 ```
 
 `mark integrated` warns about a key with no full extraction. Do not leave one behind: a paper read without an
@@ -208,4 +201,4 @@ Don't commit — the user reviews the diff.
 
 ## Chapter standard and subject homes
 
-A note you touch must still meet the chapter section of `.claude/skills/pillar/references/pillar-layout.md`. Run `make chapter-check PILLAR=<pillar>` after editing (here it checks the `data/courses/` mirror; edit in the sibling and import first). In the four subject areas, notes live in `<subject>/<NN-pillar>/notes/` and PDFs stay in `<subject>/sources/`. Add the row to the `references.md` of the pillar whose note it maps to.
+A note you touch must still meet the chapter section of `.claude/skills/pillar/references/pillar-layout.md`. Run `make chapter-check PILLAR=<pillar>` after editing. In the four subject areas, notes live in `<subject>/<NN-pillar>/notes/` and PDFs stay in `<subject>/sources/`. Add the row to the `references.md` of the pillar whose note it maps to.

@@ -1,10 +1,15 @@
 ---
-imported_hash: 8170888a1bf1f019
+imported_hash: 90c1bb29460d69a6
 title: References
 summary: 'Grouped by note: research agents, then GUI and voice, coding, data analysis, and dialogue and human-AI interaction.'
 order: 19
 kind: reading
 section: References
+origin: curated
+sources:
+- notes/ and sources/ of this pillar
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/references.md
 ---
 

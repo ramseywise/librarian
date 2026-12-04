@@ -1,10 +1,24 @@
 ---
-imported_hash: cd178a6a77630611
+imported_hash: 80dee2da29565e6f
 title: 'Choosing a Metric: Start from the Target'
 summary: 'This pillar defines most of these metrics where they first came up: DS 01/04 for classification and regression, DS 01/10 for costs on a rare class.'
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/metric_map.py
+- ../practice/rare_class_quotas.py
+- https://arxiv.org/abs/0912.0902
+- https://doi.org/10.1186/s12864-019-6413-7
+- https://doi.org/10.1371/journal.pone.0118432
+- https://doi.org/10.1145/1143844.1143874
+- https://doi.org/10.1109/ICPR.2010.764
+- https://doi.org/10.1145/582415.582418
+- https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/11-choosing-a-metric.md
 ---
 

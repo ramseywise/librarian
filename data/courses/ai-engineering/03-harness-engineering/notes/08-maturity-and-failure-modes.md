@@ -1,10 +1,29 @@
 ---
-imported_hash: f777093f90ef7c24
+imported_hash: b78746f07acc7823
 title: 8 — Harness Maturity and Failure Modes
 summary: Teams rarely know how mature their harness is, and "we have evals" often means one notebook run by hand.
 order: 11
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://medium.com/data-science-collective/ai-agents-complete-course-f226aa4550a1
+- https://ai-native-playbook.vercel.app/guides/the-machine/harness-engineering
+- https://www.anthropic.com/engineering/harness-design-long-running-apps
+- https://addyosmani.com/blog/agent-harness-engineering/
+- https://harness-engineering.ai/blog/what-is-harness-engineering/
+- https://martinfowler.com/articles/reliable-llm-bayer.html
+- Li G. et al., Object-Oriented Harness (2026), arXiv 2610.28380 — https://arxiv.org/abs/2610.28380
+- https://arxiv.org/abs/2603.28052
+- https://arxiv.org/abs/2604.25850
+- https://arxiv.org/abs/2607.12227
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 12
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 5
+- https://arxiv.org/abs/2601.13597
+- https://arxiv.org/abs/2607.28802
+- https://arxiv.org/abs/2605.21516
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/08-maturity-and-failure-modes.md
 ---
 

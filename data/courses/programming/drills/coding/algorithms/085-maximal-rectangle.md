@@ -1,5 +1,5 @@
 ---
-imported_hash: a0f1537369edca94
+imported_hash: 65d56191a693d9f2
 title: LC 85 — Maximal Rectangle
 summary: Given a rows x cols binary matrix filled with '0' and '1' characters, find the largest rectangle containing only '1's and return its area.
 order: 44
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - stack
+url: https://leetcode.com/problems/maximal-rectangle/
 source: learn-ai-engineering/programming/drills/coding/algorithms/085-maximal-rectangle.md
 ---
 

@@ -1,10 +1,58 @@
 ---
-imported_hash: 6254d46e44bcb046
+imported_hash: bfc5b41eae808d8b
 title: '8 — Reasoning RL: the DeepSeek-R1 Story'
 summary: In early 2025 a lab showed a model learning to reason by being told only whether its final answer was right.
 order: 16
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2305.20050 (Lightman et al., Let's Verify Step by Step, NeurIPS 2023)
+- https://arxiv.org/abs/2103.03874 (MATH, Hendrycks et al., NeurIPS 2021)
+- https://arxiv.org/abs/2501.12948
+- https://arxiv.org/abs/2412.18319
+- https://arxiv.org/abs/2501.12599
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 6)
+- https://arxiv.org/abs/2503.24290
+- https://arxiv.org/abs/2504.13837
+- https://arxiv.org/abs/2505.07608
+- https://arxiv.org/abs/2305.11206
+- https://arxiv.org/abs/2501.19393
+- https://arxiv.org/abs/2502.03387
+- https://arxiv.org/abs/2506.04178
+- https://arxiv.org/abs/2505.08311
+- https://arxiv.org/abs/2504.12216
+- https://arxiv.org/abs/2503.01307
+- https://arxiv.org/abs/2502.03373
+- https://arxiv.org/abs/2504.20571
+- https://arxiv.org/abs/2504.16084
+- https://arxiv.org/abs/2203.11171
+- https://arxiv.org/abs/2505.19590
+- https://arxiv.org/abs/2505.03335
+- https://arxiv.org/abs/2503.02875
+- https://arxiv.org/abs/2509.08827
+- https://arxiv.org/abs/2512.13607
+- https://arxiv.org/abs/2506.10910
+- 'https://arxiv.org/abs/2410.18982 (O1 Replication Journey: journey vs shortcut SFT)'
+- 'https://arxiv.org/abs/2411.16489 (O1 Replication Journey Part 2: o1 distillation)'
+- https://arxiv.org/abs/2502.06773 (RLSP, exploration reward for reasoning)
+- 'https://arxiv.org/abs/2504.05185 (Concise Reasoning via RL: length as PPO loss artifact)'
+- https://arxiv.org/abs/2602.04118 (TinyLoRA, RL reasoning gains with 13 trained parameters)
+- https://arxiv.org/abs/2512.07783 (Interplay of pre-, mid-training and RL, edge-of-competence data)
+- https://arxiv.org/abs/2510.14901 (Reasoning with Sampling, training-free power-distribution MCMC)
+- https://arxiv.org/abs/2511.05933 (RL improves traversal of parametric knowledge)
+- https://arxiv.org/abs/2606.26797 (TEMP, early-token loss for reasoning SFT data selection)
+- https://arxiv.org/abs/2510.07312 (h1, curriculum RL on chained GSM8K problems)
+- https://arxiv.org/abs/2602.06960 (InftyThink+, RL over summarize-and-resume reasoning rounds)
+- https://arxiv.org/abs/2404.03592 (ReFT, representation finetuning)
+- https://arxiv.org/abs/2506.08388 (RL teachers, small teachers trained to explain)
+- https://arxiv.org/abs/2509.25454 (DeepSearch, MCTS inside RLVR training)
+- https://arxiv.org/abs/2606.32032 (RLMF, self-judgment as advantage scaling)
+- https://arxiv.org/abs/2606.02113 (Primer on post-training reasoning data, survey)
+- https://arxiv.org/abs/2402.03300 (Shao et al., DeepSeekMath, GRPO)
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/08-reasoning-rl-deepseek-r1.md
 ---
 

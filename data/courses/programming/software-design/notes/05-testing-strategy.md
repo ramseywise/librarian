@@ -1,10 +1,35 @@
 ---
-imported_hash: 426ba55c4ea118a6
+imported_hash: a913327be382b762
 title: 5 — Testing strategy
 summary: 'Fowler gives a good test of sufficiency: you have enough tests if bugs rarely escape to production and you''re rarely hesitant to change code for fear of causing them.'
 order: 6
 kind: reading
 section: Notes
+wiki:
+- test-pyramid
+- test-sizes
+- test-doubles
+- state-vs-interaction-testing
+- property-based-testing
+- code-coverage
+- mutation-testing
+- contract-testing
+- flaky-tests
+- testing-llm-systems
+origin: synthesis
+sources:
+- Titus Winters, Tom Manshreck, Hyrum Wright (eds.), Software Engineering at Google, chapters 11 to 14 (free online edition) — https://abseil.io/resources/swe-book/html/ch11.html
+- Ben Wilson, Machine Learning Engineering in Action (Manning, 2022), chapters 9 (a unit test of a private method) — chapter PDFs in data-engineering/sources/ml-engineering-in-action/
+- Robert C. Martin, Clean Code (Prentice Hall, 2008), chapters 8, 9 and 15 (learning tests at a third-party boundary, by James Grenning; clean tests, one concept per test, F.I.R.S.T.; 100% coverage over a dead branch) — chapter PDFs in programming/sources/martin-clean-code/
+- Martin Fowler, Test Pyramid — https://martinfowler.com/bliki/TestPyramid.html
+- Ham Vocke, The Practical Test Pyramid (contract tests section) — https://martinfowler.com/articles/practical-test-pyramid.html
+- Martin Fowler, Mocks Aren't Stubs — https://martinfowler.com/articles/mocksArentStubs.html
+- Martin Fowler, Test Coverage — https://martinfowler.com/bliki/TestCoverage.html
+- Petrović, Ivanković, Fraser, Just, Practical Mutation Testing at Scale, arXiv 2102.11378 — https://arxiv.org/abs/2102.11378
+- Hypothesis documentation — https://hypothesis.readthedocs.io/en/latest/
+- Python 3.14, unittest.mock — https://docs.python.org/3.14/library/unittest.mock.html
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/05-testing-strategy.md
 ---
 

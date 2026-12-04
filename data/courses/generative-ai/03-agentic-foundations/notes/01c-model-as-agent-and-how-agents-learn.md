@@ -1,10 +1,22 @@
 ---
-imported_hash: 32e3503d09f7ceb0
+imported_hash: 14e86871a974b633
 title: 1c — Model as agent and how agents learn
 summary: 'Freeform tool calling (type: "custom") lets the model send raw text, such as Python or SQL, rather than JSON-escaped arguments.'
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Bojie Li, AI Agents in Depth (2026), ch. 1 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2512.16301
+- https://arxiv.org/abs/2203.07540
+- https://arxiv.org/abs/2306.00323
+- https://arxiv.org/abs/2309.02427
+- https://arxiv.org/abs/2312.06585
+- https://arxiv.org/abs/2406.04151
+- 'Zeng et al. 2024, AgentTuning: Enabling Generalized Agent Abilities for LLMs — https://arxiv.org/abs/2310.12823'
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/01c-model-as-agent-and-how-agents-learn.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 44165e11200b7014
+imported_hash: 3c6b23303603ec39
 title: LC 200 — Number of Islands
 summary: Given an m x n grid of '1' (land) and '0' (water) characters, return the number of islands.
 order: 65
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - graphs
+url: https://leetcode.com/problems/number-of-islands/
 source: learn-ai-engineering/programming/drills/coding/algorithms/200-number-of-islands.md
 ---
 

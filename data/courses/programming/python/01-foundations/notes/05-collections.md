@@ -1,10 +1,21 @@
 ---
-imported_hash: a006fa229d6365dc
+imported_hash: 36c2ab3d0620ee1d
 title: 5 — Lists, Dictionaries and Tuples
 summary: 'for word, n in counts.items(): # iterate over key/value pairs ...'
 order: 6
 kind: reading
 section: Foundations / Notes
+wiki:
+- python-lists
+- python-dicts
+- python-tuples
+- python-aliasing
+- python-counting-pattern
+- python-sorting
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 8–10 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/01-foundations/notes/05-collections.md
 ---
 

@@ -1,10 +1,74 @@
 ---
-imported_hash: 1365a8bfbfcb540c
+imported_hash: 80c0dca728df946e
 title: 3 — Architectures, scale and the model zoo
 summary: Someone on your team proposes a model for the ticket assistant and says only "it's a 70B".
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2005.14165
+- https://arxiv.org/abs/2001.08361
+- https://arxiv.org/abs/2203.15556
+- https://arxiv.org/abs/2302.13971
+- https://arxiv.org/abs/2303.08774
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1–5
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 2
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
+- https://arxiv.org/abs/2303.18223
+- https://arxiv.org/abs/2305.07922
+- https://arxiv.org/abs/2304.15004
+- https://arxiv.org/abs/2202.07785
+- https://arxiv.org/abs/2202.01169
+- https://arxiv.org/abs/1801.10198
+- https://arxiv.org/abs/1701.06538
+- https://arxiv.org/abs/2006.16668
+- https://arxiv.org/abs/2101.03961
+- https://arxiv.org/abs/2112.06905
+- https://arxiv.org/abs/2407.06204
+- https://arxiv.org/abs/2409.02060
+- https://arxiv.org/abs/2404.10102
+- https://arxiv.org/abs/2307.09288
+- https://arxiv.org/abs/2302.07730
+- https://arxiv.org/abs/2306.13575
+- https://arxiv.org/abs/2303.07295
+- https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+- https://arxiv.org/abs/1907.11692
+- https://arxiv.org/abs/1909.11942
+- https://arxiv.org/abs/2003.10555
+- https://arxiv.org/abs/2006.03654
+- https://arxiv.org/abs/1910.10683
+- https://arxiv.org/abs/1910.13461
+- https://arxiv.org/abs/2204.02311
+- https://arxiv.org/abs/2106.04560
+- https://arxiv.org/abs/2310.16764
+- https://arxiv.org/abs/2109.00859
+- https://arxiv.org/abs/1909.09436
+- https://arxiv.org/abs/2204.05999
+- https://arxiv.org/abs/1810.04805
+- https://openalex.org/W1599016936
+- https://people.ict.usc.edu/~gordon/publications/AAAI-SPRING11A.PDF
+- https://aclanthology.org/N19-1131/
+- https://doi.org/10.57702/zp44cu3g
+- https://arxiv.org/abs/2202.13169
+- https://arxiv.org/abs/1905.00537
+- https://arxiv.org/abs/1906.08237
+- https://arxiv.org/abs/1511.01432
+- https://arxiv.org/abs/1801.06146
+- https://arxiv.org/abs/2009.03300
+- https://arxiv.org/abs/1705.03551
+- https://arxiv.org/abs/1606.06031
+- https://arxiv.org/abs/1809.02789
+- https://arxiv.org/abs/1704.04683
+- https://doi.org/10.18653/v1/n19-1246
+- https://arxiv.org/abs/1808.07042
+- https://doi.org/10.18653/v1/d18-1241
+- https://doi.org/10.18653/v1/d15-1075
+- https://arxiv.org/abs/1704.05426
+- https://arxiv.org/abs/2105.09938
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/03-scale-and-the-model-zoo.md
 ---
 

@@ -161,6 +161,14 @@ Output order: BLOCKER (conflicts, dead links, private leak) → WARN (orphans, s
 
 Contradicting a wiki claim: do not silently overwrite; add an entry to `data/wiki/_conflicts.md`; tag the page `conflict`; lint surfaces unresolved ones. Resolution is a human review step: mark the entry resolved, remove the `conflict` tag, run `/lint`. Entry and resolution templates: [docs/wiki-templates.md](docs/wiki-templates.md).
 
+## Course Content Rules (ported from LAE's CLAUDE.md)
+
+- Notes are the source of truth for course content. Decks are built from `deck.yaml` with `make slides`; never hand-edit a `.pptx`.
+- A source that repeats what a note already says is a **sharpen**: add the citation and the references row, never drop it silently.
+- Every number in a note or reference carries the setup it holds under. `unverifiable` is not a pass. Never cite what was not read.
+- The working tree can be shared with other sessions. Stage by explicit path, and don't touch changes you didn't make.
+- Run `make test` before handing course-content work over, and report any failure you leave behind.
+
 ## Naming Conventions
 
 - **Files:** `kebab-case.md` (`google-adk-state-management.md`). **Decisions:** `YYYY-MM-DD-decision-slug.md`. **Raw sources:** original name or `YYYY-MM-DD-source-topic.md`. **Page titles:** Title Case ("Google ADK State Management").

@@ -1,10 +1,41 @@
 ---
-imported_hash: be0fd59abd6fa195
+imported_hash: f1d232bf79ff5514
 title: 4 — Execution Boundaries and Guardrails
 summary: A tool call is untrusted input, because retrieved text can talk the model into almost anything and a model can reason its way around a rule written in prose.
 order: 6
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://addyosmani.com/blog/agent-harness-engineering/
+- https://www.langchain.com/blog/the-anatomy-of-an-agent-harness
+- https://vercel.com/academy/build-ai-agent-harness
+- https://ai-native-playbook.vercel.app/guides/the-machine/harness-engineering
+- https://www.aibuilderclub.com/blog/agent-tool-permissions-canary
+- https://ai.gopubby.com/agentic-ai-security-patterns-ad4ff80b9351
+- https://docs.langchain.com/oss/python/deepagents/overview
+- 'Karpathy, AISN 2026 talk (secondary: YouTube breakdown)'
+- Bojie Li, AI Agents in Depth (2026), ch. 4–5 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2310.02304
+- Faldor, Singh, Raileanu, A team of Gemini 4 Argon agents beats Minecraft (2026), arXiv 2610.22319 — https://arxiv.org/abs/2610.22319
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 12
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 8
+- https://arxiv.org/abs/2402.06664
+- https://arxiv.org/abs/2407.16741
+- https://arxiv.org/abs/2604.25850
+- https://www.microsoft.com/en-us/research/uploads/prod/2024/12/HCAI_Agents.pdf
+- https://arxiv.org/abs/2603.03329
+- https://arxiv.org/abs/2307.01928
+- https://arxiv.org/abs/2506.23260
+- https://arxiv.org/abs/2506.19676
+- https://arxiv.org/abs/2511.17006
+- https://arxiv.org/abs/2604.08567
+- https://arxiv.org/abs/2605.00424
+- https://arxiv.org/abs/2605.20173
+- https://arxiv.org/abs/2610.38620
+- https://arxiv.org/abs/2611.32255
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/04-execution-boundaries.md
 ---
 
@@ -62,6 +93,8 @@ The Gemini Minecraft run (Faldor et al., 2026; [note 02](02-harness-anatomy.md#o
 For agents that act on a user's behalf around the clock, extend the sandbox to **identity**. Give the agent its own accounts, mailbox and VM or virtual phone, the way a secretary has their own office line, instead of the user's credentials. When it must act as the user, have the user log in personally through a remote desktop and reuse the session token while it stays valid. Pass data between the main agent and the environment through a **shared mount**, with paths in messages rather than file contents.
 
 Cloud sandboxes introduce a **lifecycle** problem — they cost money while idle. State machines with snapshot/restore let a session pause and resume without paying for the gap. Worth designing before the bill, not after.
+
+Checkpoint/restore is one way to pay that cost; live copy-on-write forking is another. TimeTravelContainer ([arXiv:2611.32255](https://arxiv.org/abs/2611.32255) (Guo et al., 2026, preprint, NVIDIA)), built on gVisor, forks a live stateful tool session instead of serializing and restoring it: **84.1× faster than checkpoint/save-restore on one EDA tool session (1.03s vs 86.5s), 61.8× on another (3.0s vs 185.7s)**, with memory shared copy-on-write across forked branches (37–72% saved at fork time). It's a pure systems benchmark on two EDA tool flows with **no LLM in the loop** and no head-to-head against other snapshot approaches — fast forking, not evidence it changes what an agent accomplishes.
 
 Deciding **where the agent runs, what tools it has, what it can access, and how it verifies work** are all harness-level decisions, not model decisions.
 
@@ -202,6 +235,8 @@ Design rules for both:
 - **Return a rejection as a tool result** with the reason, so the proposer can revise rather than retry blindly. The status has to say it was rejected. Srinivasan ([arXiv:2605.20173](https://arxiv.org/abs/2605.20173) (Srinivasan, 2026-05, preprint, independent)) cites an openai-agents-js bug (issue #1104) where rejected tool calls came back marked `completed`, and the model went on as though they had succeeded. The maintainer's proposed fix was to mark them `incomplete`. The paper calls this reject signal "a load-bearing part of the contract". It is a methodology paper with no controlled experiment. Its evidence is an audit that finds verifier-and-commit logic at 19 of 21 call sites in five open-source frameworks, and the author's own classification of 21 post-mortems, 15 of which trace to this boundary.
 - **Add a circuit breaker.** After N consecutive rejections, escalate to a human instead of looping.
 - **Pre-approve or post-validate.** Review *before* execution for irreversible actions. For reversible ones, let the action run and validate the result, possibly in another modality, such as checking a screenshot after a UI action.
+
+JevAct ([arXiv:2610.38620](https://arxiv.org/abs/2610.38620) (Shoham et al., 2026, preprint)) is a measured instance of a write gate: a sidecar judge reviews a tool-call draft before a write executes and, separately, checks a hand-off before the agent ends the conversation. On tau2-bench Telecom, the gate took Opus 4.6's pass^3 (all 3 of 3 trials correct) from 39.5% to **80.7%**; averaged across 8 agents, pass@3 rose 16.0pp and pass^3 16.9pp. Gains on Airline (write gate only) were smaller and mixed — up for 4 of 6 agents, down for 1 — because strong agents triggered the gate rarely. A placebo that flagged every write call without checking it gave **no improvement over the ungated baseline**, ruling out "more revision opportunities" alone as the mechanism. The design doesn't transfer cleanly: with a different (gpt-oss-120b) user simulator, the Telecom gain **disappears** (pass^3 −1.8pp, 95% CI −7.9 to +4.4), and for that model as the *agent*, random flags matched the full gate's gain. The paper evaluates the gated harness as a whole, not the judge alone, over two tau2-bench domains.
 
 ---
 

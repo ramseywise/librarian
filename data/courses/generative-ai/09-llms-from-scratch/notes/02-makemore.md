@@ -1,10 +1,23 @@
 ---
-imported_hash: aa5caaa489171a2b
+imported_hash: 56d18f315754616e
 title: 'makemore: character-level language models'
 summary: Give a program 32,033 names and ask it for more.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- ../practice/nn-zero-to-hero/makemore/
+- https://arxiv.org/abs/1502.03167
+- https://arxiv.org/abs/2105.07576
+- https://github.com/karpathy/makemore
+- https://www.jmlr.org/papers/v3/bengio03a.html
+- https://arxiv.org/abs/2105.07576
+- https://arxiv.org/abs/1609.03499
+- https://arxiv.org/abs/1607.06450
+- https://arxiv.org/abs/1502.01852
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/09-llms-from-scratch/notes/02-makemore.md
 ---
 

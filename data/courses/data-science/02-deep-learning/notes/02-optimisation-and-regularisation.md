@@ -1,10 +1,30 @@
 ---
-imported_hash: 06c616851de69785
+imported_hash: e24a83d4059e3f0c
 title: Optimisation and regularisation
 summary: 'Three questions run through the chapter, in order: does the signal survive through the layers (initialisation and normalisation), does the optimiser make progress (optimisers and learning rates), and does what it learned generalise (regular…'
 order: 3
 kind: reading
 section: Notes
+requires:
+- data-science/02-deep-learning/notes/01-neural-networks-fundamentals.md
+tier: practitioner
+depth: core
+origin: synthesis
+sources:
+- ../practice/ng-deep-learning/Improving Deep Neural Networks Hyperparameter tuning, Regularization and Optimization/
+- https://www.coursera.org/specializations/deep-learning
+- Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
+- James et al., An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 10
+- https://proceedings.mlr.press/v9/glorot10a.html
+- https://arxiv.org/abs/1502.01852
+- https://jmlr.org/papers/v15/srivastava14a.html
+- https://arxiv.org/abs/1412.6980
+- https://arxiv.org/abs/1711.05101
+- https://arxiv.org/abs/2302.06675
+- https://arxiv.org/abs/1502.03167
+- https://arxiv.org/abs/2105.07576
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/02-deep-learning/notes/02-optimisation-and-regularisation.md
 ---
 
@@ -316,7 +336,7 @@ Buduma, *Fundamentals of Deep Learning* ([PDF](../../sources/buduma-fundamentals
 
 | Set | Runs |
 |---|---|
-| [`Improving Deep Neural Networks`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/02-deep-learning/practice/ng-deep-learning/Improving%20Deep%20Neural%20Networks%20Hyperparameter%20tuning%2C%20Regularization%20and%20Optimization) (Gradient Checking, Initialization, Optimization methods, Regularization, Tensorflow Tutorial) | Legacy, reading-only as stored: helper modules and `datasets/` were not copied. Gradient checking is covered in [neural network basics](01-neural-networks-fundamentals.md#checking-hand-written-gradients). The percentages in the tables come from your earlier runs of the notebooks |
+| `Improving Deep Neural Networks` (Gradient Checking, Initialization, Optimization methods, Regularization, Tensorflow Tutorial) | Legacy, reading-only as stored: helper modules and `datasets/` were not copied. Gradient checking is covered in [neural network basics](01-neural-networks-fundamentals.md#checking-hand-written-gradients). The percentages in the tables come from your earlier runs of the notebooks |
 
 Every digits number in this chapter came from running the code shown, with `uv run --with scikit-learn --with torch`.
 

@@ -1,10 +1,20 @@
 ---
-imported_hash: 5da6c35c8dc155a9
+imported_hash: 447f165751c9e1f6
 title: 7 — Guardrails and autonomy
 summary: The restock agent has one tool that spends money.
 order: 16
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Valliappa Lakshmanan & Hannes Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 9
+- https://www.microsoft.com/en-us/research/uploads/prod/2024/12/HCAI_Agents.pdf
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 11
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 16
+- 'Deshpande et al. 2023, Toxicity in ChatGPT: Analyzing Persona-assigned Language Models — https://arxiv.org/abs/2304.05335'
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/07-guardrails-and-autonomy.md
 ---
 

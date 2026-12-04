@@ -1,10 +1,53 @@
 ---
-imported_hash: 87d0d891b9c7b0e3
+imported_hash: d3bae5f5baecd301
 title: 3 — Preference Optimization Algorithms
 summary: The three-stage pipeline in 02 holds four models in memory and stakes everything on a reward model that the policy learns to cheat.
 order: 7
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2503.14476
+- https://arxiv.org/abs/2507.12507 (NVIDIA prolonged RL, KL plus reference-policy resets)
+- https://arxiv.org/abs/2512.16649 (JustRL, single-stage fixed-hyperparameter GRPO at 1.5B)
+- https://arxiv.org/abs/2509.03646 (HICRA, planning-token credit assignment)
+- https://arxiv.org/abs/2607.13394 (GFlowRL, partition-free GFlowNet-style RL)
+- https://arxiv.org/abs/2305.18290 (DPO)
+- 'https://arxiv.org/abs/2311.10702 (Tülu 2: DPO scaled to 70B)'
+- https://arxiv.org/abs/2402.03300 (DeepSeekMath / GRPO)
+- https://arxiv.org/abs/2501.12948 (DeepSeek-R1)
+- https://arxiv.org/abs/2402.01306 (KTO)
+- https://arxiv.org/abs/2404.02078 (Eurus, DPO vs KTO/NCA on reasoning pairs)
+- https://arxiv.org/abs/2506.21495 (offline vs semi-online vs online DPO/GRPO)
+- https://arxiv.org/abs/2503.01067 (All Roads Lead to Likelihood)
+- https://arxiv.org/abs/2504.13837 (RLVR and the base model's reasoning boundary)
+- https://arxiv.org/abs/2507.18071 (GSPO)
+- https://arxiv.org/abs/2501.12599 (Kimi k1.5)
+- https://arxiv.org/abs/2503.24290 (Open-Reasoner-Zero)
+- https://arxiv.org/abs/2505.07608 (MiMo-7B)
+- https://arxiv.org/abs/2504.21801 (DeepSeek-Prover-V2)
+- https://arxiv.org/abs/2507.20673 (GMPO, geometric-mean token ratios)
+- https://arxiv.org/abs/2406.08414 (DiscoPOP, LLM-discovered preference loss)
+- https://arxiv.org/abs/2501.18101 (DivPO, diversity-aware pair selection)
+- https://arxiv.org/abs/2406.17744 (LIFT, length-instruction fine-tuning)
+- https://arxiv.org/abs/2311.08401 (FactTune, DPO on automatic factuality preferences)
+- https://arxiv.org/abs/2404.03862 (Quote-Tuning, DPO toward verbatim Wikipedia quotes)
+- https://arxiv.org/abs/2509.25137 (RLHI, DPO from real user conversations)
+- https://arxiv.org/abs/2307.12966 (Aligning LLMs with Human survey)
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 6
+- 'Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 3'
+- https://arxiv.org/abs/2310.16944
+- https://arxiv.org/abs/2401.08967
+- https://arxiv.org/abs/2402.14740
+- https://arxiv.org/abs/2405.07863
+- https://arxiv.org/abs/2405.14333
+- https://arxiv.org/abs/2411.15124
+- https://arxiv.org/abs/2504.12216
+- https://arxiv.org/abs/2510.07242
+- https://arxiv.org/abs/2601.05242
+- https://arxiv.org/abs/2606.08501 (Back on Track, step rewards for diffusion-LLM RL)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/03-preference-optimization.md
 ---
 

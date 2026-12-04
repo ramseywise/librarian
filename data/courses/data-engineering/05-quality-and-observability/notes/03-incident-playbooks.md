@@ -1,10 +1,18 @@
 ---
-imported_hash: 9e4f42f8529b1712
+imported_hash: 267364aae72d762e
 title: Incident playbooks
 summary: At 09:10 on a Monday, a monitor says distance is up 60% and an analyst says the fare model looks strange.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://sre.google/sre-book/managing-incidents/
+- https://sre.google/sre-book/postmortem-culture/
+- https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+- https://iceberg.apache.org/docs/latest/branching/
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/03-incident-playbooks.md
 ---
 

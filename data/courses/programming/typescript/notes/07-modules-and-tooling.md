@@ -1,10 +1,23 @@
 ---
-imported_hash: 5162dc9ba0e088e2
+imported_hash: a46890388f848b21
 title: 7 — Modules, tsconfig and Tooling
 summary: '// main.ts import Calculator, { add } from ''./math.ts''; import type { Shape } from ''./shapes.ts''; // type-only: erased completely import  as path from ''node:path''; // the node: prefix for built-ins'
 order: 8
 kind: reading
 section: Notes
+wiki:
+- es-modules
+- tsconfig
+- declaration-files
+- module-augmentation
+- ts-tooling
+- node-type-stripping
+origin: curated
+sources:
+- TypeScript Handbook, Modules and TSConfig reference — https://www.typescriptlang.org/docs/handbook/modules/introduction.html (CC-BY 4.0; paraphrased)
+- Node.js docs, Running TypeScript natively — https://nodejs.org/api/typescript.html
+- typescript-exercises — https://github.com/typescript-exercises/typescript-exercises (MIT; vendored in practice/)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/typescript/notes/07-modules-and-tooling.md
 ---
 

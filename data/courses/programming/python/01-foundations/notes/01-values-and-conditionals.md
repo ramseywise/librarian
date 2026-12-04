@@ -1,10 +1,20 @@
 ---
-imported_hash: f770f81c421d0936
+imported_hash: 72703385fea1060e
 title: 1 — Values, Expressions and Conditionals
 summary: 'Precedence follows PEMDAS. When in doubt, add parentheses: they cost nothing.'
 order: 2
 kind: reading
 section: Foundations / Notes
+wiki:
+- python-values
+- python-types
+- python-expressions
+- python-conditionals
+- python-try-except
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 1–3 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased, not copied)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/01-foundations/notes/01-values-and-conditionals.md
 ---
 

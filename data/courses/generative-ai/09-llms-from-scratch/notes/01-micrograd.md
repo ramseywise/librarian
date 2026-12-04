@@ -1,10 +1,19 @@
 ---
-imported_hash: dfe4002bee351c66
+imported_hash: 74a77e767d11657c
 title: 'micrograd: backpropagation from scratch'
 summary: Every network you have trained so far ended with loss.backward(), and something filled in millions of gradients.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- ../practice/nn-zero-to-hero/micrograd/
+- https://www.youtube.com/watch?v=VMj-3S1tku0
+- https://github.com/karpathy/micrograd
+- https://doi.org/10.1038/323533a0
+- https://arxiv.org/abs/1502.05767
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/09-llms-from-scratch/notes/01-micrograd.md
 ---
 

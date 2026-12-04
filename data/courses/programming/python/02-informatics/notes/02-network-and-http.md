@@ -1,10 +1,22 @@
 ---
-imported_hash: 13def0ae0641271f
+imported_hash: f66a237ae299c062
 title: 2 — Networks and HTTP
 summary: py4e starts with a raw socket to show that nothing is magic.
 order: 8
 kind: reading
 section: Informatics / Notes
+wiki:
+- http
+- sockets
+- urllib
+- http-status-codes
+- web-scraping
+- html-parsing
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 12 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+- MDN, An overview of HTTP — https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/02-informatics/notes/02-network-and-http.md
 ---
 

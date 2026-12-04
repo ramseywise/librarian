@@ -1,5 +1,5 @@
 ---
-imported_hash: d5e0d713120b8c35
+imported_hash: 514cff6d0f2044ea
 title: Credits expiry system
 summary: Build a credits management system (reported at OpenAI).
 order: 233
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - implementation
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/implementation/credits-expiry-system.md
 ---
 

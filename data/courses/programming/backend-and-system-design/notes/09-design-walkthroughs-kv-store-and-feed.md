@@ -1,10 +1,41 @@
 ---
-imported_hash: dd0f90781cb935e6
+imported_hash: 504d71acb2003fe9
 title: '9 — Design walkthroughs: KV store and feed'
 summary: The method from chapter 8 applies, and every figure here is again hypothetical.
 order: 10
 kind: reading
 section: Notes
+wiki:
+- lsm-tree
+- memtable
+- sstable
+- write-ahead-log-recovery
+- compaction
+- tombstone
+- bloom-filter
+- sparse-index
+- quorum-read-write
+- tunable-consistency
+- preference-list
+- sloppy-quorum
+- hinted-handoff
+- vector-clock
+- last-write-wins
+- anti-entropy
+- news-feed
+- fan-out-on-write
+- fan-out-on-read
+- hybrid-fan-out
+- celebrity-problem
+- timeline-cache
+origin: synthesis
+sources:
+- 'DeCandia et al., Dynamo: Amazon''s Highly Available Key-value Store, SOSP 2007 — https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf'
+- 'Chang et al., Bigtable: A Distributed Storage System for Structured Data, OSDI 2006 — https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf'
+- O'Neil et al., The Log-Structured Merge-Tree (LSM-Tree), Acta Informatica 1996 — https://www.cs.umb.edu/~poneil/lsmtree.pdf
+- Karger et al., Consistent Hashing and Random Trees, STOC 1997 — https://www.cs.princeton.edu/courses/archive/fall09/cos518/papers/chash.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/09-design-walkthroughs-kv-store-and-feed.md
 ---
 

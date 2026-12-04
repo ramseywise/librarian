@@ -1,10 +1,23 @@
 ---
-imported_hash: 60cfe824c6b4e7ce
+imported_hash: f79a9ffe4571a111
 title: '5 — LangSmith: tracing the research agent'
 summary: The stuck run in note 01 ended with one line, GraphRecursionError, and that line tells you the agent ran out of budget without telling you why.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://docs.langchain.com/langsmith/observability
+- https://docs.langchain.com/langsmith/evaluation
+- https://docs.langchain.com/langsmith/trace-with-langgraph
+- https://docs.langchain.com/langsmith/trace-with-google-adk
+- https://docs.langchain.com/langsmith/annotation-queues
+- https://arxiv.org/abs/2512.01939
+- https://arxiv.org/abs/2607.20709
+- https://aclanthology.org/2024.emnlp-demo.8/
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 4
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/05-langsmith.md
 ---
 

@@ -1,10 +1,33 @@
 ---
-imported_hash: cd9cd8790b3f505d
+imported_hash: 4d4555e36b232fd7
 title: 2 — Refactoring
 summary: Most people use the word more loosely. In Kim et al.'s survey of 328 Microsoft engineers, 78% defined it as a transformation that improves things like readability, maintainability or performance, and 46% did not mention preserving behaviour…
 order: 3
 kind: reading
 section: Notes
+wiki:
+- refactoring
+- characterization-testing
+- preparatory-refactoring
+- split-phase
+- replace-conditional
+- parallel-change
+- branch-by-abstraction
+- strangler-fig
+origin: synthesis
+sources:
+- Martin Fowler, refactoring.com landing page and Definition of Refactoring — https://refactoring.com/ , https://martinfowler.com/bliki/DefinitionOfRefactoring.html
+- Martin Fowler, Opportunistic Refactoring (2011) — https://martinfowler.com/bliki/OpportunisticRefactoring.html
+- Martin Fowler, An example of preparatory refactoring (2015) — https://martinfowler.com/articles/preparatory-refactoring-example.html
+- Michael Feathers, Characterization Testing (2016) — https://michaelfeathers.silvrback.com/characterization-testing
+- Danilo Sato, Parallel Change (2014) — https://martinfowler.com/bliki/ParallelChange.html
+- Martin Fowler, Branch by Abstraction (2014) — https://martinfowler.com/bliki/BranchByAbstraction.html
+- Martin Fowler, Strangler Fig (2024) — https://martinfowler.com/bliki/StranglerFigApplication.html
+- Ben Wilson, Machine Learning Engineering in Action (Manning, 2022), chapters 4 (experimental code) — chapter PDFs in data-engineering/sources/ml-engineering-in-action/
+- 'Robert C. Martin, Clean Code (Prentice Hall, 2008), chapters 14 to 16 (the Args case study: draft, then refine in tiny steps under tests; the JUnit ComparisonCompactor and SerialDate refactorings: coverage as a map, deletion, reversals) — chapter PDFs in programming/sources/martin-clean-code/'
+- Kim, Zimmermann, Nagappan, A Field Study of Refactoring Challenges and Benefits, FSE 2012 — https://doi.org/10.1145/2393596.2393655
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/02-refactoring.md
 ---
 

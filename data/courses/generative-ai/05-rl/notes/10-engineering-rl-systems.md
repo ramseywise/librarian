@@ -1,10 +1,27 @@
 ---
-imported_hash: 6e1be70e8d54382b
+imported_hash: b8a52cc33494835a
 title: 10 — Engineering RL Systems
 summary: Most RL projects don't fail because someone picked the wrong algorithm.
 order: 18
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020)'
+- https://arxiv.org/abs/2503.14476
+- https://arxiv.org/abs/2605.02572
+- https://arxiv.org/abs/2309.06180
+- https://arxiv.org/abs/2511.16652
+- https://arxiv.org/abs/2610.06647
+- https://arxiv.org/abs/2512.16144
+- https://arxiv.org/abs/2602.15763
+- https://arxiv.org/abs/2510.18855
+- https://arxiv.org/abs/2510.13786 (ScaleRL, sigmoidal compute-scaling fits for RL recipes)
+- https://arxiv.org/abs/2510.26788 (Precision-RL, FP16 removes the training-inference mismatch)
+- https://arxiv.org/abs/2603.24477 (Composer 2 technical report)
+- https://arxiv.org/abs/2611.17790 (AutoRL, multi-agent supervisor for live RL runs)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/10-engineering-rl-systems.md
 ---
 
@@ -133,6 +150,15 @@ shows whether the agent is still exploring, and the KL between successive polici
 whether updates are too large or too small. Start with a linear model, a fixed seed and a single
 thread. RLHF and GRPO runs are watched through the same kind of dashboard: reward, KL to the
 reference model, entropy and response length.
+
+**That dashboard-watching can itself be automated.** Tang et al.
+([arXiv:2611.17790](https://arxiv.org/abs/2611.17790), 2026-11, preprint) built AutoRL, a
+supervisor-agent loop that reads a live GRPO run's metrics and intervenes on specific plateaus
+rather than letting the run proceed unsupervised. Against a static-GRPO baseline on AIME 2024
+on Qwen3-4B, supervised intervention raised accuracy **46.67% to 66.67%**. The gain came from
+process-level revisions — recipe repair, reward and hyperparameter changes, applied as HOT
+online updates or COLD checkpoint resumes — not from a single mechanism. Separately, in a
+14.7-day coding-agent run, checkpoint-based recovery let training survive 11 runtime failures.
 
 **Comparing runs.** One training run is one sample. Colas et al. needed **at least 15 reruns
 per algorithm**, each with a different seed, to show with statistical confidence that SAC beats TD3 on

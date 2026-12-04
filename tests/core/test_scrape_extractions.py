@@ -26,12 +26,12 @@ def _extraction(key: str, pdf: str, **extra: object) -> dict:
     }
 
 
-def _sibling(tmp_path: Path, *extractions: dict) -> Path:
-    folder = tmp_path / "lae" / se.EXTRACTIONS
+def _repo(tmp_path: Path, *extractions: dict) -> Path:
+    folder = tmp_path / "repo" / se.EXTRACTIONS
     folder.mkdir(parents=True)
     for i, e in enumerate(extractions):
         (folder / f"{i}.json").write_text(json.dumps(e))
-    return tmp_path / "lae"
+    return tmp_path / "repo"
 
 
 def test_filename_uses_read_date_and_pdf() -> None:
@@ -53,7 +53,7 @@ def test_render_has_frontmatter_and_sections() -> None:
 
 
 def test_scrape_is_append_only_and_filters_by_home(tmp_path: Path) -> None:
-    sibling = _sibling(
+    sibling = _repo(
         tmp_path,
         _extraction("1", "generative-ai/01-x/sources/one.pdf"),
         _extraction("2", "data-science/sources/two.pdf"),
@@ -67,7 +67,7 @@ def test_scrape_is_append_only_and_filters_by_home(tmp_path: Path) -> None:
 
 
 def test_same_pdf_name_in_two_homes_gets_two_files(tmp_path: Path) -> None:
-    sibling = _sibling(
+    sibling = _repo(
         tmp_path,
         _extraction("2305.13048", "generative-ai/01-x/sources/peng-2023-rwkv.pdf"),
         _extraction("https://doi.org/10.1/x", "ai-engineering/07-y/sources/peng-2023-rwkv.pdf"),

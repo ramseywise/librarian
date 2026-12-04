@@ -1,10 +1,40 @@
 ---
-imported_hash: b573dcce6e484167
+imported_hash: 5d7d40fb82b092bb
 title: 3b — Beyond the transformer
 summary: S4 is the structured state-space layer behind much of this line.
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2111.00396
+- https://doi.org/10.3156/jsoft.29.5_177_2
+- https://arxiv.org/abs/1710.10196
+- https://arxiv.org/abs/1912.04958
+- https://arxiv.org/abs/2105.13290
+- https://arxiv.org/abs/2503.09573
+- https://arxiv.org/abs/2405.21060
+- https://arxiv.org/abs/2405.04517
+- https://arxiv.org/abs/2312.00752
+- https://arxiv.org/abs/2404.08819
+- https://arxiv.org/abs/2404.09516
+- https://arxiv.org/abs/2604.14191
+- https://arxiv.org/abs/2502.09992
+- https://arxiv.org/abs/2511.03276
+- https://arxiv.org/abs/2006.16236
+- https://arxiv.org/abs/2302.10866
+- https://arxiv.org/abs/2307.08621
+- https://arxiv.org/abs/2305.13048
+- https://arxiv.org/abs/2405.13956
+- https://arxiv.org/abs/2510.26692
+- https://arxiv.org/abs/2508.09834
+- https://arxiv.org/abs/2507.19595
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- https://arxiv.org/abs/1810.00825
+- https://arxiv.org/abs/2107.14795
+- https://arxiv.org/abs/2202.01169
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/03b-beyond-the-transformer.md
 ---
 

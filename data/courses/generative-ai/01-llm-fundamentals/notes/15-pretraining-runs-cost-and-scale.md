@@ -1,10 +1,54 @@
 ---
-imported_hash: df17b0ba15b8e3ce
+imported_hash: 30362653d7fdc943
 title: '15 — The pretraining run: batch, cost and scale'
 summary: A team asks whether they should train their own support model on five years of tickets.
 order: 20
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2105.13290
+- https://doi.org/10.18653/v1/n19-4009
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1, 5
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 2
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 3
+- https://arxiv.org/abs/2412.15115
+- https://arxiv.org/abs/2611.27962
+- https://arxiv.org/abs/2404.14219
+- https://arxiv.org/abs/1706.02677
+- https://arxiv.org/abs/1812.06162
+- https://arxiv.org/abs/1804.04235
+- https://arxiv.org/abs/2505.02222
+- https://arxiv.org/abs/2607.20548
+- https://arxiv.org/abs/2404.10102
+- https://arxiv.org/abs/2608.07222
+- https://arxiv.org/abs/2503.10061
+- https://arxiv.org/abs/2301.03728
+- https://arxiv.org/abs/2104.10350
+- https://arxiv.org/abs/2402.00838
+- https://arxiv.org/abs/2501.00656
+- https://arxiv.org/abs/2307.09288
+- https://arxiv.org/abs/2310.06825
+- https://arxiv.org/abs/2309.03852
+- https://arxiv.org/abs/2205.01068
+- https://arxiv.org/abs/2211.05100
+- https://arxiv.org/abs/2204.02311
+- https://arxiv.org/abs/2201.11990
+- https://arxiv.org/abs/2303.17564
+- Xiao & Zhu, Foundations of Large Language Models (arXiv, 2025), ch. 1–3
+- https://arxiv.org/abs/2210.02414
+- https://arxiv.org/abs/1906.02243
+- https://arxiv.org/abs/1811.02084
+- https://arxiv.org/abs/1711.00489
+- https://arxiv.org/abs/1811.03600
+- https://arxiv.org/abs/1806.00187
+- https://arxiv.org/abs/2104.04473
+- https://arxiv.org/abs/2205.05198
+- https://arxiv.org/abs/1605.08695
+- https://arxiv.org/abs/1909.12673
+- https://arxiv.org/abs/2202.01169
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/15-pretraining-runs-cost-and-scale.md
 ---
 
@@ -73,7 +117,7 @@ The recipe comes from the same group's earlier paper, which measured each step o
 
 Mesh-TensorFlow is the layout view of that split. Name each tensor dimension and map it to an axis of the processor grid: batch over every processor is data parallelism, hidden size over every processor is model parallelism, and batch on the rows with feed-forward width, heads and vocabulary on the columns mixes them. Its cost model has data parallelism all-reducing about the parameter count per processor and model parallelism all-reducing in proportion to batch times layer width, so a 2-D mix lets the processor count grow while batch and width grow only linearly. A 4.9B-parameter Transformer language model (feed-forward width 262,144, 256 heads) ran 10 epochs of One Billion Word on a 16×32 mesh of 512 TPUv2 cores in 13 hours, at about 6 of 11.5 PFLOP/s peak, and reached word perplexity 24.0 against 28.0 for the previous best single network. Returns flattened: 25.1, 24.1 and 24.0 at 1.28B, 2.48B and 4.90B. On WMT14 English-German the 2.89B model (26.7 BLEU) fell below the 1.48B one (27.5). Layouts were chosen by hand, on fixed data and single runs, and the optimizer is not given ([arXiv:1811.02084](https://arxiv.org/abs/1811.02084) (Shazeer et al., NeurIPS 2018)).
 
-Two older system papers bracket this layout work. TensorFlow was built around a dataflow graph that workers run synchronously or asynchronously, and its measurements show the cost of waiting. On Inception-v3 (K40 GPUs, 17 parameter-server tasks, a shared production cluster) throughput reached 2,300 images per second at 200 workers with diminishing returns. A median synchronous step ran about 10% longer than an asynchronous one, and stragglers dominated above the 90th percentile. Three backup workers gave the best normalized speedup (9.5% at 50 workers); four gave the shortest median step. The paper reports step time, not time to accuracy, so it never shows that synchronous training converges faster ([arXiv:1605.08695](https://arxiv.org/abs/1605.08695) (Abadi et al., OSDI 2016)). At the other end, Narayanan et al. combine tensor, pipeline and data parallelism (PTD-P). A 1T-parameter GPT (128 layers, hidden size 25,600, sequence length 2,048, batch 3,072, mixed precision, tensor parallel 8, pipeline parallel 64) reached 502 petaFLOP/s on 3,072 A100s, 52% of peak and 163 teraFLOP/s per GPU. An interleaved pipeline schedule, which assigns several stages to each device and shrinks the bubble, gained up to 10% over the default schedule at small batches, and the gap closed as the batch grew. With the global batch held fixed and the GPU count doubled, PTD-P beat ZeRO-3 by 70% on 175B and 530B models. The training times they give (34 days for GPT-3 175B on 1,024 A100s and 300B tokens, 84 days for the 1T model on 450B tokens) are estimates from measured throughput, not finished runs ([arXiv:2104.04473](https://arxiv.org/abs/2104.04473) (Narayanan et al., SC 2021)).
+Two older system papers bracket this layout work. TensorFlow was built around a dataflow graph that workers run synchronously or asynchronously, and its measurements show the cost of waiting. On Inception-v3 (K40 GPUs, 17 parameter-server tasks, a shared cluster) throughput reached 2,300 images per second at 200 workers with diminishing returns. A median synchronous step ran about 10% longer than an asynchronous one, and stragglers dominated above the 90th percentile. Three backup workers gave the best normalized speedup (9.5% at 50 workers); four gave the shortest median step. The paper reports step time, not time to accuracy, so it never shows that synchronous training converges faster ([arXiv:1605.08695](https://arxiv.org/abs/1605.08695) (Abadi et al., OSDI 2016)). At the other end, Narayanan et al. combine tensor, pipeline and data parallelism (PTD-P). A 1T-parameter GPT (128 layers, hidden size 25,600, sequence length 2,048, batch 3,072, mixed precision, tensor parallel 8, pipeline parallel 64) reached 502 petaFLOP/s on 3,072 A100s, 52% of peak and 163 teraFLOP/s per GPU. An interleaved pipeline schedule, which assigns several stages to each device and shrinks the bubble, gained up to 10% over the default schedule at small batches, and the gap closed as the batch grew. With the global batch held fixed and the GPU count doubled, PTD-P beat ZeRO-3 by 70% on 175B and 530B models. The training times they give (34 days for GPT-3 175B on 1,024 A100s and 300B tokens, 84 days for the 1T model on 450B tokens) are estimates from measured throughput, not finished runs ([arXiv:2104.04473](https://arxiv.org/abs/2104.04473) (Narayanan et al., SC 2021)).
 
 ![GPipe-style default 1F1B pipeline schedule above and the interleaved schedule below, with forward and backward microbatches for four devices and a smaller idle bubble in the interleaved case](../assets/sources/images/narayanan-megatron-scaling-fig4.png)
 *Image Source: Narayanan et al., [Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM](https://arxiv.org/abs/2104.04473) (2021), Fig. 4*
@@ -92,6 +136,7 @@ Chinchilla ([chapter 03](03-scale-and-the-model-zoo.md#scale)) trained 400 model
 Token budgets have moved far past that ratio. The book's Table 2.3 lists reported pre-training tokens of 0.3T for GPT-3 175B (under 2 tokens per parameter), 0.78T for PaLM 540B, 14.8T for DeepSeek-V3 (671B total parameters, a mixture of experts) and 15.6T for Llama 3.1 405B, about 39 per parameter (*Foundations of LLMs*, ch. 2; counts depend on the tokenizer and may include repeated epochs). Its Chinchilla form is L(N, D) = 406.4/N^0.34 + 410.7/D^0.28 + 1.69, where 1.69 is the irreducible loss. The book adds that a lower test loss does not always mean better downstream performance, so a scaling law is a statement about loss, not about every task.
 
 - **Compute-optimal is not deployment-optimal.** Llama was deliberately trained past the Chinchilla point: a smaller model on more tokens costs more to train but less to run. Sardana et al. (2023) rewrote the scaling law to include expected inference demand. Mistral 7B is the case for it. On Mistral's own re-run of every benchmark it beat Llama 2 13B on all of them (MMLU 60.1% against 55.6%), and on reasoning and MMLU it scored like a Llama 2 more than 3× its size. On knowledge (NaturalQuestions, TriviaQA) the factor was only 1.9×, which the authors put down to how much a 7B model can store ([arXiv:2310.06825](https://arxiv.org/abs/2310.06825) (Jiang et al., 2023, preprint)). They call scaling a three-way problem: capability, training cost and inference cost. They never disclosed the training data or token count, so the training-cost side cannot be checked. Llama 3 8B's 15T tokens is close to 2,000 tokens per parameter. Qwen2.5 trained every size on the same 18T tokens, which is about 36,000 tokens per parameter at 0.5B ([arXiv:2412.15115](https://arxiv.org/abs/2412.15115) (Qwen Team, 2024-12)). The payoff is at deployment. Quantized to 4 bits, phi-3-mini takes about 1.8GB and runs at more than 12 tokens per second on an iPhone 14 ([arXiv:2404.14219](https://arxiv.org/abs/2404.14219) (Abdin et al., 2024-04)).
+- **Carving turns that tradeoff into a training-time search.** Starting from an overparameterized gated Transformer, Model Carving adds a per-sublayer compute pressure that drives gates to exactly zero, then recompiles the graph around whichever sublayers survive. At 1.3B, the carved looped model reaches a loss a full-depth model needs **1.71×** the training compute to match. Across both families up to 2.7B parameters, carved models cost 8–34% fewer inference FLOPs/token (about 23% at the looped 1.3B) and decode up to 1.45× faster at equal batch size, up to **1.61×** at each model's largest batch ([arXiv:2611.27962](https://arxiv.org/abs/2611.27962) (Zheng & Sharma, 2026-11, preprint)). The gain is narrower than it looks: carving a standard (non-looped) Transformer the same way reaches only about 1.07× and that edge shrinks with scale, so it doesn't generalize past the looped family tested.
 - **Returns diminish.** Going from a cross-entropy of about 3.4 to 2.8 nats takes ten times more data, yet users notice the difference.
 - **Hyperparameters cannot be searched at full size.** Teams tune on small models and extrapolate. Microsoft and OpenAI's μTransfer moved hyperparameters found on a 40M model to a 6.7B one.
 

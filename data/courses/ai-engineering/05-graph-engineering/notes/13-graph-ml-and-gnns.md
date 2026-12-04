@@ -1,10 +1,17 @@
 ---
-imported_hash: 174b6d1d3904c455
+imported_hash: b000f3ee6ec19a4d
 title: '13 — Learning on Graphs: Tasks and Features'
 summary: Standard classifiers assume independent rows, and a node's label depends on its neighbours.
 order: 18
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 4
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 9
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 10
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/13-graph-ml-and-gnns.md
 ---
 

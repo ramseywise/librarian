@@ -1,5 +1,5 @@
 ---
-imported_hash: d58886461f798d38
+imported_hash: 505dbc59f0627e5a
 title: Reverse a linked list
 summary: 'Reverse a singly linked list in place. This was reported in an AI-assisted coding round (Microsoft Applied AI/ML): you may use an LLM, but the interviewer modifies the constraints mid-problem and watches how you re-prompt and verify.'
 order: 90
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - linked-list
+url: https://leetcode.com/problems/reverse-linked-list/
 source: learn-ai-engineering/programming/drills/coding/algorithms/reverse-linked-list-ai-assisted.md
 ---
 

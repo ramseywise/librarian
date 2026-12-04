@@ -1,10 +1,47 @@
 ---
-imported_hash: 4c3a522b71a8039e
+imported_hash: bf1bd07f4a93f56e
 title: 3b — Chain-of-thought and reasoning techniques
 summary: The model has fixed compute per token and no internal monologue (01).
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4, Ch 5, Ch 8
+- https://www.promptingguide.ai/techniques
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 5
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+- https://arxiv.org/abs/2201.11903
+- https://arxiv.org/abs/2205.11916
+- https://arxiv.org/abs/2302.00923
+- https://arxiv.org/abs/2409.12183
+- https://arxiv.org/abs/2508.01191
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 1, 3
+- https://arxiv.org/abs/2307.13702
+- https://arxiv.org/abs/2206.07682
+- https://arxiv.org/abs/2205.10625
+- https://arxiv.org/abs/1705.04146
+- https://arxiv.org/abs/2112.00114
+- https://arxiv.org/abs/2205.09712
+- https://arxiv.org/abs/2302.13814
+- https://arxiv.org/abs/2309.13339
+- https://arxiv.org/abs/2311.09277
+- https://arxiv.org/abs/2411.00492
+- https://arxiv.org/abs/2409.03271
+- https://arxiv.org/abs/2404.03414
+- https://arxiv.org/abs/2410.16540
+- https://arxiv.org/abs/2403.12373
+- https://arxiv.org/abs/2402.03667
+- https://arxiv.org/abs/2408.08869
+- https://arxiv.org/abs/2310.06692
+- https://arxiv.org/abs/2412.06975
+- https://arxiv.org/abs/2310.07064
+- https://arxiv.org/abs/2210.00720
+- https://arxiv.org/abs/2210.01240
+- https://arxiv.org/abs/2212.10001
+- https://arxiv.org/abs/2002.05867
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/03b-chain-of-thought-and-reasoning.md
 ---
 

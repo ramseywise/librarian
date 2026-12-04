@@ -1,10 +1,52 @@
 ---
-imported_hash: 210ccd9c40e3f8ab
+imported_hash: f101b12ac967dc73
 title: 4 — Decoding and inference behaviour
 summary: Run the ticket assistant twice on the same ticket and it may reply in different words.
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2501.09223
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1–5
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
+- https://github.com/rasbt/LLMs-from-scratch
+- https://arxiv.org/abs/2312.11805
+- https://arxiv.org/abs/2502.05171
+- https://arxiv.org/abs/2611.33468
+- https://arxiv.org/abs/2306.05284
+- https://arxiv.org/abs/2301.00704
+- https://arxiv.org/abs/1904.09751
+- https://doi.org/10.1609/aaai.v32i1.12340
+- https://arxiv.org/abs/1610.02424
+- https://arxiv.org/abs/1805.04833
+- https://arxiv.org/abs/2110.14168
+- https://arxiv.org/abs/1601.06759
+- https://arxiv.org/abs/1606.05328
+- https://arxiv.org/abs/1609.03499
+- https://arxiv.org/abs/2005.00341
+- https://arxiv.org/abs/2308.07037
+- https://arxiv.org/abs/2307.09288
+- https://arxiv.org/abs/2310.06825
+- https://arxiv.org/abs/2503.11486
+- https://arxiv.org/abs/2408.04619
+- https://arxiv.org/abs/2512.14693
+- https://arxiv.org/abs/2404.19737
+- https://arxiv.org/abs/1905.12616
+- https://arxiv.org/abs/2005.12872
+- https://arxiv.org/abs/2302.03917
+- https://arxiv.org/abs/2303.08896
+- Xiao & Zhu, Foundations of Large Language Models (arXiv, 2025), ch. 1–3
+- https://arxiv.org/abs/1612.03144
+- https://arxiv.org/abs/2207.10397
+- https://doi.org/10.18653/v1/n16-1014
+- https://arxiv.org/abs/1511.06732
+- https://arxiv.org/abs/1506.03099
+- https://arxiv.org/abs/1705.04304
+- https://arxiv.org/abs/2303.05510
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/04-decoding-and-inference-behaviour.md
 ---
 
@@ -164,6 +206,8 @@ Sampling a whole answer several times and picking one is **test-time compute** (
 Huyen adds that she does not "believe anyone in production samples 400 or 10,000 different outputs for each input." That was written before reasoning models (OpenAI o1 shipped in September 2024). They spend their extra inference compute on one long chain of thought rather than many parallel samples, and most providers now charge for those hidden tokens. Test-time compute became a product setting; see [ai-engineering/01-prompt-engineering note 07](../../../ai-engineering/01-prompt-engineering/notes/07-prompting-reasoning-models.md).
 
 A model can also spend extra compute without writing tokens, by running a block of layers more times. Geiping et al. trained a 3.5B model whose 4-layer core is iterated r times at inference, on 800B tokens ([arXiv:2502.05171](https://arxiv.org/abs/2502.05171) (Geiping et al., 2025-02)). **On GSM8K with chain of thought it scored 0.0% at r=1 and 34.8% (strict match) at r=32.** At r=32 its compute is about that of a 32–50B dense model. A fixed-depth model trained the same way to 180B tokens scored 1.8% against the recurrent model's 9.0% at that point. This is one training run, with the baseline compared only at 180B tokens and not matched for FLOPs, and the model still trails OLMo-2-7B (66.7%).
+
+A looped model trained only on single-pass teacher-forced text, as Geiping et al.'s is, never sees its own multi-pass continuations during training, which leaves something on the table. Chen et al. take a mean-depth-4 looped OLMo-2-1B and add **write-back**: one pass of self-distillation where the model trains on its own greedy four-pass continuations, updating only the shared recurrent core. On GSM8K this raised four-pass accuracy from 56.18% to **62.70%**, and one-pass accuracy from 40.86% to 48.52%, so inference cheaper than the model was tuned for also improved. Learning the four-pass targets through one pass of write-back reached 62.70% at four-pass inference, against 56.86% when the same targets were learned through four passes of ordinary training — a cheaper update that still won (the gap shows up with input injection and disappears without it). The method is one preprint on a 1B model and does not establish the mechanism beyond "the model's own multi-pass outputs are a useful training signal" ([arXiv:2611.33468](https://arxiv.org/abs/2611.33468) (Chen et al., 2026-11, preprint)).
 
 The same weight-sharing idea, the Universal Transformer, works far better on small puzzle benchmarks trained from scratch. Gao et al. compared models on ARC-AGI 1 at a fixed budget of 32× the compute of a base model. Stacking distinct layers reached 23.75% pass@1. A 4-layer block looped 8 times reached 40.0%. Stacking more distinct layers did not close the gap: 64 of them, 256 wide, scored 18.25%. Adding a short convolution inside the feed-forward layer and not backpropagating through the first 2 of the 8 loops raised this to 53.8% (16.0% on ARC-AGI 2). Removing the attention softmax dropped it to 2.0%. These are single runs on augmented ARC training data, with no pretraining ([arXiv:2512.14693](https://arxiv.org/abs/2512.14693) (Gao et al., 2025-12, preprint)).
 

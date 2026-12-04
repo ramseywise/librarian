@@ -1,10 +1,32 @@
 ---
-imported_hash: 0f59165744fdf4c6
+imported_hash: 71446f06606f2c44
 title: Schema and data migrations
 summary: 'A migration is a change to a live system while it runs: the table has new code and old code reading it, and neither stops while you work.'
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.postgresql.org/docs/current/explicit-locking.html
+- https://www.postgresql.org/docs/current/sql-altertable.html
+- https://www.postgresql.org/docs/current/sql-createindex.html
+- https://www.postgresql.org/docs/current/runtime-config-client.html
+- https://martinfowler.com/bliki/ParallelChange.html
+- https://martinfowler.com/articles/evodb.html
+- https://stripe.com/blog/online-migrations
+- https://github.com/github/gh-ost
+- https://docs.gitlab.com/development/migration_style_guide/
+- https://docs.gitlab.com/development/database/batched_background_migrations/
+- https://alembic.sqlalchemy.org/en/latest/autogenerate.html
+- https://alembic.sqlalchemy.org/en/latest/offline.html
+- https://alembic.sqlalchemy.org/en/latest/api/runtime.html
+- https://documentation.red-gate.com/fd/migrations-271585107.html
+- https://github.com/dbt-labs/dbt-audit-helper
+- https://docs.snowflake.com/en/user-guide/object-clone
+- https://qdrant.tech/documentation/concepts/collections/
+- https://www.elastic.co/docs/manage-data/data-store/aliases
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/04-schema-and-data-migrations.md
 ---
 

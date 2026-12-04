@@ -1,10 +1,27 @@
 ---
-imported_hash: 4aa491f28c374226
+imported_hash: a61e6e8a477c80d5
 title: What the training papers measured
 summary: d = load_digits() X_tr, X_te, y_tr, y_te = train_test_split(d.data / 16.0, d.target, test_size=0.3, random_state=0, stratify=d.target) X_tr, X_te = torch.tensor(X_tr, dtype=torch.float32), torch.tensor(X_te, dtype=torch.float32) y_tr, y_te…
 order: 4
 kind: reading
 section: Notes
+requires:
+- data-science/02-deep-learning/notes/02-optimisation-and-regularisation.md
+tier: specialist
+depth: deep
+origin: synthesis
+sources:
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 18
+- https://arxiv.org/abs/1502.03167
+- https://arxiv.org/abs/2102.06171
+- https://arxiv.org/abs/2512.10938
+- https://arxiv.org/abs/2306.07179
+- https://arxiv.org/abs/1412.6980
+- https://arxiv.org/abs/2302.06675
+- https://arxiv.org/abs/2301.07733
+- https://arxiv.org/abs/2303.01500
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/02-deep-learning/notes/02b-what-the-training-papers-measured.md
 ---
 

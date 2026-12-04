@@ -1,10 +1,27 @@
 ---
-imported_hash: 03442277a49b2122
+imported_hash: 763b211938a5036b
 title: 1 — Why Context Is a Finite Resource
 summary: A model with a one-million-token window can still fail a question whose answer is in plain sight.
 order: 2
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2507.13334
+- https://arxiv.org/abs/2308.14508
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://research.trychroma.com/context-rot
+- https://arxiv.org/abs/2307.03172
+- https://arxiv.org/abs/2512.24601
+- https://arxiv.org/abs/2404.07143
+- https://arxiv.org/abs/2501.15383
+- https://arxiv.org/abs/2512.23675
+- https://arxiv.org/abs/2304.11062
+- https://arxiv.org/abs/2512.13898
+- https://arxiv.org/abs/2510.26493
+- https://arxiv.org/abs/2511.12869
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/01-why-context-is-finite.md
 ---
 

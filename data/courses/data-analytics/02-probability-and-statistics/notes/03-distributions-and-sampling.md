@@ -1,10 +1,21 @@
 ---
-imported_hash: 0766e0b25c1623e9
+imported_hash: 2551157234d7897a
 title: 3 — Distributions and Sampling
 summary: A foundation gives a pile of money to small schools because the top of the league table is full of them.
 order: 4
 kind: reading
 section: Notes
+tier: foundations
+origin: synthesis
+sources:
+- ../practice/5_Statistical_Analysis.ipynb
+- https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 4, The Greatest Theorem Never Told)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 2, Data and Sampling Distributions)
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 4, Continuous distributions; ch. 6, Operations on distributions)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016) (ch. 6-7, empirical Bayes and James-Stein)
+- https://doi.org/10.1214/18-AOAS1161SF (Meng, Annals of Applied Statistics, 2018; link only, main text read)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/03-distributions-and-sampling.md
 ---
 

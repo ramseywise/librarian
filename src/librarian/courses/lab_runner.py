@@ -81,6 +81,8 @@ class LabRunError(ValueError):
 def source_practice_dir(lab: Lab, sources_root: Path | None = None) -> Path | None:
     """The lab's practice folder in the course repo, matching the module case-insensitively."""
     root = sources_root or get_settings().course_sources_dir
+    if root is None:
+        return None
     course = root / lab.course
     if not course.is_dir():
         return None

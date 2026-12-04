@@ -1,5 +1,5 @@
 ---
-imported_hash: b6573c42e3e191ad
+imported_hash: 8bb92e38b03ac2a2
 title: LC 152 — Maximum Product Subarray
 summary: Given an integer array nums, find the contiguous non-empty subarray with the largest product and return that product.
 order: 62
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/maximum-product-subarray/
 source: learn-ai-engineering/programming/drills/coding/algorithms/152-maximum-product-subarray.md
 ---
 

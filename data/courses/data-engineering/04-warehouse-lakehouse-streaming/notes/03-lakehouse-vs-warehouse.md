@@ -1,10 +1,22 @@
 ---
-imported_hash: 12b3ee1f25b0a6ba
+imported_hash: e9875ec986d996fe
 title: Lakehouse against warehouse
 summary: In 2021 four authors from Databricks predicted that the data warehouse as we know it would wane.
 order: 5
 kind: reading
 section: Notes
+wiki:
+- lakehouse-vs-warehouse-decision
+origin: synthesis
+sources:
+- https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf
+- https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf
+- https://mytherin.github.io/papers/2019-duckdbdemo.pdf
+- https://www.databricks.com/learn/training/lakehouse-fundamentals
+- https://www.databricks.com/glossary/medallion-architecture
+- https://dataintensive.net/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/04-warehouse-lakehouse-streaming/notes/03-lakehouse-vs-warehouse.md
 ---
 

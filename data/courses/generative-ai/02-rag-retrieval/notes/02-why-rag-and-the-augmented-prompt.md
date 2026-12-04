@@ -1,10 +1,44 @@
 ---
-imported_hash: 893c53a36eafbdfc
+imported_hash: 32096087c1a432b9
 title: 2 — Why RAG, and the augmented prompt
 summary: Ask a chat model for Tallybook's refund window and it will give you one.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2211.08411
+- https://arxiv.org/abs/2212.10511
+- https://arxiv.org/abs/2406.15319
+- https://arxiv.org/abs/2409.14924
+- https://arxiv.org/abs/2410.05983
+- https://arxiv.org/abs/2404.10198
+- https://arxiv.org/abs/2311.09210
+- https://arxiv.org/abs/2301.00303
+- https://arxiv.org/abs/2410.07176
+- https://arxiv.org/abs/2408.14717
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 1, ungraded lab + Assignment 1 "news RAG")
+- https://arxiv.org/abs/2005.11401 (Lewis et al. 2020, the paper that named RAG)
+- https://arxiv.org/abs/2104.07567
+- https://arxiv.org/abs/2310.03025
+- https://arxiv.org/abs/2407.16833
+- https://arxiv.org/abs/2409.01666
+- https://arxiv.org/abs/2302.00083
+- https://arxiv.org/abs/2208.03299
+- https://arxiv.org/abs/2002.08910
+- https://arxiv.org/abs/1704.00051
+- https://arxiv.org/abs/1611.01603
+- https://arxiv.org/abs/1710.10723
+- https://doi.org/10.18653/v1/d19-1250
+- https://arxiv.org/abs/2210.01296
+- https://arxiv.org/abs/2209.10063
+- https://arxiv.org/abs/2004.13637
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 6
+- Lakshmanan & Hapke, *Generative AI Design Patterns* (O'Reilly, 2025), ch. 3
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/02-why-rag-and-the-augmented-prompt.md
 ---
 

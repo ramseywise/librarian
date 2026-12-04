@@ -1,10 +1,20 @@
 ---
-imported_hash: fec885f95acaf608
+imported_hash: dc24b97f150983a1
 title: 'Learning from Corrections: What People Teach a Model, and What They Can''t'
 summary: Most of it runs on the generated invoices from note 13, because a simulation is the only place where we know the truth about invoices nobody checked.
 order: 18
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- ../practice/learning_from_corrections.py
+- ../practice/invoices.py
+- https://burrsettles.com/pub/settles.activelearning.pdf
+- https://arxiv.org/abs/1911.00068
+- https://arxiv.org/abs/1711.10160
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/14-learning-from-corrections.md
 ---
 

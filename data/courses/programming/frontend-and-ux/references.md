@@ -1,10 +1,22 @@
 ---
-imported_hash: 92b50a87dc244314
+imported_hash: 8a71e81f10108a67
 title: References
 summary: Every row here was read for this track, and the "Read" column says how much.
 order: 8
 kind: reading
 section: References
+origin: curated
+sources:
+- https://html.spec.whatwg.org/multipage/server-sent-events.html
+- https://developer.mozilla.org/
+- https://react.dev/learn
+- https://www.w3.org/TR/WCAG22/
+- https://www.w3.org/WAI/ARIA/apg/
+- https://www.nngroup.com/articles/
+- https://pair.withgoogle.com/chapter/errors-failing/
+- https://doi.org/10.1145/3290605.3300233
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/frontend-and-ux/references.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 4de4cca844d3729d
+imported_hash: c9f187a63bd92a0a
 title: Logistic regression in NumPy
 summary: Implement logistic regression from scratch in NumPy.
 order: 242
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - ml-coding
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/ml-coding/logistic-regression-numpy.md
 ---
 

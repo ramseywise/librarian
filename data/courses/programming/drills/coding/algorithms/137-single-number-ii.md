@@ -1,5 +1,5 @@
 ---
-imported_hash: cc2d5301487aa263
+imported_hash: 8b8613e2fe58ec8c
 title: LC 137 — Single Number II
 summary: Given an integer array nums where every element appears exactly three times except for one that appears once, return the single element.
 order: 56
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - arrays-hashing
+url: https://leetcode.com/problems/single-number-ii/
 source: learn-ai-engineering/programming/drills/coding/algorithms/137-single-number-ii.md
 ---
 

@@ -1,10 +1,12 @@
 ---
-imported_hash: a19887f3fde2ed56
+imported_hash: 392919c0fce572bb
 title: LRU Cache — Live Coding Walkthrough
 summary: 'class LRUCache: def init(self, capacity: int) -> None: self.capacity = capacity self.cache: OrderedDict[int, int] = OrderedDict()'
 order: 31
 kind: reading
 section: Coding challenge / Examples
+units:
+- programming/computer-science/notes/02-data-structures.md
 source: learn-ai-engineering/practice/interviewing/rounds/coding-challenge/examples/lru-cache.md
 ---
 

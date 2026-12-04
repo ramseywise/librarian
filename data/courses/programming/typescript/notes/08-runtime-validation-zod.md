@@ -1,10 +1,21 @@
 ---
-imported_hash: d06162ed5a8ad2c7
+imported_hash: 5007f9f4c21f4be6
 title: 8 — Runtime Validation with Zod
 summary: 'as is an assertion: "trust me". The fix is a schema that validates at runtime and produces the static type, so the two can''t drift apart.'
 order: 9
 kind: reading
 section: Notes
+wiki:
+- runtime-validation
+- zod
+- schema-inference
+- parse-dont-validate
+- env-config
+origin: curated
+sources:
+- Zod documentation — https://zod.dev (MIT)
+- Alexis King, Parse, don't validate — https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/typescript/notes/08-runtime-validation-zod.md
 ---
 

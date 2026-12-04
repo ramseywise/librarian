@@ -1,10 +1,31 @@
 ---
-imported_hash: be158d912d340325
+imported_hash: ecf35ea411dbe7b1
 title: 7b — Reasoning-model failure modes
 summary: A reasoning model can fail without anything in its output looking wrong.
 order: 11
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2412.16720
+- https://arxiv.org/abs/2503.16419
+- https://arxiv.org/abs/2412.21187
+- https://arxiv.org/abs/2501.18585
+- https://arxiv.org/abs/2501.04682
+- https://arxiv.org/abs/2503.01141
+- https://arxiv.org/abs/2602.13517
+- https://arxiv.org/abs/2502.18600
+- https://arxiv.org/abs/2402.10200
+- https://arxiv.org/abs/2407.19825
+- https://arxiv.org/abs/2507.14417
+- https://arxiv.org/abs/2410.13639
+- https://arxiv.org/abs/2505.24863
+- https://arxiv.org/abs/2607.22925
+- https://arxiv.org/abs/2602.16154
+- https://arxiv.org/abs/2608.01347
+- https://arxiv.org/abs/2305.00833
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/07b-reasoning-model-failure-modes.md
 ---
 

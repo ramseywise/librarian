@@ -1,10 +1,22 @@
 ---
-imported_hash: 1fe53e2547d92ad9
+imported_hash: e047088a4dc49d7f
 title: 2 — Probability Foundations
 summary: Larkspur's fraud filter is 99% accurate, it flagged an order, and the support lead wants to cancel it.
 order: 3
 kind: reading
 section: Notes
+tier: foundations
+origin: synthesis
+sources:
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 5, Probability; ch. 6, Operations on distributions)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 1-2, expected value, sampling)
+- Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 4, The p Value and the Base Rate Fallacy; ch. 3, Pseudoreplication)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/ (ch. 3, Bayesian inference)
+- https://www.stat.berkeley.edu/users/aldous/134/grinstead.pdf (Grinstead and Snell, Introduction to Probability; link only, ch. 4 read)
+- https://doi.org/10.1007/s10618-008-0114-1
+- https://doi.org/10.1371/journal.pmed.0020124
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/02-probability-foundations.md
 ---
 

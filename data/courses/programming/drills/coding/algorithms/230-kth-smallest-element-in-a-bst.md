@@ -1,5 +1,5 @@
 ---
-imported_hash: 3b8c52d1518b216d
+imported_hash: 598d484a1d7d7e63
 title: LC 230 — Kth Smallest Element in a BST
 summary: Given the root of a binary search tree and an integer k (1-indexed), return the value of the k-th smallest element among all node values.
 order: 71
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - trees
+url: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
 source: learn-ai-engineering/programming/drills/coding/algorithms/230-kth-smallest-element-in-a-bst.md
 ---
 

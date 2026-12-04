@@ -1,10 +1,25 @@
 ---
-imported_hash: 27c5f6895023b1a4
+imported_hash: b34907910648f163
 title: 1 — How Models Read Prompts
 summary: Ask a model how many words are in a paragraph after pasting it, and it may answer 348 for a 173-word text.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 1–3
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 5
+- https://www.promptingguide.ai/introduction/basics
+- https://arxiv.org/abs/2307.09009
+- https://arxiv.org/abs/2404.03622
+- https://arxiv.org/abs/2507.16003
+- https://arxiv.org/abs/2305.08298
+- https://arxiv.org/abs/2411.03766
+- https://arxiv.org/abs/2303.11315
+- https://arxiv.org/abs/2511.00617
+- https://arxiv.org/abs/2205.05131
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/01-how-models-read-prompts.md
 ---
 

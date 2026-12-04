@@ -1,10 +1,21 @@
 ---
-imported_hash: 34ea05b0b90df034
+imported_hash: 32b9cfaf5fd71fce
 title: 4 — A Langfuse MCP Server
 summary: The judge pipeline of chapter 3 runs weekly and answers questions someone already thought of.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/Log-LogN/langfuse-mcp-python (README.md, src/langfuse_mcp_python/server.py, core/base_tool.py, integrations/langfuse_client.py, tools/); MIT, © 2026 LogLogN, v1.0.0
+- https://langfuse.com/docs/api-and-data-platform/features/mcp-server
+- https://mcp.reference.langfuse.com
+- https://py.sdk.modelcontextprotocol.io/v2/migration/
+- https://modelcontextprotocol.io/
+- https://langfuse.com/docs/api-and-data-platform/features/public-api
+- ../practice/trace_server.py
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/06-observability/notes/04-langfuse-mcp-server.md
 ---
 

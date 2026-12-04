@@ -1,10 +1,23 @@
 ---
-imported_hash: 9cc64d4971cfa699
+imported_hash: 7825295b7d21fdd9
 title: '6 — Async: Promises and async/await'
 summary: The event loop is always running in Node.
 order: 7
 kind: reading
 section: Notes
+wiki:
+- js-event-loop
+- promises
+- async-await
+- promise-combinators
+- concurrency-limits
+- abort-signal
+origin: curated
+sources:
+- MDN, Using promises — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises (CC-BY-SA 2.5; read, not copied)
+- Node.js docs, Event loop / timers — https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick
+- typescript-exercises — https://github.com/typescript-exercises/typescript-exercises (MIT; vendored in practice/)
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/typescript/notes/06-async.md
 ---
 

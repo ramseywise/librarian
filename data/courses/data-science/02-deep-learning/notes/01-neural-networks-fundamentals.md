@@ -1,10 +1,30 @@
 ---
-imported_hash: 8d68d659ae8d06e9
+imported_hash: b0c8b24a93224762
 title: Neural network basics
 summary: The sklearn MLPClassifier in supervised learning hides all of this.
 order: 2
 kind: reading
 section: Notes
+tier: foundations
+depth: core
+depth_sections:
+  Is deep learning a different kind of model?: deep
+origin: synthesis
+sources:
+- ../../01-classical-ml/practice/ng-machine-learning/ex4/ex4.ipynb
+- ../practice/ng-deep-learning/Neural Networks and Deep Learning/
+- https://www.coursera.org/specializations/deep-learning
+- Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
+- James et al., An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 10
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 18
+- Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 5
+- https://www.tensorflow.org/guide/migrate
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), appendix A
+- https://doi.org/10.1038/323533a0
+- https://arxiv.org/abs/2503.02113
+- https://arxiv.org/abs/2404.19756
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/02-deep-learning/notes/01-neural-networks-fundamentals.md
 ---
 
@@ -377,7 +397,7 @@ Buduma, *Fundamentals of Deep Learning* ([PDF](../../sources/buduma-fundamentals
 | Set | Runs |
 |---|---|
 | [`ng-machine-learning/ex4`](../../01-classical-ml/practice/ng-machine-learning/ex4/ex4.md) | Legacy: Python 2.7 kernel; `scipy.misc.toimage` removed in SciPy 1.2; data in `ex4/data/` |
-| [`ng-deep-learning/Neural Networks and Deep Learning`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/02-deep-learning/practice/ng-deep-learning/Neural%20Networks%20and%20Deep%20Learning) (4 notebooks) | Legacy, reading-only as stored: Python 3.5–3.6 kernels; the Coursera helper modules (`lr_utils`, `dnn_app_utils`, ...) and `datasets/` were not copied into the repo. They run once those are restored |
+| `ng-deep-learning/Neural Networks and Deep Learning` (4 notebooks) | Legacy, reading-only as stored: Python 3.5–3.6 kernels; the Coursera helper modules (`lr_utils`, `dnn_app_utils`, ...) and `datasets/` were not copied into the repo. They run once those are restored |
 
 All are your own Coursera submissions, kept untouched, and their outputs are not stored, so the percentages quoted from them come from your earlier runs of the notes. Every other number in this chapter came from running the code shown.
 

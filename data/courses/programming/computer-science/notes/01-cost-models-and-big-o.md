@@ -1,10 +1,28 @@
 ---
-imported_hash: 5705c8f0bb080171
+imported_hash: f8bff39276ecfe24
 title: 1 — Cost models and Big-O
 summary: A cost model is a decision about what counts as one step.
 order: 2
 kind: reading
 section: Notes
+wiki:
+- cost-model
+- big-o
+- asymptotic-analysis
+- recurrences
+- recursion-tree
+- amortised-analysis
+- amdahls-law
+- performance-budget
+origin: synthesis
+sources:
+- Lehman, Leighton, Meyer, Mathematics for Computer Science, MIT 6.042 spring 2018, sections 14.1, 14.7, 22.4 — https://courses.csail.mit.edu/6.042/spring18/mcs.pdf
+- Jeff Erickson, Algorithms, recursion trees — https://jeffe.cs.illinois.edu/teaching/algorithms/
+- Python docs, Time complexity of built-in operations — https://docs.python.org/3/builtins/time-complexity.html
+- CPython 3.14.7, Objects/listobject.c — https://github.com/python/cpython/blob/v3.14.7/Objects/listobject.c
+- Gene Amdahl, Validity of the single processor approach, AFIPS 1967 — https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/notes/01-cost-models-and-big-o.md
 ---
 

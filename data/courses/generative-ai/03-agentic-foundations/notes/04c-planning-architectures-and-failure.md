@@ -1,10 +1,48 @@
 ---
-imported_hash: a589283e57c1f639
+imported_hash: 3aa273114611f8fa
 title: 4c — Planning, architectures and why teams fail
 summary: She notes that this propose-and-judge pair can sometimes replace a full multi-agent design, with fewer calls to the large model.
 order: 13
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+- 'DeepLearning.AI, LLMs as Operating Systems: Agent Memory, L6 multi-agent orchestration — https://github.com/frankwwu/LLMs-as-Operating-Systems--Agent-Memory'
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly 2025), ch 5 P14 Tree of Thoughts, ch 6 P18 Reflection, ch 7 P23 Multiagent Collaboration
+- https://arxiv.org/abs/2502.03671
+- https://arxiv.org/abs/2503.04412
+- https://arxiv.org/abs/2405.14205
+- Cemri et al. 2025, Why Do Multi-Agent LLM Systems Fail? — https://arxiv.org/abs/2503.13657
+- https://arxiv.org/abs/2601.12307
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 7
+- 'Nicole Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 2'
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 4, 11
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 3, 5, 6, 7, 13, 14
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 2
+- 'Huang et al. 2024, Understanding the planning of LLM agents: A survey — https://arxiv.org/abs/2402.02716'
+- Yao et al. 2023, Tree of Thoughts — https://arxiv.org/abs/2305.10601
+- Koh et al. 2024, Tree Search for Language Model Agents — https://arxiv.org/abs/2407.01476 (also https://jykoh.com/search-agents/paper.pdf)
+- https://arxiv.org/abs/2201.07207
+- https://arxiv.org/abs/2302.01560
+- https://arxiv.org/abs/2303.17580
+- https://arxiv.org/abs/2305.14992
+- https://arxiv.org/abs/2307.02485
+- https://arxiv.org/abs/2307.07924
+- https://arxiv.org/abs/2308.00352
+- https://arxiv.org/abs/2308.09687
+- https://arxiv.org/abs/2402.01680
+- https://arxiv.org/abs/2408.06195
+- https://arxiv.org/abs/2410.08115
+- https://arxiv.org/abs/2502.16111
+- https://arxiv.org/abs/2504.17192
+- https://arxiv.org/abs/2603.05294
+- 'Song et al. 2023, LLM-Planner: Few-Shot Grounded Planning for Embodied Agents with Large Language Models — https://arxiv.org/abs/2212.04088'
+- 'Lin et al. 2023, SwiftSage: A Generative Agent with Fast and Slow Thinking for Complex Interactive Tasks — https://arxiv.org/abs/2305.17390'
+- Nottingham et al. 2023, Do Embodied Agents Dream of Pixelated Sheep — https://arxiv.org/abs/2301.12050
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/04c-planning-architectures-and-failure.md
 ---
 

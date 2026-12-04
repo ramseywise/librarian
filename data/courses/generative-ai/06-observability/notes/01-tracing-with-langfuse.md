@@ -1,10 +1,21 @@
 ---
-imported_hash: b0b4af2b29da0214
+imported_hash: f7c6e1b1d3036721
 title: 1 — Tracing with Langfuse
 summary: On a Monday in October a customer of Acme Books writes in to say the support assistant told them something that turned out to be false, and the invoice page took half a minute to load an answer on Friday.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://langfuse.com/docs/observability/sdk/overview
+- https://langfuse.com/docs/observability/sdk/python/instrumentation
+- https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5
+- https://python.reference.langfuse.com
+- https://arxiv.org/abs/2411.05285
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 2
+- ../practice/support_agent/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/06-observability/notes/01-tracing-with-langfuse.md
 ---
 

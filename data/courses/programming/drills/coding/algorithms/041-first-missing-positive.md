@@ -1,5 +1,5 @@
 ---
-imported_hash: 845ee971fbfda41a
+imported_hash: 10764939e556e050
 title: LC 41 — First Missing Positive
 summary: Given an unsorted integer array nums, return the smallest positive integer (starting from 1) that does not appear in it.
 order: 24
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - arrays-hashing
+url: https://leetcode.com/problems/first-missing-positive/
 source: learn-ai-engineering/programming/drills/coding/algorithms/041-first-missing-positive.md
 ---
 

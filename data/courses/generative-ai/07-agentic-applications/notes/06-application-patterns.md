@@ -1,10 +1,35 @@
 ---
-imported_hash: 17e08109436690f4
+imported_hash: 295718803197134d
 title: '6 — Application Patterns: Where the Agent Meets the User'
 summary: A coding agent that passes every test still fails if the developer cannot see or undo what it did, and an alert agent that is right every time fails if it fires while nobody is looking.
 order: 7
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 11
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 9
+- https://arxiv.org/abs/2502.16810
+- https://arxiv.org/abs/2503.16527
+- https://arxiv.org/abs/2208.03188
+- https://arxiv.org/abs/1902.10909
+- https://arxiv.org/abs/2004.09936
+- https://arxiv.org/abs/2011.00564
+- https://arxiv.org/abs/2505.23006
+- https://arxiv.org/abs/2006.14779
+- https://doi.org/10.1016/j.aiopen.2022.02.001
+- https://doi.org/10.1145/3290605.3300233
+- https://doi.org/10.1145/3313831.3376301
+- https://arxiv.org/abs/1609.01454
+- https://doi.org/10.18653/v1/N18-2118
+- https://doi.org/10.18653/v1/P19-1536
+- https://arxiv.org/abs/1910.00486
+- https://arxiv.org/abs/2001.09977
+- https://arxiv.org/abs/2011.00564
+- https://arxiv.org/abs/2310.11589
+- https://arxiv.org/abs/2401.02994
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/06-application-patterns.md
 ---
 

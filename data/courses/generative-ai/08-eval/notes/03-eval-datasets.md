@@ -1,10 +1,44 @@
 ---
-imported_hash: 46b2e1e0fcb08231
+imported_hash: 5dbd1fc21ee3582e
 title: 3 — Eval Datasets
 summary: A golden set of 300 questions scores grounding at 0.40, the generation team rewrites the prompt for a month, and the score barely moves, because half the rows could never have been answered from the index.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- golden-set-mechanics
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2309.11998
+- https://arxiv.org/abs/2306.07899
+- https://arxiv.org/abs/2306.15448
+- https://arxiv.org/abs/2308.11462
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://developers.openai.com/cookbook/examples/realtime_eval_guide
+- https://hamel.dev/blog/posts/field-guide/
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 10
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2509.10414
+- https://arxiv.org/abs/2508.01191
+- https://assets.anthropic.com/m/4fb35becb0cd87e1/original/SHADE-Arena-Paper.pdf
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 9
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 7
+- 13-case-study-support-agent.md
+- https://arxiv.org/abs/2212.10481
+- https://arxiv.org/abs/1806.03822
+- https://doi.org/10.18653/v1/d13-1170
+- https://doi.org/10.18653/v1/d13-1160
+- https://doi.org/10.18653/v1/d16-1264
+- https://doi.org/10.18653/v1/2022.emnlp-main.225
+- https://arxiv.org/abs/2508.18929
+- https://arxiv.org/abs/2501.03491
+- https://arxiv.org/abs/2412.19260
+- https://doi.org/10.18653/v1/2023.findings-acl.847
+- https://arxiv.org/abs/2209.06899
+- https://arxiv.org/abs/2406.11939
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/03-eval-datasets.md
 ---
 

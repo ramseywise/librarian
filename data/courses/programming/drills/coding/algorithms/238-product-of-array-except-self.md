@@ -1,5 +1,5 @@
 ---
-imported_hash: c35028bd38d28410
+imported_hash: e22eb29e0356c893
 title: LC 238 — Product of Array Except Self
 summary: Given an integer array nums, return an array answer where answer[i] equals the product of every element of nums except nums[i].
 order: 75
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - arrays-hashing
+url: https://leetcode.com/problems/product-of-array-except-self/
 source: learn-ai-engineering/programming/drills/coding/algorithms/238-product-of-array-except-self.md
 ---
 

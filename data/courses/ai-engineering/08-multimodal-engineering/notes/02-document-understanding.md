@@ -1,10 +1,37 @@
 ---
-imported_hash: e9a9a879dd605c6b
+imported_hash: d3f6c0e5e7878d90
 title: 2 — Document Understanding
 summary: 'The invoice assistant now receives whole PDFs: a twelve-page supplier contract, a scanned statement, an invoice with a table that crosses a page break.'
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2205.14100
+- https://arxiv.org/abs/2111.15664
+- https://arxiv.org/abs/2308.13418
+- https://arxiv.org/abs/2309.11419
+- https://arxiv.org/abs/2501.17887
+- https://arxiv.org/abs/2401.00908
+- https://arxiv.org/abs/2403.03163
+- https://arxiv.org/abs/1904.08920
+- https://doi.org/10.1109/icdar.2019.00156
+- https://arxiv.org/abs/2502.17651
+- https://arxiv.org/abs/2604.05081
+- https://arxiv.org/abs/1912.13318
+- https://arxiv.org/abs/2411.03707
+- https://arxiv.org/abs/2506.17374
+- https://www.diva-portal.org/smash/get/diva2:1950437/FULLTEXT01.pdf
+- https://arxiv.org/abs/2006.10211
+- https://arxiv.org/abs/2104.00706
+- https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md
+- https://deep-geometry.github.io/abc-dataset/
+- ../practice/invoice_pipeline.py
+- ../practice/drawing_extraction_lab.py
+- https://arxiv.org/abs/2007.00398
+- https://arxiv.org/abs/2203.10244
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/02-document-understanding.md
 ---
 

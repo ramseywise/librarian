@@ -144,3 +144,7 @@ src/librarian/tools/codemap/repos.local.txt
 *.tfvars.json
 !*.tfvars.example
 crash.log
+
+# Papers pipeline (scripts/papers): extractions are copyrighted-derived; caches are local
+scripts/papers/extractions/
+scripts/papers/.textcache/

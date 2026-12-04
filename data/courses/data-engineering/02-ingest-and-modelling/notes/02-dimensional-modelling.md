@@ -1,10 +1,18 @@
 ---
-imported_hash: 276f80fcc074bc63
+imported_hash: 22e12af2e76c6c53
 title: 2 — Dimensional modelling
 summary: Two analysts bring the same metric to the same meeting with two different numbers, and the rest of the hour is spent finding out why.
 order: 3
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kimball and Ross, The Data Warehouse Toolkit, 2nd ed. (Wiley, 2002), ch. 1 to 15
+- https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 3
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/02-ingest-and-modelling/notes/02-dimensional-modelling.md
 ---
 

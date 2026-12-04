@@ -1,10 +1,53 @@
 ---
-imported_hash: d05e08f2e5f834f8
+imported_hash: 5b35a4b1640771f3
 title: 7 — Reward Design and Tool Calling
 summary: A support agent solves a ticket on turn nine.
 order: 14
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 16–17'
+- Bojie Li, "AI Agents in Depth" (2026), ch. 8, https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md
+- 'Koenigstein, "AI Agents: The Definitive Guide" (O''Reilly, 2026)'
+- Albada, "Building Applications with AI Agents" (O'Reilly, 2025)
+- https://arxiv.org/abs/2411.02337
+- https://arxiv.org/abs/2203.07814
+- https://arxiv.org/abs/2305.01210
+- https://arxiv.org/abs/2509.19894
+- https://arxiv.org/abs/2305.20050
+- https://arxiv.org/abs/2604.24881
+- https://arxiv.org/abs/2503.09516
+- https://arxiv.org/abs/2508.07976
+- https://arxiv.org/abs/2607.21653
+- https://arxiv.org/abs/2608.13787
+- https://arxiv.org/abs/2503.14476
+- https://arxiv.org/abs/2505.13417
+- https://arxiv.org/abs/2502.04463
+- https://arxiv.org/abs/2504.00810
+- https://arxiv.org/abs/2602.12662
+- https://arxiv.org/abs/2306.13649
+- https://arxiv.org/abs/2601.20802
+- https://arxiv.org/abs/2511.01758 (RLAC, adversarial critic picks the rubric to verify)
+- https://arxiv.org/abs/2502.19328 (RewardAgent, preference RM plus verification agents)
+- https://arxiv.org/abs/2509.04903 (ACE-RL, checklist rewards for long-form writing)
+- https://arxiv.org/abs/2607.01181 (VARL, verifier-gated discriminator reward from human demos)
+- https://arxiv.org/abs/1606.03476 (GAIL, adversarial imitation learning)
+- https://arxiv.org/abs/2606.26300 (Verification Horizon, Qwen coding-agent reward design)
+- https://arxiv.org/abs/2509.08755 (AgentGym-RL, staged turn caps)
+- https://arxiv.org/abs/2607.04763 (ReOPD, multi-turn on-policy distillation with prefix replay)
+- https://arxiv.org/abs/2505.16282 (ARPO, GRPO with a success replay buffer for GUI agents)
+- https://arxiv.org/abs/2508.14040 (ComputerRL, binary step reward and Entropulse for computer-use agents)
+- https://arxiv.org/abs/2508.20722 (rStar2-Agent, GRPO-RoC and tool-call RL at scale)
+- https://arxiv.org/abs/2508.08221 (Tricks or Traps, ablating GRPO-family techniques)
+- https://arxiv.org/abs/2606.07082 (Geometry of On-Policy Distillation)
+- https://arxiv.org/abs/2608.17528 (Agent Lightning v1.0, retokenization and per-rollout normalization)
+- https://arxiv.org/abs/2510.11701 (Demystifying RL in agentic reasoning, recipe ablations)
+- https://arxiv.org/abs/2608.16798 (ClawGym II, black-box RL inside real harnesses)
+- https://arxiv.org/abs/2609.15066 (Salesforce Koa, production tool-use RL)
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/07-reward-design-and-tool-calling.md
 ---
 

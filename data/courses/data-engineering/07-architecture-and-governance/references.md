@@ -1,10 +1,18 @@
 ---
-imported_hash: fe97906b944846c2
+imported_hash: b16c17c948c38a5b
 title: References
 summary: ★ marks a reading that changed a claim in the notes.
 order: 7
 kind: reading
 section: References
+origin: curated
+sources:
+- https://martinfowler.com/articles/data-mesh-principles.html
+- https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf
+- https://www.cs.cornell.edu/~shmat/shmat_oak08netflix.pdf
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/07-architecture-and-governance/references.md
 ---
 

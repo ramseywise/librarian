@@ -1,5 +1,5 @@
 ---
-imported_hash: 20e8d85f46354102
+imported_hash: 8223f3ec9007a5cf
 title: LC 20 — Valid Parentheses
 summary: 'Given a string s containing only the characters ()[]{}, determine whether it is valid: every opening bracket is closed by the matching type of bracket, and brackets are closed in the correct order.'
 order: 16
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - stack
+url: https://leetcode.com/problems/valid-parentheses/
 source: learn-ai-engineering/programming/drills/coding/algorithms/020-valid-parentheses.md
 ---
 

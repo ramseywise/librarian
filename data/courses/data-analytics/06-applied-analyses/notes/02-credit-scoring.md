@@ -1,10 +1,21 @@
 ---
-imported_hash: 8433e0d3e2d07e59
+imported_hash: 2eb51d2fc81f4805
 title: 'Credit scoring: which applications should a bank approve?'
 summary: A loan is an unusual product, because you find out whether the sale was a good one years after making it.
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- 'Grömping, South German Credit Data: Correcting a Widely Used Data Set, Beuth Hochschule report 04/2019'
+- https://archive.ics.uci.edu/dataset/573/south+german+credit+update (UCI Machine Learning Repository, South German Credit (UPDATE))
+- Basel Committee on Banking Supervision, An Explanatory Note on the Basel II IRB Risk Weight Functions, 2005
+- https://www.bis.org/basel_framework/chapter/CRE/31.htm (Basel Framework, chapters CRE31 and CRE32)
+- Siddiqi, Intelligent Credit Scoring, 2nd ed., Wiley, 2017 (bands via a secondary source)
+- Yurdakul, Statistical Properties of Population Stability Index, Western Michigan University, 2018
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/02-credit-scoring.md
 ---
 

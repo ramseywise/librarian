@@ -1,10 +1,31 @@
 ---
-imported_hash: e4b23ca1de13a711
+imported_hash: 505e08bef6cf13ba
 title: 6 — Debugging and profiling
 summary: 'Google''s SRE book frames troubleshooting as the hypothetico-deductive method: from observations and an understanding of the system, propose causes, then test them, either by comparing state against the theory or by changing the system in a…'
 order: 7
 kind: reading
 section: Notes
+wiki:
+- debugging-method
+- pdb
+- post-mortem-debugging
+- cprofile
+- sampling-profiler
+- flame-graph
+- py-spy
+- faulthandler
+- remote-debugging
+- production-debugging
+origin: synthesis
+sources:
+- Written by Chris Jones, Effective Troubleshooting, Site Reliability Engineering chapter 12 — https://sre.google/sre-book/effective-troubleshooting/
+- 'Python 3.14 docs: pdb, The Python Profilers, faulthandler, Linux perf support — https://docs.python.org/3.14/library/pdb.html'
+- PEP 768, Safe external debugger interface for CPython — https://peps.python.org/pep-0768/
+- Jake VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 1 — chapter PDF in data-analytics/sources/python-data-science-handbook/
+- Brendan Gregg, Flame Graphs — https://www.brendangregg.com/flamegraphs.html
+- py-spy README — https://github.com/benfred/py-spy
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/06-debugging-and-profiling.md
 ---
 

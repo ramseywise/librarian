@@ -1,10 +1,24 @@
 ---
-imported_hash: b8d552f2d0660328
+imported_hash: 57939ded4537538f
 title: 4 — Errors and context managers
 summary: 'Wilson shows how a bare except: pass turns a caller''s mistake into a plausible-looking result (Machine Learning Engineering in Action, ch.'
 order: 15
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-exceptions
+- python-custom-exceptions
+- python-context-managers
+- python-contextlib
+- python-logging
+origin: curated
+sources:
+- Jake VanderPlas, A Whirlwind Tour of Python — https://github.com/jakevdp/WhirlwindTourOfPython (CC0)
+- Python docs, Errors and exceptions — https://docs.python.org/3/tutorial/errors.html
+- Ben Wilson, Machine Learning Engineering in Action (Manning, 2022), ch. 10 — chapter PDF in data-engineering/sources/ml-engineering-in-action/
+- 'Robert C. Martin, Clean Code (Prentice Hall, 2008), chapter 7 (error handling, by Michael Feathers: context in exceptions, wrapping a third-party API, special cases instead of null) — chapter PDF in programming/sources/martin-clean-code/'
+- Python docs, contextlib — https://docs.python.org/3/library/contextlib.html
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/04-errors-and-context-managers.md
 ---
 

@@ -1,10 +1,30 @@
 ---
-imported_hash: 7016a7ec1693184a
+imported_hash: 4ec52538e4826996
 title: 7 — RAG in production
 summary: On a Tuesday, Tallybook's support bot tells a customer about the manual refund override, a procedure in an internal runbook that says never to share it.
 order: 13
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2403.14403
+- https://arxiv.org/abs/2312.02724
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 5, "RAG Systems in Production" + ungraded lab "Tracing a RAG system" + Assignment 5 "Improving a RAG System")
+- https://docs.arize.com/phoenix (Arize Phoenix, used by the labs)
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4
+- Phoenix & Taylor, *Prompt Engineering for Generative AI* (O'Reilly, 2024), ch. 5
+- https://arxiv.org/abs/2311.09476
+- https://arxiv.org/abs/2404.13781
+- https://arxiv.org/abs/2408.01262
+- https://arxiv.org/abs/2407.21712
+- https://arxiv.org/abs/2412.02830
+- https://arxiv.org/abs/2604.15771
+- https://arxiv.org/abs/2604.26649
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/07-rag-in-production.md
 ---
 

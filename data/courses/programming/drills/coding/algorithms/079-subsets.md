@@ -1,5 +1,5 @@
 ---
-imported_hash: f8ad3c571a798e4b
+imported_hash: 2cf0d547353cb0fb
 title: LC 79 — Subsets
 summary: Given an integer array nums of unique elements, return all possible subsets (the power set).
 order: 39
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - backtracking
+url: https://leetcode.com/problems/subsets/
 source: learn-ai-engineering/programming/drills/coding/algorithms/079-subsets.md
 ---
 

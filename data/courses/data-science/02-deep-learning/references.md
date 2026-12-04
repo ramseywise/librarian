@@ -1,10 +1,15 @@
 ---
-imported_hash: b81c75a56665bbcb
+imported_hash: 64e03a6f0b509488
 title: References
 summary: ★ = changed a claim in the notes. ⚑ = preprint only.
-order: 12
+order: 13
 kind: reading
 section: References
+origin: curated
+sources:
+- ../sources/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/02-deep-learning/references.md
 ---
 
@@ -19,7 +24,7 @@ source: learn-ai-engineering/data-science/02-deep-learning/references.md
 | Ng, [*Machine Learning Yearning*](https://home-wordpress.deeplearning.ai/wp-content/uploads/2022/03/andrew-ng-machine-learning-yearning.pdf) (draft, 2018) | Error analysis as a count on a sample, the mislabelled column, and the Eyeball and Blackbox dev sets. Chapters 13 to 19 read, not the whole book | Link only | ch. 14 to 18 → 03 |
 | ★ Buduma and Locascio, *Fundamentals of Deep Learning* (O'Reilly, 2017, first edition; the chapter PDFs print no title page, so authors and edition come from the whole-book PDF) | Parallel text in TensorFlow for the whole pillar. Folded in as: ch. 1 → [01](notes/01-neural-networks-fundamentals.md); ch. 2 → [01](notes/01-neural-networks-fundamentals.md); ch. 2 → [02](notes/02-optimisation-and-regularisation.md); ch. 3 → [01](notes/01-neural-networks-fundamentals.md); ch. 4 → [02](notes/02-optimisation-and-regularisation.md); ch. 5 → [04](notes/04-convolutional-networks.md); ch. 6 → [05](notes/05-sequence-models.md); ch. 7 → [05](notes/05-sequence-models.md); ch. 7 → [06](notes/06-neural-text-models.md); ch. 8 → [05](notes/05-sequence-models.md). Ch. 9 (deep RL: policy gradients, DQN, A3C) read, not folded in here: the pillar has no RL note, and the chapter is folded into [generative-ai/05-RL/notes/01b](../../generative-ai/05-rl/notes/01b-algorithm-families-td-and-dqn.md). Dated: TF 0.x/1.x graph code with bugs in several listings (ch. 3 to 9), Python 2, methods stop at 2016, single runs without seeds. Cited as `(*Fundamentals of Deep Learning*, ch. N)` | [Whole book](../sources/buduma-fundamentals-of-deep-learning.pdf); [chapters](../sources/fundamentals-of-deep-learning/) | 01, 02, 04, 05, 06 |
 | Raschka, *Build a Large Language Model (From Scratch)* (Manning, 2024), appendix A | A compact PyTorch introduction, including the training loop and DDP | [PDF](../../generative-ai/01-llm-fundamentals/sources/build-a-large-language-model-from-scratch/appendix-a-intro-to-pytorch.pdf) | 01 |
-| Sarkar, *Text Analytics with Python*, 2nd ed. (Apress, 2019), ch. 10 | Transfer learning with sentence encoders on IMDb, and the figure in the chapter. The [PDF in `sources/`](../sources/sarkar-text-analytics-with-python-2e.pdf) is the seven-chapter 1st edition and doesn't have this chapter | [Companion notebooks](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/03-nlp/practice/text-analytics-with-python), `Ch10a` | 06 |
+| Sarkar, *Text Analytics with Python*, 2nd ed. (Apress, 2019), ch. 10 | Transfer learning with sentence encoders on IMDb, and the figure in the chapter. The [PDF in `sources/`](../sources/sarkar-text-analytics-with-python-2e.pdf) is the seven-chapter 1st edition and doesn't have this chapter | Companion notebooks, `Ch10a` | 06 |
 | ★ Akkus et al., [*Multimodal Deep Learning*](https://arxiv.org/abs/2301.04856) (LMU student seminar book, 2023, preprint), ch. 2 | Its self-supervised vision section quotes SimCLR numbers that mix two tests (85.8 / 92.6 are top-5 at 1% / 10% of labels, not top-1 / top-5); checked against the SimCLR paper. Folded in as: ch. 2 §2.2.6.4 → [04b](notes/04b-vision-in-practice.md). Notes cite it as `(*Multimodal Deep Learning*, ch. 2)` | [PDF](../../ai-engineering/08-multimodal-engineering/sources/multimodal-deep-learning/ch02-introducing-modalities.pdf) | 04b |
 | Raieli and Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 1 | The same arc from one-hot to RNN, LSTM, GRU and CNN classifiers | [PDF](../sources/building-ai-agents-llms-rag-kgs/ch01-analyzing-text-data-deep-learning.pdf) | 06 |
 | Efron and Hastie, *Computer Age Statistical Inference* (Cambridge University Press, 2016), ch. 18 | MNIST three-hidden-layer network (0.93% test error against 2.8% for a random forest and 7.2% for a generalised linear model), the CIFAR-100 network (35%), backpropagation as error terms, dropout as generalised ridge. Folded in as: ch. 18 → [01](notes/01-neural-networks-fundamentals.md) (error-term view of backprop, autoencoder as nonlinear PCA, MNIST run, Fig. 18.4); ch. 18 → [02b](notes/02b-what-the-training-papers-measured.md#dropout-as-ridge-regression) (dropout and input noise as ridge, rates rising with depth); ch. 18 → [04](notes/04-convolutional-networks.md) (CIFAR-100 35%). Verdict: sharpens. Single runs, no repeats. Notes cite it as `(*Computer Age*, ch. 18)` | [Chapter](../../data-analytics/sources/computer-age-statistical-inference/ch18-neural-networks-deep-learning.pdf) | 01, 02, 04 |
@@ -92,26 +97,26 @@ source: learn-ai-engineering/data-science/02-deep-learning/references.md
 | Devlin et al., [*BERT*](https://arxiv.org/abs/1810.04805) (NAACL 2019) | Most of the pipelines' encoders | Link only | 06 |
 | Sanh et al., [*DistilBERT*](https://arxiv.org/abs/1910.01108) (2019) ⚑ | A smaller distilled encoder | Link only | 06 |
 | ★ Vaswani et al., [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762) (NeurIPS 2017) | The block, position functions, Table 1 complexity. Read in full | Link only | 05b, 06 |
-| ★ Dosovitskiy et al., [*An Image is Worth 16x16 Words*](https://arxiv.org/abs/2010.11929) (ICLR 2021) | What a CNN assumes and an encoder doesn't; pre-training size, Table 5. Text read in full, figures not viewed. §4.3's data-size crossover, and Eq. 1 to 4 built in [`practice/vit_from_paper.py`](practice/vit_from_paper.py) | Link only | 05b, 04b |
-| Touvron et al., [*Training Data-Efficient Image Transformers*](https://arxiv.org/abs/2012.12877) (ICML 2021) | The recipe changes the data requirement: 77.9 → 83.1 at 384 on ImageNet alone, and removing Mixup and CutMix costs 6 points at 224 (81.8 → 75.8, Table 8). 85.2% with distillation at 1,000 epochs, ImageNet only; a convnet teacher beat a transformer teacher (83.1 vs 81.9). Read in full | [PDF](../sources/touvron-2020-training-data-efficient-image-transformers.pdf) | 05b |
+| ★ Dosovitskiy et al., [*An Image is Worth 16x16 Words*](https://arxiv.org/abs/2010.11929) (ICLR 2021) | What a CNN assumes and an encoder doesn't; pre-training size, Table 5. Text read in full, figures not viewed. §4.3's data-size crossover, and Eq. 1 to 4 built in [`practice/vit_from_paper.py`](practice/vit_from_paper.py) | Link only | 05b, 05c, 04b |
+| Touvron et al., [*Training Data-Efficient Image Transformers*](https://arxiv.org/abs/2012.12877) (ICML 2021) | The recipe changes the data requirement: 77.9 → 83.1 at 384 on ImageNet alone, and removing Mixup and CutMix costs 6 points at 224 (81.8 → 75.8, Table 8). 85.2% with distillation at 1,000 epochs, ImageNet only; a convnet teacher beat a transformer teacher (83.1 vs 81.9). Read in full | [PDF](../sources/touvron-2020-training-data-efficient-image-transformers.pdf) | 05c |
 | ★ Xiong et al., [*On Layer Normalization in the Transformer Architecture*](https://arxiv.org/abs/2002.04745) (ICML 2020) | Pre-norm, post-norm and warm-up. Read in full, proofs for their statements | Link only | 05b |
-| ★ Zeng et al., [*Are Transformers Effective for Time Series Forecasting?*](https://arxiv.org/abs/2205.13504) (AAAI 2023) | Linear models beat earlier forecasting Transformers. arXiv version, text read in full | Link only | 05b |
-| Nie et al., [*A Time Series is Worth 64 Words*](https://arxiv.org/abs/2211.14730) (ICLR 2023) | PatchTST: patches and channel independence. Text read in full | Link only | 05b |
-| Gorishniy et al., [*Revisiting Deep Learning Models for Tabular Data*](https://arxiv.org/abs/2106.11959) (NeurIPS 2021) | FT-Transformer: one token per feature, and its cost. Read in full | Link only | 05b |
-| Grinsztajn et al., [*Why do tree-based models still outperform deep learning on typical tabular data?*](https://arxiv.org/abs/2207.08815) (NeurIPS 2022) | Trees at around 10K samples, FT-Transformer as best case. arXiv v1, text read in full | Link only | 05b |
+| ★ Zeng et al., [*Are Transformers Effective for Time Series Forecasting?*](https://arxiv.org/abs/2205.13504) (AAAI 2023) | Linear models beat earlier forecasting Transformers. arXiv version, text read in full | Link only | 05c |
+| Nie et al., [*A Time Series is Worth 64 Words*](https://arxiv.org/abs/2211.14730) (ICLR 2023) | PatchTST: patches and channel independence. Text read in full | Link only | 05b, 05c |
+| Gorishniy et al., [*Revisiting Deep Learning Models for Tabular Data*](https://arxiv.org/abs/2106.11959) (NeurIPS 2021) | FT-Transformer: one token per feature, and its cost. Read in full | Link only | 05b, 05c |
+| Grinsztajn et al., [*Why do tree-based models still outperform deep learning on typical tabular data?*](https://arxiv.org/abs/2207.08815) (NeurIPS 2022) | Trees at around 10K samples, FT-Transformer as best case. arXiv v1, text read in full | Link only | 05c |
 
 ## AI Papers of the Week
 
 | Paper | Why read it | Local | Maps to |
 |---|---|---|---|
-| Ostroukhov et al., [*PRAGMA: Revolut Foundation Model*](https://arxiv.org/abs/2604.08649) (Aug 2026) ⚑ | A masked-modelling encoder over banking events: key, value and time tokens, 26M users, 207B tokens. LoRA beat a frozen probe on six tasks and scratch at 100M; credit PR-AUC +130.2% over the task baseline at 1B, AML 47.1% below. Relative numbers only, baselines unnamed. arXiv v2, read in full | [PDF](../sources/ostroukhov-2026-pragma.pdf) | [05b](notes/05b-transformer-encoders.md#a-token-is-a-design-choice) |
+| Ostroukhov et al., [*PRAGMA: Revolut Foundation Model*](https://arxiv.org/abs/2604.08649) (Aug 2026) ⚑ | A masked-modelling encoder over banking events: key, value and time tokens, 26M users, 207B tokens. LoRA beat a frozen probe on six tasks and scratch at 100M; credit PR-AUC +130.2% over the task baseline at 1B, AML 47.1% below. Relative numbers only, baselines unnamed. arXiv v2, read in full | [PDF](../sources/ostroukhov-2026-pragma.pdf) | [05b](notes/05b-transformer-encoders.md#a-token-is-a-design-choice), [05c](notes/05c-what-the-encoder-papers-measured.md) |
 | Simonyan and Zisserman, [*Very Deep Convolutional Networks for Large-Scale Image Recognition*](https://arxiv.org/abs/1409.1556) (ICLR 2015) | Depth with 3×3 filters only: top-1 val error 29.6% at 11 layers to 25.5% at 19, then flat. 7.3% top-5 test with 7 nets (second place); 6.8% with two nets after the deadline. Single runs. Read in full | [PDF](../sources/simonyan-2014-very-deep-convolutional-networks-large.pdf) | [04](notes/04-convolutional-networks.md#residual-networks) |
 
 ## Courses and videos
 
 | Course | Platform, cost | Supports | Which parts |
 |---|---|---|---|
-| [Ng, Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning) | Coursera; paid certificate, audit options vary | 01 to 05 | One course per note: 1 → 01, 2 → 02, 3 → 03, 4 → 04, 5 → 05. Your assignments are in [`practice/ng-deep-learning/`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/02-deep-learning/practice/ng-deep-learning) |
+| [Ng, Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning) | Coursera; paid certificate, audit options vary | 01 to 05 | One course per note: 1 → 01, 2 → 02, 3 → 03, 4 → 04, 5 → 05. Your assignments are in `practice/ng-deep-learning/` |
 | [DeepLearning.AI, Neural Networks and Deep Learning](https://www.youtube.com/playlist?list=PLkDaE6sCZn6Ec-XTbcX1uRg2_u4xOEky0) | YouTube, free | 01 | The first course's lectures |
 | [Stanford CS231n](https://cs231n.stanford.edu/) | Free course site | 02, 04 | Notes on optimisation, CNN architectures and detection |
 | [Stanford CS224N, Winter 2021](https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ) | YouTube, free | 05, 06 | Word vectors, RNNs, LSTMs, seq2seq and attention lectures |

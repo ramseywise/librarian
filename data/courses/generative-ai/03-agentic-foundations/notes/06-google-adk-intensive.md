@@ -1,10 +1,24 @@
 ---
-imported_hash: bb35f171427fd4d3
+imported_hash: 02ff55d5da32660f
 title: '6 — Google ADK intensive: context, harness, protocols and skills'
 summary: The restock agent now has tools, memory, a reviewer and a framework.
 order: 15
 kind: reading
 section: Notes
+wiki:
+- skill-md-pattern
+origin: curated
+sources:
+- https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google
+- https://www.kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding
+- https://www.kaggle.com/whitepaper-agent-tools-and-interoperability
+- https://www.kaggle.com/whitepaper-agent-skills
+- Liu et al. 2024, APIGen — https://arxiv.org/abs/2406.18518
+- Du et al. 2024, AnyTool — https://arxiv.org/abs/2402.04253
+- Zhang et al. 2025, Nemotron-Research-Tool-N1 — https://arxiv.org/abs/2505.00024
+- Fang et al. 2025, AgentScaler — https://arxiv.org/abs/2509.13311
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/06-google-adk-intensive.md
 ---
 

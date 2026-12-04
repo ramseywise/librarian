@@ -1,10 +1,22 @@
 ---
-imported_hash: 337b97f68b67fc5d
+imported_hash: 1132642406d9cbc1
 title: 1 — The data model and idioms
 summary: b = a a ───┐ ├──► [1, 2, 3] one object, two names b ───┘
 order: 12
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-data-model
+- python-dunder-methods
+- python-mutability
+- python-idioms
+- python-unpacking
+origin: curated
+sources:
+- Jake VanderPlas, A Whirlwind Tour of Python — https://github.com/jakevdp/WhirlwindTourOfPython (CC0)
+- Ben Wilson, Machine Learning Engineering in Action (Manning, 2022), ch. 10 — chapter PDF in data-engineering/sources/ml-engineering-in-action/
+- Python docs, Data model — https://docs.python.org/3/reference/datamodel.html
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/01-data-model-and-idioms.md
 ---
 

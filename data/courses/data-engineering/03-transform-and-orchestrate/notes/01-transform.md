@@ -1,10 +1,19 @@
 ---
-imported_hash: 5833ac6dfffa3ff9
+imported_hash: d27540e466a01cbf
 title: 1 — Transform
 summary: Ingest hands you tables in which every column is a string, the names belong to the source system, and a retried load has written some rows twice.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/04-analytics-engineering
+- https://docs.getdbt.com/docs/build/materializations
+- https://docs.getdbt.com/docs/build/data-tests
+- https://docs.getdbt.com/docs/deploy/source-freshness
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/03-transform-and-orchestrate/notes/01-transform.md
 ---
 

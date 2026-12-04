@@ -1,5 +1,5 @@
 ---
-imported_hash: b7dc17446fb5095e
+imported_hash: 22e8ed991d366eb0
 title: LC 235 — Lowest Common Ancestor of a Binary Search Tree
 summary: 'Given the root of a binary search tree and two nodes p and q present in it, return their lowest common ancestor: the deepest node that has both p and q as descendants (a node may be a descendant of itself).'
 order: 73
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - trees
+url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
 source: learn-ai-engineering/programming/drills/coding/algorithms/235-lowest-common-ancestor-of-a-binary-search-tree.md
 ---
 

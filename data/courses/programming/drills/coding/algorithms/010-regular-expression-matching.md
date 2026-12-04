@@ -1,5 +1,5 @@
 ---
-imported_hash: ff8d8cc402570eaa
+imported_hash: 7a3f5956556240a6
 title: LC 10 — Regular Expression Matching
 summary: Given an input string s and a pattern p, return whether p matches the entire string s.
 order: 11
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/regular-expression-matching/
 source: learn-ai-engineering/programming/drills/coding/algorithms/010-regular-expression-matching.md
 ---
 

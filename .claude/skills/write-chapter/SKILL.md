@@ -8,11 +8,9 @@ sentence. Read `.claude/skills/pillar/references/pillar-layout.md` ("notes/" and
 `.claude/skills/pillar/references/audience-profiles.md`. Reading sources into a note that already exists is `/chapter`
 or `/papers`, not this skill.
 
-Checks run here over `data/courses/` (`make chapter-check`, `make link-check`, `librarian courses check curriculum`);
-the ledger, PDFs and `scripts/papers/` stay in `../learn-ai-engineering`, but lessons are authored in
-`../learn-ai-engineering` and mirrored into `data/courses/`: edit the sibling's note, then run
-`uv run librarian courses import --subject <course>` here. A file edited here is never overwritten (the import
-reports it as `kept_local_edit`), but it also stops following the sibling.
+Lessons are authored in place under `data/courses/` (paths below are relative to it), and the checks run here
+(`make chapter-check`, `make link-check`, `librarian courses check curriculum`). The ledger and `scripts/papers/`
+are in this repo; PDFs are in the library at `PAPERS_PDF_DIR` (`potw.py where <key>` prints a reading's full path).
 
 ## Step 1 — Place it
 
@@ -37,7 +35,7 @@ agents at a time:
 - `web-researcher`, one per open question, for what the local sources do not settle.
 
 **Everything cited must be read.** A source you know of but no agent has read is not a citation. Add it to the report
-as a candidate instead. Add new readings to the ledger with `../learn-ai-engineering/scripts/papers/discover.py curated` (run it in that repo) rather than citing them
+as a candidate instead. Add new readings to the ledger with `python3 scripts/papers/discover.py curated` rather than citing them
 unread. If evidence on a concept is thin, say so in the chapter and in the report, and set `confidence` to match.
 
 ## Step 3 — Draft
@@ -66,7 +64,7 @@ uv run librarian courses check curriculum issues --pillar <pillar>
 make link-check
 ```
 
-Then mark any ledger readings you folded in, with `potw.py mark integrated` (in `../learn-ai-engineering`), if their rows map to this chapter.
+Then mark any ledger readings you folded in, with `python3 scripts/papers/potw.py mark integrated`, if their rows map to this chapter.
 
 ## Step 6 — Report and stage
 

@@ -1,10 +1,57 @@
 ---
-imported_hash: 5eac221678a250f0
+imported_hash: a8650f8efea4449c
 title: 1 — Tokens and embeddings
 summary: 'A support ticket arrives: Refund order #A1B2, please.'
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2005.14165
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1–5
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 2
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- https://arxiv.org/abs/2303.12712
+- https://arxiv.org/abs/1508.07909
+- https://arxiv.org/abs/1609.08144
+- https://arxiv.org/abs/1808.06226
+- https://arxiv.org/abs/2405.07883
+- https://arxiv.org/abs/2506.14761
+- https://arxiv.org/abs/1808.04444
+- https://arxiv.org/abs/2305.07185
+- https://arxiv.org/abs/2401.13660
+- https://arxiv.org/abs/2507.07955
+- https://arxiv.org/abs/2609.12303
+- https://arxiv.org/abs/2404.03626
+- https://www.jmlr.org/papers/v3/bengio03a.html
+- https://openalex.org/W2140679639
+- https://arxiv.org/abs/1408.5882
+- https://arxiv.org/abs/1310.4546
+- https://arxiv.org/abs/1802.05365
+- https://arxiv.org/abs/1705.00108
+- https://arxiv.org/abs/2307.03381
+- https://arxiv.org/abs/2309.10668
+- https://arxiv.org/abs/2307.04721
+- https://arxiv.org/abs/1511.08228
+- https://doi.org/10.18653/v1/2020.emnlp-demos.6
+- https://doi.org/10.18653/v1/2022.bigscience-1.9
+- https://arxiv.org/abs/2211.05100
+- https://arxiv.org/abs/2404.04925
+- https://arxiv.org/abs/2307.10169
+- https://arxiv.org/abs/2402.06196
+- https://arxiv.org/abs/2303.17564
+- https://aclanthology.org/D14-1162/
+- https://openalex.org/W2131462252
+- https://openalex.org/W2147880316
+- https://aclanthology.org/W03-0419/
+- https://arxiv.org/abs/1103.0398
+- https://arxiv.org/abs/1509.01626
+- https://arxiv.org/abs/1809.10853
+- https://arxiv.org/abs/1708.00107
+- https://arxiv.org/abs/1506.06726
+- https://arxiv.org/abs/2107.14795
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/01-tokens-and-embeddings.md
 ---
 

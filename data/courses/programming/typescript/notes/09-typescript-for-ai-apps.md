@@ -1,10 +1,23 @@
 ---
-imported_hash: 279e137ac19bd76e
+imported_hash: 77a20e467bd0864f
 title: 9 — TypeScript for AI Apps
 summary: 'const client = new Anthropic(); // reads ANTHROPIC_API_KEY const message = await client.messages.create({ model: ''claude-opus-5-5'', max_tokens: 16000, thinking: { type: ''adaptive'' }, // the model decides how much to think messages: [{ role:…'
 order: 10
 kind: reading
 section: Notes
+wiki:
+- anthropic-sdk
+- llm-streaming
+- tool-use
+- structured-output
+- content-blocks
+- stop-reasons
+- refusal-fallback
+origin: curated
+sources:
+- Anthropic TypeScript SDK — https://github.com/anthropics/anthropic-sdk-typescript (MIT)
+- 'Claude API docs: Messages, Streaming, Tool use, Structured outputs — https://platform.claude.com/docs'
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/typescript/notes/09-typescript-for-ai-apps.md
 ---
 

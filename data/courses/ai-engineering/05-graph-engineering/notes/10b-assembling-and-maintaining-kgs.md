@@ -1,10 +1,18 @@
 ---
-imported_hash: 6abbbf152f1e81b6
+imported_hash: 9839283e58ac94e9
 title: 10b — Assembling and Maintaining KGs
 summary: Resolved mentions still aren't a graph. A load without a constraint duplicates nodes, a value stored on the wrong element breaks every later query, and a graph left alone goes stale and keeps facts you may be legally required to remove.
 order: 13
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 4, ch. 6 and appendix C
+- 'Knowledge Graphs for RAG (DeepLearning.AI × Neo4j, 2024), L3–L7: https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/'
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 7
+- https://arxiv.org/abs/2609.15779
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/10b-assembling-and-maintaining-kgs.md
 ---
 

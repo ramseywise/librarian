@@ -1,10 +1,17 @@
 ---
-imported_hash: a9666becddaa1771
+imported_hash: d124941b9859ddbb
 title: '3 — The Platform: OS, Containers, Kubernetes, Storage, Networking'
 summary: Kernel tuning that gains 20% is wasted on a host where NCCL has quietly fallen back to TCP or where a rank allocates across NUMA nodes.
 order: 4
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 3–5
+- https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html
+- https://github.com/ai-dynamo/nixl
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/03-the-platform.md
 ---
 

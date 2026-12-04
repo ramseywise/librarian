@@ -1,10 +1,39 @@
 ---
-imported_hash: 2623329ed78c021b
+imported_hash: 553f8dd56045e669
 title: 1 — The RAG pipeline
 summary: A support assistant for an invoicing product gets the question "can I get my money back?" The refund page exists, but the retriever returns an archived version with the old 14-day window, and the model repeats it with full confidence.
 order: 2
 kind: reading
 section: Notes
+wiki:
+- rag-architecture-selection
+origin: curated
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 19
+- https://arxiv.org/abs/2009.02252
+- https://arxiv.org/abs/1803.05355
+- https://arxiv.org/abs/2404.19543
+- https://arxiv.org/abs/2510.18234
+- https://arxiv.org/abs/2212.10496
+- https://arxiv.org/abs/2312.10997
+- https://arxiv.org/abs/2402.19473
+- https://arxiv.org/abs/2409.14924
+- https://pub.towardsai.net/9-rag-architectures-that-save-you-months-of-dev-work-0e219eb637cb
+- https://martinfowler.com/articles/reliable-llm-bayer.html
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md
+- https://arxiv.org/abs/2310.11511
+- https://arxiv.org/abs/2305.06983
+- https://arxiv.org/abs/1811.01241
+- https://doi.org/10.18653/v1/2023.acl-tutorials.6
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 6
+- Arsanjani & Bustos, *Agentic Architectural Patterns for Building Multi-Agent Systems* (Packt, 2026), ch. 9
+- Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4, ch. 9
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2, ch. 3
+- Rothman, *Context Engineering for Multi-Agent Systems* (Packt, 2025), ch. 3
+- Lakshmanan & Hapke, *Generative AI Design Patterns* (O'Reilly, 2025), ch. 3, ch. 4
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/01-rag-pipeline.md
 ---
 

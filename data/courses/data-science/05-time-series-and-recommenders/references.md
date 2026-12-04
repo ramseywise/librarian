@@ -1,10 +1,15 @@
 ---
-imported_hash: 43e30c9c43adfcf8
+imported_hash: 242bc544ae01185f
 title: References
 summary: ★ = changed a claim in the notes. ⚑ = preprint only.
 order: 9
 kind: reading
 section: References
+origin: curated
+sources:
+- ../sources/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/references.md
 ---
 

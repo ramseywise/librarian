@@ -1,5 +1,5 @@
 ---
-imported_hash: 39fbb01a38315cd8
+imported_hash: a19681bad6233803
 title: Key-value store
 summary: 'Build an in-memory key-value store. Level 1: SET, GET, DELETE.'
 order: 235
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - implementation
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/implementation/key-value-store.md
 ---
 

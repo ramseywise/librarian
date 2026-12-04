@@ -1,10 +1,32 @@
 ---
-imported_hash: 468b8d11f1cbdca6
+imported_hash: 8fa259a37db5c191
 title: 1 — Agent fundamentals
 summary: An inventory manager checks three products every Monday and decides what to reorder.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Bojie Li, AI Agents in Depth (2026), ch. 1 — https://github.com/bojieli/ai-agent-book
+- https://www.anthropic.com/engineering/building-effective-agents
+- https://www.anthropic.com/research/next-generation-constitutional-classifiers
+- 'Nicole Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 1, 4'
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 1, 2
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 11
+- Valliappa Lakshmanan & Hannes Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 1
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
+- Chip Huyen, AI Engineering (O'Reilly, 2025), ch. 6
+- https://arxiv.org/abs/2506.02153
+- https://pub.sakana.ai/ai-scientist-v2/paper/paper.pdf
+- https://www.microsoft.com/en-us/research/uploads/prod/2024/12/HCAI_Agents.pdf
+- https://arxiv.org/abs/2207.05608 (Inner Monologue)
+- Yang et al. 2023, Foundation Models for Decision Making — https://arxiv.org/abs/2303.04129
+- Chu et al. 2026, Agentic World Modeling — https://arxiv.org/abs/2604.22748
+- Kambhampati 2024, Can LLMs Reason and Plan? — https://arxiv.org/abs/2403.04121
+- Jin et al. 2024, From LLMs to LLM-based Agents for Software Engineering — https://arxiv.org/abs/2408.02479
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 2, 3, 4
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/01-agent-fundamentals.md
 ---
 

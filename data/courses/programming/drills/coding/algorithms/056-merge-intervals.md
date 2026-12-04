@@ -1,5 +1,5 @@
 ---
-imported_hash: 6e165cefa2ee09ae
+imported_hash: 3759147f07f05dcd
 title: LC 56 — Merge Intervals
 summary: Given an array of intervals where intervals[i] = [start, end], merge all overlapping intervals and return the resulting non-overlapping intervals covering the same ranges.
 order: 33
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - greedy-intervals
+url: https://leetcode.com/problems/merge-intervals/
 source: learn-ai-engineering/programming/drills/coding/algorithms/056-merge-intervals.md
 ---
 

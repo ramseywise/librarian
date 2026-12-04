@@ -1,10 +1,23 @@
 ---
-imported_hash: debb6d7aa065aa75
+imported_hash: 22bb3df708d682a1
 title: 5 — Type hints and dataclasses
 summary: 'def top(scores: Mapping[str, float], n: int = 3) -> list[tuple[str, float]]: ...'
 order: 16
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-type-hints
+- python-dataclasses
+- python-protocols
+- python-generics
+- pydantic
+origin: curated
+sources:
+- Ben Wilson, Machine Learning Engineering in Action (Manning, 2022), ch. 10 — chapter PDF in data-engineering/sources/ml-engineering-in-action/
+- Python docs, typing — https://docs.python.org/3/library/typing.html
+- Python docs, dataclasses — https://docs.python.org/3/library/dataclasses.html
+- Pydantic docs — https://docs.pydantic.dev/
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/05-types-and-dataclasses.md
 ---
 

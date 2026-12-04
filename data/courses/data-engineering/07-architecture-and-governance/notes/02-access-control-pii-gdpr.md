@@ -1,10 +1,25 @@
 ---
-imported_hash: f25afacf46470c7a
+imported_hash: 3cb76334f07d8e74
 title: Access control, PII and GDPR for engineers
 summary: A rider writes in and asks to be deleted.
 order: 4
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- https://gdpr-info.eu/
+- https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf
+- https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_en
+- https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+- https://csrc.nist.gov/pubs/sp/800/122/final
+- https://www.cs.cornell.edu/~shmat/shmat_oak08netflix.pdf
+- https://docs.delta.io/latest/delta-utility.html
+- https://duckdb.org/docs/stable/operations_manual/securing_duckdb/overview
+- https://dataintensive.net/
+- https://arxiv.org/abs/2011.09926
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/07-architecture-and-governance/notes/02-access-control-pii-gdpr.md
 ---
 

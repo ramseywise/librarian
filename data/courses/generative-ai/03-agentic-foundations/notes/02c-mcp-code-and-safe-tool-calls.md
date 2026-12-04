@@ -1,10 +1,36 @@
 ---
-imported_hash: 62ac6dd4be8562b3
+imported_hash: 1d6a6e56ccb1be8e
 title: 2c — MCP, code execution and safe tool calls
 summary: The Model Context Protocol moves the tool list out of the client process.
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- 'Lakshmanan & Hapke, Generative AI Design Patterns (O''Reilly 2025), ch 7: P21 Tool Calling, P22 Code Execution'
+- DeepLearning.AI, AI Agentic Design Patterns with AutoGen, L4 tool use and L5 coding — https://github.com/ksm26/AI-Agentic-Design-Patterns-with-AutoGen
+- 'adv-11/AgenticAIFrameworks: AutoGen/react_prompting.py, AutoGen/tool_use_calculator.py, MCP/server.py, MCP/chatbot.py — https://github.com/adv-11/AgenticAIFrameworks'
+- Patil et al. 2023, Gorilla — https://arxiv.org/abs/2305.15334
+- Qin et al. 2023, ToolLLM — https://arxiv.org/abs/2307.16789
+- Beurer-Kellner et al. 2025, Design Patterns for Securing LLM Agents against Prompt Injections — https://arxiv.org/abs/2506.08837
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 6
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
+- 'Nicole Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 1'
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 2
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 11
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 2
+- Sprague et al. 2024, To CoT or not to CoT? — https://arxiv.org/abs/2409.12183
+- Mirzadeh et al. 2024, GSM-Symbolic — https://arxiv.org/abs/2410.05229
+- Hao et al. 2024, Training Large Language Models to Reason in a Continuous Latent Space (Coconut) — https://arxiv.org/abs/2412.06769
+- https://arxiv.org/abs/2112.15594
+- https://arxiv.org/abs/2304.09842
+- https://arxiv.org/abs/2410.03439
+- https://arxiv.org/abs/2505.10543
+- https://arxiv.org/abs/2602.20502
+- https://arxiv.org/abs/2610.18861
+- https://arxiv.org/abs/2209.07753
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/02c-mcp-code-and-safe-tool-calls.md
 ---
 

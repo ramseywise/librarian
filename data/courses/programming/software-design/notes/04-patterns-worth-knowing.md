@@ -1,10 +1,32 @@
 ---
-imported_hash: 2ded09261d265b3d
+imported_hash: b82074c3d54aec51
 title: 4 — Patterns worth knowing
 summary: Scored = tuple[str, float] Reranker = Callable[[str, list[Scored]], list[Scored]]
 order: 5
 kind: reading
 section: Notes
+wiki:
+- design-patterns
+- strategy-pattern
+- adapter-pattern
+- decorator-pattern
+- factory-pattern
+- gateway-pattern
+- repository-pattern
+- observer-pattern
+- pipeline-pattern
+- state-machine
+- template-method
+- singleton-pattern
+origin: synthesis
+sources:
+- 'Brandon Rhodes, Python Design Patterns: index, Composition Over Inheritance, Decorator, Abstract Factory, Singleton, Global Object — https://python-patterns.guide/'
+- Peter Norvig, Design Patterns in Dynamic Programming (1996 slides) — https://norvig.com/design-patterns/design-patterns.pdf
+- Martin Fowler, Gateway (2021) — https://martinfowler.com/articles/gateway-pattern.html
+- 'Robert C. Martin, Clean Code (Prentice Hall, 2008), chapter 8 (boundaries, by James Grenning: wrapping a boundary type, the interface you wish you had) — chapter PDFs in programming/sources/martin-clean-code/'
+- Edward Hieatt and Rob Mee, Repository, in Fowler's PoEAA catalogue — https://martinfowler.com/eaaCatalog/repository.html
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/04-patterns-worth-knowing.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 5ae2d8d887e06687
+imported_hash: 5bb780b8406acb1b
 title: LC 138 — Copy List with Random Pointer
 summary: Given a linked list where each node has a next pointer and a random pointer that may point to any node in the list or be null, return a deep copy.
 order: 57
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - linked-list
+url: https://leetcode.com/problems/copy-list-with-random-pointer/
 source: learn-ai-engineering/programming/drills/coding/algorithms/138-copy-list-with-random-pointer.md
 ---
 

@@ -1,10 +1,32 @@
 ---
-imported_hash: 1e59cc7c73b348c1
+imported_hash: 0a73d7fb233c88ac
 title: 5b — Query parsing, conversational retrieval and reranking
 summary: A Tallybook customer asks "how long will it take?" two turns into a chat.
 order: 10
 kind: reading
 section: Notes
+wiki:
+- rag-reranking
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 3, 9, 15, 7, 21
+- https://arxiv.org/abs/2303.07678
+- https://arxiv.org/abs/2407.02485
+- https://arxiv.org/abs/2306.17563
+- https://arxiv.org/abs/1910.14424
+- https://arxiv.org/abs/2212.10496
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 3 part 2, ungraded lab "Chunking" + Assignment 3 "Building RAG systems with a Vector Database")
+- https://arxiv.org/abs/2407.01219
+- https://aclanthology.org/2024.naacl-industry.23/
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2, ch. 3
+- Phoenix & Taylor, *Prompt Engineering for Generative AI* (O'Reilly, 2024), ch. 5
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- https://arxiv.org/abs/2310.04408
+- https://arxiv.org/abs/2610.32318
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/05b-query-parsing-conversational-retrieval-and-reranking.md
 ---
 
@@ -290,6 +312,8 @@ Raieli and Iuculano's fuller list (*Building AI Agents*, ch. 5–6):
 | Multi-vector (late interaction) | jina-colbert, ColBERTv2 | Cheapest; doc vectors precomputed |
 | LLM pointwise, pairwise or listwise | Prompt an LLM to score one doc, compare two, or order a list | Best quality, highest cost |
 | Fine-tuned seq2seq | RankT5 | Between the two |
+
+**The fine-tuning objective matters more than the backbone size.** Rerankers are usually fine-tuned one of two ways: a ranking (pairwise or listwise) loss, or a decision objective that just classifies each passage as relevant or not. Across backbones from 0.6B to 9B parameters, reranker-objective fine-tuning beat decision-objective fine-tuning by 5 to 29 nDCG@10 points; the gap closed only at 27B, where the two tied. The one place decision fine-tuning won was calibration, and even that held only under the paper's original question phrasing — under the looser phrasing of its own S1Rank benchmark, decision fine-tuning's calibration edge disappeared too. "Decision fine-tuning" here names the released method the paper tested, not the unpublished RLCD technique it argues against ([arXiv:2610.32318](https://arxiv.org/abs/2610.32318), Dinzinger et al., 2026-10, preprint).
 
 The cross-encoder row has an origin worth knowing, because it set the shape of the pipeline. Nogueira et al. put BERT into a three-stage cascade: BM25 retrieves 1,000 candidates, monoBERT scores each (query, passage) pair pointwise as a relevance classifier, and duoBERT then compares passages in pairs, scoring p(i beats j) for the top 50 and aggregating by sum or by counting wins above 0.5. On MS MARCO passage dev (6,980 queries, 100k fine-tuning steps at batch 128), BM25 plus monoBERT lifted dev MRR@10 from 18.7 to 37.2 (19.0 to 36.5 on the held-out eval set, the paper's 17.5-point gain); on TREC CAR (2,254 test queries, automatic annotations) MAP went from 15.3 to 34.8. duoBERT added little: 0.5 MRR@10 on the held-out MS MARCO eval set (36.5 to 37.0) and 2.1 MAP on CAR (36.9), and it costs k1(k1-1) pair inferences, 2,450 extra per query at k1=50. The cost curves are the useful part. More than half of monoBERT's gain came from about a fifth of the candidates, and a duoBERT depth of 20 gave near-maximum quality for about 40% more inferences than monoBERT alone, where 50 more than doubled them. The authors also argue the first stage should be tuned for recall, since later stages can discard non-relevant passages and can find relevant ones with few matching terms. Limits: single runs without significance tests, BERT size and BM25 parameters not stated, latency counted as inferences per query rather than milliseconds, and a 512-token cap that leaves long documents untested ([arXiv:1910.14424](https://arxiv.org/abs/1910.14424), Nogueira et al., 2019-10, preprint).
 

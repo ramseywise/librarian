@@ -1,5 +1,5 @@
 ---
-imported_hash: feacf78faf6f9b5f
+imported_hash: 06fe9af53a38862e
 title: LC 69 — Sqrt(x)
 summary: Given a non-negative integer x, return the integer square root of x, i.e.
 order: 36
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - binary-search
+url: https://leetcode.com/problems/sqrtx/
 source: learn-ai-engineering/programming/drills/coding/algorithms/069-sqrtx.md
 ---
 

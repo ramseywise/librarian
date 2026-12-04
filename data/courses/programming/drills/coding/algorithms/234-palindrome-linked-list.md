@@ -1,5 +1,5 @@
 ---
-imported_hash: a25b8a6f5747a9b9
+imported_hash: d1df9550244e4f0b
 title: LC 234 — Palindrome Linked List
 summary: Given the head of a singly linked list, return true if the sequence of values reads the same forward and backward, false otherwise.
 order: 72
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - linked-list
+url: https://leetcode.com/problems/palindrome-linked-list/
 source: learn-ai-engineering/programming/drills/coding/algorithms/234-palindrome-linked-list.md
 ---
 

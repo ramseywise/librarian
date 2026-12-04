@@ -1,5 +1,5 @@
 ---
-imported_hash: 6e73bba6ac3e7cad
+imported_hash: 9aa5ed8e6ed6a3b2
 title: Primes from 0 to 100
 summary: Print all prime numbers between 0 and 100 (reported warm-up in a GenAI engineer interview).
 order: 89
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - math-strings
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/algorithms/primes-0-100.md
 ---
 

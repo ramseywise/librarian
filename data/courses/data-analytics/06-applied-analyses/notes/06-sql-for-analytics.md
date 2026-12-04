@@ -1,10 +1,19 @@
 ---
-imported_hash: 31d26cda5891de04
+imported_hash: 5f348257df67f683
 title: 'SQL for analytics: the revenue bridge, and the patterns behind it'
 summary: Fernhill's 2025 board pack is due on Friday.
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://duckdb.org/docs/stable/sql/query_syntax/qualify (DuckDB documentation, window functions, QUALIFY and FILTER)
+- https://www.sqlite.org/windowfunctions.html (SQLite documentation, window functions)
+- https://www.postgresql.org/docs/current/tutorial-window.html (PostgreSQL tutorial, window functions)
+- https://mode.com/sql-tutorial/sql-window-functions/ (Mode SQL tutorial, window functions)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/06-sql-for-analytics.md
 ---
 

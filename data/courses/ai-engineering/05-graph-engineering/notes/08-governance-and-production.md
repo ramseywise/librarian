@@ -1,10 +1,19 @@
 ---
-imported_hash: cc3984a478f0fa2b
+imported_hash: d8a1433e4bd99ac5
 title: 8 — Governance and Production
 summary: '"The graph did it" is not an answer when the bill triples or a tool breaks production.'
 order: 10
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.truefoundry.com/blog/graph-engineering-enterprise-guide
+- https://opentelemetry.io/docs/specs/semconv/gen-ai/
+- https://docs.langchain.com/langgraph
+- https://medium.com/@rajveer.rathod1301/inside-n8ns-ai-workflow-builder-a-complete-architecture-deep-dive-f2eeb2d57ec8
+- https://docs.n8n.io/deploy/host-n8n
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/08-governance-and-production.md
 ---
 

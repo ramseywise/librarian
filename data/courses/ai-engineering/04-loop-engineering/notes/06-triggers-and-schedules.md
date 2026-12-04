@@ -1,10 +1,20 @@
 ---
-imported_hash: ba05cfea9afd2b21
+imported_hash: 64b312085421b9b1
 title: 6 — Triggers and Schedules
 summary: Once nobody is pressing go, the trigger becomes the most expensive line in the system.
 order: 7
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.langchain.com/blog/the-art-of-loop-engineering
+- https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Automations/page.md
+- https://claude.com/blog/getting-started-with-loops
+- https://www.aibuilderclub.com/blog/self-improving-agent-loops
+- https://github.com/walkinglabs/learn-harness-engineering (lecture 13)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/06-triggers-and-schedules.md
 ---
 

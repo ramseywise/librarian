@@ -1,10 +1,20 @@
 ---
-imported_hash: 9fa6ac1c16417da0
+imported_hash: 2350a2bf8a0de932
 title: 5 — Using Databases from Python
 summary: This note covers the Python side of py4e's chapter.
 order: 11
 kind: reading
 section: Informatics / Notes
+wiki:
+- sqlite3
+- relational-modeling
+- foreign-keys
+- data-ingest
+- many-to-many
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 15 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/python/02-informatics/notes/05-databases.md
 ---
 

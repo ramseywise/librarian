@@ -1,10 +1,24 @@
 ---
-imported_hash: 9f7fb105faf8114a
+imported_hash: bc6969679c1b72de
 title: 11b — Training the pieces, and the pipeline eval
 summary: 'Tallybook''s ablation left two items it could not run: DPO, because there are 32 queries and no stored golden responses, and the deterministic pipeline, whose first smoke score was dragged down by documents that were never indexed.'
 order: 20
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://arxiv.org/abs/2305.18290
+- https://arxiv.org/abs/2301.12652
+- https://arxiv.org/abs/2310.01352
+- https://arxiv.org/abs/2404.08189
+- https://arxiv.org/abs/2501.15228
+- https://arxiv.org/abs/2506.10380
+- https://arxiv.org/abs/2604.18509
+- https://arxiv.org/abs/2311.08377
+- https://arxiv.org/abs/2404.19705
+- https://arxiv.org/abs/2411.19443
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/11b-training-the-pieces-and-the-pipeline-eval.md
 ---
 

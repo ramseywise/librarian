@@ -1,10 +1,19 @@
 ---
-imported_hash: a2944e51001f28e5
+imported_hash: 141075c0dd05ddc1
 title: 2 — Encoding and files
 summary: A data pipeline is a chain of programs that never meet.
 order: 3
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 3 and 4
+- https://parquet.apache.org/docs/file-format/
+- https://arrow.apache.org/docs/format/Columnar.html
+- https://doi.org/10.1145/1953122.1953148
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/02-encoding-and-files.md
 ---
 

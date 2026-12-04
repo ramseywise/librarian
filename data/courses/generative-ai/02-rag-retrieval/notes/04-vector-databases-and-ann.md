@@ -1,10 +1,29 @@
 ---
-imported_hash: ebdcfa842bf77fe2
+imported_hash: 2318ad6684b2e041
 title: 4 — Vector databases and approximate nearest neighbours
 summary: Tallybook's 18 help articles search instantly with a NumPy dot product.
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2402.09906
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 3, "Information Retrieval with Vector Databases" part 1 + ungraded lab "Introduction to Weaviate API")
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5
+- Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4
+- Phoenix & Taylor, *Prompt Engineering for Generative AI* (O'Reilly, 2024), ch. 5
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2
+- https://arxiv.org/abs/1702.08734
+- https://arxiv.org/abs/1603.09320
+- https://arxiv.org/abs/2508.21038
+- https://arxiv.org/abs/2403.05440
+- https://arxiv.org/abs/2404.10981
+- https://arxiv.org/abs/2505.05885
+- https://arxiv.org/abs/2607.01538
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/04-vector-databases-and-ann.md
 ---
 

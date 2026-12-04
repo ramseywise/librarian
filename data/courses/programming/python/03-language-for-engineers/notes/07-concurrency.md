@@ -1,10 +1,21 @@
 ---
-imported_hash: 6100c918ef76c8eb
+imported_hash: 11117a1181ad9cbc
 title: 7 — Concurrency
 summary: The GIL lets only one thread run Python bytecode at a time.
 order: 18
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-asyncio
+- python-threads
+- python-multiprocessing
+- python-gil
+- python-concurrency
+origin: curated
+sources:
+- Python docs, asyncio — https://docs.python.org/3/library/asyncio.html
+- Python docs, concurrent.futures — https://docs.python.org/3/library/concurrent.futures.html
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/07-concurrency.md
 ---
 

@@ -1,10 +1,18 @@
 ---
-imported_hash: 146188acf969ee73
+imported_hash: 29655e208261609b
 title: 3 — Data Vault and One Big Table
 summary: The star from the last chapter sits in the middle of a range.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Fivetran, Star Schema vs OBT for Data Warehouse Performance (Michael Kaminsky, 2022), https://www.fivetran.com/blog/star-schema-vs-obt
+- Linstedt and Olschimke, Building a Scalable Data Warehouse with Data Vault 2.0 (Morgan Kaufmann, 2015), not read in full; https://en.wikipedia.org/wiki/Data_vault_modeling
+- Kimball and Ross, The Data Warehouse Toolkit, 2nd ed. (Wiley, 2002)
+- https://dataintensive.net/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/02-ingest-and-modelling/notes/03-data-vault-and-obt.md
 ---
 

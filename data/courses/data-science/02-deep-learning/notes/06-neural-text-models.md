@@ -1,10 +1,34 @@
 ---
-imported_hash: 139247000f295b8b
+imported_hash: 99d422b2b2e4b233
 title: Neural text models
 summary: 'The intro-to-nlp TensorFlow track opened with tensors: rank (0 scalar, 1 vector, 2 matrix, 3+), dtype, shape, conversion with .numpy(), tf.argmax, tf.reduce_max, and the fact that tf.constant is immutable while tf.Variable can be assigned.'
-order: 10
+order: 11
 kind: reading
 section: Notes
+requires:
+- data-science/02-deep-learning/notes/05-sequence-models.md
+- data-science/02-deep-learning/notes/05b-transformer-encoders.md
+- data-science/02-deep-learning/notes/01-neural-networks-fundamentals.md
+tier: practitioner
+depth: core
+origin: synthesis
+sources:
+- ../../03-nlp/practice/text-analytics-with-python/Ch10 - The Promise of Deep Learning/
+- ../practice/deep-learning-starter-simple-lstm.ipynb
+- Raieli and Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 1
+- Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
+- ../../03-nlp/practice/intro-to-nlp/tensorFlow/ (tensor intro, pipeline review, RNN classification, LSTM text generation)
+- ../../03-nlp/practice/intro-to-nlp/transformers/transformers_models_apis.ipynb
+- https://aclanthology.org/P11-1015/
+- https://arxiv.org/abs/1408.5882
+- https://arxiv.org/abs/1803.11175
+- https://arxiv.org/abs/1908.10084
+- https://arxiv.org/abs/1810.04805
+- https://arxiv.org/abs/1910.01108
+- https://arxiv.org/abs/1706.03762
+- https://huggingface.co/docs/transformers/main_classes/pipelines
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/02-deep-learning/notes/06-neural-text-models.md
 ---
 
@@ -522,7 +546,7 @@ french: Quel âge avez-vous ?
 | Task | Default model family in the notebook | Architecture | Related chapter |
 |---|---|---|---|
 | sentiment-analysis | DistilBERT fine-tuned on SST-2 | Encoder | [NLP sentiment analysis](../../03-nlp/notes/06-sentiment-analysis.md) |
-| ner | BERT fine-tuned on CoNLL-03 | Encoder | [NLP semantic analysis and NER](../../03-nlp/notes/05-semantic-analysis-and-ner.md) |
+| ner | BERT fine-tuned on CoNLL-03 | Encoder | [NLP named entity recognition](../../03-nlp/notes/05b-named-entity-recognition.md) |
 | question-answering | DistilBERT on SQuAD (extractive span) | Encoder | n/a |
 | fill-mask | DistilRoBERTa | Encoder (masked LM) | n/a |
 | summarization, translation | BART / T5 | Encoder–decoder | [NLP topic models](../../03-nlp/notes/03-topic-models-and-summarization.md) |
@@ -552,10 +576,10 @@ An encoder RNN squeezes a whole sentence into one final state, and its steps can
 
 | Notebook | Covers | Runs |
 |---|---|---|
-| [`Ch10a - Text Classification with Universal Embeddings`](https://github.com/ramseywise/learn-ai-engineering/blob/main/data-science/03-nlp/practice/text-analytics-with-python/Ch10%20-%20The%20Promise%20of%20Deep%20Learning/Ch10a%20-%20Deep%20Transfer%20Learning%20for%20NLP%20-%20Text%20Classification%20with%20Universal%20Embeddings.ipynb) | TF-Hub NNLM and USE encoders, frozen vs fine-tuned | Legacy: needs TF ≤ 2.15 + `tensorflow_hub`, internet for the modules, GPU recommended, IMDb `movie_reviews.csv` (not in this snapshot) |
+| `Ch10a - Text Classification with Universal Embeddings` | TF-Hub NNLM and USE encoders, frozen vs fine-tuned | Legacy: needs TF ≤ 2.15 + `tensorflow_hub`, internet for the modules, GPU recommended, IMDb `movie_reviews.csv` (not in this snapshot) |
 | [`deep-learning-starter-simple-lstm`](../practice/deep-learning-starter-simple-lstm.md) | PyTorch BiLSTM sequence regression, masked loss, GroupKFold | Needs data: Kaggle `ventilator-pressure-prediction`; GPU (5 folds × 200 epochs); `transformers` for the scheduler |
 
-The intro-to-nlp TensorFlow notebooks are in [`practice/intro-to-nlp/tensorFlow/`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/03-nlp/practice/intro-to-nlp/tensorFlow) and the transformers notebook in [`practice/intro-to-nlp/transformers/`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/03-nlp/practice/intro-to-nlp/transformers). They use the older `Tokenizer` API. All the numbers in this chapter's output blocks came from running the code shown, with `uv run --with torch --with scikit-learn --with pandas --with tensorflow --with sentence-transformers --with transformers`, on CPU. The IMDb file needs to be in the `data` folder.
+The intro-to-nlp TensorFlow notebooks are in `practice/intro-to-nlp/tensorFlow/` and the transformers notebook in `practice/intro-to-nlp/transformers/`. They use the older `Tokenizer` API. All the numbers in this chapter's output blocks came from running the code shown, with `uv run --with torch --with scikit-learn --with pandas --with tensorflow --with sentence-transformers --with transformers`, on CPU. The IMDb file needs to be in the `data` folder.
 
 ## Pitfalls
 

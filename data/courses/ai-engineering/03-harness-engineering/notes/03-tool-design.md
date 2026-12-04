@@ -1,10 +1,29 @@
 ---
-imported_hash: 329749df293b0798
+imported_hash: aa3702a1bf54ebc1
 title: 3 — Tool Design as Harness Surface
 summary: The tool interface is the part of an agent that most often decides whether the model's ability reaches the task.
 order: 4
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://developers.openai.com/blog/skills-shell-tips
+- https://vercel.com/academy/build-ai-agent-harness
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.langchain.com/blog/the-anatomy-of-an-agent-harness
+- https://harness-engineering.ai/blog/what-is-harness-engineering/
+- Bojie Li, AI Agents in Depth (2026), ch. 4–5 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2405.15793
+- https://arxiv.org/abs/2609.11999
+- https://arxiv.org/abs/2604.04323
+- https://arxiv.org/abs/2402.07456
+- https://arxiv.org/abs/2606.18051
+- https://arxiv.org/abs/2506.03011
+- https://arxiv.org/abs/2602.20426
+- https://arxiv.org/abs/2608.06370
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 4, 5
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/03-tool-design.md
 ---
 

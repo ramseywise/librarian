@@ -1,5 +1,5 @@
 ---
-imported_hash: 757b37680a3287dc
+imported_hash: 5867a33b7bca701f
 title: 7 — Groupby and Aggregation
 summary: 'Ask a shop owner what they want to know and almost every answer has the word "per" in it: revenue per region, orders per customer, average basket per month.'
 order: 8
@@ -9,6 +9,15 @@ tier: practitioner
 depth: core
 depth_sections:
   Split, apply, combine: intro
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 10, 12 and 14; 3rd ed. open access at https://wesmckinney.com/book/data-aggregation
+- Wickham, The Split-Apply-Combine Strategy for Data Analysis (JSS 2011), https://doi.org/10.18637/jss.v040.i01
+- McKinney, Data Structures for Statistical Computing in Python (SciPy 2010), https://doi.org/10.25080/Majora-92bf1922-00a
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 3; https://jakevdp.github.io/PythonDataScienceHandbook/03.08-aggregation-and-grouping.html
+- https://pandas.pydata.org/docs/user_guide/groupby.html
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/07-groupby-and-aggregation.md
 ---
 

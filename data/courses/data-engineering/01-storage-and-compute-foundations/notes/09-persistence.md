@@ -1,10 +1,29 @@
 ---
-imported_hash: 5f0933f82b95125f
+imported_hash: 2b8ab2e4e473a3a2
 title: '9 — Persistence: what "saved" means'
 summary: An API returns 200 and the row is "saved".
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), the sidebar 'Replication and Durability' in ch. 7 and the introduction to Part III
+- https://www.usenix.org/conference/atc20/presentation/rebello
+- https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai
+- https://www.postgresql.org/docs/current/wal-intro.html
+- https://www.postgresql.org/docs/current/wal-reliability.html
+- https://www.postgresql.org/docs/current/wal-async-commit.html
+- https://www.postgresql.org/docs/current/runtime-config-wal.html
+- https://www.postgresql.org/docs/current/warm-standby.html
+- https://www.postgresql.org/docs/current/continuous-archiving.html
+- https://wiki.postgresql.org/wiki/Fsync_Errors
+- https://man7.org/linux/man-pages/man2/fsync.2.html
+- https://www.sqlite.org/howtocorrupt.html
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html
+- https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html
+- https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/09-persistence.md
 ---
 

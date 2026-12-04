@@ -1,10 +1,38 @@
 ---
-imported_hash: 72b950800e0555ac
+imported_hash: 6e15cdb7a3ae92e6
 title: 6 — Generating Images and Video
 summary: The invoice assistant's help pages need illustrations, and the first images looked good until someone asked for the same picture with one change.
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 7, 9
+- https://arxiv.org/abs/2301.13188
+- https://arxiv.org/abs/2309.17421
+- https://huggingface.co/docs/diffusers
+- https://arxiv.org/abs/2410.00037
+- https://arxiv.org/abs/2410.13720
+- https://arxiv.org/abs/2304.08818
+- https://arxiv.org/abs/2307.04725
+- https://arxiv.org/abs/2010.02502
+- https://arxiv.org/abs/2205.11487
+- https://arxiv.org/abs/2102.12092
+- https://arxiv.org/abs/2206.10789
+- https://arxiv.org/abs/2105.05233
+- https://arxiv.org/abs/2207.12598
+- https://arxiv.org/abs/2112.10741
+- https://arxiv.org/abs/1809.11096
+- https://arxiv.org/abs/1706.08500
+- https://arxiv.org/abs/1606.03498
+- https://arxiv.org/abs/1801.03924
+- https://arxiv.org/abs/2204.03458
+- https://arxiv.org/abs/2308.16512
+- https://arxiv.org/abs/2601.20540
+- https://arxiv.org/abs/2210.08402
+- https://arxiv.org/abs/2306.16527
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/06-generating-images-and-video.md
 ---
 

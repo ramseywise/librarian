@@ -1,10 +1,52 @@
 ---
-imported_hash: b1fdeedaededd52f
+imported_hash: d081d478c0d87ccc
 title: 2b — Fine-Tuning a Vision-Language Model
 summary: The invoice assistant reads most supplier PDFs with the routes in Document understanding.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2305.04790
+- https://arxiv.org/abs/2212.10773
+- https://arxiv.org/abs/1612.00796
+- https://arxiv.org/abs/2304.10592
+- https://arxiv.org/abs/2106.04647
+- https://arxiv.org/abs/1705.08045
+- https://arxiv.org/abs/1902.00751
+- ../practice/vlm_finetune_lab.py (generated invoices)
+- ../practice/vlm_finetune.py
+- ../practice/vlm_invoices.py
+- https://arxiv.org/abs/2405.17247
+- https://arxiv.org/abs/2304.15010
+- https://arxiv.org/abs/2401.15947
+- https://arxiv.org/abs/2310.03744
+- https://arxiv.org/abs/2504.05299
+- https://arxiv.org/abs/2503.11576
+- https://github.com/mrdbourke/learn-huggingface/blob/main/notebooks/hugging_face_vlm_fine_tune_tutorial.ipynb
+- https://arxiv.org/abs/2106.09685
+- https://arxiv.org/abs/2305.14314
+- https://huggingface.co/blog/smolvlm2
+- https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+- https://github.com/huggingface/smollm/blob/main/vision/finetuning/Smol_VLM_FT.ipynb
+- https://github.com/huggingface/trl/blob/main/trl/trainer/sft_trainer.py
+- https://huggingface.co/docs/trl/sft_trainer
+- https://huggingface.co/docs/transformers/perf_train_special
+- https://huggingface.co/docs/peft/package_reference/lora
+- https://huggingface.co/docs/peft/developer_guides/troubleshooting
+- https://github.com/huggingface/peft/issues/2764
+- https://github.com/huggingface/peft/issues/2586
+- https://github.com/huggingface/peft/issues/2321
+- https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/0.50.0
+- https://github.com/Blaizzy/mlx-vlm
+- https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct
+- https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct
+- https://huggingface.co/google/paligemma-3b-pt-448
+- https://arxiv.org/abs/2311.12793
+- https://arxiv.org/abs/2311.03079
+- https://arxiv.org/abs/1804.08838
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/02b-fine-tuning-a-vision-language-model.md
 ---
 

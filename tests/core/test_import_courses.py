@@ -384,7 +384,7 @@ def test_root_readme_links_to_non_lessons_gain_a_level(practice: tuple[Path, Pat
     assert "(slides/deck.pptx)" in (dest / "programming" / "python" / "notes.md").read_text()
 
 
-def test_links_follow_renamed_folders_and_point_unmirrored_files_at_github(
+def test_links_follow_renamed_folders_and_unlink_unmirrored_files(
     practice: tuple[Path, Path],
 ) -> None:
     source, dest = practice
@@ -407,9 +407,11 @@ def test_links_follow_renamed_folders_and_point_unmirrored_files_at_github(
     assert "(../sql/week-1)" in notes
     assert "(../sql/week-1/data.csv)" in notes
     assert "(../sql/week-1/case-study.md)" in notes
-    assert f"({ic.SIBLING_URL}/blob/main/DECKS.md)" in notes
+    # the sibling's GitHub repo is gone: links it alone holds keep their text, lose the link
+    assert " Decks " in notes and "DECKS.md" not in notes
     # a folder with no lesson in it has no copy here
-    assert f"({ic.SIBLING_URL}/tree/main/programming/drills/sql/examples)" in notes
+    assert notes.rstrip().endswith(" Examples") and "sql/examples" not in notes
+    assert "github.com" not in notes
 
 
 def test_vendored_paths_are_not_fooled_by_practice_dirs(tmp_path: Path) -> None:
@@ -464,7 +466,8 @@ def test_depth_fields_survive_the_import_and_illegal_ones_are_dropped(
     source, dest = tree
     mod = source / "generative-ai" / "01-llm-fundamentals"
     (mod / "03-tagged.md").write_text(
-        "---\norigin: synthesis\ntier: specialist\ndepth: core\n"
+        "---\norigin: synthesis\nsources:\n  - Smith, A Paper, 2020\nconfidence: high\nstray: x\n"
+        "tier: specialist\ndepth: core\n"
         "depth_sections:\n  Proof: deep\n  Aside: expert\n"
         "---\n# Tagged\n\n## Proof\n\nBody.\n"
     )
@@ -473,7 +476,10 @@ def test_depth_fields_survive_the_import_and_illegal_ones_are_dropped(
     tagged = _front(next(dest.rglob("*tagged*.md")))
     assert tagged["depth"] == "core" and tagged["depth_sections"] == {"Proof": "deep"}
     assert tagged["tier"] == "specialist"
-    assert tagged["kind"] == "reading" and "origin" not in tagged
+    assert tagged["kind"] == "reading" and "stray" not in tagged
+    # provenance survives: the notes are authored in librarian now, so their citations must too
+    assert tagged["origin"] == "synthesis" and tagged["sources"] == ["Smith, A Paper, 2020"]
+    assert tagged["confidence"] == "high"
     wrong = _front(next(dest.rglob("*wrong*.md")))
     assert "depth" not in wrong and "tier" not in wrong
     assert "depth" not in _front(next(dest.rglob("*intro*.md")))
@@ -565,7 +571,7 @@ def test_pillar_layout_modules_sections_and_references(pillar: tuple[Path, Path]
     assert refs["title"] == "References" and refs["section"] == "References"
     assert "section" not in _front(root / "readme.md")
     assert _front(root / "_module.md")["title"] == "Statistics"
-    assert "origin" not in (root / "notes" / "01-estimation.md").read_text()  # source frontmatter
+    assert _front(root / "notes" / "01-estimation.md")["origin"] == "synthesis"  # provenance kept
 
 
 def test_course_folder_in_practice_is_a_reference_not_lessons(pillar: tuple[Path, Path]) -> None:
@@ -788,3 +794,75 @@ def test_practice_file_over_the_commit_limit_is_not_copied(
     ic.plan_practice(plan, source, ["data-science"], "HEAD~1")
     copied = {p.name for p in plan.copies}
     assert copied == {"small.csv"}
+
+
+def test_worktree_mode_copies_uncommitted_practice(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "lae"
+    lab = source / "data-science" / "01-classical-ml" / "practice" / "lab"
+    lab.mkdir(parents=True)
+    _git(tmp_path, "init", "-q", str(source))
+    (lab / "committed.py").write_text("a = 1\n")
+    _git(source, "add", ".")
+    _git(source, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+    (lab / "committed.py").write_text("a = 2\n")  # modified, not staged
+    (lab / "staged.py").write_text("b = 1\n")
+    _git(source, "add", "data-science/01-classical-ml/practice/lab/staged.py")
+    (lab / "untracked.py").write_text("c = 1\n")
+    (source / ".gitignore").write_text("ignored.py\n")
+    (lab / "ignored.py").write_text("d = 1\n")
+    dest = tmp_path / "courses"
+    (dest / "data-science" / "01-classical-ml" / "practice" / "lab").mkdir(parents=True)
+    monkeypatch.setattr(ic, "COURSES_DIR", dest)
+
+    committed_only = ic.Plan()
+    ic.plan_practice(committed_only, source, ["data-science"], "HEAD")
+    assert committed_only.copies == {}
+
+    plan = ic.Plan()
+    ic.plan_practice(plan, source, ["data-science"], "HEAD", worktree=True)
+    assert {p.name for p in plan.copies} == {"committed.py", "staged.py", "untracked.py"}
+
+
+def test_provenance_survives_invalid_yaml_head() -> None:
+    """An unquoted citation holding `: ` breaks YAML; the other citations still come through."""
+    head = (
+        "origin: synthesis  # was: course-synthesis\n"
+        "sources:\n"
+        '  - "Yao et al. 2022, ReAct"\n'
+        "  - Aksitov et al. 2023, ReST meets ReAct: Self-Improvement\n"
+        "confidence: high\n"
+        "tier: practitioner\n"
+    )
+    expected = {
+        "origin": "synthesis",
+        "sources": [
+            "Yao et al. 2022, ReAct",
+            "Aksitov et al. 2023, ReST meets ReAct: Self-Improvement",
+        ],
+        "confidence": "high",
+    }
+    assert ic._provenance_meta(head) == expected  # valid YAML: the item loads as a one-key mapping
+    broken = head + 'title: "Tool use" and ReAct: a loop\n'  # "mapping values are not allowed here"
+    with pytest.raises(yaml.YAMLError):
+        yaml.safe_load(broken)
+    assert ic._provenance_meta(broken) == expected
+
+
+def test_extra_meta_keeps_units_requires_concepts_and_own_url() -> None:
+    """Rounds carry `units` without a `track`; notes carry prerequisites and concept links."""
+    round_head = "title: Case study\nunits: [metrics, experimentation]\n"
+    assert ic._extra_meta(round_head) == {"units": ["metrics", "experimentation"]}
+    note_head = (
+        "requires:\n  - data-science/02-deep-learning/notes/01-nn.md\n"
+        "wiki: [react-synergizing-reasoning-and-acting]\n"
+        "concepts: [idempotency, react-synergizing-reasoning-and-acting]\n"
+    )
+    assert ic._extra_meta(note_head) == {
+        "requires": ["data-science/02-deep-learning/notes/01-nn.md"],
+        "wiki": ["react-synergizing-reasoning-and-acting", "idempotency"],
+    }
+    drill_head = "track: coding\nsource: https://leetcode.com/problems/two-sum/\n"
+    assert ic._extra_meta(drill_head) == {"url": "https://leetcode.com/problems/two-sum/"}
+    assert ic._extra_meta("source: a book, ch. 3\n") == {}  # not a URL: dropped as before

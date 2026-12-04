@@ -1,10 +1,18 @@
 ---
-imported_hash: b51e030c40fdff5e
+imported_hash: 094b7c39c65e7494
 title: 'Data architectures: modern data warehouse, data fabric, data mesh'
 summary: A finance team joins trips to tax rates, gets a clean result and files it.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- James Serra, Deciphering Data Architectures (O'Reilly, 2024), ch. 10
+- James Serra, Deciphering Data Architectures (O'Reilly, 2024), ch. 11
+- https://dataintensive.net/
+- https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/07-architecture-and-governance/notes/01-data-architectures-mesh-fabric-mdw.md
 ---
 

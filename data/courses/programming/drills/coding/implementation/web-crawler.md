@@ -1,5 +1,5 @@
 ---
-imported_hash: af3d822fa45c43f4
+imported_hash: 1e5ae2d72ca05ad2
 title: Web crawler
 summary: 'Implement a web crawler. Level 1: single-threaded — fetch a page, extract links, follow them, don''t revisit.'
 order: 236
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - implementation
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/implementation/web-crawler.md
 ---
 

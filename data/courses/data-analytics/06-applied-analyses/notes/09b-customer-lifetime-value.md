@@ -1,10 +1,18 @@
 ---
-imported_hash: d93920edc91ea385
+imported_hash: 6f6a1e9355df0eb3
 title: '9b — Customer lifetime value: BG/NBD, Gamma-Gamma and what a customer costs'
 summary: 'def rfm_table(frame, end): """frequency = repeat orders; recency = weeks from first to last order; T = weeks from first order to end.""" frame = frame[frame.order_date <= end] d = frame.groupby("customer_id").order_date.agg(["min", "max", "…'
 order: 11
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- Fader, Hardie and Lee, Counting Your Customers the Easy Way, Marketing Science, 2005
+- Fader and Hardie, The Gamma-Gamma Model of Monetary Value, 2013
+- https://github.com/pymc-labs/pymc-marketing (pymc-marketing 1.3.0 documentation and code, run against this chapter's tables)
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/09b-customer-lifetime-value.md
 ---
 

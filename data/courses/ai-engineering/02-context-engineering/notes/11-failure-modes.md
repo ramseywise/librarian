@@ -1,10 +1,30 @@
 ---
-imported_hash: 6dfae19051af78ca
+imported_hash: c31e60d9a27526bb
 title: 11 — Context Failure Modes
 summary: When an agent starts acting strangely, the reflex is to reword the prompt or try a bigger model, and that often changes nothing because the real fault is an old npm instruction at turn 3 contradicting the pnpm one at turn 12.
 order: 13
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.promptingguide.ai/guides/context-engineering-guide
+- https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html
+- https://arxiv.org/abs/2302.00093
+- https://arxiv.org/abs/2505.06120
+- https://arxiv.org/abs/2404.02060
+- https://arxiv.org/abs/2403.08319
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 10, appendix A — sources/context-engineering-multi-agent-systems/
+- https://arxiv.org/abs/2404.16811
+- https://arxiv.org/abs/2311.11829
+- https://arxiv.org/abs/2605.08060
+- https://arxiv.org/abs/2404.08865
+- https://arxiv.org/abs/2406.19292
+- https://arxiv.org/abs/2406.07138
+- https://arxiv.org/abs/2407.11963
+- https://arxiv.org/abs/2408.10615
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/11-failure-modes.md
 ---
 

@@ -1,10 +1,52 @@
 ---
-imported_hash: 5ec44829f51c2a78
+imported_hash: 6872dbb2977f0fb3
 title: '6 — Pretraining: data and objectives'
 summary: A team asks whether they should train their own support model on five years of tickets.
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1905.02450
+- https://arxiv.org/abs/1901.07291
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 5–7
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 1, 5–8
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
+- https://arxiv.org/abs/2203.02155
+- https://github.com/rasbt/LLMs-from-scratch
+- https://arxiv.org/abs/2304.01373
+- https://arxiv.org/abs/1910.02054
+- https://arxiv.org/abs/1710.03740
+- https://arxiv.org/abs/1711.05101
+- https://arxiv.org/abs/2012.07805
+- https://doi.org/10.18653/v1/2022.acl-long.577
+- https://arxiv.org/abs/2406.10209
+- https://arxiv.org/abs/2505.24832
+- https://arxiv.org/abs/2404.05405
+- https://arxiv.org/abs/2402.00838
+- https://arxiv.org/abs/2501.00656
+- https://arxiv.org/abs/2312.06550
+- https://arxiv.org/abs/2508.06471
+- https://arxiv.org/abs/2204.02311
+- https://arxiv.org/abs/2211.09085
+- https://arxiv.org/abs/2303.17564
+- Xiao & Zhu, Foundations of Large Language Models (arXiv, 2025), ch. 1–3
+- https://arxiv.org/abs/1907.10529
+- https://doi.org/10.18653/v1/2020.findings-emnlp.139
+- https://arxiv.org/abs/2102.04664
+- https://arxiv.org/abs/2003.08271
+- https://arxiv.org/abs/2302.09419
+- https://arxiv.org/abs/1509.00685
+- https://arxiv.org/abs/1912.08777
+- https://arxiv.org/abs/2001.08210
+- https://arxiv.org/abs/2112.10668
+- https://doi.org/10.18653/v1/2022.acl-long.26
+- https://doi.org/10.18653/v1/2021.naacl-main.211
+- https://arxiv.org/abs/2010.03150
+- https://doi.org/10.18653/v1/2020.acl-demos.30
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/06-pretraining-data-and-objectives.md
 ---
 

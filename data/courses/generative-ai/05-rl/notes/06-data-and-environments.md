@@ -1,10 +1,37 @@
 ---
-imported_hash: e6373e237ec57183
+imported_hash: f2d80b5ab3d7ce05
 title: 6 — Data and Environments
 summary: Suppose you have fixed the reward and the algorithm, and the model still falls apart in deployment.
 order: 12
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Bojie Li, "AI Agents in Depth" (2026), ch. 8, https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md
+- Chip Huyen, "AI Engineering" (O'Reilly, 2025)
+- Iusztin & Labonne, "LLM Engineer's Handbook" (Packt, 2024)
+- https://arxiv.org/abs/2602.15763
+- https://arxiv.org/abs/2512.16144
+- https://arxiv.org/abs/2305.11206
+- https://arxiv.org/abs/2210.11416
+- https://arxiv.org/abs/2109.01652
+- https://arxiv.org/abs/2110.08207
+- https://arxiv.org/abs/2301.13688
+- https://arxiv.org/abs/2306.05685
+- https://arxiv.org/abs/2404.07503 (best practices on synthetic data)
+- https://arxiv.org/abs/2510.06499 (Webscale-RL, pretraining documents converted to verifiable QA)
+- https://doi.org/10.18653/v1/2022.acl-demo.9
+- https://doi.org/10.18653/v1/2022.emnlp-main.340
+- https://doi.org/10.18653/v1/2022.naacl-main.201
+- https://doi.org/10.18653/v1/2023.acl-long.754
+- https://doi.org/10.18653/v1/2023.acl-long.891
+- https://doi.org/10.18653/v1/2024.eacl-long.57
+- https://arxiv.org/abs/2511.03773 (DreamGym, synthetic experience for agent RL)
+- https://arxiv.org/abs/2602.09372 (AgentSkiller, LLM-built tool environments)
+- https://arxiv.org/abs/2609.22592 (AutoGym, blueprint-first environment generation)
+- https://arxiv.org/abs/2610.09484 (MIMESIS, trained user simulators as environments)
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/05-RL/notes/06-data-and-environments.md
 ---
 

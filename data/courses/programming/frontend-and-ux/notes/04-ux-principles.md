@@ -1,10 +1,33 @@
 ---
-imported_hash: c877065cc07babe7
+imported_hash: c7b74c8e7d0bcb23
 title: 4 — UX principles
 summary: Nielsen's Usability 101 splits usability into five parts, which gives you more to say than "it feels clunky".
 order: 5
 kind: reading
 section: Notes
+wiki:
+- usability-components
+- usability-heuristics
+- response-time-limits
+- system-status
+- mental-models
+- recognition-over-recall
+- error-messages
+- interface-states
+- usability-testing
+- heuristic-review
+origin: synthesis
+sources:
+- Jakob Nielsen, Usability 101 (Nielsen Norman Group) — https://www.nngroup.com/articles/usability-101-introduction-to-usability/
+- Jakob Nielsen, 10 Usability Heuristics for User Interface Design (Nielsen Norman Group) — https://www.nngroup.com/articles/ten-usability-heuristics/
+- 'Jakob Nielsen, Response Times: The 3 Important Limits (Nielsen Norman Group) — https://www.nngroup.com/articles/response-times-3-important-limits/'
+- Katie Sherwin, Progress Indicators Make a Slow System Less Insufferable (Nielsen Norman Group) — https://www.nngroup.com/articles/progress-indicators/
+- Tim Neusesser and Evan Sunwall, Error-Message Guidelines (Nielsen Norman Group) — https://www.nngroup.com/articles/error-message-guidelines/
+- Raluca Budiu, Memory Recognition and Recall in User Interfaces (Nielsen Norman Group) — https://www.nngroup.com/articles/recognition-and-recall/
+- Megan Chan, Mental Models (Nielsen Norman Group) — https://www.nngroup.com/articles/mental-models/
+- Jakob Nielsen, Why You Only Need to Test with 5 Users (Nielsen Norman Group) — https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/frontend-and-ux/notes/04-ux-principles.md
 ---
 

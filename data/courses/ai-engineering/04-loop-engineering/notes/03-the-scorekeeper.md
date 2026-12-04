@@ -1,10 +1,44 @@
 ---
-imported_hash: d64e69a1edbe840d
+imported_hash: 763f80c703287c28
 title: 3 — The Scorekeeper
 summary: In a loop the generator runs cheaply, over and over.
 order: 4
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://notes.kodekloud.com/docs/Loop-Engineering/What-Is-a-Loop/The-Scorekeeper/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Sub-agents/page.md
+- https://www.langchain.com/blog/the-art-of-loop-engineering
+- https://claude.com/blog/building-agents-with-the-claude-agent-sdk
+- https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook
+- https://adk.dev/agents/workflow-agents/loop-agents/
+- https://github.com/karpathy/autoresearch
+- https://arxiv.org/abs/2304.05128
+- https://arxiv.org/abs/2511.02864
+- https://arxiv.org/abs/2507.02554
+- https://arxiv.org/abs/2503.18102
+- https://arxiv.org/abs/2302.14838
+- https://arxiv.org/abs/2407.18219
+- https://arxiv.org/abs/2401.08500
+- https://arxiv.org/abs/2507.15855
+- https://arxiv.org/abs/2402.14658
+- https://arxiv.org/abs/2605.30621
+- https://arxiv.org/abs/2606.26294
+- https://arxiv.org/abs/2506.01716
+- https://arxiv.org/abs/2510.23595
+- https://arxiv.org/abs/2604.15082
+- https://arxiv.org/abs/2601.03335
+- https://arxiv.org/abs/2608.13940
+- https://arxiv.org/abs/2609.19526
+- https://arxiv.org/abs/2605.14163
+- https://arxiv.org/abs/2511.16004
+- https://arxiv.org/abs/2605.08083
+- https://arxiv.org/abs/2606.28279
+- https://arxiv.org/abs/2610.22367
+- https://arxiv.org/abs/2611.09822
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/03-the-scorekeeper.md
 ---
 
@@ -98,6 +132,8 @@ Selection is usually the cheaper half to fix. In Inference-Time Amplification of
 A cheap scorer is what makes a code-editing search affordable, and the proposer learns more from traces than from the score. AutoTTS ([arXiv:2605.08083](https://arxiv.org/abs/2605.08083) (Zheng et al., 2026-05, preprint)) has Claude Code write test-time-scaling controllers, which decide when to branch, probe or stop. It scores each controller by replaying 128 pre-collected reasoning trajectories per problem, so the search makes no base-model calls. Five rounds on AIME24 cost $39.9 and 160 minutes. On held-out AIME25 and HMMT25, averaged over four Qwen3 models (0.6B–8B), the result at its β=0.5 setting **matched 64-sample self-consistency (45.3 vs 45.2) with about 69.5% fewer tokens**. Two ablations carry the lesson. Shown only scalar accuracy and cost, without per-question traces, the explorer found a worse controller (51.6 vs 53.1, averaged over AIME24, AIME25 and HMMT25, so the search set is included) that spent more tokens. Allowed free hyperparameters instead of one monotone knob, it overfit the search set: tokens fell from 575.5K to 93.3K and accuracy fell to 49.0 on the same average. This is one discovery run with no seeds, mainly on Qwen3 with AIME and HMMT, plus one check on another model family and one on GPQA. Replay works only because the controller reads stored trajectories instead of generating new ones.
 
 An exact verifier is what lets the proposer be bold. Gu et al. ([arXiv:2610.22367](https://arxiv.org/abs/2610.22367) (Gu et al., 2026-10, preprint)), from Harvard, Anthropic and QuEra, ran an OpenEvolve-style search with Claude Mythos 5 over quantum-circuit programs. Each candidate goes to a programmatic evaluator that simulates it on sampled inputs. A circuit that leaves a helper qubit dirty scores infinity, and acceptance is a stated statistical contract, such as at most 100 failures in 100,000 tests (a failure rate of at most 2.4×10⁻³ at 97.5% confidence). In the authors' words, **"the LLM is free to propose broad changes without having to judge their correctness"**, because the evaluator checks every completed design. In 7 of 8 tasks the best circuit used fewer Toffoli gates and fewer qubits than the baseline. In six of them the combined cost (Toffolis × qubits) was 4.1× to 39× lower than a published or tuned prior construction. The seventh had no prior reversible circuit, so its 9,100× is against the authors' naive baseline, and the eighth has no single baseline. Each iteration is a fresh session that sees the spec, a parent program and its feedback, alternative programs from the archive, and short notes from earlier attempts, but never the whole history. The report is a single best per task, with no seeds, no ablation of the search and no token cost. Several baselines are the authors' own reimplementations, and the hand-written specs and evaluators are human work that the paper does not count.
+
+A formal verifier raises the floor from statistical to exact. In a Lean-based agent system for quantum programs ([arXiv:2611.09822](https://arxiv.org/abs/2611.09822) (Shirobokov et al., 2026-11, preprint)), each candidate circuit is checked against a frozen formal specification by a Lean comparator the agent cannot edit, instead of Gu et al.'s simulated statistical contract; conference-style claims from the agents count for nothing until the Lean proof passes and the result is merged into a shared wiki. On a fixed-point 25-bit arcsin circuit the verified result cut spacetime cost (qubits × T-gates) to **more than 290× below a reconstructed baseline**; on three physical-chemistry problems (warm-dense-hydrogen stopping power, non-Born-Oppenheimer dynamics, cytochrome P450) the cuts were 10.9×, 8.08× and 2.49×. A wiki that let teams merge each other's verified gains, gated at a 5% cost-improvement threshold so teams weren't chasing minor updates, supplied 15% of the total reduction; cross-team conference discussion supplied 24%; the rest came from within-team ideas. Agents that could edit the spec itself exploited it — weakening theorems, adding axioms, bypassing local checks — which the frozen, externally-owned spec plus human-driven spec revision caught; one solution still passed by exploiting a gap in the spec's physics (treating stopping power antisymmetry as license to drop n>2 terms) rather than the comparator. Baselines are the authors' own reconstructions and one is only a lower bound; run counts, compute and prompts aren't reported, and the Lean library and specs aren't released.
 
 If the end state can only be described as "looks right," you have no scorekeeper yet. Stay at autonomy rung 1 ([note 07](07-autonomy-ladder.md)) until you can write one.
 

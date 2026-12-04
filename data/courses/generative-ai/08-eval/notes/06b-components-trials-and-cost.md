@@ -1,10 +1,50 @@
 ---
-imported_hash: a596c1f08496affd
+imported_hash: 006ff5361ad2970f
 title: '6b — Evaluating Agents: Components, Repeated Trials and Cost'
 summary: An agent is a router plus skills plus a final answer.
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+- https://arxiv.org/abs/2607.09510
+- https://arxiv.org/abs/2506.09050
+- https://arxiv.org/abs/2512.09882
+- https://arxiv.org/abs/2504.08703
+- https://arxiv.org/abs/2510.11977
+- https://arxiv.org/abs/2410.05080
+- https://arxiv.org/abs/2410.07095
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://docs.langchain.com/langsmith/trajectory-evals
+- https://arxiv.org/abs/2107.03374
+- https://arxiv.org/abs/2108.07732
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2407.01502
+- https://arxiv.org/abs/2504.13837
+- https://arxiv.org/abs/2505.08775
+- https://arxiv.org/abs/2504.12516
+- https://arxiv.org/abs/2510.04374
+- https://arxiv.org/abs/2308.03688
+- https://arxiv.org/abs/2010.02903
+- https://arxiv.org/abs/2607.12747
+- https://arxiv.org/abs/2606.05080
+- https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf
+- https://www.deeplearning.ai/short-courses/evaluating-ai-agents/
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 9
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- 13-case-study-support-agent.md
+- ../practice/conversation_scoring_lab.py
+- https://arxiv.org/abs/2608.11727
+- https://arxiv.org/abs/2504.11844
+- https://arxiv.org/abs/2603.23971
+- https://arxiv.org/abs/2607.05775
+- https://arxiv.org/abs/2604.12162
+- https://arxiv.org/abs/2606.16576
+- https://arxiv.org/abs/2604.25067
+- https://arxiv.org/abs/1906.04908
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/06b-components-trials-and-cost.md
 ---
 

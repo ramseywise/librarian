@@ -1,10 +1,18 @@
 ---
-imported_hash: 2a7919f8f137bedf
+imported_hash: 7f79bce2c85836fc
 title: 10 — Scope and Done
 summary: 'The acceptance baseline from note 01, made concrete for a coding agent: a feature list in the repo that defines the work, gates completion, and carries state between sessions.'
 order: 13
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- https://openai.com/index/harness-engineering/
+- https://github.com/walkinglabs/learn-harness-engineering
+- 'Karpathy, AISN 2026 talk (secondary: YouTube breakdown)'
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/10-scope-and-done.md
 ---
 

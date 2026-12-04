@@ -1,5 +1,5 @@
 ---
-imported_hash: ee8ad411b952e988
+imported_hash: 8d85817a778f7d08
 title: 2 — Loading Data
 summary: The first chapter's frame was typed in by hand, so every value was what it looked like.
 order: 3
@@ -7,6 +7,12 @@ kind: reading
 section: Notes
 tier: practitioner
 depth: core
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 6; 3rd ed. open access at https://wesmckinney.com/book/accessing-data
+- https://pandas.pydata.org/docs/user_guide/io.html
+confidence: high
+cleaned: 2026-11-17
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/02-loading-data.md
 ---
 

@@ -1,7 +1,7 @@
 """Fetch recent RSS/Atom feed posts → raw/web/
 
-Polls the recurring blog/newsletter sources tracked in learn-ai-engineering's
-recurring-sources.md (Tier 1 + Tier 2) and drops new posts into the same raw/web/ queue that
+Polls the recurring blog/newsletter sources tracked in
+scripts/papers/recurring-sources.md (Tier 1 + Tier 2) and drops new posts into the same raw/web/ queue that
 /learn already processes for arXiv papers.
 
 Mirrors librarian/ingest/scrape_arxiv.py: fetch → parse → keyword filter → dedup → write.
@@ -57,7 +57,7 @@ class FeedSource:
     note: str = ""
 
 
-# Seeded from ~/workspace/learn-ai-engineering/scripts/papers/recurring-sources.md.
+# Seeded from scripts/papers/recurring-sources.md.
 # arXiv is deliberately absent — librarian/ingest/scrape_arxiv.py owns it. dair.ai is absent
 # too: recurring-sources.md records it as a hand-refreshed vendored snapshot, not a feed.
 #

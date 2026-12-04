@@ -1,10 +1,20 @@
 ---
-imported_hash: 0a7f91914aee1205
+imported_hash: 565de0fffb6407f2
 title: '9 — Vector databases: reference and trade-offs'
 summary: Tallybook has 18 help articles and a Postgres database.
 order: 17
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://github.com/pgvector/pgvector
+- https://docs.pinecone.io/guides/search/hybrid-search
+- Bojie Li, AI Agents in Depth (2026), ch. 3 — https://github.com/bojieli/ai-agent-book
+- https://huggingface.co/intfloat/multilingual-e5-large
+- https://arxiv.org/abs/1603.09320
+- https://arxiv.org/abs/2308.14963
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/09-vector-database-comparison.md
 ---
 

@@ -1,10 +1,21 @@
 ---
-imported_hash: 6975f707a8c0e2f3
+imported_hash: b5b70e0308940618
 title: 4 — Bayesian A/B Testing
 summary: 'Larkspur''s head of product wanted two things from the checkout test: how likely is it that the new checkout is better, and what do we lose if we ship it and we are wrong?'
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 3
+- https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 2 A/B testing, ch. 4 sorting Reddit comments)
+- https://www.evanmiller.org/bayesian-ab-testing.html
+- https://www.chrisstucchio.com/blog/2014/bayesian_ab_decision_rule.html (Stucchio, expected-loss decision rule)
+- ../../03-experimentation-and-causality/practice/AB-Bayes/AB_Testing_with_Python.ipynb
+- McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 15)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/04-bayesian-ab-testing.md
 ---
 

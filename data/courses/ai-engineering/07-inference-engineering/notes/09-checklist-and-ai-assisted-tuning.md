@@ -1,10 +1,17 @@
 ---
-imported_hash: a722d6455246df62
+imported_hash: 8636387a278b90c8
 title: 9 — Checklist and AI-Assisted Tuning
 summary: By this point there are dozens of settings, and applying them in the order you happened to read them gives results you can't interpret.
 order: 12
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 20 and appendix
+- https://arxiv.org/abs/2502.10517
+- https://arxiv.org/abs/2607.20466
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/09-checklist-and-ai-assisted-tuning.md
 ---
 

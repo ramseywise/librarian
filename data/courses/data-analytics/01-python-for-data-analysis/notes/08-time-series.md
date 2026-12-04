@@ -1,5 +1,5 @@
 ---
-imported_hash: c124e38d2e552c99
+imported_hash: 54e44e09378637c9
 title: 8 — Time Series
 summary: '"How did we do last month?" sounds like a groupby, and it nearly is.'
 order: 9
@@ -7,6 +7,16 @@ kind: reading
 section: Notes
 tier: practitioner
 depth: core
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 11; 3rd ed. open access at https://wesmckinney.com/book/time-series
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 3; https://jakevdp.github.io/PythonDataScienceHandbook/03.11-working-with-time-series.html
+- https://pandas.pydata.org/docs/user_guide/timeseries.html
+- https://pandas.pydata.org/docs/user_guide/window.html
+- https://pandas.pydata.org/docs/whatsnew/v3.0.0.html
+- https://doi.org/10.18637/jss.v040.i01
+confidence: high
+cleaned: 2026-11-17
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/08-time-series.md
 ---
 

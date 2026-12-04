@@ -1,10 +1,29 @@
 ---
-imported_hash: e597cfa65f1aa6ec
+imported_hash: 46c97345c24e25ce
 title: 7 — Compliance and Regulation
 summary: Harbour's first enterprise prospect sends a questionnaire.
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- http://data.europa.eu/eli/reg/2024/1689/oj
+- http://data.europa.eu/eli/reg/2026/1744/oj
+- http://data.europa.eu/eli/reg/2016/679/oj
+- http://data.europa.eu/eli/dec_impl/2023/1795/oj
+- https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
+- https://www.aicpa-cima.com/resources/download/aicpa-exposure-drafts-proposed-2027-soc-2-trust-services-criteria-and-description-criteria
+- https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C
+- https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information
+- https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
+- https://www.journalofaccountancy.com/news/2026/oct/aicpa-partners-on-new-offering-that-assures-ai-systems-and-agents/
+- https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+- https://platform.claude.com/docs/en/manage-claude/data-residency
+- https://developers.openai.com/api/docs/guides/your-data
+- https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention
+- https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/07-compliance-and-regulation.md
 ---
 

@@ -1,10 +1,20 @@
 ---
-imported_hash: 2ca60dcac126f251
+imported_hash: ef7f6426b8ff76d0
 title: 2 — Graph Primitives
 summary: Most graphs waste their first decision. A step that could be a function call becomes an agent, and the team pays tokens and variance for a parse.
 order: 3
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
+- https://docs.langchain.com/langgraph
+- https://www.truefoundry.com/blog/graph-engineering-enterprise-guide
+- https://flowtivity.ai/blog/graph-engineering-2026-guide-openclaw-codex/
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 5
+- https://arxiv.org/abs/2309.02427
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/02-graph-primitives.md
 ---
 

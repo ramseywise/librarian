@@ -1,10 +1,15 @@
 ---
-imported_hash: ed4a251aaf0970bb
+imported_hash: 639ae54ef4570d37
 title: References
 summary: ★ = changed a claim in the notes. ⚑ = preprint only.
 order: 42
 kind: reading
 section: References
+origin: curated
+sources:
+- ../sources/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/references.md
 ---
 

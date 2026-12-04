@@ -1,10 +1,31 @@
 ---
-imported_hash: 3697e675bc40b98f
+imported_hash: d0a9ac3ac02fde18
 title: 1b — Index-time structures, agentic and conversational RAG
 summary: Tallybook's support lead asks the bot, "which plan changes caused the most refund complaints last year?" No single help-centre page holds that answer.
 order: 3
 kind: reading
 section: Notes
+origin: curated
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 4, 5
+- https://arxiv.org/abs/2305.15294
+- https://doi.org/10.18653/v1/2023.emnlp-main.151
+- https://arxiv.org/abs/2011.01060
+- https://arxiv.org/abs/2408.04259
+- https://arxiv.org/abs/2509.10697
+- https://arxiv.org/abs/2609.03874
+- https://arxiv.org/abs/2609.37226
+- https://arxiv.org/abs/2212.10509
+- https://arxiv.org/abs/2212.14024
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 6
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2
+- Rothman, *Context Engineering for Multi-Agent Systems* (Packt, 2025), ch. 3
+- Arsanjani & Bustos, *Agentic Architectural Patterns for Building Multi-Agent Systems* (Packt, 2026), ch. 3, ch. 9
+- Lakshmanan & Hapke, *Generative AI Design Patterns* (O'Reilly, 2025), ch. 4
+confidence: medium
+cleaned: 2026-11-07
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/01b-index-structures-and-agentic-rag.md
 ---
 

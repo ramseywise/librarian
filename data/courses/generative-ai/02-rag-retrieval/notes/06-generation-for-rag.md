@@ -1,10 +1,31 @@
 ---
-imported_hash: 1c02989875e77dde
+imported_hash: d558224c0e420724
 title: 6 — Generation for RAG
 summary: Tallybook's retriever now returns the refund page, and the bot still tells a customer they have 45 days.
 order: 11
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2310.05736
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 4, "LLMs and Text Generation" + labs 4.1 sampling, 4.2 prompt engineering, Assignment 4 "Fashion Forward Hub")
+- https://arxiv.org/abs/2401.14887
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- https://arxiv.org/abs/2311.09210
+- https://arxiv.org/abs/2410.05983
+- https://arxiv.org/abs/2301.00303
+- https://arxiv.org/abs/2007.01282
+- https://arxiv.org/abs/1907.09190
+- https://doi.org/10.18653/v1/2020.emnlp-main.272
+- https://arxiv.org/abs/2509.01092
+- https://arxiv.org/abs/2511.18659
+- https://arxiv.org/abs/2506.11555
+- https://arxiv.org/abs/2408.13533
+- https://arxiv.org/abs/2406.12824
+- https://arxiv.org/abs/2407.09252
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/06-generation-for-rag.md
 ---
 

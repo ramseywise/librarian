@@ -1,10 +1,12 @@
 ---
-imported_hash: 2b28e725e8785607
+imported_hash: 2001e606262f7e01
 title: 'Worked Example: SQLite Data Pipeline → The Scaling Trap (40 min, offline)'
 summary: 'The prompt is a trap in the useful sense: the tool you''re handed is correct for the exercise and wrong for the stated scale.'
 order: 34
 kind: reading
 section: Coding challenge / Examples
+units:
+- programming/backend-and-system-design/notes/05-estimation-and-scaling.md
 source: learn-ai-engineering/practice/interviewing/rounds/coding-challenge/examples/sqlite-pipeline-scaling.md
 ---
 

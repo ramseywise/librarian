@@ -1,10 +1,18 @@
 ---
-imported_hash: a73b021a205c4649
+imported_hash: 668f6f8f82fbe144
 title: References
 summary: No book has a chapter on LLM observability that this pillar relies on.
 order: 9
 kind: reading
 section: References
+origin: curated
+sources:
+- ../resources.md (section "06 — Observability and evals", copied 2026-10-31)
+- https://github.com/pedroalexleite/Learning-LangFuse
+- https://github.com/gustavobrieva1/langfuse-evaluation
+- https://github.com/Log-LogN/langfuse-mcp-python
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/06-observability/references.md
 ---
 

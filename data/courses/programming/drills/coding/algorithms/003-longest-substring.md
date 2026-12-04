@@ -1,5 +1,5 @@
 ---
-imported_hash: f9bf68010ce30895
+imported_hash: e845a864782296c3
 title: LC 3 — Longest Substring Without Repeating Characters
 summary: Given a string s, return the length of the longest contiguous substring that contains no repeated characters.
 order: 5
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - sliding-window
+url: https://leetcode.com/problems/longest-substring-without-repeating-characters/
 source: learn-ai-engineering/programming/drills/coding/algorithms/003-longest-substring.md
 ---
 

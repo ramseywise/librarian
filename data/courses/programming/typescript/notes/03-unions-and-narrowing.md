@@ -1,10 +1,21 @@
 ---
-imported_hash: 7a4506869bec03e0
+imported_hash: 52b154e54ee29f26
 title: 3 — Unions and Narrowing
 summary: 'function show(id: ID): string { return id.toUpperCase(); // error: toUpperCase doesn''t exist on number }'
 order: 4
 kind: reading
 section: Notes
+wiki:
+- ts-unions
+- ts-narrowing
+- ts-discriminated-unions
+- ts-type-predicates
+- ts-exhaustiveness
+origin: curated
+sources:
+- TypeScript Handbook, Narrowing — https://www.typescriptlang.org/docs/handbook/2/narrowing.html (CC-BY 4.0; paraphrased)
+- typescript-exercises — https://github.com/typescript-exercises/typescript-exercises (MIT; vendored in practice/)
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/typescript/notes/03-unions-and-narrowing.md
 ---
 

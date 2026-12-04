@@ -1,10 +1,24 @@
 ---
-imported_hash: c9b721aa83415e8f
+imported_hash: bf55541b22abb6b8
 title: 7 — Multilevel Models and Partial Pooling
 summary: Suppose Larkspur runs its checkout test in 24 markets, and the dashboard shows one market with a lift three times the average.
-order: 10
+order: 11
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/ch07_multilevel_models.py
+- https://arxiv.org/abs/0907.2478 (Gelman, Hill and Yajima, J. Research on Educational Effectiveness, 2012)
+- https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf (Gelman and Loken, unpublished working paper, 2013)
+- https://doi.org/10.1037/met0000078 (McNeish, Stapleton and Silverman, Psychological Methods, 2017)
+- https://eprints.whiterose.ac.uk/89757 (Bell and Jones, Political Science Research and Methods, 2015)
+- https://doi.org/10.3368/jhr.50.2.317 (Cameron and Miller, J. Human Resources, 2015; authors' draft, sections cited only)
+- https://www.statsmodels.org/stable/mixed_linear.html
+- McElreath, Statistical Rethinking (draft of November 2015) (McElreath, draft of November 2015, ch. 12 and 13)
+- McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 7 and 12)
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/07-multilevel-models-and-partial-pooling.md
 ---
 

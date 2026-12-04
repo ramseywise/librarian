@@ -1,10 +1,17 @@
 ---
-imported_hash: b0ebeb48102b4316
+imported_hash: 66608dfcc9473097
 title: References
 summary: 'Papers routed here by the weekly DAIR sync: Zhou et al.'
 order: 10
 kind: reading
 section: References
+origin: curated
+sources:
+- ../resources.md (section "03/04 — Agents and frameworks", copied 2026-10-31)
+- https://github.com/ksm26/AI-Agents-in-LangGraph
+- https://github.com/YunghuiHsu/Long-Term-Agentic-Memory-With-LangGraph
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/references.md
 ---
 

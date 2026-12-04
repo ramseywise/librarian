@@ -1,10 +1,28 @@
 ---
-imported_hash: e79c85115921e91c
+imported_hash: 5b6478d2e69d7fd8
 title: 9 — Test-Time Search Instead of Training
 summary: Training costs a GPU cluster and weeks. Sampling costs an API call.
 order: 17
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1909.13231 (Sun et al., Test-Time Training with Self-Supervision, ICML 2020)
+- 'Koenigstein, "AI Agents: The Definitive Guide" (O''Reilly, 2026)'
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 6)
+- https://arxiv.org/abs/2203.07814
+- https://arxiv.org/abs/2203.11171
+- https://arxiv.org/abs/2509.06870
+- https://arxiv.org/abs/2409.12917
+- https://arxiv.org/abs/2503.04412
+- https://arxiv.org/abs/2501.04519
+- https://arxiv.org/abs/2405.14333
+- https://arxiv.org/abs/2502.06807
+- https://arxiv.org/abs/2411.07279
+- https://arxiv.org/abs/2601.16175
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 8, 16, 17'
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/09-test-time-search-and-training.md
 ---
 

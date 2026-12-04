@@ -1,5 +1,5 @@
 ---
-imported_hash: c9074ee13cb7fb3d
+imported_hash: 692e05bb6e0d6f19
 title: LC 33 — Search in Rotated Sorted Array
 summary: An ascending sorted array of distinct integers has been rotated at some unknown pivot (e.g.
 order: 21
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - binary-search
+url: https://leetcode.com/problems/search-in-rotated-sorted-array/
 source: learn-ai-engineering/programming/drills/coding/algorithms/033-search-in-rotated-sorted-array.md
 ---
 

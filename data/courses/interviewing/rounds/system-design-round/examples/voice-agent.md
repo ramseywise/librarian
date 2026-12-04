@@ -1,10 +1,18 @@
 ---
-imported_hash: 9899d62ae8fac70d
+imported_hash: d6abfd9ac3c003e9
 title: 'Example: A Voice Agent That Runs and Scores Phone Conversations'
 summary: '"Design a voice agent that conducts thousands of structured phone conversations a day, across several client verticals, and scores each one."'
 order: 72
 kind: reading
 section: System design round / Examples
+units:
+- ai-engineering/08-multimodal-engineering/notes/04-speech-and-voice-agents.md
+- generative-ai/07-agentic-applications/notes/03-real-time-multimodal-agents.md
+- generative-ai/08-eval/notes/15-calibration-against-human-labels.md
+- generative-ai/08-eval/notes/04-graders.md
+- data-science/01-classical-ml/notes/13-automate-review-or-reject.md
+- ai-engineering/05-graph-engineering/notes/08-governance-and-production.md
+- ai-engineering/09-safety-and-security/notes/07-compliance-and-regulation.md
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/examples/voice-agent.md
 ---
 

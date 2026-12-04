@@ -1,5 +1,5 @@
 ---
-imported_hash: 61293b2c8477bc5b
+imported_hash: b20710e4abea0375
 title: 4 — Reshaping and Joins
 summary: The shop's orders say that dev bought a kettle.
 order: 5
@@ -9,6 +9,15 @@ tier: practitioner
 depth: core
 depth_sections:
   'What one row means: tidy data': intro
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 8; 3rd ed. open access at https://wesmckinney.com/book/data-wrangling
+- Wickham, Tidy Data (JSS 2014), https://doi.org/10.18637/jss.v059.i10
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 3; https://jakevdp.github.io/PythonDataScienceHandbook/03.07-merge-and-join.html
+- https://pandas.pydata.org/docs/user_guide/merging.html
+- https://pandas.pydata.org/docs/user_guide/reshaping.html
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/04-reshaping-and-joins.md
 ---
 

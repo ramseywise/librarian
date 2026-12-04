@@ -1,10 +1,43 @@
 ---
-imported_hash: 1d0447be3fc60408
+imported_hash: 44b3847da2c55bb7
 title: 4 — Load balancing and rate limiting
 summary: A balancer takes one address and spreads requests over many servers, removing dead ones.
 order: 5
 kind: reading
 section: Notes
+wiki:
+- load-balancing
+- power-of-two-choices
+- least-connections
+- round-robin
+- herding
+- consistent-hashing
+- virtual-nodes
+- maglev-hashing
+- lame-duck
+- rate-limiting
+- token-bucket
+- leaky-bucket
+- gcra
+- fixed-window
+- sliding-window-log
+- sliding-window-counter
+- distributed-rate-limit
+origin: synthesis
+sources:
+- Mitzenmacher, The Power of Two Choices in Randomized Load Balancing (IEEE TPDS 2001) — https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf
+- Karger et al., Consistent Hashing and Random Trees (STOC 1997) — https://www.cs.princeton.edu/courses/archive/fall09/cos518/papers/chash.pdf
+- 'Eisenbud et al., Maglev: A Fast and Reliable Software Network Load Balancer (NSDI 2016) — https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf'
+- DeCandia et al., Dynamo (SOSP 2007) — https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+- Envoy docs, Supported load balancers — https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers
+- NGINX docs, Using nginx as HTTP load balancer — https://nginx.org/en/docs/http/load_balancing.html
+- Google SRE Book, Load Balancing in the Datacenter — https://sre.google/sre-book/load-balancing-datacenter/
+- Cloudflare blog, How we built rate limiting capable of scaling to millions of domains — https://blog.cloudflare.com/counting-things-a-lot-of-different-things/
+- Redis docs, INCR rate limiter patterns — https://redis.io/docs/latest/commands/incr/
+- RFC 6585, Additional HTTP Status Codes — https://www.rfc-editor.org/rfc/rfc6585
+- gRPC, Load balancing — https://grpc.io/blog/grpc-load-balancing/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/04-load-balancing-and-rate-limiting.md
 ---
 

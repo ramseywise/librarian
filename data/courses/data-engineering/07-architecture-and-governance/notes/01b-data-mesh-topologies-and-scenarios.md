@@ -1,10 +1,17 @@
 ---
-imported_hash: 53f41af59f26c7c0
+imported_hash: c76de6e3b40678ca
 title: 'Data mesh: topologies and scenarios'
 summary: 'Two of the four are centralised. A mesh is not the absence of central teams: a platform team and a governance group still exist, as Serra''s architecture diagram makes clear.'
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- James Serra, Deciphering Data Architectures (O'Reilly, 2024), ch. 13
+- 'Strengholt, Data Mesh: Topologies and domain granularity, Towards Data Science (saved 2025)'
+- https://martinfowler.com/articles/data-mesh-principles.html
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/07-architecture-and-governance/notes/01b-data-mesh-topologies-and-scenarios.md
 ---
 

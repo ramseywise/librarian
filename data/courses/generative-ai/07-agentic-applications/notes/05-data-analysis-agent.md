@@ -1,10 +1,19 @@
 ---
-imported_hash: 0a3b6109e33a874b
+imported_hash: 34974f3b52e943ec
 title: '5 — A Data-Analysis Agent: Answers That Survive Recomputation'
 summary: Ask a data agent which day customers tip the most, and it may run a correct query, answer "Sunday, $3.26 per bill", and be wrong about what you meant.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2408.14717 (Biswal et al., Text2SQL is Not Enough, 2024)
+- https://arxiv.org/abs/2408.05109 (Liu et al., A Survey of Text-to-SQL in the Era of LLMs, 2024)
+- https://arxiv.org/abs/2310.10634 (Xie et al., OpenAgents, 2023)
+- https://arxiv.org/abs/2510.17797 (Prabhakar et al., Enterprise Deep Research, 2025)
+- practice/data-analysis-agent (written for this note, runs offline over the data-analytics datasets)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/05-data-analysis-agent.md
 ---
 

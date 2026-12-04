@@ -1,10 +1,15 @@
 ---
-imported_hash: 8032b03ed46f1484
+imported_hash: 3e082787b9e790f4
 title: 'Example: Finding Interchangeable Industrial Parts'
 summary: '"Industrial companies each keep their own parts catalogue, full of duplicates and of parts from different makers that would do the same job.'
 order: 69
 kind: reading
 section: System design round / Examples
+units:
+- data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank.md
+- data-science/05-time-series-and-recommenders/notes/05-learning-a-similarity-function.md
+- data-science/01-classical-ml/notes/13-automate-review-or-reject.md
+- ai-engineering/08-multimodal-engineering/notes/02-document-understanding.md
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/examples/part-matching.md
 ---
 

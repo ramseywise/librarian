@@ -1,10 +1,31 @@
 ---
-imported_hash: 5bcb037f3566358c
+imported_hash: 4af83edbae82c3e2
 title: 5 — Estimation and scaling
 summary: 'An estimate exists to decide something: whether one database is enough, whether the data fits on one machine, whether a design is off by a factor of a hundred.'
 order: 6
 kind: reading
 section: Notes
+wiki:
+- back-of-envelope-estimation
+- peak-factor
+- queueing-utilisation
+- erlang-c
+- m-m-c-queue
+- statistical-multiplexing
+- availability-nines
+- error-budget
+- series-availability
+- amdahl-law
+- read-replica-scaling
+- sharding
+- hot-key-limit
+- closed-loop-load-test
+origin: synthesis
+sources:
+- Google SRE Book, Embracing Risk — https://sre.google/sre-book/embracing-risk/
+- Google SRE Book, Service Level Objectives — https://sre.google/sre-book/service-level-objectives/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/05-estimation-and-scaling.md
 ---
 

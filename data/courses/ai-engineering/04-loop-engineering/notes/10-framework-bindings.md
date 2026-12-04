@@ -1,10 +1,19 @@
 ---
-imported_hash: 677f40ae040617c6
+imported_hash: e197c15b23672f27
 title: 10 — Framework Bindings
 summary: 'Frameworks name the same loop parts differently, and they differ on the one that causes most trouble: who stops the loop.'
 order: 12
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://adk.dev/agents/workflow-agents/loop-agents/
+- https://vercel.com/kb/guide/how-to-run-a-multi-step-research-agent-on-vercel
+- https://vercel.com/i/what-are-agentic-workflows
+- https://www.langchain.com/blog/the-art-of-loop-engineering
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 8
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/10-framework-bindings.md
 ---
 

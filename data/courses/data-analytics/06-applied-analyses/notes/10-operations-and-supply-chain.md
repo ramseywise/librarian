@@ -1,10 +1,16 @@
 ---
-imported_hash: b1c11dac0630717f
+imported_hash: db2bbd89e78d475f
 title: 'Operations and supply chain: stock and reserve'
 summary: A forecast of 1,120 units is not an order of 1,120 units.
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- Makridakis et al., The M5 uncertainty competition, International Journal of Forecasting, 2022 (abstract only)
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/10-operations-and-supply-chain.md
 ---
 

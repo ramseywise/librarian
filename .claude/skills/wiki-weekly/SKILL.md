@@ -13,7 +13,7 @@ allowed-tools:
   - Bash(uv run librarian wiki log weekly *)
 ---
 
-You are writing the wiki's weekly review. This is not the course `/weekly` from `learn-ai-engineering`, which reports on course tests, reviewer findings, readings and decks: this one covers `data/wiki/` only.
+You are writing the wiki's weekly review. This is not the course `/weekly`, which reports on course tests, reviewer findings, readings and decks: this one covers `data/wiki/` only.
 
 ## Core rule
 

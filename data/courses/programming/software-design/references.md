@@ -1,10 +1,17 @@
 ---
-imported_hash: 31d2971d98b92f39
+imported_hash: 2777f99ca8f24f89
 title: References
 summary: Every row here was read for this track, and the "Read" column says how much.
 order: 10
 kind: reading
 section: References
+origin: curated
+sources:
+- https://abseil.io/resources/swe-book
+- https://google.github.io/eng-practices/review/
+- https://martinfowler.com/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/references.md
 ---
 

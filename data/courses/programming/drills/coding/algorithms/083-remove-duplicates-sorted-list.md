@@ -1,5 +1,5 @@
 ---
-imported_hash: 95d7c8155d2cd5a5
+imported_hash: 12e900dee99e0a44
 title: LC 83 — Remove Duplicates from Sorted List
 summary: Given the head of a sorted linked list, remove duplicate nodes so each value appears only once (keeping the first occurrence), and return the head of the modified list.
 order: 42
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - linked-list
+url: https://leetcode.com/problems/remove-duplicates-from-sorted-list/
 source: learn-ai-engineering/programming/drills/coding/algorithms/083-remove-duplicates-sorted-list.md
 ---
 

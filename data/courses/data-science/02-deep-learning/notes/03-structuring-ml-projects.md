@@ -1,10 +1,24 @@
 ---
-imported_hash: 5d2c3b53c0b888e5
+imported_hash: 87b310638747bc25
 title: Structuring ML projects
 summary: 'Your two quizzes are the case studies: a bird detector for the city of Peacetopia and an autonomous-driving perception system.'
 order: 5
 kind: reading
 section: Notes
+requires:
+- data-science/02-deep-learning/notes/01-neural-networks-fundamentals.md
+- data-science/01-classical-ml/notes/04-model-evaluation.md
+tier: practitioner
+depth: core
+origin: synthesis
+sources:
+- ../practice/ng-deep-learning/Structuring Machine Learning Projects/
+- https://www.coursera.org/specializations/deep-learning
+- https://doi.org/10.1023/A:1007379606734
+- https://arxiv.org/abs/1411.1792
+- https://home-wordpress.deeplearning.ai/wp-content/uploads/2022/03/andrew-ng-machine-learning-yearning.pdf
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/02-deep-learning/notes/03-structuring-ml-projects.md
 ---
 
@@ -299,8 +313,8 @@ Course 3 has no programming assignments, and the two quizzes are your submission
 
 | Set | Runs |
 |---|---|
-| [Week 1: Peacetopia](https://github.com/ramseywise/learn-ai-engineering/blob/main/data-science/02-deep-learning/practice/ng-deep-learning/Structuring%20Machine%20Learning%20Projects/Week%201%20Quiz%20-%20Bird%20recognition%20in%20the%20city%20of%20Peacetopia%20%28case%20study%29.md) | Read: a markdown quiz |
-| [Week 2: Autonomous driving](https://github.com/ramseywise/learn-ai-engineering/blob/main/data-science/02-deep-learning/practice/ng-deep-learning/Structuring%20Machine%20Learning%20Projects/Week%202%20Quiz%20-%20Autonomous%20driving%20%28case%20study%29.md) | Read: a markdown quiz |
+| Week 1: Peacetopia | Read: a markdown quiz |
+| Week 2: Autonomous driving | Read: a markdown quiz |
 
 The numbers described as Peacetopia's come from the quiz, and every digits number came from running the code shown.
 

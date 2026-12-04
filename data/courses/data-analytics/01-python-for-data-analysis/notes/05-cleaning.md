@@ -1,5 +1,5 @@
 ---
-imported_hash: 923d7e9c80713fdf
+imported_hash: 9273a48d0a15de6e
 title: 5 — Cleaning
 summary: The shop's export was loaded in chapter 2 so that the frame matched the file, and the file is a mess.
 order: 6
@@ -7,6 +7,15 @@ kind: reading
 section: Notes
 tier: practitioner
 depth: core
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 6-7; 3rd ed. open access at https://wesmckinney.com/book/data-cleaning
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 3, Handling Missing Data; https://jakevdp.github.io/PythonDataScienceHandbook/03.04-missing-values.html
+- Wickham, Tidy Data (JSS 2014), https://doi.org/10.18637/jss.v059.i10
+- https://pandas.pydata.org/docs/user_guide/missing_data.html
+- https://pandas.pydata.org/docs/whatsnew/v3.0.0.html
+confidence: high
+cleaned: 2026-11-17
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/05-cleaning.md
 ---
 

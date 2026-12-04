@@ -1,10 +1,44 @@
 ---
-imported_hash: 8e7ec176c1797c5f
+imported_hash: 26901f2b635f57ae
 title: 5 — Compression and Compaction
 summary: Compaction lets a long-running agent keep going, and it's also how an agent forgets the rule that mattered.
 order: 6
 kind: reading
 section: Notes
+wiki:
+- context-compaction
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2310.05029
+- https://arxiv.org/abs/2601.07190
+- https://arxiv.org/abs/2310.05736
+- https://arxiv.org/abs/2304.08467
+- https://arxiv.org/abs/2602.15902
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://developers.openai.com/api/docs/guides/compaction
+- https://github.com/davidkimai/Context-Engineering (00_COURSE/02_context_processing/01–02, 00_COURSE/03_context_management/01–04) — snapshot 2026-08-14)
+- Bojie Li, AI Agents in Depth (2026), ch. 2 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2610.28577
+- https://arxiv.org/abs/2310.08560
+- https://arxiv.org/abs/2608.22752
+- https://arxiv.org/abs/2608.11242
+- https://arxiv.org/abs/2610.02163
+- https://papers.voltropy.com/LCM
+- https://arxiv.org/abs/2609.37725
+- https://arxiv.org/abs/2512.24601
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 6, 10 — sources/context-engineering-multi-agent-systems/
+- https://www.microsoft.com/en-us/research/wp-content/uploads/2025/06/Code_Researcher-1.pdf
+- https://arxiv.org/abs/2502.15589
+- https://arxiv.org/abs/2510.24699
+- https://arxiv.org/abs/2605.30785
+- https://arxiv.org/abs/2607.23809
+- https://arxiv.org/abs/2608.21690
+- https://arxiv.org/abs/2604.03679
+- https://arxiv.org/abs/2512.07921
+- https://arxiv.org/abs/2611.05306
+- https://arxiv.org/abs/2611.34147
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/05-compression-compaction.md
 ---
 
@@ -136,6 +170,10 @@ Claude Code layers five mechanisms, cheapest and most cache-controllable first:
 
 Lossless Context Management (LCM) applies the same ideas outside Claude Code ([papers.voltropy.com/LCM](https://papers.voltropy.com/LCM) (Ehrlich & Blackman, 2026-02)). Every message and tool result goes to an immutable store. The summaries the model sees are "a derived cache; the immutable history remains the sole source of truth", and the agent can grep or expand back into the originals. Its compaction escalates through three levels, and the last one is a deterministic 512-token truncation with "No LLM involved". That guarantees each pass shrinks the context, which is the same job Claude Code's circuit breaker does. LCM's authors are a vendor, and they report a single benchmark. On OOLONG with Opus 4.6, their agent averaged 74.8 against Claude Code's 70.3 across 8K–1M tokens. Claude Code was slightly ahead at 8K and 16K. The paper also concedes that "we cannot deterministically guarantee that the agent will always" recover what it needs from the store.
 
+### Compaction is also a cost lever, not just a capacity one
+
+Serving cost rises with context width on its own, independent of whether the extra tokens help: at 256K vs. 16K context, a vLLM/H100 deployment costs **3.6x to 7x more per generated token** across three open-weight models (GLM 5.2, Kimi K2.6, Qwen 3 Coder Next) ([arXiv:2611.05306](https://arxiv.org/abs/2611.05306) (Belcak et al., NVIDIA, 2026-11, preprint); self-reported). The paper compares three regimes: Full-History Accumulation (FHA, no compaction, uncapped), End-of-Conversation Compaction (EoCC, compact whenever a deliberately low threshold — 12K to 36K tokens in the main experiments, against 200K+ reference windows — is crossed, repeating as needed), and Single-Action Compaction (SAC, discard the conversation after every single environment action). Across 6 long-horizon benchmarks and every threshold setting tried, EoCC held accuracy roughly flat against uncapped FHA (Opus: -3.7 to +5.6pp; GPT: -3.3 to +4.4pp) while using far less context — on SWE-bench Verified, Opus's best EoCC setting scored 74.8% at a 24K context limit / 18K compaction threshold (vs. 70.0% for uncapped FHA) and GPT's best scored 88.8% at 48K/36K (vs. 84.4% for uncapped FHA); these are best-of-sweep numbers, not typical ones (Opus ranged 68.8-74.8% across settings). FRAMES was the one benchmark where compaction lost at every EoCC setting tried (Opus -1.3 to -3.7pp, GPT -1.5 to -3.3pp). It's EoCC, not SAC, that the authors estimate saves 2.2x-8.8x (Opus) and 2.4x-5.0x (GPT) in serving cost — a *modeled* estimate (their Appendix B) using a 16K-to-256K cost ratio of r=0.20, itself an average of three open-weight models' measured H100 decode throughput, not a measured bill. SAC goes further on context size (median peak live context of only 7-9K tokens, vs. 15-200K+ under FHA) but the paper reports no cost-savings multiple for it. Compaction is not free of risk at tight thresholds: at 16K/12K, a small open-weight model (Qwen 3 Coder Next) collapsed from 53.0% to 3.6% under EoCC — the paper tested this collapse under EoCC, not SAC, which it did not run on open-weight models — while two of the other four open-weight models tried (Qwen 3.6 27B, MiniMax M2.7) held up much better and the remaining two (Gemma 4 31B, Step 3.7 Flash) lost less than Qwen 3 Coder Next but still lost ground; every model loses *some* SWE-bench accuracy at the tightest setting, so compacting this aggressively depends on the model being strong enough to compact well, the same condition the harness-delegation result [above](03-budgeting-the-window.md#allocation-frameworks) runs into for sub-call delegation. The same selective-reading-plus-compaction approach also won on long-*input* (not just long-history) tasks at the 16K/12K setting: RULER recall rose from 62.5% to 95.7% (Opus) and AA-LCR from 65.0% to 84.0% (Opus), against reading everything. Read the savings figures as an upper-bound sketch, not a verified bill: no seeds or confidence intervals are reported, and the authors are NVIDIA employees (self-reported).
+
 ### Letting the model edit its own context
 
 The ladder above is a harness deciding what the model sees. **Context Language Models** (CLMs) hand that job to the model. The live context is exposed as a file, which the model reads and rewrites with ordinary shell commands. It decides when to drop, summarize, or restore a span ([arXiv:2609.37725](https://arxiv.org/abs/2609.37725) (Shao et al., 2026-09)). Run zero-shot on Qwen3.6-27B with a 32K limit, CLMs scored 59.4% on BrowseComp-Plus. That was 11.4% (relative) above the strongest baseline, Codex-style summarization, and used 21.5% fewer prefix-reuse FLOPs. Three caveats:
@@ -146,6 +184,10 @@ The ladder above is a harness deciding what the model sees. **Context Language M
 **Prompting is the weak point.** Focus gives a ReAct coding agent `start_focus` and `complete_focus` tools: on completion the agent writes what it tried, learned and concluded into a persistent knowledge block, and every message since the checkpoint is deleted ([arXiv:2601.07190](https://arxiv.org/abs/2601.07190) (Verma, 2026-01, preprint)). On five hand-picked SWE-bench Lite instances with Claude Haiku 4.5 and a 150-step cap, total tokens fell 22.7% (14.9M to 11.5M) at the same 3/5 resolved. That took a prompt that forced compression every 10 to 15 tool calls plus reminders: a passive prompt gave 1 to 2 compressions and about 6% savings. Savings ranged from 57% on one instance to 110% *more* tokens on another (pylint, 4.3M vs 2.1M), where discarded context forced re-exploration. N=5, one run each, so read it as a mechanism demo; it shows that models do not compress unprompted, not how much it saves.
 
 **A trained external manager.** AdaCoM puts a small trained model, not the agent, in charge of the edits. A Qwen3-4B-Instruct manager, trained with SFT then GRPO against the final-answer reward plus rule-based process rewards, emits a list of edits (ids, new content, empty to delete) before each step of a frozen agent ([arXiv:2605.30785](https://arxiv.org/abs/2605.30785) (Yi et al., 2026-05, preprint)). On BrowseComp-Plus (150 test tasks, 35 steps, mean@3), it lifted four agents' average from **24.17 to 33.60 (+39.0% relative)**, with +95.0% on Kimi-K2. A fixed summarize-every-step manager (SumCoM) averaged 29.39 and *hurt* GLM-4.5-Air (32.56 to 26.44), and the untrained manager averaged 22.01, below ReAct. The learned strategy differed by agent: the agent with the weakest ReAct score (DeepSeek-V3) had its context cut to about 1.9K tokens on average, nearly every round, while the strongest (GLM-4.5-Air) kept about 7.0K and was edited rarely. The authors read this as an effective-context-length effect, which is inferred from four agents and not tested. Caveats: the managed agents were capped at 32K against native 128K-256K windows for ReAct, so cap and edits are not separated; there is no cost or latency figure; edits to earlier context break prefix caching; and no confidence intervals are given.
+
+### Model-driven vs. harness-driven compaction
+
+Everything above is the harness deciding when and how much to compact. A direct comparison of letting the model itself decide, via a collapse/retrieve API it calls freely, against a fixed harness-driven threshold, found the model-driven approach winning by a wide and model-dependent margin on long document QA ([arXiv:2611.34147](https://arxiv.org/abs/2611.34147) (Devoto et al., NVIDIA, 2026-11, preprint)). On OfficeQA Pro v2 (90 questions) at a 32K budget, GPT-6.1 Sol's score nearly tripled under model-driven compaction versus harness-driven (21% to 56%), and Opus trailed the harness baseline until the budget was large; Kimi K3 used fewer tokens at higher accuracy than the harness baseline at both 32K and 64K. How much each model actually used the API varied widely: Opus compacted in only 4% of tasks against 42-53% for the other models tested, and compaction strength (median shrink of the request per compaction call) ranged from 3.7x (GPT) to 1.5x (Opus), with Kimi at 2.1x and DeepSeek at 1.8x. Re-retrieval rates after a collapse — how often the model asks for the collapsed span back — differed just as much (GPT 19%, Opus 14%, Kimi 7%, DeepSeek 3%; these are lower bounds). The paper calls out "context anxiety": without an explicit instruction to compact only near 85% occupancy, models compact much earlier on their own (Kimi, DeepSeek) and lose about 8 points of accuracy (Kimi, DeepSeek) at budgets of 128K tokens or more — so a model given the freedom to decide still needs to be told roughly when. A smaller gain held under tighter resource constraints too: Suffix KV reuse (Qwen3.6-27B on SGLang) cut prefill compute 4-15% with no accuracy change. The effect was smaller on MLE-bench Lite, where model-driven compaction helped mainly at the tightest budgets — so the benefit is not universal across task types.
 
 ### Isolation beats compression
 

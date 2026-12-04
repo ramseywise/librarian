@@ -1,10 +1,18 @@
 ---
-imported_hash: f6dd76ca7c25992b
+imported_hash: 9e42a1d581124e85
 title: References
 summary: ★ marks a reading that changed a claim in the notes.
 order: 8
 kind: reading
 section: References
+origin: curated
+sources:
+- https://www.manning.com/books/machine-learning-engineering-in-action
+- https://arxiv.org/abs/1810.11953
+- https://arxiv.org/abs/2209.09125
+- https://arxiv.org/abs/2011.09926
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/06-ml-platform/references.md
 ---
 

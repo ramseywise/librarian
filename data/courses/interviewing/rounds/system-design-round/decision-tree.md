@@ -1,10 +1,18 @@
 ---
-imported_hash: c65e931b9677db57
+imported_hash: 9f47f4f8f0c9be81
 title: System Design — Decision Tree
 summary: 'The middle layer between the 5-step process (too abstract under pressure: "design the components") and the pillar notes (too deep when you have 40 seconds).'
 order: 62
 kind: reading
 section: System design round
+units:
+- data-engineering/01-storage-and-compute-foundations
+- generative-ai/02-rag-retrieval/notes/07-rag-in-production.md
+origin: synthesized
+sources:
+- interviewing/rounds/system-design-round/study-guide.md (the 5-step process + component table)
+confidence: high
+cleaned: 2026-07-30
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/decision-tree.md
 ---
 

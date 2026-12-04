@@ -1,10 +1,39 @@
 ---
-imported_hash: b76396a3492e8487
+imported_hash: 14d04d9a002adfb7
 title: 6 — Serving at Scale
 summary: Autoscaling on GPU utilization, routing with round-robin and running batches until the longest request finishes are the defaults many teams inherit from web serving or vendor recipes.
 order: 7
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 15–16
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 9
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 2, 8, 10
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 8
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 5
+- Arsanjani & Bustos, Agentic Architectural Patterns (Packt, 2026), ch. 2
+- https://www.usenix.org/conference/osdi22/presentation/yu
+- https://arxiv.org/abs/2309.06180
+- https://arxiv.org/abs/2305.05176
+- https://arxiv.org/abs/1612.03079
+- https://arxiv.org/abs/2406.18665
+- https://arxiv.org/abs/2504.19720
+- https://arxiv.org/abs/2508.12631
+- https://arxiv.org/abs/2207.00032
+- https://arxiv.org/abs/2310.01889
+- https://arxiv.org/abs/2512.14080
+- https://arxiv.org/abs/1909.08053
+- https://arxiv.org/abs/1811.06965
+- https://arxiv.org/abs/2006.16668
+- https://arxiv.org/abs/2407.06204
+- https://arxiv.org/abs/2112.06905
+- https://arxiv.org/abs/2310.12963
+- https://arxiv.org/abs/2312.17238
+- https://arxiv.org/abs/2306.02561
+- https://doi.org/10.18653/v1/2024.acl-long.70
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/06-serving-at-scale.md
 ---
 

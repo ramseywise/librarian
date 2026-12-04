@@ -1,10 +1,27 @@
 ---
-imported_hash: 753c07f3e20d11c3
+imported_hash: 6018c3f622aa2925
 title: Two-tower retrieval and offline and online evaluation
 summary: Once a catalogue reaches millions of items and new ones arrive every hour, an item-item matrix no longer fits and a new item has no history to work from.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
+depth: core
+depth_sections:
+  Why large systems retrieve first: intro
+  'Training: in-batch softmax and its bias': deep
+  'Offline evaluation: counterfactual estimates': deep
+origin: synthesis
+sources:
+- ../references.md
+- MovieLens 100K (Harper & Konstan, 2015)
+- https://doi.org/10.1145/2843948
+- https://doi.org/10.1145/2959100.2959190
+- https://doi.org/10.1145/582415.582418
+- https://arxiv.org/abs/1003.0146
+- https://arxiv.org/abs/2507.09331
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/notes/03-two-tower-and-evaluation.md
 ---
 

@@ -1,10 +1,18 @@
 ---
-imported_hash: d92b4f0783f34ba8
+imported_hash: 0805070f4599ab13
 title: References
 summary: ★ marks a reading that changed a claim in the notes.
 order: 8
 kind: reading
 section: References
+origin: curated
+sources:
+- https://www.vldb.org/pvldb/vol11/p1781-schelter.pdf
+- https://mlsys.org/Conferences/2019/doc/2019/167.pdf
+- https://sre.google/sre-book/managing-incidents/
+- https://arxiv.org/abs/1810.11953
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/references.md
 ---
 

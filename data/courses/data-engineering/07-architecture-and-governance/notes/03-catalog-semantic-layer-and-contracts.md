@@ -1,10 +1,43 @@
 ---
-imported_hash: 8d287d4871b0db27
+imported_hash: 9ebcb2b47866982b
 title: Catalog, semantic layer and data contracts
 summary: The mobility team wants to store fares in cents, and asks who that will hurt.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://doi.org/10.1145/2882903.2903730
+- https://static.aminer.org/pdf/20170130/pdfs/sigmod/zawvzadb9lb8xexcqvnr41prh5tmk7jc.pdf
+- https://raw.githubusercontent.com/datahub-project/datahub/master/docs/architecture/metadata-ingestion.md
+- https://raw.githubusercontent.com/datahub-project/datahub/master/docs/glossary/business-glossary.md
+- https://raw.githubusercontent.com/datahub-project/datahub/master/docs/ownership/ownership-types.md
+- https://docs.open-metadata.org/v2.0.x/how-to-guides/data-governance/classification/tiers.md
+- https://docs.open-metadata.org/v2.0.x/how-to-guides/data-governance/glossary/approval.md
+- https://docs.open-metadata.org/v2.0.x/how-to-guides/data-governance/glossary/assets.md
+- https://docs.open-metadata.org/v2.0.x/how-to-guides/data-insights/kpi.md
+- https://docs.open-metadata.org/v2.0.x/how-to-guides/data-insights/report.md
+- https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+- https://engineering.fb.com/data-infrastructure/nemo/
+- https://datalere.com/articles/preliminary-survey-results-on-data-catalog-adoption
+- https://docs.getdbt.com/docs/build/about-metricflow
+- https://docs.getdbt.com/docs/build/entities
+- https://docs.getdbt.com/docs/build/join-logic
+- https://docs.getdbt.com/docs/build/ratio
+- https://docs.getdbt.com/docs/build/latest-metrics-spec
+- https://docs.getdbt.com/docs/build/measures
+- https://docs.getdbt.com/docs/build/metricflow-commands
+- https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl
+- https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026
+- https://docs.cube.dev/docs/data-modeling/joins.md
+- https://docs.cube.dev/docs/data-modeling/multi-fact-views.md
+- https://docs.cube.dev/cube-core/index.md
+- https://arxiv.org/abs/2311.07509 (Sequeda et al., GRADES-NDA 2024, arXiv v1, full)
+- https://arxiv.org/abs/2405.11706 (Allemang and Sequeda, arXiv v1, full; ISWC 2024 chapter not read)
+- https://arxiv.org/abs/2604.25149 (Rumiantsau and Fokeev, preprint, full; companion repo not read)
+- https://martinfowler.com/articles/data-mesh-principles.html
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-engineering/07-architecture-and-governance/notes/03-catalog-semantic-layer-and-contracts.md
 ---
 

@@ -1,10 +1,22 @@
 ---
-imported_hash: c4593deccfb175e4
+imported_hash: e182b95de500b07c
 title: 1 — JavaScript for Python Developers
 summary: 'There are no runtime types. x as User (a type assertion: you tell the checker the type) checks nothing, and an interface produces no code.'
 order: 2
 kind: reading
 section: Notes
+wiki:
+- javascript-basics
+- ts-runtime
+- equality
+- truthiness
+- arrays-objects
+- maps-sets
+origin: curated
+sources:
+- TypeScript Handbook — https://www.typescriptlang.org/docs/handbook/ (CC-BY 4.0; paraphrased, not copied)
+- MDN JavaScript Guide — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide (CC-BY-SA 2.5; read, not copied)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/typescript/notes/01-js-for-python-devs.md
 ---
 

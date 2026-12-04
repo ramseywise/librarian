@@ -1,10 +1,17 @@
 ---
-imported_hash: d1a8ab44163a91e4
+imported_hash: 4e998ff6143b370d
 title: 4 — Idempotency and backfills
 summary: Every pipeline gets run twice eventually.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://dataintensive.net/
+- https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a
+- https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/03-transform-and-orchestrate/notes/04-idempotency-and-backfills.md
 ---
 

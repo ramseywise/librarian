@@ -1,10 +1,29 @@
 ---
-imported_hash: 842051a472def431
+imported_hash: d6e94b27669095f2
 title: '7 — The data generating process: fit, specification and generalisation'
 summary: Larkspur sends a coupon that we know lifts spend by 22%, because we wrote the simulation that says so.
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
+depth: core
+depth_sections:
+  Why this chapter: intro
+  A model is a claim about how the rows were generated: intro
+  What cross-validation estimates, and where it breaks: deep
+  Big is not the same as representative: deep
+  A better fit is not better generalisation: deep
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1101.0891 (Shmueli, To Explain or to Predict?, read in full)
+- https://projecteuclid.org/euclid.aoas/1532743473 (Meng, Statistical Paradises and Paradoxes in Big Data (I), read in full)
+- 'https://doi.org/10.1214/ss/1009213726 (Breiman, Statistical Modeling: The Two Cultures, §§1-9.1 and §12)'
+- https://arxiv.org/abs/1503.01603 (Pearl and Bareinboim, External Validity, §§1-4.1)
+- https://www.statsmodels.org/stable/index.html
+- https://scikit-learn.org/stable/modules/cross_validation.html
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016) (ch. 12, cross-validation and Cp; ch. 13, BIC and Bayes factors)
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/07-data-generating-process.md
 ---
 

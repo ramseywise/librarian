@@ -1,10 +1,47 @@
 ---
-imported_hash: 5338546d23c90803
+imported_hash: b375d5834ec4a3cb
 title: '2 — Auth: sessions, JWT and OAuth'
 summary: '"Auth" covers three separate questions, and most bugs come from answering one and assuming the others.'
 order: 3
 kind: reading
 section: Notes
+wiki:
+- session-cookie
+- session-fixation
+- csrf
+- password-hashing
+- scrypt
+- jwt
+- jwt-alg-confusion
+- token-revocation
+- oauth-authorization-code
+- pkce
+- refresh-token-rotation
+- id-token-vs-access-token
+- broken-object-level-authorization
+- deny-by-default
+- multi-tenant-authorization
+origin: synthesis
+sources:
+- OWASP Session Management Cheat Sheet — https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+- OWASP Password Storage Cheat Sheet — https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- OWASP Cross-Site Request Forgery Prevention Cheat Sheet — https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+- OWASP REST Security Cheat Sheet — https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html
+- OWASP Authorization Cheat Sheet — https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- OWASP API Security 2023, API1 Broken Object Level Authorization — https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+- NIST SP 800-63B-4 — https://pages.nist.gov/800-63-4/sp800-63b.html
+- RFC 6265, HTTP State Management — https://www.rfc-editor.org/rfc/rfc6265
+- RFC 7515, JSON Web Signature — https://www.rfc-editor.org/rfc/rfc7515
+- RFC 7519, JSON Web Token — https://www.rfc-editor.org/rfc/rfc7519
+- RFC 8725, JWT Best Current Practices — https://www.rfc-editor.org/rfc/rfc8725
+- RFC 9068, JWT Profile for OAuth 2.0 Access Tokens — https://www.rfc-editor.org/rfc/rfc9068
+- RFC 6749, OAuth 2.0 — https://www.rfc-editor.org/rfc/rfc6749
+- RFC 7636, PKCE — https://www.rfc-editor.org/rfc/rfc7636
+- RFC 9700, Best Current Practice for OAuth 2.0 Security — https://www.rfc-editor.org/rfc/rfc9700
+- RFC 9110, HTTP Semantics — https://www.rfc-editor.org/rfc/rfc9110
+- OpenID Connect Core 1.0 — https://openid.net/specs/openid-connect-core-1_0.html
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/02-auth-sessions-jwt-oauth.md
 ---
 

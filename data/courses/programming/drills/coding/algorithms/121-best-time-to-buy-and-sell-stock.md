@@ -1,5 +1,5 @@
 ---
-imported_hash: d4ef7c23ce8cfdbb
+imported_hash: c33b7ec04be10f6a
 title: LC 121 — Best Time to Buy and Sell Stock
 summary: Given an array prices where prices[i] is a stock's price on day i, choose one day to buy and a later day to sell to maximize profit.
 order: 52
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
 source: learn-ai-engineering/programming/drills/coding/algorithms/121-best-time-to-buy-and-sell-stock.md
 ---
 

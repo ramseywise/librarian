@@ -1,5 +1,5 @@
 ---
-imported_hash: 4b3e7bb9ca4639e1
+imported_hash: edfc3599b73600ca
 title: LC 32 — Longest Valid Parentheses
 summary: Given a string s containing only ( and ), return the length of the longest contiguous substring that is well-formed (properly matched) parentheses.
 order: 20
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - stack
+url: https://leetcode.com/problems/longest-valid-parentheses/
 source: learn-ai-engineering/programming/drills/coding/algorithms/032-longest-valid-parentheses.md
 ---
 

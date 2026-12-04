@@ -1,10 +1,22 @@
 ---
-imported_hash: 7cc3e17601d49675
+imported_hash: 691e9fce8d6c7f0c
 title: 'Forecasting: how many people does the warehouse need?'
 summary: It is the last Monday of September, and Fernhill's operations manager has to book temporary warehouse staff for the thirteen weeks that hold Black Friday and Christmas.
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- 'Hyndman and Athanasopoulos, Forecasting: Principles and Practice, 3rd ed., OTexts, 2021'
+- Hyndman and Koehler, Another look at measures of forecast accuracy, International Journal of Forecasting, 2006
+- Taylor and Letham, Forecasting at Scale, The American Statistician, 2018
+- https://www.statsmodels.org/stable/index.html (statsmodels documentation)
+- Wilson, Machine Learning Engineering in Action, Manning, 2022 (ch. 5, experimentation prep work)
+- https://doi.org/10.1016/j.ijforecast.2006.03.001
+- https://doi.org/10.1080/00031305.2017.1380080
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/01-forecasting.md
 ---
 

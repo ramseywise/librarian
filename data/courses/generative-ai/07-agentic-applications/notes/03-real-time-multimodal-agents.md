@@ -1,10 +1,30 @@
 ---
-imported_hash: b6b1fe595b0e9c5a
+imported_hash: 352f2703876befe4
 title: '3 — Real-time multimodal agents: voice, computer use, robotics'
 summary: Static image and document understanding is a solved part of normal agent work.
 order: 4
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md (Bojie Li, AI Agents in Depth, 2026, ch. 6; Apache-2.0)
+- https://arxiv.org/abs/2306.06070 (Deng et al., Mind2Web, NeurIPS 2023)
+- https://arxiv.org/abs/2312.08914 (Hong et al., CogAgent, 2023)
+- https://arxiv.org/abs/2501.12326 (Qin et al., UI-TARS, 2025)
+- https://arxiv.org/abs/2410.00037 (Défossez et al., Moshi, 2024)
+- https://github.com/QwenLM/Qwen2.5-Omni/blob/main/assets/Qwen2.5_Omni.pdf (Qwen Team, Qwen2.5-Omni, 2025)
+- https://github.com/MoonshotAI/Kimi-Audio/blob/master/assets/kimia_report.pdf (Kimi Team, Kimi-Audio, 2025)
+- https://arxiv.org/abs/2409.06666 (Fang et al., LLaMA-Omni, 2024)
+- https://arxiv.org/abs/2411.18279 (Zhang et al., LLM-Brained GUI Agents survey, TMLR 2025)
+- https://arxiv.org/abs/2510.02250 (Gonzalez-Pumariega et al., Agent S3, 2025)
+- https://arxiv.org/abs/2209.08655
+- https://arxiv.org/abs/2312.13771
+- https://arxiv.org/abs/2401.01614
+- https://arxiv.org/abs/2411.10323
+- https://arxiv.org/abs/2504.10458
+- https://arxiv.org/abs/2508.09123
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/03-real-time-multimodal-agents.md
 ---
 

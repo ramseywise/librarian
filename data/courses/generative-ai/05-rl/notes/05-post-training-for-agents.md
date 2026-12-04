@@ -1,10 +1,37 @@
 ---
-imported_hash: d5759a19fdc2ecb7
+imported_hash: 2db1379e6b737baf
 title: 5 — Post-Training for Agents
 summary: The Q-learning agent in the treasure-hunt lab needs about 10,000 games, and an LLM agent wins the same game on its first try in 18 moves.
 order: 10
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md (Apache-2.0)
+- https://arxiv.org/abs/2504.13837 (RLVR and the base model's reasoning boundary)
+- https://arxiv.org/abs/2610.01509 (Sharpening Tax, base vs post-trained pass@k on agentic tasks)
+- https://arxiv.org/abs/2507.08794 (LLM-judge verifiers fooled by content-free answers)
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 6)
+- https://arxiv.org/abs/2404.00282 (survey of LLM-enhanced RL)
+- https://arxiv.org/abs/2504.00698 (Command A, expert merging)
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 8
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 5
+- Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 7
+- 'Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 3'
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 8
+- https://arxiv.org/abs/2311.07911
+- https://arxiv.org/abs/2411.15124
+- https://arxiv.org/abs/2412.08905
+- https://arxiv.org/abs/2505.00949
+- https://arxiv.org/abs/2505.04588
+- https://arxiv.org/abs/2508.18255
+- https://arxiv.org/abs/2509.07604
+- https://arxiv.org/abs/2603.21383 (PivotRL, turn-level RL on SFT trajectories)
+- https://arxiv.org/abs/2509.23045 (Kimi-Dev, Agentless RL as a skill prior for SWE agents)
+- https://arxiv.org/abs/2603.05218 (KARL, multi-task RL vs distilled SFT out of distribution)
+- https://arxiv.org/abs/2609.24985 (Critical-State RL, choosing the turn to train)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/05-post-training-for-agents.md
 ---
 

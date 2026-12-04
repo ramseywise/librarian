@@ -1,10 +1,39 @@
 ---
-imported_hash: 7032285e040432dc
+imported_hash: cc5f847b6901e5ff
 title: 6b — Hallucinations, evaluation and fine-tuning
 summary: Tallybook's retriever returns the refund page, the prompt says "answer only from the documents", and the bot still tells a customer they have 45 days.
 order: 12
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2202.03629
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 4, "LLMs and Text Generation", Assignment 4 "Fashion Forward Hub")
+- https://gradientscience.org/contextcite/ (ContextCite, cited by the course)
+- https://arxiv.org/abs/2204.06092
+- https://arxiv.org/abs/2305.14627
+- https://aclanthology.org/2024.naacl-industry.23/
+- https://arxiv.org/abs/2409.13741
+- https://arxiv.org/abs/2404.10198
+- https://arxiv.org/abs/2409.02897
+- https://arxiv.org/abs/2102.01454
+- https://arxiv.org/abs/2401.01313
+- https://arxiv.org/abs/2304.09848
+- https://arxiv.org/abs/2411.06037
+- https://arxiv.org/abs/2607.21627
+- https://arxiv.org/abs/2401.08406
+- https://arxiv.org/abs/2503.23513
+- https://arxiv.org/abs/2403.10131
+- https://arxiv.org/abs/2507.05714
+- https://arxiv.org/abs/2508.11386
+- https://arxiv.org/abs/2310.12150
+- https://arxiv.org/abs/2407.19813
+- https://arxiv.org/abs/2310.13549
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- Rothman, *Context Engineering for Multi-Agent Systems* (Packt, 2025), ch. 7
+confidence: high
+cleaned: 2026-11-07
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/06b-hallucinations-evaluation-and-fine-tuning.md
 ---
 

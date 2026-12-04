@@ -1,10 +1,22 @@
 ---
-imported_hash: 98fe3514cf40bf87
+imported_hash: 727ba6a754b154b0
 title: 4 — Joins
 summary: Conceptually, the database builds every pair of rows (the cross product) and keeps the pairs where the ON condition is true.
 order: 5
 kind: reading
 section: Notes
+wiki:
+- sql-joins
+- sql-inner-join
+- sql-left-join
+- sql-self-join
+- sql-anti-join
+- sql-set-operations
+origin: curated
+sources:
+- Software Carpentry, Databases and SQL, episode 07 — https://swcarpentry.github.io/sql-novice-survey/ (CC-BY 4.0)
+- PGExercises, Joins and Subqueries — https://pgexercises.com/questions/joins/ (CC BY-SA 3.0)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/04-joins.md
 ---
 

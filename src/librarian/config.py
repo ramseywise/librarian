@@ -177,10 +177,15 @@ class Settings(BaseSettings):
     # The private sisyphus checkout; `librarian db import-drill-log` reads its drill log (local only).
     override_sisyphus_dir: Path | None = Field(default=None, validation_alias=_env("SISYPHUS_DIR"))
 
-    # The course sources repo (PDFs and book folders), read through the sources route and never
-    # copied into data/. Default: the sibling learn-ai-engineering checkout.
+    # The course PDF library (`<subject>/<module>/sources/<file>`, e.g. a Google Drive folder),
+    # read through the sources route and never copied into data/. Unset: no library, and
+    # `sources/` links stay unlinked.
     override_course_sources_dir: Path | None = Field(
         default=None, validation_alias=_env("COURSE_SOURCES_DIR")
+    )
+    # Where the papers pipeline (scripts/papers) downloads and reads PDFs. Default: the library.
+    override_papers_pdf_dir: Path | None = Field(
+        default=None, validation_alias=_env("PAPERS_PDF_DIR")
     )
     # Local only: a deployment sets SERVE_COURSE_SOURCES=false and the route 404s.
     serve_course_sources: bool = Field(default=True, validation_alias=_env("SERVE_COURSE_SOURCES"))
@@ -502,10 +507,19 @@ class Settings(BaseSettings):
         return self.courses_dir / "private"
 
     @property
-    def course_sources_dir(self) -> Path:
-        return (
-            self.override_course_sources_dir or self.root.parent / "learn-ai-engineering"
-        ).expanduser()
+    def course_sources_dir(self) -> Path | None:
+        d = self.override_course_sources_dir
+        return d.expanduser() if d else None
+
+    @property
+    def papers_pdf_dir(self) -> Path | None:
+        d = self.override_papers_pdf_dir
+        return d.expanduser() if d else self.course_sources_dir
+
+    @property
+    def papers_dir(self) -> Path:
+        """The papers pipeline: scripts, the readings ledger, reports, extractions."""
+        return self.root / "scripts" / "papers"
 
     @property
     def raw_dir(self) -> Path:

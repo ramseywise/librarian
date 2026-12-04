@@ -1,10 +1,24 @@
 ---
-imported_hash: fd8d6958ef7dbe7c
+imported_hash: f8293a8ac36e2966
 title: Monitors and lineage
 summary: 'Know, before a stakeholder does, that a pipeline or a model has gone wrong: compare each new batch to a reference, store the comparison as a time series, chart it, and alert on it.'
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/05-monitoring
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/04-analytics-engineering
+- https://docs.evidentlyai.com/
+- https://grafana.com/docs/grafana/latest/administration/provisioning/
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), appendix (MLOps principles)
+- https://openlineage.io/docs/spec/object-model
+- https://docs.getdbt.com/reference/resource-properties/freshness
+- https://mlsys.org/Conferences/2019/doc/2019/167.pdf
+- https://sre.google/sre-book/monitoring-distributed-systems/
+- https://arxiv.org/abs/1810.11953
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/02-monitors-and-lineage.md
 ---
 

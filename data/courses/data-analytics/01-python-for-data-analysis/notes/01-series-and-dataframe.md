@@ -1,5 +1,5 @@
 ---
-imported_hash: f19ce1ced5ab0d5e
+imported_hash: d2dd277d73ea9506
 title: 1 — Series and DataFrame
 summary: 'Most of the data an analyst touches arrives as a table: a row per order, a column per fact about the order.'
 order: 2
@@ -13,6 +13,16 @@ depth_sections:
   'Alignment: the idea that makes it pandas': intro
   A DataFrame is a dictionary of aligned columns: intro
   What a dtype costs in memory and speed: deep
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 1, 5, 12 and 13; 3rd ed. open access at https://wesmckinney.com/book/pandas-basics
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 3; https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html
+- McKinney, Data Structures for Statistical Computing in Python (SciPy 2010), https://doi.org/10.25080/Majora-92bf1922-00a
+- https://pandas.pydata.org/docs/whatsnew/v3.0.0.html
+- https://pandas.pydata.org/docs/user_guide/migration.html
+- https://doi.org/10.18637/jss.v040.i01
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/01-series-and-dataframe.md
 ---
 

@@ -1,10 +1,19 @@
 ---
-imported_hash: b2302295fb46b9f6
+imported_hash: 3f5e037b60e24b3d
 title: 10 — Evals in CI
 summary: An eval that someone has to remember to run stops being run, and one that fails the build on every wobble gets muted.
 order: 15
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://www.langchain.com/blog/agent-evaluation-readiness-checklist
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 9, 10
+- 13-case-study-support-agent.md
+- https://arxiv.org/abs/2004.04696
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/10-evals-in-ci.md
 ---
 

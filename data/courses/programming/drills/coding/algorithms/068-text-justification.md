@@ -1,5 +1,5 @@
 ---
-imported_hash: 129aa58ac01308e9
+imported_hash: cca9f5ba2db90c62
 title: LC 68 — Text Justification
 summary: Given an array of words and an integer maxWidth, format the text so each line is exactly maxWidth characters and fully (left and right) justified.
 order: 35
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - math-strings
+url: https://leetcode.com/problems/text-justification/
 source: learn-ai-engineering/programming/drills/coding/algorithms/068-text-justification.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 93ad6642e390b535
+imported_hash: bca26497ce30f6a1
 title: Excel column name
 summary: Given a positive integer, return its Excel column name (1 -> "A", 26 -> "Z", 27 -> "AA", 702 -> "ZZ", 703 -> "AAA").
 order: 87
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - math-strings
+url: https://leetcode.com/problems/excel-sheet-column-title/
 source: learn-ai-engineering/programming/drills/coding/algorithms/excel-column-name.md
 ---
 

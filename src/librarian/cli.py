@@ -18,7 +18,7 @@ torch, fastapi) load only for the verbs that need them.
                                                        close a batch
     librarian ingest notion|linear|pdf                 pull a source into data/raw/
     librarian scrape sessions|docs|repos|feeds|arxiv|bookmarks
-    librarian courses import                           mirror learn-ai-engineering coursework into data/courses/
+    librarian courses import                           one-off migration: mirror a course checkout into data/courses/
     librarian courses check chapters|curriculum|links|drills|quiz|manifest|crosswalk|smoke-labs|tiers
     librarian courses review findings|signals|score-eval|depth-classify|depth-score
     librarian courses syllabus [--out FILE]           every module's objectives and notes, with wiki pages
@@ -225,7 +225,7 @@ GROUPS: dict[str, dict[str, Verb]] = {
     "courses": {
         "import": Verb(
             "librarian.courses.importer:main",
-            help="mirror learn-ai-engineering coursework into data/courses/",
+            help="one-off migration: mirror a course checkout into data/courses/",
         ),
         "check": Verb("librarian.cli:_run_check", help="chapters|curriculum|links|drills|quiz|..."),
         "review": Verb(

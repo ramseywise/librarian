@@ -1,10 +1,24 @@
 ---
-imported_hash: ae390506590fd283
+imported_hash: 02e2d3a22ba00f7e
 title: Experiment tracking and the model registry
 summary: Six months after a model ships, someone asks why it predicted what it did, and the honest answer is that nobody knows which data it was trained on, which parameters it used, or which of a dozen files in a bucket is the one in production.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/02-experiment-tracking
+- https://mlflow.org/docs/latest/ml/tracking/
+- https://mlflow.org/docs/latest/ml/model-registry/
+- https://www.manning.com/books/machine-learning-engineering-in-action
+- https://doi.org/10.1109/ICSE-SEIP.2019.00042
+- https://arxiv.org/abs/2209.09125
+- https://arxiv.org/abs/2011.09926
+- https://arxiv.org/abs/2301.11316
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 2
+- Wilson, Machine Learning Engineering in Action (Manning, 2022), ch. 5-8
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/06-ml-platform/notes/02-experiment-tracking-and-model-registry.md
 ---
 

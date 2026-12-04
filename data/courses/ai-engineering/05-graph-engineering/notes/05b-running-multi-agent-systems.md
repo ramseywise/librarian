@@ -1,10 +1,35 @@
 ---
-imported_hash: 2f9f6d21282a07f0
+imported_hash: 0ed2fb9f2a5ce574
 title: 5b — Running Multi-Agent Systems
 summary: 'The Actor model (Hewitt, 1973) is the precedent: isolated actors that share nothing and communicate only by message.'
 order: 7
 kind: reading
 section: Notes
+wiki:
+- a2a-agent-protocol
+origin: web-authored
+sources:
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter10.md
+- https://arxiv.org/abs/2503.09572
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 8
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 9, 11
+- https://arxiv.org/abs/2303.17580
+- https://arxiv.org/abs/2408.08435
+- https://arxiv.org/abs/2606.07513
+- https://arxiv.org/abs/2502.04180
+- https://arxiv.org/abs/2609.02264
+- https://arxiv.org/abs/2603.28990
+- https://arxiv.org/abs/2510.05174
+- https://arxiv.org/abs/2603.15371
+- https://arxiv.org/abs/2508.17068
+- https://arxiv.org/abs/2605.28655
+- https://arxiv.org/abs/2604.22446
+- https://arxiv.org/abs/2610.04862
+- https://arxiv.org/abs/2506.17188
+- https://arxiv.org/abs/2606.18837
+- https://arxiv.org/abs/2503.11301
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/05b-running-multi-agent-systems.md
 ---
 

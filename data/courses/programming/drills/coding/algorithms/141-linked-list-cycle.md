@@ -1,5 +1,5 @@
 ---
-imported_hash: 92c48b9ccff81b58
+imported_hash: d43131816d91ae77
 title: LC 141 — Linked List Cycle
 summary: Given the head of a linked list, return true if the list contains a cycle (some node's next points back to an earlier node so traversal never ends), otherwise false.
 order: 59
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - linked-list
+url: https://leetcode.com/problems/linked-list-cycle/
 source: learn-ai-engineering/programming/drills/coding/algorithms/141-linked-list-cycle.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: f6191659d4c1f9a5
+imported_hash: 660c5d934a04dc11
 title: LC 42 — Trapping Rain Water
 summary: Given n non-negative integers height representing an elevation map where each bar has width 1, compute how much rainwater is trapped between the bars after raining.
 order: 25
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - two-pointers
+url: https://leetcode.com/problems/trapping-rain-water/
 source: learn-ai-engineering/programming/drills/coding/algorithms/042-trapping-rain-water.md
 ---
 

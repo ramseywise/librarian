@@ -1,10 +1,22 @@
 ---
-imported_hash: 72b629eaedaa8baf
+imported_hash: bc6132068da10473
 title: Plotting your own data
 summary: A table of a year's daily revenues tells you almost nothing, and one line chart of the same numbers shows the trend, the weekly ripple, the outage and the December jump in a second.
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 9; 3rd ed. open access at https://wesmckinney.com/book/plotting-and-visualization
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 4; https://jakevdp.github.io/PythonDataScienceHandbook/04.00-introduction-to-matplotlib.html
+- 'Hunter, Matplotlib: A 2D Graphics Environment, CiSE 2007; https://doi.org/10.1109/MCSE.2007.55'
+- 'Waskom, seaborn: statistical data visualization, JOSS 2021; https://doi.org/10.21105/joss.03021'
+- Cleveland & McGill, Graphical Perception, JASA 1984; https://doi.org/10.1080/01621459.1984.10478080
+- https://matplotlib.org/stable/users/explain/figure/api_interfaces.html
+- https://seaborn.pydata.org/tutorial/function_overview.html
+confidence: high
+cleaned: 2026-11-17
 source: learn-ai-engineering/data-analytics/05-visualisation-and-storytelling/notes/01b-plotting-your-own-data.md
 ---
 

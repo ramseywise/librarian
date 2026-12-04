@@ -1,10 +1,12 @@
 ---
-imported_hash: 8126f1cf74d55ca5
+imported_hash: 6a6d294ab5bb49ac
 title: 'Worked Example: Auth & API Endpoint (40 min, offline)'
 summary: 'Auth is the topic where a confident wrong answer is a security incident, so interviewers grade it differently: they are watching for the specific mistakes, and one of them — comparing signatures with == — is the single most common failure i…'
 order: 29
 kind: reading
 section: Coding challenge / Examples
+units:
+- programming/backend-and-system-design/notes/02-auth-sessions-jwt-oauth.md
 source: learn-ai-engineering/practice/interviewing/rounds/coding-challenge/examples/auth-api-endpoint.md
 ---
 

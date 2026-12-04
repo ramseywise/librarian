@@ -1,10 +1,28 @@
 ---
-imported_hash: b405cb3ba1ebde3d
+imported_hash: d683190ba79d3dcf
 title: 11 — KG-Powered RAG
 summary: Vector RAG can rank three chunks at 0.906, 0.903 and 0.902 for a question about Lauritsen when only one of them mentions him.
 order: 14
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 13
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 14
+- 'Knowledge Graphs for RAG (DeepLearning.AI × Neo4j, 2024), L4–L7: https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/'
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 7
+- https://arxiv.org/abs/2404.16130
+- https://arxiv.org/abs/2310.01061
+- https://neo4j.com/docs/neo4j-graphrag-python/current/
+- 'flowtivity.ai (vendor, Tier 2): https://flowtivity.ai/blog/graph-engineering-2026-guide-openclaw-codex/'
+- https://arxiv.org/abs/2408.04187
+- https://arxiv.org/abs/2408.04948
+- https://arxiv.org/abs/2408.08921
+- https://arxiv.org/abs/2509.18063
+- https://arxiv.org/abs/2508.18260
+- https://arxiv.org/abs/2308.11730
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/11-kg-rag-and-text-to-cypher.md
 ---
 

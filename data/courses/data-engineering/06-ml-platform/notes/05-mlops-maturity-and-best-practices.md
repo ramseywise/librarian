@@ -1,10 +1,40 @@
 ---
-imported_hash: e17b18671f3a6921
+imported_hash: 883eb11244d18ab6
 title: The MLOps maturity model and engineering best practices
 summary: The previous four chapters each added a tool, and nobody should adopt all of them at once.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/01-intro
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/06-best-practices
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/07-project
+- https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/mlops-maturity-model
+- https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+- https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+- https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+- https://doi.org/10.1109/ICSE-SEIP.2019.00042
+- https://arxiv.org/abs/2209.09125
+- https://arxiv.org/abs/2011.09926
+- https://docs.localstack.cloud/
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), appendix (MLOps principles)
+- https://arxiv.org/abs/2005.04118
+- https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/experiments.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/model-deploy-feature-matrix.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green-canary.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+- https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/06-ml-platform/notes/05-mlops-maturity-and-best-practices.md
 ---
 

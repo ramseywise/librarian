@@ -1,10 +1,28 @@
 ---
-imported_hash: 1c077ab8cee937ea
+imported_hash: cb7636fb646cb11f
 title: 6 — Framework Selection
 summary: 'You now have the same research agent three times: a hand-written loop, a LangGraph graph and an ADK agent.'
 order: 7
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://docs.langchain.com/oss/python/langgraph/overview
+- https://adk.dev/
+- https://ai.pydantic.dev/
+- https://openai.github.io/openai-agents-python/
+- https://learn.microsoft.com/en-us/agent-framework/overview/
+- https://www.anthropic.com/engineering/building-effective-agents
+- https://github.com/humanlayer/12-factor-agents
+- https://arxiv.org/abs/2512.01939
+- https://arxiv.org/abs/2601.07136
+- https://arxiv.org/abs/2607.20709
+- https://aclanthology.org/2024.emnlp-demo.8/
+- https://arxiv.org/abs/2309.07870
+- https://arxiv.org/abs/2408.15247
+- Arsanjani & Bustos, *Agentic Architectural Patterns for Building Multi-Agent Systems* (Packt, 2026), ch. 15
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/06-framework-selection.md
 ---
 

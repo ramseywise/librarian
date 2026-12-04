@@ -1,10 +1,32 @@
 ---
-imported_hash: 542ca0229b94a66a
+imported_hash: a7eaaff993681656
 title: 4 — Constitutional AI and RLAIF
 summary: If the reward is the product, whoever writes the reward decides what the model becomes.
 order: 9
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2307.04657 (BeaverTails)
+- https://arxiv.org/abs/2212.08073 (Constitutional AI)
+- https://arxiv.org/abs/2309.00267 (RLAIF)
+- https://arxiv.org/abs/2302.05206 (HIR, hindsight instruction relabeling)
+- https://arxiv.org/abs/2309.07124 (RAIN, self-evaluating rewindable decoding)
+- https://arxiv.org/abs/2407.19594 (Meta-Rewarding, LLM-as-a-meta-judge)
+- https://arxiv.org/abs/2410.10630 (Thinking LLMs / TPO, judge-only-sees-response DPO)
+- https://arxiv.org/abs/2509.20357 (RLMT, online RL with thinking against a reward model)
+- https://arxiv.org/abs/2308.06259 (Humpback, instruction backtranslation)
+- https://arxiv.org/abs/2512.23707 (AI co-scientists, self-grading with privileged rubrics)
+- https://arxiv.org/abs/2203.11171
+- https://arxiv.org/abs/2203.14465
+- https://arxiv.org/abs/2312.06585
+- https://arxiv.org/abs/2401.10020
+- https://arxiv.org/abs/2403.09629
+- https://arxiv.org/abs/2406.01252
+- https://arxiv.org/abs/2409.12917
+- https://arxiv.org/abs/2510.07686
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/04-constitutional-ai.md
 ---
 

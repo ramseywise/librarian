@@ -1,10 +1,16 @@
 ---
-imported_hash: e8e9ec76af41e76c
+imported_hash: 32d626563948cb6f
 title: Prompt Library
 summary: When you have a task and a blank prompt, you need the shape that works for that task and the lesson behind it, not a theory.
 order: 16
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.promptingguide.ai/introduction/examples
+- https://www.promptingguide.ai/prompts
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/prompt-library.md
 ---
 

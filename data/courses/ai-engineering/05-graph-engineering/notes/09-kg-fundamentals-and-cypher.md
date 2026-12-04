@@ -1,10 +1,18 @@
 ---
-imported_hash: 822dc37d213800ef
+imported_hash: 8741b8b4f751966a
 title: 9 — KG Fundamentals and Cypher
 summary: An agent can recite that a drug treats a disease and still have no way to show which source said so, or which of two things named "type 1 diabetes" it meant.
 order: 11
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 1–3 and appendices A–B
+- 'Knowledge Graphs for RAG (DeepLearning.AI × Neo4j, 2024), L0–L2: https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/'
+- https://neo4j.com/docs/cypher-manual/current/
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 7
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/09-kg-fundamentals-and-cypher.md
 ---
 

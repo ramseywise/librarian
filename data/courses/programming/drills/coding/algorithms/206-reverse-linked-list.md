@@ -1,5 +1,5 @@
 ---
-imported_hash: 692ac694856ebfe6
+imported_hash: 107ac325144f6083
 title: LC 206 — Reverse Linked List
 summary: Given the head of a singly linked list, reverse the list and return the new head.
 order: 67
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - linked-list
+url: https://leetcode.com/problems/reverse-linked-list/
 source: learn-ai-engineering/programming/drills/coding/algorithms/206-reverse-linked-list.md
 ---
 

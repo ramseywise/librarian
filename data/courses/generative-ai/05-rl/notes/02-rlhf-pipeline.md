@@ -1,10 +1,60 @@
 ---
-imported_hash: b71ba7a3faa6bf4f
+imported_hash: 953cd9c3e82cedfd
 title: 2 — RLHF Pipeline
 summary: Base GPT-3 could continue any text and would not reliably answer a question.
 order: 6
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2203.02155 (InstructGPT)
+- https://arxiv.org/abs/2204.05862 (Anthropic HH-RLHF)
+- https://arxiv.org/abs/2303.17564 (BloombergGPT)
+- https://arxiv.org/abs/2303.08774 (GPT-4 technical report)
+- https://arxiv.org/abs/1706.03741
+- https://arxiv.org/abs/2405.14394 (instruction tuning with loss over instructions)
+- https://arxiv.org/abs/2407.00215 (CriticGPT)
+- https://arxiv.org/abs/2309.14525 (LLaVA-RLHF, Fact-RLHF)
+- https://arxiv.org/abs/2507.07484 (Machine Bullshit)
+- https://arxiv.org/abs/2501.12948 (DeepSeek-R1)
+- https://arxiv.org/abs/2505.07608 (MiMo-7B)
+- https://arxiv.org/abs/2503.24290 (Open-Reasoner-Zero)
+- https://arxiv.org/abs/2501.12599 (Kimi k1.5)
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 7
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 4
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 5–6
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 6–7
+- https://arxiv.org/abs/2112.00861 (Askell et al., HHH assistant)
+- https://arxiv.org/abs/1606.01541 (Li et al., deep RL for dialogue)
+- https://doi.org/10.18653/v1/2022.acl-demo.9 (PromptSource)
+- https://doi.org/10.18653/v1/w17-4508 (Webis-TLDR-17)
+- https://arxiv.org/abs/2201.08239 (LaMDA)
+- https://arxiv.org/abs/2307.04964 (Secrets of RLHF Part I, PPO-max)
+- https://arxiv.org/abs/2401.12187 (WARM, weight-averaged reward models)
+- https://arxiv.org/abs/2412.06000 (Does RLHF Scale?, diminishing returns)
+- https://arxiv.org/abs/2503.13551 (Hierarchical reward model, PRM degrades with N)
+- https://arxiv.org/abs/2505.02387 (RM-R1, reasoning reward model)
+- https://arxiv.org/abs/2606.09076 (Z-Reward, distilled score-distribution RM)
+- https://arxiv.org/abs/2308.03958 (Synthetic data reduces sycophancy)
+- https://arxiv.org/abs/2512.13607 (Nemotron-Cascade, RM size in RLHF)
+- https://arxiv.org/abs/1909.08593
+- https://arxiv.org/abs/2009.01325
+- https://arxiv.org/abs/2211.14275
+- https://arxiv.org/abs/2301.13688
+- https://arxiv.org/abs/2304.07327
+- https://arxiv.org/abs/2305.00944
+- https://arxiv.org/abs/2305.17333
+- https://arxiv.org/abs/2305.20050
+- https://arxiv.org/abs/2306.01693
+- https://arxiv.org/abs/2306.09782
+- https://arxiv.org/abs/2307.15217
+- https://arxiv.org/abs/2309.12307
+- https://arxiv.org/abs/2402.12354
+- https://arxiv.org/abs/2405.05904
+- https://arxiv.org/abs/2506.01937
+- https://arxiv.org/abs/2509.14252
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/02-rlhf-pipeline.md
 ---
 

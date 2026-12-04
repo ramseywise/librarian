@@ -1,10 +1,18 @@
 ---
-imported_hash: cb2c0469206718ff
+imported_hash: 386a90ae7b8746ca
 title: '12 — Managed RAG: Bedrock, Vertex, and building your own'
 summary: Tallybook's team has spent eleven chapters learning how to chunk, embed, fuse, rerank and evaluate.
 order: 21
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+- https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html
+- https://docs.cloud.google.com/generative-ai-app-builder/docs/answer
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/12-managed-rag.md
 ---
 

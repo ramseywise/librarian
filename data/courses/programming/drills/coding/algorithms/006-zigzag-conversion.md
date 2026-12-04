@@ -1,5 +1,5 @@
 ---
-imported_hash: 4fbbdac42959531d
+imported_hash: 0b234164f0decfee
 title: LC 6 — Zigzag Conversion
 summary: A string s is written out in a zigzag pattern across a given number of rows numRows (going down the rows, then diagonally up, repeatedly), then read off row by row to produce a new string.
 order: 8
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - math-strings
+url: https://leetcode.com/problems/zigzag-conversion/
 source: learn-ai-engineering/programming/drills/coding/algorithms/006-zigzag-conversion.md
 ---
 

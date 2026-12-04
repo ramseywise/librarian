@@ -1,10 +1,43 @@
 ---
-imported_hash: ffbe668defe85872
+imported_hash: 2d74ffa580640fba
 title: 1 — API design
 summary: An API is a contract between programs that fail independently.
 order: 2
 kind: reading
 section: Notes
+wiki:
+- http-method-semantics
+- idempotency
+- idempotency-key
+- etag
+- conditional-request
+- lost-update
+- problem-details
+- offset-pagination
+- keyset-pagination
+- opaque-cursor
+- graphql
+- n-plus-one-query
+- query-cost-limit
+- grpc
+- protobuf-varint
+- deadline-propagation
+- api-versioning
+origin: synthesis
+sources:
+- RFC 9110, HTTP Semantics — https://www.rfc-editor.org/rfc/rfc9110
+- RFC 6585, Additional HTTP Status Codes — https://www.rfc-editor.org/rfc/rfc6585
+- RFC 9457, Problem Details for HTTP APIs — https://www.rfc-editor.org/rfc/rfc9457
+- RFC 8288, Web Linking — https://www.rfc-editor.org/rfc/rfc8288
+- Stripe API docs, Idempotent requests — https://docs.stripe.com/api/idempotent_requests
+- 'GraphQL docs: Pagination, Performance, Security, Schema design — https://graphql.org/learn/'
+- 'gRPC docs: Core concepts, Deadlines, Status codes, Retry — https://grpc.io/docs/'
+- Protocol Buffers docs, Encoding — https://protobuf.dev/programming-guides/encoding/
+- OWASP API Security Top 10 2023 — https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+- OWASP API4:2023 Unrestricted Resource Consumption — https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/
+- Google SRE Book, Addressing Cascading Failures — https://sre.google/sre-book/addressing-cascading-failures/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/01-api-design.md
 ---
 

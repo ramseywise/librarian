@@ -1,10 +1,19 @@
 ---
-imported_hash: d9412765e391d2af
+imported_hash: 1a7577a255ab7594
 title: 'Cost: bytes, slots and egress'
 summary: Our taxi dashboard refreshes every 15 minutes and costs about $36,000 a month.
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://cloud.google.com/bigquery/pricing
+- https://cloud.google.com/bigquery/docs/slots
+- https://cloud.google.com/vpc/network-pricing
+- https://cloud.google.com/storage/pricing
+- https://cloud.google.com/bigquery/docs/best-practices-costs
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/04-warehouse-lakehouse-streaming/notes/05-cost.md
 ---
 

@@ -1,10 +1,45 @@
 ---
-imported_hash: f7ddcd81d5e4dfdb
+imported_hash: 6fb600fd4060b9f1
 title: 12 — When Evals Go Wrong
 summary: A score drops, the team spends two days rewriting the prompt, and the cause turns out to be a judge model that updated itself.
 order: 17
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+- https://arxiv.org/abs/2410.22071
+- https://arxiv.org/abs/2305.15324
+- https://arxiv.org/abs/2310.16789
+- https://arxiv.org/abs/2302.03494
+- https://arxiv.org/abs/2601.11868
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://www.langchain.com/blog/agent-evaluation-readiness-checklist
+- https://arxiv.org/abs/2404.12272
+- https://arxiv.org/abs/2307.09009
+- https://arxiv.org/abs/2505.11831
+- https://arxiv.org/abs/2501.14249
+- https://arxiv.org/abs/2509.04664
+- https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf
+- Dmitriev et al., A Dirty Dozen (KDD 2017)
+- Sculley et al., Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 3, 4
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 7
+- https://www.datocms-assets.com/64837/1763496622-dr_tulu_draft.pdf
+- https://arxiv.org/abs/2402.19450
+- https://arxiv.org/abs/2410.05229
+- https://arxiv.org/abs/2312.11805
+- https://doi.org/10.18653/v1/2023.findings-acl.824
+- https://arxiv.org/abs/2103.06332
+- https://doi.org/10.18653/v1/p18-1205
+- https://arxiv.org/abs/2206.04615
+- https://arxiv.org/abs/1907.09190
+- https://arxiv.org/abs/2102.01454
+- https://arxiv.org/abs/2512.03262
+- https://arxiv.org/abs/2104.14337
+- https://doi.org/10.18653/v1/2024.naacl-long.102
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/12-failure-modes.md
 ---
 

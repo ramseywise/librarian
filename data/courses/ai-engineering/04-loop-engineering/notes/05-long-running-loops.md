@@ -1,10 +1,23 @@
 ---
-imported_hash: 425b2511af8bbc86
+imported_hash: ddc027ddce4c561d
 title: 5 — Long-Running Loops
 summary: A loop that runs for hours outlives the conversation that started it.
 order: 6
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Memory/page.md
+- https://medium.com/@adnanmasood/loop-engineering-a-guide-for-engineers-and-practitioners-893bb65ea943
+- https://ghuntley.com/ralph/
+- https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook
+- https://arxiv.org/abs/2608.27454
+- https://arxiv.org/abs/2610.20563
+- https://arxiv.org/abs/2611.31027
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/05-long-running-loops.md
 ---
 
@@ -42,6 +55,8 @@ In practice:
 - **Push heavy reads into sub-agents** so only their summaries come back ([note 04](04-building-blocks.md#sub-agents-separation-of-concerns)).
 
 Depth: [02-context-engineering/notes/03 budgeting](../../02-context-engineering/notes/03-budgeting-the-window.md), [05 compaction](../../02-context-engineering/notes/05-compression-compaction.md).
+
+The same budget discipline applies past tokens: a long-running research-agent loop also spends GPU-hours, and nothing in the harness tracks that the way it tracks context. ComputeWise ([arXiv:2611.31027](https://arxiv.org/abs/2611.31027) (Pakhomov et al., 2026-11, preprint)) measures this directly: pooled over 148 runs across nine GPU-scheduling tasks with no scheduling help, agents spent **52% of GPU time on needed work, 22% on unneeded work and 26% idle**. The headline example: one agent (Opus 5.5), picking among many optimizer candidates with no help, ran 19.0 hours at 93% GPU utilization — busy the whole time, but 4.8x a careful hand-built schedule that took 4.0 hours, turning a roughly $2 token cost into about $520 of GPU time at $6.88/H100-hour. High utilization tracked poorly with efficiency generally: of 24 runs that were at least 90% busy, 16 still ran 1.25x or worse versus the comparison schedule. Cheap fixes mostly failed: a one-line "be fast" prompt reduced idle time without fixing the waste, while a scheduling hint and an automatic scheduler reduced idle time but raised unneeded work instead (21% to 26% and 25%, on 14 runs with Haiku and Sonnet only), and across 36 fix-condition cells only 3 cut excess by half; a harness that gives the agent a cost-aware control loop did the real work, cutting the summed excess of median run times by about 90% for three Claude models and by 82% pooled across five models including GPT-6 Astra and GPT-6.1 Sol, at a harness token cost of $4.60–$14.89 per run for Opus (other models ranged $0.17–$182.62) far below the GPU-hours it freed. The tasks were deliberately selected for exhibiting this waste, so the baseline rates don't generalize to an arbitrary workload, and the harness was tuned on all nine tasks rather than held-out ones.
 
 ---
 

@@ -1,10 +1,35 @@
 ---
-imported_hash: f28f98b332368ee5
+imported_hash: 86eea7f315b82432
 title: 7 — Git, code review and design docs
 summary: Every Git transcript here came from running the block on Git 2.55.0 and Python 3.14.7, in a throwaway repository made under a temporary directory with a clean environment.
 order: 8
 kind: reading
 section: Notes
+wiki:
+- git-object-model
+- reflog
+- git-rebase
+- range-diff
+- git-bisect
+- git-worktree
+- commit-messages
+- code-review
+- small-changes
+- design-docs
+- architecture-decision-records
+- trunk-based-development
+origin: synthesis
+sources:
+- 'Scott Chacon and Ben Straub, Pro Git: Git Objects, Rebasing — https://git-scm.com/book/en/v2/Git-Internals-Git-Objects'
+- 'Git reference manual: git-bisect, git-rebase, git-reflog, git-worktree, git-range-diff — https://git-scm.com/docs'
+- 'Google Engineering Practices: The Standard of Code Review, What to Look For, Speed, Comments, Small CLs, CL Descriptions — https://google.github.io/eng-practices/review/'
+- Tom Manshreck and Caitlin Sadowski, Code Review, Software Engineering at Google chapter 9 — https://abseil.io/resources/swe-book/html/ch09.html
+- Malte Ubl, Design Docs at Google — https://www.industrialempathy.com/posts/design-docs-at-google/
+- Michael Nygard, Documenting Architecture Decisions (2011) — https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+- Chris Beams, How to Write a Git Commit Message — https://cbea.ms/git-commit/
+- 'DORA, Capabilities: Trunk-based development — https://dora.dev/capabilities/trunk-based-development/'
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/07-git-code-review-and-design-docs.md
 ---
 

@@ -1,10 +1,25 @@
 ---
-imported_hash: cf17518e8a780cf3
+imported_hash: 37ee5a05a6144c96
 title: 2 — Loop Shapes
 summary: 'Anthropic built Claude Code around one loop (gather → act → verify → repeat), then extracted the Claude Agent SDK so teams could "build their own agents on the same machinery instead of maintaining a homegrown loop." The message: the loop i…'
 order: 3
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://machinelearningmastery.com/an-introduction-to-loop-engineering/
+- https://www.mindstudio.ai/blog/what-is-loop-engineering-ai-coding-agents
+- https://medium.com/@adnanmasood/loop-engineering-a-guide-for-engineers-and-practitioners-893bb65ea943
+- https://www.langchain.com/blog/the-art-of-loop-engineering
+- https://vercel.com/i/what-are-agentic-workflows
+- https://claude.com/blog/building-agents-with-the-claude-agent-sdk
+- https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook
+- https://arxiv.org/abs/2610.21412
+- https://arxiv.org/abs/2407.01489
+- https://arxiv.org/abs/2608.06871
+- https://arxiv.org/abs/2609.02730
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/02-loop-shapes.md
 ---
 

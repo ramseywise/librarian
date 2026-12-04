@@ -1,10 +1,15 @@
 ---
-imported_hash: 3e138414a5d0f81c
+imported_hash: b88e3cd07b95a0ad
 title: References
 summary: ★ = changed a claim in the notes. ⚑ = preprint only.
 order: 16
 kind: reading
 section: References
+origin: curated
+sources:
+- ../../data-science/sources/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/09-llms-from-scratch/references.md
 ---
 

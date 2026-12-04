@@ -1,10 +1,31 @@
 ---
-imported_hash: 9b2860b40ddb1507
+imported_hash: 47715713b24f548f
 title: 3 — Core Techniques
 summary: 'Teams copy a technique because a paper reported a big gain, then pay for it on tasks where it does nothing: chain-of-thought lifted GSM8K from 17.9% to 56.9% and barely moved commonsense questions.'
 order: 5
 kind: reading
 section: Notes
+wiki:
+- react-synergizing-reasoning-and-acting
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4, Ch 5, Ch 8
+- https://www.promptingguide.ai/techniques
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 5
+- https://arxiv.org/abs/2303.11366
+- https://arxiv.org/abs/2302.12246
+- https://arxiv.org/abs/2509.10414
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 1, 3
+- https://arxiv.org/abs/2104.08786
+- https://arxiv.org/abs/2009.07118
+- https://arxiv.org/abs/2407.12994
+- https://arxiv.org/abs/2310.01714
+- https://arxiv.org/abs/2507.16217
+- https://arxiv.org/abs/2307.07164
+- https://arxiv.org/abs/2311.00871
+- https://arxiv.org/abs/2308.03028
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/03-core-techniques.md
 ---
 

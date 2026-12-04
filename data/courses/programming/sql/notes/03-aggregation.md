@@ -1,10 +1,20 @@
 ---
-imported_hash: dcb47a7ea7c17607
+imported_hash: 1e839ce20a39d5e5
 title: 3 — Aggregation
 summary: WHERE runs before grouping, so it can't see aggregates.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- sql-group-by
+- sql-having
+- sql-aggregate-functions
+- sql-conditional-aggregation
+origin: curated
+sources:
+- Software Carpentry, Databases and SQL, episode 06 — https://swcarpentry.github.io/sql-novice-survey/ (CC-BY 4.0)
+- PGExercises, Aggregation — https://pgexercises.com/questions/aggregates/ (CC BY-SA 3.0)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/03-aggregation.md
 ---
 

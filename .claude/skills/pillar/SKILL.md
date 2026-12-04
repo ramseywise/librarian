@@ -11,11 +11,10 @@ You are normalising one pillar so it looks and works like the others. Read
 Check each note with `make chapter-check PILLAR=<pillar>` and list what falls short of the chapter standard. Run
 `uv run librarian courses check curriculum issues --pillar <pillar>` for what falls short in how the notes connect, and fix it through `/curriculum fix <pillar>`.
 
-Checks run here over `data/courses/` (`make chapter-check`, `make link-check`, `librarian courses check curriculum`);
-the ledger, PDFs and `scripts/papers/` stay in `../learn-ai-engineering`, but lessons are authored in
-`../learn-ai-engineering` and mirrored into `data/courses/`: edit the sibling's note, then run
-`uv run librarian courses import --subject <course>` here. A file edited here is never overwritten (the import
-reports it as `kept_local_edit`), but it also stops following the sibling.
+Lessons are authored in place under `data/courses/` (pillar paths below are relative to it), and the checks run
+here (`make chapter-check`, `make link-check`, `librarian courses check curriculum`). The ledger and
+`scripts/papers/` are in this repo; PDFs are in the library at `PAPERS_PDF_DIR`, in the same `<home>/sources/`
+layout, and figures go to the gitignored `data/courses/private/<home>/assets/sources/images/`.
 
 The pillar's content is the point. Do not rewrite notes that already work. Move, rename,
 add frontmatter, write the missing README and references.md, and fold vendored material
@@ -27,7 +26,7 @@ in. Content changes beyond that are for `/papers` and `/chapter`.
 
 `$ARGUMENTS` is a pillar path (`generative-ai/02-rag-retrieval`, `data-science/03-nlp`, or `ai-engineering/04`). Raw course folders go in the pillar's `practice/`. The four subject areas keep one shared `sources/` at the subject root (see `pillar-layout.md`).
 `new <name>` scaffolds a new pillar instead (skip to Step 4, then add it to `HOMES` in
-`../learn-ai-engineering/scripts/papers/potw.py`, to the parent subject README (its syllabus) and to the structure decisions in `pillar-layout.md`, with the reason).
+`scripts/papers/potw.py`, to the parent subject README (its syllabus) and to the structure decisions in `pillar-layout.md`, with the reason).
 
 List everything in the pillar:
 
@@ -85,7 +84,7 @@ For each snapshot the user approves:
 
 ```bash
 make link-check
-(cd ../learn-ai-engineering && python3 scripts/papers/potw.py status --list queued) | grep '"pillar": "<home key>"' | wc -l
+python3 scripts/papers/potw.py status --list queued | grep '"pillar": "<home key>"' | wc -l
 ```
 
 The second command shows how much reading is waiting for this pillar, which goes in the report.

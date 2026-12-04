@@ -1,10 +1,25 @@
 ---
-imported_hash: 375c5859901ec238
+imported_hash: 8e5f2376108f9416
 title: 'Reading the Errors: What a Model Finds and What It Misses'
 summary: The model is the credit lab's boosted model, with the same features and the same 5:1 cost ratio, so its decline threshold is still $1/6$.
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/reading_errors.py
+- https://home-wordpress.deeplearning.ai/wp-content/uploads/2022/03/andrew-ng-machine-learning-yearning.pdf
+- https://aclanthology.org/P19-1073/
+- https://arxiv.org/abs/1807.06068
+- https://doi.org/10.1126/science.aaa9375
+- https://arxiv.org/abs/1506.02629
+- https://arxiv.org/abs/2103.14749
+- https://arxiv.org/abs/2005.04118
+- https://doi.org/10.1089/big.2016.0047
+- Manning, Raghavan & Schütze, Introduction to Information Retrieval (Cambridge, 2008), ch. 8
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/12-reading-the-errors.md
 ---
 

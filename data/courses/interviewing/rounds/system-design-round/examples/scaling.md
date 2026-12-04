@@ -1,10 +1,13 @@
 ---
-imported_hash: fe8e0c0d1e854074
+imported_hash: 9774097aaa2ae740
 title: 'Example: Scaling a RAG System 100x'
 summary: '"Your RAG-based customer support system handles 1K queries/day.'
 order: 71
 kind: reading
 section: System design round / Examples
+units:
+- ai-engineering/02-context-engineering
+- ai-engineering/07-inference-engineering
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/examples/scaling.md
 ---
 

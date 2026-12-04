@@ -1,5 +1,5 @@
 ---
-imported_hash: 242809b24293a364
+imported_hash: bae76faaab020cac
 title: LC 240 — Search a 2D Matrix II
 summary: Given an m x n integer matrix in which every row is sorted ascending left to right and every column is sorted ascending top to bottom, and a target value, return true if target appears in the matrix, false otherwise.
 order: 77
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - binary-search
+url: https://leetcode.com/problems/search-a-2d-matrix-ii/
 source: learn-ai-engineering/programming/drills/coding/algorithms/240-search-a-2d-matrix-ii.md
 ---
 

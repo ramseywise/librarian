@@ -1,10 +1,43 @@
 ---
-imported_hash: d5ad564e990244f3
+imported_hash: a703a887498143e1
 title: 3 — Caching and queues
 summary: Put a small fast store in front of a large slow one, and you win to the extent that requests repeat.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- cache-aside
+- cache-hit-ratio
+- zipf-workload
+- cache-stampede
+- single-flight
+- cache-lease
+- ttl-jitter
+- cache-eviction
+- http-caching
+- at-least-once-delivery
+- visibility-timeout
+- idempotent-consumer
+- dead-letter-queue
+- partitioned-log
+- transactional-outbox
+- dual-write-problem
+origin: synthesis
+sources:
+- Nishtala et al., Scaling Memcache at Facebook (NSDI 2013) — https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf
+- Bronson et al., Metastable Failures in Distributed Systems (HotOS 2021) — https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf
+- RFC 9111, HTTP Caching — https://www.rfc-editor.org/rfc/rfc9111
+- Redis docs, Key eviction — https://redis.io/docs/latest/develop/reference/eviction/
+- Redis docs, Persistence — https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+- Amazon SQS Developer Guide, Visibility timeout — https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+- Amazon SQS Developer Guide, At-least-once delivery — https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html
+- Amazon SQS Developer Guide, Standard queues — https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html
+- Apache Kafka documentation, Design — https://kafka.apache.org/42/design/design/
+- RabbitMQ docs, Consumer Acknowledgements and Publisher Confirms — https://www.rabbitmq.com/docs/confirms
+- RabbitMQ docs, Reliability Guide — https://www.rabbitmq.com/docs/reliability
+- Richardson, Transactional outbox pattern — https://microservices.io/patterns/data/transactional-outbox.html
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/03-caching-and-queues.md
 ---
 

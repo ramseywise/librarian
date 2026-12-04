@@ -66,7 +66,7 @@ Stage only the files you changed, by explicit path. The findings log (`logs/revi
 
 ## Testing a reviewer
 
-Each reviewer with a case in a cases file (`logs/review/evals/cases.json` by default, or `--cases`; the fixtures are kept in `../learn-ai-engineering`, not copied here) has fixtures with planted faults and a clean control.
+Each reviewer with a case in a cases file (`logs/review/evals/cases.json` by default, or `--cases`; the fixtures are in `logs/review/evals/fixtures/`, gitignored) has fixtures with planted faults and a clean control.
 Run this after changing a reviewer's definition, not on a schedule.
 
 1. For each case for `<reviewer>`, dispatch the reviewer with only the fixture path. Don't mention that it is a test.

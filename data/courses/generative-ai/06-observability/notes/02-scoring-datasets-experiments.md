@@ -1,10 +1,21 @@
 ---
-imported_hash: 7116a1cdb0be1f9a
+imported_hash: 9eadeeac2eb43fa3
 title: 2 — Scoring, Datasets and Experiments
 summary: The team at Acme Books knows from chapter 1 that some answers are wrong.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/pedroalexleite/Learning-LangFuse (Code/LLM-Judge-1.ipynb, LLM-Judge-2.ipynb, Embedding-Similarity.ipynb, Agent.ipynb, Multi-Agent.ipynb, README.md)
+- https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk
+- https://langfuse.com/docs/evaluation/dataset-runs/datasets
+- https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge
+- https://langfuse.com/docs/self-hosting/docker-compose
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- ../practice/support_agent/golden.py
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/06-observability/notes/02-scoring-datasets-experiments.md
 ---
 

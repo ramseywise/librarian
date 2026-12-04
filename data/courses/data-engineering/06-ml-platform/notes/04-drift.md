@@ -1,10 +1,20 @@
 ---
-imported_hash: 980759d6e2d7b0d9
+imported_hash: bd7a3d46d77a4159
 title: Drift
 summary: Models fail differently from services. A crashed service throws errors.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1810.11953
+- http://eprints.bournemouth.ac.uk/22491/
+- https://arxiv.org/abs/2209.09125
+- https://www.manning.com/books/machine-learning-engineering-in-action
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/05-monitoring
+- https://scipy.github.io/devdocs/reference/generated/scipy.stats.ks_2samp.html
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/06-ml-platform/notes/04-drift.md
 ---
 

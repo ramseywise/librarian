@@ -1,10 +1,22 @@
 ---
-imported_hash: d64cc242590ea018
+imported_hash: 936fd6d7953c6ad4
 title: 1 — Bayesian Inference
 summary: Larkspur's checkout test ended with a lift of 0.64 points and a p-value of 0.00003 (A/B testing).
 order: 2
 kind: reading
 section: Notes
+tier: foundations
+origin: synthesis
+sources:
+- https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 1 Introduction, ch. 2 A little more on PyMC)
+- https://github.com/prasoon2211/bayesian_inference_talk (DataTalks.Club talk, Introduction to Bayesian Inference for Parameter Estimation)
+- https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers
+- Downey, Think Bayes (Green Tea Press, 2012), https://greenteapress.com/wp/think-bayes/ (ch. 1 to 5, 7 and 8; ch. 9 to 15 are in 01b)
+- McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 1 (ch. 2 and 3 are in 01b))
+- https://doi.org/10.1080/01621459.1965.10480775 (Warner, JASA, 1965)
+- https://doi.org/10.1080/01621459.1989.10478858 (Dalal, Fowlkes and Hoadley, JASA, 1989)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/01-bayesian-inference.md
 ---
 

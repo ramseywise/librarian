@@ -1,5 +1,5 @@
 ---
-imported_hash: ae037bd934c629ae
+imported_hash: 65e0a85a4f5717d9
 title: 6 — Dates and Times
 summary: A date in a file is text. It looks like a date to you, and to pandas it is a string that sorts by its first character, cannot be subtracted and has no month.
 order: 7
@@ -7,6 +7,14 @@ kind: reading
 section: Notes
 tier: practitioner
 depth: core
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 11; 3rd ed. open access at https://wesmckinney.com/book/time-series
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 3; https://jakevdp.github.io/PythonDataScienceHandbook/03.11-working-with-time-series.html
+- https://pandas.pydata.org/docs/user_guide/timeseries.html
+- https://pandas.pydata.org/docs/whatsnew/v3.0.0.html
+confidence: high
+cleaned: 2026-11-17
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/06-dates-and-times.md
 ---
 

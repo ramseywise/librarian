@@ -1,5 +1,5 @@
 ---
-imported_hash: 9b7fae45f7a51b4c
+imported_hash: dc532061daa3d01c
 title: LC 147 — Insertion Sort List
 summary: Given the head of a singly linked list, sort it in ascending order and return the new head.
 order: 60
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - linked-list
+url: https://leetcode.com/problems/insertion-sort-list/
 source: learn-ai-engineering/programming/drills/coding/algorithms/147-insertion-sort-list.md
 ---
 

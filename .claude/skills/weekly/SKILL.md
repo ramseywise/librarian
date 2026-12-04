@@ -40,7 +40,6 @@ Summarize what changed since last week, and turn it into proposals for the user.
 ## Step 4 — Readings
 
 ```bash
-cd ../learn-ai-engineering   # the ledger, potw.py and the nightly log live in the sibling
 python3 scripts/papers/potw.py status
 python3 scripts/papers/check_ledger.py
 python3 scripts/papers/check_ledger.py --list no-references
@@ -49,9 +48,9 @@ tail -60 .claude/logs/papers-nightly.log
 
 Report the backlog by status, the ledger check's report-only counts, and how the last nightly run ended: stop hour,
 usage limit, or nothing left. The log is local. Quote only what the user needs. Also report notes changed by a nightly
-run and not yet reviewed, from `git status --short` in the sibling.
+run and not yet reviewed, from `git status --short data/courses`.
 
-In the sibling, `make ledger-report` rewrites a tracked file, so leave it to the user unless they ask.
+`make ledger-report` rewrites a tracked file, so leave it to the user unless they ask.
 
 ## Step 5 — Stale decks
 

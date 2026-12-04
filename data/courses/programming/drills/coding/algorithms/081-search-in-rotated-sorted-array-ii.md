@@ -1,5 +1,5 @@
 ---
-imported_hash: 8266da6b24ae1c24
+imported_hash: 9e498bcf88a31108
 title: LC 81 — Search in Rotated Sorted Array II
 summary: Given an integer array nums that was sorted in non-decreasing order (and may contain duplicates) then rotated at some unknown pivot, plus a target, return true if target is present and false otherwise.
 order: 40
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - binary-search
+url: https://leetcode.com/problems/search-in-rotated-sorted-array-ii/
 source: learn-ai-engineering/programming/drills/coding/algorithms/081-search-in-rotated-sorted-array-ii.md
 ---
 

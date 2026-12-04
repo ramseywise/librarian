@@ -1,10 +1,30 @@
 ---
-imported_hash: a80371dc7f0333f5
+imported_hash: 38bb8c1506443625
 title: 10 — Choosing a store
 summary: A team needs to keep some data and someone says "let's use a document database" or "we need a vector store".
 order: 11
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://db.cs.cmu.edu/papers/2024/whatgoesaround-sigmodrec2024.pdf
+- https://www.sqlite.org/whentouse.html
+- https://duckdb.org/why_duckdb
+- https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html
+- https://redis.io/docs/latest/develop/data-types/
+- https://www.mongodb.com/docs/manual/data-modeling/
+- https://www.mongodb.com/docs/manual/core/transactions/
+- https://cassandra.apache.org/doc/latest/cassandra/architecture/overview.html
+- https://www.elastic.co/docs/manage-data/data-store/near-real-time-search
+- https://www.postgresql.org/docs/current/textsearch-intro.html
+- https://www.postgresql.org/docs/current/datatype-json.html
+- https://www.postgresql.org/docs/current/ddl-partitioning.html
+- https://github.com/pgvector/pgvector
+- https://prometheus.io/docs/prometheus/latest/storage/
+- https://docs.timescale.com/use-timescale/latest/hypertables/
+- https://neo4j.com/docs/getting-started/graph-database/
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/10-choosing-a-store.md
 ---
 

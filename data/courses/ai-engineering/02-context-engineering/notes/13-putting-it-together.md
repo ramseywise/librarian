@@ -1,10 +1,16 @@
 ---
-imported_hash: 9421a4dcfd5cd809
+imported_hash: cc6a4b330db23ae4
 title: 13 — Putting It Together
 summary: Full prior text passes a 32k window between sections 10 and 20, where a capped summary stays under 3k.
 order: 15
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/davidkimai/Context-Engineering (00_foundations/01–07, 00_COURSE/10_orchestration_capstone, 40_reference/patterns.md, cognitive-tools/cognitive-architectures/{solver,tutor,research,reconstruction-memory}-architecture.md, 00_foundations/06_advanced_applications.md — snapshot 2026-08-14)
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/13-putting-it-together.md
 ---
 

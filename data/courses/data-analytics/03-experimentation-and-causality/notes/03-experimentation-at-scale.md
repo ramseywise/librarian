@@ -1,10 +1,28 @@
 ---
-imported_hash: 3f8ede8b820a4b43
+imported_hash: 06584f05a8986862
 title: 3 — Experimentation at Scale
 summary: Larkspur now runs fifty experiments at once, and the same three messages arrive every week.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://doi.org/10.1007/s10618-008-0114-1 (Kohavi et al., DMKD, 2009)
+- https://doi.org/10.1145/3097983.3098024 (Dmitriev et al., A Dirty Dozen, KDD 2017)
+- https://doi.org/10.1145/2433396.2433413 (Deng, Xu, Kohavi and Walker, CUPED, WSDM 2013; not held)
+- https://arxiv.org/abs/1512.04922 (Johari, Pekelis and Walsh, Always Valid Inference; not held)
+- https://doi.org/10.1145/3097983.3097992 (Johari, Koomen, Pekelis and Walsh, Peeking at A/B Tests, KDD 2017; not held)
+- https://doi.org/10.1145/3292500.3330722 (Fabijan et al., Diagnosing Sample Ratio Mismatch, KDD 2019; not held)
+- https://doi.org/10.1145/1835804.1835810 (Tang et al., Overlapping Experiment Infrastructure, KDD 2010; not held)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016) (ch. 3, optional stopping; ch. 15 and 20, false discovery rates and selection bias)
+- Lattimore and Szepesvári, Bandit Algorithms (Cambridge University Press, 2020), ch. 33
+- https://experimentguide.com/ (Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, Cambridge, 2020; not held)
+- https://doi.org/10.1093/biomet/64.2.191
+- https://doi.org/10.1145/2783258.2788583
+- https://doi.org/10.2307/2530245
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/03-experimentation-and-causality/notes/03-experimentation-at-scale.md
 ---
 
@@ -544,4 +562,4 @@ Kohavi, Tang and Xu's [book](https://experimentguide.com/) is the standard text,
 
 ## Next
 
-[Chapter 4: Correlation and Causation](04-correlation-and-causation.md) covers what to do when you cannot randomise at all: confounding, Simpson's paradox, and the quasi-experimental toolkit.
+[Chapter 4: Correlation and Causation](04-correlation-and-causation.md) covers confounding and Simpson's paradox, and [chapter 4b](04b-potential-outcomes-and-quasi-experiments.md) the quasi-experimental toolkit for when you cannot randomise at all.

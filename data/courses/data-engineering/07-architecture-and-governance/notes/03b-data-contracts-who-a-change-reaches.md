@@ -1,10 +1,21 @@
 ---
-imported_hash: 584db255d176e3c1
+imported_hash: e6dc393a35eca17c
 title: 'Data contracts: who a change reaches'
 summary: Goods notes the lineage route, where provenance lets a producer "quickly notify those affected by the problem".
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://raw.githubusercontent.com/datahub-project/datahub/master/docs/managed-datahub/observe/data-contract.md
+- https://docs.open-metadata.org/v2.0.x/how-to-guides/guide-for-data-users/follow-data-asset.md
+- https://docs.open-metadata.org/v2.0.x/how-to-guides/data-quality-observability/alerts-notifications/notify-downstream.md
+- https://raw.githubusercontent.com/bitol-io/open-data-contract-standard/main/docs/support-communication-channels.md
+- https://raw.githubusercontent.com/bitol-io/open-data-contract-standard/main/schema/odcs-json-schema-latest.json
+- https://dataproducts.substack.com/p/the-rise-of-data-contracts
+- https://arxiv.org/abs/2304.01062 (Goedegebuure et al., ACM Computing Surveys 2024, arXiv v3 author's version, full; online appendix not read)
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-engineering/07-architecture-and-governance/notes/03b-data-contracts-who-a-change-reaches.md
 ---
 

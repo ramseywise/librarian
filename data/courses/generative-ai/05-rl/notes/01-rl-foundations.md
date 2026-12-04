@@ -1,10 +1,36 @@
 ---
-imported_hash: 61ae569742289e99
+imported_hash: bc65553314309914
 title: 1 — RL Foundations for LLMs
 summary: The treasure-hunt lab from 00 needs about 10,000 games to win a puzzle with an 11-move answer, and yet the same family of ideas now trains models that reason and write code.
 order: 3
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://arxiv.org/abs/1502.05477 (Schulman et al., TRPO, ICML 2015)
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 1–4, 13'
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 1, 3, 7)
+- Lattimore & Szepesvári, "Bandit Algorithms" (Cambridge University Press, 2020), ch. 7
+- 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020), ch. 1–9, 11'
+- https://arxiv.org/abs/2203.02155 (InstructGPT)
+- https://arxiv.org/abs/2305.18290 (DPO)
+- https://cdn.openai.com/WebGPT.pdf (WebGPT)
+- https://arxiv.org/abs/1707.06347
+- https://doi.org/10.1007/bf00992696 (Williams, REINFORCE, Mach. Learn. 1992)
+- https://arxiv.org/abs/2503.06072 (post-training survey, notation and taxonomy)
+- https://arxiv.org/abs/2402.03300
+- https://arxiv.org/abs/2503.14476 (DAPO)
+- https://arxiv.org/abs/2512.16144 (INTELLECT-3)
+- https://arxiv.org/abs/2602.15763 (GLM-5)
+- https://arxiv.org/abs/2112.09332 (WebGPT)
+- https://arxiv.org/abs/2506.08007 (Reinforcement Pre-Training, next-token prediction as RLVR)
+- https://arxiv.org/abs/2403.09629 (Quiet-STaR, rationales before each token)
+- https://arxiv.org/abs/2302.08242
+- https://arxiv.org/abs/2402.14740
+- https://arxiv.org/abs/2502.21321 (Kumar et al., LLM post-training survey)
+- https://arxiv.org/abs/2301.01379 (Ahilan, A Succinct Summary of Reinforcement Learning)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/01-rl-foundations.md
 ---
 
@@ -230,7 +256,7 @@ why every practical method clips or constrains them.
 
 **Trust regions.** A policy gradient step that is too large can destroy a good policy, and
 nothing in the gradient tells you how large is too large. TRPO constrains each update to a
-small KL divergence ([KL, defined](../../01-llm-fundamentals/notes/06-pretraining-data-and-objectives.md#entropy-cross-entropy-kl-and-perplexity); [worked derivation](../../../data-analytics/04-bayesian-analysis/notes/06-bayesian-machine-learning.md#variational-inference-and-the-vae-week-5)) from the previous policy, solved with conjugate gradients. It works, but it
+small KL divergence ([KL, defined](../../01-llm-fundamentals/notes/06-pretraining-data-and-objectives.md#entropy-cross-entropy-kl-and-perplexity); [worked derivation](../../../data-analytics/04-bayesian-analysis/notes/06b-variational-inference-and-gaussian-processes.md#variational-inference-and-the-vae-week-5)) from the previous policy, solved with conjugate gradients. It works, but it
 is expensive and awkward with shared policy/value networks. A KL *penalty* with coefficient β is
 simpler but β is hard to tune (*Reinforcement Learning*, ch. 6). RLHF keeps that penalty, but
 against the frozen reference model rather than the previous iterate

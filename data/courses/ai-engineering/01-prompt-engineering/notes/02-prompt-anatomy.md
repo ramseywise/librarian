@@ -1,10 +1,23 @@
 ---
-imported_hash: 07c26a6dcc154fdc
+imported_hash: babc8de5255bc190
 title: 2 — Prompt Anatomy
 summary: A prompt is a document with a budget, and most bad prompts fail on what was put in it and where, not on wording.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4–6
+- https://www.promptingguide.ai/introduction/elements
+- https://www.promptingguide.ai/introduction/tips
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- Bojie Li, AI Agents in Depth (2026), ch. 2 — https://github.com/bojieli/ai-agent-book
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 5
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 1
+- https://arxiv.org/abs/2307.11760
+- https://arxiv.org/abs/2312.16171
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/02-prompt-anatomy.md
 ---
 

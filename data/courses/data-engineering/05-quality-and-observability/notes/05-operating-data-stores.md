@@ -1,10 +1,30 @@
 ---
-imported_hash: 75192592c635949b
+imported_hash: f691625551158578
 title: Operating data stores
 summary: On 31 January 2017 an engineer at GitLab wiped the data directory of the wrong server.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/
+- https://sre.google/sre-book/data-integrity/
+- https://www.postgresql.org/docs/current/backup.html
+- https://www.postgresql.org/docs/current/backup-dump.html
+- https://www.postgresql.org/docs/current/continuous-archiving.html
+- https://www.postgresql.org/docs/current/backup-file.html
+- https://www.postgresql.org/docs/current/runtime-config-connection.html
+- https://www.postgresql.org/docs/current/connect-estab.html
+- https://www.pgbouncer.org/features.html
+- https://www.pgbouncer.org/usage.html
+- https://www.postgresql.org/docs/current/routine-vacuuming.html
+- https://www.postgresql.org/docs/current/monitoring-stats.html
+- https://www.postgresql.org/docs/current/warm-standby.html
+- https://www.postgresql.org/docs/current/hot-standby.html
+- https://www.postgresql.org/docs/current/upgrading.html
+- https://www.postgresql.org/docs/current/ddl-partitioning.html
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/05-operating-data-stores.md
 ---
 

@@ -1,10 +1,22 @@
 ---
-imported_hash: b4df736d99370f95
+imported_hash: f85c01e639e22755
 title: 9 — SQL from Python
 summary: The ingest pattern (get-or-create, one transaction per batch) is in Python 02 · 05 Databases.
 order: 10
 kind: reading
 section: Notes
+wiki:
+- sql-from-python
+- sql-injection
+- sql-parameters
+- duckdb
+- pandas-sql
+origin: curated
+sources:
+- Software Carpentry, Databases and SQL, episode 10 — https://swcarpentry.github.io/sql-novice-survey/10-prog.html (CC-BY 4.0)
+- Python docs, sqlite3 — https://docs.python.org/3/library/sqlite3.html
+- DuckDB Python API — https://duckdb.org/docs/api/python/overview
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/09-sql-from-python.md
 ---
 

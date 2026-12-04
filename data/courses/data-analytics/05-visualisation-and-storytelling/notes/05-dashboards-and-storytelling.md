@@ -1,10 +1,22 @@
 ---
-imported_hash: 620ecb755a6d92c4
+imported_hash: 0cc37c4a0a89d60f
 title: Dashboards and storytelling with data
 summary: Fernhill's marketing team has had a revenue dashboard for three years.
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- Knaflic, Storytelling with Data, Wiley, 2015
+- Few, Information Dashboard Design, O'Reilly, 2006
+- Cairo, The Truthful Art, New Riders, 2016
+- Shneiderman, The Eyes Have It, IEEE Symposium on Visual Languages, 1996
+- https://docs.streamlit.io/ (Streamlit documentation)
+- https://www.metabase.com/docs/latest/ (Metabase documentation)
+- https://cloud.google.com/looker/docs/studio (Looker Studio documentation)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/05-visualisation-and-storytelling/notes/05-dashboards-and-storytelling.md
 ---
 

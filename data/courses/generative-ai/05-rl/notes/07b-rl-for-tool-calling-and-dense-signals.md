@@ -1,10 +1,36 @@
 ---
-imported_hash: 70e69c9aa8f40575
+imported_hash: a407009a6dce3133
 title: 7b — RL for tool calling and dense signals
 summary: 'Two research lines dominate: Search-R1 (arXiv:2503.09516 (Jin et al., COLM 2025); RL decides when to search mid-reasoning) and SWE-Gym (multi-turn coding RL in real repos).'
 order: 15
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2503.09516
+- https://arxiv.org/abs/2508.07976
+- https://arxiv.org/abs/2607.21653
+- https://arxiv.org/abs/2608.13787
+- https://arxiv.org/abs/2503.14476
+- https://arxiv.org/abs/2505.13417
+- https://arxiv.org/abs/2502.04463
+- https://arxiv.org/abs/2504.00810
+- https://arxiv.org/abs/2602.12662
+- https://arxiv.org/abs/2306.13649
+- https://arxiv.org/abs/2601.20802
+- https://arxiv.org/abs/2509.08755 (AgentGym-RL, staged turn caps)
+- https://arxiv.org/abs/2607.04763 (ReOPD, multi-turn on-policy distillation with prefix replay)
+- https://arxiv.org/abs/2505.16282 (ARPO, GRPO with a success replay buffer for GUI agents)
+- https://arxiv.org/abs/2508.14040 (ComputerRL, binary step reward and Entropulse for computer-use agents)
+- https://arxiv.org/abs/2508.20722 (rStar2-Agent, GRPO-RoC and tool-call RL at scale)
+- https://arxiv.org/abs/2508.08221 (Tricks or Traps, ablating GRPO-family techniques)
+- https://arxiv.org/abs/2606.07082 (Geometry of On-Policy Distillation)
+- https://arxiv.org/abs/2608.17528 (Agent Lightning v1.0, retokenization and per-rollout normalization)
+- https://arxiv.org/abs/2510.11701 (Demystifying RL in agentic reasoning, recipe ablations)
+- https://arxiv.org/abs/2608.16798 (ClawGym II, black-box RL inside real harnesses)
+- https://arxiv.org/abs/2609.15066 (Salesforce Koa, production tool-use RL)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/07b-rl-for-tool-calling-and-dense-signals.md
 ---
 

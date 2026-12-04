@@ -1,10 +1,18 @@
 ---
-imported_hash: d6b45b81fdd68f17
+imported_hash: 5289eb6b841cb3b7
 title: 'States and sequences: Markov chains and optimal matching'
 summary: Fernhill's finance lead wants one number for what a new customer is worth, and the growth lead wants to know which journeys end in a second order.
 order: 9
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- https://math.dartmouth.edu/~prob/prob/prob.pdf (Grinstead and Snell, Introduction to Probability, section 11.2 Absorbing Markov Chains)
+- Gabadinho, Ritschard, Müller and Studer, Analyzing and Visualizing State Sequences in R with TraMineR, Journal of Statistical Software, 2011
+- Halpin, Optimal Matching Analysis and Life Course Data, University of Limerick working paper, 2008
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/08-states-and-sequences.md
 ---
 

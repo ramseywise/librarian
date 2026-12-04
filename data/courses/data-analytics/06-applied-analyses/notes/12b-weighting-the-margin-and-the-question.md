@@ -1,10 +1,36 @@
 ---
-imported_hash: d178bc0e6f85923f
+imported_hash: 90aff7a3712b21b7
 title: 12b — Weighting, the margin and the question
 summary: Fernhill's email blast said 73% satisfied with a margin of plus or minus 1.7 points, against a truth of 49.6%.
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/methods-for-design-effects.pdf (Kish, JOS 1995, full)
+- https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/weighting-methods.pdf (Kalton and Flores-Cervantes, JOS 2003, full)
+- https://aapor.org/wp-content/uploads/2022/11/NPS_TF_Report_Final_7_revised_FNL_6_22_13-2.pdf (AAPOR, 2013, part read)
+- https://aapor.org/standards-and-ethics/disclosure-standards/
+- https://aapor.org/wp-content/uploads/2023/01/Margin-of-Sampling-Error-508.pdf
+- https://www.surveypractice.org/article/2953-practical-considerations-in-raking-survey-data (Battaglia et al., 2009, part read)
+- https://www.pewresearch.org/methods/2018/01/26/for-weighting-online-opt-in-samples-what-matters-most/ (Mercer et al., 2018, main page)
+- https://arxiv.org/abs/2107.08075 (Hartman et al., JRSS A 2024, arXiv version, part read)
+- https://www.nature.com/articles/s41586-021-04198-4 (Bradley et al., Nature 2021, targeted)
+- https://sites.stat.columbia.edu/gelman/research/unpublished/forecasting-with-nonrepresentative-polls.pdf (Wang et al., author's preprint, part read)
+- https://www.pewresearch.org/writing-survey-questions/
+- https://www.pewresearch.org/short-reads/2015/05/14/where-web-surveys-produce-different-results-than-phone-interviews/
+- https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error-in-election-polls/
+- https://ojs.ub.uni-konstanz.de/srm/article/view/2682 (Saris et al., SRM 2010, part read)
+- https://pure.uva.nl/ws/files/2653460/169196_506179.pdf (Lelkes and Weiss, 2015, part read)
+- https://link.springer.com/article/10.1007/s11135-017-0533-4 (DeCastellarnau, 2018, excerpts)
+- https://osf.io/9h3et/ (Liddell and Kruschke, 2018, authors' draft, part read)
+- https://link.springer.com/article/10.1007/s10459-010-9222-y (Norman, 2010, abstract only)
+- https://link.springer.com/article/10.1007/s11135-022-01489-4 (Lenzner et al., 2023)
+- https://census.gov/about/policies/quality/standards/appendixa2.html
+- practice/retail.py (Fernhill synthetic tables, run against this chapter's script)
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/12b-weighting-the-margin-and-the-question.md
 ---
 

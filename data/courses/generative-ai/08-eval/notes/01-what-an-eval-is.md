@@ -1,10 +1,20 @@
 ---
-imported_hash: 70ad4cc8d0178a78
+imported_hash: e92c6f893ee64121
 title: 1 — What an Eval Is
 summary: A prompt change ships because three test questions looked better, and a week later refund answers are wrong for one customer segment and nobody can say when it started.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2307.03109
+- https://arxiv.org/abs/2310.19736
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://docs.langchain.com/langsmith/evaluation-concepts
+- https://inspect.aisi.org.uk/
+- https://hamel.dev/blog/posts/evals/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/01-what-an-eval-is.md
 ---
 

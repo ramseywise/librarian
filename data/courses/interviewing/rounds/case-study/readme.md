@@ -1,10 +1,14 @@
 ---
-imported_hash: a2cb3ae61e66815f
+imported_hash: 793e95922a751901
 title: Case Study Round (live · code test · take-home · Work Trial · presentation/defense)
 summary: The 1h timed code test is emerging, not canonical — evidenced in CoderPad/CodeSignal pilots, not confirmed as a standard round at major AIE employers.
 order: 5
 kind: reading
 section: Case study
+units:
+- generative-ai/07-agentic-applications/notes/07-scoping-an-ai-product.md
+- data-analytics/03-experimentation-and-causality/notes/02-metrics-and-kpi-design.md
+- data-analytics/05-visualisation-and-storytelling/notes/05-dashboards-and-storytelling.md
 source: learn-ai-engineering/practice/interviewing/rounds/case-study/README.md
 ---
 

@@ -1,10 +1,57 @@
 ---
-imported_hash: 8fd758dd0ec50b23
+imported_hash: 7e6c2eb169d3a3cf
 title: 7 — Reliability under load
 summary: An average tells you what a server does. A user's page often waits for many servers, and takes as long as the slowest.
 order: 8
 kind: reading
 section: Notes
+wiki:
+- tail-latency
+- fan-out-amplification
+- hedged-requests
+- metastable-failure
+- retry-storm
+- retry-budget
+- exponential-backoff-jitter
+- circuit-breaker
+- deadline-propagation
+- load-shedding
+- goodput-vs-throughput
+- bounded-queues
+- lifo-under-overload
+- latency-histogram
+- quantile-estimation
+- distributed-tracing
+- trace-context
+- slo
+- error-budget
+- golden-signals
+- region-failover
+- rpo-rto
+origin: synthesis
+sources:
+- Dean and Barroso, The Tail at Scale, CACM 2013 — https://www.barroso.org/publications/TheTailAtScale.pdf
+- Bronson et al., Metastable Failures in Distributed Systems, HotOS 2021 — https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf
+- Google SRE Book, Handling Overload — https://sre.google/sre-book/handling-overload/
+- Google SRE Book, Addressing Cascading Failures — https://sre.google/sre-book/addressing-cascading-failures/
+- Google SRE Book, Service Level Objectives — https://sre.google/sre-book/service-level-objectives/
+- Google SRE Book, Embracing Risk — https://sre.google/sre-book/embracing-risk/
+- Google SRE Book, Monitoring Distributed Systems — https://sre.google/sre-book/monitoring-distributed-systems/
+- Google SRE Book, Effective Troubleshooting — https://sre.google/sre-book/effective-troubleshooting/
+- Google SRE Book, Managing Incidents — https://sre.google/sre-book/managing-incidents/
+- AWS Builders' Library, Timeouts, retries and backoff with jitter — https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+- AWS Builders' Library, Using load shedding to avoid overload — https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
+- AWS, Disaster recovery options in the cloud — https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+- AWS, Business continuity plan — https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html
+- Prometheus, Histograms and summaries — https://prometheus.io/docs/practices/histograms/
+- OpenTelemetry, Traces — https://opentelemetry.io/docs/concepts/signals/traces/
+- OpenTelemetry, Sampling — https://opentelemetry.io/docs/concepts/sampling/
+- OpenTelemetry, Semantic conventions for HTTP metrics — https://opentelemetry.io/docs/specs/semconv/http/http-metrics/
+- W3C, Trace Context — https://www.w3.org/TR/trace-context/
+- gRPC, Deadlines — https://grpc.io/docs/guides/deadlines/
+- gRPC, Status codes — https://grpc.io/docs/guides/status-codes/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/07-reliability-under-load.md
 ---
 
