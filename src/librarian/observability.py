@@ -252,7 +252,17 @@ def init_sentry() -> bool:
         dsn=dsn,
         release=get_release(),
         environment=os.environ.get("SENTRY_ENVIRONMENT") or None,
-        send_default_pii=False,
+        # sentry-sdk 3 replaced send_default_pii with data_collection, whose defaults collect
+        # user info, cookies, model and MCP inputs/outputs and outgoing HTTP bodies. All of
+        # those stay off, as send_default_pii=False had them; incoming request bodies were
+        # sent under 2.x too and still are.
+        data_collection={
+            "user_info": False,
+            "cookies": {"mode": "off"},
+            "gen_ai": {"inputs": False, "outputs": False},
+            "mcp": {"inputs": False, "outputs": False},
+            "http_bodies": ["incoming_request"],
+        },
         traces_sample_rate=0.0,  # traces go through OTel, not Sentry
         before_send=_scrub_event,  # type: ignore[arg-type]
     )

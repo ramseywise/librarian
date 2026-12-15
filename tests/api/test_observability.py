@@ -218,7 +218,9 @@ def test_sentry_init_passes_release_and_no_pii(monkeypatch: pytest.MonkeyPatch) 
         get_release.cache_clear()
     (kw,) = called
     assert kw["release"] == "rel-9"
-    assert kw["send_default_pii"] is False
+    assert kw["data_collection"]["user_info"] is False
+    assert kw["data_collection"]["cookies"] == {"mode": "off"}
+    assert kw["data_collection"]["gen_ai"] == {"inputs": False, "outputs": False}
     assert kw["before_send"] is obs._scrub_event
 
 
