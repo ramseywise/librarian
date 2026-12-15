@@ -234,6 +234,10 @@ def test_courses_tab_and_concept_jump(page: Page) -> None:
 
     concept = lesson["concepts"][0]
     page.get_by_role("button", name=concept["title"]).first.click()
+    # A concept opens its hub (what teaches, drills and recalls it); the graph is one click on.
+    expect(page).to_have_url(re.compile(r"#/concept/"), timeout=5_000)
+    expect(page.get_by_role("heading", level=1)).to_have_text(concept["title"], timeout=15_000)
+    page.get_by_role("button", name="Show in graph", exact=True).click()
     # Back on the graph with the concept's detail panel open (focusPage applied).
     expect(page).to_have_title("Graph · Librarian")
     # The page level lays out its neighbourhood first; on a CI runner that took over 15 s.
@@ -287,7 +291,8 @@ def test_escape_closes_one_overlay_at_a_time() -> None:
         pg = browser.new_page(viewport={"width": 1000, "height": 800})
         outline = _get("/api/courses")[0]["modules"][0]["lessons"][0]
         pg.goto(f"{UI_URL}/#/courses/{outline['id']}", timeout=15_000)
-        drawer_btn = pg.get_by_role("button", name="Menu", exact=True)
+        # The toggle's name flips between "Show navigation" and "Hide navigation"; locate it stably.
+        drawer_btn = pg.locator("button[aria-controls='app-sidenav']")
         expect(drawer_btn).to_be_visible(timeout=15_000)
         pg.get_by_role("button", name="Agent Chat ↗").click()
         drawer_btn.click()
@@ -319,6 +324,9 @@ def test_no_serious_axe_violations(page: Page, route: str, ready: str) -> None:
         pytest.skip("axe-core not installed (npm install in app)")
     if route == "lesson":
         route = f"/#/courses/{_get('/api/courses')[0]['modules'][0]['lessons'][0]['id']}"
+    # Check the settled view: under reduced motion the entrance fades (hop-in) are 0s, so
+    # axe does not measure contrast on cards that are still fading in.
+    page.emulate_media(reduced_motion="reduce")
     page.goto(UI_URL + route, timeout=15_000)
     page.wait_for_selector(ready, timeout=20_000)
     page.add_script_tag(path=str(AXE_JS))
