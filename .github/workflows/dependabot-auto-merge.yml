@@ -6,16 +6,10 @@ permissions:
   pull-requests: write
 
 jobs:
-  wait-for-ci:
-    if: github.actor == 'dependabot[bot]'
-    uses: ramseywise/ai-project-template/.github/workflows/python-ci.yml@86705a49b18d7e721b6fe729d7599203c49afbb2 # main as of 2026-11-07
-    with:
-      python-version: "3.12"
-      lint-paths: "src tests"
-      test-command: "uv run pytest tests/ --ignore=tests/e2e -q"
-
+  # No CI of its own: `gh pr merge --auto` waits for the branch protection's required checks
+  # (`ci / lint`, `ci / test` from ci.yml). It used to re-run the whole python-ci here first,
+  # which doubled every Dependabot PR's CI for nothing.
   auto-merge:
-    needs: [wait-for-ci]
     if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:

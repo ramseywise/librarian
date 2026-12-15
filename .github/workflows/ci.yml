@@ -12,6 +12,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    # Which parts of the repo a PR touches, so the heavy jobs below run only when they can be
+    # affected. Not a workflow-level `paths` filter: `ci / lint` and `ci / test` are required
+    # checks, and a workflow that never starts leaves them pending for ever. On push to main
+    # everything runs. A skipped job reports as skipped, which does not block a merge.
+    runs-on: ubuntu-latest
+    outputs:
+      python: ${{ steps.diff.outputs.python }}
+      app: ${{ steps.diff.outputs.app }}
+      image: ${{ steps.diff.outputs.image }}
+      infra: ${{ steps.diff.outputs.infra }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            for k in python app image infra; do echo "$k=true" >> "$GITHUB_OUTPUT"; done
+            exit 0
+          fi
+          files="$(git diff --name-only "$BASE...$HEAD")"
+          printf '%s\n' "$files"
+          hit() { printf '%s\n' "$files" | grep -Eq "$1" && echo true || echo false; }
+          # The workflow file itself counts everywhere, so a change here is tested in full.
+          wf='^\.github/workflows/ci\.yml$'
+          {
+            echo "python=$(hit "$wf|^src/|^tests/|^pyproject\.toml$|^uv\.lock$|^\.python-version$|^scripts/check_versions\.py$|^Dockerfile$")"
+            echo "app=$(hit "$wf|^app/")"
+            echo "image=$(hit "$wf|^src/|^app/|^tests/e2e/|^pyproject\.toml$|^uv\.lock$|^Dockerfile$|^\.dockerignore$|^docker/")"
+            echo "infra=$(hit "$wf|^infra/")"
+          } >> "$GITHUB_OUTPUT"
+
   ci:
     # Pinned to a commit: the repo has no release tags (its two tags are archive/preserve markers),
     # so main as of 2026-11-07. Move it deliberately; Dependabot does not bump reusable workflows.
@@ -32,6 +70,7 @@ jobs:
   versions:
     # The image and CI must run the same Python and Node: scripts/check_versions.py compares the
     # Dockerfile, .python-version, requires-python and the setup steps in the workflows.
+    # Cheap, and any workflow file can change a version, so it is not gated.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,6 +79,8 @@ jobs:
 
   architecture:
     # Import contracts and the type check. The shared python-ci workflow only lints and tests.
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,6 +96,8 @@ jobs:
   frontend:
     # The React graph/courses/chat UI. Separate job: the shared python-ci workflow
     # knows nothing about Node, and the two suites have no shared setup.
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -76,6 +119,9 @@ jobs:
     # The deployable image: web build, API install, embedding model. Built on every run; pushed to
     # GHCR only on main (never on a PR), tagged sha-<short> and main, so a host can roll back to a
     # tag. The token and `packages: write` are scoped to this job.
+    # On a PR it adds nothing e2e-container's build does not (same Dockerfile, same cache scope),
+    # so it runs only on push to main, where it pushes.
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -112,6 +158,9 @@ jobs:
     # The built image, from outside: 401 without the token, 200 with it, the UI at /, and two
     # Playwright smoke tests. Same script as `make e2e-container`. The first start builds the
     # search index (~150 s locally), so the readiness wait is generous.
+    # The container mounts data/, but a content-only PR skips this: the push to main still runs it.
+    needs: changes
+    if: needs.changes.outputs.image == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -139,6 +188,8 @@ jobs:
   sbom:
     # CycloneDX bills of materials for what the image ships: Python from uv.lock, the app from
     # app/package-lock.json. Uploaded as one artifact; nothing is signed or published from it.
+    # It describes what main ships, so it is built on push to main only.
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -165,6 +216,8 @@ jobs:
   infra:
     # Terraform in infra/: formatting and validity only. No AWS credentials here, no plan, no apply;
     # `init -backend=false` skips the S3 backend, and downloads only the public AWS provider.
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
