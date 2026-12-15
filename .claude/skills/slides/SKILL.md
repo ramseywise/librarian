@@ -1,14 +1,15 @@
 ---
 name: slides
-description: "Build a lecture deck (.pptx) for any module of any course (ai-engineering, generative-ai, data-analytics, data-science, data-engineering, programming, interviewing) from its notes, in the course's house style (the LangGraph deck look). Writes data/courses/<pillar>/slides/deck.yaml, renders it with src/librarian/tools/slides/build_deck.py, previews every slide and fixes overflow. Usage: /slides 02-context-engineering, /slides generative-ai/02-rag-retrieval, /slides data-analytics/06-applied-analyses, /slides programming/python/01-foundations. Run from the librarian repo."
+description: "Build a lecture deck (.pptx) for any module of any course (ai-engineering, generative-ai, data-analytics, data-science, data-engineering, programming, interviewing) from its notes, in the course's beat-coloured house style. Writes data/courses/<pillar>/slides/deck.yaml, renders it with src/librarian/tools/slides/build_deck.py, previews every slide and fixes overflow. Usage: /slides 02-context-engineering, /slides generative-ai/02-rag-retrieval, /slides data-analytics/06-applied-analyses, /slides programming/python/01-foundations. Triggers on: '/slides', 'build a lecture deck', 'make slides for this module', 'rebuild the deck', 'turn these notes into a pptx'. Run from the librarian repo: media is built here, not in learn-ai-engineering."
 ---
 
 You are turning one pillar's notes into a lecture deck. The notes are the source of truth.
 The deck is a talk built on them: one idea per slide, with the evidence kept in. It is not
 the notes reflowed onto slides.
 
-Decks are authored here. A first line `# imported_hash:` only records where an older deck came from; edit it like
-any other.
+A deck whose first line is `# imported_hash:` is mirrored from `../learn-ai-engineering`: edit the sibling's
+`slides/` spec, run `uv run librarian courses import --subject <course>`, then build here. A deck written here with
+no hash is this repo's own, and the import leaves it alone.
 
 The rendering is deterministic. You write a YAML spec, and `src/librarian/tools/slides/build_deck.py`
 draws it. Never hand-edit the `.pptx`. Edit the YAML and rebuild.
@@ -55,7 +56,7 @@ first and keep what still matches the notes. A deck inherits its notes' errors, 
   Avoid long runs of the same layout.
 - **Order.** Follow the notes. Put a pillar's thesis first, as a `statement`.
 - **Syllabus, beats and levels.** If the README has a Syllabus section, plan the parts from it. Open with an
-  `overview: true` part, and give each slide a `beat` and, where it is not `core`, a `level` (see deck-spec.md).
+  `overview: true` part, and give each slide a `beat` and, where it is not `intro`, a `level` (`core` or `deep`) (see deck-spec.md).
 
 ## Step 4 — Write `<pillar>/slides/deck.yaml`
 
