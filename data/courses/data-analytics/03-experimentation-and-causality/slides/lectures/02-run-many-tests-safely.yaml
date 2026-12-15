@@ -24,7 +24,7 @@ lecture:
     - data-analytics/04-bayesian-analysis/notes/03-priors-and-bandits.md
     - data-analytics/04-bayesian-analysis/notes/07-multilevel-models-and-partial-pooling.md
     - data-analytics/02-probability-and-statistics/notes/05-hypothesis-testing.md
-    - generative-ai/05-RL/notes/01c-bandit-algorithms.md
+    - generative-ai/05-rl/notes/01c-bandit-algorithms.md
     - generative-ai/08-eval/README.md
 
 parts:
