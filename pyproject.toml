@@ -92,7 +92,7 @@ observability = [
     "opentelemetry-exporter-otlp-proto-http>=1.46.1",
     "opentelemetry-instrumentation-fastapi>=0.66b2",
     "opentelemetry-sdk>=1.45.2",
-    "sentry-sdk[fastapi]>=2.74.0",
+    "sentry-sdk[fastapi]>=3.1.0",
 ]
 
 [build-system]
@@ -136,7 +136,7 @@ dev = [
     # tests/api/test_observability.py; also in the `observability` extra (CI installs no extras).
     "opentelemetry-sdk>=1.45.2",
     "opentelemetry-instrumentation-fastapi>=0.66b2",
-    "sentry-sdk[fastapi]>=2.74.0",
+    "sentry-sdk[fastapi]>=3.1.0",
 ]
 
 [tool.ruff]
