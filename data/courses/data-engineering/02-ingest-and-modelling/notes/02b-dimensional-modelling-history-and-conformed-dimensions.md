@@ -1,10 +1,18 @@
 ---
-imported_hash: 73e7c6a4ef009a9a
+imported_hash: 7a129d24d2bfd14d
 title: '2b — Dimensional modelling: history, shapes and conformed dimensions'
 summary: Dimensions do change. In Kimball's example, a product called IntelliKidz 1.0 moves from Education to Strategy on January 15th (ch.
 order: 4
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kimball and Ross, The Data Warehouse Toolkit, 2nd ed. (Wiley, 2002), ch. 2 to 15
+- https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 3
+- https://docs.getdbt.com/docs/build/snapshots
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/02-ingest-and-modelling/notes/02b-dimensional-modelling-history-and-conformed-dimensions.md
 ---
 

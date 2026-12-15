@@ -1,10 +1,36 @@
 ---
-imported_hash: 7b1d795a659f244c
+imported_hash: 30c6a51662e7dd63
 title: 4 — Speech and Voice Agents
 summary: The invoice assistant gets a phone line. A customer calls and says, "I think you charged me twice on the April invoice." The caller doesn't wait politely.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2005.08100
+- https://arxiv.org/abs/2212.04356
+- https://arxiv.org/abs/2107.03312
+- https://arxiv.org/abs/2210.13438
+- https://arxiv.org/abs/2301.02111
+- https://arxiv.org/abs/2106.07447
+- https://arxiv.org/abs/2304.12995
+- https://arxiv.org/abs/2108.06209
+- https://arxiv.org/abs/2306.12925
+- https://arxiv.org/abs/2305.15255
+- https://arxiv.org/abs/2410.00037
+- https://github.com/QwenLM/Qwen2.5-Omni/blob/main/assets/Qwen2.5_Omni.pdf
+- https://github.com/MoonshotAI/Kimi-Audio/blob/master/assets/kimia_report.pdf
+- https://arxiv.org/abs/2305.17547
+- https://arxiv.org/abs/2308.15930
+- https://arxiv.org/abs/2511.09690
+- https://arxiv.org/abs/2306.15687
+- https://arxiv.org/abs/2312.15821
+- https://arxiv.org/abs/2308.11596
+- https://arxiv.org/abs/2312.05187
+- https://arxiv.org/abs/1904.08779
+- https://arxiv.org/abs/1912.06670
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/04-speech-and-voice-agents.md
 ---
 

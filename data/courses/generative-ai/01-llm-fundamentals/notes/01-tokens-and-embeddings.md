@@ -1,10 +1,57 @@
 ---
-imported_hash: 5cacf52d94ff5574
+imported_hash: a8650f8efea4449c
 title: 1 — Tokens and embeddings
 summary: 'A support ticket arrives: Refund order #A1B2, please.'
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2005.14165
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1–5
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 2
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- https://arxiv.org/abs/2303.12712
+- https://arxiv.org/abs/1508.07909
+- https://arxiv.org/abs/1609.08144
+- https://arxiv.org/abs/1808.06226
+- https://arxiv.org/abs/2405.07883
+- https://arxiv.org/abs/2506.14761
+- https://arxiv.org/abs/1808.04444
+- https://arxiv.org/abs/2305.07185
+- https://arxiv.org/abs/2401.13660
+- https://arxiv.org/abs/2507.07955
+- https://arxiv.org/abs/2609.12303
+- https://arxiv.org/abs/2404.03626
+- https://www.jmlr.org/papers/v3/bengio03a.html
+- https://openalex.org/W2140679639
+- https://arxiv.org/abs/1408.5882
+- https://arxiv.org/abs/1310.4546
+- https://arxiv.org/abs/1802.05365
+- https://arxiv.org/abs/1705.00108
+- https://arxiv.org/abs/2307.03381
+- https://arxiv.org/abs/2309.10668
+- https://arxiv.org/abs/2307.04721
+- https://arxiv.org/abs/1511.08228
+- https://doi.org/10.18653/v1/2020.emnlp-demos.6
+- https://doi.org/10.18653/v1/2022.bigscience-1.9
+- https://arxiv.org/abs/2211.05100
+- https://arxiv.org/abs/2404.04925
+- https://arxiv.org/abs/2307.10169
+- https://arxiv.org/abs/2402.06196
+- https://arxiv.org/abs/2303.17564
+- https://aclanthology.org/D14-1162/
+- https://openalex.org/W2131462252
+- https://openalex.org/W2147880316
+- https://aclanthology.org/W03-0419/
+- https://arxiv.org/abs/1103.0398
+- https://arxiv.org/abs/1509.01626
+- https://arxiv.org/abs/1809.10853
+- https://arxiv.org/abs/1708.00107
+- https://arxiv.org/abs/1506.06726
+- https://arxiv.org/abs/2107.14795
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/01-tokens-and-embeddings.md
 ---
 
@@ -124,6 +171,8 @@ at right angles              dot  0.00  cosine  0.00  L2 distance 1.41
 
 NumPy, 2-d vectors. More in [similarity and distance](../../../data-science/03-nlp/notes/04-embeddings-and-similarity.md#similarity-and-distance).
 
+### Before the transformer: static and contextual vectors
+
 The embedding table is older than the transformer. Minaee et al.'s survey splits language modelling into four waves. First came n-gram counts, then task-specific neural models with learned embeddings, then task-agnostic pretrained models fine-tuned per task, and finally LLMs with tens to hundreds of billions of parameters that pick up a task from the prompt ([arXiv:2402.06196](https://arxiv.org/abs/2402.06196) (Minaee et al., 2024, preprint)). The embedding table arrived with the second wave. Bengio et al. learned a feature vector per word (30 to 100 numbers) jointly with a small network that predicted the next word from the previous few. A sentence never seen in training then still got probability from sentences with similar words. [Text representation](../../../data-science/03-nlp/notes/01-text-representation.md#bag-of-words) in data science starts from the word counts that came first.
 
 On the Brown corpus (800,000 training words, a 16,383-word vocabulary) their best network, with an order-5 model (a 4-word context), 100 hidden units and 30-number word features, mixed 50/50 with a trigram model had test perplexity 252 against 312 for the best smoothed n-gram model, about 19% lower (the paper reports the n-gram as 24% above the network). On 14M words of AP News it scored 109 against 117 (about 7% lower; the paper says 8%). Mixing with a trigram model helped every time. Training took about three weeks on 40 CPUs for five epochs, almost all of it spent in the softmax over the vocabulary. Fixed word features taken from a PCA of co-occurrence counts failed, so the features were learned from a random start. Perplexity was the only metric, and the paper never inspects the vectors. This is the JMLR version; the idea first appeared at NIPS 2000 ([JMLR 3:1137](https://www.jmlr.org/papers/v3/bengio03a.html) (Bengio et al., JMLR 2003, NIPS 2000 original; [OpenAlex W2140679639](https://openalex.org/W2140679639))). Word2vec dropped the hidden layer and replaced that softmax with negative sampling. On about 1B words of news, 300-d vectors trained in 14 to 38 minutes and scored about 60% on a word-analogy test ([arXiv:1310.4546](https://arxiv.org/abs/1310.4546) (Mikolov et al., NIPS 2013); details in [data-science 11](../../../data-science/03-nlp/notes/04-embeddings-and-similarity.md)). Mnih & Hinton attacked the same softmax cost from another side. Their hierarchical model replaces it with a product of binary decisions down a tree of words, so only the nodes on one word's path are scored. On 14M words of AP News (100-d features, 5-word context), a tree built from the data gave perplexity 131.3 against 151.2 for a random tree at the same 4 minutes per epoch, and a 2× overcomplete tree reached 115.7 against 117.0 for the full-softmax model of the same family. The slowest tree, 4× overcomplete, took 32 minutes per epoch against 6,420 for the full softmax. These are single runs on one corpus ([NeurIPS 2008 paper](https://openalex.org/W2131462252) (Mnih & Hinton, NeurIPS 2008)). GloVe fitted the vectors to global counts instead: weighted least squares on the logarithm of a word–word co-occurrence matrix, using only its nonzero entries (75–95% of the matrix is zero). With 300-d vectors from 42B tokens of Common Crawl it scored 75.0% on 19,544 analogy questions (81.9% semantic, 69.3% syntactic). On the same 6B-token corpus (Wikipedia 2014 plus Gigaword 5) its 300-d vectors beat word2vec skip-gram and CBOW at 71.7%, although the authors left the word2vec settings other than the number of negative samples at their defaults, and SVD of the raw counts scored 7.3% ([ACL Anthology D14-1162](https://aclanthology.org/D14-1162/) (Pennington et al., EMNLP 2014)).
@@ -162,6 +211,8 @@ Three contemporaries changed what the table is trained on or how big it is. CoVe
 *Image Source: Baevski & Auli, [Adaptive Input Representations for Neural Language Modeling](https://arxiv.org/abs/1809.10853) (2019), Fig. 1*
 
 A transformer's hidden states are contextual in the same sense. Only the input table is static.
+
+### Position
 
 Attention by itself is order-blind, so a position signal is added to the input or inside attention. The comparison table (learned, sinusoidal, relative, RoPE, ALiBi, none), the long-context extension methods (position interpolation, NTK-aware scaling, YaRN) and the evidence on where each scheme breaks are in [01b — Position encodings and context extension](01b-position-encodings-and-context-extension.md#position-schemes-and-length-extension). The worked example below builds the two you will meet most often, a learned table and RoPE.
 

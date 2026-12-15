@@ -86,7 +86,7 @@ Content...
 ### Frontmatter Rules
 
 - `aliases` (optional): former names; links and `read_page` resolve through them after stems and titles. Written by `/wiki-rename`.
-- `tags`: at least one domain tag (derived from the directories on disk; [docs/wiki-schema.md](docs/wiki-schema.md)) and exactly one type tag.
+- `tags`: at least one domain tag (derived from the directories on disk; [docs/wiki-schema.md](docs/wiki-schema.md)) and exactly one type tag. A page in a directory listed in `data/wiki/_topics.yaml` also carries exactly one of that directory's topics (lint WARNs otherwise); tier and modules are derived from the course, never written to a page.
 - `summary`: one line; answers "what do I need to know about this?"
 - `updated`: today's date whenever the page is modified. `sources`: every raw file the page was derived from.
 - Optional `## What argues against it` and `## Open questions` go before `## See Also` ([docs/wiki-schema.md](docs/wiki-schema.md)); only when a source supports them.
@@ -160,6 +160,14 @@ Output order: BLOCKER (conflicts, dead links, private leak) → WARN (orphans, s
 ## Conflict Handling
 
 Contradicting a wiki claim: do not silently overwrite; add an entry to `data/wiki/_conflicts.md`; tag the page `conflict`; lint surfaces unresolved ones. Resolution is a human review step: mark the entry resolved, remove the `conflict` tag, run `/lint`. Entry and resolution templates: [docs/wiki-templates.md](docs/wiki-templates.md).
+
+## Course Content Rules (ported from LAE's CLAUDE.md)
+
+- Notes are the source of truth for course content. Decks are built from `deck.yaml` with `make slides`; never hand-edit a `.pptx`.
+- A source that repeats what a note already says is a **sharpen**: add the citation and the references row, never drop it silently.
+- Every number in a note or reference carries the setup it holds under. `unverifiable` is not a pass. Never cite what was not read.
+- The working tree can be shared with other sessions. Stage by explicit path, and don't touch changes you didn't make.
+- Run `make test` before handing course-content work over, and report any failure you leave behind.
 
 ## Naming Conventions
 

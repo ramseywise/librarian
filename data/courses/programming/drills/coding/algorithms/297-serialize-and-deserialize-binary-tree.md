@@ -1,5 +1,5 @@
 ---
-imported_hash: 331d303be0d55c13
+imported_hash: a720d82d7fb2e50b
 title: LC 297 — Serialize and Deserialize Binary Tree
 summary: Design a codec for an arbitrary binary tree.
 order: 79
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - trees
+url: https://leetcode.com/problems/serialize-and-deserialize-binary-tree/
 source: learn-ai-engineering/programming/drills/coding/algorithms/297-serialize-and-deserialize-binary-tree.md
 ---
 

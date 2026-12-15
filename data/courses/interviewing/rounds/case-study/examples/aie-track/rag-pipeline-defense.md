@@ -1,10 +1,12 @@
 ---
-imported_hash: e3ac441f355014ad
+imported_hash: fa75b0aff26c61cd
 title: 'Worked Example: RAG Pipeline Defense Round'
 summary: 'This example shows: (1) the original design briefly, (2) each challenge with a model response, and (3) how to adapt visibly when a challenge is valid.'
 order: 11
 kind: reading
 section: Case study / Examples / Aie track
+units:
+- generative-ai/02-rag-retrieval
 source: learn-ai-engineering/practice/interviewing/rounds/case-study/examples/aie-track/rag-pipeline-defense.md
 ---
 

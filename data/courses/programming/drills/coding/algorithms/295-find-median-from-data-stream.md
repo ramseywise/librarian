@@ -1,5 +1,5 @@
 ---
-imported_hash: 1c18ebc00fc339c1
+imported_hash: 52687e764bd278bb
 title: LC 295 — Find Median from Data Stream
 summary: 'Design a MedianFinder that supports two operations on a growing stream of numbers: addNum(x) inserts x, and findMedian() returns the median of all values seen so far.'
 order: 78
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - heap
+url: https://leetcode.com/problems/find-median-from-data-stream/
 source: learn-ai-engineering/programming/drills/coding/algorithms/295-find-median-from-data-stream.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 3ff0c8e8ed2f83e3
+imported_hash: 3088a8055f1c78c0
 title: K-means in NumPy
 summary: Implement k-means clustering from scratch in NumPy (Lloyd's algorithm).
 order: 241
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - ml-coding
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/ml-coding/kmeans-numpy.md
 ---
 

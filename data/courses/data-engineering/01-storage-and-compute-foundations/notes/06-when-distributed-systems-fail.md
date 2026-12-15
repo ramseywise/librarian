@@ -1,10 +1,17 @@
 ---
-imported_hash: a2b4f5c7068cf2f2
+imported_hash: 3d1813b1669b047c
 title: 6 — When distributed systems fail
 summary: A worker sends a write and hears nothing back.
 order: 7
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 8
+- https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/06-when-distributed-systems-fail.md
 ---
 

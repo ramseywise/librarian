@@ -1,10 +1,22 @@
 ---
-imported_hash: 80fa27c0689bb9a0
+imported_hash: c18b7f5533aca15f
 title: 5b — Recovery, Retries and Termination
 summary: 'The doom loop: an agent produces 10+ variations of a broken solution, each a small mutation of the last, converging on nothing.'
 order: 8
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering
+- Bojie Li, AI Agents in Depth (2026), ch. 5 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2306.14898
+- https://arxiv.org/abs/2305.04207
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 3, 4
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 5
+- https://arxiv.org/abs/2605.29682
+- Li G. et al., Object-Oriented Harness (2026), arXiv 2610.28380 — https://arxiv.org/abs/2610.28380
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/05b-recovery-and-termination.md
 ---
 

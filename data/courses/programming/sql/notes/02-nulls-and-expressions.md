@@ -1,10 +1,21 @@
 ---
-imported_hash: b2d23a2686cae6fc
+imported_hash: 4995d851ff202f53
 title: 2 — Missing Data, Dates and Strings
 summary: The same applies to NOT IN. If the subquery returns even one NULL, x NOT IN (…) is never true, so the query returns nothing.
 order: 3
 kind: reading
 section: Notes
+wiki:
+- sql-null
+- sql-three-valued-logic
+- sql-coalesce
+- sql-dates
+- sql-strings
+origin: curated
+sources:
+- Software Carpentry, Databases and SQL, episodes 04–05 — https://swcarpentry.github.io/sql-novice-survey/ (CC-BY 4.0)
+- SQLite date and time functions — https://www.sqlite.org/lang_datefunc.html
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/02-nulls-and-expressions.md
 ---
 

@@ -1,10 +1,22 @@
 ---
-imported_hash: 4c5c41d1a12c9171
+imported_hash: 1b5d9b7d277a2b7a
 title: 8b — Routing, sub-agents and evaluation in the PRINCE stack
 summary: A Tallybook customer writes, "my client says the bill never arrived." It is a delivery problem, and the help article on email delivery answers it.
 order: 16
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://martinfowler.com/articles/reliable-llm-bayer.html
+- Oshin & Campos, Learning LangChain (O'Reilly, 2025), ch. 3
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 6
+- https://arxiv.org/abs/2508.04604
+- https://arxiv.org/abs/2501.05366
+- https://arxiv.org/abs/2501.09136
+- https://arxiv.org/abs/2406.12430
+- https://arxiv.org/abs/2410.09713
+confidence: high
+cleaned: 2026-11-07
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/08b-routing-sub-agents-and-evaluation.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: d3a55738dd75a7b3
+imported_hash: a2f0a54c083271ab
 title: LC 52 — N-Queens II
 summary: Given an integer n, return the number of distinct ways to place n queens on an n x n chessboard so that no two attack each other (no shared row, column, or diagonal).
 order: 30
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - backtracking
+url: https://leetcode.com/problems/n-queens-ii/
 source: learn-ai-engineering/programming/drills/coding/algorithms/052-n-queens-ii.md
 ---
 

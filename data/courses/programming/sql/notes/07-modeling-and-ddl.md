@@ -1,10 +1,21 @@
 ---
-imported_hash: 63e1fcbd5bcbf52f
+imported_hash: 92d3c6772785936a
 title: 7 — Designing Tables and Changing Data
 summary: Breaking rule 3 on purpose, by denormalising, is a legitimate choice for analytics tables built by a pipeline.
 order: 8
 kind: reading
 section: Notes
+wiki:
+- sql-ddl
+- sql-constraints
+- sql-normalization
+- sql-transactions
+- sql-upsert
+origin: curated
+sources:
+- Software Carpentry, Databases and SQL, episodes 08–09 — https://swcarpentry.github.io/sql-novice-survey/ (CC-BY 4.0)
+- PGExercises, Modifying Data — https://pgexercises.com/questions/updates/ (CC BY-SA 3.0)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/07-modeling-and-ddl.md
 ---
 

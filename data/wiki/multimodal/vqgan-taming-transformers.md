@@ -1,8 +1,8 @@
 ---
 title: "VQGAN Taming Transformers"
-tags: [multimodal, concept]
+tags: [multimodal, diffusion-and-image-generation, concept]
 summary: "VQGAN compresses an image into a grid of discrete codebook indices using perceptual and patch-adversarial losses, then an autoregressive transformer models the index sequence, with a sliding window for megapixel images."
-updated: 2026-11-09
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-07-esser-2021-taming-transformers-high-resolution-image.md
 ---
@@ -40,3 +40,5 @@ Several rows in the extraction lack their values; those are omitted here.
 - [[Make-A-Scene Scene-Based Text-to-Image Generation]] — extends
 - [[StyleGAN Style-Based Generator]] — alternative-to (GAN route to high-resolution synthesis)
 - [[DALL-E and Parti Autoregressive Text-to-Image]] — related
+- [[Latent Diffusion Models]] — extends
+- [[CogView Text-to-Image Transformer]] — related

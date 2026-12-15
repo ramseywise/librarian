@@ -1,10 +1,24 @@
 ---
-imported_hash: cb47d24d5be31882
+imported_hash: 6378afb26e142bb2
 title: 13 — Preference Variants
 summary: DPO needs matched pairs, a reference model and a loss that keeps pushing long after the pair is won.
 order: 21
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2306.17492 (PRO, Song et al., AAAI 2024)
+- https://arxiv.org/abs/2402.01306 (KTO)
+- https://arxiv.org/abs/2310.12036 (IPO)
+- https://arxiv.org/abs/2407.13647 (Weak-to-strong reasoning)
+- https://arxiv.org/abs/2405.14734 (SimPO)
+- https://arxiv.org/abs/2406.08414 (DiscoPOP, LLM-discovered preference loss)
+- https://arxiv.org/abs/2401.01335 (SPIN)
+- https://arxiv.org/abs/2405.00675 (SPPO)
+- https://arxiv.org/abs/2406.00888 (DITTO)
+- https://arxiv.org/abs/2509.25137 (RLHI, DPO from real user conversations)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/13-preference-variants.md
 ---
 

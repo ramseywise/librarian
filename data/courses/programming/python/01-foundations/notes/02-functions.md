@@ -1,10 +1,20 @@
 ---
-imported_hash: 73eb3366ce147709
+imported_hash: 2f64856cbbac3b02
 title: 2 — Functions
 summary: 'weekly = compute_pay(45, 10.0) # 475.0'
 order: 3
 kind: reading
 section: Foundations / Notes
+wiki:
+- python-functions
+- python-parameters
+- python-return
+- python-scope
+- python-builtins
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 4 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/01-foundations/notes/02-functions.md
 ---
 

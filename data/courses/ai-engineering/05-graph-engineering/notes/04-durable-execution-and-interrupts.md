@@ -1,10 +1,20 @@
 ---
-imported_hash: ba71b22f6b6ce4b5
+imported_hash: 9fa7780eb56e7a9a
 title: 4 — Durable Execution and Interrupts
 summary: An agent asks for approval on Friday, the process restarts over the weekend, and on Monday there is nothing to approve because the run lived on the call stack.
 order: 5
 kind: reading
 section: Notes
+wiki:
+- runtime-topology
+- adk-hitl-patterns
+origin: web-authored
+sources:
+- https://docs.langchain.com/langgraph
+- https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
+- https://www.truefoundry.com/blog/graph-engineering-enterprise-guide
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/04-durable-execution-and-interrupts.md
 ---
 

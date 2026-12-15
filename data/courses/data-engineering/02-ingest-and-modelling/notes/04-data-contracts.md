@@ -1,10 +1,20 @@
 ---
-imported_hash: 03961ba1acb23b55
+imported_hash: 00c79817a04a228c
 title: 4 — Data contracts
 summary: On Monday a backend engineer changes fare from dollars to cents, because the payments team asked, and the application works perfectly.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://bitol-io.github.io/open-data-contract-standard/latest/
+- https://github.com/bitol-io/open-data-contract-standard
+- Breck et al., Data Validation for Machine Learning (MLSys 2019), https://proceedings.mlsys.org/paper_files/paper/2019/file/928f1160e52192e3e0017fb63ab65391-Paper.pdf
+- Jones, Driving Data Quality with Data Contracts (Packt, 2023), not read in full; https://www.oreilly.com/library/view/-/9781837635009
+- Sanderson, Freeman and Schmidt, Data Contracts (O'Reilly, 2025), not read in full; https://www.oreilly.com/library/view/-/9781098157623/
+- https://dataintensive.net/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/02-ingest-and-modelling/notes/04-data-contracts.md
 ---
 

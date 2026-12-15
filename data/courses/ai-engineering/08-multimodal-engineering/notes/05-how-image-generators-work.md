@@ -1,10 +1,59 @@
 ---
-imported_hash: e81be6a7797747c3
+imported_hash: fef66108a68648dc
 title: 5 — How Image Generators Work
 summary: Marketing for the invoice assistant wants generated illustrations for its help pages, and a developer's first attempt behaves strangely.
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2301.04856
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 7, 9
+- https://arxiv.org/abs/2405.09818
+- https://arxiv.org/abs/2410.13848
+- https://github.com/deepseek-ai/Janus/blob/main/janus_pro_tech_report.pdf
+- https://arxiv.org/abs/2408.11039
+- https://arxiv.org/abs/2411.04996
+- https://arxiv.org/abs/2302.00902
+- https://arxiv.org/abs/2306.17842
+- https://arxiv.org/abs/2212.09748
+- https://arxiv.org/abs/2307.05222
+- https://arxiv.org/abs/2501.07542
+- https://arxiv.org/abs/2505.11409
+- https://arxiv.org/abs/2301.00704
+- https://arxiv.org/abs/2303.05511
+- https://arxiv.org/abs/2108.01073
+- https://arxiv.org/abs/1802.05957
+- https://arxiv.org/abs/1907.05600
+- https://arxiv.org/abs/2006.11239
+- https://arxiv.org/abs/2010.02502
+- https://arxiv.org/abs/2102.09672
+- https://arxiv.org/abs/2205.11487
+- https://arxiv.org/abs/2204.06125
+- https://arxiv.org/abs/2102.12092
+- https://arxiv.org/abs/2012.09841
+- https://arxiv.org/abs/2206.10789
+- https://arxiv.org/abs/2202.04200
+- https://arxiv.org/abs/1812.04948
+- https://arxiv.org/abs/2106.12423
+- https://arxiv.org/abs/2103.17249
+- https://arxiv.org/abs/2106.05744
+- https://arxiv.org/abs/2202.12211
+- https://arxiv.org/abs/2207.12598
+- https://arxiv.org/abs/1503.03585
+- https://arxiv.org/abs/2112.10752
+- https://arxiv.org/abs/1312.6114
+- https://arxiv.org/abs/2011.13456
+- https://arxiv.org/abs/2303.01469
+- https://arxiv.org/abs/1406.2661
+- https://arxiv.org/abs/2509.14476
+- https://arxiv.org/abs/2301.09515
+- https://arxiv.org/abs/2305.10973
+- https://arxiv.org/abs/2104.07636
+- https://arxiv.org/abs/2312.13286
+- https://arxiv.org/abs/2309.11499
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/05-how-image-generators-work.md
 ---
 

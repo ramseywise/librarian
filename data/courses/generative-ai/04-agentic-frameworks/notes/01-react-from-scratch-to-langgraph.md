@@ -1,10 +1,20 @@
 ---
-imported_hash: e82281d034a0aedd
+imported_hash: ba4517c5b31f0c87
 title: 1 — ReAct from Scratch, then in LangGraph
 summary: An agent framework is a set of decisions someone else made about a loop you could write yourself.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/ksm26/AI-Agents-in-LangGraph (Lesson_1_Student.ipynb, Lesson_2_Student.ipynb)
+- https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/ (L1 Build an Agent from Scratch, L2 LangGraph Components)
+- https://til.simonwillison.net/llms/python-react-pattern
+- https://arxiv.org/abs/2210.03629
+- https://arxiv.org/abs/2512.01939
+- https://arxiv.org/abs/2309.07870
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/01-react-from-scratch-to-langgraph.md
 ---
 

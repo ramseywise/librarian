@@ -1,10 +1,29 @@
 ---
-imported_hash: c289f598e56c33aa
+imported_hash: e6b88e604863769e
 title: 3 — Guardrail Models
 summary: Harbour has been in production for a month.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.anthropic.com/research/next-generation-constitutional-classifiers
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 12
+- https://arxiv.org/abs/2312.06674
+- https://arxiv.org/abs/2407.21772
+- https://arxiv.org/abs/2412.07724
+- https://arxiv.org/abs/2407.18418
+- https://doi.org/10.18653/v1/2024.naacl-long.301
+- https://arxiv.org/abs/2410.19803
+- https://arxiv.org/abs/2510.06105
+- https://arxiv.org/abs/2308.05374
+- https://arxiv.org/abs/2309.00770
+- https://arxiv.org/abs/2507.07484
+- https://arxiv.org/abs/2301.10226
+- https://arxiv.org/abs/2301.11305
+- https://arxiv.org/abs/1906.04043
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/03-guardrail-models.md
 ---
 

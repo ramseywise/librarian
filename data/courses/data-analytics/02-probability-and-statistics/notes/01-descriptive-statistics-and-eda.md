@@ -1,10 +1,20 @@
 ---
-imported_hash: b793920ae643aeb5
+imported_hash: 6ae9027ba3435454
 title: 1 — Descriptive Statistics and EDA
 summary: Someone hands you an extract and asks what the average customer spends.
 order: 2
 kind: reading
 section: Notes
+tier: foundations
+origin: synthesis
+sources:
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 1, Exploratory Data Analysis)
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 1-3 and 9, statistical thinking, descriptive statistics, CDFs and the class size paradox, scatterplots and correlation)
+- Reinhart, Statistics Done Wrong (No Starch, 2015)
+- ../practice/5_Statistical_Analysis.ipynb
+- ../practice/courses/wesleyan_data_cleaning.py
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/01-descriptive-statistics-and-eda.md
 ---
 

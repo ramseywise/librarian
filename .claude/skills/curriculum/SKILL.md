@@ -1,10 +1,10 @@
 ---
 name: curriculum
-description: "Keep the course one coherent whole as it grows. Shows the curriculum map and its integration problems, decides where a new topic belongs, wires a new or moved note into READMEs, Next links, decks and syllabi, and audits a subject for overlap and order. Usage: /curriculum (status), /curriculum place \"vector databases\", /curriculum integrate <note path>, /curriculum audit <subject or pillar>, /curriculum tier <subject or pillar>, /curriculum fix <pillar>. Run from the librarian repo; its pipeline commands run in `../learn-ai-engineering`."
+description: "Keep the course one coherent whole as it grows. Shows the curriculum map and its integration problems, decides where a new topic belongs, wires a new or moved note into READMEs, Next links, decks and syllabi, and audits a subject for overlap and order. Usage: /curriculum (status), /curriculum place \"vector databases\", /curriculum integrate <note path>, /curriculum audit <subject or pillar>, /curriculum tier <subject or pillar>, /curriculum fix <pillar>. Run from the librarian repo."
 ---
-<!-- Generated from .claude/skills/_shared/curriculum.md in the librarian repo (uv run python -m librarian.tools.skillsync sync). Edit the template, not this file. -->
+<!-- Generated from .claude/skills/_shared/curriculum.md (uv run python -m librarian.tools.skillsync sync). Edit the template, not this file. -->
 
-You keep the curriculum integrated. Paths are relative to `data/courses/` in this repo, the mirror of `../learn-ai-engineering`. Read and check here; make edits in the sibling's copy of the same path, then run `uv run librarian courses import --subject <course>`. PDF, paper and ledger steps stay in the sibling (`cd ../learn-ai-engineering`). Every new note makes the course bigger, and only integration makes it better:
+You keep the curriculum integrated. Paths are relative to `data/courses/`. Every new note makes the course bigger, and only integration makes it better:
 a chapter nobody links to, or one that repeats another under a new name, is a net cost.
 
 The map (`librarian courses check curriculum`, over `data/courses/`) answers structure, and the `curriculum-steward` agent answers what takes
@@ -67,9 +67,9 @@ note's author. Section depth (`depth`, `depth_sections`) is a different axis and
    time. Do not tell it what tiers you expect, and do not pass it tiers a note already carries.
 2. Show the user its table for each pillar: note, tier, the one-line reason, and any note it reports as covering two
    topics at different tiers. Where a note already has a different tier, show both. Wait for the user's answer.
-3. Write only the approved tiers, as `tier: <value>` in each note's frontmatter, in the source repo
-   (`../learn-ai-engineering` when you run from librarian). Change nothing else in the note.
-4. Check the result after the user has imported the change. An illegal value fails the first; `no_tier` lists a note that was missed.
+3. Write only the approved tiers, as `tier: <value>` in each note's frontmatter
+   under `data/courses/`. Change nothing else in the note.
+4. Check the result. An illegal value fails the first; `no_tier` lists a note that was missed.
 
 ```bash
 uv run librarian courses check chapters <pillar>

@@ -1,10 +1,43 @@
 ---
-imported_hash: 1b483816d135b2e8
+imported_hash: c84c794d1fb7f02f
 title: 4 — Numbers and memory
 summary: 'print(sys.int_info) for bits in (0, 1, 29, 30, 60, 61, 90, 1_000): print(f"{bits:>5} bits: {sys.getsizeof(1 << bits):>4} bytes")'
 order: 5
 kind: reading
 section: Notes
+wiki:
+- math-strings
+- floating-point
+- ieee-754
+- ulp
+- cancellation
+- kahan-summation
+- fp16
+- bf16
+- fp8
+- mantissa-exponent-split
+- loss-scaling
+- log-sum-exp
+- stable-softmax
+- big-integers
+- karatsuba
+- twos-complement
+- cache-hierarchy
+- locality
+- virtual-memory
+- page-faults
+- boxing
+origin: synthesis
+sources:
+- David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic, 1991 — https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+- Ulrich Drepper, What Every Programmer Should Know About Memory, 2007 — https://www.akkadia.org/drepper/cpumemory.pdf
+- 'Arpaci-Dusseau, Operating Systems: Three Easy Pieces, TLB and beyond-physical-memory chapters — https://pages.cs.wisc.edu/~remzi/OSTEP/'
+- CPython 3.14.7, Include/cpython/longintrepr.h and Objects/longobject.c — https://github.com/python/cpython/blob/v3.14.7/Objects/longobject.c
+- 'Python docs: Floating-point arithmetic, math, sys, functions, array, decimal, fractions, mmap — https://docs.python.org/3.14/tutorial/floatingpoint.html'
+- Jake VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 2 — chapter PDF in data-analytics/sources/python-data-science-handbook/
+- 'NumPy docs: numpy.sum — https://numpy.org/doc/stable/reference/generated/numpy.sum.html'
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/notes/04-numbers-and-memory.md
 ---
 

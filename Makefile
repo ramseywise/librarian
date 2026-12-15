@@ -240,7 +240,7 @@ help:
 	@echo "eval-grounding-dry — the same, no API calls: plan and estimated cost"
 	@echo "eval-gate        — run every gated live arm (sem, nofts, uniform, course, graph, multihop); no baseline written"
 
-# Course checks: stdlib ports of the learn-ai-engineering scripts, run over data/courses/.
+# Course checks, run over data/courses/.
 # Private lessons (data/courses/private/) are skipped and never named. Paths are relative to data/courses/.
 chapter-check-all:  ## Hold the pillared courses to the chapter standard and programming/ to its metadata rules
 	uv run librarian courses check chapters --all --strict
@@ -249,11 +249,11 @@ chapter-check:  ## Check notes against the chapter standard: make chapter-check 
 	@test -n "$(PILLAR)" || { echo "usage: make chapter-check PILLAR=<course>/<module> [STRICT=1]"; exit 1; }
 	uv run librarian courses check chapters $(PILLAR) $(if $(STRICT),--strict)
 
-skills-check:  ## Fail if a skill shared with learn-ai-engineering (chapter, papers, readings, curriculum) differs from its template; skips the sibling when absent
+skills-check:  ## Fail if a templated skill (chapter, papers, readings, curriculum) differs from its template
 	uv run python -m librarian.tools.skillsync check
 
-skills-sync:  ## Render .claude/_shared templates into both repos' shared skills (SIBLING=path to override ../learn-ai-engineering)
-	uv run python -m librarian.tools.skillsync sync $(if $(SIBLING),--sibling $(SIBLING))
+skills-sync:  ## Render .claude/skills/_shared templates into the templated skills
+	uv run python -m librarian.tools.skillsync sync
 
 link-check:  ## Verify relative links in the public lessons resolve
 	uv run librarian courses check links
@@ -268,10 +268,10 @@ crosswalk:  ## Validate drill and round units and links, then regenerate .cache/
 crosswalk-check:  ## Validate drill and round units and links; fail if .cache/crosswalk.md is stale
 	uv run librarian courses check crosswalk --check
 
-import-courses:  ## Mirror learn-ai-engineering into data/courses/ (ARGS='--subject X --dry-run')
+import-courses:  ## One-off migration: mirror a course checkout into data/courses/ (ARGS='--subject X --dry-run'); retired after the final import
 	uv run librarian courses import $(ARGS)
 
-manifest-check:  ## Validate practice/manifest.yaml files where present (labs live in learn-ai-engineering)
+manifest-check:  ## Validate practice/manifest.yaml files where present
 	uv run librarian courses check manifest
 
 drill-check:  ## Check drill schema: make drill-check [DRILL_PATH=programming/drills/sql]
@@ -286,3 +286,53 @@ signals:  ## Weekly review signals (reviewer log, flashcards, drills, wiki searc
 smoke-labs:  ## Run a practice folder's labs headless: make smoke-labs FOLDER=<course>/<module>/practice
 	@test -n "$(FOLDER)" || { echo "usage: make smoke-labs FOLDER=<course>/<module>/practice"; exit 1; }
 	uv run librarian courses check smoke-labs $(FOLDER)
+
+# --- reading pipeline (scripts/papers/; PDFs live in PAPERS_PDF_DIR) ---
+.PHONY: papers papers-status ledger-check ledger-report extract-check extract-status extract-report papers-figures papers-route papers-install papers-nightly-install papers-nightly-uninstall
+
+papers:  ## Fetch new AI Papers of the Week, scan repo PDFs, triage, download into home sources/
+	@python3 scripts/papers/potw.py run
+
+papers-status:  ## Paper ledger counts by status
+	@python3 scripts/papers/potw.py status
+
+ledger-check:  ## Check the reading ledger against the repo: note paths, homes, unledgered PDFs, uncited integrated rows, duplicate ids
+	@python3 scripts/papers/check_ledger.py
+
+ledger-report:  ## Write every ledger finding, gated or not, to scripts/papers/reports/ledger-check.md
+	@python3 scripts/papers/check_ledger.py --write-report
+
+extract-check:  ## Validate every extraction in scripts/papers/extractions/ against the schema (KEYS="a b" also checks quotes and numbers against the PDFs)
+	@python3 scripts/papers/extract.py check --all --schema-only --quiet
+	@$(if $(KEYS),uv run -q --with pymupdf --with pypdf python scripts/papers/extract.py check $(KEYS))
+
+extract-status:  ## Extraction coverage per home: full, salvaged (old report, no method), none
+	@python3 scripts/papers/extract.py status
+
+extract-report:  ## Write reports/lineage.md (who extends or contradicts whom) and reports/reproducible.md
+	@python3 scripts/papers/extract.py report
+
+papers-figures:  ## Figures per home: images kept and embedded per 100 integrated readings
+	@python3 scripts/papers/figures.py yield
+
+papers-route:  ## Move triaged PDFs from the scripts/papers/inbox/ to their home's sources/ [APPLY=1]
+	@python3 scripts/papers/potw.py route $(if $(APPLY),--apply)
+
+papers-install:  ## Install the weekly launchd job (Monday 11:00)
+	@mkdir -p .claude/logs
+	@cp scripts/papers/com.wiseer.potw.plist ~/Library/LaunchAgents/
+	@launchctl bootout gui/$$(id -u)/com.wiseer.potw 2>/dev/null || true
+	@launchctl bootstrap gui/$$(id -u) ~/Library/LaunchAgents/com.wiseer.potw.plist
+	@echo "Installed com.wiseer.potw — log: .claude/logs/potw.log"
+
+papers-nightly-install:  ## Install the weekly /papers, /chapter, /extract and librarian ingestion job (Tuesdays 02:30)
+	@mkdir -p .claude/logs
+	@cp scripts/papers/com.wiseer.papers-nightly.plist ~/Library/LaunchAgents/
+	@launchctl bootout gui/$$(id -u)/com.wiseer.papers-nightly 2>/dev/null || true
+	@launchctl bootstrap gui/$$(id -u) ~/Library/LaunchAgents/com.wiseer.papers-nightly.plist
+	@echo "Installed com.wiseer.papers-nightly — log: .claude/logs/papers-nightly.log"
+
+papers-nightly-uninstall:  ## Remove the nightly /papers job
+	@launchctl bootout gui/$$(id -u)/com.wiseer.papers-nightly 2>/dev/null || true
+	@rm -f ~/Library/LaunchAgents/com.wiseer.papers-nightly.plist
+	@echo "Removed com.wiseer.papers-nightly"

@@ -1,10 +1,22 @@
 ---
-imported_hash: 42d6851fd1cebe91
+imported_hash: bc70d3555434ed8f
 title: '3 — Web Data: JSON, XML and APIs'
 summary: 'data = json.loads(''{"name": "Ada", "langs": ["py", "ts"], "active": true, "manager": null}'') data["langs"][0] # ''py'' json.dumps(data, indent=2) # back to text with open("out.json", "w", encoding="utf-8") as fh: json.dump(data, fh)'
 order: 9
 kind: reading
 section: Informatics / Notes
+wiki:
+- json
+- xml
+- elementtree
+- rest-apis
+- api-keys
+- serialization
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 13 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+- Python docs, json and xml.etree.ElementTree — https://docs.python.org/3/library/json.html
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/02-informatics/notes/03-web-data-json-xml.md
 ---
 

@@ -2,10 +2,13 @@
 title: Vector Database Comparison
 tags: [rag, infra, comparison]
 summary: Side-by-side of vector stores used across RAG pipelines — DuckDB (embedded local), ChromaDB, pgvector, OpenSearch (Bedrock), Pinecone, GCP Discovery Engine — with when-to-use guidance and migration notes.
-updated: 2026-11-10
+updated: 2026-11-19
 sources:
   - data/raw/claude-docs/playground/docs/rag/vector-databases.md
   - data/raw/claude-docs/project-g/docs/rag/vector-databases.md
+  - data/raw/papers/2026-11-07-llm-engineers-handbook-ch02-tooling-and-installation.md
+  - data/raw/papers/2026-11-07-llm-engineers-handbook-ch03-data-engineering.md
+  - data/raw/papers/2026-11-07-prompt-engineering-for-generative-ai-ch05-vector-databases-faiss-pinecone.md
 ---
 
 # Vector Database Comparison
@@ -80,6 +83,10 @@ Best for: fully managed RAG on GCP. Two modes: Agentic RAG (Gemini ADK agentic l
 | `amazon.titan-embed-text-v2:0` | 1024 | ✅ | Used by Bedrock KB |
 | `text-embedding-3-large` (OpenAI) | 3072 / 256 (MRL) | ✅ at 256 | Matryoshka allows dimension reduction |
 | `intfloat/multilingual-e5-large` | 1024 | ✅ | Local, natively multilingual |
+| `text-embedding-ada-002` (OpenAI) | 1536 | not stated | In Phoenix and Taylor's example the Pinecone index is set to dimension=1536 to fit it |
+| `sentence-transformers/all-MiniLM-L6-v2` | 384 | not stated | Open source; called through the Hugging Face inference API in the same chapter |
+
+Phoenix and Taylor (*Prompt Engineering for Generative AI*, ch. 5) advise embedding documents and queries with one and the same model, because vectors from different models or model versions cannot be compared. Their chapter does not compare vector stores or index types; only brute-force FAISS IndexFlatL2 is shown, and the model names and prices are dated to the time of writing.
 
 ---
 
@@ -101,6 +108,14 @@ Best for: fully managed RAG on GCP. Two modes: Agentic RAG (Gemini ADK agentic l
 - **Any → GCP Discovery Engine:** Only viable if GCP-native. Retrieval is a black box — lose score calibration, chunk boundary visibility.
 
 ---
+
+## LLM Engineer's Handbook store choice
+
+In the LLM Twin project the authors of the LLM Engineer's Handbook keep crawled raw data in MongoDB and processed data for GenAI use in Qdrant, and choose Qdrant as the vector database for its trade-off between requests per second, latency and index time.
+
+## Limits
+
+- The handbook's Qdrant choice is the authors' assertion; the chapter shows no benchmark numbers for requests per second, latency or index time.
 
 ## See Also
 - [[GCP Vertex AI Search vs AWS Bedrock KB]]

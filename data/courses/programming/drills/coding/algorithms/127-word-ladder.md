@@ -1,5 +1,5 @@
 ---
-imported_hash: 2f409ccf771cef31
+imported_hash: 050f1a80d88717d0
 title: LC 127 — Word Ladder
 summary: Given beginWord, endWord, and a wordList, return the number of words in the shortest transformation sequence from beginWord to endWord (counting both ends), or 0 if none exists.
 order: 55
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - graphs
+url: https://leetcode.com/problems/word-ladder/
 source: learn-ai-engineering/programming/drills/coding/algorithms/127-word-ladder.md
 ---
 

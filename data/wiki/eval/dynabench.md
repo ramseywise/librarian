@@ -1,8 +1,8 @@
 ---
 title: Dynabench
-tags: [eval, benchmark]
+tags: [eval, datasets-and-contamination, benchmark]
 summary: "Dynabench is an open platform where annotators write examples to fool a live target model, other humans validate them, and models are retrained between rounds, so the benchmark moves as models improve; the 2021 paper reports validated error rates of 33-44% on four tasks (self-reported)."
-updated: 2026-11-08
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-08-kiela-2021-dynabench.md
 ---
@@ -37,3 +37,6 @@ Kiela and colleagues (NAACL 2021) propose replacing static datasets, which satur
 - [[HITL Annotation Pipeline]] — related (human validation of model output)
 - [[Arena-Hard-Auto and BenchBuilder]] — alternative-to (curates a fixed prompt set from crowdsourced data instead of collecting adversarially)
 - [[Eval Contamination Defenses]] — related (saturation and fresh data)
+- [[ImageNet-A and ImageNet-O Natural Adversarial Examples]] — related
+- [[HANS NLI Heuristics Evaluation Set]] — related
+- [[Adversarial NLI and HAMLET Collection]] — related

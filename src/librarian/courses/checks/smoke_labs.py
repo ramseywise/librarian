@@ -7,8 +7,8 @@ the working tree. MPLBACKEND=Agg stops matplotlib opening windows.
     librarian courses check smoke-labs data-analytics/06-applied-analyses/practice --pattern 'ch[0-9]*.py' --timeout 600
 
 The labs themselves are not imported into data/courses/ (only their readmes are), so a folder that is not on disk
-under data/courses/ is looked up in the course sources checkout (COURSE_SOURCES_DIR, the sibling
-learn-ai-engineering by default). Folders under data/courses/private/ are refused.
+under data/courses/ is looked up in the course sources dir (COURSE_SOURCES_DIR, when set).
+Folders under data/courses/private/ are refused.
 """
 
 from __future__ import annotations
@@ -64,9 +64,10 @@ def run_lab(lab: str, cmd: list[str], cwd: Path, timeout: float) -> Result:
     return Result(lab, status, time.monotonic() - start, tail)
 
 
-def find_folder(arg: str, root: Path, sources: Path) -> Path | None:
-    """`arg` as given, else under the courses dir, else under the course sources checkout."""
-    for candidate in (resolve_arg(arg, root), sources / arg):
+def find_folder(arg: str, root: Path, sources: Path | None) -> Path | None:
+    """`arg` as given, else under the courses dir, else under the course sources dir."""
+    candidates = [resolve_arg(arg, root)] + ([sources / arg] if sources else [])
+    for candidate in candidates:
         if candidate.is_dir() and not is_private(candidate, root):
             return candidate
     return None

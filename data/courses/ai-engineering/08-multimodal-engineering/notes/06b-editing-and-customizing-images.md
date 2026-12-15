@@ -1,10 +1,35 @@
 ---
-imported_hash: 85915ffe64c5700e
+imported_hash: 1ffef0e9edb7a09b
 title: 6b — Editing and customizing images
 summary: 'The invoice assistant''s illustrator has a picture that is nearly right: one region is wrong, or the product has to look the same in every image.'
 order: 9
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 7, 9
+- https://arxiv.org/abs/2111.05826
+- https://arxiv.org/abs/2302.05543
+- https://arxiv.org/abs/2304.02643
+- https://arxiv.org/abs/2408.00714
+- https://arxiv.org/abs/2511.16719
+- https://arxiv.org/abs/2208.12242
+- https://arxiv.org/abs/2208.01618
+- https://arxiv.org/abs/2106.09685
+- https://arxiv.org/abs/2303.04671
+- https://arxiv.org/abs/2204.06125
+- https://arxiv.org/abs/2106.15282
+- https://arxiv.org/abs/2208.01626
+- https://arxiv.org/abs/1711.10485
+- https://arxiv.org/abs/1611.07004
+- https://arxiv.org/abs/1903.07291
+- https://arxiv.org/abs/2203.13131
+- https://arxiv.org/abs/2310.15111
+- https://arxiv.org/abs/2211.09800
+- https://arxiv.org/abs/2301.07093
+- https://arxiv.org/abs/2401.10891
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/06b-editing-and-customizing-images.md
 ---
 

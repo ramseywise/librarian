@@ -1,10 +1,20 @@
 ---
-imported_hash: 5d1e94a4690ff459
+imported_hash: 2d0629d9cd037091
 title: 3 — dbt tests, snapshots and incremental models
 summary: The dbt project from the transform chapter rebuilds everything on every run, tests only the shape of each column, and forgets history whenever a source overwrites a row.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://docs.getdbt.com/docs/build/data-tests
+- https://docs.getdbt.com/docs/build/unit-tests
+- https://docs.getdbt.com/docs/build/snapshots
+- https://docs.getdbt.com/docs/build/incremental-models
+- https://docs.getdbt.com/docs/build/incremental-strategy
+- https://docs.getdbt.com/docs/build/incremental-microbatch
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/03-transform-and-orchestrate/notes/03-dbt-tests-snapshots-incremental.md
 ---
 

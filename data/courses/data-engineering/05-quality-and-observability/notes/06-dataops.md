@@ -1,10 +1,38 @@
 ---
-imported_hash: 7cfddc01d5c41173
+imported_hash: 3ebd2ce3c5107481
 title: DataOps
 summary: 'A data team can write correct models and still ship wrong numbers: a change goes straight to production, a password sits in a repository, someone resizes a warehouse in the console and nobody knows, and the first alert is a message from fin…'
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://dataopsmanifesto.org/en/
+- https://docs.getdbt.com/docs/environments-in-dbt
+- https://docs.getdbt.com/reference/node-selection/defer
+- https://docs.getdbt.com/reference/node-selection/methods
+- https://docs.getdbt.com/docs/deploy/continuous-integration
+- https://docs.getdbt.com/docs/build/exposures
+- https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl
+- https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
+- https://12factor.net/config
+- https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
+- https://developer.hashicorp.com/terraform/intro
+- https://developer.hashicorp.com/terraform/cli/commands/plan
+- https://developer.hashicorp.com/terraform/language/state
+- https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle
+- https://sre.google/sre-book/service-level-objectives/
+- https://sre.google/sre-book/embracing-risk/
+- https://sre.google/sre-book/being-on-call/
+- https://sre.google/sre-book/release-engineering/
+- https://sre.google/workbook/data-processing/
+- https://sre.google/workbook/implementing-slos/
+- https://sre.google/workbook/alerting-on-slos/
+- https://docs.open-metadata.org/latest
+- https://docs.datahub.com/docs/features
+- https://hightouch.com/blog/reverse-etl
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/06-dataops.md
 ---
 

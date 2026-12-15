@@ -1,5 +1,5 @@
 ---
-imported_hash: e306cfea43c6ea00
+imported_hash: 457aac293d30334e
 title: LC 347 — Top K Frequent Elements
 summary: Given an integer array nums and an integer k, return the k most frequently occurring elements.
 order: 81
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - arrays-hashing
+url: https://leetcode.com/problems/top-k-frequent-elements/
 source: learn-ai-engineering/programming/drills/coding/algorithms/347-top-k-frequent-elements.md
 ---
 

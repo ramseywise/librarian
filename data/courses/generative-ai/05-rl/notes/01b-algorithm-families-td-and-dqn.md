@@ -1,10 +1,26 @@
 ---
-imported_hash: e1c82b3747339dfa
+imported_hash: 96ef8eb35d8bfd37
 title: 1b — Algorithm families, temporal difference and DQN
 summary: A model learned once can go stale. When a shortcut opened after 3,000 steps in a maze, plain Dyna-Q never switched to it, because its model said the old route was the only one it knew.
 order: 4
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://arxiv.org/abs/1506.02438 (Schulman et al., GAE, ICLR 2016)
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 1–12, 14–15'
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 1–2, 4, 7)
+- Buduma & Locascio, "Fundamentals of Deep Learning" (O'Reilly, 2017), ch. 9
+- 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020), ch. 1–9, 11'
+- https://arxiv.org/abs/1312.5602
+- https://doi.org/10.17863/cam.132164 (Watkins, PhD thesis, Cambridge, 1989)
+- https://doi.org/10.1038/nature14236 (Mnih et al., DQN, Nature 2015)
+- https://arxiv.org/abs/1707.06347
+- https://arxiv.org/abs/2106.01345 (Decision Transformer)
+- https://arxiv.org/abs/1207.4708
+- https://arxiv.org/abs/2301.04104 (DreamerV3; Nature 2025)
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/05-RL/notes/01b-algorithm-families-td-and-dqn.md
 ---
 

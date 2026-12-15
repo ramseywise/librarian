@@ -1,10 +1,18 @@
 ---
-imported_hash: ad9aaa4fc5e243dc
+imported_hash: fd1da88c977cc5d6
 title: 13 — Calling models from code
 summary: The ticket assistant has been a stand-in so far.
 order: 18
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- generative-ai/01-llm-fundamentals/practice/01-typescript-sdk/
+- https://github.com/anthropics/anthropic-sdk-typescript
+- https://docs.anthropic.com/en/api/messages
+- Snowflake Special Edition, Generative AI and LLMs For Dummies (Wiley, 2024), ch. 4
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/13-calling-models-from-code.md
 ---
 

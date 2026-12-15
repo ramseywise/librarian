@@ -1,10 +1,32 @@
 ---
-imported_hash: 663ad2a25763426d
+imported_hash: 00d7202b040135e2
 title: 1b — Position encodings and context extension
 summary: 'Chapter 01 ended with embeddings: each token is a vector with no sense of order.'
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1706.03762
+- https://arxiv.org/abs/2108.12409
+- https://arxiv.org/abs/2309.16609
+- https://arxiv.org/abs/2104.09864
+- https://arxiv.org/abs/1609.07843
+- https://arxiv.org/abs/1803.02155
+- https://doi.org/10.18653/v1/P19-1285
+- https://arxiv.org/abs/2106.03143
+- https://arxiv.org/abs/2305.19466
+- https://arxiv.org/abs/2309.00071
+- https://arxiv.org/abs/2308.10882
+- https://arxiv.org/abs/2311.12351
+- https://arxiv.org/abs/2402.03902
+- https://arxiv.org/abs/2607.16072
+- https://arxiv.org/abs/2608.10296
+- https://arxiv.org/abs/2211.05100
+- https://arxiv.org/abs/2308.12950
+- https://arxiv.org/abs/1805.04623
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/01b-position-encodings-and-context-extension.md
 ---
 

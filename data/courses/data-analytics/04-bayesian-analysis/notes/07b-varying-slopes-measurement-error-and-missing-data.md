@@ -1,10 +1,16 @@
 ---
-imported_hash: e31244d4b437e524
+imported_hash: b3a65877ecdde262
 title: 7b — Varying slopes, effective parameters, measurement error and missing data
 summary: Chapter 7 gave every market its own intercept and measured what borrowing strength buys.
-order: 11
+order: 12
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 12 to 14)
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/07b-varying-slopes-measurement-error-and-missing-data.md
 ---
 

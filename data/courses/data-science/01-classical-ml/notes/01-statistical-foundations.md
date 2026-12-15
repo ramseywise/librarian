@@ -1,10 +1,25 @@
 ---
-imported_hash: 11a3ed9383397672
+imported_hash: 2ce55423efb3a09e
 title: Statistical Foundations
 summary: Code blocks in this pillar run top to bottom within a note, as in a notebook, from the note's own notes/ folder (uv run --with scikit-learn --with pandas --with matplotlib python).
 order: 2
 kind: reading
 section: Notes
+tier: foundations
+origin: curated
+sources:
+- https://www.statlearning.com/
+- https://github.com/amueller/introduction_to_ml_with_python
+- ../practice/intro-to-ml-in-python/01-introduction.ipynb
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+- Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 1, 2, 3, appendix B
+- https://arxiv.org/abs/1201.0490
+- https://doi.org/10.1214/10-STS330 (Shmueli, Statistical Science, 2010; link only, read in full)
+- https://doi.org/10.1214/ss/1009213726 (Breiman, Statistical Science, 2001; link only, paper and discussion read)
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 1-2
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 7 and 12
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/01-classical-ml/notes/01-statistical-foundations.md
 ---
 

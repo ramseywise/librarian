@@ -1,5 +1,5 @@
 ---
-imported_hash: f87df0d625e2f964
+imported_hash: b553ff9674aa872d
 title: LC 126 — Word Ladder II
 summary: Given beginWord, endWord, and a wordList, return all shortest transformation sequences from beginWord to endWord.
 order: 54
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - graphs
+url: https://leetcode.com/problems/word-ladder-ii/
 source: learn-ai-engineering/programming/drills/coding/algorithms/126-word-ladder-ii.md
 ---
 

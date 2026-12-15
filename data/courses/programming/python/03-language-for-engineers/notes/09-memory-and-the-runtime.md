@@ -1,10 +1,29 @@
 ---
-imported_hash: 501d78fd3782ef84
+imported_hash: 2ea19c308fb69593
 title: 9 — Memory and the runtime
 summary: Every CPython object carries a header, and containers add pointers on top.
 order: 20
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-reference-counting
+- python-garbage-collector
+- python-memory-leaks
+- python-slots
+- python-bytecode
+- python-tracemalloc
+- python-free-threading
+origin: synthesis
+sources:
+- Python 3.14 docs, gc module — https://docs.python.org/3.14/library/gc.html
+- CPython 3.14 InternalDocs, Garbage collector design — https://github.com/python/cpython/blob/3.14/InternalDocs/garbage_collector.md
+- Python 3.14 docs, What's New in Python 3.14 — https://docs.python.org/3.14/whatsnew/3.14.html
+- Python 3.14 docs, Python support for free threading — https://docs.python.org/3.14/howto/free-threading-python.html
+- PEP 779, Criteria for supported status for free-threaded Python — https://peps.python.org/pep-0779/
+- Python 3.14 docs, tracemalloc, dis, sys, weakref, Memory Management (C API), Programming FAQ — https://docs.python.org/3.14/library/tracemalloc.html
+- 'Python 3.14 docs, Data model: __slots__ — https://docs.python.org/3.14/reference/datamodel.html#slots'
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/09-memory-and-the-runtime.md
 ---
 

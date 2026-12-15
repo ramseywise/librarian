@@ -1,10 +1,44 @@
 ---
-imported_hash: 3f194a9ba5396148
+imported_hash: 1ad60ca2c2005e0c
 title: 8c — Quantization and Low-Precision Inference
 summary: FP16 16 bits |################################| 14.0 GB FP8 8 bits |################ | 7.0 GB INT4 4 bits |######## | 3.5 GB Ternary ~1.58 |### | ~1.4 GB
 order: 11
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 19
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 9
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 8
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 8
+- https://arxiv.org/abs/2208.07339
+- https://arxiv.org/abs/2306.11695
+- https://arxiv.org/abs/2410.00037
+- https://arxiv.org/abs/2211.05102
+- https://arxiv.org/abs/2604.12374
+- https://arxiv.org/abs/1510.00149
+- https://arxiv.org/abs/2301.00774
+- https://arxiv.org/abs/2401.15024
+- https://arxiv.org/abs/2308.07633
+- https://arxiv.org/abs/2306.03078
+- https://arxiv.org/abs/2304.13013
+- https://arxiv.org/abs/2310.18313
+- https://arxiv.org/abs/2409.11055
+- https://arxiv.org/abs/2411.11843
+- https://arxiv.org/abs/2401.15347
+- https://arxiv.org/abs/2312.00678
+- https://arxiv.org/abs/2409.04833
+- https://arxiv.org/abs/2402.17764
+- https://arxiv.org/abs/1308.3432
+- https://arxiv.org/abs/2406.02528
+- https://arxiv.org/abs/2410.00907
+- https://arxiv.org/abs/2412.18653
+- https://arxiv.org/abs/2411.04330
+- https://arxiv.org/abs/2505.13840
+- https://arxiv.org/abs/2504.12285
+- https://arxiv.org/abs/2611.23388
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/08c-quantization-and-low-precision.md
 ---
 
@@ -76,6 +110,8 @@ Two corrections to the Handbook's text. It says LLM.int8's outliers are "extreme
 How well a model survives 4 bits depends on what it was trained to do, not just its size. Kyutai's 7B Helium text model, quantized to 4-bit weights and 8-bit activations with blocks of 32, scores 52.97 on MMLU against 54.3 at BF16. The same backbone after speech instruction tuning (Moshi) falls from 49.7 to 42.2 under the same scheme, and blocks of 256 cost both models more ([arXiv:2410.00037](https://arxiv.org/abs/2410.00037) (Défossez et al., 2024-09)). Re-run the eval on the fine-tuned checkpoint you will actually serve.
 
 Re-run it per task, too, because an average hides where 4 bits bite. EfficientLLM's inference table covers nine models from 1.5B to 34B in BF16, FP16 and weight-only INT4 on GH200s (quantization method, engine and batch size unstated). Averaged over six benchmarks, INT4 costs 0.8 to 4.3 points, but on MATH Qwen2.5-14B falls from 0.170 to 0.053 and Qwen2.5-32B from 0.402 to 0.219 while its average moves only from 0.552 to 0.510. Read the table rather than the prose: the abstract's "up to 3.9×" memory and energy saving is a size ratio the paper defines, while measured memory fell 4–34% and tokens/s rose 5–9% ([arXiv:2505.13840](https://arxiv.org/abs/2505.13840) (Yuan et al., 2025-05, preprint)).
+
+**No published recipe wins everywhere, and the gap moves with bit-width.** On Qwen3.5-9B, AWQ beats GPTQ by 5.1 accuracy points at W4A16 but trails it by 12.3 points at W3A16, so the table above is a starting point, not a per-model answer. QDA turns recipe choice into a closed-loop agent search: an LLM coding agent (Claude Code with Claude Opus 5.5) proposes a recipe from a 21-method library, scores it by output KL divergence against the BF16 model — 350–990× cheaper than a full benchmark eval — and runs a long-generation check on promising candidates, since KL missed a self-generated-calibration-data checkpoint that cut off 12 of 191 answers at the length limit against 3 for the original model. Across four models at 64 GPU-hours per search, it beats the strongest fixed public recipe by 0.9, 1.4 and 2.2 points at W4A16, W4A8 and W3A16; on the 320B-parameter GLM-5.3-Flash at NVFP4 W4A4 it recovers 98.3% of the FP8 model's accuracy against 96.9% for the best vendor checkpoint ([arXiv:2611.23388](https://arxiv.org/abs/2611.23388) (Li et al., 2026-11, preprint)).
 
 ### Low-precision floating point
 

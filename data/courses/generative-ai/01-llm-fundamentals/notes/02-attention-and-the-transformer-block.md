@@ -1,10 +1,52 @@
 ---
-imported_hash: 73efef7dc92cbd6c
+imported_hash: 65899a0e522f85e2
 title: 2 — Attention and the transformer block
 summary: 'Take the ticket from the last chapter and add a sentence: The refund for order #A1B2 failed because it was too old.'
 order: 4
 kind: reading
 section: Notes
+wiki:
+- self-attention-mechanism
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1706.03762
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1–5
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
+- https://github.com/rasbt/LLMs-from-scratch
+- https://arxiv.org/abs/2403.08295
+- https://arxiv.org/abs/2309.16609
+- https://arxiv.org/abs/2412.15115
+- https://arxiv.org/abs/1608.05859
+- https://arxiv.org/abs/2002.05202
+- https://arxiv.org/abs/1409.3215
+- https://arxiv.org/abs/1409.0473
+- https://arxiv.org/abs/1308.0850
+- https://arxiv.org/abs/1512.03385
+- https://doi.org/10.1162/neco.1997.9.8.1735
+- https://arxiv.org/abs/2512.24880
+- https://arxiv.org/abs/2603.15031
+- https://arxiv.org/abs/1607.06450
+- https://arxiv.org/abs/2503.10622
+- https://arxiv.org/abs/2311.01906
+- https://arxiv.org/abs/1606.08415
+- https://arxiv.org/abs/1906.04341
+- https://arxiv.org/abs/1904.10509
+- https://arxiv.org/abs/2004.05150
+- https://arxiv.org/abs/2307.02486
+- https://arxiv.org/abs/2507.19595
+- Xiao & Zhu, Foundations of Large Language Models (arXiv, 2025), ch. 1–3
+- https://jmlr.org/papers/v15/srivastava14a.html
+- https://doi.org/10.1145/3065386
+- https://arxiv.org/abs/1705.03122
+- https://doi.org/10.18653/v1/d13-1176
+- https://arxiv.org/abs/1508.04025
+- https://arxiv.org/abs/1606.01933
+- https://arxiv.org/abs/1601.06733
+- https://arxiv.org/abs/2009.06732
+- https://arxiv.org/abs/1602.07868
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/02-attention-and-the-transformer-block.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 976fa990f7f1f14f
+imported_hash: 9b45fde9e523196e
 title: Debug an embeddings pipeline
 summary: Debug this embeddings-handling snippet. It's supposed to embed a batch of query strings, compare each against a matrix of stored document embeddings, and return the best-matching document per query.
 order: 239
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - ml-coding
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/ml-coding/debug-embeddings.md
 ---
 

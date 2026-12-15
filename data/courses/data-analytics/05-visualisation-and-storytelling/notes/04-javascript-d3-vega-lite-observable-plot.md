@@ -1,10 +1,22 @@
 ---
-imported_hash: 861add6e151bc81c
+imported_hash: fe5c086abc39e936
 title: 'JavaScript: D3, Vega-Lite and Observable Plot'
 summary: Every chart you see on a news site or inside a product is JavaScript in a browser, and so was every interactive chart in the last chapter, whatever language wrote its configuration.
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- 'Bostock, Ogievetsky & Heer, D3: Data-Driven Documents, IEEE TVCG, 2011'
+- Satyanarayan et al., Vega-Lite, IEEE TVCG, 2017
+- https://d3js.org/ (D3 documentation)
+- https://vega.github.io/vega-lite/ (Vega-Lite documentation)
+- https://github.com/observablehq/plot (Observable Plot source and documentation)
+- Murray, Interactive Data Visualization for the Web, 2nd ed., O'Reilly, 2017
+- Meeks & Dufour, D3.js in Action, 3rd ed., Manning, 2024
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/05-visualisation-and-storytelling/notes/04-javascript-d3-vega-lite-observable-plot.md
 ---
 

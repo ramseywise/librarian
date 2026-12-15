@@ -66,8 +66,8 @@ note's author. Section depth (`depth`, `depth_sections`) is a different axis and
    time. Do not tell it what tiers you expect, and do not pass it tiers a note already carries.
 2. Show the user its table for each pillar: note, tier, the one-line reason, and any note it reports as covering two
    topics at different tiers. Where a note already has a different tier, show both. Wait for the user's answer.
-3. Write only the approved tiers, as `tier: <value>` in each note's frontmatter, in the source repo
-   (`../learn-ai-engineering` when you run from librarian). Change nothing else in the note.
+3. Write only the approved tiers, as `tier: <value>` in each note's frontmatter
+   under `data/courses/`. Change nothing else in the note.
 4. {{TIER_CHECK}}
 
 A note the steward reports as two topics is a structure question for the user, not a tier to pick.

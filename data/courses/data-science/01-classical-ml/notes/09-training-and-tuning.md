@@ -1,10 +1,24 @@
 ---
-imported_hash: f3b631946f83a035
+imported_hash: c6f2c515eb84cce6
 title: Training and Tuning
 summary: Blocks run top to bottom from this notes/ folder.
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/intro-to-ml-in-python/data/adult.data
+- ../practice/intro-to-ml-in-python/data/citibike.csv
+- https://jmlr.org/papers/v13/bergstra12a.html
+- https://papers.nips.cc/paper_files/paper/2011/file/86e8f7ab32cfd12577bc2619bc635690-Paper.pdf
+- https://arxiv.org/abs/1907.10902
+- Wilson, ML Engineering in Action (Manning, 2022), ch. 7
+- https://page.mi.fu-berlin.de/prechelt/Biblio/stop_tricks1997.pdf
+- https://jmlr.org/papers/volume11/cawley10a/cawley10a.pdf
+- https://jmlr.org/papers/volume5/grandvalet04a/grandvalet04a.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/09-training-and-tuning.md
 ---
 

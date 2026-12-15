@@ -1,10 +1,32 @@
 ---
-imported_hash: 619f8b1b713db35d
+imported_hash: bed44db0df38ed7a
 title: Model Interpretability
 summary: '"Interpretable" is not one property. Lipton''s survey separates transparency (a person can step through the model, each part means something, the training is understood) from post-hoc explanation (text, visualisations, local explanations, ex…'
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1705.07874
+- https://arxiv.org/abs/1602.04938
+- https://arxiv.org/abs/1606.03490
+- https://arxiv.org/abs/1706.07269
+- https://arxiv.org/abs/1901.07694
+- https://doi.org/10.1145/3397481.3450650
+- https://arxiv.org/abs/2310.11207
+- https://arxiv.org/abs/2308.03296
+- https://scikit-learn.org/stable/modules/permutation_importance.html
+- https://scikit-learn.org/stable/modules/partial_dependence.html
+- https://shap.readthedocs.io/
+- https://doi.org/10.1023/a:1010933404324
+- https://doi.org/10.1038/s42256-019-0138-9
+- https://doi.org/10.1186/1471-2105-8-25
+- https://doi.org/10.1214/aos/1013203451
+- https://arxiv.org/abs/1309.6392
+- https://arxiv.org/abs/1905.03151
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/01-classical-ml/notes/08-model-interpretability.md
 ---
 
@@ -189,7 +211,7 @@ observed rate   [0.005 0.098 0.211 0.318 0.363 0.394 0.351 0.267]
 
 The average rises steeply to about 0.28 at age 51 and then eases. ICE shows what that hides: at age 51 one row in ten is still under 0.013 and one row in ten is at 0.78, so age matters only to rows whose other features make them plausible earners. The final line is not the same thing as the curve: observed rates climb higher (0.394 at 51) because older people in the data also differ in other ways, while the partial dependence holds the others fixed.
 
-Two limits. **It is not causal**: the curve shows what the model does, and a model trained on observational data has not learned what happens if you age someone. **It ignores correlation**: setting `age=20` on a row with `education-num=16` and `marital-status=Widowed` asks the model about a person who hardly exists. Where this matters, plot only over observed combinations or use accumulated local effects. See [Correlation and causation](../../../data-analytics/03-experimentation-and-causality/notes/04-correlation-and-causation.md#when-you-cannot-randomise) in data analytics for what the causal question needs.
+Two limits. **It is not causal**: the curve shows what the model does, and a model trained on observational data has not learned what happens if you age someone. **It ignores correlation**: setting `age=20` on a row with `education-num=16` and `marital-status=Widowed` asks the model about a person who hardly exists. Where this matters, plot only over observed combinations or use accumulated local effects. See [Correlation and causation](../../../data-analytics/03-experimentation-and-causality/notes/04b-potential-outcomes-and-quasi-experiments.md#when-you-cannot-randomise) in data analytics for what the causal question needs.
 
 ## SHAP
 

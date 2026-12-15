@@ -1,10 +1,15 @@
 ---
-imported_hash: 99310db20e68e1a1
+imported_hash: 951146948510f17c
 title: References
 summary: Reading for this pillar. ★ marks a reading that changed a claim in the notes.
 order: 10
 kind: reading
 section: References
+origin: curated
+sources:
+- Books, papers and documentation listed below
+confidence: high
+cleaned: 2026-11-17
 source: learn-ai-engineering/data-analytics/05-visualisation-and-storytelling/references.md
 ---
 

@@ -1,10 +1,17 @@
 ---
-imported_hash: a8987d2c33d36af9
+imported_hash: f71433a49d98a7f3
 title: References
 summary: These are the papers behind 03 — core techniques and 3b — chain-of-thought and reasoning techniques, in the order the notes cover them.
 order: 19
 kind: reading
 section: References
+origin: curated
+sources:
+- https://github.com/dair-ai/Prompt-Engineering-Guide
+- scripts/papers/ledger.jsonl (PDFs filed for this pillar)
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/references.md
 ---
 

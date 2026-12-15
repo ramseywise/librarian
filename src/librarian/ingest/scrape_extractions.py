@@ -1,6 +1,6 @@
-"""Course reading extractions from learn-ai-engineering → raw/papers/
+"""Course reading extractions from the papers pipeline → raw/papers/
 
-The sibling's `source-reader` writes one JSON extraction per paper or book chapter it reads
+The `source-reader` agent writes one JSON extraction per paper or book chapter it reads
 (`scripts/papers/extractions/<key>.json`: question, method, results with their setup, limits,
 terms, lineage). Each becomes one markdown source here, so `/ingest data/raw/papers/` can
 compile them into the wiki like any other raw input.
@@ -8,7 +8,9 @@ compile them into the wiki like any other raw input.
 Append-only, as all of raw/ is: a file is named by the date the source was read and the PDF
 it came from (`2026-11-08-zeng-2022-glm-130b.md`) and is never rewritten. A re-read on a
 later date lands as a new file. The PDFs themselves are not copied; `extracted_from` is the
-path inside the sibling (served locally through COURSE_SOURCES_DIR).
+PDF's path in the course library (served locally through COURSE_SOURCES_DIR). Its
+`learn-ai-engineering/` prefix is kept from before the pipeline moved here, so earlier raw
+files and new ones name a PDF the same way.
 
 Usage:
     uv run librarian scrape extractions
@@ -140,16 +142,16 @@ class ExtractionsScraper(ScraperBase):
 
     def __init__(
         self,
-        sibling: Path | None = None,
+        root: Path | None = None,
         output_dir: Path = DEFAULT_OUTPUT_DIR,
         home: str | None = None,
     ) -> None:
-        self._sibling = sibling or get_settings().course_sources_dir
+        self._root = root or get_settings().root  # holds scripts/papers/extractions
         self.output_dir = output_dir
         self._home = home
 
     def run(self, dry_run: bool = False) -> list[Path]:
-        source = self._sibling / EXTRACTIONS
+        source = self._root / EXTRACTIONS
         if not source.is_dir():
             log.warning("extractions_missing", path=str(source))
             return []
@@ -186,13 +188,15 @@ class ExtractionsScraper(ScraperBase):
 
     @classmethod
     def _add_args(cls, parser: argparse.ArgumentParser) -> None:
-        parser.add_argument("--sibling", type=Path, help="learn-ai-engineering checkout")
+        parser.add_argument(
+            "--root", type=Path, help="repo holding scripts/papers/extractions (default: this one)"
+        )
         parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
         parser.add_argument("--home", help="only extractions of PDFs in this course home")
 
     @classmethod
     def _from_args(cls, args: argparse.Namespace) -> ExtractionsScraper:
-        return cls(sibling=args.sibling, output_dir=args.output_dir, home=args.home)
+        return cls(root=args.root, output_dir=args.output_dir, home=args.home)
 
 
 def main(argv: list[str] | None = None) -> None:

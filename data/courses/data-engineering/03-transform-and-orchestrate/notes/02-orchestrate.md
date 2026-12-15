@@ -1,10 +1,22 @@
 ---
-imported_hash: e123ee907eafcdb9
+imported_hash: 28d35ad0e5852e05
 title: 2 — Orchestrate
 summary: A cron line that runs a shell script works until the first morning it doesn't, and then you discover what it left out.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/02-workflow-orchestration
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/03-orchestration
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/04-deployment/batch
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/05-monitoring
+- https://docs.mage.ai/introduction/overview
+- https://docs.prefect.io/
+- https://dataintensive.net/
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 2, 11
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/03-transform-and-orchestrate/notes/02-orchestrate.md
 ---
 

@@ -1,10 +1,22 @@
 ---
-imported_hash: 31d79bb62fa6ff48
+imported_hash: a3d88e291c198ccb
 title: 8 — Tracing and Observability
 summary: A nightly eval says grounding fell, and the team can't say which request, prompt version or retrieval caused it, because they logged only the final reply.
 order: 13
 kind: reading
 section: Notes
+wiki:
+- agent-trace-anatomy
+origin: synthesis
+sources:
+- https://opentelemetry.io/docs/specs/semconv/gen-ai/
+- https://arize.com/docs/phoenix
+- https://langfuse.com/docs
+- https://www.deeplearning.ai/short-courses/evaluating-ai-agents/
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 10
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 10
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/08-tracing-and-observability.md
 ---
 

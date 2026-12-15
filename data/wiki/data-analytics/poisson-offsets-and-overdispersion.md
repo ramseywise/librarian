@@ -1,8 +1,8 @@
 ---
 title: Poisson Offsets and Overdispersion
-tags: [data-analytics, pattern]
+tags: [data-analytics, probability-and-statistics, pattern]
 summary: "Model rates by adding log exposure as an offset in a log-link count model, then check dispersion: when variance exceeds the mean the Poisson standard error is too small by a factor of three and robust or negative binomial errors are needed."
-updated: 2026-11-10
+updated: 2026-11-19
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--02-probability-and-statistics--notes--06-regression-and-glms.md
 ---
@@ -29,3 +29,5 @@ The Poisson SE understated uncertainty by over 3x and would call the effect high
 - [[Generalised Linear Models and Deviance]] — prerequisite-for
 - [[Robust Standard Errors]] — related
 - [[Distribution Selection for Metrics]] — related
+- [[Exponential Families and Tilting]] — related
+- [[Maximum Entropy Likelihoods and Link Functions]] — related

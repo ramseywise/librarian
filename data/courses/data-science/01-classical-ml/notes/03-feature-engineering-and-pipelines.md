@@ -1,10 +1,26 @@
 ---
-imported_hash: 18fb6e667120e07d
+imported_hash: 1b39e11a63753549
 title: Feature Engineering and Pipelines
 summary: Blocks run top to bottom from this notes/ folder.
 order: 5
 kind: reading
 section: Notes
+wiki:
+- tabular-ml-leakage-taxonomy
+tier: practitioner
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 13
+- https://github.com/amueller/introduction_to_ml_with_python
+- ../practice/intro-to-ml-in-python/04-representing-data-feature-engineering.ipynb
+- ../practice/intro-to-ml-in-python/06-algorithm-chains-and-pipelines.ipynb
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+- https://arxiv.org/abs/1201.0490
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 6-7
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 13
+- Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 5, 9, 18
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/01-classical-ml/notes/03-feature-engineering-and-pipelines.md
 ---
 

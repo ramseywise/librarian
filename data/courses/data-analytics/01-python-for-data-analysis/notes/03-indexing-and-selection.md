@@ -1,10 +1,21 @@
 ---
-imported_hash: 2fae71e1ba0f4e41
+imported_hash: 995d572a5d38d50c
 title: 3 — Indexing and Selection
 summary: 'Nearly everything you do to a frame starts with saying which part of it you mean: January''s orders, the revenue column, the top row of each product.'
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
+depth: core
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 4-5, 8.1; 3rd ed. open access at https://wesmckinney.com/book/pandas-basics
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 2-3; https://jakevdp.github.io/PythonDataScienceHandbook/03.02-data-indexing-and-selection.html
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 4-5 (chapter PDFs in sources/python-for-data-analysis/)
+- Harris et al., Array programming with NumPy (Nature 2020), https://doi.org/10.1038/s41586-020-2649-2
+- https://pandas.pydata.org/docs/user_guide/indexing.html
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/03-indexing-and-selection.md
 ---
 

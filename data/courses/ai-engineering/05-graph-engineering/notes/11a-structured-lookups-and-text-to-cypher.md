@@ -1,10 +1,20 @@
 ---
-imported_hash: 65a68db6e76367d2
+imported_hash: b93d0c2004c7b199
 title: 11a — Structured Lookups and Text-to-Cypher
 summary: '"Which investment firms are near Palo Alto?" needs no model at all: a canned query with a point and a 10 km radius answers it every time.'
 order: 15
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 14
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 15
+- 'Knowledge Graphs for RAG (DeepLearning.AI × Neo4j, 2024), L4–L7: https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/'
+- Bird, Klein & Loper, Natural Language Processing with Python (O'Reilly, 2009), ch. 10
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 7
+- https://arxiv.org/abs/2011.07743
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/11a-structured-lookups-and-text-to-cypher.md
 ---
 

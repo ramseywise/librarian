@@ -1,10 +1,26 @@
 ---
-imported_hash: adef7c539dec7f96
+imported_hash: 587db2a2b827def4
 title: 3 — Memory as an operating system
 summary: On Monday the restock agent learns that a supplier's delivery time has doubled, and next Monday, in a new session, it knows nothing about that.
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- 'DeepLearning.AI, LLMs as Operating Systems: Agent Memory (Charles Packer, Sarah Wooders), Labs 1–6 and slides — https://www.deeplearning.ai/short-courses/llms-as-operating-systems-agent-memory/ ; snapshot upstream https://github.com/frankwwu/LLMs-as-Operating-Systems--Agent-Memory'
+- 'Packer et al. 2023, MemGPT: Towards LLMs as Operating Systems — https://arxiv.org/abs/2310.08560'
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly 2025), ch 8 P28 Long-Term Memory
+- Chhikara et al. 2025, Mem0 — https://arxiv.org/abs/2504.19413
+- 'adv-11/AgenticAIFrameworks: Letta/self-editing memory from scratch, LangGraph/langMem — https://github.com/adv-11/AgenticAIFrameworks'
+- https://arxiv.org/abs/2304.03442
+- https://arxiv.org/abs/2505.22101
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
+- 'Zhong et al. 2024, MemoryBank: Enhancing Large Language Models with Long-Term Memory — https://arxiv.org/abs/2305.10250'
+- Bulatov et al. 2022, Recurrent Memory Transformer — https://arxiv.org/abs/2207.06881
+- Wang et al. 2023, Enhancing Large Language Model with Self-Controlled Memory Framework — https://arxiv.org/abs/2304.13343
+- Fu et al. 2026, SoMem — https://arxiv.org/abs/2611.11929
+confidence: high
+cleaned: '2026-11-01'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/03-memory-as-an-operating-system.md
 ---
 
@@ -373,6 +389,8 @@ The evidence is thin. On 97 English probing questions over 10 simulated days wit
 SCM adds a controller that decides when memory is worth reading ([arXiv:2304.13343](https://arxiv.org/abs/2304.13343) (Wang et al., 2023-04, preprint)). A prompted LLM decides whether to retrieve, ranks memories by recency and relevance, and chooses full text or summary for each. On 105 questions over 18 dialogues of up to 200 turns (34k tokens), using text-davinci-003, **removing the memory controller cost 17.8 points of answer accuracy (77.1 to 59.3), removing activation memory (the retrieved long-term items) collapsed it to 10.5, and removing flash memory (the previous turn) cost only 4.2**. The benchmark is small, and the authors name 200 turns as the longest tested.
 
 The Recurrent Memory Transformer moves the memory into the activations ([arXiv:2207.06881](https://arxiv.org/abs/2207.06881) (Bulatov et al., NeurIPS 2022)). A few memory tokens are read at the start of each text segment and written at its end, then handed to the next segment. On WikiText-103 (16 layers, segments of 150 tokens, trained with 3-segment BPTT), **10 memory vectors reached perplexity 25.04 against 25.57 for Transformer-XL caching 25 states per layer**. That match is not like for like, since Transformer-XL stores every layer and RMT only the input. The models are small, and RMT matched rather than beat Transformer-XL, with the best result from using both.
+
+SoMem ([arXiv:2611.11929](https://arxiv.org/abs/2611.11929) (Fu et al., 2026-11, preprint), "Can LLM Agents Organize Their Own Memory?") organizes memory the way archival memory does here, but keeps an immutable verbatim log underneath the derived views instead of letting an LLM rewrite history away. The agent writes editable **Topic** documents that cite **Source**; the runtime archives Source verbatim and automatically rebuilds the timeline, entity graph and recent-items views from the organized content, with **Core** a bounded subset of Topic rather than a separate view over Source. On 1,540 LoCoMo questions with the same Reader (GPT-6 Luna) for every row, SoMem scored **88.96% against 86.30% for its strongest memory baseline (E-mem) and 84.22% for passing the full conversation to that same Reader**. The ablation is the sharper evidence: **removing the immutable Source log cost 8.64 points, removing Topic (the agent's own organized layer) cost 2.92 points with a confidence interval excluding zero, and removing any one derived view (Graph, Timeline, Recent or Core) cost at most 1.30 points, with confidence intervals that include zero**. That is a direct empirical case for the pitfall below — the derived views are conveniences; the verbatim Source log and the agent's own Topic layer are where the memory actually lives.
 
 
 ---

@@ -21,7 +21,7 @@ import os
 from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from dotenv import dotenv_values
 from pydantic import AliasChoices, Field
@@ -73,6 +73,7 @@ SECRET_FIELDS = (
     "github_client_secret",
     "resend_api_key",
     "anthropic_api_key",
+    "gemini_api_key",
     "remote_api_key",
     "release_webhook_secret",
     "metrics_token",
@@ -176,10 +177,15 @@ class Settings(BaseSettings):
     # The private sisyphus checkout; `librarian db import-drill-log` reads its drill log (local only).
     override_sisyphus_dir: Path | None = Field(default=None, validation_alias=_env("SISYPHUS_DIR"))
 
-    # The course sources repo (PDFs and book folders), read through the sources route and never
-    # copied into data/. Default: the sibling learn-ai-engineering checkout.
+    # The course PDF library (`<subject>/<module>/sources/<file>`, e.g. a Google Drive folder),
+    # read through the sources route and never copied into data/. Unset: no library, and
+    # `sources/` links stay unlinked.
     override_course_sources_dir: Path | None = Field(
         default=None, validation_alias=_env("COURSE_SOURCES_DIR")
+    )
+    # Where the papers pipeline (scripts/papers) downloads and reads PDFs. Default: the library.
+    override_papers_pdf_dir: Path | None = Field(
+        default=None, validation_alias=_env("PAPERS_PDF_DIR")
     )
     # Local only: a deployment sets SERVE_COURSE_SOURCES=false and the route 404s.
     serve_course_sources: bool = Field(default=True, validation_alias=_env("SERVE_COURSE_SOURCES"))
@@ -391,6 +397,15 @@ class Settings(BaseSettings):
         default=DEFAULT_CHAT_MODEL, validation_alias=_env("ANTHROPIC_MODEL")
     )
     anthropic_api_key: str = Field(default="", validation_alias=_env("ANTHROPIC_API_KEY"))
+    # Which API answers the chat, claim judge and intake: "anthropic" or "gemini" (the
+    # `librarian.agent.gemini` adapter, e.g. to test on Gemini's free tier).
+    chat_provider: Literal["anthropic", "gemini"] = Field(
+        default="anthropic", validation_alias=_env("LIBRARIAN_CHAT_PROVIDER")
+    )
+    gemini_model: str = Field(default="gemini-2.5-flash", validation_alias=_env("GEMINI_MODEL"))
+    gemini_api_key: str = Field(
+        default="", validation_alias=_env("GEMINI_API_KEY", "GOOGLE_API_KEY")
+    )
     # `librarian mcp` remote mode: with a key (an `lk_` key from `librarian keys create` or the
     # account page) every wiki tool call goes to this API instead of the local index.
     remote_api_key: str = Field(default="", validation_alias=_env("LIBRARIAN_API_KEY"))
@@ -459,6 +474,15 @@ class Settings(BaseSettings):
     # ── derived locations ────────────────────────────────────────────────────
 
     @property
+    def chat_model(self) -> str:
+        """The chat model of the configured provider; the spend cap prices it."""
+        return self.gemini_model if self.chat_provider == "gemini" else self.anthropic_model
+
+    @property
+    def chat_api_key(self) -> str:
+        return self.gemini_api_key if self.chat_provider == "gemini" else self.anthropic_api_key
+
+    @property
     def data_dir(self) -> Path:
         return self.root / "data"
 
@@ -483,10 +507,19 @@ class Settings(BaseSettings):
         return self.courses_dir / "private"
 
     @property
-    def course_sources_dir(self) -> Path:
-        return (
-            self.override_course_sources_dir or self.root.parent / "learn-ai-engineering"
-        ).expanduser()
+    def course_sources_dir(self) -> Path | None:
+        d = self.override_course_sources_dir
+        return d.expanduser() if d else None
+
+    @property
+    def papers_pdf_dir(self) -> Path | None:
+        d = self.override_papers_pdf_dir
+        return d.expanduser() if d else self.course_sources_dir
+
+    @property
+    def papers_dir(self) -> Path:
+        """The papers pipeline: scripts, the readings ledger, reports, extractions."""
+        return self.root / "scripts" / "papers"
 
     @property
     def raw_dir(self) -> Path:
