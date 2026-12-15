@@ -9,7 +9,8 @@ on:
 # lint+test set, not three.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Only on PRs: a quick second merge must not cancel the check on main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
