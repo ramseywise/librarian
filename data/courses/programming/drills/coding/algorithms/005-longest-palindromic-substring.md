@@ -1,5 +1,5 @@
 ---
-imported_hash: f40f9170f25eb3e2
+imported_hash: 3863f3f6be0a4d1b
 title: LC 5 — Longest Palindromic Substring
 summary: Given a string s, return the longest contiguous substring of s that reads the same forwards and backwards.
 order: 7
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/longest-palindromic-substring/
 source: learn-ai-engineering/programming/drills/coding/algorithms/005-longest-palindromic-substring.md
 ---
 

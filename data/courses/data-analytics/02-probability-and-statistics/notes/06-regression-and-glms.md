@@ -1,10 +1,23 @@
 ---
-imported_hash: f7bd34233ebda3ee
+imported_hash: 6ae701ff9b648dd8
 title: 6 — Regression and GLMs
 summary: Larkspur's A/B test has 20,000 users and an effect that a t-test finds at p = 0.0001.
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), https://www.statlearning.com/ (ch. 3, Linear Regression)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 4, Regression and Prediction)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/ (ch. 7, ridge; ch. 16-18, lasso, boosting and neural networks as GLM relatives)
+- https://www.statsmodels.org/stable/index.html
+- McKinney, Python for Data Analysis (O'Reilly, 2nd ed., 2017) (ch. 13, Introduction to Modeling Libraries in Python)
+- https://doi.org/10.3368/jhr.50.2.317 (Cameron and Miller, J. Human Resources, 2015; authors' draft read)
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 9, Correlation)
+- Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 7, Continuity Errors; ch. 8, Model Abuse)
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/06-regression-and-glms.md
 ---
 

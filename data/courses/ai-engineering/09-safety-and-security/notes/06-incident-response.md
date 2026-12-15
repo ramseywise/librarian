@@ -1,10 +1,29 @@
 ---
-imported_hash: 81b407deaa3ab1c6
+imported_hash: 392a532d0e90596f
 title: 6 — Incident Response
 summary: 'On a Tuesday, a customer writes to Harbour support: "Why did your assistant email my order details to an address I don''t know?" Nobody has an alert for it.'
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2412.13678
+- https://arxiv.org/abs/2506.15674
+- https://arxiv.org/abs/2506.15740
+- https://arxiv.org/abs/2506.19823
+- https://arxiv.org/abs/2511.18397
+- https://arxiv.org/abs/2310.03693
+- https://arxiv.org/abs/2608.25776
+- https://arxiv.org/abs/2609.15383
+- https://arxiv.org/abs/2503.11926
+- https://arxiv.org/abs/2412.16720
+- https://arxiv.org/abs/2411.07494
+- https://csrc.nist.gov/pubs/sp/800/61/r3/final
+- https://genai.owasp.org/resource/genai-incident-response-guide/
+- https://incidentdatabase.ai/
+- https://gdpr-info.eu/art-33-gdpr/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/06-incident-response.md
 ---
 

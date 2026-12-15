@@ -1,10 +1,33 @@
 ---
-imported_hash: 084fba76e8640f2b
+imported_hash: 278101f83b7ebe7e
 title: 6b — Memory Designs, Architectures and Evaluation
 summary: Four shipped designs, from simplest to most engineered.
 order: 8
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2510.27246
+- https://arxiv.org/abs/2602.16173
+- https://github.com/davidkimai/Context-Engineering (00_COURSE/05_memory_systems/00–04, 00_COURSE/03_context_management/02_memory_hierarchies.md) — snapshot 2026-08-14)
+- https://arxiv.org/abs/2610.29823
+- Bojie Li, AI Agents in Depth (2026), ch. 3 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2506.15841
+- https://arxiv.org/abs/2507.02259
+- https://arxiv.org/abs/2508.19828
+- https://arxiv.org/abs/2306.07174
+- https://arxiv.org/abs/2603.02473
+- https://arxiv.org/abs/2607.20064
+- https://arxiv.org/abs/2610.12668
+- https://arxiv.org/abs/2609.26891
+- https://arxiv.org/abs/2602.02704
+- https://arxiv.org/abs/2605.12357
+- https://arxiv.org/abs/2603.29493
+- https://arxiv.org/abs/2605.26099
+- https://arxiv.org/abs/2510.07318
+- https://arxiv.org/abs/2502.06049
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/06b-memory-architectures.md
 ---
 

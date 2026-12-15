@@ -1,10 +1,31 @@
 ---
-imported_hash: d077a9ae58588ddb
+imported_hash: e7905562b76aac81
 title: 7 — Prompting Reasoning Models
 summary: 'Paste your carefully engineered chain-of-thought prompt into a reasoning model and you may pay more for a worse result: adding CoT lowered constraint accuracy for 13 of 14 models on IFEval.'
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.promptingguide.ai/guides/reasoning-llms
+- https://www.promptingguide.ai/guides/deep-research
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 11
+- https://arxiv.org/abs/2505.11423
+- https://arxiv.org/abs/2504.09858
+- https://arxiv.org/abs/2506.06941
+- https://arxiv.org/abs/2506.09250
+- https://arxiv.org/abs/2508.15260
+- https://arxiv.org/abs/2509.04475
+- https://arxiv.org/abs/2503.10814
+- https://arxiv.org/abs/2511.16660
+- https://arxiv.org/abs/2608.07885
+- https://arxiv.org/abs/2405.12939
+- https://arxiv.org/abs/2312.11562
+- https://arxiv.org/abs/2507.06203
+- https://arxiv.org/abs/2509.02350
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/07-prompting-reasoning-models.md
 ---
 

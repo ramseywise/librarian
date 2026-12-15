@@ -1,10 +1,20 @@
 ---
-imported_hash: fd5d2c55d9d36f11
+imported_hash: b22ffe0b5ddee68f
 title: 4 — Objects
 summary: 'def party(self) -> int: self.x += 1 return self.x'
 order: 10
 kind: reading
 section: Informatics / Notes
+wiki:
+- python-classes
+- python-objects
+- python-inheritance
+- python-dunder-methods
+- object-lifecycle
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 14 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/02-informatics/notes/04-objects.md
 ---
 

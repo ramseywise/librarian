@@ -1,10 +1,17 @@
 ---
-imported_hash: 0a87f29246f55fef
+imported_hash: 201e90076eb3cfdd
 title: 11 — LangChain basics
 summary: By now the ticket assistant has a prompt template, a parser, a retry and a model call, all held together by hand.
 order: 16
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Oshin & Campos, Learning LangChain (O'Reilly, 2025), ch. 1, 8, 11
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 4
+- https://python.langchain.com/docs/concepts/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/11-langchain-basics.md
 ---
 

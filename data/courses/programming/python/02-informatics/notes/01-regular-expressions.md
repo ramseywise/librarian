@@ -1,10 +1,20 @@
 ---
-imported_hash: 7cfbb022486c4ac8
+imported_hash: 44f4bcda1e6952e2
 title: 1 — Regular Expressions
 summary: 're.search(r"^From: ", line) # a Match or None: is the pattern anywhere?'
 order: 7
 kind: reading
 section: Informatics / Notes
+wiki:
+- python-regex
+- regex-groups
+- regex-greedy
+- text-extraction
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 11 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+- Python docs, re — https://docs.python.org/3/library/re.html
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/02-informatics/notes/01-regular-expressions.md
 ---
 

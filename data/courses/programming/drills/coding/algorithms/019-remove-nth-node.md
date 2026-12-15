@@ -1,5 +1,5 @@
 ---
-imported_hash: d463adc816481396
+imported_hash: b0242bf7dfd676e3
 title: LC 19 — Remove Nth Node From End of List
 summary: Given the head of a singly linked list, remove the n-th node counting from the end of the list and return the head of the modified list (n is valid, i.e.
 order: 15
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - linked-list
+url: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 source: learn-ai-engineering/programming/drills/coding/algorithms/019-remove-nth-node.md
 ---
 

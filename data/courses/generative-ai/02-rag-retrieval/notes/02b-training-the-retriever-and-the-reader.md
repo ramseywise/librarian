@@ -1,10 +1,27 @@
 ---
-imported_hash: a35949556e9284bf
+imported_hash: 90425d47a915bfcd
 title: 2b — Training the retriever and the reader
 summary: 'Everything in the course so far is training-free: an off-the-shelf embedder, an off-the-shelf LLM and a prompt that joins them.'
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2012.04584
+- https://arxiv.org/abs/2002.08909
+- https://arxiv.org/abs/1911.00172
+- https://arxiv.org/abs/2010.00710
+- https://arxiv.org/abs/2102.02557
+- https://arxiv.org/abs/2112.04426
+- https://arxiv.org/abs/2208.03299
+- https://arxiv.org/abs/2310.07713
+- https://arxiv.org/abs/2310.14820
+- https://arxiv.org/abs/2301.02828
+- https://arxiv.org/abs/2306.13421
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 6
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/02b-training-the-retriever-and-the-reader.md
 ---
 

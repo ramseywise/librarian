@@ -1,10 +1,26 @@
 ---
-imported_hash: 683b4521f5b0a147
+imported_hash: 49e011c8475d67a0
 title: Ensembles
 summary: Blocks run top to bottom from this notes/ folder.
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://github.com/amueller/introduction_to_ml_with_python
+- ../practice/intro-to-ml-in-python/02-supervised-learning.ipynb
+- https://scikit-learn.org/stable/modules/ensemble.html
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+- Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 14
+- https://doi.org/10.1023/a:1010933404324
+- https://doi.org/10.1214/aos/1013203451
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 8
+- Bruce and Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017), ch. 6
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 17
+- Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 8, 10, 15, 16
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/01-classical-ml/notes/06-ensembles.md
 ---
 

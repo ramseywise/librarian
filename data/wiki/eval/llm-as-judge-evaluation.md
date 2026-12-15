@@ -1,8 +1,8 @@
 ---
 title: LLM-as-Judge Evaluation
-tags: [eval, llm, pattern]
+tags: [eval, judges, llm, pattern]
 summary: A separate LLM scoring outputs against a rubric — the approach for subjective quality where exact matching fails, requiring calibration against human grades and recommended as a complement to golden-set grading rather than a replacement.
-updated: 2026-11-10
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-05-luong-2025-towards-robust-mathematical-reasoning.md
   - data/raw/claude-docs/ai-project-template/skills/project-discovery/reference/eval-approaches.md
@@ -22,6 +22,9 @@ sources:
   - data/raw/papers/2026-11-05-li-2026-jev-as-judge.md
   - data/raw/papers/2026-11-08-chiang-2023-can-large-language-models-be.md
   - data/raw/papers/2026-11-08-gu-2024-survey-llm-as-judge.md
+  - data/raw/papers/2026-11-07-yuan-2024-self-rewarding-language-models.md
+  - data/raw/papers/2026-11-08-cui-2023-ultrafeedback.md
+  - data/raw/papers/2026-11-08-llm-engineers-handbook-ch07-evaluating-llms.md
 ---
 
 # LLM-as-Judge Evaluation
@@ -144,6 +147,20 @@ Gu et al. (arXiv 2411.15594, a survey) frame a judge as E <- P_LLM(x (+) C) and 
 
 Judges that score by token probability instead of a generated verdict are [[GPTScore]]; prompted translation scoring is [[GEMBA Translation Quality Prompting]]. Trained open judges are [[PandaLM]], [[Self-Taught Evaluators]] and [[TIR-Judge]] (a judge that runs code). Running a judge in production is [[Judge Lifecycle with RART and a Drift Band]], and the calibration for order flips is [[Position Bias Calibration (MEC, BPC, HITLC)]].
 
+## Judges used as reward and annotator (preference tuning)
+
+Yuan et al. (Llama 2 70B, three rounds of iterative DPO in which the model judges its own samples, held-out Open Assistant set, self-reported) measured the judge's pairwise agreement with human rankings at 65.1% for the SFT model and 81.7% for the third-round model; most of the rise came from adding judging examples to the training data (65.1% to 78.7%). See [[Self-Rewarding Language Models]].
+
+Cui et al. (400 pairs, 3 student annotators, ties counted, chance level 33%, self-reported) found GPT-4 agrees with an individual human rater 59.7% of the time and with the human majority 68.6%, close to humans' agreement with each other. See [[UltraFeedback Scaled AI Feedback Dataset]].
+
+## Limits
+
+- The two preference-tuning figures above come from single papers, each with its own setup and no variance reported; they are not comparable with each other.
+
+## A small case study (LLM Engineer's Handbook, ch. 7)
+
+Iusztin and Labonne generate one sampled answer per prompt (temperature 0.8) from three 8B models on 334 test prompts from the llmtwin split, then score accuracy and style on 1-3 scales with a GPT-4o-mini judge and average (self-reported). Llama-3.1-8B-Instruct scores highest on accuracy, the SFT and DPO versions of TwinLlama are about equal to each other, and the DPO version has the best style while Llama-3.1-8B-Instruct is lowest, described as verbose and formal. The authors credit the accuracy edge to Llama's larger post-training data, which they did not test. The setup has one judge, no seeds, no human agreement check and no confidence intervals, and the judge and the data-generation model are both from the GPT-4o-mini family. The authors advise multiple judges and combined metrics against judge bias, and ground-truth answers in the prompt when available. The chapter's own summary lists relevance, coherence and conciseness as the judged criteria, which does not match the accuracy and style used in the case study; the extraction flags this as an internal inconsistency.
+
 ## See Also
 - [[Generative Search Engine Verifiability Audit]] — related (human audit of citation support)
 - [[PaperBench]] — related (a judge validated against human leaf labels)
@@ -201,3 +218,6 @@ Judges that score by token probability instead of a generated verdict are [[GPTS
 - [[Arena-Hard-Auto and BenchBuilder]] — instance-of (an automatic pairwise judge with confidence intervals)
 - [[MAG-V Trajectory Verification]] — alternative-to (classifiers on trajectory similarity instead of a judge)
 - [[LMSYS-Chat-1M]] — related (LLM-scored prompt difficulty)
+- [[MT-Bench and Chatbot Arena Judge Agreement]] — extends
+- [[IFEval Verifiable Instruction Following]] — alternative-to
+- [[Self-Rewarding Language Models]] — related (the judge reused as the reward in iterative DPO)

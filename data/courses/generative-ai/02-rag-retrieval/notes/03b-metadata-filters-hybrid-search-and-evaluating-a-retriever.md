@@ -1,10 +1,24 @@
 ---
-imported_hash: 3ef679e24ef09e64
+imported_hash: c585af9898461721
 title: 3b — Metadata filters, hybrid search and evaluating a retriever
 summary: Keyword search and semantic search each fail where the other is strong, and neither knows which document a customer is allowed to see.
 order: 7
 kind: reading
 section: Notes
+wiki:
+- reciprocal-rank-fusion
+- bm25-and-the-lexical-gap
+- rag-retrieval-strategies
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 8
+- https://arxiv.org/abs/2402.03216
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- https://arxiv.org/abs/2404.13781
+- https://doi.org/10.1145/3404835.3463238
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/03b-metadata-filters-hybrid-search-and-evaluating-a-retriever.md
 ---
 

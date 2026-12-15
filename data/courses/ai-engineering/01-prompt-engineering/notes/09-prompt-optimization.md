@@ -1,10 +1,35 @@
 ---
-imported_hash: a5273bc06d69e124
+imported_hash: acb3b197b4b8d190
 title: 9 — Prompt Optimization
 summary: Tuning a prompt by feel stops working once a one-word edit can move your scores and nobody remembers which version shipped.
 order: 13
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2302.03668
+- https://www.promptingguide.ai/techniques/ape
+- https://www.promptingguide.ai/techniques/meta_prompting
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4, Ch 5, Ch 6, Ch 9
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 5
+- https://arxiv.org/abs/2309.03409
+- https://arxiv.org/abs/2406.07496
+- https://arxiv.org/abs/2507.19457
+- https://arxiv.org/abs/2509.10414
+- https://doi.org/10.18653/v1/2021.acl-long.295
+- https://arxiv.org/abs/2211.01910
+- https://arxiv.org/abs/2605.23904
+- https://arxiv.org/abs/2502.16923
+- https://arxiv.org/abs/2303.02913
+- https://arxiv.org/abs/2411.02830
+- https://arxiv.org/abs/2303.08518
+- https://arxiv.org/abs/2510.16932
+- https://arxiv.org/abs/2407.14333
+- https://arxiv.org/abs/2609.26261
+- https://arxiv.org/abs/2408.04560
+- https://arxiv.org/abs/2010.15980
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/09-prompt-optimization.md
 ---
 

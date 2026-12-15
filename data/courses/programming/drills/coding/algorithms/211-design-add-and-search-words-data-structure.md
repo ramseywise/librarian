@@ -1,5 +1,5 @@
 ---
-imported_hash: ab79661e96a75d4b
+imported_hash: 9e1f5a4d940e1347
 title: LC 211 — Design Add and Search Words Data Structure
 summary: 'Design a WordDictionary supporting two operations: addWord(word) stores a word, and search(word) returns true if any stored word matches.'
 order: 69
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - tries
+url: https://leetcode.com/problems/design-add-and-search-words-data-structure/
 source: learn-ai-engineering/programming/drills/coding/algorithms/211-design-add-and-search-words-data-structure.md
 ---
 

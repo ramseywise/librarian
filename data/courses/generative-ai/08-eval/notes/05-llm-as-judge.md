@@ -1,10 +1,48 @@
 ---
-imported_hash: 67a4987e4791752c
+imported_hash: 1e5b73e9e7d5bd1e
 title: 5 — LLM as Judge
 summary: 'A judge is the tool for qualities no code check can express, and it is easy to get wrong: one that checks "quality" silently switches criteria from row to row, and every shape of judge carries biases that have been measured.'
 order: 7
 kind: reading
 section: Notes
+wiki:
+- llm-as-judge-evaluation
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2411.15594
+- https://arxiv.org/abs/2408.02666
+- https://arxiv.org/abs/2601.21112
+- https://arxiv.org/abs/2306.05685
+- https://arxiv.org/abs/2303.16634
+- https://arxiv.org/abs/2412.05579
+- https://arxiv.org/abs/2507.08794
+- https://arxiv.org/abs/2606.19544
+- https://arxiv.org/abs/2505.08775
+- https://arxiv.org/abs/2304.05376
+- https://arxiv.org/abs/2302.14520
+- https://arxiv.org/abs/2302.04166
+- https://arxiv.org/abs/2207.05221
+- Platt, Probabilistic Outputs for Support Vector Machines (1999; Advances in Large Margin Classifiers, MIT Press, 2000)
+- https://arxiv.org/abs/2405.01535
+- https://arxiv.org/abs/2609.26550
+- https://arxiv.org/abs/2607.05391
+- https://arxiv.org/abs/2309.11495
+- https://arxiv.org/abs/2505.10320
+- https://arxiv.org/abs/2601.05111
+- https://arxiv.org/abs/2308.04592
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 10
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 3, 4
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 7
+- https://arxiv.org/abs/2510.23038
+- Valliappa Lakshmanan & Hannes Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 6
+- https://doi.org/10.18653/v1/2024.acl-long.511
+- https://arxiv.org/abs/2305.01937
+- https://arxiv.org/abs/2302.07736
+- https://arxiv.org/abs/2306.05087
+- https://arxiv.org/abs/2305.11171
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/05-llm-as-judge.md
 ---
 

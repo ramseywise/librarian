@@ -1,10 +1,19 @@
 ---
-imported_hash: 63de9acf644ee274
+imported_hash: 865053411286370a
 title: '10 — Building KGs with LLMs: Extraction and Resolution'
 summary: An LLM will turn any document into triples that look right, and that is the danger.
 order: 12
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 4–8 and appendix C
+- 'Knowledge Graphs for RAG (DeepLearning.AI × Neo4j, 2024), L3–L6: https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/'
+- https://platform.claude.com/cookbook/capabilities-knowledge-graph-guide
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 7
+- https://arxiv.org/abs/2306.08302
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/10-building-kgs-with-llms.md
 ---
 

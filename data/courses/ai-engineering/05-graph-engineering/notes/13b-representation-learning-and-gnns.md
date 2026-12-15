@@ -1,10 +1,31 @@
 ---
-imported_hash: 1440e387a8405d17
+imported_hash: b4127c81568bb89d
 title: '13b — Learning on Graphs: Embeddings and GNNs'
 summary: 'Manual features don''t scale to graphs with millions of nodes, and learned ones bring new ways to fool yourself: 0.95–0.98 weighted F1 while catching 68–83% of illicit nodes, or a model that simply sees the link it was meant to predict.'
 order: 19
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 11
+- Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 12
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 7
+- https://arxiv.org/abs/2403.04483
+- https://arxiv.org/abs/2404.14809
+- https://arxiv.org/abs/2301.08210
+- https://arxiv.org/abs/2312.02783
+- https://arxiv.org/abs/2405.20139
+- https://arxiv.org/abs/1905.07129
+- https://arxiv.org/abs/2305.09645
+- https://arxiv.org/abs/2309.15427
+- https://arxiv.org/abs/2504.03137
+- https://arxiv.org/abs/2508.00429
+- https://arxiv.org/abs/2404.14928
+- https://arxiv.org/abs/2412.10136
+- https://arxiv.org/abs/2406.09308
+- https://arxiv.org/abs/2304.10031
+confidence: medium-high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/13b-representation-learning-and-gnns.md
 ---
 

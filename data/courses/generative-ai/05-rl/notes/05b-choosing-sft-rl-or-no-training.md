@@ -1,10 +1,51 @@
 ---
-imported_hash: 01ec1e2153e793fe
+imported_hash: 84ecb7086540b7c1
 title: 5b — Choosing SFT, RL or No Training
 summary: SFT writes stable mappings and protocols into weights.
 order: 11
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md (Apache-2.0)
+- https://arxiv.org/abs/2511.18397 (natural emergent misalignment from reward hacking)
+- https://arxiv.org/abs/2506.19823 (persona features control emergent misalignment)
+- https://arxiv.org/abs/2504.21233 (Phi-4-Mini-Reasoning, distillation mid-training before RL)
+- https://arxiv.org/abs/2408.07055 (LongWriter, SFT output length caps generation length)
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 8
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 5
+- Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 7
+- 'Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 3'
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 8
+- https://doi.org/10.18653/v1/2023.acl-long.891
+- https://doi.org/10.18653/v1/2024.naacl-long.250
+- https://arxiv.org/abs/2004.10964
+- https://arxiv.org/abs/2306.02707
+- https://arxiv.org/abs/2311.11045
+- https://arxiv.org/abs/2406.06326
+- https://arxiv.org/abs/2407.06023
+- https://arxiv.org/abs/2503.17523
+- https://arxiv.org/abs/2504.15777
+- https://arxiv.org/abs/2505.00949
+- https://arxiv.org/abs/2507.01921
+- https://arxiv.org/abs/2508.18255
+- https://arxiv.org/abs/2509.07604
+- https://arxiv.org/abs/2509.22230
+- https://arxiv.org/abs/2510.05024
+- https://arxiv.org/abs/2511.19333
+- https://arxiv.org/abs/2602.08234
+- https://arxiv.org/abs/2608.13787
+- https://arxiv.org/abs/2609.09134 (Co-Evolving Harnesses and Models, imitation vs on-policy correction)
+- https://arxiv.org/abs/2512.16848 (LaMer, meta-RL for cross-episode exploration)
+- https://arxiv.org/abs/1611.02779 (RL², origin of meta-RL over trials)
+- https://arxiv.org/abs/2609.24974 (Harness-Zero, distilling a harness via reviewer correction)
+- https://arxiv.org/abs/2605.22502 (Compiling agentic workflows into weights)
+- https://arxiv.org/abs/2604.28181 (Synthetic Computers, skills from simulated month-long work)
+- https://arxiv.org/abs/2610.05923 (VERA, co-evolving model and harness)
+- https://arxiv.org/abs/2609.27717 (SkillGym, skills distilled into weights)
+- https://arxiv.org/abs/2610.40564 (unified likelihood training vs. staged SFT/RL)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/05b-choosing-sft-rl-or-no-training.md
 ---
 
@@ -178,6 +219,8 @@ comparison.
 
    A second check is headroom. K2-Think's SFT model reached about 79% pass@1 on AIME 2024 within half an epoch and then plateaued. Its pass@k kept rising to about 93% at k = 128, and the authors treated that gap as the room left for RL ([arXiv:2509.07604](https://arxiv.org/abs/2509.07604) (Cheng et al., 2025-09, tech report)). If pass@k is already close to pass@1, RLVR has little to re-weight (see [why RL's ceiling is higher](05-post-training-for-agents.md#why-sft-memorizes-and-rl-generalizes)).
 4. **For small models with a strong teacher, distill instead.** Llama-Nemotron found reasoning RL "suboptimal" next to distillation for its smaller models, as DeepSeek-R1 had reported, and ran it only on the 253B model. The 8B Nano got its reasoning from SFT alone and then went through preference-style RPO, mainly for IFEval ([arXiv:2505.00949](https://arxiv.org/abs/2505.00949) (Bercovich et al., 2025-05, preprint)).
+
+This ladder is a staged pipeline by design, and that staging is defensible, not just conventional. Song et al. recast pretraining, midtraining, SFT and RL as one likelihood objective fit to a mix of static data and model-generated targets, with staged training as a special case. At intermediate compute budgets and on small models, **the unified objective does not consistently outperform staged training**: staged training is compute-optimal at intermediate budgets and wins on coverage, while mixing math RL data during training measurably costs held-out coding accuracy (MBPP+ pass@1 fell from 25.41% to 20.97%, HumanEval+ pass@1 from 15.17% to 10.90%, at 5% vs. 0% data mixing) — the same mixing raised held-out MMLU (37.12% to 40.77%) and SciQ (50.20% to 65.10%), so the coding drop is one side of a trade-off, not a plain cost. At larger compute budgets the authors found unified training did better ([arXiv:2610.40564](https://arxiv.org/abs/2610.40564) (Song et al., 2026-10, preprint)).
 
 The ladder fits in a function. It's worth writing down for your own project, because the order is what teams skip:
 

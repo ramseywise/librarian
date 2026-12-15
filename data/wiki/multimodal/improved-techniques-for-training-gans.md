@@ -1,8 +1,8 @@
 ---
 title: Improved Techniques for Training GANs
-tags: [multimodal, concept]
+tags: [multimodal, gans, concept]
 summary: "Salimans et al. propose five heuristics for stabilising GAN training, a K+1-class semi-supervised GAN, and the Inception score as an automatic sample-quality metric (self-reported results on MNIST, CIFAR-10 and SVHN)."
-updated: 2026-11-09
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-07-salimans-2016-improved-techniques-training-gans.md
 ---
@@ -36,3 +36,6 @@ Salimans et al. (preprint) ask how to make GAN training and samples better and h
 - [[Frechet Inception Distance and the Two Time-Scale Update Rule]] — extends (a later metric built on Inception features)
 - [[Spectral Normalization for GANs]] — extends
 - [[BigGAN Large-Scale GAN Training]] — extends
+- [[DCGAN Architectural Constraints for Stable GANs]] — prerequisite-for
+- [[Progressive Growing of GANs]] — extends
+- [[Generative Adversarial Nets Minimax Game]] — prerequisite-for

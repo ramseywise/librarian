@@ -1,5 +1,5 @@
 ---
-imported_hash: d1b115041f39ff93
+imported_hash: aa599280b5c41aed
 title: LC 45 — Jump Game II
 summary: Given a 0-indexed array nums where nums[i] is the maximum forward jump length from index i, return the minimum number of jumps needed to reach the last index.
 order: 26
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - greedy-intervals
+url: https://leetcode.com/problems/jump-game-ii/
 source: learn-ai-engineering/programming/drills/coding/algorithms/045-jump-game-ii.md
 ---
 

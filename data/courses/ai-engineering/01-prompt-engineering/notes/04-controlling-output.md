@@ -1,10 +1,26 @@
 ---
-imported_hash: 1df28f039de61b34
+imported_hash: aced50ad056385f1
 title: 4 — Controlling Output
 summary: Your code has to do something with the completion, and a reply that is 90% right can still crash the parser.
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 7
+- https://www.promptingguide.ai/introduction/settings
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- https://arxiv.org/abs/2408.02442
+- https://arxiv.org/abs/2607.18476
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 1, 3
+- https://arxiv.org/abs/2104.08691
+- https://arxiv.org/abs/2307.09702
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 2
+- https://arxiv.org/abs/2406.13892
+- https://arxiv.org/abs/2309.08963
+- https://arxiv.org/abs/2408.12599
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/04-controlling-output.md
 ---
 

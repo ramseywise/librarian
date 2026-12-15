@@ -1,10 +1,21 @@
 ---
-imported_hash: 608b4bf1511c6238
+imported_hash: 7ec6be2668051b0b
 title: Kafka and stream semantics
 summary: A rider finishes a trip in a tunnel. The phone sends the event ninety seconds later, the broker acknowledges it, the acknowledgement is lost, the phone resends it, and the consumer crashes after writing to its database but before saving its…
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://kafka.apache.org/42/design/design
+- https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging
+- https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf
+- https://dataintensive.net/
+- https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/
+- https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html
+- https://developer.confluent.io/courses/apache-kafka/events/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/04-warehouse-lakehouse-streaming/notes/04-kafka-and-stream-semantics.md
 ---
 

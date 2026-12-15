@@ -1,10 +1,30 @@
 ---
-imported_hash: f3dc3f65bb98cb8a
+imported_hash: cd9e3e54fa87f304
 title: 1 — Readable code and smells
 summary: 'Martin''s book puts a number on it: the ratio of time spent reading to writing is "well over 10:1" (Clean Code, ch.'
 order: 2
 kind: reading
 section: Notes
+wiki:
+- readable-code
+- naming
+- code-comments
+- cyclomatic-complexity
+- code-smells
+- deep-modules
+origin: synthesis
+sources:
+- Martin Fowler, Code Smell (2006) — https://martinfowler.com/bliki/CodeSmell.html
+- John Ousterhout and Robert C. Martin, A Philosophy of Software Design vs Clean Code (2024-25) — https://github.com/johnousterhout/aposd-vs-clean-code
+- Sjøberg, Yamashita, Anda, Mockus, Dybå, Quantifying the Effect of Code Smells on Maintenance Effort, IEEE TSE 39(8), 2013 — https://doi.org/10.1109/TSE.2012.89
+- Ben Wilson, Machine Learning Engineering in Action (Manning, 2022), chapters 4 and 10 (smells; ratio of feature code to model code; nested-logic example) — chapter PDFs in data-engineering/sources/ml-engineering-in-action/
+- PEP 8, Style Guide for Python Code — https://peps.python.org/pep-0008/
+- Google Python Style Guide — https://google.github.io/styleguide/pyguide.html
+- Ruff rule C901 (complex-structure) — https://docs.astral.sh/ruff/rules/complex-structure/
+- Martin Fowler, Flag Argument (2011) — https://martinfowler.com/bliki/FlagArgument.html
+- Robert C. Martin, Clean Code (Prentice Hall, 2008), chapters 1 to 4 and 17 (the reading ratio; naming; function size, arguments and side effects; comments; the catalogue of smells and heuristics) — chapter PDFs in programming/sources/martin-clean-code/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/01-readable-code-and-smells.md
 ---
 

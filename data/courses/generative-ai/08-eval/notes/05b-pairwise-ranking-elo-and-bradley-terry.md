@@ -1,10 +1,17 @@
 ---
-imported_hash: 8ac6a130662995ef
+imported_hash: dd54423aa3ce4493
 title: '5b — Pairwise ranking: Elo and Bradley–Terry'
 summary: 'This note continues 05: once you have a pairwise judge (or human voters), how to turn many "A or B" verdicts into a ranking, and which caveats the public arenas carry.'
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2504.20879
+- Bojie Li, AI Agents in Depth (2026), ch. 7 — https://github.com/bojieli/ai-agent-book
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 3, 4
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/08-eval/notes/05b-pairwise-ranking-elo-and-bradley-terry.md
 ---
 

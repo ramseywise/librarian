@@ -1,10 +1,20 @@
 ---
-imported_hash: 8f84a213d54049a8
+imported_hash: 8a02f9d5c13082e7
 title: 3 — State and Reducers
 summary: Two workers finish at once and both write findings.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- langgraph-state-reducers
+origin: web-authored
+sources:
+- https://docs.langchain.com/langgraph
+- https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
+- https://youmind.com/landing/x-viral-articles/graph-engineering-ai-agent-loops
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 5
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/03-state-and-reducers.md
 ---
 

@@ -1,10 +1,27 @@
 ---
-imported_hash: 21b5a422f8dfce18
+imported_hash: 0c7faf7de2cdf9ad
 title: 3 — Budgeting the Window
 summary: The upstream course calls this "the budget model".
 order: 4
 kind: reading
 section: Notes
+wiki:
+- why-context-is-finite
+origin: synthesis
+sources:
+- https://github.com/davidkimai/Context-Engineering (40_reference/token_budgeting.md, NOCODE/00_foundations/02_token_budgeting.md, NOCODE/10_mental_models/02_budget_model.md, 00_COURSE/03_context_management/01_fundamental_constraints.md, 00_COURSE/00_mathematical_foundations/02–03 — snapshot 2026-08-14)
+- https://arxiv.org/abs/2507.13334
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://arxiv.org/abs/2610.28577
+- https://arxiv.org/abs/2306.15595
+- https://arxiv.org/abs/2309.16039
+- https://arxiv.org/abs/2307.03170
+- https://arxiv.org/abs/2402.08268
+- https://arxiv.org/abs/2605.23071
+- https://arxiv.org/abs/2611.19823
+- https://arxiv.org/abs/2611.28298
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/03-budgeting-the-window.md
 ---
 
@@ -79,6 +96,7 @@ These numbers matter less than two rules:
 
 - **Reserve the output first.** `max_tokens`, plus the thinking budget on reasoning models, comes off the top. A window filled to the limit with input leaves the model no room to answer.
 - **Give every growing component a ceiling.** History, tool results and retrieved chunks grow without bound unless something caps them. The cap is what triggers compaction ([05](05-compression-compaction.md)).
+- **Delegate instead of inlining.** A harness that lets the model spawn sub-calls over large inputs — rather than reading everything into the root prompt — can shrink the root window directly. [arXiv:2611.28298](https://arxiv.org/abs/2611.28298) (Zhang et al., 2026-11, preprint) trains a recursive-language-model harness (root model + `llm_query` sub-calls) on Qwen3.8-27B and, after fine-tuning on synthetic delegation data, cuts root input tokens from 263K to 44K and root output from 5K to 3K while delegation rate rises from 43.2% to 97.4% and the turn-cap hit-rate falls from 32.9% to 1.1% — a ~6x reduction in root input tokens. Sub-call input tokens also fell, from 443K to 276K, though sub-call output tokens rose from 10K to 62K, so some of the cost moved rather than disappeared. On 8 long-context tasks this also raised average accuracy 26.9% relative (46.1→58.5 points) over the same harness before fine-tuning. The gain depended on the base model being strong enough to fan out well: the untrained harness on a weaker model (Qwen3-30B-A3B-Instruct-2507) scored below a plain Transformer baseline (15.3 vs. 22.6 average); after RL fine-tuning on synthetic delegation tasks it recovered to 25.0, above the baseline.
 
 ---
 
@@ -102,6 +120,8 @@ Two patterns account for most of the savings:
 
 - **Task guidance over persona biography.** "Provide efficient, production-ready Python with comments on key decisions" (~15 tokens) does more than a 90-token résumé.
 - **Minimal scaffolding.** Ask for three output sections, not seven. Each extra section is an instruction the model has to track.
+
+The same progressive reduction applies to a skill or tool-use instruction file, not just the system prompt — but cutting blind can backfire. EfficientSkill ([arXiv:2611.19823](https://arxiv.org/abs/2611.19823) (Shah et al., 2026-11, preprint)) prunes an agent's skill text and code (MATH-500, ALFWorld, SpreadsheetBench; 4 models) under a guarded accept rule: a candidate is only kept if validation accuracy stays at or above 90% of the best unconstrained skill's accuracy (a 5-point absolute floor behaved similarly in a sensitivity test). That gate **cut output tokens on 11 of 12 model-benchmark pairs versus the unconstrained skill (38–80% on 9 of 12) while mean accuracy across the four models rose on every benchmark** (e.g. SpreadsheetBench 62.9%→70.4%), though individual model-benchmark pairs sometimes dipped (e.g. −1.4 points on Gemma), because the accuracy floor stops pruning from removing instructions the model actually needs. Pruning attempts starting from the minimal seed skill, with no working skill to warm-start from, were all rejected and rolled back to the seed — leaving it at 3.6% test accuracy (Gemini 3.8 Flash, SpreadsheetBench) versus 72.5% when warm-started from the unconstrained skill.
 
 ### Examples
 

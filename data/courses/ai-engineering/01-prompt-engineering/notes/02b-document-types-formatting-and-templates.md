@@ -1,10 +1,19 @@
 ---
-imported_hash: 90bfbcabd46ce32a
+imported_hash: 3cff27d2663cf6c1
 title: 2b — Ordering, document types, formatting and templates
 summary: 'Together they create the Valley of Meh: content in the early middle of the prompt is used less effectively than the beginning or the second half.'
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4–6
+- Bojie Li, AI Agents in Depth (2026), ch. 2 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2307.03172
+- https://arxiv.org/abs/2507.22887
+- https://arxiv.org/abs/2411.10541
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/02b-document-types-formatting-and-templates.md
 ---
 

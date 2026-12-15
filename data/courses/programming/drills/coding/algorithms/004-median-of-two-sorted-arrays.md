@@ -1,5 +1,5 @@
 ---
-imported_hash: 52f952cb3a38056c
+imported_hash: f83bdb1d9ec282b8
 title: LC 4 — Median of Two Sorted Arrays
 summary: Given two sorted integer arrays nums1 and nums2 of sizes m and n, return the median of the combined set of all m + n elements.
 order: 6
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - binary-search
+url: https://leetcode.com/problems/median-of-two-sorted-arrays/
 source: learn-ai-engineering/programming/drills/coding/algorithms/004-median-of-two-sorted-arrays.md
 ---
 

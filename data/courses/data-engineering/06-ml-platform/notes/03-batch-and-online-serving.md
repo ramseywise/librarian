@@ -1,10 +1,20 @@
 ---
-imported_hash: d9e08d43d8b7c27b
+imported_hash: 4ee1e6b6c7a895b1
 title: Batch and online serving
 summary: Wilson tells a story in Machine Learning Engineering in Action (Manning, 2022) about a hotel-deals model whose predictions were precomputed in batches.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/04-deployment
+- https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html
+- https://fastapi.tiangolo.com/tutorial/testing/
+- https://www.manning.com/books/machine-learning-engineering-in-action
+- https://arxiv.org/abs/2209.09125
+- https://arxiv.org/abs/2011.09926
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/06-ml-platform/notes/03-batch-and-online-serving.md
 ---
 

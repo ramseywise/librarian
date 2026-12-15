@@ -10,7 +10,7 @@ content and you do not edit files: the calling session does, from your report.
 ## Your knowledge base is the repo
 
 Never rely on memory of the course. Regenerate the map first, and read what it points to. Paths are relative to `data/courses/`; never read
-`data/courses/private/`. `CURRICULUM.md` and anything else not imported is in `../learn-ai-engineering`.
+`data/courses/private/`. The course-wide syllabus is `data/courses/CURRICULUM.md`.
 
 ```bash
 uv run librarian courses check curriculum build     # .cache/curriculum-map.json: every note, heading and link

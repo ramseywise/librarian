@@ -1,10 +1,58 @@
 ---
-imported_hash: ede39855f6cfa990
+imported_hash: 6c6c6706235cbedd
 title: Clustering categorical and mixed data
 summary: Tallybook's marketing lead wants customer segments.
 order: 9
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 16, 17
+- Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 9, 12
+- ../practice/mixed_clustering.py
+- https://www.numdam.org/item/RSA_2004__52_4_93_0.pdf
+- https://arxiv.org/abs/1301.4797
+- https://personal.utdallas.edu/~herve/Abdi-MCA2007-pretty.pdf
+- https://helios2.mi.parisdescartes.fr/~lerb/rouanet/publications/MCABREVIARY.pdf
+- https://personal.utdallas.edu/~herve/abdi-WiresCS-mfa-2013.pdf
+- https://www.jstatsoft.org/article/view/v091i10
+- https://repub.eur.nl/pub/77010/EI2014-24.pdf
+- https://repub.eur.nl/pub/93479
+- https://ideas.repec.org/a/bla/jorssc/v32y1983i3p267-275.html
+- https://doi.org/10.2307/2528823
+- https://arxiv.org/abs/2008.05171
+- https://python-kmedoids.readthedocs.io/en/latest/
+- https://cse.hkust.edu.hk/~qyang/537/Papers/huang98extensions.pdf
+- https://raw.githubusercontent.com/nicodv/kmodes/master/kmodes/kprototypes.py
+- https://www.osti.gov/biblio/1459931
+- https://www.jstatsoft.org/article/view/v083i13
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC7892576/
+- https://arxiv.org/abs/2203.16287
+- https://www.statmodel.com/download/LCA_tech11_nylund_v83.pdf
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC12494633/
+- https://maxhalford.github.io/prince/mca/
+- https://github.com/Labo-Lacourse/stepmix
+- https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html
+- https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html
+- https://scikit-learn.org/stable/modules/generated/sklearn.metrics.calinski_harabasz_score.html
+- https://scikit-learn.org/stable/modules/generated/sklearn.metrics.davies_bouldin_score.html
+- https://github.com/husson/FactoMineR/blob/master/man/MCA.Rd
+- https://pypi.org/project/kmedoids/
+- https://allisonhorst.github.io/palmerpenguins/
+- https://doi.org/10.1016/j.patcog.2012.07.021
+- https://arxiv.org/abs/2104.00629
+- https://arxiv.org/abs/1604.06737
+- https://arxiv.org/abs/0902.2206
+- https://arxiv.org/abs/1706.09516
+- https://arxiv.org/abs/1705.07874
+- https://arxiv.org/abs/2012.02936
+- https://arxiv.org/abs/2103.01281
+- https://arxiv.org/abs/2308.01475
+- https://arxiv.org/abs/2605.08242
+- Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 14
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/05b-clustering-categorical-and-mixed-data.md
 ---
 

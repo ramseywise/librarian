@@ -1,10 +1,23 @@
 ---
-imported_hash: 511c23f084c9eb11
+imported_hash: dcb323a5567eb660
 title: 5 — Building Types from Types
 summary: A & B has every property of both. It is how you combine types without repeating fields.
 order: 6
 kind: reading
 section: Notes
+wiki:
+- ts-utility-types
+- ts-mapped-types
+- ts-conditional-types
+- ts-infer
+- ts-template-literal-types
+- ts-intersections
+origin: curated
+sources:
+- TypeScript Handbook, Type Manipulation — https://www.typescriptlang.org/docs/handbook/2/types-from-types.html (CC-BY 4.0; paraphrased)
+- TypeScript Handbook, Utility Types — https://www.typescriptlang.org/docs/handbook/utility-types.html (CC-BY 4.0; paraphrased)
+- type-challenges — https://github.com/type-challenges/type-challenges (MIT; vendored in practice/)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/typescript/notes/05-type-transformations.md
 ---
 

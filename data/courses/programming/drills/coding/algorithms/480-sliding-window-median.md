@@ -1,5 +1,5 @@
 ---
-imported_hash: a81c514bcde81a5c
+imported_hash: f7e5deab311aeec7
 title: LC 480 — Sliding Window Median
 summary: Given an integer array nums and a window size k, a window of k consecutive elements slides from left to right one position at a time.
 order: 84
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - sliding-window
+url: https://leetcode.com/problems/sliding-window-median/
 source: learn-ai-engineering/programming/drills/coding/algorithms/480-sliding-window-median.md
 ---
 

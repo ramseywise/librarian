@@ -1,10 +1,19 @@
 ---
-imported_hash: fd9f4487852a0f0c
+imported_hash: 938531702e2a508f
 title: 5 — Tools and Function Calling
 summary: A chat model cannot look up today's weather or change a thermostat, so without tools it invents the answer or restates your plan.
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 8
+- https://www.promptingguide.ai/agents/function-calling
+- https://www.promptingguide.ai/applications/function_calling
+- https://arxiv.org/abs/2412.07017
+- https://arxiv.org/abs/2410.19385
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/05-tools-and-function-calling.md
 ---
 

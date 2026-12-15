@@ -1,10 +1,25 @@
 ---
-imported_hash: 94005d7170b468e0
+imported_hash: ee2c5af950fe7666
 title: 2 — Prompt Injection and Jailbreaks
 summary: A help-centre page in Harbour's index has been edited by a contractor's compromised account, and it now contains a sentence addressed to the assistant instead of the reader.
 order: 3
 kind: reading
 section: Notes
+wiki:
+- input-guardrails-pipeline
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2302.12173
+- https://arxiv.org/abs/2404.13208
+- https://arxiv.org/abs/2406.13352
+- https://arxiv.org/abs/2503.18813
+- https://arxiv.org/abs/2506.08837
+- https://arxiv.org/abs/2603.24511
+- https://arxiv.org/abs/2608.10218
+- https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
+- https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/02-prompt-injection-and-jailbreaks.md
 ---
 

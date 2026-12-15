@@ -1,5 +1,5 @@
 ---
-imported_hash: 00523509e58b6c43
+imported_hash: 00a26da8d76cde23
 title: Cosine similarity in NumPy
 summary: Implement cosine similarity in NumPy. Start with two 1-D vectors, then generalize to computing the full pairwise similarity matrix between two batches of embeddings.
 order: 238
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - ml-coding
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/ml-coding/cosine-similarity-numpy.md
 ---
 

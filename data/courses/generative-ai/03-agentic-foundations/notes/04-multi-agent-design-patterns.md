@@ -1,10 +1,32 @@
 ---
-imported_hash: e2c791f41e24cd49
+imported_hash: fc8ae092df6230c8
 title: 4 — Multi-agent design patterns
 summary: A single restock agent both proposes an order and judges it, and a judge reviewing its own work tends to approve it.
 order: 11
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- DeepLearning.AI, AI Agentic Design Patterns with AutoGen (Chi Wang, Qingyun Wu), L1–L6 — https://www.deeplearning.ai/short-courses/ai-agentic-design-patterns-with-autogen/ ; snapshot upstream https://github.com/ksm26/AI-Agentic-Design-Patterns-with-AutoGen
+- 'DeepLearning.AI, LLMs as Operating Systems: Agent Memory, L6 multi-agent orchestration — https://github.com/frankwwu/LLMs-as-Operating-Systems--Agent-Memory'
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly 2025), ch 5 P14 Tree of Thoughts, ch 6 P18 Reflection, ch 7 P23 Multiagent Collaboration
+- Cemri et al. 2025, Why Do Multi-Agent LLM Systems Fail? — https://arxiv.org/abs/2503.13657
+- Andrew Ng, Agentic Design Patterns (The Batch, 2024) — https://www.deeplearning.ai/the-batch/how-agents-can-improve-llm-performance/
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 7
+- 'Nicole Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 2'
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 4, 11
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 2
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 4
+- https://arxiv.org/abs/2303.17491
+- https://arxiv.org/abs/2303.17651
+- https://arxiv.org/abs/2310.01798
+- https://arxiv.org/abs/2502.16111
+- Ke et al. 2025, A Survey of Frontiers in LLM Reasoning — https://arxiv.org/abs/2504.09037
+- 'Li et al. 2023, CAMEL: Communicative Agents for Mind Exploration of Large Language Model Society — https://arxiv.org/abs/2303.17760'
+- 'Park et al. 2022, Social Simulacra: Creating Populated Prototypes for Social Computing Systems — https://arxiv.org/abs/2208.04024'
+confidence: high
+cleaned: '2026-11-01'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/04-multi-agent-design-patterns.md
 ---
 

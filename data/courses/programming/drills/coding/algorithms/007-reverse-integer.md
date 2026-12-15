@@ -1,5 +1,5 @@
 ---
-imported_hash: 1950d53b39f2c7ec
+imported_hash: e7d4a8a18fb26377
 title: LC 7 — Reverse Integer
 summary: Given a signed 32-bit integer x, return x with its digits reversed, keeping the sign.
 order: 9
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - math-strings
+url: https://leetcode.com/problems/reverse-integer/
 source: learn-ai-engineering/programming/drills/coding/algorithms/007-reverse-integer.md
 ---
 

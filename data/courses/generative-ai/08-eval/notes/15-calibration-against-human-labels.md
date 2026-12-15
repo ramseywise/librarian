@@ -1,10 +1,33 @@
 ---
-imported_hash: cede621ce744dac9
+imported_hash: 088aaf9fdfdd7a53
 title: 15 — Calibrating a Judge Against Human Labels
 summary: In this course's case study, an off-the-shelf judge scored the answers users disliked higher on completeness than the ones they liked, and nothing in its output showed that.
 order: 20
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2306.05685
+- https://arxiv.org/abs/2404.12272
+- https://arxiv.org/abs/2606.19544
+- https://arxiv.org/abs/2609.12191
+- https://arxiv.org/abs/2505.08775
+- https://arxiv.org/abs/2510.04374
+- https://open-eqa.github.io/assets/pdfs/paper.pdf
+- https://assets.anthropic.com/m/4fb35becb0cd87e1/original/SHADE-Arena-Paper.pdf
+- https://hamel.dev/blog/posts/llm-judge/
+- https://arxiv.org/abs/2303.15056
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 10
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 3
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 3
+- 13-case-study-support-agent.md
+- ../practice/conversation_scoring_lab.py
+- https://arxiv.org/abs/2608.18300
+- Bird, Klein & Loper, Natural Language Processing with Python (O'Reilly, 2009), ch. 11
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/generative-ai/08-eval/notes/15-calibration-against-human-labels.md
 ---
 

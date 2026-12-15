@@ -1,5 +1,5 @@
 ---
-imported_hash: 82e7d9d527d4f537
+imported_hash: 09ec6b10684122e8
 title: LC 479 — Largest Palindrome Product
 summary: Given an integer n, find the largest integer palindrome that can be written as a product of two n-digit numbers, and return it modulo 1337.
 order: 83
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - math-strings
+url: https://leetcode.com/problems/largest-palindrome-product/
 source: learn-ai-engineering/programming/drills/coding/algorithms/479-largest-palindrome-product.md
 ---
 

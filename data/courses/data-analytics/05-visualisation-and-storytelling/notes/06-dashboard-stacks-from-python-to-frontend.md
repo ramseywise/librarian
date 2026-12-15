@@ -1,10 +1,20 @@
 ---
-imported_hash: 3ea8ee3a565e9844
+imported_hash: b1f3a1fe05a26845
 title: 'Dashboard stacks: from Python results to a browser'
 summary: Fernhill's analysts have given every customer a segment, and the CRM team wants to see them on a dashboard by Friday.
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- FastAPI, React, TypeScript documentation, read 2026-11-02
+- Dash, Panel, Shiny for Python, Bokeh, Streamlit documentation, read 2026-11-02
+- Power BI, Fabric, Tableau help, Metabase, Data Studio pages, read 2026-11-02; Tableau pricing refused the request and is not used
+- plotly.py, Plotly performance and colour, Altair, Folium, OpenStreetMap tile policy, read 2026-11-02
+- HoloViews, hvPlot, Datashader, ECharts, Recharts, D3, react-plotly.js, Tailwind, plotly.js-basic-dist-min README, read 2026-11-02
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-analytics/05-visualisation-and-storytelling/notes/06-dashboard-stacks-from-python-to-frontend.md
 ---
 

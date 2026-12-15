@@ -1,10 +1,38 @@
 ---
-imported_hash: b832e2079fded825
+imported_hash: 2edb4e6a8a535063
 title: 5 — Verification and Feedback Loops
 summary: An agent's "done" is a claim, and the agent making it is the party least able to judge it.
 order: 7
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering
+- https://arxiv.org/abs/2407.16741
+- https://arxiv.org/abs/2603.28052
+- https://arxiv.org/abs/2604.25850
+- https://www.anthropic.com/engineering/harness-design-long-running-apps
+- https://ai-native-playbook.vercel.app/guides/the-machine/harness-engineering
+- https://vercel.com/academy/build-ai-agent-harness
+- https://martinfowler.com/articles/reliable-llm-bayer.html
+- https://openai.com/index/harness-engineering/
+- https://medium.com/data-science-collective/ai-agents-complete-course-f226aa4550a1
+- 'Karpathy, AISN 2026 talk (secondary: YouTube breakdown)'
+- Bojie Li, AI Agents in Depth (2026), ch. 5 — https://github.com/bojieli/ai-agent-book
+- Faldor, Singh, Raileanu, A team of Gemini 4 Argon agents beats Minecraft (2026), arXiv 2610.22319 — https://arxiv.org/abs/2610.22319
+- https://arxiv.org/abs/2609.11999
+- https://arxiv.org/abs/2402.09171
+- https://arxiv.org/abs/2308.07921
+- https://arxiv.org/abs/2411.10213
+- https://arxiv.org/abs/2606.03303
+- https://arxiv.org/abs/2512.14012
+- https://arxiv.org/abs/2607.02134
+- https://arxiv.org/abs/2610.00972
+- https://arxiv.org/abs/2606.17929
+- https://arxiv.org/abs/2205.14334
+- https://arxiv.org/abs/2610.34577
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/05-verification-loops.md
 ---
 
@@ -202,6 +230,8 @@ A second run in the same post (a browser DAW) shows where the money goes: planne
 **The evaluator needs calibrating too.** Early versions found real problems, then talked themselves into calling them minor and approved anyway. The fix was a development loop on the evaluator: read its logs, find where its judgment diverged from a human's, and tighten the QA prompt on exactly those points. Hard per-dimension thresholds (any dimension below the bar fails the sprint) stopped one strong dimension from averaging away a weak one.
 
 Separation can come from context and evidence rather than from a different model. VeriHarness ([arXiv:2610.00972](https://arxiv.org/abs/2610.00972) (Zhang et al., 2026-10, preprint, Cambridge / Google Cloud AI Research)) has the generator's own model verify a pool of 10 rollouts per task, using a workspace and evidence tools. A resolver tests claims the rollouts disagree on against the files. A separate challenger, in its own context, hunts for errors they share. A fresh adjudicator then picks a rollout and plans the revision. The reason for the challenger is that agreement can mislead. On APEX-Agents with Claude Opus 4.8, 34% of values the rollouts agreed on were wrong, while a disputed claim had a correct candidate 74% of the time. Across five document, spreadsheet and code-patch benchmarks, with the scores averaged over 3 verifier runs, the harness lifted Opus **from 49.6 to 56.1** against a single rollout once its revision plan was applied (selection alone reached 53.7). Selection-only baselines such as majority vote, best-of-N and a pairwise tournament scored 50.4–51.3, and baselines that also revised scored 52.3–53.1, and giving a verifier environment access without the protocol "recovers only about half of the harness's gain". Two limits matter for the asymmetric-QA rule. No stronger verifier was tested, and selection gained only +0.6 on unanimous pools. Selection cost $3.92 per task with Opus at 86–91% cache hits ($13.06 uncached), on top of generating ten rollouts. Most graders are LLM judges.
+
+A controlled comparison of completion-time self-checking against independent review makes the asymmetric-QA rule quantitative. [arXiv:2610.34577](https://arxiv.org/abs/2610.34577) (Zhang et al., 2026, preprint) runs coding agents on Terminal-Bench and SWE-bench-style tasks under three verification levels: L0 (a system-prompt instruction to verify), L1 (a mid-run reminder), and L2 (a completion-time self-check that can reject and redo the work, using the same model). The strongest L2 design — early-triggered user rejection — buys +6.0pp (Terminal-Bench) / +6.2pp (SWE), with rejection designs generally costing 1.60–1.76× baseline on Terminal-Bench and 1.48–1.56× on SWE, and reopening work after a self-check does not consistently improve the final artifact. **"We recommend avoiding completion-time self-checking, as its gains are limited relative to the additional cost."** An L3 design — an independent critic (Qwen3.7-Plus) reviewing the finished artifact, not the same model re-checking itself — raises average accuracy 5.9–9.5pp (Terminal-Bench) and 3.9–6.6pp (SWE) at only 1.00–1.25× cost: a larger gain than the best L2 design on Terminal-Bench, a comparable one on SWE, at lower cost on both. Baseline agents rarely self-check unprompted: only 6.2–13.6% of editing turns are followed by a recognized check. Scaling the critic from 1 round/1 critic (62.7% accuracy, 38.2k tokens) to 4 rounds (66.1%) or 4 critics (65.8%, 19% cheaper than 4 rounds for comparable accuracy) shows diminishing but real returns. The task subsets are small (31 Terminal-Bench, ~30 SWE tasks) with no confidence intervals, a single fixed critic model across all designs, and the L2-avoidance conclusion holds specifically for the single-pass rejection gates tested — not every possible self-check design.
 
 ### An observer that checks claims against the record
 

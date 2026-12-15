@@ -1,10 +1,29 @@
 ---
-imported_hash: cad7626f5b2b4023
+imported_hash: 4a9bca20c73e8ca9
 title: Entity matching and learning to rank
 summary: A bank statement says BROKADRU TOOLING B paid 120.41, and somewhere among four thousand invoices is the one that payment settles, if there is one at all.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../references.md
+- Fellegi and Sunter, A Theory for Record Linkage (JASA, 1969)
+- Burges, From RankNet to LambdaRank to LambdaMART (Microsoft Research, 2010)
+- Bruch, An Alternative Cross Entropy Loss for Learning-to-Rank (WWW 2021)
+- Li et al., Deep Entity Matching with Pre-Trained Language Models (PVLDB, 2020)
+- practice/matching.py (generated ledger)
+- https://arxiv.org/abs/1911.09798
+- https://arxiv.org/abs/2004.00584
+- https://arxiv.org/abs/2205.05889
+- https://arxiv.org/abs/2301.09521
+- https://arxiv.org/abs/2406.15015
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC3531800/
+- practice/parts_catalogue.py (generated catalogue)
+- practice/ledger_reconciliation_lab.py (generated books)
+confidence: high
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank.md
 ---
 

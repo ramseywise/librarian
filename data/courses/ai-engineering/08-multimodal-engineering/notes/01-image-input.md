@@ -1,10 +1,60 @@
 ---
-imported_hash: 60f3dc5954252422
+imported_hash: 9a349a42e1c36710
 title: 1 — Image Input
 summary: A customer uploads a phone photo of an invoice and asks your assistant what they owe.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2111.11432
+- https://arxiv.org/abs/2205.14100
+- https://arxiv.org/abs/1908.08530
+- https://arxiv.org/abs/2108.10904
+- https://arxiv.org/abs/2201.12086
+- https://arxiv.org/abs/1602.07332
+- https://arxiv.org/abs/2103.00020
+- https://arxiv.org/abs/2301.04856
+- https://arxiv.org/abs/2204.14198
+- https://arxiv.org/abs/2508.10104
+- https://arxiv.org/abs/2106.13884
+- https://arxiv.org/abs/2204.14198
+- https://arxiv.org/abs/2301.12597
+- https://arxiv.org/abs/2304.08485
+- https://arxiv.org/abs/2310.03744
+- https://arxiv.org/abs/2403.09611
+- https://arxiv.org/abs/2403.18814
+- https://arxiv.org/abs/2412.10302
+- https://arxiv.org/abs/2603.03975
+- https://arxiv.org/abs/2308.12966
+- https://arxiv.org/abs/2306.14824
+- https://arxiv.org/abs/2505.15879
+- https://arxiv.org/abs/2512.03746
+- https://arxiv.org/abs/2506.22146
+- https://arxiv.org/abs/2406.09403
+- https://arxiv.org/abs/2303.08128
+- https://arxiv.org/abs/2511.19417
+- https://arxiv.org/abs/2504.16072
+- https://arxiv.org/abs/1802.08218
+- https://arxiv.org/abs/1908.02265
+- https://arxiv.org/abs/1909.11740
+- https://doi.org/10.18653/v1/D19-1514
+- https://arxiv.org/abs/1909.11059
+- https://arxiv.org/abs/2107.07651
+- https://arxiv.org/abs/2103.14030
+- https://arxiv.org/abs/2211.07636
+- https://arxiv.org/abs/2309.03905
+- https://arxiv.org/abs/2303.02506
+- https://arxiv.org/abs/2306.16410
+- https://arxiv.org/abs/2307.13721
+- https://ai.google.dev/gemini-api/docs/image-understanding
+- https://arxiv.org/abs/2102.03334
+- https://arxiv.org/abs/2106.05974
+- https://arxiv.org/abs/2209.06794
+- https://arxiv.org/abs/2305.18565
+- https://arxiv.org/abs/2312.14238
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/01-image-input.md
 ---
 

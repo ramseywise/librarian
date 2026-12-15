@@ -1,10 +1,31 @@
 ---
-imported_hash: b4f29567deb6aab6
+imported_hash: bbd22e26ca6d40ac
 title: 4b — When more agents pay
 summary: Self-consistency samples several reasoning chains at nonzero temperature and returns the most common answer (arXiv:2203.11171 (Wang et al., ICLR 2023)).
 order: 12
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Mirzaei 2026, Sample More, Reflect Less — https://arxiv.org/abs/2607.28576
+- Chen et al. 2026, Diversity Collapse in Multi-Agent LLM Systems — https://arxiv.org/abs/2604.18005
+- Wang et al. 2023, Self-Consistency Improves Chain of Thought Reasoning — https://arxiv.org/abs/2203.11171
+- Marjanovic et al. 2026, Mo' Models, Mo' Problems — https://arxiv.org/abs/2609.17306
+- Zhang et al. 2025, Unlocking the Power of Multi-Agent LLM for Reasoning (Dr. MAMR) — https://arxiv.org/abs/2511.02303
+- Pappu et al. 2026, Self-Organizing Agent Teams Learn to Reason Together — https://arxiv.org/abs/2609.22682
+- Kostka and Chudziak 2026, Evaluating Theory of Mind and Internal Beliefs in LLM-Based Multi-Agent Systems — https://arxiv.org/abs/2603.00142
+- Wang and Shu 2026, MetaCogAgent — https://arxiv.org/abs/2605.17292
+- Alazraki et al. 2026, Scaling Small Agents Through Strategy Auctions — https://arxiv.org/abs/2602.02751
+- Chen et al. 2025, TUMIX — https://arxiv.org/abs/2510.01279
+- Chi et al. 2025, AsyncThink (The Era of Agentic Organization) — https://arxiv.org/abs/2510.26658
+- Qi et al. 2026, Beyond Individual Intelligence (survey) — https://arxiv.org/abs/2605.14892
+- Wang et al. 2026, Agentopia — https://arxiv.org/abs/2606.07513
+- Du et al. 2023, Improving Factuality and Reasoning in Language Models through Multiagent Debate — https://arxiv.org/abs/2305.14325
+- Liang et al. 2024, Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate — https://arxiv.org/abs/2305.19118
+- Chan et al. 2023, ChatEval — https://arxiv.org/abs/2308.07201
+- Tang et al. 2024, MedAgents — https://arxiv.org/abs/2311.10537
+confidence: medium
+cleaned: 2026-11-06
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/04b-when-more-agents-pay.md
 ---
 

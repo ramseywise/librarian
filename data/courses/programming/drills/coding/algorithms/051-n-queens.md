@@ -1,5 +1,5 @@
 ---
-imported_hash: 4aa8b91839919e73
+imported_hash: fdc2d64250177ffa
 title: LC 51 — N-Queens
 summary: Given an integer n, place n queens on an n x n chessboard so that no two attack each other (no shared row, column, or diagonal).
 order: 29
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - backtracking
+url: https://leetcode.com/problems/n-queens/
 source: learn-ai-engineering/programming/drills/coding/algorithms/051-n-queens.md
 ---
 

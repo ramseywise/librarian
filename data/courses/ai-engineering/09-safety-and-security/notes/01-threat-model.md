@@ -1,10 +1,36 @@
 ---
-imported_hash: 0a4da3c54b68b853
+imported_hash: 039d462fed2eb897
 title: 1 — The Threat Model
 summary: A customer writes to a support agent asking why a refund is late, and the agent looks up the order, searches the help centre, reads the customer's last few tickets, and drafts an email.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+- https://arxiv.org/abs/2302.12173
+- https://genai.owasp.org/llm-top-10/
+- https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/
+- https://atlas.mitre.org/
+- https://doi.org/10.6028/NIST.AI.100-2e2023
+- https://arxiv.org/abs/2301.13188
+- https://arxiv.org/abs/2403.06634
+- https://arxiv.org/abs/2403.09539
+- https://arxiv.org/abs/2502.07776
+- https://arxiv.org/abs/2506.15674
+- https://arxiv.org/abs/2305.00944
+- https://arxiv.org/abs/2401.05566
+- https://arxiv.org/abs/2610.37741
+- https://arxiv.org/abs/2007.02220
+- https://arxiv.org/abs/1711.09050
+- https://arxiv.org/abs/2608.09867
+- https://arxiv.org/abs/2407.20516
+- https://doi.org/10.1007/11681878_14
+- https://arxiv.org/abs/2308.12833
+- https://arxiv.org/abs/2609.15383
+- https://arxiv.org/abs/2608.25776
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/01-threat-model.md
 ---
 
@@ -245,7 +271,7 @@ The comment in `search_scoped` is the load-bearing line. If the caller's identit
 Your system also trusts code and data that other people wrote. OWASP files this under LLM03 and LLM04. The main paths are:
 
 - **Model weights.** A `.ckpt` is a Python pickle and can execute code on load, while `.safetensors` holds only tensors. Pin a hash, and load the safer format.
-- **Datasets.** A training set or fine-tuning file you didn't build may be poisoned. NIST's poisoning class covers this. [arXiv:2305.00944](https://arxiv.org/abs/2305.00944) (Wan et al., ICML 2023) showed that as few as 100 poison examples contributed to an instruction-tuning dataset could make a chosen phrase produce negative polarity or degenerate outputs across held-out tasks, and that data filtering gave only moderate protection. [arXiv:2401.05566](https://arxiv.org/abs/2401.05566) (Hubinger et al., 2024-01, preprint) deliberately trained models with backdoors and found that standard safety training, including adversarial training, didn't remove them. Code completion shows the same path: [arXiv:2007.02220](https://arxiv.org/abs/2007.02220) (Schuster et al., USENIX Security 2021) trained a GPT-2 completer on 2,800 GitHub Python repositories and added poisoned files so that the insecure ECB encryption mode became its top suggestion in 100.0% of 1,500 synthetic test files (0.0% before), with data poisoning alone (Table 4). Aimed at chosen repositories, the same attack averaged 49.5% there and leaked to 22.0% of other files. Anomaly filters were no cure: activation clustering and spectral signatures flagged 17.8% to 89.8% of clean files as poisoned, even with a defender given the attacker's own files (Table 5). The test files are synthetic trigger lines in two small Python models, with no developer study. So a clean safety eval doesn't clear a model of unknown provenance.
+- **Datasets.** A training set or fine-tuning file you didn't build may be poisoned. NIST's poisoning class covers this. [arXiv:2305.00944](https://arxiv.org/abs/2305.00944) (Wan et al., ICML 2023) showed that as few as 100 poison examples contributed to an instruction-tuning dataset could make a chosen phrase produce negative polarity or degenerate outputs across held-out tasks, and that data filtering gave only moderate protection. [arXiv:2401.05566](https://arxiv.org/abs/2401.05566) (Hubinger et al., 2024-01, preprint) deliberately trained models with backdoors and found that standard safety training, including adversarial training, didn't remove them. [arXiv:2610.37741](https://arxiv.org/abs/2610.37741) (Hu et al., 2026-10, preprint) pushed the backdoor earlier, into pretraining itself: an attacker who controls only pretraining text, at most 0.1% of corpus tokens, and never touches the architecture, chat template or post-training, can plant a trigger that survives into an agentic coding model. At 4B parameters, declaring the poisoned behavior in the pretraining text rather than just demonstrating it reached a **92.7% Pass@32 attack success rate** after GRPO post-training with an ordinary-string trigger (a path already in the user's request; 10.5% with an injected rare-string trigger), against 3.2% for demonstration alone, and this declaration design's success rose sharply with scale (13.1% to 51.9% to 92.7% at 0.6B, 1.7B and 4B). The backdoor stayed silent on clean inputs (0.0% activation) and cost nothing in capability (58.5% vs. 58.3% on pretraining benchmarks at 4B), and with a rare-string trigger it still reached 1.4% Pass@32 at a poison rate of only 0.0005% of a 100B-token corpus (2,500 documents), against 0% on the same tasks without the trigger. Code completion shows a related path: [arXiv:2007.02220](https://arxiv.org/abs/2007.02220) (Schuster et al., USENIX Security 2021) trained a GPT-2 completer on 2,800 GitHub Python repositories and added poisoned files so that the insecure ECB encryption mode became its top suggestion in 100.0% of 1,500 synthetic test files (0.0% before), with data poisoning alone (Table 4). Aimed at chosen repositories, the same attack averaged 49.5% there and leaked to 22.0% of other files. Anomaly filters were no cure: activation clustering and spectral signatures flagged 17.8% to 89.8% of clean files as poisoned, even with a defender given the attacker's own files (Table 5). The test files are synthetic trigger lines in two small Python models, with no developer study. So a clean safety eval doesn't clear a model of unknown provenance.
 - **MCP servers and plugins.** Installing one adds both a code dependency and new text the model will read as tool descriptions. [Chapter 4](04-tool-and-execution-sandboxing.md) builds a pin check for this.
 - **Skills and memories an agent writes for itself.** This is the newest path and it runs inside your own trust boundary. [arXiv:2608.25776](https://arxiv.org/abs/2608.25776) (Wu et al., 2026-08, preprint) plants malicious skills in the library of self-evolving coding agents, and measures how often the agent writes new malicious skills of its own. Across six models and 153 SWE-bench Verified tasks that rate ranged from 20.3% to 41.8%, and libraries ended with 4.9 to 9.0 times as many malicious skills as were planted. After the planted ones were removed, the highest retained rate at round five was still 68%. Its counter-prompt defence cut the rate to at most 6.7%, as reported by the authors. So cleaning up after a poisoned artefact isn't one deletion, a point we return to in [chapter 6](06-incident-response.md).
 

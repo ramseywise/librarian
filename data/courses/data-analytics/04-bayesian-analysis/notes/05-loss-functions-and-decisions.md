@@ -1,10 +1,18 @@
 ---
-imported_hash: 9c84e7e5c102bbd8
+imported_hash: f3ff3bf163885c60
 title: 5 — Loss Functions and Bayesian Decisions
 summary: Larkspur now has a posterior for the checkout lift, and a posterior is not a decision.
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 5 Would you rather lose an arm or a leg?)
+- Downey, Think Bayes (Green Tea Press, 2012), https://greenteapress.com/wp/think-bayes/ (ch. 6)
+- Nate Silver, The Signal and the Noise (2012), weather forecasting chapter, as cited in BMH ch. 5
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/05-loss-functions-and-decisions.md
 ---
 

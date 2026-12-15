@@ -1,10 +1,22 @@
 ---
-imported_hash: ed3143b54469f3c4
+imported_hash: 1c6de49ebe9f77c7
 title: 1 — Graph vs. Loop
 summary: When an agent stops converging, the instinct is to draw more boxes.
 order: 2
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
+- https://www.anthropic.com/engineering/building-effective-agents
+- https://www.truefoundry.com/blog/graph-engineering-enterprise-guide
+- https://www.eigent.ai/blog/graph-engineering-ai-agents
+- https://www.aibuilderclub.com/blog/agent-graph-vs-loop-when-to-use
+- https://flowtivity.ai/blog/graph-engineering-2026-guide-openclaw-codex/
+- https://medium.com/@GaoDalie_AI/forget-loop-engineering-graph-engineering-is-about-this-713a9cf2e985
+- https://arxiv.org/abs/2609.09153
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/01-graph-vs-loop.md
 ---
 

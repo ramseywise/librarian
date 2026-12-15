@@ -57,6 +57,7 @@ Usage:
     uv run librarian courses import --subject ai-engineering
     uv run librarian courses import --source ~/workspace/learn-ai-engineering
     uv run librarian courses import --adopt 5cf0abad --dry-run
+    uv run librarian courses import --worktree --dry-run   # uncommitted sibling work too
 """
 
 from __future__ import annotations
@@ -72,7 +73,7 @@ import subprocess
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from urllib.parse import quote, unquote
+from urllib.parse import unquote
 
 import structlog
 import yaml
@@ -89,9 +90,6 @@ log = structlog.get_logger()
 
 LAE = "learn-ai-engineering"
 DEFAULT_SOURCE = WORKSPACE_DIR / LAE
-# Where links to sibling files the mirror never holds (repo-level docs, reference-only
-# course folders) point instead.
-SIBLING_URL = "https://github.com/ramseywise/learn-ai-engineering"
 COURSES_DIR = get_settings().courses_dir
 
 # Subjects that don't live at learn-ai-engineering/<slug>: slug → (repo, dir in that repo).
@@ -857,27 +855,24 @@ def _renamed_dirs(src_to_dest: dict[Path, Path]) -> dict[Path, Path]:
     return dirs
 
 
-def _sibling_url(target: Path, plan: Plan) -> str | None:
-    """GitHub URL of a committed sibling file or folder the mirror never holds: one outside
-    every subject (DECKS.md, scripts/papers/), inside a reference-only course folder, or a
-    folder with no copy here (vendored code without a licence to mirror)."""
+def _sibling_only(target: Path, plan: Plan) -> bool:
+    """A tracked sibling file or folder the mirror never holds: one outside every subject
+    (DECKS.md, scripts/papers/), inside a reference-only course folder, or a folder with no
+    copy here (vendored code without a licence to mirror). Links to it are unlinked: the
+    sibling's GitHub repo was deleted on 2026-12-01, so there is nowhere to point them."""
     if plan.source is None or not plan.tracked:
-        return None
+        return False
     try:
         rel = target.relative_to(plan.source.resolve()).as_posix()
     except ValueError:
-        return None
+        return False
     mirrored = _mirror_path(target, plan.source, plan.renamed_dirs)
     held = mirrored is not None and (
         not target.is_dir() or mirrored.is_dir() or mirrored in plan.lesson_dirs
     )
     if held and not set(rel.split("/")) & PRACTICE_REFERENCE_ONLY:
-        return None
-    if rel in plan.tracked:
-        return f"{SIBLING_URL}/blob/main/{quote(rel)}"
-    if any(t.startswith(rel + "/") for t in plan.tracked):
-        return f"{SIBLING_URL}/tree/main/{quote(rel)}"
-    return None
+        return False
+    return rel in plan.tracked or any(t.startswith(rel + "/") for t in plan.tracked)
 
 
 def _mirror_path(
@@ -929,7 +924,8 @@ def _rewrite_body(
             return url
         return os.path.relpath(dest, lesson_dir).replace(" ", "%20")
 
-    def link(url: str) -> str:
+    def link(url: str) -> str | None:
+        """The rewritten URL, or None to drop the link and keep only its text."""
         if not _is_relative(url):
             return url
         target = resolve(url)
@@ -940,20 +936,26 @@ def _rewrite_body(
         # moves down into 00-start-here, so its links to them need one more `../`. The
         # sources/ dir is left alone: sources.py adjusts those links when it serves them.
         if target and plan.source and "sources" not in Path(url.split("#")[0]).parts:
-            if (remote := _sibling_url(target, plan)) is not None:
-                return remote + anchor
+            if _sibling_only(target, plan):
+                return None
             mirrored = _mirror_path(target, plan.source, plan.renamed_dirs)
             written = Path(os.path.normpath(lesson_dir / url.split("#")[0].split("?")[0]))
             if mirrored is not None and mirrored != written:
                 return os.path.relpath(mirrored, lesson_dir) + anchor
         return url
 
+    def _relink(m: re.Match[str]) -> str:
+        new = link(m.group(2))
+        if new is None:  # `[text](` → `text`
+            return m.group(1)[1:-2]
+        return m.group(1) + new + m.group(3)
+
     out: list[str] = []
     for line, in_fence in _outside_fences(body):
         if not in_fence:
             line = _MD_IMAGE_RE.sub(lambda m: m.group(1) + image(m.group(2)) + m.group(3), line)
             line = _HTML_IMG_RE.sub(lambda m: m.group(1) + image(m.group(2)) + m.group(3), line)
-            line = _MD_LINK_RE.sub(lambda m: m.group(1) + link(m.group(2)) + m.group(3), line)
+            line = _MD_LINK_RE.sub(_relink, line)
         out.append(line)
     return "\n".join(out)
 
@@ -1012,7 +1014,8 @@ def _discover_all(source: Path) -> dict[str, list[Module]]:
     return found
 
 
-def build_plan(source: Path, subjects: list[str]) -> Plan:
+def build_plan(source: Path, subjects: list[str], *, worktree: bool = False) -> Plan:
+    """`worktree` counts the sibling's untracked (not ignored) files as tracked too."""
     plan = Plan(source=source)
     discovered = _discover_all(source)
     src_to_dest = {
@@ -1024,6 +1027,8 @@ def build_plan(source: Path, subjects: list[str]) -> Plan:
     plan.renamed_dirs = _renamed_dirs(src_to_dest)
     plan.lesson_dirs = {p for d in src_to_dest.values() for p in (COURSES_DIR / d).parents}
     plan.tracked = set(_git_lines(source, "ls-files") or ())
+    if worktree:
+        plan.tracked |= set(_git_lines(source, "ls-files", "--others", "--exclude-standard") or ())
     for subject in subjects:
         repo, rel = SUBJECT_SOURCES.get(subject, (LAE, subject))
         if subject not in discovered:
@@ -1107,14 +1112,23 @@ def _practice_dest(subject: str, parts: list[str]) -> Path | None:
     return COURSES_DIR / subject / _dest_segment(parts[0]) / Path(*parts[1:])
 
 
-def plan_practice(plan: Plan, source: Path, subjects: list[str], since: str) -> None:
+def plan_practice(
+    plan: Plan, source: Path, subjects: list[str], since: str, *, worktree: bool = False
+) -> None:
     """Practice code the sibling committed since `since`: copied when its folder exists here.
 
     Lessons (.md, .ipynb) and images go through the lesson pass; reference-only course folders
     never come. Only committed files count, so a session still writing in the sibling leaves
-    nothing half-done here.
+    nothing half-done here. With `worktree`, the working tree counts instead: staged, modified
+    and untracked (not ignored) files since `since` (the final import, 2026-12-01, which runs
+    without committing in the sibling).
     """
-    changed = _git_lines(source, "diff", "--name-only", "--diff-filter=AMR", since, "HEAD")
+    changed = _git_lines(
+        source, "diff", "--name-only", "--diff-filter=AMR", since, *(() if worktree else ("HEAD",))
+    )
+    if changed is not None and worktree:
+        untracked = _git_lines(source, "ls-files", "--others", "--exclude-standard")
+        changed = None if untracked is None else [*changed, *untracked]
     if changed is None:
         log.warning("practice_diff_failed", since=since)
         return
@@ -1267,6 +1281,8 @@ def _plan_lesson(
     kind = "reading"
     drill: dict = {}
     depth: dict = {}
+    provenance: dict = {}
+    extra: dict = {}
     if ext == ".mdx":
         body, imports = mdx_to_markdown(raw)
     elif ext == ".ipynb":
@@ -1283,6 +1299,9 @@ def _plan_lesson(
             if end != -1:
                 drill = _drill_meta(body[4:end])  # …except the drill schema
                 depth = _depth_meta(body[4:end], lesson.src)  # …and the depth fields
+                # …and where the note's claims came from
+                provenance = _provenance_meta(body[4:end], lesson.src)
+                extra = _extra_meta(body[4:end])  # …and units, requires, wiki
                 body = body[end + 4 :].lstrip()
         if drill:
             kind = "drill"
@@ -1312,9 +1331,57 @@ def _plan_lesson(
     elif _is_references(lesson):  # own header, or it reads as part of the section above
         meta["section"] = "References"
     meta.update(drill)
+    meta.update(extra)  # a superset of the drill's `wiki`
     meta.update(depth)
+    meta.update(provenance)
     meta["source"] = f"{repo}/{lesson.src.relative_to(source)}"
     plan.files[COURSES_DIR / lesson.dest] = render(meta, body)
+
+
+PROVENANCE_KEYS = ("origin", "sources", "confidence", "cleaned")
+
+
+def _provenance_lines(head: str) -> dict:
+    """The provenance keys of a frontmatter head that YAML rejects: top-level scalars and list items."""
+    fm: dict = {}
+    key = None
+    for line in head.splitlines():
+        item = re.match(r"^\s+-\s+(.*)$", line)
+        if item and key == "sources":
+            fm["sources"].append(item.group(1).strip().strip("\"'"))
+            continue
+        top = re.match(r"^([A-Za-z_]+):\s*(.*?)\s*(?:#.*)?$", line)
+        if not top:
+            continue
+        key, value = top.group(1), top.group(2).strip("\"'")
+        if key == "sources":
+            fm["sources"] = []
+        elif key in PROVENANCE_KEYS and value:
+            fm[key] = value
+    return fm
+
+
+def _provenance_meta(head: str, src: Path | None = None) -> dict:
+    """A note's provenance frontmatter (what it was written from, how sure, when last cleaned).
+
+    The course's notes are authored here now, so the citations in `sources:` must survive the import.
+    A head that is not valid YAML (an unquoted citation holding `: `) is read line by line instead,
+    so one bad entry does not drop every citation.
+    """
+    try:
+        fm = yaml.safe_load(head)
+    except yaml.YAMLError:
+        log.warning("provenance_yaml_invalid", path=str(src) if src else None)
+        fm = _provenance_lines(head)
+    if not isinstance(fm, dict):
+        return {}
+    # `- A, Title: Subtitle` loads as {"A, Title": "Subtitle"}
+    if isinstance(fm.get("sources"), list):
+        fm["sources"] = [
+            ": ".join(f"{k}: {v}" for k, v in s.items()) if isinstance(s, dict) else s
+            for s in fm["sources"]
+        ]
+    return {k: fm[k] for k in PROVENANCE_KEYS if fm.get(k) not in (None, "", [])}
 
 
 def _depth_meta(head: str, src: Path) -> dict:
@@ -1348,6 +1415,36 @@ def _depth_meta(head: str, src: Path) -> dict:
             depth=repr(fm.get("depth")),
             dropped_sections=dropped_sections,
         )
+    return out
+
+
+def _extra_meta(head: str) -> dict:
+    """Keys any file may carry that the authored course relies on.
+
+    `units` (interview rounds have no `track`), `requires` (prerequisite notes), `wiki` merged
+    with `concepts` (explicit concept links, as for drills), and a file's own `source:` URL as
+    `url`, since `source` is rewritten to the import's provenance path.
+    """
+    try:
+        fm = yaml.safe_load(head)
+    except yaml.YAMLError:
+        return {}
+    if not isinstance(fm, dict):
+        return {}
+    out: dict = {}
+    if fm.get("units") not in (None, "", []):
+        out["units"] = fm["units"]
+    if isinstance(fm.get("requires"), list) and fm["requires"]:
+        out["requires"] = [str(r) for r in fm["requires"]]
+    wiki: list[str] = []
+    for key in ("wiki", "concepts"):
+        if isinstance(fm.get(key), list):
+            wiki += [str(c) for c in fm[key] if str(c) not in wiki]
+    if wiki:
+        out["wiki"] = wiki
+    src = fm.get("source")
+    if isinstance(src, str) and src.startswith(("http://", "https://")):
+        out["url"] = src
     return out
 
 
@@ -1492,6 +1589,11 @@ def main(argv: list[str] | None = None) -> None:
         metavar="SHA",
         help=f"sibling commit to copy practice code from (default: {STATE_FILE})",
     )
+    parser.add_argument(
+        "--worktree",
+        action="store_true",
+        help="read the sibling's working tree (staged, modified, untracked), not only commits",
+    )
     args = parser.parse_args(argv)
 
     source = args.source.expanduser().resolve()
@@ -1502,10 +1604,10 @@ def main(argv: list[str] | None = None) -> None:
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
     since = args.since or state.get("source_commit")
     head = (_git_lines(source, "rev-parse", "HEAD") or [""])[0]
-    plan = build_plan(source, subjects)
+    plan = build_plan(source, subjects, worktree=args.worktree)
     plan_labs(plan, source, subjects)
     if since:
-        plan_practice(plan, source, subjects, since)
+        plan_practice(plan, source, subjects, since, worktree=args.worktree)
     else:
         log.warning("practice_skipped", reason=f"no --since and no {STATE_FILE}")
     adopted = adoptable(args.adopt) if args.adopt else set()
@@ -1516,7 +1618,8 @@ def main(argv: list[str] | None = None) -> None:
     # The recorded commit moves only on a full run, or a later full run would skip the practice
     # code of the subjects left out.
     if not args.dry_run and not args.subject and head:
-        state_path.write_text(json.dumps({"source_commit": head}, indent=2) + "\n")
+        state = {"source_commit": head, **({"worktree": True} if args.worktree else {})}
+        state_path.write_text(json.dumps(state, indent=2) + "\n")
     log.info(
         "import_courses_done",
         dry_run=args.dry_run,

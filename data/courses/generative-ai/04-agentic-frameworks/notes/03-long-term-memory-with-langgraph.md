@@ -1,10 +1,20 @@
 ---
-imported_hash: 9c28bb91b556afa6
+imported_hash: 858e470e6f3c8d2a
 title: 3 — Long-Term Memory with LangGraph
 summary: Ask the research agent from note 02 the same question on a new thread and it pays for every search and every read again, because a checkpointer remembers a thread and nothing else.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/YunghuiHsu/Long-Term-Agentic-Memory-With-LangGraph (Lesson 2–5 notebooks, prompts.py)
+- https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/ (L2 Baseline, L3 Semantic, L4 Episodic, L5 Procedural)
+- https://langchain-ai.github.io/langmem/
+- https://docs.langchain.com/oss/python/langgraph/memory
+- https://arxiv.org/abs/2607.20709
+- https://arxiv.org/abs/2309.07870
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/03-long-term-memory-with-langgraph.md
 ---
 

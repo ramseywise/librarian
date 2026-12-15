@@ -1,10 +1,37 @@
 ---
-imported_hash: 4a12636817ff050f
+imported_hash: 807f91346735c142
 title: Learning a similarity function
 summary: A pretrained sentence encoder, asked to find other records of the same part in a catalogue of short part descriptions, found 13.4% of them.
 order: 6
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- ../references.md
+- ../practice/05_similarity_lab.py (generated catalogue)
+- ../practice/05_similarity_tryit.py
+- ../practice/similarity_train.py
+- https://arxiv.org/abs/2003.08505
+- https://arxiv.org/abs/1503.03832
+- https://arxiv.org/abs/2004.11362
+- https://arxiv.org/abs/2006.11632
+- https://arxiv.org/abs/2004.04906
+- https://arxiv.org/abs/2007.00808
+- https://arxiv.org/abs/2112.07577
+- https://arxiv.org/abs/2301.09521
+- https://arxiv.org/abs/2202.02098
+- https://arxiv.org/abs/2010.08240
+- https://arxiv.org/abs/2212.06121
+- https://arxiv.org/abs/2304.12329
+- https://www.databricks.com/blog/improving-retrieval-and-rag-embedding-model-finetuning
+- https://sbert.net/docs/sentence_transformer/loss_overview.html
+- https://sbert.net/docs/package_reference/util/hard_negatives.html
+- https://sbert.net/docs/package_reference/sentence_transformer/losses.html
+- https://sbert.net/docs/package_reference/sentence_transformer/sampler.html
+- https://weaviate.io/blog/fine-tune-embedding-model
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/notes/05-learning-a-similarity-function.md
 ---
 

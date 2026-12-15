@@ -1,5 +1,5 @@
 ---
-imported_hash: c26ce02ecb4a458b
+imported_hash: 92fa0a85671716d6
 title: LC 87 — Scramble String
 summary: A scramble of a string is formed by recursively splitting it into two non-empty substrings and optionally swapping the two halves at each node.
 order: 45
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/scramble-string/
 source: learn-ai-engineering/programming/drills/coding/algorithms/087-scramble-string.md
 ---
 

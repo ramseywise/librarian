@@ -1,10 +1,21 @@
 ---
-imported_hash: a0fe8720accd0475
+imported_hash: e1a71a21c4428df4
 title: 4 — Strings and Files
 summary: Strings are immutable. s[0] = "B" is an error.
 order: 5
 kind: reading
 section: Foundations / Notes
+wiki:
+- python-strings
+- python-slicing
+- python-string-methods
+- python-files
+- python-f-strings
+- python-encoding
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 6–7 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/01-foundations/notes/04-strings-and-files.md
 ---
 

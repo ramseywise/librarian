@@ -1,10 +1,32 @@
 ---
-imported_hash: f63e5f8a38c1e4a9
+imported_hash: 753e86a70ec89058
 title: 8 — Evaluating Prompts
 summary: 'Without an eval, every prompt change is a guess: Clavié et al.'
 order: 12
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 10
+- https://www.promptingguide.ai/applications/workplace_casestudy
+- https://arxiv.org/abs/2303.07142
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 1, 10
+- https://arxiv.org/abs/2005.04118
+- https://arxiv.org/abs/2103.07191
+- https://arxiv.org/abs/2209.12356
+- https://arxiv.org/abs/2305.14387
+- https://arxiv.org/abs/2310.11324
+- https://arxiv.org/abs/2304.11633
+- https://arxiv.org/abs/2303.03846
+- https://arxiv.org/abs/2405.00200
+- https://arxiv.org/abs/2403.16977
+- https://arxiv.org/abs/2308.00436
+- https://doi.org/10.18653/v1/n19-1245
+- https://arxiv.org/abs/2106.15772
+- https://doi.org/10.18653/v1/2024.acl-long.211
+- https://arxiv.org/abs/2002.04326
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/08-evaluating-prompts.md
 ---
 

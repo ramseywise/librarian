@@ -1,10 +1,33 @@
 ---
-imported_hash: 9deeb00f98fe020e
+imported_hash: c356cbfdfe32abdb
 title: 2 — Harness Anatomy
 summary: '"Improve the harness" is not an actionable instruction until you can name the parts.'
 order: 3
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2607.06906
+- https://www.langchain.com/blog/the-anatomy-of-an-agent-harness
+- https://addyosmani.com/blog/agent-harness-engineering/
+- https://harness-engineering.ai/blog/what-is-harness-engineering/
+- https://vercel.com/academy/build-ai-agent-harness
+- https://github.com/walkinglabs/learn-harness-engineering
+- Bojie Li, AI Agents in Depth (2026), ch. 5 — https://github.com/bojieli/ai-agent-book
+- https://docs.langchain.com/oss/python/deepagents/overview
+- Faldor, Singh, Raileanu, A team of Gemini 4 Argon agents beats Minecraft (2026), arXiv 2610.22319 — https://arxiv.org/abs/2610.22319
+- https://arxiv.org/abs/2407.16741
+- https://arxiv.org/abs/2603.28052
+- https://arxiv.org/abs/2604.25850
+- https://arxiv.org/abs/2605.22166
+- https://arxiv.org/abs/2603.05344
+- https://arxiv.org/abs/2608.02276
+- https://arxiv.org/abs/2608.25593
+- https://arxiv.org/abs/2609.20519
+- https://arxiv.org/abs/2609.35738
+- https://arxiv.org/abs/2610.14224
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/02-harness-anatomy.md
 ---
 

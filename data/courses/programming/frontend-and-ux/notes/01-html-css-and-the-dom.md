@@ -1,10 +1,46 @@
 ---
-imported_hash: 659c776b4fe07951
+imported_hash: 2973f3f1b8e4d4c9
 title: 1 — HTML, CSS and the DOM
 summary: 'You send bytes. The browser parses them into two trees: the DOM (Document Object Model) from the HTML and the CSSOM, its equivalent for CSS, from the stylesheets.'
 order: 2
 kind: reading
 section: Notes
+wiki:
+- dom
+- accessibility-tree
+- critical-rendering-path
+- reflow
+- semantic-html
+- forms
+- cascade
+- specificity
+- box-model
+- flexbox
+- grid
+- media-queries
+- event-bubbling
+- text-content-vs-inner-html
+origin: synthesis
+sources:
+- MDN, Document Object Model (DOM) — https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
+- 'MDN, Populating the page: how browsers work — https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work'
+- MDN, Semantics (glossary) — https://developer.mozilla.org/en-US/docs/Glossary/Semantics
+- 'MDN, HTML: a good basis for accessibility — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML'
+- MDN, the button element — https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button
+- MDN, Your first form — https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form
+- MDN, Introduction to the CSS cascade — https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction
+- MDN, Specificity — https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity
+- MDN, Introduction to the CSS box model — https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction
+- MDN, Flexbox — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox
+- MDN, Event bubbling — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling
+- 'WHATWG, HTML Living Standard: implicit submission — https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission'
+- MDN, CSS grid layout — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids
+- MDN, Using media queries — https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using
+- MDN, prefers-reduced-motion — https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+- MDN, Introduction to events — https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events
+- MDN, Element.innerHTML — https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/frontend-and-ux/notes/01-html-css-and-the-dom.md
 ---
 

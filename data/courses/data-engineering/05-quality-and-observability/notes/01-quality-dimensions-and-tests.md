@@ -1,10 +1,20 @@
 ---
-imported_hash: 9b24a2fc67ed8d34
+imported_hash: a541fcea4e9ea02b
 title: Quality dimensions and tests
 summary: Suppose the monthly revenue report comes out 18% too high while every job in the pipeline finished green.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.vldb.org/pvldb/vol11/p1781-schelter.pdf
+- https://mlsys.org/Conferences/2019/doc/2019/167.pdf
+- https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+- https://docs.getdbt.com/docs/build/data-tests
+- https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/01-quality-dimensions-and-tests.md
 ---
 

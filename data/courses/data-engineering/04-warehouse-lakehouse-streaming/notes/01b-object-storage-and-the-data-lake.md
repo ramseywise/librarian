@@ -1,10 +1,25 @@
 ---
-imported_hash: 375c31bb674dd70d
+imported_hash: c0e13eca7e0150f5
 title: Object storage and the data lake
 summary: Every warehouse and lakehouse in this pillar ends up reading objects from a bucket, and a bucket isn't a disk.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html
+- https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html
+- https://aws.amazon.com/s3/pricing/
+- https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/04-warehouse-lakehouse-streaming/notes/01b-object-storage-and-the-data-lake.md
 ---
 

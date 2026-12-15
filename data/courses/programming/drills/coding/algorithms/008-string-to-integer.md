@@ -1,5 +1,5 @@
 ---
-imported_hash: 0d7785c69713265c
+imported_hash: 5e09c153e6c341f5
 title: LC 8 — String to Integer (atoi)
 summary: 'Implement atoi: convert a string s to a 32-bit signed integer.'
 order: 10
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - math-strings
+url: https://leetcode.com/problems/string-to-integer-atoi/
 source: learn-ai-engineering/programming/drills/coding/algorithms/008-string-to-integer.md
 ---
 
