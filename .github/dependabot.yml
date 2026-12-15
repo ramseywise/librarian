@@ -1,10 +1,13 @@
 version: 2
+# Few, batched PRs on one day (same shape as kiez): every merge to main sends the open PRs back
+# through CI, so ten small PRs cost far more than two grouped ones.
 updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+      day: "monday"
+    open-pull-requests-limit: 5
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
@@ -19,7 +22,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+      day: "monday"
+    open-pull-requests-limit: 3
     groups:
-      minor-and-patch:
-        update-types: ["minor", "patch"]
+      # Every action in one PR, majors included: the pins are SHAs, CI exercises them all,
+      # and a broken one shows up in that PR's own run.
+      actions:
+        patterns: ["*"]
