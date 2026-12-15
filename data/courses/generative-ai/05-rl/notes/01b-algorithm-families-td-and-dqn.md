@@ -1,10 +1,26 @@
 ---
-imported_hash: d5519234c7a38d92
+imported_hash: 96ef8eb35d8bfd37
 title: 1b — Algorithm families, temporal difference and DQN
 summary: A model learned once can go stale. When a shortcut opened after 3,000 steps in a maze, plain Dyna-Q never switched to it, because its model said the old route was the only one it knew.
 order: 4
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://arxiv.org/abs/1506.02438 (Schulman et al., GAE, ICLR 2016)
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 1–12, 14–15'
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 1–2, 4, 7)
+- Buduma & Locascio, "Fundamentals of Deep Learning" (O'Reilly, 2017), ch. 9
+- 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020), ch. 1–9, 11'
+- https://arxiv.org/abs/1312.5602
+- https://doi.org/10.17863/cam.132164 (Watkins, PhD thesis, Cambridge, 1989)
+- https://doi.org/10.1038/nature14236 (Mnih et al., DQN, Nature 2015)
+- https://arxiv.org/abs/1707.06347
+- https://arxiv.org/abs/2106.01345 (Decision Transformer)
+- https://arxiv.org/abs/1207.4708
+- https://arxiv.org/abs/2301.04104 (DreamerV3; Nature 2025)
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/05-RL/notes/01b-algorithm-families-td-and-dqn.md
 ---
 
@@ -185,7 +201,7 @@ The chapter lists where the model misfits (when a reward arrives early, dopamine
 
 ## Function approximation and the deadly triad
 
-Everything above kept one number per state. With a parameterised value `v̂(s, w)` the update is `w ← w + α·[target − v̂(S,w)]·∇v̂(S,w)`. A Monte Carlo target is an unbiased sample of the true value, so this is true [gradient descent](../../../data-science/01-classical-ml/notes/02-supervised-learning.md#vectors-matrix-products-and-the-gradient). A bootstrapped target (TD, n-step) depends on `w` itself, and the update ignores that dependence, which is why these are called **semi-gradient** methods (*RL: An Introduction*, ch. 9, Sec. 9.3). Linear semi-gradient TD(0) still converges on-policy to the TD fixed point, whose value error is at most 1/(1−γ) times the best achievable (a result reported from Tsitsiklis and Van Roy, 1997). The same chapter warns that off the on-policy distribution "bootstrapping methods using function approximation may actually diverge to infinity" (ch. 9). On a 1000-state random walk with 10 aggregated groups, gradient Monte Carlo needed 100,000 episodes (α = 2·10⁻⁵) to settle, and TD(0) settled at a worse asymptote than Monte Carlo while n-step TD learned faster (100 runs, 20 groups of 50 states; ch. 9, Exs 9.1–9.2). The step size to start from is `α = (τ·E[xᵀx])⁻¹` for a trace of τ updates, not the 1/t schedule of the tabular case.
+Everything above kept one number per state. With a parameterised value `v̂(s, w)` the update is `w ← w + α·[target − v̂(S,w)]·∇v̂(S,w)`. A Monte Carlo target is an unbiased sample of the true value, so this is true [gradient descent](../../../data-science/01-classical-ml/notes/02b-linear-models.md#vectors-matrix-products-and-the-gradient). A bootstrapped target (TD, n-step) depends on `w` itself, and the update ignores that dependence, which is why these are called **semi-gradient** methods (*RL: An Introduction*, ch. 9, Sec. 9.3). Linear semi-gradient TD(0) still converges on-policy to the TD fixed point, whose value error is at most 1/(1−γ) times the best achievable (a result reported from Tsitsiklis and Van Roy, 1997). The same chapter warns that off the on-policy distribution "bootstrapping methods using function approximation may actually diverge to infinity" (ch. 9). On a 1000-state random walk with 10 aggregated groups, gradient Monte Carlo needed 100,000 episodes (α = 2·10⁻⁵) to settle, and TD(0) settled at a worse asymptote than Monte Carlo while n-step TD learned faster (100 runs, 20 groups of 50 states; ch. 9, Exs 9.1–9.2). The step size to start from is `α = (τ·E[xᵀx])⁻¹` for a trace of τ updates, not the 1/t schedule of the tabular case.
 
 For control, semi-gradient SARSA is the same update on `q̂(S,A,w)`. On Mountain Car with 8 tile-coded tilings, intermediate bootstrapping again won: n = 4 was best in a sweep of n = 1, 2, 4, 8, 16 over the first 50 episodes (100 runs; ch. 10, Fig. 10.4). Two limits matter later. Function approximation loses the policy improvement theorem, so ε-greedy action-value control has no guarantee of improving and linear SARSA only "enters a bounded region near" a good solution instead of converging. And in continuing tasks the discounted return of a policy is `r(π)/(1−γ)`, so γ cannot change which policy is best; it is a solver parameter, and the average-reward formulation is the honest objective (ch. 10, Sec. 10.4). The policy-gradient theorem (ch. 13, [01](01-rl-foundations.md#policy-gradients-from-reinforce-to-the-ppo-clip)) is the book's answer to the first problem.
 

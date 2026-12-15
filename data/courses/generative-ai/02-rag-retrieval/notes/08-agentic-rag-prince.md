@@ -1,10 +1,21 @@
 ---
-imported_hash: 29199dcfa27c3339
+imported_hash: 97f6e6d761b53a7f
 title: '8 — Agentic RAG in production: the PRINCE retrieval stack'
 summary: A Tallybook customer asks the support bot, "how many invoices are overdue this month?" The hybrid retriever from note 03 does its job and returns the help article on payment reminders.
 order: 15
 kind: reading
 section: Notes
+wiki:
+- text-to-sql-retrieval
+origin: curated
+sources:
+- https://martinfowler.com/articles/reliable-llm-bayer.html
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 9
+- Oshin & Campos, Learning LangChain (O'Reilly, 2025), ch. 3
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 6
+- https://arxiv.org/abs/2504.21252
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/08-agentic-rag-prince.md
 ---
 

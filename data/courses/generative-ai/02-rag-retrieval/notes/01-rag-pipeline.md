@@ -1,10 +1,39 @@
 ---
-imported_hash: fa509a49d8f1fdfb
+imported_hash: 553f8dd56045e669
 title: 1 — The RAG pipeline
 summary: A support assistant for an invoicing product gets the question "can I get my money back?" The refund page exists, but the retriever returns an archived version with the old 14-day window, and the model repeats it with full confidence.
 order: 2
 kind: reading
 section: Notes
+wiki:
+- rag-architecture-selection
+origin: curated
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 19
+- https://arxiv.org/abs/2009.02252
+- https://arxiv.org/abs/1803.05355
+- https://arxiv.org/abs/2404.19543
+- https://arxiv.org/abs/2510.18234
+- https://arxiv.org/abs/2212.10496
+- https://arxiv.org/abs/2312.10997
+- https://arxiv.org/abs/2402.19473
+- https://arxiv.org/abs/2409.14924
+- https://pub.towardsai.net/9-rag-architectures-that-save-you-months-of-dev-work-0e219eb637cb
+- https://martinfowler.com/articles/reliable-llm-bayer.html
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md
+- https://arxiv.org/abs/2310.11511
+- https://arxiv.org/abs/2305.06983
+- https://arxiv.org/abs/1811.01241
+- https://doi.org/10.18653/v1/2023.acl-tutorials.6
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 6
+- Arsanjani & Bustos, *Agentic Architectural Patterns for Building Multi-Agent Systems* (Packt, 2026), ch. 9
+- Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4, ch. 9
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2, ch. 3
+- Rothman, *Context Engineering for Multi-Agent Systems* (Packt, 2025), ch. 3
+- Lakshmanan & Hapke, *Generative AI Design Patterns* (O'Reilly, 2025), ch. 3, ch. 4
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/01-rag-pipeline.md
 ---
 
@@ -251,6 +280,8 @@ chunks left: 0
 ```
 
 Two changes that sync can't absorb chunk by chunk. **An embedding-model change forces a full reindex**, because vectors from different model versions are not comparable; Lakshmanan and Hapke advise open-weights embedders partly so a vendor deprecation can't force one on you. And for content that has gone stale they give three remedies with different costs: filter at query time on metadata, prune the store (smaller index, faster retrieval, but the history is gone), or demote old chunks at rerank (*Generative AI Design Patterns*, ch. 3, Pattern 8). The chapter's example is a ChromaDB `where` prefilter on `created_at` dropping a 2024 duplicate; it measures none of the three.
+
+**Near-duplicates inflate an index before retrieval starts.** Mirrors, boilerplate and re-posted pages put the same passage in the index several times, and top-k then returns one fact k times. The classical fix is shingling: represent each document by its set of word k-grams ("k = 4 is a typical value"), measure the overlap of two sets with the Jaccard coefficient, and drop one document when the overlap passes a threshold "(say, 0.9)". Comparing every pair is too slow, so each set is reduced to a sketch of 200 values, its minimum hash under each of 200 random permutations, and only documents whose sketches largely agree are compared (*IIR*, ch. 19, pp. 437–441). The book repeats an estimate that "as many as 40% of the pages on the Web are duplicates of other pages" without naming a source or a date, and the text is from 2009, so read it as motivation and not as a measurement. Shingles catch copies and light edits. A paraphrase shares few 4-grams, and this chapter does not discuss it; that case needs embedding similarity.
 
 Scheduling, change detection, LangChain's indexing API and asynchronous deletes are in [07 § keeping a live index in sync](07b-security-changing-text-multimodal-and-live-indexes.md#keeping-a-live-index-in-sync).
 

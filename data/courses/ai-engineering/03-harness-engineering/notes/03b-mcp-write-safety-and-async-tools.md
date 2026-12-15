@@ -1,10 +1,18 @@
 ---
-imported_hash: 5d2b17f88612b740
+imported_hash: 043ffcbaa6863043
 title: 3b — MCP, Write Safety and Asynchronous Tools
 summary: 'Cost: latency per hop, plus a process to operate.'
 order: 5
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- Bojie Li, AI Agents in Depth (2026), ch. 4–5 — https://github.com/bojieli/ai-agent-book
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 4, 5
+- Kyle Stratis, AI Agents with MCP (O'Reilly, 2025), ch. 1–5 — ai-engineering/02-context-engineering/sources/ai-agents-with-mcp/
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly 2025), ch. 7
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/03b-mcp-write-safety-and-async-tools.md
 ---
 

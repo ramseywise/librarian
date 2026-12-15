@@ -1,10 +1,46 @@
 ---
-imported_hash: a8eaf8fd2a70a187
+imported_hash: 2b818d9b43745f4a
 title: Warehouse and store
 summary: A bill for a dashboard is a physics lesson in disguise.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://15721.courses.cs.cmu.edu/spring2024/papers/19-snowflake/p215-dageville-snowflake.pdf
+- https://www.amazon.science/publications/amazon-redshift-re-invented
+- https://docs.snowflake.com/en/user-guide/intro-key-concepts
+- https://docs.snowflake.com/en/user-guide/warehouses-overview
+- https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions
+- https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html
+- https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html
+- https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html
+- https://docs.aws.amazon.com/redshift/latest/dg/t_Reclaiming_storage_space202.html
+- https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html
+- https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-whatis.html
+- https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html
+- https://cloud.google.com/bigquery/docs/storage_overview
+- https://cloud.google.com/bigquery/pricing
+- https://cloud.google.com/bigquery/docs/partitioned-tables
+- https://cloud.google.com/bigquery-ml/docs/export-model-tutorial
+- https://docs.databricks.com/aws/en/compute/sql-warehouse/
+- https://clickhouse.com/docs/intro
+- https://clickhouse.com/docs/concepts/why-clickhouse-is-so-fast
+- https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree
+- https://clickhouse.com/docs/guides/developer/mutations
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/03-data-warehouse
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/05-batch
+- https://spark.apache.org/docs/latest/sql-programming-guide.html
+- https://duckdb.org/why_duckdb
+- https://duckdb.org/docs/
+- https://docs.pola.rs/
+- https://delta.io/
+- https://iceberg.apache.org/docs/latest/
+- Kimball and Ross, The Data Warehouse Toolkit, 2nd ed. (Wiley, 2002), ch. 5 (real-time partitions)
+- https://dataintensive.net/
+- https://mytherin.github.io/papers/2019-duckdbdemo.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/04-warehouse-lakehouse-streaming/notes/01-warehouse-and-store.md
 ---
 

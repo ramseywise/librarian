@@ -1,10 +1,25 @@
 ---
-imported_hash: 64019e39986f4260
+imported_hash: b3a56506eaeb9a60
 title: 6 — Modules, packaging and tooling
 summary: Commit uv.lock. It pins every transitive version, so CI and teammates get the same environment.
 order: 17
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-modules
+- python-packaging
+- uv
+- ruff
+- pytest
+- pyproject
+origin: curated
+sources:
+- Jake VanderPlas, A Whirlwind Tour of Python, ch. 13 — https://github.com/jakevdp/WhirlwindTourOfPython (CC0)
+- uv docs — https://docs.astral.sh/uv/
+- Ruff docs — https://docs.astral.sh/ruff/
+- pytest docs — https://docs.pytest.org/
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 2
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/06-modules-packaging-tooling.md
 ---
 

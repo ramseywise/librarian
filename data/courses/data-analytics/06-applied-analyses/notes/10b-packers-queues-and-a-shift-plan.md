@@ -1,10 +1,17 @@
 ---
-imported_hash: b5e7488e9f4906b6
+imported_hash: 0ea661e89cc9b798
 title: '10b — Packers: queues, Little''s law and a shift plan'
 summary: A queue that a textbook says will wait 3.9 minutes doesn't wait 3.9 minutes when the shift starts with nobody in it, and the busiest day, Monday, isn't the day with the longest wait.
 order: 13
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- 'Little, A Proof for the Queuing Formula: L = λW, Operations Research, 1961'
+- https://github.com/coin-or/pulp (pulp 4.2.0, run against this chapter's tables)
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/10b-packers-queues-and-a-shift-plan.md
 ---
 

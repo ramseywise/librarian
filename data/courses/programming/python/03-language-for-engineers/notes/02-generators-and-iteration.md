@@ -1,10 +1,21 @@
 ---
-imported_hash: 516ad3f8c0d42934
+imported_hash: 66f085d0b7000808
 title: 2 — Iterators, generators and comprehensions
 summary: 'def iter(self): # an iterator returns itself return self'
 order: 13
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-iterators
+- python-generators
+- python-comprehensions
+- python-itertools
+- python-lazy-evaluation
+origin: curated
+sources:
+- Jake VanderPlas, A Whirlwind Tour of Python — https://github.com/jakevdp/WhirlwindTourOfPython (CC0)
+- Python docs, itertools — https://docs.python.org/3/library/itertools.html
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/02-generators-and-iteration.md
 ---
 

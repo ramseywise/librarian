@@ -1,10 +1,28 @@
 ---
-imported_hash: 1ec2329b2c1e40d2
+imported_hash: 5b1567e6198de6f5
 title: 6 — When Not to Build a Graph
 summary: 'A graph drawn over work nobody understands yet fixes the first guess in place, and then charges for it: Anthropic reports multi-agent systems at about 15× a chat turn''s tokens, with more prompts to drift and more places for a wrong answer t…'
 order: 8
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
+- https://www.anthropic.com/engineering/multi-agent-research-system
+- https://www.anthropic.com/engineering/building-effective-agents
+- https://flowtivity.ai/blog/graph-engineering-2026-guide-openclaw-codex/
+- https://arxiv.org/abs/2512.08296
+- https://arxiv.org/abs/2604.02460
+- https://arxiv.org/abs/2603.22386
+- https://arxiv.org/abs/2407.20183
+- https://arxiv.org/abs/2512.04388
+- https://arxiv.org/abs/2602.17100
+- https://arxiv.org/abs/2409.15254
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 9
+- https://arxiv.org/abs/2606.00655
+- https://arxiv.org/abs/2606.21228
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/06-when-not-to-build-a-graph.md
 ---
 

@@ -1,10 +1,32 @@
 ---
-imported_hash: 462fb22fc2ccbf65
+imported_hash: 00d7202b040135e2
 title: 1b — Position encodings and context extension
 summary: 'Chapter 01 ended with embeddings: each token is a vector with no sense of order.'
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/1706.03762
+- https://arxiv.org/abs/2108.12409
+- https://arxiv.org/abs/2309.16609
+- https://arxiv.org/abs/2104.09864
+- https://arxiv.org/abs/1609.07843
+- https://arxiv.org/abs/1803.02155
+- https://doi.org/10.18653/v1/P19-1285
+- https://arxiv.org/abs/2106.03143
+- https://arxiv.org/abs/2305.19466
+- https://arxiv.org/abs/2309.00071
+- https://arxiv.org/abs/2308.10882
+- https://arxiv.org/abs/2311.12351
+- https://arxiv.org/abs/2402.03902
+- https://arxiv.org/abs/2607.16072
+- https://arxiv.org/abs/2608.10296
+- https://arxiv.org/abs/2211.05100
+- https://arxiv.org/abs/2308.12950
+- https://arxiv.org/abs/1805.04623
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/01b-position-encodings-and-context-extension.md
 ---
 
@@ -62,7 +84,7 @@ Copying, the easiest task on that list, is still not solved at frontier scale. I
 
 Their fix, 2D-RoPE, gives each token a (row, column) position, with a new row at each newline, so a source token and its copy share a column. They pretrained 1.4B Qwen3-architecture models on 28B DCLM tokens, fine-tuned them on copying with outputs of up to 1K tokens, and tested them on 8K-token strings. 2D-RoPE copied 61.8% exactly and RoPE 0.0% (92.0% against 0.0% at 4K), with similar commonsense averages (46.8 against 45.9). Their headline 87.3% on a second string type does not match their own appendix, which gives 1.8% for the same run. Three of the five frontier models also ran with thinking set low or off ([arXiv:2607.16072](https://arxiv.org/abs/2607.16072) (Wen et al., 2026-07, preprint)).
 
-Position and meaning also compete while a model learns. Cui et al. solved a single attention layer exactly in the limit of large embedding dimension. The layer has tied, [low-rank](02-attention-and-the-transformer-block.md#matrix-products-transpose-and-rank) query and key weights, and the target mixes a fixed positional attention pattern with a content-based one ([arXiv:2402.03902](https://arxiv.org/abs/2402.03902) (Cui et al., NeurIPS 2024)). Below a critical number of training samples per dimension, the best solution attends by position. Above it, the best solution attends by content, and the switch is sharp: a phase transition. Only after that switch does attention beat a plain linear layer that can mix tokens by position alone. The setting is a toy. Sentences are two Gaussian tokens, there is one head and no value matrix, and [gradient descent](../../../data-science/01-classical-ml/notes/02-supervised-learning.md#vectors-matrix-products-and-the-gradient) was started at one solution or the other. From a random start, Adam at larger dimensions reached the content-based solution less often than the positional one, and often found neither. The authors also train a small transformer on a counting task and find two solutions that both reach over 99.8% accuracy, one positional and one content-based.
+Position and meaning also compete while a model learns. Cui et al. solved a single attention layer exactly in the limit of large embedding dimension. The layer has tied, [low-rank](02-attention-and-the-transformer-block.md#matrix-products-transpose-and-rank) query and key weights, and the target mixes a fixed positional attention pattern with a content-based one ([arXiv:2402.03902](https://arxiv.org/abs/2402.03902) (Cui et al., NeurIPS 2024)). Below a critical number of training samples per dimension, the best solution attends by position. Above it, the best solution attends by content, and the switch is sharp: a phase transition. Only after that switch does attention beat a plain linear layer that can mix tokens by position alone. The setting is a toy. Sentences are two Gaussian tokens, there is one head and no value matrix, and [gradient descent](../../../data-science/01-classical-ml/notes/02b-linear-models.md#vectors-matrix-products-and-the-gradient) was started at one solution or the other. From a random start, Adam at larger dimensions reached the content-based solution less often than the positional one, and often found neither. The authors also train a small transformer on a counting task and find two solutions that both reach over 99.8% accuracy, one positional and one content-based.
 
 Position interpolation, the simplest of these fixes, is one line of arithmetic: divide every position by the extension factor, so a longer input maps back into the range the model trained on.
 

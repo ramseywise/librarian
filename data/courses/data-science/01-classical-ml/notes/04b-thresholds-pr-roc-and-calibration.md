@@ -1,10 +1,23 @@
 ---
-imported_hash: fe53973e2e4186c0
+imported_hash: 13da582cfa9dd3c0
 title: Thresholds, precision–recall, ROC and calibration
 summary: Blocks run top to bottom from the same notes/ folder as 04, whose split, metric and confusion-matrix sections this note assumes.
-order: 6
+order: 7
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://github.com/amueller/introduction_to_ml_with_python
+- ../practice/intro-to-ml-in-python/05-model-evaluation-and-improvement.ipynb
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 4
+- https://doi.org/10.1145/1143844.1143874
+- https://arxiv.org/abs/1706.04599
+- https://arxiv.org/abs/2106.07998
+- https://doi.org/10.1145/1102351.1102430
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/04b-thresholds-pr-roc-and-calibration.md
 ---
 
@@ -224,6 +237,9 @@ These are 2021 image classifiers, so don't carry the ranking to other domains or
 | ROC or PR on imbalance? | PR: it ignores the large pool of true negatives |
 | How do you pick a threshold? | From the cost of each error, on validation data, then report on test once |
 | What is calibration, and how do you fix it? | Whether scores match frequencies. Reliability diagram; Platt, isotonic, or temperature scaling |
+| What is the precision-recall trade-off? | Moving the decision threshold trades precision for recall without retraining the model. |
+| What are the ROC curve and AUC? | ROC plots TPR against FPR over all thresholds. AUC is the probability that a random positive outscores a random negative: 0.5 is chance, 1.0 is perfect ranking. |
+| What is the PR curve, and what summarises it? | Precision against recall over all thresholds, where closer to the top right is better. Average precision summarises it, and ignores the large pool of true negatives. |
 
 ## Next
 

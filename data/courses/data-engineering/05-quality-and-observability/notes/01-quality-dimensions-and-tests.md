@@ -1,10 +1,20 @@
 ---
-imported_hash: eae315569aee1d52
+imported_hash: a541fcea4e9ea02b
 title: Quality dimensions and tests
 summary: Suppose the monthly revenue report comes out 18% too high while every job in the pipeline finished green.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.vldb.org/pvldb/vol11/p1781-schelter.pdf
+- https://mlsys.org/Conferences/2019/doc/2019/167.pdf
+- https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+- https://docs.getdbt.com/docs/build/data-tests
+- https://docs.greatexpectations.io/docs/core/define_expectations/create_an_expectation
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/01-quality-dimensions-and-tests.md
 ---
 
@@ -158,7 +168,7 @@ Read across. 14 February is a normal day, and 0.3% null fares is normal for it. 
 
 ## A test is a query that returns bad rows
 
-Each dimension above becomes a test in one form: **a query that should return nothing**. If it returns rows, those rows are the evidence. This form is worth more than a true or false, because the failure comes with its own debugging data, and it is how dbt defines its tests: a data test is a `SELECT` that looks for failing records, and it passes when it returns none ([dbt, Add data tests to your DAG](https://docs.getdbt.com/docs/build/data-tests)). Deequ makes the matching design choice from the scale side: constraints are compiled into aggregation queries run on a dataflow engine, so the check costs a scan and no more (Schelter et al.). An analyst runs the same checks by hand: see [impossible values and assertions](../../../data-analytics/01-python-for-data-analysis/notes/02-loading-and-cleaning.md#impossible-values-and-assertions) and [look for what is impossible](../../../data-analytics/02-probability-and-statistics/notes/01-descriptive-statistics-and-eda.md#look-for-what-is-impossible) in data analytics.
+Each dimension above becomes a test in one form: **a query that should return nothing**. If it returns rows, those rows are the evidence. This form is worth more than a true or false, because the failure comes with its own debugging data, and it is how dbt defines its tests: a data test is a `SELECT` that looks for failing records, and it passes when it returns none ([dbt, Add data tests to your DAG](https://docs.getdbt.com/docs/build/data-tests)). Deequ makes the matching design choice from the scale side: constraints are compiled into aggregation queries run on a dataflow engine, so the check costs a scan and no more (Schelter et al.). An analyst runs the same checks by hand: see [impossible values and assertions](../../../data-analytics/01-python-for-data-analysis/notes/05-cleaning.md#impossible-values-and-assertions) and [look for what is impossible](../../../data-analytics/02-probability-and-statistics/notes/01-descriptive-statistics-and-eda.md#look-for-what-is-impossible) in data analytics.
 
 Now score five tests against what we know happened:
 

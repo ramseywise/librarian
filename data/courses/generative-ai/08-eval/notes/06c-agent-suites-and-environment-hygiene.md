@@ -1,10 +1,37 @@
 ---
-imported_hash: 2a5c4ec888553c5c
+imported_hash: c4796436a53edfcc
 title: '6c — Evaluating Agents: Suites and Environment Hygiene'
 summary: 'Notes 06 and 06b graded runs: end state, path, components, repeated trials and cost.'
 order: 11
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2508.09124
+- https://arxiv.org/abs/2602.16313
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://docs.langchain.com/langsmith/trajectory-evals
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2609.12191
+- https://arxiv.org/abs/2606.24530
+- https://arxiv.org/abs/2501.11067
+- https://arxiv.org/abs/2505.14963
+- https://arxiv.org/abs/2605.26302
+- https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf
+- https://www.deeplearning.ai/short-courses/evaluating-ai-agents/
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 9
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- 13-case-study-support-agent.md
+- ../practice/conversation_scoring_lab.py
+- https://arxiv.org/abs/2608.03451
+- https://arxiv.org/abs/2607.28956
+- https://arxiv.org/abs/2608.30730
+- https://arxiv.org/abs/2609.23939
+- https://arxiv.org/abs/2610.08902
+- https://arxiv.org/abs/1909.05398
+- https://arxiv.org/abs/2309.10691
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/06c-agent-suites-and-environment-hygiene.md
 ---
 

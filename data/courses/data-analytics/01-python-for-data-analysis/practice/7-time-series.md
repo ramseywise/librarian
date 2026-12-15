@@ -1,8 +1,8 @@
 ---
-imported_hash: 1009bbfa055306de
+imported_hash: eb1d4b4c302b612c
 title: 7    | Time Series
 summary: ''
-order: 15
+order: 17
 kind: notebook
 section: Practice
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/practice/7_Time_Series.ipynb

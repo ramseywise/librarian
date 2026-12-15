@@ -1,6 +1,6 @@
 """Course sources (`COURSE_SOURCES_DIR`): the PDF library lessons link to with `sources/...`.
 
-The sources repo is third-party material and never lives in this one. Lessons keep their
+The library is third-party material and never lives in this repo (unset: no library). Lessons keep their
 relative links (`sources/x.pdf`, `../sources/x.pdf`, ...), which are dead in librarian. At
 render time `source_links` maps each such link to a course-relative path, only when the file
 exists in the sources dir, and the API serves it at `/api/courses/sources/<path>`. The route is
@@ -33,7 +33,7 @@ _SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:", re.I)
 
 def sources_root() -> Path | None:
     """The resolved sources dir; None when serving is off or the dir is missing."""
-    if not SERVE_SOURCES:
+    if not SERVE_SOURCES or SOURCES_DIR is None:
         return None
     try:
         root = SOURCES_DIR.resolve()

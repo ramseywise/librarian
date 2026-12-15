@@ -1,10 +1,34 @@
 ---
-imported_hash: e5dd0371c4e41898
+imported_hash: 8a53bbaeda3b2360
 title: 10 — An AI system reference architecture
 summary: This chapter is a map. Inference, retrieval, harnesses and observability each have their own notes in this course, and they go much deeper than a backend chapter should.
 order: 11
 kind: reading
 section: Notes
+wiki:
+- ai-gateway
+- llm-reference-architecture
+- token-budget
+- budget-reservation
+- provider-fallback
+- llm-streaming
+- server-sent-events
+- last-event-id
+- llm-request-routing
+- time-to-first-token
+- llm-capacity-estimate
+- agent-checkpointing
+- semantic-cache-risk
+- tool-policy-gate
+origin: synthesis
+sources:
+- WHATWG, HTML Living Standard, Server-sent events — https://html.spec.whatwg.org/multipage/server-sent-events.html
+- OpenTelemetry, Semantic conventions for generative AI metrics, v1.38.0 — https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.38.0/docs/gen-ai/gen-ai-metrics.md
+- RFC 6585, Additional HTTP Status Codes — https://www.rfc-editor.org/rfc/rfc6585
+- Google SRE Book, Handling Overload — https://sre.google/sre-book/handling-overload/
+- Dean and Barroso, The Tail at Scale, CACM 2013 — https://www.barroso.org/publications/TheTailAtScale.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/10-ai-system-reference-architecture.md
 ---
 

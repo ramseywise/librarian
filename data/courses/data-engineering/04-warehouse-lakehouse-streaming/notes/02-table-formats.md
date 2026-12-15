@@ -1,10 +1,22 @@
 ---
-imported_hash: 0a16a8041f59ec82
+imported_hash: 1cc0be8dba28b036
 title: 'Table formats: a log over Parquet'
 summary: A nightly job rewrites June's taxi data in the lake.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf
+- https://iceberg.apache.org/spec/
+- https://iceberg.apache.org/docs/latest/partitioning/
+- https://hudi.apache.org/docs/table_types
+- https://delta-io.github.io/delta-rs/
+- https://py.iceberg.apache.org/
+- https://dataintensive.net/
+- https://docs.delta.io/latest/concurrency-control.html
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/04-warehouse-lakehouse-streaming/notes/02-table-formats.md
 ---
 

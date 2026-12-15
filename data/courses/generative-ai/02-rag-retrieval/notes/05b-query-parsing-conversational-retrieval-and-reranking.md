@@ -1,10 +1,32 @@
 ---
-imported_hash: 3e762094c9c2869d
+imported_hash: 0a73d7fb233c88ac
 title: 5b — Query parsing, conversational retrieval and reranking
 summary: A Tallybook customer asks "how long will it take?" two turns into a chat.
 order: 10
 kind: reading
 section: Notes
+wiki:
+- rag-reranking
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 3, 9, 15, 7, 21
+- https://arxiv.org/abs/2303.07678
+- https://arxiv.org/abs/2407.02485
+- https://arxiv.org/abs/2306.17563
+- https://arxiv.org/abs/1910.14424
+- https://arxiv.org/abs/2212.10496
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 3 part 2, ungraded lab "Chunking" + Assignment 3 "Building RAG systems with a Vector Database")
+- https://arxiv.org/abs/2407.01219
+- https://aclanthology.org/2024.naacl-industry.23/
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2, ch. 3
+- Phoenix & Taylor, *Prompt Engineering for Generative AI* (O'Reilly, 2024), ch. 5
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- https://arxiv.org/abs/2310.04408
+- https://arxiv.org/abs/2610.32318
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/05b-query-parsing-conversational-retrieval-and-reranking.md
 ---
 
@@ -47,9 +69,13 @@ HyDE changes what is being matched: normally prompt-to-document, with HyDE docum
 
 GLiNER example: *"I read The Great Gatsby by F. Scott Fitzgerald last summer while visiting New York…"* → BOOK, PERSON, DATE, LOCATION. The DATE and LOCATION can become metadata filters.
 
+Spelling correction is the oldest query-parsing step, and its classical design has two stages. A k-gram index shortlists terms that share enough character k-grams with the query term, scored by the Jaccard coefficient: *bord* against *boardroom* share 2 bigrams, which gives 2/(8 + 3 − 2). Edit distance, computed by dynamic programming in O(|s1| × |s2|), then ranks the shortlist. Correcting each term alone misses errors that are real words, as in "flew form Heathrow", which needs the other query terms as context (*IIR*, ch. 3, pp. 58–62).
+
 The HyDE paper itself averages the embeddings of several sampled answers, optionally with the query's own ([arXiv:2212.10496](https://arxiv.org/abs/2212.10496), Gao et al., ACL 2023). Averaging also means one odd generation doesn't steer the search. Raieli and Iuculano's example uses five (*Building AI Agents*, ch. 6).
 
 Query2doc sends the generated passage to BM25 instead of an embedder, and keeps the query by repeating it five times in front of the passage. With text-davinci-003 (4 MS MARCO examples, temperature 1, 128 tokens), Pyserini BM25 rose from nDCG@10 51.2 to 66.2 on TREC DL19 and from 47.7 to 62.9 on DL20, and MS MARCO dev MRR@10 from 18.4 to 21.4. BM25 with RM3 feedback fell below plain BM25 on dev MRR@10 (15.8 against 18.4). The passage alone scored below the query alone (48.7 against 51.2 on DL19), so the query stays. The gain shrinks as the retriever gets stronger (distilled SimLM dev MRR@10 41.1 to 41.5) and goes negative on some BEIR sets (SciFact 62.4 to 59.5 for SimLM). A 1.3B expander reached only 52.0 on DL19 against 66.2 for the 175B. Search time rose from 16 ms to 177 ms, plus over 2,000 ms for the model call. Baselines are the authors' reproductions, and the three-run mean on DL19 was 64.8 ±1.14, under the 66.2 headline ([arXiv:2303.07678](https://arxiv.org/abs/2303.07678), Wang et al., EMNLP 2023).
+
+Expansion with generated text has a pre-LLM ancestor in relevance feedback. Rocchio's algorithm moves the query vector toward judged-relevant documents and away from non-relevant ones: "Reasonable values might be α = 1, β = 0.75, and γ = 0.15." (*IIR*, ch. 9, p. 183). Pseudo-relevance feedback drops the user and assumes the top results are relevant. In the Cornell SMART system at TREC 4 it raised precision at 50 from 64.2% to 72.7% under one term weighting and from 74.2% to 87.0% under another (*IIR*, ch. 9, Fig. 9.5, p. 187). The risk is "query drift": if the first results are off-topic, the query moves toward them. HyDE and Query2doc carry the same risk; that link is this note's. Two cautions on evaluation. Scoring the revised query on the full collection shows "gains on the order of 50% in mean average precision", but "it is cheating", because the judged documents now rank first; score it on the residual collection instead (p. 186). And thesaurus-style expansion "generally increases recall" but "may also significantly decrease precision" when a term is ambiguous (pp. 191, 193).
 
 ![Query2doc: a few-shot prompt asks the model to write a passage for the query, and the model's passage is appended to the query for retrieval](../assets/sources/images/wang-query2doc-fig1.png)
 *Image Source: Wang et al., [Query2doc: Query Expansion with Large Language Models](https://arxiv.org/abs/2303.07678) (2023), Fig. 1*
@@ -230,6 +256,8 @@ Retrieval is fast and imprecise; reranking is slow and precise. Run them in sequ
 
 The context budget stays the same; the 5–10 documents in it get more relevant. A banking-QA study at JPMorgan shows why recall alone is the wrong target. With the gold passage present, answer quality fell as the list grew (top-3 > top-5 > top-20), and less so when the gold passage sat near the top. Placing the gold passage first beat placing it last. The authors conclude that retrieval can't be optimised for recall alone, so "investing in a re-ranking system ... is still necessary" ([Zhao et al., NAACL 2024 Industry](https://aclanthology.org/2024.naacl-industry.23/), 2024-06). Most of their numbers are in figures only, and they assume each answer lives in one passage. The course's toy case: "What is the capital of Canada?" retrieves "Toronto is in Canada" and "Canada is the maple syrup capital of the world" alongside "Ottawa is the capital of Canada". A bi-encoder scores them close together; the cross-encoder puts Ottawa first.
 
+Learned ranking predates the cross-encoder. A ranking SVM trains on pairs: for two documents judged for the same query it takes the difference of their feature vectors, $\Phi(d_i, d_j, q) = \psi(d_i, q) - \psi(d_j, q)$, and learns a linear classifier for which of the two should rank higher (*IIR*, ch. 15, p. 345; the chapter gives no accuracy numbers for it). Query-independent quality enters as a static score: a document's net score combines $g(d)$ with the query-dependent cosine score (*IIR*, ch. 7, p. 139). PageRank is the best-known $g(d)$. It is a random walk that teleports with probability α, where "Typically, α might be 0.1." (*IIR*, ch. 21, p. 465), and the book calls link analysis "one of many factors" in a composite score (p. 461). It reports no ranking-quality evaluation of PageRank, and a private document collection usually has no link graph to run it on.
+
 Both can be checked with small real models. The block below scores the three sentences each way, then adds the cross-encoder to the Tallybook retriever and scores the 20 labelled questions. The first run downloads about 150 MB:
 
 ```python
@@ -284,6 +312,8 @@ Raieli and Iuculano's fuller list (*Building AI Agents*, ch. 5–6):
 | Multi-vector (late interaction) | jina-colbert, ColBERTv2 | Cheapest; doc vectors precomputed |
 | LLM pointwise, pairwise or listwise | Prompt an LLM to score one doc, compare two, or order a list | Best quality, highest cost |
 | Fine-tuned seq2seq | RankT5 | Between the two |
+
+**The fine-tuning objective matters more than the backbone size.** Rerankers are usually fine-tuned one of two ways: a ranking (pairwise or listwise) loss, or a decision objective that just classifies each passage as relevant or not. Across backbones from 0.6B to 9B parameters, reranker-objective fine-tuning beat decision-objective fine-tuning by 5 to 29 nDCG@10 points; the gap closed only at 27B, where the two tied. The one place decision fine-tuning won was calibration, and even that held only under the paper's original question phrasing — under the looser phrasing of its own S1Rank benchmark, decision fine-tuning's calibration edge disappeared too. "Decision fine-tuning" here names the released method the paper tested, not the unpublished RLCD technique it argues against ([arXiv:2610.32318](https://arxiv.org/abs/2610.32318), Dinzinger et al., 2026-10, preprint).
 
 The cross-encoder row has an origin worth knowing, because it set the shape of the pipeline. Nogueira et al. put BERT into a three-stage cascade: BM25 retrieves 1,000 candidates, monoBERT scores each (query, passage) pair pointwise as a relevance classifier, and duoBERT then compares passages in pairs, scoring p(i beats j) for the top 50 and aggregating by sum or by counting wins above 0.5. On MS MARCO passage dev (6,980 queries, 100k fine-tuning steps at batch 128), BM25 plus monoBERT lifted dev MRR@10 from 18.7 to 37.2 (19.0 to 36.5 on the held-out eval set, the paper's 17.5-point gain); on TREC CAR (2,254 test queries, automatic annotations) MAP went from 15.3 to 34.8. duoBERT added little: 0.5 MRR@10 on the held-out MS MARCO eval set (36.5 to 37.0) and 2.1 MAP on CAR (36.9), and it costs k1(k1-1) pair inferences, 2,450 extra per query at k1=50. The cost curves are the useful part. More than half of monoBERT's gain came from about a fifth of the candidates, and a duoBERT depth of 20 gave near-maximum quality for about 40% more inferences than monoBERT alone, where 50 more than doubled them. The authors also argue the first stage should be tuned for recall, since later stages can discard non-relevant passages and can find relevant ones with few matching terms. Limits: single runs without significance tests, BERT size and BM25 parameters not stated, latency counted as inferences per query rather than milliseconds, and a 512-token cap that leaves long documents untested ([arXiv:1910.14424](https://arxiv.org/abs/1910.14424), Nogueira et al., 2019-10, preprint).
 
@@ -381,6 +411,7 @@ The house version of the reranking stage, with production numbers, is note [08 �
 | Bi-encoder vs cross-encoder vs ColBERT? | Bi-encoder: one vector per text, precomputable and fast. Cross-encoder: scores each pair jointly, best and slowest, so reranking only. ColBERT: per-token vectors with MaxSim, near cross-encoder quality and heavy storage. |
 | Why rerank if recall is fine? | Zhao et al. found answer quality falls as the list grows even when the gold passage is present, and gold first beats gold last. Fewer and better chunks also cut cost. |
 | What is the standard reranking recipe? | Over-retrieve 20–50 with hybrid search, rerank the pairs, return the best 3–10. |
+| Can search be framed as a classification problem? | Yes, pointwise: a classifier scores each (query, passage) pair for relevance and you sort by score, as monoBERT does after BM25 retrieval. duoBERT then compares passages in pairs. |
 
 ---
 

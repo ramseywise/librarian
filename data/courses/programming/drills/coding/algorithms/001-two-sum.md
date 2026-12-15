@@ -1,5 +1,5 @@
 ---
-imported_hash: a0a0f1f86f936878
+imported_hash: a16c14831b0d2331
 title: LC 1 — Two Sum
 summary: Given an integer array nums and an integer target, return the indices of the two numbers that add up to target.
 order: 3
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - arrays-hashing
+url: https://leetcode.com/problems/two-sum/
 source: learn-ai-engineering/programming/drills/coding/algorithms/001-two-sum.md
 ---
 

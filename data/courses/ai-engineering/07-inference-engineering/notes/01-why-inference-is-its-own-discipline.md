@@ -1,10 +1,23 @@
 ---
-imported_hash: e34cef790452bf61
+imported_hash: 59d1733fbf8e95ed
 title: 1 — Why Inference Is Its Own Discipline
 summary: A team that budgets from its training run and watches one GPU-utilization chart can read 95% on a fleet that is badly underused, buy more compute when decode is short of memory bandwidth, and report a mean TTFT that describes no real reques…
 order: 2
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 9
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 1
+- Arsanjani & Bustos, Agentic Architectural Patterns (Packt, 2026), ch. 2
+- https://arxiv.org/abs/2401.09670
+- https://arxiv.org/abs/2204.02311
+- https://arxiv.org/abs/2211.05102
+- https://arxiv.org/abs/1606.07947
+- https://arxiv.org/abs/2601.22001
+- https://arxiv.org/abs/2511.07885
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/01-why-inference-is-its-own-discipline.md
 ---
 

@@ -1,10 +1,39 @@
 ---
-imported_hash: 99a061b1b7f0974b
+imported_hash: 581eee6f59c9ff80
 title: 5 — Topology Patterns
 summary: Teams pick a topology by reputation. They reach for a supervisor or a debate and find out in production that a substring match routed a tool result back into the loop, or that a self-review ratified a hallucination.
 order: 6
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
+- https://docs.langchain.com/langgraph
+- https://www.aibuilderclub.com/blog/graph-engineering-with-claude-code
+- https://code.claude.com/docs/en/sub-agents
+- https://flowtivity.ai/blog/graph-engineering-2026-guide-openclaw-codex/
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter10.md
+- https://arxiv.org/abs/2604.02460
+- https://arxiv.org/abs/2512.08296
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 8
+- https://arxiv.org/abs/2503.13657
+- https://arxiv.org/abs/2406.01297
+- https://arxiv.org/abs/2410.02089
+- https://arxiv.org/abs/2206.05802
+- https://arxiv.org/abs/2406.04692
+- https://arxiv.org/abs/2502.00674
+- https://arxiv.org/abs/2608.16801
+- https://arxiv.org/abs/2605.03310
+- https://arxiv.org/abs/2607.09197
+- https://arxiv.org/abs/2606.04223
+- https://arxiv.org/abs/2603.26993
+- https://arxiv.org/abs/2512.20184
+- https://arxiv.org/abs/2502.14815
+- https://arxiv.org/abs/2207.01780
+- https://arxiv.org/abs/2307.12856
+- https://arxiv.org/abs/2611.08615
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/05-topology-patterns.md
 ---
 
@@ -188,6 +217,8 @@ Li's test (*AI Agents in Depth*, ch. 10, Table 10-1) is one question: **does the
 The data-processing argument assumes the single agent uses its context perfectly, and Tran & Kiela flag that as its boundary. When they degraded the context (Qwen3-30B on MuSiQue 4-hop at a 1,000-token thinking budget, with 70% of the context tokens masked or swapped for random tokens), a sequential multi-agent pipeline beat the single agent; at 30% the single agent still led. Splitting can pay when one context is too long or too noisy to use well, which is a context problem, not new information.
 
 Ao, Gao & Simchi-Levi ([arXiv:2603.26993](https://arxiv.org/abs/2603.26993), MIT, 2026-03, preprint) prove the argument for any acyclic graph of agents. If no node receives a signal from outside, **the network can do no better than one Bayes-optimal decision maker who sees the same evidence**, whatever the roles, messages or rounds. What a pipeline loses is exactly how far each hand-off distorts the posterior. Transcript length, role count and round count are the wrong proxies, and an extra stage costs nothing if it passes the posterior on intact. A verifier can only help if its signal is not redundant given what it reads, so self-critique that rereads the draft cannot raise the ceiling, while executable tests can. Their MMLU experiments are deliberately worst-case, because the relay stages never see the question. On 200 questions, gpt-4.1-mini fell **from 90.7% alone to 41.2% with two agents and 22.5% with five**, below chance. On a 50-question subset, relaying a probability vector instead of prose held a 3-stage chain at 75.2% vs. 58.1%. A redundant second Wikipedia specialist added nothing, while a tool over a knowledge base the model had never seen took accuracy from 24.3% to 82.7%. The theorem stops at private signals. Once agents hold different evidence, the problem becomes a team-decision problem, where the reduction fails. Two OpenAI models were tested, and some figures in the paper disagree with its tables, so use it for the shape of the argument and not for the percentages.
+
+Splitting the search itself is a different case from debate or review, and it doesn't need a hand-built harness to pay off. Jha, Faria, Li et al. ([arXiv:2611.08615](https://arxiv.org/abs/2611.08615), 2026-11, preprint), *s3*, train a team of identical agents with no leader, roles or turn order on a single shared-reward GRPO signal, letting coordination emerge rather than prescribing it. On a decentralized maze-exploration task, **cutting messaging while keeping the shared reward dropped four-agent success by 19 points**, and the surviving communicators reached roughly half the room overlap of the no-communication control, i.e., they split the search space instead of re-covering it. The gain is significant after correction only at six agents (7.3 points; the four-agent gain of 9.4 points survives only before correction), and it fades to about zero by eight to sixteen agents as independent best-of-N approaches perfect success on this task. The result complicates the data-processing argument above: it isn't that communication adds new information mid-episode, but that a *learned* topology divides a fixed search budget more efficiently than a static one, something a hand-designed orchestrator has to be told to do and a frozen-weight swarm can't learn on its own.
 
 Kim et al. add a second test, from 260 controlled configurations: past about 45% single-agent performance, adding agents had negative returns. The setup and numbers are in [06](06-when-not-to-build-a-graph.md#what-fan-out-costs).
 

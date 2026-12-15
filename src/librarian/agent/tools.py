@@ -32,7 +32,11 @@ from pydantic import BaseModel, Field, ValidationError
 
 from librarian import retrieval
 from librarian.config import get_settings
+from librarian.courses import curriculum
 from librarian.retrieval import corpus
+from librarian.tools.codemap import client as codemap
+from librarian.wiki.common import parse_frontmatter
+from librarian.wiki.parser import parse_wiki
 
 CHAT: Final = "chat"
 MCP: Final = "mcp"
@@ -63,6 +67,9 @@ class Tool:
     fn: Callable[[Any, ToolContext], str]
     surfaces: frozenset[str]
     read_only: bool = True
+    # In `librarian mcp` remote mode a tool is answered by the deployed API (`/api/tools`). The
+    # codemap tools are not: they query the Codemap API the client's own CODEMAP_API_URL names.
+    remote_proxy: bool = True
     # The parameter the telemetry line records for a call (logs/agent.jsonl `tool_calls`).
     log_arg: str = ""
 
@@ -173,6 +180,24 @@ def chat_read_page(page_id: str) -> str:
     return retrieval.read_page(page_id)
 
 
+def mcp_read_page(path_or_title: str) -> str:
+    """read_page, plus where the course teaches a wiki page: the lowest tier among the notes
+    linking it and their modules, from the curriculum snapshot (no catalog build)."""
+    text = retrieval.read_page(path_or_title)
+    lines = text.splitlines()
+    title = parse_frontmatter(text).get("title") or (
+        lines[0].removeprefix("# ") if lines and lines[0].startswith("# ") else None
+    )
+    if not title:  # a lesson, a miss or an ambiguous match
+        return text
+    page_id = next((n["id"] for n in parse_wiki()["nodes"] if n["data"]["title"] == title), None)
+    place = curriculum.placement(page_id) if page_id else None
+    if place is None:
+        return text
+    tier = place.get("tier", "not yet tiered")
+    return f"{text.rstrip()}\n\nCurriculum: introduced at {tier}; modules: {', '.join(place['modules'])}\n"
+
+
 def chat_domain_briefing(domain: str) -> str:
     """Outline of a domain or course module: titles and summaries, not page bodies.
 
@@ -251,6 +276,45 @@ class _McpListPages(BaseModel):
     )
 
 
+_REPO_SCOPE = "Optional repo slug to scope the search (see list_repos)"
+
+
+class _CodemapFindSymbol(BaseModel):
+    name: str = Field(description="Symbol name or substring to search for")
+    repo: str = Field(default="", description=_REPO_SCOPE)
+    limit: int = Field(default=20, description="Max results (default 20)")
+
+
+class _CodemapFileSymbols(BaseModel):
+    repo: str = Field(description="Repo slug (see list_repos)")
+    rel_path: str = Field(description="File path relative to the repo root, e.g. 'etl/manifest.py'")
+
+
+class _CodemapReferences(BaseModel):
+    symbol_or_path: str = Field(description="A symbol name or a repo-relative file path")
+    repo: str = Field(default="", description="Optional repo slug to scope the search")
+
+
+class _CodemapRepoMap(BaseModel):
+    repo: str = Field(description="Repo slug (see list_repos)")
+    limit: int = Field(default=50, description="Max files to include (default 50)")
+
+
+class _CodemapCallers(BaseModel):
+    symbol_name: str = Field(description="The called function/method name to look up")
+    repo: str = Field(default="", description="Optional repo slug to scope the search")
+
+
+class _CodemapSemantic(BaseModel):
+    query: str = Field(description="Natural-language or conceptual description of what to find")
+    repo: str = Field(default="", description="Optional repo slug to scope the search")
+    limit: int = Field(default=10, description="Max results (default 10)")
+
+
+class _CodemapNoArgs(BaseModel):
+    pass
+
+
 # --- MCP tool descriptions, as the old @mcp.tool docstrings sent them (summary only; the
 # argument text lives in the models above, where FastMCP used to lift it from "Args:"). ---
 
@@ -265,7 +329,8 @@ _MCP_SEARCH_DOC = inspect.cleandoc("""
 
 _MCP_READ_DOC = inspect.cleandoc("""
     Read a specific wiki page or course lesson by file path or title.
-    Append `#<heading>` to read one section only.
+    Append `#<heading>` to read one section only. A wiki page the course links ends with a
+    `Curriculum:` line: the lowest tier among the linking notes, and their modules.
     """)
 
 _MCP_LIST_DOMAIN_DOC = inspect.cleandoc("""
@@ -284,6 +349,33 @@ _MCP_BRIEFING_DOC = inspect.cleandoc("""
     Use this before starting work in a domain to load all accumulated patterns,
     decisions, and tradeoffs into context.
     """)
+
+_CM_FIND_SYMBOL_DOC = "Find function/class/method symbols by name across indexed repos."
+_CM_FILE_SYMBOLS_DOC = "List all symbols (functions/classes/methods) defined in one file."
+_CM_REFERENCES_DOC = "Find files that import a given file, or files defining a given symbol name."
+_CM_REPO_MAP_DOC = inspect.cleandoc("""
+    Return a ranked structural overview of a repo — most-referenced files first.
+
+    Mirrors Aider's repo-map: a compact, high-signal orientation view for an
+    agent starting work in an unfamiliar codebase, ranked by inbound import weight.
+    """)
+_CM_CALLERS_DOC = inspect.cleandoc("""
+    Find symbols that call a given symbol name, ranked by weight.
+
+    Complements find_references (file-level, import-based) with
+    function-level "who calls this" answers. Ambiguous callee names
+    (e.g. multiple classes defining the same method name) fan out to
+    multiple results rather than being silently dropped.
+    """)
+_CM_SEMANTIC_DOC = inspect.cleandoc("""
+    Fuzzy/conceptual symbol search using embeddings — a fallback for
+    when find_symbol's exact/substring name match misses relevant results.
+
+    Only available if the Codemap Query API was started in an environment
+    with sentence-transformers installed (uv sync --extra api --extra codemap).
+    Falls back to a clear message if unavailable — use find_symbol instead.
+    """)
+_CM_LIST_REPOS_DOC = "List all repos currently indexed by codemap, with last-indexed timestamp."
 
 _ONLY_CHAT = frozenset({CHAT})
 _ONLY_MCP = frozenset({MCP})
@@ -348,7 +440,7 @@ TOOLS: Final[tuple[Tool, ...]] = (
         name="read_page",
         description=_MCP_READ_DOC,
         params=_McpRead,
-        fn=lambda p, _ctx: retrieval.read_page(p.path_or_title),
+        fn=lambda p, _ctx: mcp_read_page(p.path_or_title),
         surfaces=_ONLY_MCP,
         log_arg="path_or_title",
     ),
@@ -375,6 +467,78 @@ TOOLS: Final[tuple[Tool, ...]] = (
         fn=lambda p, _ctx: retrieval.domain_briefing(p.domain),
         surfaces=_ONLY_MCP,
         log_arg="domain",
+    ),
+    # Codemap tools: MCP and /api/tools only, never the chat agent. They answer about code in
+    # the repos the owner indexed, which the study assistant has no business reading, and the
+    # chat system prompt and evals assume the four wiki tools. Each is a GET, hence read-only.
+    Tool(
+        name="find_symbol",
+        description=_CM_FIND_SYMBOL_DOC,
+        params=_CodemapFindSymbol,
+        fn=lambda p, _ctx: codemap.find_symbol(p.name, p.repo, p.limit),
+        surfaces=_ONLY_MCP,
+        read_only=True,
+        remote_proxy=False,
+        log_arg="name",
+    ),
+    Tool(
+        name="get_file_symbols",
+        description=_CM_FILE_SYMBOLS_DOC,
+        params=_CodemapFileSymbols,
+        fn=lambda p, _ctx: codemap.get_file_symbols(p.repo, p.rel_path),
+        surfaces=_ONLY_MCP,
+        read_only=True,
+        remote_proxy=False,
+        log_arg="rel_path",
+    ),
+    Tool(
+        name="find_references",
+        description=_CM_REFERENCES_DOC,
+        params=_CodemapReferences,
+        fn=lambda p, _ctx: codemap.find_references(p.symbol_or_path, p.repo),
+        surfaces=_ONLY_MCP,
+        read_only=True,
+        remote_proxy=False,
+        log_arg="symbol_or_path",
+    ),
+    Tool(
+        name="repo_map",
+        description=_CM_REPO_MAP_DOC,
+        params=_CodemapRepoMap,
+        fn=lambda p, _ctx: codemap.repo_map(p.repo, p.limit),
+        surfaces=_ONLY_MCP,
+        read_only=True,
+        remote_proxy=False,
+        log_arg="repo",
+    ),
+    Tool(
+        name="find_callers",
+        description=_CM_CALLERS_DOC,
+        params=_CodemapCallers,
+        fn=lambda p, _ctx: codemap.find_callers(p.symbol_name, p.repo),
+        surfaces=_ONLY_MCP,
+        read_only=True,
+        remote_proxy=False,
+        log_arg="symbol_name",
+    ),
+    Tool(
+        name="semantic_find_symbol",
+        description=_CM_SEMANTIC_DOC,
+        params=_CodemapSemantic,
+        fn=lambda p, _ctx: codemap.semantic_find_symbol(p.query, p.repo, p.limit),
+        surfaces=_ONLY_MCP,
+        read_only=True,
+        remote_proxy=False,
+        log_arg="query",
+    ),
+    Tool(
+        name="list_repos",
+        description=_CM_LIST_REPOS_DOC,
+        params=_CodemapNoArgs,
+        fn=lambda _p, _ctx: codemap.list_repos(),
+        surfaces=_ONLY_MCP,
+        read_only=True,
+        remote_proxy=False,
     ),
 )
 

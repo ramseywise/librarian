@@ -1,10 +1,22 @@
 ---
-imported_hash: 15a861f001e63561
+imported_hash: 62302e17c4deb12a
 title: 2 — Everyday Types
 summary: 'type Point = { x: number; y: number }; type ID = number | string; // only type can name unions, tuples and primitives'
 order: 3
 kind: reading
 section: Notes
+wiki:
+- ts-primitives
+- ts-interfaces
+- ts-type-aliases
+- ts-arrays-tuples
+- ts-inference
+- ts-any-unknown
+origin: curated
+sources:
+- TypeScript Handbook — https://www.typescriptlang.org/docs/handbook/ (CC-BY 4.0; paraphrased, not copied)
+- typescript-exercises by Marat Dulin — https://github.com/typescript-exercises/typescript-exercises (MIT; vendored in practice/)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/typescript/notes/02-everyday-types.md
 ---
 

@@ -1,10 +1,42 @@
 ---
-imported_hash: 019ede10c337edec
+imported_hash: d205bf7271cd55a6
 title: 8 — Adaptive Inference
 summary: 'Stacked speedup tables make adaptive techniques look like free multipliers, and teams that turn them on from a blog post get a surprise: speculation that gains nothing on a small target or a saturated batch, or a 4-bit model that passes per…'
 order: 9
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 15, 16, 19
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 9
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 8
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 8
+- https://arxiv.org/abs/2302.01318
+- https://doi.org/10.1145/1150402.1150464
+- https://pytorch.org/blog/accelerating-generative-ai-2/
+- https://arxiv.org/abs/2312.12456
+- https://arxiv.org/abs/2401.10774
+- https://arxiv.org/abs/2406.16858
+- https://arxiv.org/abs/2403.00835
+- https://arxiv.org/abs/2604.12374
+- https://arxiv.org/abs/2511.14617
+- https://arxiv.org/abs/2408.11049
+- https://arxiv.org/abs/2506.17298
+- https://arxiv.org/abs/2602.08676
+- https://arxiv.org/abs/2509.25188
+- https://arxiv.org/abs/2510.14973
+- https://arxiv.org/abs/2311.13581
+- https://arxiv.org/abs/2404.02258
+- https://arxiv.org/abs/2510.12773
+- https://arxiv.org/abs/2410.20672
+- https://arxiv.org/abs/2503.24377
+- https://arxiv.org/abs/2307.15337
+- https://arxiv.org/abs/2511.08923
+- https://arxiv.org/abs/2607.04371
+- https://arxiv.org/abs/2508.08712
+- https://arxiv.org/abs/2004.03844
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/08-adaptive-inference.md
 ---
 
@@ -236,6 +268,7 @@ Their run used 1,000 Claude-generated Python prompts, 10 epochs, one A100-80 GB,
 | Speculation and quantization both speed things up. What's the difference for quality? | Speculative decoding with the standard rejection-sampling rule keeps the output distribution. Quantization changes outputs, so every format change needs an eval run, and perplexity alone isn't enough. |
 | Read the PyTorch stack: 25.5 → 107.0 → 157.4 → 202.1 → 244.7 tokens/s. | At batch 1 on Llama-7B and an A100, compile gives 4.2× because launch overhead dominates, then each step gains less: 1.5×, 1.3×, 1.2×. The total is 9.6×, but quality wasn't measured and it won't hold at large batch. |
 | Is SpeCache speculative decoding? | No. Despite the name and the book's figure title, it prefetches predicted KV blocks to hide the latency of offloaded cache tiers, so it is a KV-tiering technique. |
+| What is knowledge distillation? | Training a small student against a large teacher with a blended loss, `(1 - alpha) * task_loss + alpha * KL`, where the KL term compares their temperature-scaled outputs. |
 
 ## Next
 

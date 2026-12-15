@@ -133,6 +133,10 @@ volume on the same host usually; check `df -h` there too. The metric does not se
 day. At 100% chat stops for everyone until 00:00 UTC. Who is spending: `GET /api/admin/spend`
 (below). Raise the cap or lower a user's cap, or revoke a key (`librarian keys revoke`).
 
+`LibrarianSpendWriteFailing` (ticket) fires when any model call in the last hour could not have its
+cost written (`chat.spend_write_failed` in the logs). Those calls are not charged, so the cap trips
+late. It is almost always Postgres: `./librarian status`.
+
 ## Cost visibility
 
 `GET /api/admin/spend` (admin only; a non-admin gets 403) returns:
@@ -145,7 +149,9 @@ day. At 100% chat stops for everyone until 00:00 UTC. Who is spending: `GET /api
 How accurate it is: the figures are the estimate the spend cap uses (token counts times the price
 table in `src/librarian/pricing.py`), not the provider invoice. The `chat_usage` table has one row per
 user and UTC day and no model column, so the model breakdown comes from `logs/agent.jsonl` and covers
-only the answers that file still holds. Compare with the provider's console once a month.
+only the answers that file still holds. Compare with the provider's console once a month. A call
+whose cost could not be written (the database was unavailable) is logged as `chat.spend_write_failed`
+and counted in `librarian_chat_spend_write_failures_total`; any increase means the cap undercounts.
 
 ### The price table must be reviewed
 
@@ -161,9 +167,14 @@ To review: compare each row with the published prices, fix any difference, then 
 `PRICES_REVIEWED` to today. Run the check from the monthly routine; it is not in CI, because a
 check that goes red when nobody changed anything trains people to ignore CI.
 
-## What none of this proves
+## Not verified
 
 Nothing here has run on a host. The rules pass `promtool check rules`; the Prometheus and
 blackbox configs pass their checkers; the dashboard is valid JSON that has not been opened in
 Grafana. The thresholds (14.4x, 6x, 15% disk, 80% spend) are the textbook values, not tuned on
 this service's traffic; revisit them after a month of real data.
+
+Also not verified: that the blackbox probe, the Grafana provisioning and the observability compose profile start (the
+profile has never been started and there is no Alertmanager, so no alert goes anywhere); that `/metrics` is reachable
+by Prometheus and closed to the internet through Caddy; and the cost figures, which come from a price table and have
+never been compared with a provider invoice.

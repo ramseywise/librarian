@@ -4,6 +4,9 @@ repos:
     hooks:
       - id: check-added-large-files
         args: ["--maxkb=1024"]
+        # The readings ledger is the papers pipeline's single source of truth, one row per
+        # reading, and grows past the limit by design.
+        exclude: ^scripts/papers/ledger\.jsonl$
       - id: check-merge-conflict
       - id: check-yaml
         args: ["--allow-multiple-documents"]  # k8s manifests in course labs

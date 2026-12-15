@@ -1,10 +1,21 @@
 ---
-imported_hash: 79319a75fd275e2e
+imported_hash: 92d3c6772785936a
 title: 7 — Designing Tables and Changing Data
 summary: Breaking rule 3 on purpose, by denormalising, is a legitimate choice for analytics tables built by a pipeline.
 order: 8
 kind: reading
 section: Notes
+wiki:
+- sql-ddl
+- sql-constraints
+- sql-normalization
+- sql-transactions
+- sql-upsert
+origin: curated
+sources:
+- Software Carpentry, Databases and SQL, episodes 08–09 — https://swcarpentry.github.io/sql-novice-survey/ (CC-BY 4.0)
+- PGExercises, Modifying Data — https://pgexercises.com/questions/updates/ (CC BY-SA 3.0)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/07-modeling-and-ddl.md
 ---
 
@@ -90,6 +101,12 @@ SELECT memid, count(*) AS bookings, sum(slots) AS slots FROM bookings GROUP BY m
 ```
 
 A view is a saved query, so it always reflects the current data. A materialised view (Postgres), or a table rebuilt by your pipeline, stores the result for speed at the cost of going stale.
+
+## Interview checklist
+
+| Question | Answer |
+|---|---|
+| Primary key or foreign key? | A primary key identifies a row in its own table: unique, not `NULL`, one per table. A foreign key is a column whose value must exist in the parent table. |
 
 ---
 

@@ -1,10 +1,22 @@
 ---
-imported_hash: c53a51f38c6e0e11
+imported_hash: 35b5424a9c1f464f
 title: 2 — Agentic Search, Persistence and Streaming
 summary: The agent from note 01 runs once, forgets everything, shows nothing until it finishes, and would publish a report with nobody looking.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/ksm26/AI-Agents-in-LangGraph (Lesson_3_Student.ipynb, Lesson_4_Student.ipynb, README.md for L5–L6)
+- https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/ (L3 Agentic Search, L4 Persistence and Streaming, L5 Human in the Loop, L6 Essay Writer)
+- https://docs.tavily.com/
+- https://docs.langchain.com/oss/python/langgraph/persistence
+- https://docs.langchain.com/oss/python/langgraph/interrupts
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 9
+- https://arxiv.org/abs/2512.01939
+- https://arxiv.org/abs/2309.07870
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/02-agentic-search-persistence-streaming.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: cf4b7f654f5812a6
+imported_hash: a01f1097d5ab82a9
 title: LC 239 — Sliding Window Maximum
 summary: Given an integer array nums and a window size k, a window of k consecutive elements slides from left to right one position at a time.
 order: 76
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - sliding-window
+url: https://leetcode.com/problems/sliding-window-maximum/
 source: learn-ai-engineering/programming/drills/coding/algorithms/239-sliding-window-maximum.md
 ---
 

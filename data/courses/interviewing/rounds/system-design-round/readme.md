@@ -1,10 +1,21 @@
 ---
-imported_hash: 4b16cd0cb69d1dac
+imported_hash: ab6616d59864bb79
 title: System Design Round (ML/LLM/Agent)
 summary: 'The highest-weight technical round in 2026 AIE/MLE loops: structured ambiguity handling — clarify, requirements, design, shortcomings, iterate — with trade-off narration as the actual graded skill.'
 order: 61
 kind: reading
 section: System design round
+units:
+- programming/backend-and-system-design
+- data-engineering/01-storage-and-compute-foundations
+- data-engineering/02-ingest-and-modelling
+- data-engineering/03-transform-and-orchestrate
+- data-engineering/04-warehouse-lakehouse-streaming
+- data-engineering/05-quality-and-observability
+- data-engineering/06-ml-platform
+- data-engineering/07-architecture-and-governance
+- ai-engineering/07-inference-engineering/notes/06-serving-at-scale.md
+- generative-ai/02-rag-retrieval/notes/07-rag-in-production.md
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/README.md
 ---
 

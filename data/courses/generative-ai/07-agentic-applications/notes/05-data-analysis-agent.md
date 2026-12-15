@@ -1,10 +1,19 @@
 ---
-imported_hash: c5b9448ae6f3f02c
+imported_hash: 34974f3b52e943ec
 title: '5 — A Data-Analysis Agent: Answers That Survive Recomputation'
 summary: Ask a data agent which day customers tip the most, and it may run a correct query, answer "Sunday, $3.26 per bill", and be wrong about what you meant.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2408.14717 (Biswal et al., Text2SQL is Not Enough, 2024)
+- https://arxiv.org/abs/2408.05109 (Liu et al., A Survey of Text-to-SQL in the Era of LLMs, 2024)
+- https://arxiv.org/abs/2310.10634 (Xie et al., OpenAgents, 2023)
+- https://arxiv.org/abs/2510.17797 (Prabhakar et al., Enterprise Deep Research, 2025)
+- practice/data-analysis-agent (written for this note, runs offline over the data-analytics datasets)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/05-data-analysis-agent.md
 ---
 
@@ -46,7 +55,7 @@ flowchart LR
 
 ## The data
 
-The lab uses two files that the [Python for data analysis](../../../data-analytics/01-python-for-data-analysis/readme.md) pillar already teaches with. Nothing is synthetic, so the numbers below are ones you can check.
+The lab uses two files that the [processing data](../../../data-analytics/01-python-for-data-analysis/readme.md) pillar already teaches with. Nothing is synthetic, so the numbers below are ones you can check.
 
 | Table | Path from the repo root | Rows | Why it is here |
 |---|---|---|---|
@@ -57,7 +66,7 @@ Blocks in this note read them by relative path, so run them from the repository 
 
 ## Profile before you query
 
-An agent that queries blind guesses at column names and values, then learns from the errors, and it may never learn about missing data at all. A profile is cheap, compact and answers both. It is the same idea as the OpenAgents profiling tool, and it is what [loading and cleaning](../../../data-analytics/01-python-for-data-analysis/notes/02-loading-and-cleaning.md) teaches a human analyst to do first.
+An agent that queries blind guesses at column names and values, then learns from the errors, and it may never learn about missing data at all. A profile is cheap, compact and answers both. It is the same idea as the OpenAgents profiling tool, and it is what [cleaning](../../../data-analytics/01-python-for-data-analysis/notes/05-cleaning.md) teaches a human analyst to do first.
 
 ```python
 import pandas as pd
@@ -191,7 +200,7 @@ The agent can run any SELECT to explore. Claims it submits must name an agreed m
       - 'tip_dollars' is not an agreed metric. Use one of ['age', 'survived', 'tip_share'].
 ```
 
-The difference between the two share columns is itself worth teaching. Mean of shares treats each bill as equal, while share of totals weights by the size of the bill. Group-level averages like these are covered in [groupby and aggregation](../../../data-analytics/01-python-for-data-analysis/notes/05-groupby-and-aggregation.md).
+The difference between the two share columns is itself worth teaching. Mean of shares treats each bill as equal, while share of totals weights by the size of the bill. Group-level averages like these are covered in [groupby and aggregation](../../../data-analytics/01-python-for-data-analysis/notes/07-groupby-and-aggregation.md).
 
 ## The validator recomputes
 

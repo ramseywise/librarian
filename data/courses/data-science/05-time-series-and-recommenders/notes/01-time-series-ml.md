@@ -1,10 +1,27 @@
 ---
-imported_hash: 0c90c9fa53211bcb
+imported_hash: ec03808c5e4ee0fb
 title: 'Time series ML: features, sequence models and backtesting'
 summary: A forecast is a promise about a future you cannot see, so the standard machine learning habit of shuffling rows and holding some out will report an accuracy you will never get in production.
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../references.md
+- UCI Bike Sharing Dataset (Fanaee-T & Gama, 2014)
+- https://doi.org/10.1016/j.ijforecast.2021.03.004
+- https://doi.org/10.1016/j.eswa.2019.112896
+- ../practice/customer-segments-lab/lab.py
+- https://doi.org/10.1016/j.csda.2017.11.003
+- https://doi.org/10.1016/j.ijforecast.2006.03.001
+- https://doi.org/10.1016/j.ijforecast.2021.10.004
+- https://arxiv.org/abs/1704.04110
+- https://arxiv.org/abs/1803.01271
+- https://arxiv.org/abs/1905.10437
+- https://arxiv.org/abs/2205.13504
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/notes/01-time-series-ml.md
 ---
 
@@ -14,7 +31,7 @@ A forecast is a promise about a future you cannot see, so the standard machine l
 
 **In plain words.** A bike-share operator has to decide tonight where to send its vans tomorrow, so it needs a guess at how many bikes each hour will want. Forecasting is that job: turning the past into a number someone can plan around, like a café working out how many loaves to bake. What's different from other modelling is that you can only test on days after the ones you learned from, and you have to beat the simple guess that tomorrow will look like last week.
 
-Scikit-learn gives you `fit` and `predict`, the [pandas time series chapter](../../../data-analytics/01-python-for-data-analysis/notes/06-time-series.md) gives you resampling and shifting, and [neural networks fundamentals](../../02-deep-learning/notes/01-neural-networks-fundamentals.md) gives you the training loop. What is new here is what time does to each of them. Rows are no longer exchangeable, because every row is correlated with its neighbours. Features can only use what was known at the moment of prediction, and that moment has to be stated before any modelling. The level of the series drifts, so a test set can sit outside the range of everything the model has seen.
+Scikit-learn gives you `fit` and `predict`, the [pandas time series chapter](../../../data-analytics/01-python-for-data-analysis/notes/08-time-series.md) gives you resampling and shifting, and [neural networks fundamentals](../../02-deep-learning/notes/01-neural-networks-fundamentals.md) gives you the training loop. What is new here is what time does to each of them. Rows are no longer exchangeable, because every row is correlated with its neighbours. Features can only use what was known at the moment of prediction, and that moment has to be stated before any modelling. The level of the series drifts, so a test set can sit outside the range of everything the model has seen.
 
 The running example is the [UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (Fanaee-T & Gama, *Progress in Artificial Intelligence*, 2014; CC BY 4.0): two years of hourly rentals from the Capital Bikeshare system in Washington, D.C. The decision we pretend to serve is rebalancing. Each midnight an operator needs the next 24 hours of demand, hour by hour, to plan where the vans go.
 
@@ -504,6 +521,8 @@ Not much either way. Trailing 365 days gives MASE 0.789 and trailing 180 days gi
 | Why did LTSF-Linear embarrass Transformers? | On nine long-horizon datasets one linear layer beat them, and Zeng et al. argue that permutation-invariant attention loses temporal order. |
 | When reach for a deep forecaster? | When you have many related series, enough data for global training, and it beats trees in the same backtest. |
 | How do you get a prediction interval cheaply? | Quantile regression with pinball loss, then check coverage per fold on the future. |
+| How does a time series differ from an ordinary regression problem? | Rows are ordered and correlated with their neighbours, so they are not exchangeable. Features may use only what was known at issue time, and the level drifts. |
+| How do you forecast the next value from the series plus other features? | Turn the series into a table: one row per target time, with calendar fields and values of the series at safe lags as columns. Then fit gradient boosted trees. |
 
 ## Next
 

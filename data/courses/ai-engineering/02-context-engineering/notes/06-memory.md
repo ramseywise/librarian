@@ -1,10 +1,31 @@
 ---
-imported_hash: 1abde7bba19eac64
+imported_hash: ab018f7776e22af6
 title: 6 — Memory as a Context Sub-Component
 summary: An agent that forgets between sessions makes the user repeat themselves, and an agent that remembers badly is worse, because it acts on the old address or the rule from last quarter with full confidence.
 order: 7
 kind: reading
 section: Notes
+wiki:
+- agent-memory-types
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2408.16967
+- https://arxiv.org/abs/2411.00027
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 8, Pattern 28
+- Chip Huyen, AI Engineering (O'Reilly, 2025), ch. 6
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.promptingguide.ai/guides/context-engineering-guide
+- https://github.com/davidkimai/Context-Engineering (00_COURSE/05_memory_systems/00–04, 00_COURSE/03_context_management/02_memory_hierarchies.md) — snapshot 2026-08-14)
+- Bojie Li, AI Agents in Depth (2026), ch. 3 — https://github.com/bojieli/ai-agent-book
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 4 — generative-ai/01-llm-fundamentals/sources/learning-langchain/
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 6, 13 — sources/building-applications-with-ai-agents/
+- https://arxiv.org/abs/2606.16707
+- https://arxiv.org/abs/1410.5401
+- https://arxiv.org/abs/1503.08895
+- https://arxiv.org/abs/2607.14611
+- https://arxiv.org/abs/2611.28244
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/06-memory.md
 ---
 
@@ -200,6 +221,10 @@ trim_messages(messages, max_tokens=N, strategy="last",  # keep the newest
 Two related helpers clean the list before it is sent. `filter_messages` keeps messages by type, name or id. `merge_message_runs` joins consecutive messages of the same type, which some providers (Anthropic among them) reject.
 
 `strategy="last"` is FIFO eviction, and FIFO assumes early turns matter least. Huyen calls that assumption "fatally wrong" in long conversations, where the first turns often hold the task definition. Pin those turns (the system message, the original request) or summarize them; don't let them age out. She also frames the budget as a split. If 30% of the window is reserved for what is retrieved from long-term memory, short-term history gets at most 70%, and overflow moves to the store (*AI Engineering*, ch. 6). The 30% is her illustration, not a recommendation.
+
+### Folding attempt history beats truncation and compaction
+
+A study across six model-benchmark settings (three backbones — gpt-oss-120b, gpt-6-luna, gpt-6-sol — on MLE-Bench and KernelBench) compared three ways a self-evolving agent carries its own past attempts forward: recency truncation (keep the last N attempts), compaction (a rolling summary) and per-attempt digest-folding (collapse each finished attempt into a structured digest of what was tried, what worked, what failed). Digest-folding won in all six settings, averaging **8.6% relative improvement** over truncation (1.6-7.9% on MLE-Bench across backbones, 8.3-19.2% on KernelBench) ([arXiv:2611.28244](https://arxiv.org/abs/2611.28244) (Tam et al., HKUST/NVIDIA, 2026-11, preprint)). Compaction's rolling summary stayed near the truncation baseline (+0.3% average, sometimes below it) — a concrete data point against reaching for a rolling summary as agent memory: a summary written under space pressure drops exactly the specifics ("what failed and why") a self-evolving agent needs to avoid repeating a failed attempt (see [05](05-compression-compaction.md) on what compaction loses). Folding also held far more history in far fewer tokens — 42.0 past attempts carried at roughly 12.1k tokens, against 6.2 attempts at roughly 18.4k for truncation — and the new-best rates were equal in the first 10% of iterations, with folding leading afterward. The same harness's skill-library management showed the identical shape: deletion of unused skills beat promotion, which beat merging, and all three beat an unmanaged library; deletion kept the library small (31 skills vs. 312 unmanaged, on MLE-Bench with gpt-oss-120b) rather than accumulating noise the agent has to read past. Combined, folding plus deletion (their MLEvolver) beat AIDE and OpenEvolve at the same inference budget (a shared 100-iteration cap). Backbones used the skill library very differently from each other, so the paper doesn't claim one management policy transfers untested across backbones.
 
 ---
 

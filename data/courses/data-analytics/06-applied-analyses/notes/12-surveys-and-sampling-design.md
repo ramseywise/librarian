@@ -1,10 +1,27 @@
 ---
-imported_hash: d009d913fb2a9a49
+imported_hash: d780c81f687fd25a
 title: 'Surveys and sampling design: who you ask, and who answers'
 summary: Fernhill emailed everyone it could about their last delivery, and 2,573 people replied.
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf (Statistics Canada, 2003, part read)
+- https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/methods-for-design-effects.pdf (Kish, JOS 1995, full)
+- https://unstats.un.org/unsd/publication/seriesf/seriesf_98e.pdf (UN, 2008, part read)
+- https://aapor.org/wp-content/uploads/2022/11/NPS_TF_Report_Final_7_revised_FNL_6_22_13-2.pdf (AAPOR, 2013, part read)
+- https://aapor.org/wp-content/uploads/2023/05/Standards-Definitions-10th-edition.pdf (AAPOR, 2023, part read)
+- https://repository.ncrm.ac.uk/resources/online/data_quality_and_survey_error/downloads/slides/data_quality_total_survey_error.pdf (Maslovskaya, NCRM slides, part read; quotes Biemer 2016, not read)
+- http://www.dc-aapor.org/documents/NRW07_NonresponseRatesandBiasinHouseholdSurveysGroves.pdf (Groves, talk slides posted by DC-AAPOR, full; POQ 2006 article not reached)
+- https://reference-global.com/download/article/10.1515/jos-2017-0034.pdf (Brick and Tourangeau, JOS 2017, part read)
+- https://reference-global.com/download/article/10.2478/jos-2013-0026.pdf (Brick, JOS 2013, part read)
+- https://www.nature.com/articles/s41586-021-04198-4 (Bradley et al., Nature 2021, targeted)
+- https://www.pewresearch.org/writing-survey-questions/
+- practice/retail.py (Fernhill synthetic tables, run against this chapter's script)
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/12-surveys-and-sampling-design.md
 ---
 
@@ -264,7 +281,7 @@ A flat 8% has no bias at all, and a 42% mailing that invites people to say what 
 
 [Groves's talk slides](http://www.dc-aapor.org/documents/NRW07_NonresponseRatesandBiasinHouseholdSurveysGroves.pdf) (posted by DC-AAPOR; I couldn't reach his 2006 article of the same title in *Public Opinion Quarterly*) pool about 959 estimates from 59 studies and conclude that "The nonresponse rate by itself is not a good predictor of nonresponse bias", with variation lying "mostly among estimates within the same survey". Don't over-read that. A plain regression on those 959 estimates would have an $R^2$ of 0.04, by Groves and Peytcheva's 2008 figure, which I know only through [Brick and Tourangeau](https://reference-global.com/download/article/10.1515/jos-2017-0034.pdf) (*Journal of Official Statistics*, 2017). Brick and Tourangeau's reanalysis of the same data correlates each study's mean or median absolute relative bias with its response rate, finds about −0.36 to −0.50 depending on the weighting, and concludes that response rates "may not be very good predictors of nonresponse bias, but they are far from irrelevant". A low rate gives bias more room. It doesn't tell you how much of the room got used.
 
-Groves's slides also separate the causes, into models including "Common Cause" and "Survey Variable Cause", and I read those as the two standard [missing data](../../01-python-for-data-analysis/notes/02-loading-and-cleaning.md#missing-data-decide-what-a-gap-means) names; the mapping is mine, not his. If something else drives both answering and the answer, such as being a heavy buyer, that's consistent with **missing at random**, and a variable holding that cause can repair it. If the answer itself drives answering, because the unhappy don't reply, that's **not missing at random**. And as [Brick](https://reference-global.com/download/article/10.2478/jos-2013-0026.pdf) (*Journal of Official Statistics*, 2013) notes, you can't tell the two apart "without obtaining additional data for the nonrespondents".
+Groves's slides also separate the causes, into models including "Common Cause" and "Survey Variable Cause", and I read those as the two standard [missing data](../../01-python-for-data-analysis/notes/05-cleaning.md#missing-data-decide-what-a-gap-means) names; the mapping is mine, not his. If something else drives both answering and the answer, such as being a heavy buyer, that's consistent with **missing at random**, and a variable holding that cause can repair it. If the answer itself drives answering, because the unhappy don't reply, that's **not missing at random**. And as [Brick](https://reference-global.com/download/article/10.2478/jos-2013-0026.pdf) (*Journal of Official Statistics*, 2013) notes, you can't tell the two apart "without obtaining additional data for the nonrespondents".
 
 ## Weighting, the margin and the question
 

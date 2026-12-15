@@ -1,10 +1,20 @@
 ---
-imported_hash: 6bcab02afaa212c1
+imported_hash: fb29052c97705efe
 title: 3b — Bandits and Thompson Sampling
 summary: 'The multi-armed bandit: N slot machines with unknown payout rates.'
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 6 Getting our priorities straight)
+- http://proceedings.mlr.press/v22/kaufmann12/kaufmann12.pdf (Kaufmann et al., Bayes-UCB, AISTATS 2012)
+- https://doi.org/10.1016/0196-8858(85)90002-8
+- 'Sutton and Barto, Reinforcement Learning: An Introduction, 2nd ed. (MIT Press, 2018), ch. 2'
+- Lattimore and Szepesvári, Bandit Algorithms (Cambridge University Press, 2020), ch. 34 to 36
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/03b-bandits-and-thompson-sampling.md
 ---
 

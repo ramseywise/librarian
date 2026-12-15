@@ -1,10 +1,21 @@
 ---
-imported_hash: 711a5584ce6871ae
+imported_hash: dac8cf234ed79b45
 title: 5 — Subqueries and CTEs
 summary: Planners often rewrite these as joins. When they can't, a correlated subquery over a large table is slow.
 order: 6
 kind: reading
 section: Notes
+wiki:
+- sql-subqueries
+- sql-correlated-subquery
+- sql-exists
+- sql-cte
+- sql-recursive-cte
+origin: curated
+sources:
+- PGExercises, Joins and Subqueries; Recursive Queries — https://pgexercises.com/questions/ (CC BY-SA 3.0)
+- SQLite, The WITH Clause — https://www.sqlite.org/lang_with.html
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/05-subqueries-and-ctes.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 78b9f5473b4e9501
+imported_hash: cc5f76173d5e665a
 title: LC 30 — Substring with Concatenation of All Words
 summary: Given a string s and an array words of strings that all have the same length, return the starting indices of every substring of s that is a concatenation of all the words in words exactly once, in any order and with no characters in between.
 order: 19
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - sliding-window
+url: https://leetcode.com/problems/substring-with-concatenation-of-all-words/
 source: learn-ai-engineering/programming/drills/coding/algorithms/030-substring-concatenation.md
 ---
 

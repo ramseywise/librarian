@@ -1,10 +1,23 @@
 ---
-imported_hash: ad5a98a9f7056cd0
+imported_hash: 2774d49145cf24c2
 title: 3 — Priors and Empirical Bayes
 summary: The first complaint anyone makes about Bayesian analysis is that the prior is subjective.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 3, 6, 13 and 21
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 6
+- https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 6 Getting our priorities straight)
+- https://doi.org/10.1214/08-aoas191 (Gelman et al., AOAS, 2008)
+- McElreath, Statistical Rethinking (draft of November 2015)
+- McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 4 to 6)
+- https://arxiv.org/abs/0901.4011
+- Downey, Think Bayes (Green Tea Press, 2012), https://greenteapress.com/wp/think-bayes/ (ch. 3, 4 and 7)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/04-bayesian-analysis/notes/03-priors-and-bandits.md
 ---
 

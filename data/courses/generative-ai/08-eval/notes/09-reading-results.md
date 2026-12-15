@@ -1,10 +1,31 @@
 ---
-imported_hash: d2c5208af8a90403
+imported_hash: d5c1cfea79cce29f
 title: 9 — Reading Results
 summary: Version B scores 80% on 50 tasks, Version A scored 72%, and the team ships B.
 order: 14
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2410.01792
+- https://arxiv.org/abs/2303.10420
+- https://arxiv.org/abs/2411.00640
+- https://arxiv.org/abs/2509.04664
+- https://www.anthropic.com/research/statistical-approach-to-model-evals
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 4
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 7
+- 'Dmitriev et al., A Dirty Dozen: Twelve Common Metric Interpretation Pitfalls in Online Controlled Experiments (KDD 2017)'
+- https://arxiv.org/abs/1810.03993
+- https://arxiv.org/abs/1804.09301
+- https://arxiv.org/abs/2101.11718
+- https://arxiv.org/abs/2410.05229
+- https://arxiv.org/abs/2502.16797
+- https://arxiv.org/abs/2506.02126
+- https://arxiv.org/abs/2312.11444
+- https://arxiv.org/abs/2311.16989
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/09-reading-results.md
 ---
 

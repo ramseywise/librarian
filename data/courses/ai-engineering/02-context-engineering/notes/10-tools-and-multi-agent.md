@@ -1,10 +1,26 @@
 ---
-imported_hash: 0df874a731824159
+imported_hash: 95d351cb31fcacb0
 title: 10 — Multi-Agent Context and Tool Design
 summary: Your agent's window is full at 100k tokens, so you split the work among sub-agents and the orchestrator now holds 2k.
 order: 12
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://arxiv.org/abs/2511.20639
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.promptingguide.ai/guides/context-engineering-guide
+- https://github.com/davidkimai/Context-Engineering (00_COURSE/06_tool_integrated_reasoning/00–03, 00_COURSE/07_multi_agent_systems/00–03, cognitive-tools/cognitive-architectures/) — snapshot 2026-08-14)
+- Kyle Stratis, AI Agents with MCP (O'Reilly, 2025), ch. 1–5 — sources/ai-agents-with-mcp/
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 2, 6, appendix A — sources/context-engineering-multi-agent-systems/
+- https://arxiv.org/abs/2505.20286
+- https://arxiv.org/abs/2504.08725
+- https://arxiv.org/abs/2606.30317
+- https://arxiv.org/abs/2606.19135
+- https://arxiv.org/abs/2511.01854
+- https://arxiv.org/abs/2609.06702
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/10-tools-and-multi-agent.md
 ---
 

@@ -1,10 +1,35 @@
 ---
-imported_hash: 587662624dec6184
+imported_hash: c76089770f04ffb2
 title: 7 — Orchestration and Multi-Agent Harnesses
 summary: Adding agents feels like adding capacity, but agents that coordinate only by conversation forget commitments, both claim one task, and overwrite each other's work.
 order: 10
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://medium.com/data-science-collective/ai-agents-complete-course-f226aa4550a1
+- https://medium.com/google-cloud/harness-engineering-for-multi-agent-systems-using-google-adk-2-0-e248b885cb95
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.anthropic.com/engineering/harness-design-long-running-apps
+- https://vercel.com/academy/build-ai-agent-harness
+- https://robearlam.com/blog/an-introduction-to-harness-engineering
+- Bojie Li, AI Agents in Depth (2026), ch. 4 — https://github.com/bojieli/ai-agent-book
+- Faldor, Singh, Raileanu, A team of Gemini 4 Argon agents beats Minecraft (2026), arXiv 2610.22319 — https://arxiv.org/abs/2610.22319
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 5
+- Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 4, 5, 8
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 8
+- https://arxiv.org/abs/2403.16971
+- https://arxiv.org/abs/2603.21489
+- https://arxiv.org/abs/2605.02396
+- https://arxiv.org/abs/2602.01465
+- https://arxiv.org/abs/2508.03923
+- https://arxiv.org/abs/2601.14351
+- https://arxiv.org/abs/2609.26781
+- https://arxiv.org/abs/2609.15983
+- https://arxiv.org/abs/2602.16485
+- https://arxiv.org/abs/2610.07832
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/07-orchestration.md
 ---
 

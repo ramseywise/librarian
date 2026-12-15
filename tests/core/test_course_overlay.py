@@ -267,14 +267,36 @@ def test_config_defaults_and_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     from librarian.config import Settings, get_settings
 
     root = get_settings().root
-    monkeypatch.delenv("COURSE_SOURCES_DIR", raising=False)
-    monkeypatch.delenv("SERVE_COURSE_SOURCES", raising=False)
+    for key in ("COURSE_SOURCES_DIR", "SERVE_COURSE_SOURCES", "PAPERS_PDF_DIR"):
+        monkeypatch.delenv(key, raising=False)
     s = Settings(_env_file=None)
-    assert s.course_sources_dir == root.parent / "learn-ai-engineering" and s.serve_course_sources
+    # No library unless configured: nothing falls back to a sibling checkout.
+    assert s.course_sources_dir is None and s.papers_pdf_dir is None and s.serve_course_sources
+    assert s.papers_dir == root / "scripts" / "papers"
     monkeypatch.setenv("COURSE_SOURCES_DIR", str(tmp_path))
     monkeypatch.setenv("SERVE_COURSE_SOURCES", "false")
     s = Settings(_env_file=None)
     assert s.course_sources_dir == tmp_path and not s.serve_course_sources
+    assert s.papers_pdf_dir == tmp_path  # the pipeline defaults to the library
+    monkeypatch.setenv("PAPERS_PDF_DIR", str(tmp_path / "pdfs"))
+    assert Settings(_env_file=None).papers_pdf_dir == tmp_path / "pdfs"
+
+
+def test_sources_dir_in_a_google_drive_streamed_layout(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Drive for desktop mounts the library deep under CloudStorage; same resolve()/
+    is_relative_to()/is_file() path handling as any other dir, just nested."""
+    drive = tmp_path / "CloudStorage" / "GoogleDrive-example@gmail.com" / "My Drive" / "ai-library"
+    write(drive / "gen-ai" / "01-rag" / "sources" / "book.pdf", b"%PDF-drive")
+    monkeypatch.setattr(sources, "SOURCES_DIR", drive)
+    monkeypatch.setattr(sources, "SERVE_SOURCES", True)
+    root = sources.sources_root()
+    assert root is not None and root.is_dir()
+    target = sources.source_file("gen-ai/01-rag/sources/book.pdf")
+    assert target is not None and target.is_file()
+    r = client.get("/api/courses/sources/gen-ai/01-rag/sources/book.pdf")
+    assert r.status_code == 200 and r.content == b"%PDF-drive"
 
 
 # Orphan asset directories of retired practice courses (third-party images, deleted 2026-11-06).

@@ -1,10 +1,35 @@
 ---
-imported_hash: 57cbc09d3752ce85
+imported_hash: 40f81e1f6c7e6c82
 title: 'Segmentation and RFM: who to contact, and who would have bought anyway'
 summary: Fernhill's customer relationship manager has a budget of about £4,000 for one printed win-back catalogue.
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- 'Fader, Hardie and Lee, RFM and CLV: Using Iso-Value Curves for Customer Base Analysis, Journal of Marketing Research, 2005'
+- 'Gutierrez and Gérardy, Causal Inference and Uplift Modelling: A Review of the Literature, PMLR, 2017'
+- Rousseeuw, Silhouettes, Journal of Computational and Applied Mathematics, 1987
+- Lloyd, Least squares quantization in PCM, IEEE Transactions on Information Theory, 1982
+- McInnes, Healy and Astels, hdbscan, JOSS, 2017
+- McInnes and Healy, ICDM Workshops, 2017
+- Campello, Moulavi and Sander, PAKDD, 2013
+- McInnes, Healy and Melville, UMAP, preprint, 2018
+- Chari and Pachter, PLOS Computational Biology, 2023
+- Ben-David, von Luxburg and Pál, COLT, 2006
+- ../../../data-science/05-time-series-and-recommenders/practice/customer-segments-lab/lab.py
+- https://doi.org/10.1007/11776420_4
+- https://doi.org/10.1007/978-3-642-37456-2_14
+- https://doi.org/10.1016/0377-0427(87)90125-7
+- https://doi.org/10.1109/icdmw.2017.12
+- https://doi.org/10.1109/tit.1982.1056489
+- https://doi.org/10.1371/journal.pcbi.1011288
+- https://doi.org/10.1509/jmkr.2005.42.4.415
+- https://doi.org/10.21105/joss.00205
+- https://arxiv.org/abs/1802.03426
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/05-segmentation-and-rfm.md
 ---
 

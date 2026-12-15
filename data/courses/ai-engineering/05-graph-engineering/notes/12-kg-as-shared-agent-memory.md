@@ -1,10 +1,23 @@
 ---
-imported_hash: 85a4b336743445db
+imported_hash: ff245cf7dbca9f13
 title: 12 — KG as Shared Agent Memory
 summary: A fan-out of ten agents with no shared record derives the same findings ten times.
 order: 17
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/karpathy/autoresearch
+- https://platform.claude.com/cookbook/capabilities-knowledge-graph-guide
+- https://www.anthropic.com/engineering/building-effective-agents
+- https://www.anthropic.com/engineering/multi-agent-research-system
+- https://pkhamdee.blog/2026/07/21/graph-engineering-from-karpathys-loops-to-shared-knowledge-graphs/ (secondary)
+- https://youmind.com/landing/x-viral-articles/graph-engineering-ai-agent-loops (secondary)
+- https://flowtivity.ai/blog/graph-engineering-2026-guide-openclaw-codex/ (vendor; secondary)
+- https://arxiv.org/abs/2608.28978
+- https://arxiv.org/abs/2404.13501
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/12-kg-as-shared-agent-memory.md
 ---
 

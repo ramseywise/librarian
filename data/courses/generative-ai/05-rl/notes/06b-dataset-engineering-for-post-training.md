@@ -1,10 +1,60 @@
 ---
-imported_hash: 6d32a6f3c8bfdd71
+imported_hash: 685c8cfac12e85cd
 title: 6b — Dataset engineering for post-training
 summary: 'You have the environment sorted, and the model still disappoints: the SFT set is 200,000 rows of which a third are near-duplicates, the eval items leaked in through a rephrased synthetic batch, and the teacher that wrote the data has its ow…'
 order: 13
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://doi.org/10.18653/v1/2023.emnlp-main.183 (UltraChat, Ding et al., EMNLP 2023)
+- https://arxiv.org/abs/2310.01377 (UltraFeedback, ICML 2024)
+- https://arxiv.org/abs/2207.14502 (Haluptzok et al., ICLR 2023)
+- Bojie Li, "AI Agents in Depth" (2026), ch. 8, https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md
+- Chip Huyen, "AI Engineering" (O'Reilly, 2025)
+- Iusztin & Labonne, "LLM Engineer's Handbook" (Packt, 2024)
+- https://arxiv.org/abs/2305.11206
+- https://arxiv.org/abs/2404.07503
+- https://arxiv.org/abs/2210.11416
+- https://arxiv.org/abs/2308.07317
+- https://arxiv.org/abs/2304.03277
+- https://arxiv.org/abs/2406.20094
+- https://arxiv.org/abs/2405.03548
+- https://arxiv.org/abs/2401.16380
+- https://arxiv.org/abs/2212.09689
+- https://arxiv.org/abs/2406.15126
+- https://arxiv.org/abs/2306.08568
+- https://arxiv.org/abs/2312.02120
+- https://arxiv.org/abs/2308.07124
+- https://arxiv.org/abs/2304.12244
+- https://arxiv.org/abs/2310.16944
+- https://arxiv.org/abs/2304.01196
+- https://arxiv.org/abs/2305.15717
+- https://arxiv.org/abs/2312.01700 (data management for LLM training survey)
+- https://arxiv.org/abs/2403.15042 (LLM2LLM, targeted iterative augmentation)
+- https://arxiv.org/abs/2504.09639 (R1 answers as SFT data for non-reasoning models)
+- https://arxiv.org/abs/2408.16737 (compute-matched sampling from weaker teachers)
+- https://arxiv.org/abs/2606.25996 (Autodata, an agentic loop that tunes question difficulty against weak and strong solvers)
+- https://arxiv.org/abs/2512.18552 (Self-Play SWE-RL, one policy injects and repairs bugs)
+- https://doi.org/10.18653/v1/2022.acl-demo.9
+- https://doi.org/10.18653/v1/2022.emnlp-main.340
+- https://doi.org/10.18653/v1/2022.naacl-main.201
+- https://doi.org/10.18653/v1/2023.acl-long.754
+- https://doi.org/10.18653/v1/2023.acl-long.891
+- https://doi.org/10.18653/v1/2024.eacl-long.57
+- https://arxiv.org/abs/2310.05915 (FireAct, fine-tuning on GPT-4 agent trajectories)
+- https://arxiv.org/abs/2507.14805 (Subliminal Learning)
+- https://arxiv.org/abs/2403.12881 (Agent-FLAN, format and mixture for agent SFT)
+- https://arxiv.org/abs/2311.05657 (Agent Lumos, modular planning and grounding SFT)
+- https://arxiv.org/abs/2508.13167 (Chain-of-Agents, multi-agent distillation then RL)
+- https://arxiv.org/abs/2602.03955 (AgentArk, multi-agent debate distilled into one model)
+- https://arxiv.org/abs/2510.24702 (Agent Data Protocol, one schema for agent SFT data)
+- https://arxiv.org/abs/2604.21590 (AgenticQwen, failure-driven task flywheel)
+- https://arxiv.org/abs/2606.17682 (From Trainee to Trainer, policy-designed curricula)
+- https://arxiv.org/abs/2609.07925 (FrogNano, policy-calibrated synthetic SWE tasks)
+- https://arxiv.org/abs/2610.14163 (AutoEnvScaling, terminal-agent environment proposer)
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/05-RL/notes/06b-dataset-engineering-for-post-training.md
 ---
 

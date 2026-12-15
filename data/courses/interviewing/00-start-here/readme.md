@@ -1,5 +1,5 @@
 ---
-imported_hash: 0914826c8c9391f8
+imported_hash: b29f630ff673c29f
 title: Interviewing
 summary: Interview prep for AI, ML, data science, analytics, data engineering and forward-deployed roles.
 order: 1
@@ -15,7 +15,7 @@ separate topic layer: the teaching and the recall both live in the pillar notes,
 [round](#interview-rounds).
 
 **How to use.** Find your role in the map, work the core pillars' checklists, and read a note when you can't answer
-a row. Then prep each round you're facing. [`../CROSSWALK.md`](https://github.com/ramseywise/learn-ai-engineering/blob/main/practice/CROSSWALK.md) lists the rounds and drills that test
+a row. Then prep each round you're facing. `../CROSSWALK.md` lists the rounds and drills that test
 each curriculum unit.
 
 ## Role × pillar checklists
@@ -53,7 +53,7 @@ scientist predicts on unseen data, and the engineer makes both possible.
 | After the shared start | [Experimentation](../../data-analytics/03-experimentation-and-causality/readme.md), [storytelling](../../data-analytics/05-visualisation-and-storytelling/readme.md), [applied analyses](../../data-analytics/06-applied-analyses/readme.md) | [Classical ML](../../data-science/01-classical-ml/readme.md), [structuring ML projects](../../data-science/02-deep-learning/notes/03-structuring-ml-projects.md), [Bayesian analysis](../../data-analytics/04-bayesian-analysis/readme.md) | [Data engineering](../../data-engineering/00-start-here/readme.md), from [data systems and data models](../../data-engineering/01-storage-and-compute-foundations/notes/01-data-systems-and-data-models.md) onward |
 
 The shared start is [Python](../../programming/python/readme.md) with
-[Python for data analysis](../../data-analytics/01-python-for-data-analysis/readme.md), then
+[Processing data](../../data-analytics/01-python-for-data-analysis/readme.md), then
 [SQL for analytics](../../data-analytics/06-applied-analyses/notes/06-sql-for-analytics.md), then
 [probability and statistics](../../data-analytics/02-probability-and-statistics/readme.md).
 
@@ -67,7 +67,7 @@ Each line builds on the ones before it. Stats runs alongside ML, and comes first
 4. Data engineering and MLOps, any time after classical ML.
 5. System design and product, which draw on everything: revisit them repeatedly.
 
-For the whole program, see [CURRICULUM.md](https://github.com/ramseywise/learn-ai-engineering/blob/main/CURRICULUM.md).
+For the whole program, see CURRICULUM.md.
 
 ## Interview rounds
 
@@ -94,7 +94,7 @@ round.
 - A topic question goes in the checklist of the note that answers it. If no note answers it, it's a gap for the
   curriculum, not a row. Authoring and wiring steps: the [`/practice` skill](https://github.com/ramseywise/librarian/blob/main/.claude/skills/practice/SKILL.md).
 - Round files carry `units:` frontmatter where the mapping to the curriculum is clear. `make crosswalk` turns those
-  into [`../CROSSWALK.md`](https://github.com/ramseywise/learn-ai-engineering/blob/main/practice/CROSSWALK.md).
+  into `../CROSSWALK.md`.
 - New files stay local until added to the allowlist in `practice/.gitignore`, after clearing the licence and checking
   for anything personal.
 - Strip the preamble on ingest: content starts at the `#`. Anything the model said *about* the notes goes in `sources:`,

@@ -1,10 +1,15 @@
 ---
-imported_hash: 76e2fcba25cc5a45
+imported_hash: d666ca8c6209bebb
 title: References
 summary: Reading for this pillar. ★ marks a reading that changed a claim in the notes.
 order: 19
 kind: reading
 section: References
+origin: curated
+sources:
+- Books, papers and documentation listed below
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/06-applied-analyses/references.md
 ---
 

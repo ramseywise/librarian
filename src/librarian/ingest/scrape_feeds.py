@@ -1,7 +1,7 @@
 """Fetch recent RSS/Atom feed posts → raw/web/
 
-Polls the recurring blog/newsletter sources tracked in learn-ai-engineering's
-recurring-sources.md (Tier 1 + Tier 2) and drops new posts into the same raw/web/ queue that
+Polls the recurring blog/newsletter sources tracked in
+scripts/papers/recurring-sources.md (Tier 1 + Tier 2) and drops new posts into the same raw/web/ queue that
 /learn already processes for arXiv papers.
 
 Mirrors librarian/ingest/scrape_arxiv.py: fetch → parse → keyword filter → dedup → write.
@@ -32,7 +32,7 @@ import structlog
 from bs4 import BeautifulSoup
 
 from librarian.config import get_settings
-from librarian.ingest.base import ScraperBase, request_with_retry
+from librarian.ingest.base import ScraperBase, request_with_retry, safe_client
 
 log = structlog.get_logger(__name__)
 
@@ -57,7 +57,7 @@ class FeedSource:
     note: str = ""
 
 
-# Seeded from ~/workspace/learn-ai-engineering/scripts/papers/recurring-sources.md.
+# Seeded from scripts/papers/recurring-sources.md.
 # arXiv is deliberately absent — librarian/ingest/scrape_arxiv.py owns it. dair.ai is absent
 # too: recurring-sources.md records it as a hand-refreshed vendored snapshot, not a feed.
 #
@@ -422,7 +422,7 @@ def fetch_recent(
         if not source.enabled:
             log.info("feeds.skipped_disabled", feed=source.key, note=source.note)
 
-    with httpx.Client(timeout=30, follow_redirects=True, headers=HEADERS) as client:
+    with safe_client(timeout=30, headers=HEADERS) as client:
         for i, source in enumerate(active):
             if i > 0:
                 time.sleep(RATE_LIMIT_SLEEP)

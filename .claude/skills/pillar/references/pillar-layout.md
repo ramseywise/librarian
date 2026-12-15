@@ -25,6 +25,33 @@ mental model, rules of thumb, the order to read the notes in, its **Primary text
 `references.md`. The README's groupings of the notes become the deck's parts. The reading order is
 the only chapter list in the repository: a subject syllabus never lists chapters or counts them.
 
+**Shape (since 2026-11-17).** The README is the body of the module's page in the app, so it reads as
+that page. Reference pillar: `data-analytics/01-python-for-data-analysis`; the other pillars move to it
+as they are next touched. In order:
+
+1. An opening line as a plain paragraph, not a blockquote: its first sentence becomes the module summary. Then
+   `**What you should already know.**` as a checklist (`- [ ]` items), one line per thing the reader can already
+   do, each linking the note that teaches it; group by track and mark a group "helps, not required" where that
+   is true. It is a self-check that points back, and it re-teaches nothing. Both show above the lecture.
+2. `## Lecture`: the overview deck, and what it walks through. The app shows its own lecture card and drops this section.
+   A module taught as a lecture series (`slides/lectures/`, see "Lecture series" in the slides skill's `deck-spec.md`)
+   names the overview lecture here and then one lecture per submodule, in syllabus order.
+3. `## The core`: the one question the module keeps asking and how many steps answer it, in two short paragraphs.
+   The steps themselves are the syllabus rows and the overview deck's parts, so they are not listed twice.
+4. `## Syllabus`: one row per submodule (a step, covering one or more notes), with the columns
+   `Submodule | Core concepts | Study | Labs | Sources`. A submodule is a step of the work, named for what is done
+   to the data and not for the library call. Core concepts are the few ideas that make the step go right in any
+   tool. Study links the notes (a section link where one note serves two steps), Labs the notebooks and practice
+   files, Sources names book chapters, courses and papers. Every note is linked from Study or from the paragraph
+   under the table.
+5. `## Rules of thumb`, `## Builds on and feeds into`, `## Primary texts`.
+6. `## Next`: the submodule and note to start with, then what you can do after the last one and the module that
+   follows. The app drops this section and ends on its own "What's next" button.
+
+With a `## Syllabus` the app's module page does not list labs, wiki pages or references again: the rows link them.
+
+How to set up and run the labs goes in `practice/README.md`, not here.
+
 **Primary texts.** A short section naming the books and sources the pillar is built on, each taken
 from a `references.md` row and never from memory, ending with a link to `references.md` for the rest.
 
@@ -55,8 +82,12 @@ The notes are the product. Everything else in the folder serves them.
     - "Huyen, AI Engineering (O'Reilly, 2025), ch. 6"
   confidence: high             # high | medium | low
   cleaned: 2026-10-31
+  depth: core                  # intro | core | deep; optional until the tagging is done
+  depth_sections:              # optional: only sections whose depth differs; a subsection may override
+    "Why the estimator is biased": deep
   ---
   ```
+  How to choose a depth: [depth-rubric.md](depth-rubric.md).
 - **Prose first**, with claims stated plainly and each number given with the setup it holds
   under ("on SWE-bench Verified", "at 7B").
 - **Code** in fenced blocks, short enough to read in place. A runnable lab goes in
@@ -94,7 +125,9 @@ parts in this order. `make chapter-check PILLAR=<pillar>` checks them.
    an ASCII diagram in a `text` fence written for the note.
 4. **`## Pitfalls`.** What practitioners get wrong, with the symptom.
 5. **`## Try it`.** Two to four exercises with answers in a `<details>` block or linked to `practice/`.
-6. **`## Interview checklist`.** A table of questions with the answers filled in.
+6. **`## Interview checklist`.** A table of questions with the answers filled in. Each row becomes a flashcard. Optional
+   columns after the answer, in any order, give the card more: `In depth` (the explanation behind the short answer),
+   `Depth` (`intro`, `core` or `deep`) and `Sources` (references, `;` between them). Rules: `depth-rubric.md`, "Flashcards".
 7. **`## Next`.** The link to the following note, or to the next pillar on the last note.
 
 Python, SQL and TypeScript modules under `programming/` are exercise-driven at 300 to 600 words and are exempt from the length and shape above. TypeScript 01-09 and the SQL capstone still need three of the sections, in chapter order: `## Pitfalls`, `## Try it` where the note names a lab under `practice/`, and `## Next`. `librarian courses check chapters` gates that subset (`make chapter-check-all`). New `programming/` chapters and tracks, such as `software-design/` and Python 03/08 and 03/09, follow the full standard.

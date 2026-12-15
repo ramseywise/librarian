@@ -1,10 +1,28 @@
 ---
-imported_hash: 776966bfe4193e7f
+imported_hash: 3a5e525bbb74cc48
 title: 1 — What a Harness Is
 summary: 'A model that answers well in a demo can still fail in production for reasons no better prompt fixes: it declares done without checking, repeats the same failing call, or takes an action nobody can undo.'
 order: 2
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://addyosmani.com/blog/agent-harness-engineering/
+- https://www.langchain.com/blog/the-anatomy-of-an-agent-harness
+- https://harness-engineering.ai/blog/what-is-harness-engineering/
+- https://robearlam.com/blog/an-introduction-to-harness-engineering
+- https://ai-native-playbook.vercel.app/guides/the-machine/harness-engineering
+- https://openai.com/index/harness-engineering/
+- https://docs.langchain.com/oss/python/concepts/products
+- https://github.com/walkinglabs/learn-harness-engineering
+- Bojie Li, AI Agents in Depth (2026), ch. 1, 5 — https://github.com/bojieli/ai-agent-book
+- Agashe et al., Evolving Agent Interfaces (2026), arXiv 2610.28601 — https://arxiv.org/abs/2610.28601
+- https://github.com/openclaw/openclaw
+- 'Karpathy, AISN 2026 talk (secondary: YouTube breakdown)'
+- https://arxiv.org/abs/2603.25723
+- https://arxiv.org/abs/2605.18747
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/01-what-a-harness-is.md
 ---
 

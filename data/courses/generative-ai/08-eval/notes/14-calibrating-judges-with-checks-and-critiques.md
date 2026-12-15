@@ -1,10 +1,25 @@
 ---
-imported_hash: ab8d8f11896d01d6
+imported_hash: ff3bf3edc801e003
 title: 14 — Calibrating Judges with Checks and Critiques
 summary: Note 15's calibration tells you how often a judge is wrong.
 order: 19
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2602.07996
+- https://arxiv.org/abs/2605.23970
+- https://arxiv.org/abs/2603.05167
+- https://arxiv.org/abs/2305.04388
+- https://arxiv.org/abs/2307.13702
+- https://arxiv.org/abs/2402.14897
+- https://arxiv.org/abs/2505.05410
+- https://arxiv.org/abs/2404.12272
+- https://arxiv.org/abs/2401.03038
+- https://arxiv.org/abs/1711.10160
+- https://arxiv.org/abs/2611.09291
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/generative-ai/08-eval/notes/14-calibrating-judges-with-checks-and-critiques.md
 ---
 
@@ -260,6 +275,12 @@ That clean story needs three corrections.
 - **v2 is the code check.** Its table against the checks has empty off-diagonals, because we rewrote the judge into the same rule. That breaks limit (d): nothing now cross-checks anything, and if code can do this, you don't need a judge for it. With a real model you'd change the prompt, and the judge would stay a separate instrument.
 - **The perfect test score is a property of the setup.** The planted failures were built to be provable by exactly this rule. No conclusion about judges follows.
 - **Some tags can't appear.** "Cited evidence not in input" and "reasoning supports one verdict, label says the other" are impossible here, because the verdict is `bool(evidence)` and the evidence is drawn from the input. "Right verdict, wrong reason" never appears in pure form either: no labelled failure is flagged by low overlap alone. What does appear is a padded reason, 6 rows on dev where low overlap sits beside real evidence. The mix above tells you nothing about what a real model's critiques will show.
+
+## A fourth source: workflow outcomes
+
+Parts 1 to 3 start from labels a person already supplied. When hand labels are scarce, [AutoRefine](https://arxiv.org/abs/2611.09291) calibrates a judge's prompt directly against noisy outcome labels a workflow already produces — tests pass or fail, or a diff merged versus abandoned — by adding an **informed teacher**: a second LLM that sees the judge's inputs plus the outcome, keeps a label with a written justification, or abstains when the outcome can't be explained from what the judge sees. On a held-out set with an execution oracle (outcome labels used directly, no teacher), calibration alone raised a rubric judge's Scott's pi from 0.36 to 0.60, well past threshold tuning; on a production coding agent's real merge/abandon labels, recalibrating a deployed judge after the agent changed raised pi on an independent slice of current diffs (n=17) from 0.16 to 0.51 (CI [0.00, 0.74]), though the same recalibration made things worse on legacy diffs ([arXiv:2611.09291](https://arxiv.org/abs/2611.09291) (Shahidi et al., 2026-11, preprint)).
+
+The teacher is conservative, not a free pass on labelling, and the abstentions say something about critiques too. On the production agent's calibration set it kept most failing diffs mislabelled PASS (19 of 22) rather than overturn them, and in a separate reference-free oracle study it did the same on 10 of 11; where it abstained on hidden-test failures, blind human reviewers missed nearly all of the same failures (23 and 22 of 25). That cuts both ways against limit (d) above: the teacher and the judge share a model family, so agreement between them is evidence of shared method variance, not independent confirmation, and the authors say so themselves. Read this as a way to get a cheap, noisy training split when hand labels are too expensive to collect at scale, not as a substitute for the held-out human-labelled test note 15 still asks for.
 
 ## Part 4: test whether a critique reports what drove the verdict
 

@@ -1,10 +1,22 @@
 ---
-imported_hash: f83d6180d7ff4c14
+imported_hash: e047088a4dc49d7f
 title: 2 — Probability Foundations
 summary: Larkspur's fraud filter is 99% accurate, it flagged an order, and the support lead wants to cancel it.
 order: 3
 kind: reading
 section: Notes
+tier: foundations
+origin: synthesis
+sources:
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 5, Probability; ch. 6, Operations on distributions)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 1-2, expected value, sampling)
+- Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 4, The p Value and the Base Rate Fallacy; ch. 3, Pseudoreplication)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/ (ch. 3, Bayesian inference)
+- https://www.stat.berkeley.edu/users/aldous/134/grinstead.pdf (Grinstead and Snell, Introduction to Probability; link only, ch. 4 read)
+- https://doi.org/10.1007/s10618-008-0114-1
+- https://doi.org/10.1371/journal.pmed.0020124
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/02-probability-foundations.md
 ---
 
@@ -223,6 +235,24 @@ corr(mon, tue) | not engaged +0.000
 
 Opening Monday's and Tuesday's emails have a correlation of 0.28 across all users, and essentially zero within each engagement level. This is the structure behind confounding in [causal inference](../../03-experimentation-and-causality/notes/04-correlation-and-causation.md): a shared cause induces correlation that vanishes when you condition on it.
 
+Independence is also something you can build with. Suppose a coin lands heads with an unknown probability p, and you need a fair one. Flip it twice. Heads then tails has probability p(1 − p) and tails then heads has (1 − p)p, which are equal whatever p is, because the flips are independent. So call the first heads and the second tails, and start again on two of a kind. This is von Neumann's trick.
+
+```python
+rng = np.random.default_rng(12)
+flips = rng.random(2_000_000) < 0.7                  # a coin that lands heads 70% of the time
+first, second = flips[0::2], flips[1::2]
+keep = first != second                               # HT or TH; throw away HH and TT
+print(f"raw heads {flips.mean():.3f}, heads among kept pairs {first[keep].mean():.3f}")
+print(f"flips per fair bit {flips.size / keep.sum():.2f}, theory 1/(p(1-p)) = {1 / (0.7 * 0.3):.2f}")
+```
+
+```text
+raw heads 0.700, heads among kept pairs 0.500
+flips per fair bit 4.76, theory 1/(p(1-p)) = 4.76
+```
+
+The price is flips. A pair is kept with probability 2p(1 − p), so a fair bit costs 1/(p(1 − p)) flips on average: 4 for a coin that was fair already, 4.76 here, and more as the bias grows.
+
 ## Random variables, expectation and variance
 
 A *random variable* assigns a number to each outcome. It has a probability mass function if discrete, a density if continuous, and a CDF either way. Two numbers summarise it. The expectation E[X] is its long-run mean. The variance Var(X) = E[(X − E[X])²] is its mean squared distance from that mean, and its square root is the standard deviation. A worked case from Bruce and Bruce: a webinar attendee buys a $300 service with probability 5%, a $50 one with 15% and nothing otherwise, so the expected value per attendee is 0.05 × 300 + 0.15 × 50 = $22.50 per month (*Practical Statistics*, ch. 1).
@@ -406,6 +436,9 @@ Both sides match. The second identity is the reason for two later techniques. St
 | Why does a standard error shrink with √n? | Independent variances add to nσ², and dividing the sum by n leaves σ²/n. That independence is what breaks with repeated users. |
 | Law of total variance in one line? | Total variance is the mean within-group variance plus the variance of group means, which is why knowing groups can reduce noise. |
 | Independent vs conditionally independent? | Neither implies the other. A shared cause makes variables dependent overall but independent given the cause. |
+| Define variance. | Var(X) = E[(X − E[X])²], the mean squared distance of X from its mean. Its square root is the standard deviation. |
+| What is an expected value? | The long-run mean of a random variable, E[X]. A webinar attendee who buys a 300-dollar service with probability 5% and a 50-dollar one with 15% is worth 0.05 × 300 + 0.15 × 50 = 22.50 dollars a month. |
+| How do you get a fair coin from a biased one? | Flip twice. Heads-tails and tails-heads are equally likely whatever the bias, so call one heads and the other tails, and flip again on a matching pair. A fair bit costs 1/(p(1 − p)) flips on average. |
 
 ---
 

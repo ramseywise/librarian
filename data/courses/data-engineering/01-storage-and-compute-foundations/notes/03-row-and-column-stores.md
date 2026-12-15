@@ -1,10 +1,19 @@
 ---
-imported_hash: fd4a0792fcbe78c8
+imported_hash: 9fa227fb002c312d
 title: 3 — Row and column stores
 summary: Ask a database for one customer's record and it wants its rows together on disk.
 order: 4
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 3
+- https://doi.org/10.1145/1376616.1376712
+- https://doi.org/10.1145/3226595.3226638
+- https://doi.org/10.1145/3299869.3320212
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/03-row-and-column-stores.md
 ---
 

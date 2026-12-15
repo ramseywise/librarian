@@ -1,10 +1,17 @@
 ---
-imported_hash: 6db296836e62cdad
+imported_hash: 8d7826f17f657e9c
 title: 'Example: Automated Code Review Agent'
 summary: '"Design an agent that reviews pull requests and posts review comments.'
 order: 67
 kind: reading
 section: System design round / Examples
+units:
+- generative-ai/03-agentic-foundations
+- generative-ai/04-agentic-frameworks
+- generative-ai/07-agentic-applications
+- ai-engineering/03-harness-engineering
+- ai-engineering/04-loop-engineering
+- ai-engineering/05-graph-engineering
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/examples/agent-system.md
 ---
 

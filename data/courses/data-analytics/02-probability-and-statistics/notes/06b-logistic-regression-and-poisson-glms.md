@@ -1,10 +1,22 @@
 ---
-imported_hash: 30788be4fc044836
+imported_hash: 00a6dc0229cb5d92
 title: 6b — Logistic regression and Poisson GLMs
 summary: For a yes/no outcome, a straight line can predict probabilities outside 0 and 1.
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), https://www.statlearning.com/ (ch. 4, Classification, §4.3 and §4.6)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 5, Classification)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/ (ch. 5, exponential families; ch. 8, GLMs)
+- McElreath, Statistical Rethinking (CRC Press, 2015) (ch. 9, link functions; ch. 10, binomial and Poisson regression; ch. 11, ordered categorical outcomes)
+- https://arxiv.org/abs/0901.4011
+- https://doi.org/10.1214/08-aoas191 (separation)
+- https://www.statsmodels.org/stable/index.html
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/06b-logistic-regression-and-poisson-glms.md
 ---
 
@@ -286,6 +298,7 @@ Mass leaves the low ratings and lands on the high ones, and the mean rises from 
 | Your logistic coefficient is 28 with SE in the thousands. What now? | Separation. Check for a predictor that splits the outcome perfectly, then regularise or use a weakly informative prior. |
 | What is deviance? | Twice the log-likelihood gap from a model that fits every row exactly: a GLM's version of the residual sum of squares. The drop from null to residual deviance is a likelihood-ratio test. |
 | What is overdispersion? | Count variance above the mean. A Poisson fit then has SEs too small, so use robust SEs or a negative binomial. |
+| What is logistic regression, and is it a linear model? | A model for a yes/no outcome, where a straight line can predict outside 0 and 1. It is linear in the log-odds, and the logistic function then squashes the prediction into a probability. |
 
 ---
 

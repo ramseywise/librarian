@@ -1,6 +1,6 @@
 ---
 name: papers
-description: "Integrate queued or downloaded papers (DAIR AI Papers of the Week and PDFs already in the repo) into the course: read each PDF in its home's sources/, add a row to that home's references.md, write the finding into the note it maps to, and pull the key figure into sources/images/. Works for ai-engineering and generative-ai pillars and the subject homes (data-analytics, data-science, data-engineering, programming). Optional filter: /papers loop, /papers rag, /papers rag tier:1, /papers 2610.28577, /papers cited (audit papers the notes already cite), /papers filed. {{RUN_FROM}}"
+description: "Integrate queued or downloaded papers (DAIR AI Papers of the Week and PDFs already in the repo) into the course: read each PDF in its home's sources/, add a row to that home's references.md, write the finding into the note it maps to, and pull the key figure into the private assets/sources/images/. Works for ai-engineering and generative-ai pillars and the subject homes (data-analytics, data-science, data-engineering, programming). Optional filter: /papers loop, /papers rag, /papers rag tier:1, /papers 2610.28577, /papers cited (audit papers the notes already cite), /papers filed. {{RUN_FROM}}"
 ---
 
 You are integrating research papers into the AI-engineering course notes. The weekly job
@@ -153,18 +153,12 @@ Use **★** only for papers that change a claim (contradicts / strong extends).
   uv run -q --with pymupdf python scripts/papers/figures.py captions <pdf>
   uv run -q --with pymupdf python scripts/papers/figures.py list <pdf> --pages 1-8
   uv run -q --with pymupdf python scripts/papers/figures.py extract <pdf> --page P --xref X \
-      --out <home>/sources/images/<author>-<short-title>-fig<N>.png
+      --out data/courses/private/<home>/assets/sources/images/<author>-<short-title>-fig<N>.png
   ```
   Use `crop --clip x0,y0,x1,y1` for vector figures (no xref); render the page with `page`
   first and look at it with Read to choose the box. Look at the saved PNG before embedding
   it.
-{{#librarian}}
-  Then copy a kept PNG to `data/courses/<home>/assets/sources/images/` in this repo's private mirror
-  (`data/courses/private/...`, no licence to share) and embed it as `../assets/sources/images/<file>`.
-{{/}}
-{{#lae}}
-  Embed it as `../sources/images/<file>`.
-{{/}}
+  The PNG goes to the private tree (no licence to share); embed it as `../assets/sources/images/<file>`.
   Caption it the way the notes already do:
   `*Image Source: <Author>, [<Title>](https://...) (<year>), Fig. <N>*`, plus the licence when there is one.
   At most one figure per paper; none is fine.

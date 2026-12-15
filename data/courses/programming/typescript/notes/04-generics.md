@@ -1,10 +1,22 @@
 ---
-imported_hash: 8bacbe66b7c187a0
+imported_hash: fd51f7221af94010
 title: 4 — Generics
 summary: T is inferred from the arguments, so you rarely write first<number>(…).
 order: 5
 kind: reading
 section: Notes
+wiki:
+- ts-generics
+- ts-constraints
+- ts-keyof
+- ts-indexed-access
+- ts-overloads
+origin: curated
+sources:
+- TypeScript Handbook, Generics — https://www.typescriptlang.org/docs/handbook/2/generics.html (CC-BY 4.0; paraphrased)
+- typescript-exercises — https://github.com/typescript-exercises/typescript-exercises (MIT; vendored in practice/)
+- type-challenges by Anthony Fu — https://github.com/type-challenges/type-challenges (MIT; vendored in practice/)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/typescript/notes/04-generics.md
 ---
 

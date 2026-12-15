@@ -1,10 +1,23 @@
 ---
-imported_hash: c3a8af640a986eda
+imported_hash: 6ae701ff9b648dd8
 title: 6 — Regression and GLMs
 summary: Larkspur's A/B test has 20,000 users and an effect that a t-test finds at p = 0.0001.
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), https://www.statlearning.com/ (ch. 3, Linear Regression)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 4, Regression and Prediction)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/ (ch. 7, ridge; ch. 16-18, lasso, boosting and neural networks as GLM relatives)
+- https://www.statsmodels.org/stable/index.html
+- McKinney, Python for Data Analysis (O'Reilly, 2nd ed., 2017) (ch. 13, Introduction to Modeling Libraries in Python)
+- https://doi.org/10.3368/jhr.50.2.317 (Cameron and Miller, J. Human Resources, 2015; authors' draft read)
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 9, Correlation)
+- Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 7, Continuity Errors; ch. 8, Model Abuse)
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/06-regression-and-glms.md
 ---
 
@@ -456,6 +469,8 @@ The first model is the *right* one for the question "did the checkout work?", an
 | When do you need robust or clustered SEs? | Robust when variance is non-constant, typical of money. Clustered when rows repeat within a unit or the randomisation unit is coarser than the row. |
 | Show that a t-test is a regression. | Regress the outcome on a 0/1 group. The coefficient is the difference in means, and its t matches the pooled t-test. |
 | What does multicollinearity do? | Inflates coefficient SEs and makes individual coefficients unstable. It does not bias them and rarely hurts prediction. |
+| What are the assumptions of linear regression? | In the order they usually matter: the sample represents what you claim, errors are independent, the relationship is additive and linear, error variance is constant, and errors are Normal (rarely important with large n). |
+| How do you read the intercept and a coefficient? | A coefficient is a conditional difference: comparing cases with the same other inputs. The intercept is the prediction when all regressors are zero. |
 
 ---
 

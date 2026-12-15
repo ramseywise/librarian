@@ -1,10 +1,44 @@
 ---
-imported_hash: 8500d8dbe70075dc
+imported_hash: 8fd07e9dafc300f5
 title: 7 — Evaluating Multimodal Systems
 summary: The invoice assistant passes its benchmark at 90%, and users complain anyway.
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://doi.org/10.1007/978-3-319-10599-4_29
+- https://arxiv.org/abs/2201.12086
+- https://arxiv.org/abs/1412.2306
+- https://arxiv.org/abs/1409.0575
+- https://arxiv.org/abs/1602.07332
+- https://arxiv.org/abs/1612.00837
+- https://arxiv.org/abs/1811.10830
+- https://arxiv.org/abs/2305.10355
+- https://arxiv.org/abs/2405.17247
+- https://arxiv.org/abs/2307.06281
+- https://arxiv.org/abs/2301.04856
+- https://arxiv.org/abs/2307.16125
+- https://arxiv.org/abs/2402.00253
+- https://arxiv.org/abs/2404.18930
+- https://arxiv.org/abs/2410.13848
+- https://arxiv.org/abs/1706.08500
+- https://arxiv.org/abs/1801.03924
+- https://arxiv.org/abs/2410.21943
+- https://arxiv.org/abs/2403.03163
+- https://arxiv.org/abs/2512.03746
+- https://arxiv.org/abs/2306.05424
+- https://arxiv.org/abs/1802.08218
+- https://doi.org/10.1007/978-3-319-10602-1_48
+- https://arxiv.org/abs/2209.09513
+- https://arxiv.org/abs/1902.09506
+- https://arxiv.org/abs/1906.00067
+- https://arxiv.org/abs/2306.13394
+- https://arxiv.org/abs/2311.16502
+- https://arxiv.org/abs/1505.04870
+- https://arxiv.org/abs/2308.02490
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/07-evaluating-multimodal-systems.md
 ---
 

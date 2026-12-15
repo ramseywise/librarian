@@ -1,10 +1,13 @@
 ---
-imported_hash: 2d3f4548e1da9c88
+imported_hash: 83e175a3b472c9fd
 title: 'Example: Eval Pipeline for an LLM Product'
 summary: '"Design an evaluation system for an LLM-powered product.'
 order: 68
 kind: reading
 section: System design round / Examples
+units:
+- generative-ai/08-eval
+- generative-ai/06-observability
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/examples/eval-harness.md
 ---
 

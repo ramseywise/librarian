@@ -78,6 +78,15 @@ def readme_of(pillar: Path) -> Path | None:
     return None
 
 
+def note_path(root: Path, note: str) -> Path:
+    """Where an edge's target is on disk. A spec written upstream names `README.md`, which the mirror keeps as
+    `readme.md`: a case-sensitive filesystem needs the name that is there."""
+    path = root / note
+    if path.name.lower() == "readme.md" and not path.is_file():
+        return readme_of(path.parent) or path
+    return path
+
+
 def _readme_name(pillar: Path) -> str:
     readme = readme_of(pillar)
     return readme.name if readme else "readme.md"
@@ -122,29 +131,47 @@ SYLLABUS_HEADINGS = ("## Syllabus", "## Reading order")
 def syllabus_order(pillar: str, root: Path = ROOT) -> list[str]:
     """The pillar's notes in reading order: as the README's syllabus links them, then any it doesn't.
 
-    The syllabus is the README's "## Syllabus" section, or its "## Reading order" where it has none.
+    The syllabus is the README's "## Syllabus" section, or its "## Reading order" where it has none. Where
+    the section holds a table, only the table's links count.
     """
     readme = readme_of(root / pillar)
     text = readme.read_text(encoding="utf-8") if readme else ""
     start = next((at for h in SYLLABUS_HEADINGS if (at := text.find(f"\n{h}\n")) >= 0), -1) + 1
     end = text.find("\n## ", start + 1)
+    section = text[start : end if end > 0 else None]
+    # a syllabus table sets the order by its rows, so a note the prose around it mentions does not
+    rows = [line for line in section.splitlines() if line.startswith("|")]
     linked = [
         f"{pillar}/{m}"
-        for m in LINK.findall(text[start : end if end > 0 else None])
+        for m in LINK.findall("\n".join(rows) if rows else section)
         if m.startswith("notes/")
     ]
     every = [p.relative_to(root).as_posix() for p in sorted((root / pillar / "notes").glob("*.md"))]
     return [p for p in dict.fromkeys(linked) if p in every] + [p for p in every if p not in linked]
 
 
-def position(lecture: Lecture, root: Path = ROOT) -> tuple[int, int]:
-    """(this lecture's place, the lectures the series will have): one per note, plus the overview."""
+def position(
+    lecture: Lecture, root: Path = ROOT, lectures: list[Lecture] | None = None
+) -> tuple[int, int]:
+    """(this lecture's place, the lectures the series will have): the overview, then one per unit.
+
+    A unit is a lecture and the notes it covers, or a note no lecture covers yet, so a lecture over a whole
+    submodule counts once.
+    """
     order = syllabus_order(lecture.pillar, root)
-    total = len(order) + 1
+    series = [*(load_lectures(root) if lectures is None else lectures), lecture]
+    owner = {
+        note: lec.spec.resolve()
+        for lec in series
+        if lec.pillar == lecture.pillar and not lec.overview
+        for note in lec.covers
+    }
+    units = list(dict.fromkeys(owner.get(note, note) for note in order))
+    total = len(units) + 1
     if lecture.overview:
         return 1, total
-    indices = [order.index(c) for c in lecture.covers if c in order]
-    return (min(indices) + 2 if indices else total), total
+    here = lecture.spec.resolve()
+    return (units.index(here) + 2 if here in units else total), total
 
 
 def label(note: str, lectures: list[Lecture], root: Path = ROOT, here: str = "") -> str:
@@ -154,7 +181,7 @@ def label(note: str, lectures: list[Lecture], root: Path = ROOT, here: str = "")
     for lecture in lectures:
         if note in lecture.covers:
             return f"{lecture.title}{where}"
-    path = root / note
+    path = note_path(root, note)
     return f"{note_title(path) if path.is_file() else note}{where}, notes only"
 
 
@@ -165,7 +192,7 @@ def slide_label(note: str, lectures: list[Lecture], root: Path = ROOT, here: str
     for lecture in lectures:
         if note in lecture.covers:
             return f"{lecture.title}{where}"
-    path = root / note
+    path = note_path(root, note)
     return f"{note_title(path) if path.is_file() else Path(note).stem}{where}"
 
 
@@ -178,14 +205,14 @@ def problems(lectures: list[Lecture], root: Path = ROOT) -> list[str]:
         if not lecture.covers:
             found.append(f"{name}: covers nothing")
         for note in lecture.covers:
-            if not (root / note).is_file():
+            if not note_path(root, note).is_file():
                 found.append(f"{name}: covers {note}, which does not exist")
             if note in owner:
                 found.append(f"{name}: {note} is already covered by {owner[note]}")
             owner[note] = name
         for edge in EDGES:
             for note in getattr(lecture, edge):
-                if not (root / note).is_file():
+                if not note_path(root, note).is_file():
                     found.append(f"{name}: {edge} {note}, which does not exist")
     needs = {
         f"{lec.pillar}/{lec.stem}": {owner[n] for n in lec.requires if n in owner}

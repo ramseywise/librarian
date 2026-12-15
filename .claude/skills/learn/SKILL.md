@@ -138,7 +138,7 @@ Addy Osmani (tier 1) | Published: YYYY-MM-DD
 
 ---
 To add to a pillar reading list, copy the URL and link it from the relevant
-05-RL/ or pillar README. No automated LAE writes — the human decides what enters
+05-RL/ or pillar README. No automated course writes — the human decides what enters
 the curriculum.
 ```
 

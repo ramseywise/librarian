@@ -1,10 +1,43 @@
 ---
-imported_hash: 8e416bd1f3dd01b0
+imported_hash: 2d74ffa580640fba
 title: 1 — API design
 summary: An API is a contract between programs that fail independently.
 order: 2
 kind: reading
 section: Notes
+wiki:
+- http-method-semantics
+- idempotency
+- idempotency-key
+- etag
+- conditional-request
+- lost-update
+- problem-details
+- offset-pagination
+- keyset-pagination
+- opaque-cursor
+- graphql
+- n-plus-one-query
+- query-cost-limit
+- grpc
+- protobuf-varint
+- deadline-propagation
+- api-versioning
+origin: synthesis
+sources:
+- RFC 9110, HTTP Semantics — https://www.rfc-editor.org/rfc/rfc9110
+- RFC 6585, Additional HTTP Status Codes — https://www.rfc-editor.org/rfc/rfc6585
+- RFC 9457, Problem Details for HTTP APIs — https://www.rfc-editor.org/rfc/rfc9457
+- RFC 8288, Web Linking — https://www.rfc-editor.org/rfc/rfc8288
+- Stripe API docs, Idempotent requests — https://docs.stripe.com/api/idempotent_requests
+- 'GraphQL docs: Pagination, Performance, Security, Schema design — https://graphql.org/learn/'
+- 'gRPC docs: Core concepts, Deadlines, Status codes, Retry — https://grpc.io/docs/'
+- Protocol Buffers docs, Encoding — https://protobuf.dev/programming-guides/encoding/
+- OWASP API Security Top 10 2023 — https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+- OWASP API4:2023 Unrestricted Resource Consumption — https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/
+- Google SRE Book, Addressing Cascading Failures — https://sre.google/sre-book/addressing-cascading-failures/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/01-api-design.md
 ---
 
@@ -17,6 +50,8 @@ source: learn-ai-engineering/programming/backend-and-system-design/notes/01-api-
 ## What each method promises
 
 An API is a contract between programs that fail independently. A mobile app sends `POST /payments`, the connection dies, and the app has to decide whether to send it again. The answer has to be in the contract, because nothing else can tell the client what happened.
+
+REST is the style most of this chapter works in. The API is a set of resources named by URLs. Clients act on them with the standard HTTP methods and exchange representations of them, usually JSON. And each request carries everything the server needs to answer it, so no session state lives on the server between calls. That last property is what lets any replica answer any request and lets caches sit in between.
 
 HTTP states the contract in its method semantics. [RFC 9110 §9.2.1](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1) calls GET, HEAD, OPTIONS and TRACE *safe*: the client asks for no change to server state. [§9.2.2](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2) adds PUT and DELETE to the *idempotent* methods: sending the request many times has the same intended effect as sending it once. POST is neither, and the same section says a client should not automatically retry a non-idempotent request without knowing it is safe to, and a proxy must not.
 
@@ -586,6 +621,7 @@ There are 100,000 pages. With offset, page *k* skips 100·(k − 1) rows, so the
 | REST or gRPC between services? | gRPC if you own both ends and want typed contracts, deadlines and streaming; REST when clients are many or unknown. |
 | What is deadline propagation? | One absolute deadline for the whole call tree; each hop passes on what remains so nobody works for a caller that has gone. |
 | 401 or 403? | 401 means not authenticated; 403 means authenticated and refused. See [chapter 2](02-auth-sessions-jwt-oauth.md). |
+| What is REST? | A style where the API is resources named by URLs, acted on with the standard HTTP methods through representations such as JSON, with every request self-contained. Statelessness lets any replica answer and caches sit in between. |
 
 ## Next
 

@@ -1,10 +1,19 @@
 ---
-imported_hash: 0941ee6a3d4b4a91
+imported_hash: 696533e6631030bc
 title: References
 summary: Every row here was read for this track, and the "Read" column says how much.
 order: 9
 kind: reading
 section: References
+origin: curated
+sources:
+- https://github.com/python/cpython/tree/v3.14.7/Objects
+- https://pages.cs.wisc.edu/~remzi/OSTEP/
+- https://jeffe.cs.illinois.edu/teaching/algorithms/
+- https://courses.csail.mit.edu/6.042/spring18/mcs.pdf
+- https://www.rfc-editor.org/rfc/rfc9293
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/references.md
 ---
 

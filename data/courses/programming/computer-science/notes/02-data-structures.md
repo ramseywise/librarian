@@ -1,10 +1,40 @@
 ---
-imported_hash: 88d8ec9e667f8eb4
+imported_hash: 544df5429e88bb09
 title: 2 — Data structures
 summary: 'A Python list holds a C array of pointers plus two numbers: the length, and how many slots are allocated.'
 order: 3
 kind: reading
 section: Notes
+wiki:
+- arrays-hashing
+- linked-list
+- stack
+- heap
+- trees
+- tries
+- design
+- dynamic-array
+- hash-table
+- open-addressing
+- cpython-list
+- cpython-dict
+- hash-flooding
+- powersort
+- key-sharing-dict
+origin: synthesis
+sources:
+- CPython 3.14.7, Objects/dictobject.c — https://github.com/python/cpython/blob/v3.14.7/Objects/dictobject.c
+- CPython 3.14.7, Objects/dictnotes.txt — https://github.com/python/cpython/blob/v3.14.7/Objects/dictnotes.txt
+- CPython 3.14.7, Objects/listobject.c — https://github.com/python/cpython/blob/v3.14.7/Objects/listobject.c
+- CPython 3.14.7, Objects/listsort.txt — https://github.com/python/cpython/blob/v3.14.7/Objects/listsort.txt
+- Raymond Hettinger, More compact dictionaries with faster iteration, python-dev 2012 — https://mail.python.org/pipermail/python-dev/2012-December/123028.html
+- Crosby and Wallach, Denial of Service via Algorithmic Complexity Attacks, USENIX Security 2003 — https://www.usenix.org/legacy/events/sec03/tech/full_papers/crosby/crosby.pdf
+- PEP 456, Secure and interchangeable hash algorithm — https://peps.python.org/pep-0456/
+- PEP 412, Key-Sharing Dictionary — https://peps.python.org/pep-0412/
+- 'Python docs: Time complexity, collections, heapq, bisect, Sorting techniques — https://docs.python.org/3/builtins/time-complexity.html'
+- https://arxiv.org/abs/1805.04154
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/notes/02-data-structures.md
 ---
 
@@ -609,6 +639,25 @@ heap invariant: True
 
 On 2 million latencies, the library version is 28 times faster than sorting and holds only 100 items. It also works on a stream you can't hold in memory. Dijkstra's algorithm in [chapter 3](03-algorithm-patterns.md#graphs-are-one-loop-with-a-different-bag) uses the same structure as a priority queue. When `k` is close to `n`, a full sort is simpler and competitive, so use a heap when `k` is small.
 
+The `k` most frequent items are the same job after a count. A `Counter` is one pass over `n` items, and a heap of size `k` over the `d` distinct keys costs `d log k`:
+
+```python
+import heapq
+from collections import Counter
+
+words = "the cat sat on the mat and the dog sat on the log".split()
+counts = Counter(words)
+print(heapq.nlargest(2, counts.items(), key=lambda kv: kv[1]))
+print(counts.most_common(2))
+```
+
+```text
+[('the', 4), ('sat', 2)]
+[('the', 4), ('sat', 2)]
+```
+
+`most_common(k)` is that `nlargest` call, so use it. Sorting all the counts would be `d log d`, which only matters when there are many distinct keys.
+
 ## Sorted lists and bisect
 
 `bisect` does binary search over a sorted list, in `log n` comparisons. Its `insort` also has to insert, which is `O(n)`, as [the docs warn](https://docs.python.org/3/library/bisect.html). So maintaining a sorted list one item at a time is quadratic overall, and in practice the shift dominates long before the search does:
@@ -981,6 +1030,7 @@ The general approach is to write down the operations and how often each happens,
 | Top k of a stream? | A min-heap of size k: `O(n log k)` time and `O(k)` memory. |
 | When is a linked list worth it? | When you hold node references and splice at them, as in an LRU. Otherwise the memory and pointer-chasing cost more. |
 | How do you build an LRU cache? | A dict from key to node in a doubly linked list. Both operations are constant time, and `OrderedDict` packages that. |
+| How do you find the k most frequent items? | Count with a `Counter`, then keep a heap of size k over the distinct keys: n + d log k. `Counter.most_common(k)` does exactly that. |
 
 ## See also
 

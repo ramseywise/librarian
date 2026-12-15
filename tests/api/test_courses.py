@@ -12,6 +12,7 @@ inject a fake neighbour function. The real MiniLM model is never loaded here.
 from __future__ import annotations
 
 import sys
+import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -39,6 +40,18 @@ updated: 2026-10-28
 
 # {title}
 """
+
+
+@pytest.fixture(autouse=True)
+def _no_served_catalog(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Start every test with no catalog to serve.
+
+    `catalog()` hands back the last catalog it built while another thread holds the build
+    lock. A test that ran earlier (or its app's warm-up thread) can leave the real catalog
+    there, and the tmp tree a fixture patched in would never be read. CI ran into this and
+    local runs did not.
+    """
+    monkeypatch.setattr(courses, "_current", None)
 
 
 def _write(path: Path, text: str) -> None:
@@ -263,6 +276,25 @@ def test_practice_lists_drills_with_filters_and_concepts(client: TestClient) -> 
     assert "drill" not in client.get("/api/courses/lessons/basics/01-python/vars").json()
 
 
+def test_a_lesson_carries_its_depth_only_when_tagged(client: TestClient) -> None:
+    _write(
+        courses.COURSES_DIR / "basics" / "01-python" / "tagged.md",
+        "---\ntitle: Tagged\ntier: specialist\ndepth: core\n"
+        "depth_sections:\n  Proof: deep\n  Aside: expert\n"
+        "---\n\n## Proof\n\nBody.\n",
+    )
+    _write(
+        courses.COURSES_DIR / "basics" / "01-python" / "mistagged.md",
+        "---\ntitle: Mistagged\ntier: expert\ndepth: senior\n---\n\nBody.\n",
+    )
+    tagged = client.get("/api/courses/lessons/basics/01-python/tagged").json()
+    assert tagged["depth"] == "core" and tagged["depthSections"] == {"Proof": "deep"}
+    assert tagged["tier"] == "specialist"
+    for lesson in ("mistagged", "vars"):
+        detail = client.get(f"/api/courses/lessons/basics/01-python/{lesson}").json()
+        assert not {"tier", "depth", "depthSections"} & set(detail)
+
+
 def test_practice_attaches_attempts_from_an_imported_drill_log_without_notes(
     client: TestClient, tmp_path: Path, owner: User
 ) -> None:
@@ -324,6 +356,12 @@ def test_semantic_neighbours_rank_after_explicit_and_mentions(
     assert [c["id"] for c in intro["concepts"]] == ["context-engineering", "hybrid-search"]
     loop = client.get("/api/courses/lessons/gen-ai/02-agents/loop").json()
     assert [c["id"] for c in loop["concepts"]] == ["context-engineering"]
+    # The syllabus tells the two apart: only the loop's link came from the embedder.
+    lessons = courses.catalog().lessons
+    assert (lessons["gen-ai/01-rag/intro"].semantic, lessons["gen-ai/02-agents/loop"].semantic) == (
+        0,
+        1,
+    )
     # The by-concept index (graph → course direction) sees semantic links too.
     hits = client.get("/api/courses/concept/context-engineering").json()
     assert "gen-ai/02-agents/loop" in [h["id"] for h in hits]
@@ -368,6 +406,9 @@ def test_semantic_failure_degrades_instead_of_failing(
         raise OSError("cache locked")
 
     monkeypatch.setattr(librarian.retrieval.embeddings, "compute_embeddings", boom)
+    # The failure stamps a module-level retry time: restored here, or a test a minute later
+    # is served the previous test's catalog.
+    monkeypatch.setattr(courses, "_semantic_failed_at", None)
     assert _REAL_NEIGHBOURS(["some lesson"], ["hybrid-search"]) is None
 
 
@@ -411,10 +452,36 @@ def test_semantic_failure_retries_after_backoff(
     monkeypatch.setattr(
         courses, "_semantic_failed_at", time.monotonic() - courses.SEMANTIC_RETRY_S - 1
     )
-    courses.catalog()  # window passed: the cache is dropped and the catalog rebuilt
+    stale = courses.catalog()  # window passed: served as it is, and rebuilt off the request
+    assert courses._semantic_failed_at is None
+    for thread in threading.enumerate():
+        if thread.name == courses.RETRY_THREAD:
+            thread.join(timeout=60)
     info = courses._load.cache_info()  # cache_clear() also resets the counters
     assert (info.hits, info.misses) == (0, 1)
-    assert courses._semantic_failed_at is None
+    assert courses.catalog() is not stale
+
+
+def test_the_warm_up_waits_for_a_locked_embeddings_cache(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Two workers start together: the second waits for the cache instead of building without links."""
+    calls: list[int] = []
+
+    def locked_once() -> str:
+        calls.append(1)
+        if len(calls) == 1:
+            raise OSError("IO Error: Could not set lock on file")
+        return "vectors"
+
+    monkeypatch.setattr(courses, "CACHE_POLL_S", 0.0)
+    with pytest.raises(OSError, match="lock"):  # a build inside a request does not wait
+        courses._wiki_vectors(locked_once)
+    calls.clear()
+    waiting = courses._cache_wait_s.set(5.0)
+    try:
+        assert courses._wiki_vectors(locked_once) == "vectors"
+    finally:
+        courses._cache_wait_s.reset(waiting)
+    assert len(calls) == 2
 
 
 def test_semantic_skips_ambiguous_page_stems(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -458,6 +525,29 @@ def test_cold_start_waits_for_the_first_build(monkeypatch: pytest.MonkeyPatch) -
 
 
 # ── flashcards ───────────────────────────────────────────────────────────────
+
+
+def test_a_card_carries_its_longer_answer_depth_sources_and_its_lessons_tier(
+    client: TestClient,
+) -> None:
+    _write(
+        courses.COURSES_DIR / "basics" / "01-python" / "tiered.md",
+        "---\ntitle: Tiered\ntier: specialist\n---\n\nBody.\n",
+    )
+    _write(
+        courses.COURSES_DIR / "basics" / "01-python" / "_flashcards.md",
+        "---\ncards:\n"
+        "- {front: Q1, back: Short., more: The long version., depth: deep, "
+        "sources: ['A book, ch. 2', ''], lesson: basics/01-python/tiered}\n"
+        "- {front: Q2, back: Short., depth: senior, sources: one string}\n"
+        "---\n",
+    )
+    first, second = client.get("/api/courses/flashcards/basics/01-python").json()["cards"]
+    assert first["back"] == "Short." and first["more"] == "The long version."
+    assert first["depth"] == "deep" and first["tier"] == "specialist"
+    assert first["sources"] == ["A book, ch. 2"]
+    # nothing usable, nothing sent: an illegal depth, sources that are not a list, no lesson
+    assert not {"more", "depth", "tier", "sources"} & set(second)
 
 
 def _write_cards(cards: str) -> None:

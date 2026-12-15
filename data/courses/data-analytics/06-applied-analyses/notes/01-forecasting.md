@@ -1,10 +1,22 @@
 ---
-imported_hash: 206c0b027c181029
+imported_hash: 691e9fce8d6c7f0c
 title: 'Forecasting: how many people does the warehouse need?'
 summary: It is the last Monday of September, and Fernhill's operations manager has to book temporary warehouse staff for the thirteen weeks that hold Black Friday and Christmas.
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- 'Hyndman and Athanasopoulos, Forecasting: Principles and Practice, 3rd ed., OTexts, 2021'
+- Hyndman and Koehler, Another look at measures of forecast accuracy, International Journal of Forecasting, 2006
+- Taylor and Letham, Forecasting at Scale, The American Statistician, 2018
+- https://www.statsmodels.org/stable/index.html (statsmodels documentation)
+- Wilson, Machine Learning Engineering in Action, Manning, 2022 (ch. 5, experimentation prep work)
+- https://doi.org/10.1016/j.ijforecast.2006.03.001
+- https://doi.org/10.1080/00031305.2017.1380080
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/01-forecasting.md
 ---
 
@@ -435,6 +447,8 @@ Exercises use `practice/ch01_forecasting.py`.
 | What is the critical ratio? | Cost of being short over the sum of short and over costs. Stock to that quantile of demand. |
 | How do you check a prediction interval? | Measure coverage across a backtest and compare it to the nominal level. |
 | What is forecast bias, and why report it? | The mean of actual minus forecast. A consistent shortfall has a different cost from scatter, and low error scores can hide it. |
+| Which models do you try on a single series? | The free benchmarks first: mean, naive, seasonal naive and drift. Then a real model, kept only if it beats the seasonal naive in a rolling-origin backtest. |
+| A series has a trend. How do you remove it, and why? | Difference it. A trending series fails the augmented Dickey-Fuller stationarity test, and models that cannot handle a trend need differencing first. |
 
 ## Next
 

@@ -1,10 +1,29 @@
 ---
-imported_hash: ce9a30c9e96e6495
+imported_hash: 9eb88568146dd4ba
 title: 5 — Matching and Weighting
 summary: Fernhill Home opened a loyalty club on 1 July 2024, and customers chose whether to join.
-order: 6
+order: 7
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- Rosenbaum and Rubin, The central role of the propensity score, Biometrika, 1983 (pp. 41-42 read)
+- 'Iacus, King and Porro, Causal Inference without Balance Checking: Coarsened Exact Matching, Political Analysis, 2012'
+- Hainmueller, Entropy Balancing for Causal Effects, Political Analysis, 2012
+- 'Stuart, Matching Methods for Causal Inference: A Review and a Look Forward, Statistical Science, 2010 (balance sections read)'
+- 'Pearl, Glymour and Jewell, Causal Inference in Statistics: A Primer, Wiley, 2016 (sections 3.3, 3.4 and part of 3.6 read)'
+- Ding and VanderWeele, Sensitivity Analysis Without Assumptions, Epidemiology, 2016 (bounding factor and non-negative outcomes read)
+- Mathur, Ding, Riddell and VanderWeele, Web Site and R Package for Computing E-values, Epidemiology, 2018
+- 'VanderWeele and Ding, Sensitivity Analysis in Observational Research: Introducing the E-Value, Annals of Internal Medicine, 2017 (abstract only)'
+- Liu, Kuramoto and Stuart, An Introduction to Sensitivity Analysis for Unobserved Confounding in Nonexperimental Prevention Research, Prevention Science, 2013 (Rosenbaum section read)
+- 'https://miguelhernan.org/whatifbook (Hernán and Robins, Causal Inference: What If, chapter 15 read)'
+- https://www.pywhy.org/dowhy/
+- ../practice/ch05_matching_weighting.py
+- ../../06-applied-analyses/practice/retail.py
+- https://doi.org/10.7326/m16-2607
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/03-experimentation-and-causality/notes/05-matching-and-weighting.md
 ---
 
@@ -173,7 +192,7 @@ def nearest_neighbour(lp, D, caliper, replace, seed=SEED):
 
 ### Propensity weighting
 
-This is the method from [chapter 4](04-correlation-and-causation.md#propensity-weighting). For the ATT, every joiner gets weight 1 and every non-joiner gets p/(1−p), so non-joiners who look like joiners count for more. A non-joiner with a score of 0.997 counts as about 330 people.
+This is the method from [chapter 4b](04b-potential-outcomes-and-quasi-experiments.md#propensity-weighting). For the ATT, every joiner gets weight 1 and every non-joiner gets p/(1−p), so non-joiners who look like joiners count for more. A non-joiner with a score of 0.997 counts as about 330 people.
 
 ### Entropy balancing
 

@@ -1,10 +1,34 @@
 ---
-imported_hash: 1c0f6d0c6ba37515
+imported_hash: 71feef1d206cd3b6
 title: Sequence models
 summary: 'def sigmoid(z): return 1 / (1 + np.exp(-z))'
-order: 7
+order: 8
 kind: reading
 section: Notes
+requires:
+- data-science/02-deep-learning/notes/01-neural-networks-fundamentals.md
+tier: practitioner
+depth: core
+origin: synthesis
+sources:
+- ../practice/ng-deep-learning/Sequence Models/
+- https://www.coursera.org/specializations/deep-learning
+- Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
+- Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 12, 13
+- https://doi.org/10.1038/323533a0
+- https://doi.org/10.1162/neco.1997.9.8.1735
+- https://arxiv.org/abs/1406.1078
+- https://proceedings.mlr.press/v37/jozefowicz15.html
+- https://arxiv.org/abs/1409.3215
+- https://arxiv.org/abs/1409.0473
+- https://aclanthology.org/D14-1162/
+- https://arxiv.org/abs/1607.06520
+- https://doi.org/10.1126/science.1127647
+- https://www.cs.toronto.edu/~larocheh/publications/icml-2008-denoising-autoencoders.pdf
+- ../practice/autoencoder.py
+- ../practice/transaction_sequence_lab.py (generated card data)
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/02-deep-learning/notes/05-sequence-models.md
 ---
 
@@ -427,6 +451,8 @@ code 32  autoencoder 0.315 (0.067)   PCA 0.171 (0.004)
 
 The non-linear model wins only where the code is tight. At 16 they're level, and at 32 PCA is ahead, with far less variation between runs and no training. So compute PCA first: it's your baseline, and it may be all you need.
 
+For the shallow case that is a theorem. A two-layer autoencoder trained on squared error finds only the PCA subspace, even with non-linear hidden units, so "There is therefore no advantage in using two-layer neural networks to perform dimensionality reduction" (Bishop, *Pattern Recognition and Machine Learning*, *PRML*, ch. 12, p. 593). Any gain has to come from extra non-linear layers.
+
 **Denoising.** Vincent et al. asked what happens if you drop the bottleneck. Corrupt the input by setting a random share of it to zero, then ask for the clean version. Now copying fails even with a code wider than the input, so the corruption replaces the bottleneck as the constraint, and it applies only during training ([*Extracting and Composing Robust Features with Denoising Autoencoders*](https://www.cs.toronto.edu/~larocheh/publications/icml-2008-denoising-autoencoders.pdf), ICML 2008). Their model selection in fact chose very wide layers, 2,000 units for 784 pixels, and stacked denoising layers beat ordinary stacked autoencoders on most of their tasks, though not all. Here's the same effect on a wide network that could simply copy:
 
 ```text
@@ -454,7 +480,7 @@ by held-out digit at code 16, autoencoder: {0: 0.997, 1: 0.848, 2: 0.991, 3: 0.9
 
 Here's the catch, and the reason the two panels disagree. The best reconstruction isn't the best detector. Widen the code and PCA's error keeps falling, yet its AUC drops from 0.885 at 8 to 0.743 at 32, and the autoencoder's falls from 0.954 at 16 to 0.910 at 32. A code wide enough to rebuild everything rebuilds the anomalies too. So choose the code size on labelled anomalies if you have some, not on reconstruction error. Detection also depends on the anomaly: at 0.848, the digit 1 is the hardest, plausibly because its few strokes are easy to rebuild from the others.
 
-For tabular anomalies, try [an isolation forest or a Gaussian](../../01-classical-ml/notes/05-unsupervised-learning.md#anomaly-detection-ng-ex8-part-1) first, and reach for this when the input is an image or other raw signal. To turn the code into a distribution you can sample from, see [the VAE](../../../data-analytics/04-bayesian-analysis/notes/06-bayesian-machine-learning.md#the-vae).
+For tabular anomalies, try [an isolation forest or a Gaussian](../../01-classical-ml/notes/05-unsupervised-learning.md#anomaly-detection-ng-ex8-part-1) first, and reach for this when the input is an image or other raw signal. To turn the code into a distribution you can sample from, see [the VAE](../../../data-analytics/04-bayesian-analysis/notes/06b-variational-inference-and-gaussian-processes.md#the-vae).
 
 ## Ordered events: make the sequence model earn its place
 
@@ -472,13 +498,15 @@ These are PR-AUC with 90% bootstrap intervals. Order clearly matters: totals can
 
 PR-AUC, the cost rule and PSI are in [DS 01/10](../../01-classical-ml/notes/10-imbalance-errors-and-drift.md), and the lab applies them to events, with late chargebacks and a pattern that changes. There, every model fell below 0.01 while PSI stayed at 0.002 or less, as [concept shift is silent to PSI](../../01-classical-ml/notes/10-imbalance-errors-and-drift.md#drift-when-the-world-moves).
 
+**What recurrent networks replaced.** The hidden Markov model (HMM) is the recurrent cell's probabilistic ancestor: a hidden state that takes one of $K$ values, a transition table, and an output distribution per state. A chain of length $N$ has $K^N$ possible state paths, yet the forward-backward recursion sums over all of them in $O(K^2N)$, and the Viterbi algorithm finds the single best path at a cost that also grows only linearly in $N$ (*PRML*, ch. 13, pp. 615, 621 and 629). Two limits explain why vectors took over. The state is one symbol, so carrying 10 bits of context takes $2^{10}=1{,}024$ states where 10 binary units would do (p. 634). And the time spent in a state decays exponentially, which Bishop calls "a very unrealistic model of state duration" for many applications (p. 632). The numerical trap is the one you met with gradients: forward probabilities shrink at every step and exceed the range of double precision on chains of "say 100 or so" unless rescaled (p. 627). An HMM is still a fair choice when the states are few and you need to read them.
+
 ## Reading
 
 Buduma, *Fundamentals of Deep Learning* ([PDF](../../sources/buduma-fundamentals-of-deep-learning.pdf)), ch. 7 (models for sequence analysis) parallels this chapter, using TensorFlow.
 
 | Set | Runs |
 |---|---|
-| [`Sequence Models`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/02-deep-learning/practice/ng-deep-learning/Sequence%20Models) (7 notebooks across weeks 1 to 3) | Legacy, reading-only as stored: `emo_utils`, GloVe vectors, the dinosaur name list and pretrained weights weren't copied. The Keras notebooks use standalone `keras` 2.x, and [the migration table](01-neural-networks-fundamentals.md#tensorflow-1x-to-2x-status-and-migration-map) has the status |
+| `Sequence Models` (7 notebooks across weeks 1 to 3) | Legacy, reading-only as stored: `emo_utils`, GloVe vectors, the dinosaur name list and pretrained weights weren't copied. The Keras notebooks use standalone `keras` 2.x, and [the migration table](01-neural-networks-fundamentals.md#tensorflow-1x-to-2x-status-and-migration-map) has the status |
 
 All the numbers on digits, memory, names and dates came from running the code shown. The name list and word vectors are constructed, as the text says.
 

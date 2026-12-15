@@ -1,10 +1,24 @@
 ---
-imported_hash: ae35bb1432b02582
+imported_hash: c585af9898461721
 title: 3b — Metadata filters, hybrid search and evaluating a retriever
 summary: Keyword search and semantic search each fail where the other is strong, and neither knows which document a customer is allowed to see.
 order: 7
 kind: reading
 section: Notes
+wiki:
+- reciprocal-rank-fusion
+- bm25-and-the-lexical-gap
+- rag-retrieval-strategies
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 8
+- https://arxiv.org/abs/2402.03216
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- https://arxiv.org/abs/2404.13781
+- https://doi.org/10.1145/3404835.3463238
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/03b-metadata-filters-hybrid-search-and-evaluating-a-retriever.md
 ---
 
@@ -120,6 +134,8 @@ M3-Embedding puts the three scorers in one model. An XLM-RoBERTa-large extended 
 
 You need a labelled set: for each query, which documents are relevant. The metric definitions and a framework comparison live in [GA 08 note 7](../../08-eval/notes/07-evaluating-rag-and-grounding.md#retrieval-metrics); this section keeps the worked numbers and code.
 
+Four rules of thumb from the classical evaluation literature bound how far to trust a retriever benchmark (*IIR*, ch. 8). Size: "As a rule of thumb, 50 information needs has usually been found to be a sufficient minimum." (p. 152). Variance: MAP for one system varies widely across queries, "for instance, between 0.1 and 0.7", and varies more across queries than across systems on one query, so the test set must be large and diverse enough to be representative (p. 161). Labels: for agreement between judges, "a kappa value above 0.8 is taken as good agreement, a kappa value between 0.67 and 0.8 is taken as fair agreement" (p. 166). And disagreement moves absolute scores more than rankings: on TREC ad hoc data Voorhees found that "although the numbers change, the rankings are quite stable" (p. 174). Accuracy is not on the list, because "normally over 99.9% of the documents are in the nonrelevant category" (p. 155).
+
 | Metric | Formula | Question it answers |
 |---|---|---|
 | **Precision** | relevant retrieved / retrieved | How much of what I returned is useful? |
@@ -218,6 +234,8 @@ hybrid  {'recall@3': 0.95, 'mrr': 0.742, 'ndcg@3': 0.789}
 | MRR, MAP or nDCG? | MRR when one good document is enough. MAP when you want all relevant documents ranked high with binary labels. nDCG with graded labels. |
 | Do human relevance labels predict RAG quality? | Weakly in Salemi and Zamani's tests: tau around 0.18 for provenance MRR on NQ, against 0.50 for eRAG, which scores each document by what the system's LLM does with it. |
 | Why do filters not replace search? | A filter is a hard yes or no with no ranking. It enforces constraints but does not order what remains by relevance. |
+| What are precision and recall at k? | Precision is relevant retrieved over retrieved. Recall is relevant retrieved over total relevant. At k, both are counted on the top k only, which makes systems comparable. |
+| What is mean average precision (MAP)? | Average precision takes the precision at each relevant hit in one query's ranking. MAP is its mean over queries, and it is high when relevant documents rank near the top. |
 
 ---
 

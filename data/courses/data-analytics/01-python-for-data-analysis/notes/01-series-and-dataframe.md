@@ -1,16 +1,34 @@
 ---
-imported_hash: 9d4613255abca276
+imported_hash: d2dd277d73ea9506
 title: 1 — Series and DataFrame
 summary: 'Most of the data an analyst touches arrives as a table: a row per order, a column per fact about the order.'
 order: 2
 kind: reading
 section: Notes
+tier: foundations
+depth: core
+depth_sections:
+  The problem a DataFrame solves: intro
+  A Series is a column with labels: intro
+  'Alignment: the idea that makes it pandas': intro
+  A DataFrame is a dictionary of aligned columns: intro
+  What a dtype costs in memory and speed: deep
+origin: synthesis
+sources:
+- McKinney, Python for Data Analysis, 2nd ed. (O'Reilly, 2017), ch. 1, 5, 12 and 13; 3rd ed. open access at https://wesmckinney.com/book/pandas-basics
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 3; https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html
+- McKinney, Data Structures for Statistical Computing in Python (SciPy 2010), https://doi.org/10.25080/Majora-92bf1922-00a
+- https://pandas.pydata.org/docs/whatsnew/v3.0.0.html
+- https://pandas.pydata.org/docs/user_guide/migration.html
+- https://doi.org/10.18637/jss.v040.i01
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/01-python-for-data-analysis/notes/01-series-and-dataframe.md
 ---
 
 # 1 — Series and DataFrame
 
-Most of the data an analyst touches arrives as a table: a row per order, a column per fact about the order. Python's own lists and dictionaries can hold such a table, but every question you ask of it turns into a loop, and every loop is a place to get the bookkeeping wrong. pandas gives you two objects that hold the table directly, the Series for one column and the DataFrame for many, and lets you ask the question in one line. This chapter builds both from nothing, using the orders of a small online shop that sells coffee gear. The same shop runs through all seven chapters of this pillar. By the end you can build a frame, read what it tells you about itself, compute a new column, and explain why two Series with different labels add up the way they do.
+Most of the data an analyst touches arrives as a table: a row per order, a column per fact about the order. Python's own lists and dictionaries can hold such a table, but every question you ask of it turns into a loop, and every loop is a place to get the bookkeeping wrong. pandas gives you two objects that hold the table directly, the Series for one column and the DataFrame for many, and lets you ask the question in one line. This chapter builds both from nothing, using the orders of a small online shop that sells coffee gear. The same shop runs through all eight chapters of this pillar. By the end you can build a frame, read what it tells you about itself, compute a new column, and explain why two Series with different labels add up the way they do.
 
 Everything here was run on pandas 3.1.0 with Python 3.13. That matters more than usual, because pandas 3.0 changed behaviour that older books and most blog posts still describe. The chapter points those places out as they come up.
 
@@ -40,7 +58,7 @@ print(spend)
 
 That works, and for six rows it is fine. Look at what the loop makes you manage, though. You name the accumulator, you handle the first time a customer appears, and you spell out the arithmetic per row. The intent, "total spend by customer", is buried in the book-keeping. Wickham makes this argument about loops in general: the objection is seldom speed, it is that loops do not express intent, since the important details are mixed in with the unimportant ones ([Wickham, JSS 2011](https://doi.org/10.18637/jss.v040.i01)).
 
-Here is the same question asked of a DataFrame. Do not worry about the syntax yet; chapter 5 is devoted to it.
+Here is the same question asked of a DataFrame. Do not worry about the syntax yet; chapter 7 is devoted to it.
 
 ```python
 import pandas as pd
@@ -187,7 +205,7 @@ scale       6.0
 dtype: float64
 ```
 
-The book's own example is the same shape: `s1 + s2` over overlapping labels gives `NaN` for every label found on only one side, and `df1.add(df2, fill_value=0)` treats a missing label as 0 (*Python for Data Analysis*, ch. 5). Whether a gap means zero or means unknown is a question about the data and not about the code, and pandas leaves that decision with you. Chapter 2 returns to it.
+The book's own example is the same shape: `s1 + s2` over overlapping labels gives `NaN` for every label found on only one side, and `df1.add(df2, fill_value=0)` treats a missing label as 0 (*Python for Data Analysis*, ch. 5). Whether a gap means zero or means unknown is a question about the data and not about the code, and pandas leaves that decision with you. Chapter 5 returns to it.
 
 ## A DataFrame is a dictionary of aligned columns
 
@@ -354,9 +372,13 @@ category
 ['filter', 'grinder', 'kettle', 'scale']
 ```
 
-The payoff is memory and group speed. A category column stores each distinct label once and an integer code per row (`.cat.codes`). McKinney's example is a 10-million-element string Series cycling through four labels: 80,000,080 bytes as strings against 10,000,272 as `category`, about 8 times less, after a one-off 726 ms `astype` (one run, machine unstated; *Python for Data Analysis*, ch. 12). He also notes that `groupby` is faster on a categorical because it works on the integer codes, but gives no timing. A filtered categorical keeps its unused levels, so call `remove_unused_categories()` before counting. The 2017 text keeps strings as `object`, which is why the saving looked so large. Pandas 3 stores text as `str`, so measure before assuming 8 times.
+### What a dtype costs in memory and speed
+
+The payoff of `category` is memory and group speed. A category column stores each distinct label once and an integer code per row (`.cat.codes`). McKinney's example is a 10-million-element string Series cycling through four labels: 80,000,080 bytes as strings against 10,000,272 as `category`, about 8 times less, after a one-off 726 ms `astype` (one run, machine unstated; *Python for Data Analysis*, ch. 12). He also notes that `groupby` is faster on a categorical because it works on the integer codes, but gives no timing. A filtered categorical keeps its unused levels, so call `remove_unused_categories()` before counting. The 2017 text keeps strings as `object`, which is why the saving looked so large. Pandas 3 stores text as `str`, so measure before assuming 8 times.
 
 Dtype also decides speed, and the same book gives the other numbers worth remembering. Summing 1,000,000 integers took 3.06 ms and the same values held as `object` took 78.2 ms, about 25 times slower; a Python loop adding two 1,000,000-float arrays took 266 ms against 3.39 ms vectorised (pandas 0.18.1, `%timeit` best of 3, one unstated machine; *Python Data Science Handbook*, ch. 3). Treat the ratios as the lesson, since both machine and pandas have changed. Time short statements with `%timeit`, but use `%time` when each run changes the input: repeating `L.sort()` on one list sorts already-sorted data after the first pass, and the book's single runs show 41.5 ms unsorted against 8.24 ms presorted for 100,000 floats while `%timeit` reported 1.9 ms (ch. 1). Profile in the order `%timeit`, `%prun`, `%lprun`, `%memit`, and only once the code is correct. `DataFrame.eval` and `query` are not a speed-up to rely on: with four 100,000 x 100 float frames, `pd.eval("df1 + df2 + df3 + df4")` took 42.2 ms against 87.1 ms for the plain sum, but the author says the difference is "usually not significant" and the benefit is mainly memory (ch. 3).
+
+### Dtypes when a frame goes to a model
 
 Handing a frame to a model library is a dtype question too. `.values` (today `to_numpy()`) on a mixed-type frame returns an `object` array, so select the numeric model columns first, as in `df.loc[:, cols].to_numpy()` (*Python for Data Analysis*, ch. 13). Keep the column names: a coefficient array carries none, and `pd.Series(coef, index=names)` puts them back. Dummy columns for a categorical are better built inside the model formula (Patsy's `C(x)`, which drops one level when there is an intercept) than by hand with `get_dummies`, because the same formula can then rebuild the identical design matrix for new data. Statistics that a transform learns, such as a mean to centre by, must come from the training data only (ch. 13: the Titanic example fills 177 missing ages with the train median for train and test alike).
 
@@ -435,7 +457,7 @@ The first attempt changed nothing and pandas warned about it. The second made th
 
 ## Pitfalls
 
-- **Iterating a frame row by row.** `for` loops and `iterrows` work, but they are slow and hide intent. If you are writing one, look first for a vectorised column expression, or wait until chapter 5 and use `groupby`.
+- **Iterating a frame row by row.** `for` loops and `iterrows` work, but they are slow and hide intent. If you are writing one, look first for a vectorised column expression, or wait until chapter 7 and use `groupby`.
 - **Reading `.0` as harmless.** A column of whole numbers printing as floats usually means a missing value is hiding in it. Check `isna().sum()`.
 - **Trusting the dtype without looking.** A numeric column with one bad value reads as `str`, and `sum` then concatenates rather than adds. Always run `dtypes` on a new frame.
 - **Comparing with `NaN` using `==`.** `NaN == NaN` is false by the floating-point standard. Use `isna()`.
@@ -509,4 +531,4 @@ It prints 2. `u` behaves as a copy under Copy-on-Write, so writing to it does no
 
 ## Next
 
-The frames here were typed in by hand, and real ones never are. Real data comes from files, and files are messy. Next: [Loading and cleaning](02-loading-and-cleaning.md).
+The frames here were typed in by hand, and real ones never are. Real data comes from files, databases and exports, and the load is where it first goes wrong. Next: [Loading data](02-loading-data.md).

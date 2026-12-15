@@ -1,10 +1,32 @@
 ---
-imported_hash: 49db3456f4e1be54
+imported_hash: fed15805148e9ec4
 title: 3c — Designing a memory agent
 summary: How much should the memory agent curate? A controlled comparison of filesystem memory stores (arXiv:2607.26637, Zhou et al., 2026-07) says less than you'd think.
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2607.26637
+- https://github.com/firstbatchxyz/mem-agent/blob/main/main.pdf
+- https://arxiv.org/abs/2409.07429
+- https://arxiv.org/abs/2502.12110
+- https://arxiv.org/abs/2508.09736
+- https://arxiv.org/abs/2601.01885
+- https://arxiv.org/abs/2601.03192
+- Zhou et al. 2025, Memento — https://arxiv.org/abs/2508.16153
+- Agashe et al. 2024, Agent S — https://arxiv.org/abs/2410.08164
+- Wang et al. 2023, JARVIS-1 — https://arxiv.org/abs/2311.05997
+- Salama et al. 2025, MemInsight — https://arxiv.org/abs/2503.21760
+- Hu et al. 2023, ChatDB — https://arxiv.org/abs/2306.03901
+- Wang et al. 2026, Memex(RL) — https://arxiv.org/abs/2603.04257
+- Xu et al. 2026, Contextual Agentic Memory is a Memo — https://arxiv.org/abs/2604.27707
+- Zhou et al. 2026, Are We Ready For An Agent-Native Memory System — https://arxiv.org/abs/2606.24775
+- https://arxiv.org/abs/2602.02007
+- https://arxiv.org/abs/2609.23986
+- https://arxiv.org/abs/2602.07755
+confidence: high
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/03c-designing-a-memory-agent.md
 ---
 

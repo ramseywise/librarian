@@ -1,10 +1,18 @@
 ---
-imported_hash: e21ce651589e8e4d
+imported_hash: 68e4d69561c82f03
 title: '99 — Appendix: The Speculative Field Track'
 summary: Treat every claim below as hypothesis or metaphor unless it's tied to a paper.
 order: 16
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/davidkimai/Context-Engineering (00_foundations/08–14, 00_COURSE/08_field_theory_integration/00–03, NOCODE/00_foundations/05–10, NOCODE/10_mental_models/01–05 — snapshot 2026-08-14)
+- https://arxiv.org/abs/2502.15208
+- https://arxiv.org/abs/2506.10077
+- https://arxiv.org/abs/2502.20332
+confidence: low
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/99-speculative-field-track.md
 ---
 
