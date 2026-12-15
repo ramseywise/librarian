@@ -1,10 +1,20 @@
 ---
-imported_hash: 9b2ecfc837794c46
+imported_hash: 6032b46a2d4979aa
 title: '7 — Scoping an AI Product: The Arithmetic Before the Architecture'
 summary: Most AI products that disappoint their sponsors were scoped by asking what a model can do, and then costed by multiplying tokens by a price.
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Chip Huyen, AI Engineering (O'Reilly, 2025), ch. 1 and ch. 4
+- https://arxiv.org/abs/2507.09089
+- https://www.nber.org/papers/w31161
+- https://platform.claude.com/docs/en/about-claude/pricing
+- https://developers.openai.com/api/docs/pricing
+- https://aistudio.google.com/docs/pricing
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/07-scoping-an-ai-product.md
 ---
 

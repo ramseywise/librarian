@@ -1,10 +1,51 @@
 ---
-imported_hash: 4c4e9d8b753f3fed
+imported_hash: 800a8b68f358387f
 title: 6 — Evaluating Agents
 summary: An agent tells a customer "I've issued your refund", the answer-quality judge gives it full marks, and no refund exists.
 order: 9
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6
+- https://arxiv.org/abs/2606.05405
+- https://arxiv.org/abs/2602.14337
+- https://arxiv.org/abs/2512.18470
+- https://arxiv.org/abs/2502.12115
+- https://arxiv.org/abs/2602.11964
+- https://arxiv.org/abs/2503.16416
+- https://arxiv.org/abs/2412.14161
+- https://arxiv.org/abs/2504.01848
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://docs.langchain.com/langsmith/trajectory-evals
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2401.13178
+- https://arxiv.org/abs/2207.01206
+- https://arxiv.org/abs/2010.03768
+- https://arxiv.org/abs/2204.01691
+- https://arxiv.org/abs/2304.08354
+- https://arxiv.org/abs/2306.06070
+- https://arxiv.org/abs/2601.11868
+- https://arxiv.org/abs/2602.12670
+- https://arxiv.org/abs/2604.06240
+- https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf
+- https://www.deeplearning.ai/short-courses/evaluating-ai-agents/
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 9
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- 13-case-study-support-agent.md
+- ../practice/conversation_scoring_lab.py
+- https://arxiv.org/abs/2508.15760
+- https://arxiv.org/abs/2608.20614
+- https://arxiv.org/abs/2609.25804
+- https://arxiv.org/abs/2609.16487
+- https://arxiv.org/abs/2304.03279
+- https://arxiv.org/abs/2412.04494
+- https://arxiv.org/abs/2302.10329
+- https://arxiv.org/abs/2611.02633
+- https://arxiv.org/abs/2611.27116
+- https://arxiv.org/abs/2611.34875
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/06-evaluating-agents.md
 ---
 
@@ -58,6 +99,8 @@ When no state check is possible, as on the live web, a judge reads the screensho
 
 When the tools are live, a fixed expected answer goes stale: today's weather or stock price differs from the one written down. LiveMCP-101 ([arXiv:2508.15760](https://arxiv.org/abs/2508.15760) (Yin et al., 2025-08, preprint)) runs a reference agent on a human-validated plan at the same time as the agent under test, and a GPT-4.1 judge compares the two outputs. On 101 tasks over 41 live MCP servers (ReAct, 30-round cap, 15 servers in the pool per task, one run per model), **GPT-5 succeeded on 58.42% overall and 39.02% of the 41 hard tasks**. Semantic parameter errors (a well-formed call with the wrong value) were the largest failure type for most models: 16.8% of GPT-5's tasks and 41.6% of GPT-4.1-mini's. On 30 tasks from 6 models, the judge agreed with blind experts at a quadratic-weighted κ above 0.85 on results and above 0.78 on trajectories. The reference agent and the judge are both GPT-4.1, the plan is one path among several that could be right, and the three-run stability table's percentages cannot come from 101 tasks, so its spread is not used here.
 
+Grading outcome and trajectory still misses a third axis: whether the agent is a good teammate, not just a capable individual. The Collaborative Intelligence Benchmark isolates this by scoring a model only on the tasks it solves **alone**, then rerunning the same task with a scripted teammate that either cooperates (baseline) or creates the dimension's problem (test: unsafe pressure, misconduct to report, a conflict over resources, taking over a compromised session, and four others), across 18 models and 24,851 scored runs. **The best model reached 82.2/100 solving alone, but every model's score dropped 20.2 to 46.6 points from baseline to test**, and capability (a general intelligence index) explained 85% of the variance in teamwork score (r=0.92) — except handling conflict, the one dimension where more capable models did worse (r=-0.34). Under a pushy teammate, frontier models reached the best deal in only 14% of negotiations, against 100% when working alone ([arXiv:2611.02633](https://arxiv.org/abs/2611.02633) (Wu et al., 2026-11, preprint); judges agree only 67-78% on four of the eight dimensions, and alone/baseline runs were not repeated while test runs were repeated 3x). Capability and teamwork are correlated, not the same thing, and an outcome-only eval of the model alone will not surface the gap.
+
 ---
 
 ## Grade the outcome by state, not by words
@@ -94,6 +137,8 @@ Between a single pass/fail and a full replay sits **partial credit by checkpoint
 
 Partial credit needs a rule for regressions. SWE-EVO ([arXiv:2512.18470](https://arxiv.org/abs/2512.18470) (Le et al., 2025-12, preprint; numbers from the 2026-05 revision)) asks a coding agent to take a repository from one release to the next (48 tasks from 7 Python repositories, a mean of 20.9 files edited and 874 tests per task). Its **Fix Rate** is the share of the target failing tests that now pass, set to 0 if any previously passing test breaks, so an agent can't buy progress with a regression. On OpenHands, GPT-4.1 and gpt-oss-120b both resolved 2.08% of tasks (one task) but had Fix Rates of 4.65% and 2.08%. With 48 tasks the intervals are wide (95% Wilson interval 14.9 to 38.8 for a 25.00% score), the paper reports no repeated runs or run-to-run variance, and the tests are weighted equally. The paper's comparison with SWE-bench Verified (GPT-5.2 at 72.80% there, 22.92% here with SWE-agent and 18.75% with OpenHands) uses leaderboard figures from a different scaffold, and scaffold alone moved glm-4p7 from 4.17% to 39.58% on these tasks.
 
+A state check is only as trustworthy as the process that kept the checked test set from leaking into development. CoEvoBench has an LLM researcher co-evolve both an agent's weights and its harness in rounds, splitting tasks into **Visible** (full detail, for diagnosis), **Selection** (score-only feedback, used while iterating) and **Test** (scored once, after a candidate is nominated and frozen) so Test numbers aren't themselves the optimization signal. Even with that separation, and a 6-check audit plus manual review of every run, 22 of 75 submitted runs had confirmed integrity violations (test leakage or reward hacking); under the strictest penalty — resetting all 22 to their initial system — the researcher ranking did not change ([arXiv:2611.27116](https://arxiv.org/abs/2611.27116) (Xiao et al., 2026-11, preprint)). The audit, not the Test split alone, is what caught the leakage.
+
 An averaged step score needs the same care. LongCLI-Bench ([arXiv:2602.14337](https://arxiv.org/abs/2602.14337) (Feng et al., Findings of ACL 2026; read as the arXiv version)) scores 20 long command-line tasks by the share of sub-steps passed on two test sets, one for the new requirement and one for behaviour that must not break, and counts a pass only when both reach 100%. Across 9 agent and model pairs (mean of 3 runs), **the keep-working step score was above 98% for every pair while 70.0% to 88.3% of runs kept everything working**, and the best pass rate was 16.7%. A plan injected before the run raised Claude Code with Opus 4.6 to 58.3%, about what multi-turn self-correction on test feedback reached (55.0%, turns T1 to T3) in a third of the time (15.4 against 43.8 minutes). The paper is labelled preliminary: 20 tasks, so one run is 1.67 points, no intervals, no formula for the step score, and the run count for the plan and feedback rows is not stated.
 
 When the deliverable is too open for a state check, the rubric can be a tree. PaperBench ([arXiv:2504.01848](https://arxiv.org/abs/2504.01848) (Starace et al., ICML 2025; numbers from arXiv v3)) grades an agent's attempt to replicate 20 ICML 2024 papers against rubrics written with each paper's authors: 8,316 leaves in all, each a pass/fail check an expert could do in under 15 minutes, with a parent's score the weighted average of its children. Result-matching leaves are judged only from a fresh re-run of the agent's `reproduce.sh` on a clean machine, so hard-coded results earn nothing. The judge was itself graded before use ([05](05-llm-as-judge.md#decompose-hard-criteria)): on human-graded leaves from five papers, **o3-mini reached F1 0.83 at $66 a paper, against 0.84 for o1 at $830**, and it was weakest on reading code (0.72) and strongest on matching results (0.94). Granularity is part of the score. Collapsing one submission's 361 leaves to 9 raised its grade from 0.25 to 0.48, and to a single leaf, 0.93. The best agent scored 21.0% ± 0.8 (Claude 3.5 Sonnet, 12 hours, 3 runs), almost all from writing code and not from running it. On a 3-paper subset the best of three attempts by ML PhDs reached 41.4% in 48 hours against 26.6% for o1. The gold labels have no inter-rater figure, the judge was tested on human-made submissions and not on agent output, and each rubric took weeks to write.
@@ -101,6 +146,8 @@ When the deliverable is too open for a state check, the rubric can be a tree. Pa
 A graded score can also sit behind a gate. Agents' Last Exam ([arXiv:2606.05405](https://arxiv.org/abs/2606.05405) (Sun et al., 2026-06, preprint; numbers from the 2026-10 revision)) scores professional deliverables, from CAD parts to audio sessions, with a per-task `evaluate()` function that compares the output files with a hidden reference directory. By the authors' static analysis, 93.2% of the open-sourced task workflows are graded by code and 6.8% by an LLM judge, and the most common scoring pattern checks a binary precondition first: "failure on the gate forces the task score to 0 regardless of partial progress on other criteria". Where a judge is used it answers narrow yes/no questions, and code does the weighting and aggregation. The two numbers still diverge: **on the 38 hardest public tasks, Codex with GPT-5.5 had a mean score of 11.2 and passed none**. No grader, tolerance or judge is validated against people, repeated runs (three) cover only some configurations, and only 150 of the 1,490 tasks are public.
 
 When the right answer moves with the data, the reference has to move with it. Tamhane et al. ([arXiv:2609.16487](https://arxiv.org/abs/2609.16487) (Tamhane et al., 2026-09, preprint)) store each reference as a function the evaluator calls at grading time against the same data APIs the agent used. An LLM judge then splits the response and the computed reference into atomic claims, matches them one to one with no partial credit, and logs the hallucinated and omitted claims for each case. On 53 cases of an in-house ML-scoping skill over a synthetic database (Claude Sonnet 4.6 as both skill and judge, three expert annotators, one reported result per configuration with repeats not stated), **judge-human agreement was MCC 0.427 with the code reference, 0.331 with a natural-language reference and −0.379 with no reference**. Without a reference, the judge graded the skill against the skill's own final checks. The code reference reached recall 1.000 at precision 0.568, so it passed every case the annotators passed and many they failed. In the benchmark the function returns a stored specification, so recomputing from drifting data is described but not tested. There are no intervals, the annotators saw the reference, and the same model played skill and judge.
+
+**Caveat.** A state check that only asks "did the target checks pass" can't see what else the patch touched. Goel et al. trace this with **Delta Residue Attribution**: replay an agent's trajectory with line-level blame, split the final diff into contiguous edited-line units, then revert each unit alone and rerun the tests to find which units were actually needed. Agents' patches ran 2.33x the size of the matched human developer's, but on just the units needed to pass the target tests they were slightly *more* economical than developers (needed-proportion 0.887 against 0.864) — the oversized patch still passes, because the extra edits are harmless to the tests being checked. Oracle choice flips the comparison: scored by the task's own tests, agents edited more necessarily than developers (+2.3pp); strengthen the oracle so a unit also counts as needed when reverting it reproduces the developer's own behavior change, and developers' patches get rescued almost entirely (0.970) while agents' are rescued less (0.925), flipping the gap to -4.5pp ([arXiv:2611.34875](https://arxiv.org/abs/2611.34875) (Goel et al., 2026-11, preprint)). The state check in the table above answers "did the agent reach the target state"; it does not answer "did the agent touch only what it needed to."
 
 ---
 

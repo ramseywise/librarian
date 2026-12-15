@@ -1,10 +1,33 @@
 ---
-imported_hash: 76a3c450b12fdeff
+imported_hash: 6b7e6f04bebb0ee9
 title: 5 — Hallucination and base versus assistant
 summary: Our ticket assistant tells a customer that refunds take fourteen days.
 order: 9
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://doi.org/10.18653/v1/p17-1099
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- https://arxiv.org/abs/2201.08239
+- https://arxiv.org/abs/2310.03533
+- https://arxiv.org/abs/2304.00612
+- https://arxiv.org/abs/2301.06627
+- https://arxiv.org/abs/2009.11462
+- https://arxiv.org/abs/2004.09456
+- https://arxiv.org/abs/2108.07258
+- https://arxiv.org/abs/2207.05221
+- https://arxiv.org/abs/2303.08896
+- Snowflake Special Edition, Generative AI and LLMs For Dummies (Wiley, 2024), ch. 1, 2, 5
+- https://arxiv.org/abs/2005.14050
+- https://arxiv.org/abs/2305.11747
+- https://doi.org/10.18653/v1/2020.acl-main.463
+- https://arxiv.org/abs/1902.01007
+- https://arxiv.org/abs/2004.06100
+- https://arxiv.org/abs/1808.05326
+- https://arxiv.org/abs/1907.10641
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/05-hallucination-and-base-vs-assistant.md
 ---
 

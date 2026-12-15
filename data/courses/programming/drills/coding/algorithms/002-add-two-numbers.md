@@ -1,5 +1,5 @@
 ---
-imported_hash: 07964c1d4f97b4bb
+imported_hash: 0f1eb53a0b423002
 title: LC 2 — Add Two Numbers
 summary: You're given two non-empty singly linked lists representing two non-negative integers, with the digits stored in reverse order (least-significant digit first) and one digit per node.
 order: 4
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - linked-list
+url: https://leetcode.com/problems/add-two-numbers/
 source: learn-ai-engineering/programming/drills/coding/algorithms/002-add-two-numbers.md
 ---
 

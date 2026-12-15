@@ -1,10 +1,23 @@
 ---
-imported_hash: c7568ce93578de08
+imported_hash: e357ab15abd1d1e2
 title: '1c — Bandits: regret, confidence bounds and Exp3'
 summary: 'A bandit is the one-state case of the problem in 01: no transitions, only a choice of arm and a reward.'
 order: 5
 kind: reading
 section: Notes
+origin: curated
+sources:
+- Lattimore & Szepesvári, "Bandit Algorithms" (Cambridge University Press, 2020), ch. 1, 4, 6–13, 15–38
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 2'
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 7)
+- https://doi.org/10.1137/s0097539701398375 (Auer et al., Exp3, SIAM J. Comput. 2002)
+- https://doi.org/10.1023/a:1013689704352 (Auer et al., UCB1, Mach. Learn. 2002)
+- https://arxiv.org/abs/1402.0555 (Agarwal et al., ICML 2014)
+- https://arxiv.org/abs/1003.0146
+- https://arxiv.org/abs/1802.09127
+- https://arxiv.org/abs/1508.03326
+confidence: medium
+cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/05-RL/notes/01c-bandit-algorithms.md
 ---
 

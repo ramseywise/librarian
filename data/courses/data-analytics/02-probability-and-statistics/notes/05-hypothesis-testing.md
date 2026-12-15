@@ -1,10 +1,26 @@
 ---
-imported_hash: 28b2d1bbe650b73a
+imported_hash: 2bfb63d2272462e1
 title: 5 — Hypothesis Testing
 summary: Larkspur's analyst slices a flat experiment by twenty segments and reports that the new checkout works in one of them, at p = 0.04.
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/5_Statistical_Analysis.ipynb
+- ../practice/courses/wesleyan_inferential_statistics.py
+- ../practice/courses/umich_statistical_analysis.py
+- Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 1 to 6 and 9 to 12; figures not printed in the chapters are cited as reported by Reinhart)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016) (ch. 1-4 and 9, testing, optimality, optional stopping, log-rank; ch. 13-15 and 20-21, BIC, large-scale testing, selection effects)
+- James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), https://www.statlearning.com/ (ch. 13, Multiple Testing)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 3, Statistical Experiments and Significance Testing)
+- https://doi.org/10.1080/00031305.2016.1154108 (ASA statement on p-values, The American Statistician, 2016)
+- https://doi.org/10.1111/j.2517-6161.1995.tb02031.x (Benjamini and Hochberg, JRSS B, 1995)
+- https://docs.scipy.org/doc/scipy/reference/stats.html
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 1 and 7, statistical thinking and hypothesis testing)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/05-hypothesis-testing.md
 ---
 

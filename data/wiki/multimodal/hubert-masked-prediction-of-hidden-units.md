@@ -1,8 +1,8 @@
 ---
 title: HuBERT Masked Prediction of Hidden Units
-tags: [multimodal, method]
+tags: [multimodal, speech-and-audio, method]
 summary: "HuBERT predicts offline k-means cluster labels for masked speech frames, with the loss on masked frames only and the cluster targets refined over iterations."
-updated: 2026-11-09
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-07-hsu-2021-hubert.md
 ---
@@ -36,3 +36,4 @@ Offline k-means supplies one label per frame, first from MFCC features and later
 - [[W2V-BERT Contrastive and Masked Speech Pretraining]] — alternative-to (end-to-end codebook instead of offline re-clustering)
 - [[Contrastive Self-Supervised Pretraining]] — prerequisite-for
 - [[Real-Time Multimodal Agents]] — related (HuBERT units appear as speech-decoder targets in LLaMA-Omni)
+- [[wav2vec 2.0 Contrastive Speech Pretraining]] — prerequisite-for

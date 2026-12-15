@@ -1,10 +1,24 @@
 ---
-imported_hash: cf8e749e9a4af261
+imported_hash: b97ea2c5231f6d8f
 title: Sentiment analysis
 summary: 'Your product has fifty thousand reviews, and a manager asks two questions: are people happy, and why not?'
-order: 7
+order: 8
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/text-analytics-with-python/Ch09 - Sentiment Analysis/
+- Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
+- Bird, Klein and Loper, Natural Language Processing with Python (O'Reilly, 2009)
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+- ../practice/intro-to-nlp/tensorFlow/neural-network/ (CNN and RNN/LSTM sentiment)
+- ../practice/intro-to-nlp/word-cloud/world-cloud-pet-finder.ipynb
+- https://github.com/cjhutto/vaderSentiment
+- https://doi.org/10.1093/pan/mpn018
+- https://arxiv.org/abs/1602.04938
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/03-nlp/notes/06-sentiment-analysis.md
 ---
 
@@ -374,13 +388,13 @@ Both outputs fail in instructive ways. The cloud draws "the", "a" and "i" larges
 
 | Notebook | Covers | Runs |
 |---|---|---|
-| [`Ch09a - Unsupervised Lexical`](https://github.com/ramseywise/learn-ai-engineering/blob/main/data-science/03-nlp/practice/text-analytics-with-python/Ch09%20-%20Sentiment%20Analysis/Ch09a%20-%20Sentiment%20Analysis%20-%20Unsupervised%20Lexical.ipynb) | TextBlob, AFINN, SentiWordNet, VADER | Needs data: `movie_reviews.csv.bz2` (not in this snapshot; IMDb 50k from the book repo). `afinn`, `textblob`, spaCy `en_core_web_sm` |
+| `Ch09a - Unsupervised Lexical` | TextBlob, AFINN, SentiWordNet, VADER | Needs data: `movie_reviews.csv.bz2` (not in this snapshot; IMDb 50k from the book repo). `afinn`, `textblob`, spaCy `en_core_web_sm` |
 | `Ch09b - Supervised` | BoW/TF-IDF + LR/SVM; word2vec and GloVe + dense net | Needs data as above; standalone `keras`, `keras.layers.normalization` (TF 1.x era), gensim 3 `size=` / `index2word`, spaCy vectors model |
 | `Ch09c - Advanced Deep Learning` | Embedding + LSTM | Needs data; standalone `keras`; `predict_classes` removed in TF 2.6 |
 | `Ch09d - Model Interpretation` | LIME explanations | Needs data; legacy: `skater` is unmaintained, swap in `lime` |
 | `Ch09e - Topic Models` | NMF per sentiment class, pyLDAvis | Needs data; NMF `alpha` → `alpha_W`; pyLDAvis `.sklearn` → `.lda_model` |
 
-The intro-to-nlp CNN and RNN sentiment notebooks are in [`practice/intro-to-nlp/tensorFlow/neural-network/`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/03-nlp/practice/intro-to-nlp/tensorFlow/neural-network) and the PetFinder word clouds in [`practice/intro-to-nlp/word-cloud/`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/03-nlp/practice/intro-to-nlp/word-cloud). Their data is in `practice/intro-to-nlp/data/` (CSVs gitignored, local only), and the [pillar README](../readme.md#practice) says how to get it.
+The intro-to-nlp CNN and RNN sentiment notebooks are in `practice/intro-to-nlp/tensorFlow/neural-network/` and the PetFinder word clouds in `practice/intro-to-nlp/word-cloud/`. Their data is in `practice/intro-to-nlp/data/` (CSVs gitignored, local only), and the [pillar README](../readme.md#practice) says how to get it.
 
 ## Pitfalls
 

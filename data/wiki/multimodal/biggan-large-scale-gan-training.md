@@ -1,8 +1,8 @@
 ---
 title: "BigGAN Large-Scale GAN Training"
-tags: [multimodal, concept]
+tags: [multimodal, gans, concept]
 summary: "BigGAN scales class-conditional GANs to batch 2048 and wider networks, adds orthogonal regularisation so a truncation trick can trade sample variety for fidelity, and documents why large GANs collapse."
-updated: 2026-11-09
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-07-brock-2018-large-scale-gan-training-high.md
 ---
@@ -40,3 +40,4 @@ The base is a self-attention GAN with a class-conditional ResNet generator and d
 - [[Frechet Inception Distance and the Two Time-Scale Update Rule]] — prerequisite-for
 - [[Classifier Guidance and the ADM Architecture]] — related (the diffusion paper compares its FID against this GAN)
 - [[Improved Techniques for Training GANs]] — prerequisite-for
+- [[Progressive Growing of GANs]] — related

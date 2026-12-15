@@ -1,10 +1,19 @@
 ---
-imported_hash: c69db82e57389df0
+imported_hash: c1113cda4d4f8cfd
 title: 4 — Tool and Execution Sandboxing
 summary: 'Harbour''s team adds one more tool: a small code runner, so the agent can total a customer''s refunds across orders from a CSV export.'
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2506.08837
+- https://arxiv.org/abs/2503.18813
+- https://genai.owasp.org/llm-top-10/
+- https://arxiv.org/abs/2608.25776
+- https://arxiv.org/abs/2406.13352
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/04-tool-and-execution-sandboxing.md
 ---
 

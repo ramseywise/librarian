@@ -1,5 +1,5 @@
 ---
-imported_hash: 6928b6a7ac95a139
+imported_hash: 5c799563fa7d69bd
 title: LRU Cache
 summary: Design a data structure for a Least Recently Used (LRU) cache with a fixed capacity.
 order: 88
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - design
+url: https://leetcode.com/problems/lru-cache/
 source: learn-ai-engineering/programming/drills/coding/algorithms/lru-cache.md
 ---
 

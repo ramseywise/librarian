@@ -494,7 +494,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     root = (args.root or default_root()).resolve()
     settings = get_settings()
-    ledger = args.ledger or settings.course_sources_dir / "scripts" / "papers" / "ledger.jsonl"
+    ledger = args.ledger or settings.papers_dir / "ledger.jsonl"
     curriculum = build(root, ledger, settings.concept_homes_file)
 
     if args.command == "build":

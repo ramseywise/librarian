@@ -1,10 +1,34 @@
 ---
-imported_hash: 9658399cff580f29
+imported_hash: c38da5715bfc2ef7
 title: 2 — A deep research agent from scratch
 summary: 'The search agent in the last note could never surprise you, and that was its limit: three sections, whatever the question.'
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/morganmcg1/deep-research-bot (Weights & Biases, "Building Agents from Scratch" workshop, 2025; Apache-2.0)
+- https://github.com/Ayanami0730/deep_research_bench (Du et al., DeepResearch Bench, Apache-2.0 code)
+- https://arxiv.org/abs/2506.11763 (DeepResearch Bench paper, RACE and FACT)
+- https://art.openpipe.ai/fundamentals/ruler (OpenPipe ART, RULER reward)
+- https://www.microsoft.com/en-us/research/wp-content/uploads/2025/06/Code_Researcher-1.pdf (Singh et al., Code Researcher, 2025)
+- 'https://www.datocms-assets.com/64837/1763496622-dr_tulu_draft.pdf (Shao et al., DR Tulu: RL with Evolving Rubrics, 2025)'
+- https://arxiv.org/abs/2506.18096 (Huang et al., Deep Research Agents survey, 2025)
+- https://arxiv.org/abs/2503.20201 (Alzubi et al., Open Deep Search, 2025)
+- https://arxiv.org/abs/2507.16075 (Han et al., TTD-DR, 2025)
+- https://arxiv.org/abs/2408.06292 (Lu et al., The AI Scientist, 2024)
+- https://arxiv.org/abs/2501.04227
+- https://arxiv.org/abs/2503.22708
+- https://arxiv.org/abs/2504.21776
+- https://arxiv.org/abs/2509.00244
+- https://arxiv.org/abs/2509.06283
+- https://arxiv.org/abs/2509.10446
+- https://arxiv.org/abs/2510.17797
+- https://arxiv.org/abs/2512.20491
+- https://arxiv.org/abs/2605.06651
+- https://arxiv.org/abs/2610.18933
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/02-deep-research-bot.md
 ---
 

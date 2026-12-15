@@ -1,8 +1,8 @@
 ---
 title: Evaluation-Driven Model Selection
-tags: [eval, concept]
+tags: [eval, defining-correct, concept]
 summary: "Huyen's four-step workflow for choosing a model (filter on hard attributes, narrow with public information, run your own evaluation pipeline, monitor in production), why public benchmarks are a filter for bad models rather than a way to find the best one, and the three-step recipe for the pipeline you can trust."
-updated: 2026-11-08
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch04-evaluate-ai-systems.md
 ---
@@ -45,3 +45,4 @@ The benchmark and leaderboard facts date from 2023 and 2024; the chapter notes H
 - [[Eval-Driven Development (EDD)]] — prerequisite-for (the define-criteria-first rule this applies to model choice)
 - [[Benchmark Prompt Format Sensitivity]] — related
 - [[TruthfulQA]] — related (a benchmark the chapter uses for factual consistency)
+- [[AI Application Planning: Usefulness Threshold and Milestones]] — related (setting milestones from existing models)

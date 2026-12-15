@@ -1,10 +1,54 @@
 ---
-imported_hash: 9e939ac0a2dba7d8
+imported_hash: 9ba77ec58433ae1b
 title: 6 — Containers, CI/CD and deployment
 summary: A container is an ordinary process with a restricted view of the machine.
 order: 7
 kind: reading
 section: Notes
+wiki:
+- container-image
+- image-layers
+- multi-stage-build
+- pin-by-digest
+- pid-1-signal-handling
+- graceful-shutdown
+- readiness-vs-liveness
+- startup-probe
+- rolling-update
+- max-surge-max-unavailable
+- pod-disruption-budget
+- cpu-throttling
+- oom-kill
+- horizontal-pod-autoscaler
+- canary-release
+- blue-green-deployment
+- expand-contract-migration
+- twelve-factor-config
+- continuous-delivery
+origin: synthesis
+sources:
+- Docker, Docker overview — https://docs.docker.com/get-started/docker-overview/
+- Docker, Building best practices — https://docs.docker.com/build/building/best-practices/
+- Docker, Multi-stage builds — https://docs.docker.com/build/building/multi-stage/
+- OWASP Docker Security Cheat Sheet — https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
+- Verma et al., Large-scale cluster management at Google with Borg, EuroSys 2015 — https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf
+- Kubernetes, Liveness, readiness and startup probes — https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+- Kubernetes, Resource management for pods and containers — https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+- Kubernetes, Deployments — https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+- Kubernetes, Horizontal Pod Autoscaling — https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+- Kubernetes, Pod lifecycle — https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+- Kubernetes, Disruptions — https://kubernetes.io/docs/concepts/workloads/pods/disruptions/
+- The Twelve-Factor App, Config — https://12factor.net/config
+- The Twelve-Factor App, Disposability — https://12factor.net/disposability
+- Google SRE Book, Release Engineering — https://sre.google/sre-book/release-engineering/
+- Google SRE Workbook, Canarying Releases — https://sre.google/workbook/canarying-releases/
+- DORA, Continuous delivery — https://dora.dev/capabilities/continuous-delivery/
+- Martin Fowler, Continuous Delivery — https://martinfowler.com/bliki/ContinuousDelivery.html
+- Martin Fowler, Blue Green Deployment — https://martinfowler.com/bliki/BlueGreenDeployment.html
+- Martin Fowler, Canary Release — https://martinfowler.com/bliki/CanaryRelease.html
+- GitHub Actions, Understanding GitHub Actions — https://docs.github.com/en/actions/get-started/understand-github-actions
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/06-containers-cicd-and-deployment.md
 ---
 

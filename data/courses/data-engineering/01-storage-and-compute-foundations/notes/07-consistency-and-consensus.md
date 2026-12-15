@@ -1,10 +1,21 @@
 ---
-imported_hash: 3f0266c91c42fcbf
+imported_hash: c68316cf88ae318c
 title: 7 — Consistency and consensus
 summary: Two orchestrator schedulers must not both launch the nightly job.
 order: 8
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 9
+- https://doi.org/10.1145/359545.359563
+- https://raft.github.io/raft.pdf
+- https://www.postgresql.org/docs/current/sql-prepare-transaction.html
+- https://iceberg.apache.org/spec/
+- https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/scheduler.html
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/07-consistency-and-consensus.md
 ---
 

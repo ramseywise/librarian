@@ -1,10 +1,28 @@
 ---
-imported_hash: cac811c014f2a832
+imported_hash: bb1dc5c728182a31
 title: Model Evaluation
 summary: 'This is the layer interviews probe hardest: metric interpretation, train/test discipline and leakage are the most common failure modes.'
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://github.com/amueller/introduction_to_ml_with_python
+- ../practice/intro-to-ml-in-python/05-model-evaluation-and-improvement.ipynb
+- ../practice/ng-machine-learning/ex5/ex5.ipynb
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+- https://doi.org/10.1186/1471-2105-7-91
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 5-6
+- https://doi.org/10.1186/s12864-019-6413-7
+- https://doi.org/10.1109/ICPR.2010.764
+- Bruce and Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017), ch. 5
+- VanderPlas, Python Data Science Handbook (O'Reilly, 2016), ch. 5
+- Wilson, Machine Learning Engineering in Action (Manning, 2022), ch. 6
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 12
+- Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 7
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/04-model-evaluation.md
 ---
 

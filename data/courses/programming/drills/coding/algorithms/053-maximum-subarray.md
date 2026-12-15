@@ -1,5 +1,5 @@
 ---
-imported_hash: d0276e10d4e219c8
+imported_hash: f0159eba7628c497
 title: LC 53 — Maximum Subarray
 summary: Given an integer array nums, find the contiguous subarray (at least one element) with the largest sum and return that sum.
 order: 31
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/maximum-subarray/
 source: learn-ai-engineering/programming/drills/coding/algorithms/053-maximum-subarray.md
 ---
 

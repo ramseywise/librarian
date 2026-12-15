@@ -1,10 +1,43 @@
 ---
-imported_hash: 8bee08aac5543584
+imported_hash: 0e388c43116ebd94
 title: '8 — Design walkthroughs: rate limiter, notifications, job scheduler'
 summary: 'The interviewing track has its own six-step version, built for narrating a design out loud in 45 to 55 minutes: the system design study guide.'
 order: 9
 kind: reading
 section: Notes
+wiki:
+- system-design-method
+- distributed-rate-limiter
+- atomic-counter
+- fail-open-vs-fail-closed
+- notification-system
+- deduplication-key
+- priority-queues
+- message-ttl
+- invalid-token-cleanup
+- dead-letter-queue
+- job-scheduler
+- lease
+- fencing-token
+- heartbeat
+- double-launch-vs-skip
+- cron-thundering-herd
+- poison-job
+origin: synthesis
+sources:
+- Cloudflare blog, How we built rate limiting capable of scaling to millions of domains — https://blog.cloudflare.com/counting-things-a-lot-of-different-things/
+- RFC 6585, Additional HTTP Status Codes — https://www.rfc-editor.org/rfc/rfc6585
+- RFC 9110, HTTP Semantics — https://www.rfc-editor.org/rfc/rfc9110
+- Redis, INCR — https://redis.io/docs/latest/commands/incr/
+- RFC 8030, Generic Event Delivery Using HTTP Push — https://www.rfc-editor.org/rfc/rfc8030
+- Firebase Cloud Messaging, Set the lifespan of a message — https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan
+- Firebase Cloud Messaging, Set the priority of a message — https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-priority
+- Chris Richardson, Transactional outbox pattern — https://microservices.io/patterns/data/transactional-outbox.html
+- Google SRE Book, Distributed Periodic Scheduling with Cron — https://sre.google/sre-book/distributed-periodic-scheduling/
+- Kubernetes, CronJob — https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
+- Verma et al., Large-scale cluster management at Google with Borg, EuroSys 2015 — https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/08-design-walkthroughs-rate-limiter-notifications-scheduler.md
 ---
 

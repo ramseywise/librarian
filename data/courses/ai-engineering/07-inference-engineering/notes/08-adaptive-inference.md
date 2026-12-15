@@ -1,10 +1,42 @@
 ---
-imported_hash: 28ecc6188b0cad4a
+imported_hash: d205bf7271cd55a6
 title: 8 — Adaptive Inference
 summary: 'Stacked speedup tables make adaptive techniques look like free multipliers, and teams that turn them on from a blog post get a surprise: speculation that gains nothing on a small target or a saturated batch, or a 4-bit model that passes per…'
 order: 9
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 15, 16, 19
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 9
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 8
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 8
+- https://arxiv.org/abs/2302.01318
+- https://doi.org/10.1145/1150402.1150464
+- https://pytorch.org/blog/accelerating-generative-ai-2/
+- https://arxiv.org/abs/2312.12456
+- https://arxiv.org/abs/2401.10774
+- https://arxiv.org/abs/2406.16858
+- https://arxiv.org/abs/2403.00835
+- https://arxiv.org/abs/2604.12374
+- https://arxiv.org/abs/2511.14617
+- https://arxiv.org/abs/2408.11049
+- https://arxiv.org/abs/2506.17298
+- https://arxiv.org/abs/2602.08676
+- https://arxiv.org/abs/2509.25188
+- https://arxiv.org/abs/2510.14973
+- https://arxiv.org/abs/2311.13581
+- https://arxiv.org/abs/2404.02258
+- https://arxiv.org/abs/2510.12773
+- https://arxiv.org/abs/2410.20672
+- https://arxiv.org/abs/2503.24377
+- https://arxiv.org/abs/2307.15337
+- https://arxiv.org/abs/2511.08923
+- https://arxiv.org/abs/2607.04371
+- https://arxiv.org/abs/2508.08712
+- https://arxiv.org/abs/2004.03844
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/08-adaptive-inference.md
 ---
 

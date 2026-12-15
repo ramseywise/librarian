@@ -93,18 +93,12 @@ adds nothing. Note that in its references row, run
   ```bash
   uv run -q --with pymupdf python scripts/papers/figures.py list <pdf>
   uv run -q --with pymupdf python scripts/papers/figures.py extract <pdf> --page P --xref X \
-      --out <home>/sources/images/<book-slug>-fig<N-M>.png
+      --out data/courses/private/<home>/assets/sources/images/<book-slug>-fig<N-M>.png
   uv run -q --with pymupdf python scripts/papers/figures.py page <pdf> --page P --out /tmp/p.png  # then Read it
   uv run -q --with pymupdf python scripts/papers/figures.py crop <pdf> --page P --clip x0,y0,x1,y1 \
-      --out <home>/sources/images/<book-slug>-fig<N-M>.png
+      --out data/courses/private/<home>/assets/sources/images/<book-slug>-fig<N-M>.png
   ```
-{{#librarian}}
-  Then copy each PNG you keep to `data/courses/<home>/assets/sources/images/` in this repo's private mirror
-  (`data/courses/private/...`, no licence to share) and embed it as `../assets/sources/images/<file>`.
-{{/}}
-{{#lae}}
-  Embed it as `../sources/images/<file>`.
-{{/}}
+  The PNGs go to the private tree (no licence to share); embed each as `../assets/sources/images/<file>`.
   Look at every saved PNG with Read before embedding it. Caption it:
   `*Image Source: <Author>, *<Book>* (<Publisher>, <year>), Fig. N-M*`
 - **Inline citations.** Cite as `(*<Short title>*, ch. N)`. Do not link the PDF from a note.

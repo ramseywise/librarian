@@ -1,10 +1,17 @@
 ---
-imported_hash: cceac8149f9918a9
+imported_hash: b232043885f2b2c3
 title: 1 — Data systems and data models
 summary: 'A taxi app looks like one product and is really a small crowd of storage systems: a relational database for trips, a cache in front of it, a search index for addresses, a queue for receipts and a warehouse for the finance team.'
 order: 2
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 1 and 2
+- https://doi.org/10.1145/362384.362685
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/01-data-systems-and-data-models.md
 ---
 

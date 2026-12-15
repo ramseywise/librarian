@@ -1,10 +1,27 @@
 ---
-imported_hash: 54bda9e26f9956a8
+imported_hash: d780c81f687fd25a
 title: 'Surveys and sampling design: who you ask, and who answers'
 summary: Fernhill emailed everyone it could about their last delivery, and 2,573 people replied.
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf (Statistics Canada, 2003, part read)
+- https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/methods-for-design-effects.pdf (Kish, JOS 1995, full)
+- https://unstats.un.org/unsd/publication/seriesf/seriesf_98e.pdf (UN, 2008, part read)
+- https://aapor.org/wp-content/uploads/2022/11/NPS_TF_Report_Final_7_revised_FNL_6_22_13-2.pdf (AAPOR, 2013, part read)
+- https://aapor.org/wp-content/uploads/2023/05/Standards-Definitions-10th-edition.pdf (AAPOR, 2023, part read)
+- https://repository.ncrm.ac.uk/resources/online/data_quality_and_survey_error/downloads/slides/data_quality_total_survey_error.pdf (Maslovskaya, NCRM slides, part read; quotes Biemer 2016, not read)
+- http://www.dc-aapor.org/documents/NRW07_NonresponseRatesandBiasinHouseholdSurveysGroves.pdf (Groves, talk slides posted by DC-AAPOR, full; POQ 2006 article not reached)
+- https://reference-global.com/download/article/10.1515/jos-2017-0034.pdf (Brick and Tourangeau, JOS 2017, part read)
+- https://reference-global.com/download/article/10.2478/jos-2013-0026.pdf (Brick, JOS 2013, part read)
+- https://www.nature.com/articles/s41586-021-04198-4 (Bradley et al., Nature 2021, targeted)
+- https://www.pewresearch.org/writing-survey-questions/
+- practice/retail.py (Fernhill synthetic tables, run against this chapter's script)
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/12-surveys-and-sampling-design.md
 ---
 

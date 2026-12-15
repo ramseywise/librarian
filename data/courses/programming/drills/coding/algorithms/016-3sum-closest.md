@@ -1,5 +1,5 @@
 ---
-imported_hash: b0d42ca862c69ef3
+imported_hash: 6969be5f326d122e
 title: LC 16 — 3Sum Closest
 summary: Given an integer array nums and an integer target, pick three elements whose sum is as close to target as possible, and return that sum.
 order: 13
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - two-pointers
+url: https://leetcode.com/problems/3sum-closest/
 source: learn-ai-engineering/programming/drills/coding/algorithms/016-3sum-closest.md
 ---
 

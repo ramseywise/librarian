@@ -1,10 +1,64 @@
 ---
-imported_hash: ba9d8d4555d51a91
+imported_hash: 2a9664a65eb5aad0
 title: 9 — PEFT and fine-tuning in practice
 summary: You have decided a fine-tune is justified.
 order: 14
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2103.10385
+- https://arxiv.org/abs/2106.09685
+- https://arxiv.org/abs/2305.14314
+- https://arxiv.org/abs/2312.12148
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 1, 5–8
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 1–2
+- Arsanjani & Bustos, Agentic Architectural Patterns (Packt, 2026), ch. 2–3
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
+- https://arxiv.org/abs/2312.11805
+- https://arxiv.org/abs/2403.03507
+- https://arxiv.org/abs/2306.11695
+- https://arxiv.org/abs/2302.11529
+- https://arxiv.org/abs/2104.08691
+- https://arxiv.org/abs/2303.16199
+- https://arxiv.org/abs/2402.12354
+- https://arxiv.org/abs/2309.12307
+- https://arxiv.org/abs/2306.09782
+- https://arxiv.org/abs/2305.17333
+- https://arxiv.org/abs/2201.03514
+- https://arxiv.org/abs/2302.04870
+- https://arxiv.org/abs/2401.08565
+- https://arxiv.org/abs/2307.13269
+- https://arxiv.org/abs/2506.06105
+- https://doi.org/10.18653/v1/2021.acl-long.378
+- https://arxiv.org/abs/2010.11918
+- https://doi.org/10.1145/1150402.1150464
+- https://arxiv.org/abs/2408.11796
+- https://arxiv.org/abs/1503.02531
+- https://arxiv.org/abs/2305.02301
+- https://arxiv.org/abs/2401.10491
+- https://doi.org/10.18653/v1/2021.acl-long.353
+- https://doi.org/10.18653/v1/2022.acl-short.1
+- https://arxiv.org/abs/2403.17887
+- https://arxiv.org/abs/2205.05638
+- https://arxiv.org/abs/1512.00567
+- https://arxiv.org/abs/1910.01108
+- https://arxiv.org/abs/2409.15790
+- https://arxiv.org/abs/2411.03350
+- https://arxiv.org/abs/2409.06857
+- https://arxiv.org/abs/2304.13712
+- https://arxiv.org/abs/1709.00103
+- https://arxiv.org/abs/1902.00751
+- https://arxiv.org/abs/2402.09353
+- https://arxiv.org/abs/2012.13255
+- https://arxiv.org/abs/2101.00121
+- https://arxiv.org/abs/2104.06599
+- https://arxiv.org/abs/1909.10351
+- https://arxiv.org/abs/1602.07868
+- Snowflake Special Edition, Generative AI and LLMs For Dummies (Wiley, 2024), ch. 3
+- https://arxiv.org/abs/1904.09482
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/09-peft-and-fine-tuning-in-practice.md
 ---
 

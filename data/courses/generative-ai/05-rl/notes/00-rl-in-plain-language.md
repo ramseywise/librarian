@@ -1,10 +1,17 @@
 ---
-imported_hash: f909811eb7aa2551
+imported_hash: 4d2ace43d3b8bdf7
 title: 0 — Reinforcement Learning in Plain Language
 summary: Picture a text adventure with hidden rules.
 order: 2
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020), ch. 1'
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., 2018), http://incompleteideas.net/book/the-book-2nd.html'
+- https://huggingface.co/learn/deep-rl-course/unit0/introduction
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/00-rl-in-plain-language.md
 ---
 

@@ -1,10 +1,16 @@
 ---
-imported_hash: 023629ff67a1283f
+imported_hash: b1f078282a46076c
 title: 1 — An internet search agent in LangGraph
 summary: An agent that searches the web is the simplest application worth studying, because every later design in this pillar answers a question this one raises.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/omidreza-amrollahi/internet-search-agent (Omidreza Amrollahi, 2025; MIT)
+- https://docs.langchain.com/langgraph (StateGraph, MessagesState, checkpointers)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/01-internet-search-agent.md
 ---
 

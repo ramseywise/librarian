@@ -1,10 +1,39 @@
 ---
-imported_hash: d5677a780e290af1
+imported_hash: 16ec43cf008ba9f4
 title: 10 — Prompting fundamentals
 summary: 'The ticket assistant is due to go live on Monday, and its prompt is one line: "Classify this ticket." Sometimes it returns billing, sometimes a paragraph explaining what billing is, and once it returned Billing issue (likely).'
 order: 15
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- https://arxiv.org/abs/2109.01247
+- https://arxiv.org/abs/2211.15661
+- https://arxiv.org/abs/2212.10403
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 1, 3, 10
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 2
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 3
+- https://arxiv.org/abs/2201.11903
+- https://arxiv.org/abs/2205.11916
+- https://arxiv.org/abs/2210.03629
+- https://arxiv.org/abs/2206.14858
+- Xiao & Zhu, Foundations of Large Language Models (arXiv, 2025), ch. 1–3
+- https://arxiv.org/abs/2501.09223
+- https://aclanthology.org/P02-1040/
+- https://aclanthology.org/W04-1013/
+- https://arxiv.org/abs/2202.12837
+- https://arxiv.org/abs/2107.13586
+- https://arxiv.org/abs/2001.07676
+- https://arxiv.org/abs/1911.12543
+- https://arxiv.org/abs/2102.09690
+- https://arxiv.org/abs/2102.07350
+- https://arxiv.org/abs/2210.07128
+- https://arxiv.org/abs/2105.11447
+- https://doi.org/10.18653/v1/2022.findings-emnlp.38
+- https://arxiv.org/abs/2212.09196
+- https://doi.org/10.18653/v1/2023.ijcnlp-main.20
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/10-prompting-fundamentals.md
 ---
 

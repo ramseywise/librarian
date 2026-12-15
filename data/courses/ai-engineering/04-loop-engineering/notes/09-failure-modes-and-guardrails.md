@@ -1,10 +1,39 @@
 ---
-imported_hash: 0cabe01a2846f8dc
+imported_hash: 2dfb152732002d13
 title: 9 — Failure Modes and Guardrails
 summary: 'MindStudio''s list overlaps: no exit condition, repeated failures without adapting, context overflow, vague goal, not enough tool access.'
 order: 11
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://medium.com/@adnanmasood/loop-engineering-a-guide-for-engineers-and-practitioners-893bb65ea943
+- https://www.mindstudio.ai/blog/what-is-loop-engineering-ai-coding-agents
+- https://addyosmani.com/blog/loop-engineering/
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Automations/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Tie-It-All-Together/Designing-Your-Own-Loop/page.md
+- https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook
+- https://vercel.com/i/what-are-agentic-workflows
+- https://github.com/walkinglabs/learn-harness-engineering (lecture 13)
+- https://arxiv.org/abs/2506.10943
+- https://arxiv.org/abs/2408.08435
+- https://arxiv.org/abs/2603.19461
+- https://arxiv.org/abs/2508.07407
+- https://arxiv.org/abs/2507.21046
+- Bojie Li, AI Agents in Depth (2026), ch. 9 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2306.11706
+- https://arxiv.org/abs/2604.15034
+- https://arxiv.org/abs/2606.22902
+- https://arxiv.org/abs/2503.00735
+- https://arxiv.org/abs/2602.11931
+- https://arxiv.org/abs/2602.23320
+- https://arxiv.org/abs/2607.27687
+- https://arxiv.org/abs/2610.12176
+- https://arxiv.org/abs/2602.16928
+- https://arxiv.org/abs/2605.15871
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/09-failure-modes-and-guardrails.md
 ---
 

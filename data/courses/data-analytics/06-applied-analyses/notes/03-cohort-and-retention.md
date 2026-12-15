@@ -1,10 +1,18 @@
 ---
-imported_hash: 52619734ad9f104d
+imported_hash: 70f4740f8c78d700
 title: 'Cohort and retention: did we lose customers, or buy worse ones?'
 summary: Fernhill's chief marketing officer has the 2025 numbers.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- Fader and Hardie, How to Project Customer Retention, Journal of Interactive Marketing, 2007
+- Fader, Hardie and Lee, Counting Your Customers the Easy Way, Marketing Science, 2005
+- https://doi.org/10.1002/dir.20074
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/03-cohort-and-retention.md
 ---
 

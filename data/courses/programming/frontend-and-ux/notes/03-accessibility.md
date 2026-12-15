@@ -1,10 +1,40 @@
 ---
-imported_hash: 91e2d040ac6a006e
+imported_hash: b162207a6e8696a5
 title: 3 — Accessibility
 summary: Unplug the mouse. A surprising amount of the standard is tested by that.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- wcag
+- conformance-levels
+- keyboard-access
+- focus-management
+- accessible-names
+- aria-first-rule
+- colour-contrast
+- reflow
+- live-regions
+- automated-accessibility-testing
+- axe-limits
+- screen-reader-testing
+origin: synthesis
+sources:
+- W3C, Web Content Accessibility Guidelines (WCAG) 2.2 — https://www.w3.org/TR/WCAG22/
+- 'W3C, Understanding WCAG 2.2: Conformance, Keyboard, Focus Visible, Focus Not Obscured, Target Size, Contrast, Reflow, Name Role Value, Error Identification, Use of Color, Status Messages, Pause Stop Hide — https://www.w3.org/WAI/WCAG22/Understanding/'
+- 'W3C, ARIA Authoring Practices: Read Me First — https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/'
+- 'W3C, ARIA Authoring Practices: Providing Accessible Names and Descriptions — https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/'
+- 'W3C, ARIA Authoring Practices: Developing a Keyboard Interface — https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/'
+- 'W3C, ARIA Authoring Practices: Disclosure Pattern — https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/'
+- W3C WAI, Selecting Web Accessibility Evaluation Tools — https://www.w3.org/WAI/test-evaluate/tools/selecting/
+- W3C WAI, Involving Users in Evaluating Web Accessibility — https://www.w3.org/WAI/test-evaluate/involving-users/
+- MDN, ARIA live regions — https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions
+- Deque, axe-core README — https://github.com/dequelabs/axe-core
+- WebAIM, The WebAIM Million (2026) — https://webaim.org/projects/million/
+- 'WebAIM, Screen Reader User Survey #10 — https://webaim.org/projects/screenreadersurvey10/'
+- Playwright, Snapshot testing — https://playwright.dev/docs/aria-snapshots
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/frontend-and-ux/notes/03-accessibility.md
 ---
 

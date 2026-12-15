@@ -1,8 +1,8 @@
 ---
 title: WebArena
-tags: [eval, reference]
+tags: [eval, agent-eval, reference]
 summary: Benchmark of 812 natural-language web tasks (241 templates) on Docker-hosted sites; the best GPT-4 baseline reaches 14.41% end-to-end success against 78.24% for humans (self-reported).
-updated: 2026-11-10
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-08-zhou-2023-autonomous-tester-agent-benchmark.md
 ---
@@ -33,3 +33,4 @@ Setup: the agent sees the accessibility tree and a 2-shot prompt, with temperatu
 - [[Web Agent Benchmarks (WebShop and Mind2Web)]] — alternative-to
 - [[AgentBench]] — alternative-to
 - [[Tool Design as Harness Surface]] — related
+- [[AgentGym-RL and ScalingInter-RL]] — related (RL training on WebArena)

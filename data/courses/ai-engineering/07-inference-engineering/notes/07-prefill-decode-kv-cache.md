@@ -1,10 +1,51 @@
 ---
-imported_hash: 8fa5faee99ed5f1d
+imported_hash: 3bb626698bc29671
 title: 7 — Prefill, Decode and the KV Cache
 summary: A long prompt stalls every decode sharing its GPU, and a busy server can run out of KV memory long before the weights are the problem.
 order: 8
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 17–18, 19
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 9
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 8
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 8
+- Xiao & Zhu, Foundations of Large Language Models (2025), ch. 5
+- https://arxiv.org/abs/2401.09670
+- https://arxiv.org/abs/2309.06180
+- https://arxiv.org/abs/2411.17116
+- https://arxiv.org/abs/2308.16369
+- https://arxiv.org/abs/2311.18677
+- https://arxiv.org/abs/2407.00079
+- https://arxiv.org/abs/2405.04434
+- https://arxiv.org/abs/2502.13189
+- https://arxiv.org/abs/2211.05102
+- https://arxiv.org/abs/1911.02150
+- https://arxiv.org/abs/2305.13245
+- https://arxiv.org/abs/2508.15884
+- https://arxiv.org/abs/2309.17453
+- https://arxiv.org/abs/2502.11089
+- https://arxiv.org/abs/2303.06865
+- https://arxiv.org/abs/2207.00032
+- https://arxiv.org/abs/2607.29678
+- https://arxiv.org/abs/2608.15127
+- https://arxiv.org/abs/2305.13048
+- https://arxiv.org/abs/2405.05254
+- https://arxiv.org/abs/2606.13392
+- https://arxiv.org/abs/2401.08092
+- https://arxiv.org/abs/2405.10637
+- https://arxiv.org/abs/2407.21018
+- https://arxiv.org/abs/2407.14057
+- https://arxiv.org/abs/2606.09079
+- https://arxiv.org/abs/2510.06557
+- https://arxiv.org/abs/2609.26368
+- https://arxiv.org/abs/2609.02737
+- https://arxiv.org/abs/2007.14062
+- https://arxiv.org/abs/2003.05997
+- https://arxiv.org/abs/2009.14794
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/07-prefill-decode-kv-cache.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-imported_hash: 8d6a94821d2717ae
+imported_hash: 0e9e772dc1ffd19d
 title: LC 115 — Distinct Subsequences
 summary: Given two strings s and t, return the number of distinct subsequences of s that equal t.
 order: 51
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/distinct-subsequences/
 source: learn-ai-engineering/programming/drills/coding/algorithms/115-distinct-subsequences.md
 ---
 

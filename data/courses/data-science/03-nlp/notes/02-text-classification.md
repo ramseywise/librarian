@@ -1,10 +1,22 @@
 ---
-imported_hash: c8c868778951ecf3
+imported_hash: 6cffb383a2eb884b
 title: Text classification
 summary: You have thousands of documents and a label you care about, and someone suggests a transformer.
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/text-analytics-with-python/Ch05 - Text Classification/
+- ../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.ipynb
+- ../practice/approaching-almost-any-nlp-problem-on-kaggle.ipynb
+- https://www.kaggle.com/code/abhishek/approaching-almost-any-nlp-problem-on-kaggle
+- Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
+- Bird, Klein and Loper, Natural Language Processing with Python (O'Reilly, 2009)
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/03-nlp/notes/02-text-classification.md
 ---
 
@@ -430,7 +442,7 @@ Micro-F1 is 0.48, carried by frequent genres like Drama at 0.68. Macro-F1 of 0.2
 
 | Notebook | Covers | Runs |
 |---|---|---|
-| [`Ch05a`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/03-nlp/practice/text-analytics-with-python/Ch05%20-%20Text%20Classification), `Ch05b`, `Ch05c` | Metrics; six classifiers on 20 Newsgroups; word2vec/GloVe/FastText features | Needs internet once (`fetch_20newsgroups`); `Ch05c` needs spaCy `en_core_web_md` and `gensim` (the `size=` argument is `vector_size=` in gensim 4) |
+| `Ch05a`, `Ch05b`, `Ch05c` | Metrics; six classifiers on 20 Newsgroups; word2vec/GloVe/FastText features | Needs internet once (`fetch_20newsgroups`); `Ch05c` needs spaCy `en_core_web_md` and `gensim` (the `size=` argument is `vector_size=` in gensim 4) |
 | [`07-working-with-text-data.ipynb`](../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.md) | IMDb sentiment with BoW/TF-IDF/n-grams, coefficients | Needs the `aclImdb` download into `data/` |
 | [`approaching-almost-any-nlp-problem-on-kaggle.ipynb`](../practice/approaching-almost-any-nlp-problem-on-kaggle.md) (own) | The full Kaggle ladder | Needs the Kaggle `spooky` data and `glove.840B.300d.txt` (5.6 GB) at `../input/`; `xgboost`, standalone `keras` 2.x (`keras.layers.recurrent`); `make_scorer(needs_proba=True)` removed in scikit-learn 1.6 |
 

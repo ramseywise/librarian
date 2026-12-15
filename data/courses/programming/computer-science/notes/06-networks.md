@@ -1,10 +1,41 @@
 ---
-imported_hash: 70926ba810692d63
+imported_hash: 89f7be5d88dab2cd
 title: 6 — Networks
 summary: 'def pair(): listener = socket.create_server(("127.0.0.1", 0)) client = socket.create_connection(listener.getsockname()) server,  = listener.accept() listener.close() return client, server'
 order: 7
 kind: reading
 section: Notes
+wiki:
+- tcp
+- three-way-handshake
+- time-wait
+- retransmission-timeout
+- bandwidth-delay-product
+- slow-start
+- aimd
+- dns
+- http-1-1
+- chunked-encoding
+- keep-alive
+- http-2
+- quic
+- tls-1-3
+- sni
+- cold-request-budget
+origin: synthesis
+sources:
+- RFC 9293, Transmission Control Protocol — https://www.rfc-editor.org/rfc/rfc9293
+- RFC 6298, Computing TCP's Retransmission Timer — https://www.rfc-editor.org/rfc/rfc6298
+- RFC 5681, TCP Congestion Control — https://www.rfc-editor.org/rfc/rfc5681
+- RFC 6928, Increasing TCP's Initial Window — https://www.rfc-editor.org/rfc/rfc6928
+- RFC 1034 and RFC 1035, Domain Names — https://www.rfc-editor.org/rfc/rfc1035
+- RFC 8305, Happy Eyeballs Version 2 — https://www.rfc-editor.org/rfc/rfc8305
+- RFC 9110 and RFC 9112, HTTP Semantics and HTTP/1.1 — https://www.rfc-editor.org/rfc/rfc9112
+- RFC 9113, HTTP/2; RFC 9114, HTTP/3; RFC 9000, QUIC — https://www.rfc-editor.org/rfc/rfc9114
+- RFC 8446, TLS 1.3; RFC 6066, TLS Extensions — https://www.rfc-editor.org/rfc/rfc8446
+- 'Python docs: socket, ssl, http.client — https://docs.python.org/3.14/library/socket.html'
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/notes/06-networks.md
 ---
 

@@ -1,10 +1,18 @@
 ---
-imported_hash: bedd1761d83544d2
+imported_hash: 2fd1c2da8ce35c9f
 title: '2 — The Hardware: GPUs, Memory Hierarchy, Interconnect'
 summary: A model can fit in addressable memory and still be unusably slow.
 order: 3
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 2, 6
+- https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+- https://arxiv.org/abs/2312.11514
+- https://arxiv.org/abs/2101.06840
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/02-the-hardware.md
 ---
 

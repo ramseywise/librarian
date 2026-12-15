@@ -1,10 +1,25 @@
 ---
-imported_hash: 60b4666080e3bbc5
+imported_hash: 1c77146d9b8d563c
 title: 4 — Building Blocks
 summary: Osmani and the KodeKloud course list the same six parts.
 order: 5
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://addyosmani.com/blog/loop-engineering/
+- https://notes.kodekloud.com/docs/Loop-Engineering/What-Is-a-Loop/The-Six-Components-of-Loop-Engineering/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Automations/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Worktrees/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Skills/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Connectors-Plugins/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Components/Sub-agents/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Tie-It-All-Together/The-Whole-Loop-in-Motion/page.md
+- https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+- https://arxiv.org/abs/2602.12670
+- https://arxiv.org/abs/2604.20987
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/04-building-blocks.md
 ---
 

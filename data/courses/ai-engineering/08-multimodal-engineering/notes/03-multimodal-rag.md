@@ -1,10 +1,33 @@
 ---
-imported_hash: cc2f7935bca2cff4
+imported_hash: 60f709047e0f7bfd
 title: 3 — Multimodal RAG
 summary: A user of the invoice assistant asks, "Which supplier's prices rose most last year?" The answer exists, on page 14 of an annual supplier review, in a bar chart with no sentence describing it.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2201.02639
+- https://arxiv.org/abs/2111.12681
+- https://arxiv.org/abs/2102.05918
+- https://arxiv.org/abs/2212.07143
+- https://arxiv.org/abs/2407.01449
+- https://arxiv.org/abs/2410.21943
+- https://arxiv.org/abs/2501.05874
+- https://arxiv.org/abs/2305.05665
+- https://arxiv.org/abs/2311.17136
+- https://doi.org/10.18653/v1/2023.findings-acl.71
+- https://arxiv.org/abs/2103.00020
+- https://arxiv.org/abs/2109.05014
+- https://arxiv.org/abs/2306.05424
+- https://arxiv.org/abs/2311.05698
+- https://arxiv.org/abs/2303.15343
+- https://arxiv.org/abs/2106.02636
+- https://doi.org/10.18653/v1/2023.emnlp-demo.49
+- https://arxiv.org/abs/2211.12561
+- https://arxiv.org/abs/2610.37364
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/03-multimodal-rag.md
 ---
 
@@ -164,6 +187,8 @@ Output:
 
 
 Pages found by both routes rise to the top, and neither route's raw scores need to be comparable. The chart page `p14`, third on text alone, now shares the top score with `p3`.
+
+Single-vector embedders face a version of the same storage-versus-quality dial, at generation time rather than at the index. EmbeddingGemma 2, a 744M-parameter model that maps text, image, audio and video into one space, lets you set the vision token budget per image or video frame at inference. [arXiv:2610.37364](https://arxiv.org/abs/2610.37364) (Schechter Vera et al., 2026-10, preprint) reports, on an intermediate checkpoint trained at 280 tokens per image and 140 per video frame, **visual-document NDCG@5 rising from 63.4 to 67.6 as the budget goes from 280 to 560 soft tokens per page, while video accuracy over the same change falls from 48.5 to 46.5**, likely because the longer sequence dilutes attention and the mean-pooled representation; dropping to 70 tokens costs about 6 points of MMEB-v2 overall (50.1 vs. 56.2 at 280). So the budget, like ColPali's pool factor above, needs setting per content type rather than globally.
 
 ## Instructions change what an embedding means
 

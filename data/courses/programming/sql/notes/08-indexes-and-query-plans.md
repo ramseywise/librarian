@@ -1,10 +1,20 @@
 ---
-imported_hash: 0dffcd68129b1e06
+imported_hash: fa88511230f91b32
 title: 8 — Indexes and Query Plans
 summary: 'Most databases use a B-tree: a balanced, sorted tree of keys.'
 order: 9
 kind: reading
 section: Notes
+wiki:
+- sql-indexes
+- sql-explain
+- sql-sargable
+- sql-query-performance
+origin: curated
+sources:
+- Markus Winand, Use The Index, Luke — https://use-the-index-luke.com/ (read online; not copied)
+- SQLite, EXPLAIN QUERY PLAN — https://www.sqlite.org/eqp.html
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/sql/notes/08-indexes-and-query-plans.md
 ---
 

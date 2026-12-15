@@ -1,10 +1,31 @@
 ---
-imported_hash: 9655ec30846943d4
+imported_hash: a748f5dc77b90f02
 title: 3b — GRPO and GSPO
 summary: 'The DeepSeekMath result: GRPO on top of the 7B instruct model, using only GSM8K- and MATH-style chain-of-thought prompts, raised GSM8K from 82.9% to 88.2% and MATH from 46.8% to 51.7%.'
 order: 8
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2503.14476
+- https://arxiv.org/abs/2507.12507 (NVIDIA prolonged RL, KL plus reference-policy resets)
+- https://arxiv.org/abs/2512.16649 (JustRL, single-stage fixed-hyperparameter GRPO at 1.5B)
+- https://arxiv.org/abs/2509.03646 (HICRA, planning-token credit assignment)
+- https://arxiv.org/abs/2607.13394 (GFlowRL, partition-free GFlowNet-style RL)
+- https://arxiv.org/abs/2402.03300 (DeepSeekMath / GRPO)
+- https://arxiv.org/abs/2501.12948 (DeepSeek-R1)
+- https://arxiv.org/abs/2507.18071 (GSPO)
+- https://arxiv.org/abs/2504.21801 (DeepSeek-Prover-V2)
+- https://arxiv.org/abs/2507.20673 (GMPO, geometric-mean token ratios)
+- 'Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 3'
+- https://arxiv.org/abs/2405.14333
+- https://arxiv.org/abs/2504.12216
+- https://arxiv.org/abs/2510.07242
+- https://arxiv.org/abs/2601.05242
+- https://arxiv.org/abs/2402.14740 (RLOO, Back to Basics)
+- https://arxiv.org/abs/2606.08501 (Back on Track, step rewards for diffusion-LLM RL)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/03b-grpo-and-gspo.md
 ---
 

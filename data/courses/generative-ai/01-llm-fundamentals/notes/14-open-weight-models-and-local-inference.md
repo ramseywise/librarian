@@ -1,10 +1,28 @@
 ---
-imported_hash: b2e2532a6d0b2b29
+imported_hash: eeb78d53daefb060
 title: 14 — Open-weight models and local inference
 summary: 'Legal reads the ticket assistant''s design and asks one question: do customer messages leave our network?'
 order: 19
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/mlabonne/llm-course
+- https://huggingface.co/learn/llm-course/chapter1/1
+- https://huggingface.co/docs/hub/model-cards
+- https://opensource.org/ai/open-source-ai-definition
+- https://github.com/ggml-org/llama.cpp
+- https://github.com/ollama/ollama
+- Iusztin and Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 8
+- Arsanjani & Bustos, Agentic Architectural Patterns (Packt, 2026), ch. 2
+- https://arxiv.org/abs/1810.03993
+- https://arxiv.org/abs/2208.07339
+- https://arxiv.org/abs/2302.13971
+- https://arxiv.org/abs/2305.14314
+- https://arxiv.org/abs/2402.00838
+- Snowflake Special Edition, Generative AI and LLMs For Dummies (Wiley, 2024), ch. 2, 3, 5
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/14-open-weight-models-and-local-inference.md
 ---
 

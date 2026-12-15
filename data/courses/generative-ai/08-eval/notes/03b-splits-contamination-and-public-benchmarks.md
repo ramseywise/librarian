@@ -1,10 +1,65 @@
 ---
-imported_hash: 91511631dd8484e7
+imported_hash: 1c79ba4da72e2b6b
 title: 3b — Splits, Contamination and Public Benchmarks
 summary: Once the rows exist, they have to stay honest, and 03 built them.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2312.07910
+- https://arxiv.org/abs/2410.01748
+- https://arxiv.org/abs/2603.24621
+- https://arxiv.org/abs/2511.01846
+- https://arxiv.org/abs/2307.11088
+- https://arxiv.org/abs/2310.03214
+- https://arxiv.org/abs/2301.13867
+- https://arxiv.org/abs/2304.06364
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://developers.openai.com/cookbook/examples/realtime_eval_guide
+- https://hamel.dev/blog/posts/field-guide/
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 10
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2306.06070
+- https://arxiv.org/abs/2601.11868
+- https://arxiv.org/abs/2407.01502
+- https://arxiv.org/abs/2504.12516
+- https://arxiv.org/abs/2501.14249
+- https://arxiv.org/abs/2505.11831
+- https://assets.anthropic.com/m/4fb35becb0cd87e1/original/SHADE-Arena-Paper.pdf
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 9
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 7
+- 13-case-study-support-agent.md
+- https://arxiv.org/abs/2107.03374
+- https://arxiv.org/abs/2108.07732
+- https://doi.org/10.18653/v1/p19-1472
+- https://arxiv.org/abs/1803.05457
+- https://arxiv.org/abs/1911.11641
+- https://doi.org/10.18653/v1/n19-1421
+- https://doi.org/10.18653/v1/n19-1300
+- https://arxiv.org/abs/2010.03768
+- https://arxiv.org/abs/2206.04615
+- https://arxiv.org/abs/1506.03340
+- https://doi.org/10.18653/v1/p18-1205
+- https://arxiv.org/abs/2507.10541
+- https://arxiv.org/abs/2508.17580
+- https://arxiv.org/abs/2311.12983
+- https://arxiv.org/abs/2311.12022
+- https://arxiv.org/abs/2211.09110
+- https://arxiv.org/abs/2008.02275
+- https://arxiv.org/abs/2211.11501
+- https://doi.org/10.18653/v1/d19-1259
+- https://doi.org/10.18653/v1/2020.coling-main.419
+- https://arxiv.org/abs/2305.12524
+- https://arxiv.org/abs/2307.10635
+- https://doi.org/10.18653/v1/2022.emnlp-main.392
+- https://arxiv.org/abs/1502.05698
+- https://doi.org/10.18653/v1/d15-1237
+- https://arxiv.org/abs/2003.05002
+- https://arxiv.org/abs/1906.01749
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/03b-splits-contamination-and-public-benchmarks.md
 ---
 

@@ -1,10 +1,25 @@
 ---
-imported_hash: fbc680b043feb09e
+imported_hash: e7abe07f03906a5e
 title: 5 — Framework survey
 summary: The restock agent from 01 fits on a screen of plain Python.
 order: 14
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- adv-11/AgenticAIFrameworks (AutoGen, CrewAI, LangGraph, LangMem, Google ADK, OpenAI Agents SDK, smolagents, Letta, MCP, A2A, MLflow examples) — https://github.com/adv-11/AgenticAIFrameworks
+- DeepLearning.AI CrewAI notebooks bundled in that repo (CrewAI/Notebooks) — https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/
+- Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly 2025), ch 10 Composable Agentic Workflows
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 7
+- 'Nicole Koenigstein, AI Agents: The Definitive Guide (O''Reilly, 2026), ch. 2'
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 1
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 1, 4, 15
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 4
+- Chen et al. 2024, Internet of Agents — https://arxiv.org/abs/2407.07061
+- Li et al. 2024, More Agents Is All You Need — https://arxiv.org/abs/2402.05120
+- Jin et al. 2026, Agent Primitives — https://arxiv.org/abs/2602.03695
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/05-framework-survey.md
 ---
 

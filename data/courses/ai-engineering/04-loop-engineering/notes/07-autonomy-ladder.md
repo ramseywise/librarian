@@ -1,10 +1,27 @@
 ---
-imported_hash: c453d174addec000
+imported_hash: bfb3fbe97ebc00db
 title: 7 — The Autonomy Ladder
 summary: 'Every loop starts with a human doing four things: approving each tool call, judging when the work is done, deciding when to start a run, and holding a session open while it runs.'
 order: 8
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.aibuilderclub.com/blog/types-of-agentic-loops
+- https://claude.com/blog/getting-started-with-loops
+- https://github.com/walkinglabs/learn-harness-engineering (lecture 13)
+- https://arxiv.org/abs/2607.11881
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 3, 13
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 8
+- https://arxiv.org/abs/2506.06576
+- https://arxiv.org/abs/2404.14387
+- https://arxiv.org/abs/2609.11873
+- https://arxiv.org/abs/2602.11865
+- https://arxiv.org/abs/2606.28277
+- https://arxiv.org/abs/2512.21782
+- https://arxiv.org/abs/2512.05356
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/07-autonomy-ladder.md
 ---
 

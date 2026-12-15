@@ -1,10 +1,13 @@
 ---
-imported_hash: 3a966923e7dc4e9d
+imported_hash: e2f7ba5f61d1e98b
 title: 'Example: Document-QA for a Legal Firm'
 summary: '"Design a document-QA system for a legal firm.'
 order: 70
 kind: reading
 section: System design round / Examples
+units:
+- generative-ai/02-rag-retrieval
+- ai-engineering/05-graph-engineering/notes/11-kg-rag-and-text-to-cypher.md
 source: learn-ai-engineering/practice/interviewing/rounds/system-design-round/examples/rag-system.md
 ---
 

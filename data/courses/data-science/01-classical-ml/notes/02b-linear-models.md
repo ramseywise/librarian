@@ -1,10 +1,25 @@
 ---
-imported_hash: 47658573ead304e6
+imported_hash: 1cf1f1ff7dd87013
 title: Linear Models
 summary: This note continues Supervised learning, which introduces the other families.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- logistic-odds-ratios-vs-marginal-effects
+tier: practitioner
+origin: synthesis
+sources:
+- https://github.com/amueller/introduction_to_ml_with_python
+- Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 4, 6, 9
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 16, 19
+- Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 3, 4, 17, 18
+- Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 3, 4
+- ../practice/intro-to-ml-in-python/02-supervised-learning.ipynb
+- https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/01-classical-ml/notes/02b-linear-models.md
 ---
 

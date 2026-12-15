@@ -1,5 +1,5 @@
 ---
-imported_hash: f0e23b9972060fc5
+imported_hash: 4a3c1516ccc87cb7
 title: LC 815 — Bus Routes
 summary: You are given routes, where routes[i] is the list of stops served by bus i on a repeating loop, plus a source stop and a target stop.
 order: 86
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - graphs
+url: https://leetcode.com/problems/bus-routes/
 source: learn-ai-engineering/programming/drills/coding/algorithms/815-bus-routes.md
 ---
 

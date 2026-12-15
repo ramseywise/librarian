@@ -1,10 +1,29 @@
 ---
-imported_hash: 95b786b15491b753
+imported_hash: b9111d7d7b1520cc
 title: 8 — Objects, inheritance and MRO
 summary: This chapter builds on Python 02 · 04 Objects, which covers writing a first class.
 order: 19
 kind: reading
 section: Language for engineers / Notes
+wiki:
+- python-classes
+- python-classmethod
+- python-staticmethod
+- python-inheritance
+- python-mro
+- python-super
+- python-descriptors
+- python-metaclasses
+origin: synthesis
+sources:
+- Python 3.14 docs, Descriptor Guide — https://docs.python.org/3.14/howto/descriptor.html
+- Python 3.14 docs, The Python 2.3 Method Resolution Order (Simionato) — https://docs.python.org/3.14/howto/mro.html
+- 'Python 3.14 docs, Data model: __slots__, customizing class creation, metaclasses — https://docs.python.org/3.14/reference/datamodel.html'
+- 'Python 3.14 docs, built-in functions: classmethod, staticmethod, super — https://docs.python.org/3.14/library/functions.html'
+- PEP 487, Simpler customisation of class creation — https://peps.python.org/pep-0487/
+- Raymond Hettinger, Python's super() considered super! (2011) — https://rhettinger.wordpress.com/2011/05/26/super-considered-super/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/python/03-language-for-engineers/notes/08-objects-inheritance-and-mro.md
 ---
 

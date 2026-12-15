@@ -1,10 +1,44 @@
 ---
-imported_hash: e9a0315d856b1091
+imported_hash: 5677e647d9de3613
 title: 7 — Evaluating RAG and Grounding
 summary: A RAG assistant gets a bad score, the team rewrites the prompt for a week, and the real cause is that retrieval never found the right article.
 order: 12
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2311.05232
+- https://arxiv.org/abs/2309.15217
+- https://arxiv.org/abs/2311.09476
+- https://arxiv.org/abs/2305.14627
+- https://arxiv.org/abs/2303.08896
+- https://arxiv.org/abs/2109.07958
+- https://open-eqa.github.io/assets/pdfs/paper.pdf
+- https://arxiv.org/abs/1910.12840
+- https://arxiv.org/abs/2004.04228
+- https://arxiv.org/abs/2103.06332
+- https://arxiv.org/abs/2403.18802
+- https://arxiv.org/abs/2307.13528
+- https://arxiv.org/abs/2408.08067
+- https://arxiv.org/abs/2407.07071
+- https://arxiv.org/abs/2310.07521
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 3, 4
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 7
+- 13-case-study-support-agent.md
+- https://arxiv.org/abs/2508.01781
+- https://arxiv.org/abs/2512.10791
+- https://doi.org/10.18653/v1/d18-1259
+- https://arxiv.org/abs/2210.03350
+- https://doi.org/10.18653/v1/2023.emnlp-main.741
+- https://arxiv.org/abs/2005.00661
+- https://arxiv.org/abs/2011.02593
+- https://arxiv.org/abs/2309.01219
+- https://arxiv.org/abs/2304.13734
+- https://arxiv.org/abs/2212.03827
+- https://arxiv.org/abs/2305.18153
+- https://arxiv.org/abs/1506.02142
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/07-evaluating-rag-and-grounding.md
 ---
 

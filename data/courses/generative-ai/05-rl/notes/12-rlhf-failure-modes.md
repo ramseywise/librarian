@@ -1,10 +1,35 @@
 ---
-imported_hash: 54425b2369f7ac7d
+imported_hash: 102616be25f1988b
 title: 12 — RLHF Failure Modes
 summary: The pipeline in 02 ends with a policy maximizing a reward model, and that reward model is a learned guess at what people want.
 order: 20
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 16–17'
+- 'Murphy, "Reinforcement Learning: A Comprehensive Overview" (arXiv 2412.05265, 2024, preprint), ch. 1'
+- https://arxiv.org/abs/2307.15217 (Casper et al., open problems of RLHF)
+- https://arxiv.org/abs/2510.05024 (Inoculation prompting)
+- https://arxiv.org/abs/2309.14525 (LLaVA-RLHF, Fact-RLHF)
+- https://arxiv.org/abs/2507.07484 (Machine Bullshit)
+- https://arxiv.org/abs/2308.03958 (Synthetic data reduces sycophancy)
+- https://arxiv.org/abs/2009.01325 (Learning to summarize from human feedback)
+- https://arxiv.org/abs/2204.05862 (Anthropic HH-RLHF)
+- https://arxiv.org/abs/2210.10760 (Scaling laws for reward model overoptimization)
+- https://arxiv.org/abs/2401.12187 (WARM, weight-averaged reward models)
+- https://arxiv.org/abs/2501.12948 (DeepSeek-R1)
+- https://arxiv.org/abs/2505.07608 (MiMo-7B)
+- https://arxiv.org/abs/2503.24290 (Open-Reasoner-Zero)
+- https://arxiv.org/abs/2501.12599 (Kimi k1.5)
+- https://arxiv.org/abs/2311.07911 (IFEval)
+- https://arxiv.org/abs/2411.15124 (Tulu 3)
+- https://arxiv.org/abs/2203.02155 (InstructGPT)
+- https://arxiv.org/abs/2112.00861 (Askell et al., HHH assistant)
+- https://arxiv.org/abs/2302.12192 (Aligning text-to-image models)
+- https://arxiv.org/abs/2611.26863 (LLMs memorize their own hallucinations)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/12-rlhf-failure-modes.md
 ---
 
@@ -133,6 +158,20 @@ filter Flan-PaLM-62B behaved erratically, and at 8B, where the model is near cha
 the intervention made it always agree. MMLU and BBH moved by −1.6 to +0.6. All of it is one
 fixed "Human:/Assistant:" multiple-choice format, and agreement with true statements was not tested
 ([arXiv:2308.03958](https://arxiv.org/abs/2308.03958) (Wei et al., 2023-08, preprint)).
+
+Outcome-reward RL has a second, quieter failure: it memorizes the model's own hallucinations.
+Running GRPO on six open models (Qwen3-4B/8B/14B/30B-A3B, Olmo-3-7B-Think, OLMoE-1B-7B) over
+QuALITY and TriviaQA, **recall of a hallucinated fact that appeared in a rewarded, correct
+rollout rose by 4.83 points on average across one epoch of RL, versus only 0.17 points for
+hallucinations from held-out questions that received no training signal**. The mechanism is
+structural, not incidental: GRPO's advantage depends only on the final answer, so a false claim
+buried in an otherwise-correct reasoning trace gets reinforced along with it. Backtracking does
+not protect against this — facts the model explicitly retracted mid-trace were memorized about as
+strongly as facts it never retracted (0.08-point difference, not significant). The hardest
+training questions memorized the most, and models became less willing to flag the hallucination
+as false afterward, with the probability of selecting a "none of the above" option falling 7.23
+points on average post-training
+([arXiv:2611.26863](https://arxiv.org/abs/2611.26863) (Atmakuru & Goyal, 2026-11, preprint)).
 
 ## Overoptimization
 

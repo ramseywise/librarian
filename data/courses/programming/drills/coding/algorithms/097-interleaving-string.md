@@ -1,5 +1,5 @@
 ---
-imported_hash: 7117124f9b61fede
+imported_hash: 34dca129a2993cfe
 title: LC 97 — Interleaving String
 summary: Given strings s1, s2, and s3, return true if s3 can be formed by interleaving the characters of s1 and s2 while preserving the left-to-right order within each.
 order: 47
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - dynamic-programming
+url: https://leetcode.com/problems/interleaving-string/
 source: learn-ai-engineering/programming/drills/coding/algorithms/097-interleaving-string.md
 ---
 

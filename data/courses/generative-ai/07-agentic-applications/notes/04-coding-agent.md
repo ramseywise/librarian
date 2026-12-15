@@ -1,10 +1,20 @@
 ---
-imported_hash: 66e0d2c4c7652080
+imported_hash: 11b82d0d222d77ed
 title: '4 — A Coding Agent: Read, Edit, Test, Inside Limits'
 summary: A coding agent is the application where the loop from the earlier notes meets a machine that can say no.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2405.15793 (Yang et al., SWE-agent, NeurIPS 2024)
+- https://arxiv.org/abs/2310.06770 (Jimenez et al., SWE-bench, ICLR 2024)
+- https://arxiv.org/abs/2209.11515 (Kang et al., LIBRO, ICSE 2023)
+- https://arxiv.org/abs/2603.05344 (Bui, Building Effective AI Coding Agents, 2026, preprint)
+- https://arxiv.org/abs/2601.20245 (Shen & Tamkin, How AI Impacts Skill Formation, 2026, preprint)
+- practice/coding-agent (written for this note, runs offline against a toy repo)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/04-coding-agent.md
 ---
 

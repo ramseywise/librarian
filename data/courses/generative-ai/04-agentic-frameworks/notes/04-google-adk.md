@@ -1,10 +1,19 @@
 ---
-imported_hash: dda20dec7e66e5f5
+imported_hash: c8298f1fbe711d6d
 title: 4 — Google ADK
 summary: Google's Agent Development Kit answers the same question as LangGraph with a different first noun.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://adk.dev/
+- https://adk.dev/evaluate/
+- https://arxiv.org/abs/2607.20709
+- https://aclanthology.org/2024.emnlp-demo.8/
+- Arsanjani & Bustos, *Agentic Architectural Patterns for Building Multi-Agent Systems* (Packt, 2026), ch. 13, ch. 14
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/04-google-adk.md
 ---
 

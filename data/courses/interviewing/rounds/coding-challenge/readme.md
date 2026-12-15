@@ -1,10 +1,16 @@
 ---
-imported_hash: 19a2214fa110bd2b
+imported_hash: 306331d79bec7bb2
 title: Coding Challenge
 summary: Live coding is increasingly project-style ("implement a rate limiter") over pure LeetCode.
 order: 23
 kind: reading
 section: Coding challenge
+units:
+- programming/python
+- programming/sql
+- programming/typescript
+- data-analytics/01-python-for-data-analysis
+- data-analytics/06-applied-analyses/notes/06-sql-for-analytics.md
 source: learn-ai-engineering/practice/interviewing/rounds/coding-challenge/README.md
 ---
 

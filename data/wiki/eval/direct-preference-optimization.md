@@ -2,10 +2,11 @@
 title: Direct Preference Optimization
 tags: [llm, concept]
 summary: Training-time technique that fine-tunes a model on human preference pairs (preferred vs rejected responses) without a reward model — replaces PPO/RLHF for preference alignment. Not applicable to API-only models.
-updated: 2026-11-10
+updated: 2026-11-19
 sources:
   - data/raw/claude-docs/playground/docs/research/evaluation-and-learning/self-learning-agents.md
   - data/raw/papers/2026-11-05-whitehouse-2025-j1.md
+  - data/raw/papers/2026-11-07-llm-engineers-handbook-ch06-preference-alignment.md
 ---
 
 # Direct Preference Optimization (DPO)
@@ -61,6 +62,10 @@ DPO is not applicable. Use this stack instead:
 | Session-time | [[Agent Memory Types]] reflection, procedural memory update |
 | Operational | [[Copilot Learning Loop]], HITL annotation |
 
+## A worked run (LLM Engineer's Handbook, ch. 6)
+
+Iusztin and Labonne build a 1,467-pair preference set for style imitation, with blog extracts as chosen answers and GPT-4o-mini generations as rejected ones, and DPO-fine-tune TwinLlama-3.1-8B with LoRA. They split the data 95%/5%. They use beta 0.5 where they call 0.1 the usual value, a learning rate of 2e-6 (3e-4 in their SFT run), and 1 epoch (3 in SFT). Over 20 models were trained to choose hyperparameters, compared on qualitative outputs. The evidence for the result is one sample answer on one prompt; the chapter says automating style evaluation is not its purpose. Their stated observation, with no data, is that DPO makes models more verbose and formal. They assert the RLHF versus DPO comparison without citing results.
+
 ## Maturity Gate
 
 DPO belongs at the "Scaled" stage — after the operational learning loop has accumulated enough labeled data to build preference pairs. Starting with DPO before that is premature and expensive.
@@ -77,3 +82,4 @@ DPO belongs at the "Scaled" stage — after the operational learning loop has ac
 - [[Reinforcement Learning Foundations]] — prerequisite-for (MDP, policy, and the actor-critic split DPO discards)
 - [[J1 Reinforcement-Learned Judge]] — alternative-to (online RL on the same pairs versus offline DPO, for training a judge)
 - [[Chain of Hindsight]] — related
+- [[DPO Loss and Implicit Reward]] — extends (the loss, implicit reward and measured results)

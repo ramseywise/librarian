@@ -1,10 +1,40 @@
 ---
-imported_hash: 73f8aecd8a414c47
+imported_hash: 478b5422a6892a5e
 title: 3 — Design principles
 summary: The question of how to divide a system into modules has a 1972 answer that still holds.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- coupling
+- cohesion
+- information-hiding
+- deep-modules
+- wrong-abstraction
+- yagni
+- simple-design
+- solid
+- liskov-substitution
+- dependency-inversion
+- cupid
+- essential-complexity
+origin: synthesis
+sources:
+- D. L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, CACM 15(12), 1972 — https://doi.org/10.1145/361598.361623
+- John Ousterhout and Robert C. Martin, A Philosophy of Software Design vs Clean Code (2024-25) — https://github.com/johnousterhout/aposd-vs-clean-code
+- Robert C. Martin, The Single Responsibility Principle (2014) — https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html
+- Robert C. Martin, Solid Relevance (2020) — https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html
+- 'Robert C. Martin, Clean Code (Prentice Hall, 2008), chapters 6 and 10 to 12 (objects versus data structures and the Law of Demeter; classes: SRP as one reason to change, cohesion, OCP and DIP examples; systems: construction separated from use, deferring decisions; emergence: Beck''s four rules in a different order; ch. 10 is with Jeff Langr, ch. 11 is by Kevin Dean Wampler, ch. 12 by Jeff Langr) — chapter PDFs in programming/sources/martin-clean-code/'
+- Barbara Liskov and Jeannette Wing, A Behavioral Notion of Subtyping, TOPLAS 16(6), 1994 — https://doi.org/10.1145/197320.197383
+- 'Dan North, CUPID: for joyful coding (2022) — https://dannorth.net/blog/cupid-for-joyful-coding/'
+- Sandi Metz, The Wrong Abstraction (2016) — https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction
+- Dan Abramov, Goodbye, Clean Code (2020) — https://overreacted.io/goodbye-clean-code/
+- Casey Muratori, 'Clean' Code, Horrible Performance (2023) — https://www.computerenhance.com/p/clean-code-horrible-performance
+- Martin Fowler, Yagni (2015) and BeckDesignRules (2015) — https://martinfowler.com/bliki/Yagni.html , https://martinfowler.com/bliki/BeckDesignRules.html
+- Fred Brooks, No Silver Bullet (1986) — https://doi.org/10.1109/MC.1987.1663532
+- Ben Moseley and Peter Marks, Out of the Tar Pit (2006) — https://curtclifton.net/papers/MoseleyMarks06a.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/03-design-principles.md
 ---
 

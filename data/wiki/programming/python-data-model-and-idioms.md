@@ -2,9 +2,11 @@
 title: Python Data Model and Idioms
 tags: [programming, concept]
 summary: "Names are labels on objects, not boxes — which explains aliasing, the mutable-default trap and pass-by-assignment; dunder methods map syntax onto your classes; hashability rules decide what can be a key; and a short list of idioms (unpacking, EAFP, dict merge) should be reflexive."
-updated: 2026-11-10
+updated: 2026-11-19
 sources:
   - data/raw/repos/learn-ai-engineering/programming--python--03-language-for-engineers--notes--01-data-model-and-idioms.md
+  - data/raw/papers/2026-11-08-ml-engineering-in-action-ch10-standards-coding-creating-maintainable-ml-code.md
+  - data/raw/papers/2026-11-08-nlp-with-python-ch04-writing-structured-programs.md
 ---
 
 # Python Data Model and Idioms
@@ -42,6 +44,8 @@ def add(item, bucket=None):    # the fix
 
 The same trap reappears in dataclasses, where the fix is `field(default_factory=list)` — see
 [[Python Type Hints and Dataclasses]].
+
+Wilson (*Machine Learning Engineering in Action*, ch10) gives an ML instance of the mutable default trap: a feature-collection function with `feature_collection=[]`, called with `['a','b','c']` and then `['d','e','f']`, returned all six on the second call and changed the first trial's features too, so two trials that look identically configured silently differ from what was intended. He also shows that reassigning a built-in name such as `tuple` breaks later calls with a `TypeError`.
 
 ## Dunder methods: syntax maps to methods
 
@@ -84,7 +88,14 @@ Dict keys and set members must be **hashable**: their hash must never change.
 
 - Immutable built-ins are hashable; lists and dicts aren't.
 - A tuple is hashable only if everything inside it is.
+- In the NLTK book's timing (Python 2, a 100,000-integer vocabulary, machine unstated), 1,000 list lookups took 2.8 seconds and the set version was about three orders of magnitude faster. It is a single run.
 - **If you define `__eq__` on a class, define `__hash__` too** (or use a frozen dataclass), or instances stop working as keys.
+
+## Limits
+
+- Each timing is one run, and neither the machine nor the Python version is stated.
+- The book's claim about a 50% hit rate may be wrong, since operator precedence could change what the expression computes.
+- The code is Python 2.5/2.6.
 
 ## See Also
 - [[Python Foundations Reference]] — prerequisite-for
@@ -92,3 +103,6 @@ Dict keys and set members must be **hashable**: their hash must never change.
 - [[Python Type Hints and Dataclasses]] — extends (frozen dataclasses solve the hash/eq pairing)
 - [[Python Closures and Decorators]] — related (functions as first-class objects)
 - [[Programming Curriculum]] — related (course map)
+- [[Clean Code: Names, Functions and Comments]] — extends (Java-era naming and function-size guidance)
+- [[Out of the Tar Pit: Essential and Accidental Complexity]] — related (mutable state as a source of complexity)
+- [[NumPy Vectorisation, Views and Fancy Indexing]] — related (aliasing in arrays)

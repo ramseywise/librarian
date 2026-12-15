@@ -1,10 +1,35 @@
 ---
-imported_hash: bc5df03bb2a9fcda
+imported_hash: 5469052b8afc7795
 title: 6 — Chaining and Workflows
 summary: Ask one agent to scrape stores, invent a plug-in for each and email the owners, and you get form letters that still contain [your_name].
 order: 9
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2401.04398
+- https://arxiv.org/abs/2311.16452
+- https://arxiv.org/abs/2402.00157
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 9
+- https://www.promptingguide.ai/techniques/prompt_chaining
+- https://www.promptingguide.ai/agents/ai-workflows-vs-ai-agents
+- https://www.promptingguide.ai/applications/pf
+- https://www.anthropic.com/research/building-effective-agents
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 5
+- Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 3, 10
+- https://arxiv.org/abs/2303.05398
+- https://arxiv.org/abs/2405.18357
+- https://arxiv.org/abs/2409.17539
+- https://arxiv.org/abs/2312.04474
+- https://arxiv.org/abs/2311.04205
+- https://arxiv.org/abs/2403.05313
+- https://arxiv.org/abs/2310.15123
+- https://arxiv.org/abs/2301.01751
+- https://arxiv.org/abs/2210.02406
+- https://arxiv.org/abs/2110.01691
+- https://arxiv.org/abs/2203.06566
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/06-chaining-and-workflows.md
 ---
 

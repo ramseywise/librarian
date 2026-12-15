@@ -1,8 +1,8 @@
 ---
 title: ILSVRC ImageNet Challenge
-tags: [multimodal, concept]
+tags: [multimodal, benchmarks-and-metrics, concept]
 summary: "The ILSVRC paper documents how the ImageNet challenge was built, how classification, localization and detection entries improved from 2010 to 2014, and a two-annotator human comparison with GoogLeNet (self-reported)."
-updated: 2026-11-09
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-07-russakovsky-2015-imagenet-large-scale-visual-recognition.md
 ---
@@ -33,3 +33,6 @@ Russakovsky et al. (arXiv v3, January 2015) describe the ImageNet Large Scale Vi
 - [[Faster R-CNN]] — related
 - [[Microsoft COCO]] — related (the newer benchmark with segmentation)
 - [[Food-101 and Car-197 Fine-Grained Datasets]] — related
+- [[VGG Depth with Stacked 3x3 Filters]] — related
+- [[AlexNet ReLU, Dropout and the Two-GPU ConvNet]] — related
+- [[Inception-v3 Factorized Convolutions and Label Smoothing]] — related

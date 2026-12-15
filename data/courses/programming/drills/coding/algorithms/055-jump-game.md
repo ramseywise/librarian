@@ -1,5 +1,5 @@
 ---
-imported_hash: f6de0d953e673ca3
+imported_hash: 5ee11665d6a5d60f
 title: LC 55 — Jump Game
 summary: Given an array nums where nums[i] is the maximum forward jump length from index i, determine whether you can reach the last index starting from index 0.
 order: 32
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - greedy-intervals
+url: https://leetcode.com/problems/jump-game/
 source: learn-ai-engineering/programming/drills/coding/algorithms/055-jump-game.md
 ---
 

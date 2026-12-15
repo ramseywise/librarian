@@ -1,10 +1,29 @@
 ---
-imported_hash: b74d0ca1e9fd6f1c
+imported_hash: f3070f4746383dbd
 title: 2b — Planning and tool use
 summary: The papers here are recent and mostly preprints, each tested on one or two benchmarks.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- 'Zeng et al. 2025, Routine: A Structural Planning Framework for LLM Agent System in Enterprise — https://arxiv.org/abs/2507.14447'
+- Sel et al. 2025, LLMs Can Plan Only If We Tell Them (AoT+), ICLR 2025 — https://arxiv.org/abs/2501.13545
+- 'Wu et al. 2025, GAP: Graph-based Agent Planning with Parallel Tool Use and Reinforcement Learning — https://arxiv.org/abs/2510.25320'
+- 'Li et al. 2026, Beyond Entangled Planning: Task-Decoupled Planning for Long-Horizon Agents — https://arxiv.org/abs/2601.07577'
+- Wu et al. 2025, Chain-of-Tools — https://arxiv.org/abs/2503.16779
+- 'Fang et al. 2025, Play2Prompt: Zero-shot Tool Instruction Optimization for LLM Agents via Tool Play — https://arxiv.org/abs/2503.14432'
+- Verma et al. 2025, Teaching LLMs to Plan (PDDL-INSTRUCT) — https://arxiv.org/abs/2509.13351
+- 'Du et al. 2025, Agentic-R1: Distilled Dual-Strategy Reasoning — https://arxiv.org/abs/2507.05707'
+- 'Pan et al. 2025, CoAT: Chain-of-Associated-Thoughts, Findings of EMNLP 2025 — https://arxiv.org/abs/2502.02390'
+- Wang et al. 2023, Plan-and-Solve Prompting — https://doi.org/10.18653/v1/2023.acl-long.147
+- 'Qiao et al. 2023, Reasoning with Language Model Prompting: A Survey — https://doi.org/10.18653/v1/2023.acl-long.294'
+- Dong et al. 2024, A Survey on In-context Learning — https://doi.org/10.18653/v1/2024.emnlp-main.64
+- Xie et al. 2023, Self-Evaluation Guided Beam Search for Reasoning — https://arxiv.org/abs/2305.00633
+- 'Liang et al. 2024, TaskMatrix.AI: Completing Tasks by Connecting Foundation Models with Millions of APIs, Intell. Comput. 2024 — https://arxiv.org/abs/2303.16434'
+- 'Zhou et al. 2024, WebArena: A Realistic Web Environment for Building Autonomous Agents — https://arxiv.org/abs/2307.13854'
+confidence: medium
+cleaned: '2026-11-06'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/02b-planning-and-tool-use.md
 ---
 

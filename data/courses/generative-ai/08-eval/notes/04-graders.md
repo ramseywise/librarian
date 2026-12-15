@@ -1,10 +1,54 @@
 ---
-imported_hash: e80c1abd7bd140c7
+imported_hash: b8ee20f9127b8ef0
 title: 4 — Graders
 summary: An LLM judge costing thousands of calls a night reports that an answer "seems well grounded", while a five-line check would have shown that the cited URL was never retrieved.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2405.14782
+- https://arxiv.org/abs/2301.13848
+- https://arxiv.org/abs/2307.10928
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://www.aibuilderclub.com/blog/how-to-evaluate-ai-agents
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 10
+- https://arxiv.org/abs/2401.07103
+- https://arxiv.org/abs/2505.08775
+- https://arxiv.org/abs/2509.04664
+- https://open-eqa.github.io/assets/pdfs/paper.pdf
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 3, 4
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 9
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 7
+- 13-case-study-support-agent.md
+- https://arxiv.org/abs/2305.01210
+- https://arxiv.org/abs/1606.01541
+- https://arxiv.org/abs/1804.08771
+- https://arxiv.org/abs/1602.06023
+- https://arxiv.org/abs/2107.03374
+- https://arxiv.org/abs/2108.07732
+- https://arxiv.org/abs/2212.10481
+- https://arxiv.org/abs/2401.03038
+- https://arxiv.org/abs/1904.09675
+- https://arxiv.org/abs/2004.04696
+- https://arxiv.org/abs/2009.10297
+- https://arxiv.org/abs/2005.00456
+- https://arxiv.org/abs/1805.04833
+- https://doi.org/10.18653/v1/d16-1264
+- https://arxiv.org/abs/2206.04615
+- https://arxiv.org/abs/2302.07867
+- https://arxiv.org/abs/2508.08285
+- https://arxiv.org/abs/2607.19322
+- https://arxiv.org/abs/2211.09110
+- https://arxiv.org/abs/1906.04908
+- https://arxiv.org/abs/2106.11520
+- https://arxiv.org/abs/2302.06476
+- https://arxiv.org/abs/2212.07919
+- https://arxiv.org/abs/2005.00661
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/04-graders.md
 ---
 

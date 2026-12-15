@@ -1,10 +1,24 @@
 ---
-imported_hash: a50a170777359169
+imported_hash: 00fa9cc1d21d19eb
 title: 5 — Red-Teaming Tools
 summary: Harbour's team ran twenty hand-written attacks before launch, and none of them worked.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2202.03286
+- https://arxiv.org/abs/2311.07689
+- https://arxiv.org/abs/1908.06083
+- https://arxiv.org/abs/2402.04249
+- https://arxiv.org/abs/2401.12915
+- https://arxiv.org/abs/2406.13352
+- https://arxiv.org/abs/2603.24511
+- https://github.com/NVIDIA/garak
+- https://github.com/microsoft/PyRIT
+- https://www.promptfoo.dev/docs/red-team/quickstart/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/05-red-teaming-tools.md
 ---
 

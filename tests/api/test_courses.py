@@ -42,6 +42,18 @@ updated: 2026-10-28
 """
 
 
+@pytest.fixture(autouse=True)
+def _no_served_catalog(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Start every test with no catalog to serve.
+
+    `catalog()` hands back the last catalog it built while another thread holds the build
+    lock. A test that ran earlier (or its app's warm-up thread) can leave the real catalog
+    there, and the tmp tree a fixture patched in would never be read. CI ran into this and
+    local runs did not.
+    """
+    monkeypatch.setattr(courses, "_current", None)
+
+
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)

@@ -1,10 +1,19 @@
 ---
-imported_hash: a0549f2bab961656
+imported_hash: 2a101e585fea9c22
 title: 3 — Judge Pipelines over Trace Exports
 summary: By the end of chapter 2, Acme Books had a release gate that passed the billing category while billing answers were going wrong in production.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/gustavobrieva1/langfuse-evaluation (README.md, src/orchestrator.py, src/etl/, src/evaluators/, AB_TEST_GUIDE.md); upstream README says "Internal use only", so only the generic design is condensed here
+- https://langfuse.com/docs/api-and-data-platform/features/export-from-ui
+- https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge
+- https://platform.claude.com/docs/en/about-claude/pricing
+- ../practice/support_agent/judges.py
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/06-observability/notes/03-judge-pipelines-over-trace-exports.md
 ---
 
