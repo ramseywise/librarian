@@ -1,0 +1,1990 @@
+{
+  "title": "Librarian: system design, voice assistant in focus",
+  "eyebrow": "librarian · compiled wiki and course product",
+  "standfirst": "Librarian serves a compiled wiki and a course product through a web app, a chat agent and an MCP server. Browser narration of slides is built. Conversational voice, a duplex session with speech recognition and synthesis, is designed, and its source is not in the tracked tree of main.",
+  "checked": "commit c4d6f06a on main, 2026-12-09. Nothing on the voice plates was run for this page",
+  "meta": [
+    [
+      "Built",
+      "Web app, API, chat agent, MCP server, indexer, narration of slides by the browser's own voice"
+    ],
+    [
+      "Designed",
+      "Conversational voice session (plan Wave 6b), AWS host (Terraform, never applied)"
+    ],
+    [
+      "Voice source",
+      "Not in main. Exists on an unmerged branch, commit 5fc93ac1, 2026-11-27"
+    ],
+    [
+      "Code",
+      "Computed on the code plate from the tracked source"
+    ]
+  ],
+  "intro": [
+    {
+      "title": "What this page is",
+      "paras": [
+        "A structural view at four levels: who uses it, what runs, what each component does inside, and where the code lives. Every box carries a state. A box that is not built links to its row in the [build queue](#queue).",
+        "The voice assistant is the focus. [Narration](#narration) is built and drawn from the code. The [conversational session](#voicesession) is drawn from the plan and a research document only, because the source it describes is not in the tracked tree of main."
+      ]
+    },
+    {
+      "title": "The claim",
+      "paras": [
+        "**A learner can have a slide deck read aloud today, using the browser's speech synthesis, one sentence at a time. A learner cannot talk to the chat agent: that path is designed, and its code lives only on an unmerged branch.** Where this page quotes a value from that branch it says so, because the value was read there and not run."
+      ]
+    }
+  ],
+  "principles": [
+    [
+      "The model is handed facts, not asked for them",
+      "Page ids, citations and highlights come from tool results and a code check, not from model text (`loop.py`: highlight pages are sourced from tool results only)."
+    ],
+    [
+      "A limit that cannot be read refuses",
+      "When a daily spend cap is on and the day's spend cannot be read, `ChatLimiter.admit` answers 503 and not an answer."
+    ],
+    [
+      "Private course text never reaches the chat model",
+      "An unknown study item and a private one both answer 404 on `/api/chat/stream`."
+    ],
+    [
+      "Abstaining is a result",
+      "A turn with no citation records an unanswered question for the author instead of hiding it."
+    ],
+    [
+      "No secret enters the context",
+      "Lab code is capped at 200,000 characters a file and the model call logs only when `agent_debug_context` is switched on."
+    ]
+  ],
+  "tabs": [
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "mark": "C1–C2",
+      "plates": [
+        {
+          "id": "context",
+          "num": "01",
+          "title": "System context",
+          "tag": "C1",
+          "toc": "Who uses it and what it touches",
+          "claim": "Three kinds of user and three outside systems. Speech today is the browser's, not the server's.",
+          "figure": {
+            "aria": "System context: learner, author and an MCP client on the left, Librarian in the centre, the model providers, the browser speech engine and an AWS host on the right.",
+            "cols": 3,
+            "gap": 150,
+            "nodes": [
+              {
+                "id": "learner",
+                "c": 0,
+                "r": 0,
+                "kind": "person",
+                "title": "Learner",
+                "lines": [
+                  "reads, practises,",
+                  "asks the chat"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "author",
+                "c": 0,
+                "r": 1,
+                "kind": "person",
+                "title": "Author, admin",
+                "lines": [
+                  "writes courses,",
+                  "reads feedback"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "mcpc",
+                "c": 0,
+                "r": 2,
+                "kind": "person",
+                "title": "MCP client",
+                "lines": [
+                  "an agent that",
+                  "reads the wiki"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "sys",
+                "c": 1,
+                "r": 0,
+                "h": 3,
+                "title": "Librarian",
+                "lines": [
+                  "wiki, courses, chat, MCP: built",
+                  "conversational voice: designed"
+                ],
+                "state": "partial",
+                "link": "containers"
+              },
+              {
+                "id": "llm",
+                "c": 2,
+                "r": 0,
+                "kind": "ext",
+                "title": "Model providers",
+                "lines": [
+                  "Anthropic, or Gemini",
+                  "chosen by setting"
+                ],
+                "state": "built",
+                "link": "chatroute"
+              },
+              {
+                "id": "speech",
+                "c": 2,
+                "r": 1,
+                "kind": "ext",
+                "title": "Browser speech",
+                "lines": [
+                  "speechSynthesis,",
+                  "the browser's voice"
+                ],
+                "state": "built",
+                "link": "narration"
+              },
+              {
+                "id": "aws",
+                "c": 2,
+                "r": 2,
+                "kind": "ext",
+                "title": "AWS host",
+                "lines": [
+                  "Terraform written,",
+                  "never applied"
+                ],
+                "state": "planned",
+                "link": "q5"
+              }
+            ],
+            "edges": [
+              {
+                "from": "learner",
+                "to": "sys",
+                "label": "browser"
+              },
+              {
+                "from": "author",
+                "to": "sys",
+                "label": "admin routes"
+              },
+              {
+                "from": "mcpc",
+                "to": "sys",
+                "label": "MCP"
+              },
+              {
+                "from": "sys",
+                "to": "llm",
+                "label": "streamed calls"
+              },
+              {
+                "from": "sys",
+                "to": "speech",
+                "label": "sentences"
+              },
+              {
+                "from": "sys",
+                "to": "aws",
+                "label": "deploy",
+                "dashed": true
+              }
+            ]
+          },
+          "finding": "The speech engine is outside the system. No audio reaches the server today.",
+          "caption": "Narration sends text to the browser's own synthesiser and nothing is recorded. A learner's voice is not captured anywhere in code that is on main.",
+          "tables": [
+            {
+              "head": [
+                "Actor",
+                "Sends",
+                "Gets back",
+                "State"
+              ],
+              "rows": [
+                [
+                  "Learner",
+                  "Clicks, answers, a typed chat question",
+                  "Lessons, slides read aloud, a streamed answer with citations",
+                  "@built"
+                ],
+                [
+                  "Learner, speaking",
+                  "Speech",
+                  "A spoken answer",
+                  "@planned:q1 Source not on main"
+                ],
+                [
+                  "Author, admin",
+                  "Course specs, releases, feedback triage",
+                  "Reports, content releases",
+                  "@built"
+                ],
+                [
+                  "MCP client",
+                  "Tool calls (search, read page, repo map)",
+                  "Wiki and code-map text",
+                  "@built"
+                ],
+                [
+                  "Model providers",
+                  "System prompt, history, tool results",
+                  "Streamed text and tool calls",
+                  "@built"
+                ],
+                [
+                  "AWS host",
+                  "Nothing",
+                  "One host from Terraform, applied by the owner only",
+                  "@planned:q5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "containers",
+          "num": "02",
+          "title": "Containers",
+          "tag": "C2",
+          "toc": "What runs, and where voice would sit",
+          "claim": "One API process serves the SPA's calls, the chat stream and the database. A voice service is drawn beside it and does not exist on main.",
+          "figure": {
+            "aria": "Containers: the learner uses the SPA; the SPA calls the API; the API reads the database and the content index and calls the model provider; the MCP server reads the index; a planned voice service sits under the SPA.",
+            "cols": 5,
+            "gap": 80,
+            "rowgap": 70,
+            "bands": [
+              {
+                "label": "Librarian",
+                "c0": 1,
+                "r0": 1,
+                "c1": 3,
+                "r1": 2
+              }
+            ],
+            "nodes": [
+              {
+                "id": "learner",
+                "c": 1,
+                "r": 0,
+                "kind": "person",
+                "title": "Learner",
+                "lines": [
+                  "browser"
+                ],
+                "state": "none"
+              },
+              {
+                "id": "llm",
+                "c": 2,
+                "r": 0,
+                "kind": "ext",
+                "title": "Model providers",
+                "lines": [
+                  "Anthropic, Gemini"
+                ],
+                "state": "built",
+                "link": "chatroute"
+              },
+              {
+                "id": "spa",
+                "c": 1,
+                "r": 1,
+                "title": "SPA",
+                "lines": [
+                  "React 18, Vite",
+                  "slides, chat, labs"
+                ],
+                "state": "built",
+                "link": "narration"
+              },
+              {
+                "id": "api",
+                "c": 2,
+                "r": 1,
+                "title": "API",
+                "lines": [
+                  "FastAPI",
+                  "chat, courses, auth"
+                ],
+                "state": "built",
+                "link": "chatroute"
+              },
+              {
+                "id": "db",
+                "c": 3,
+                "r": 1,
+                "kind": "store",
+                "title": "Database",
+                "lines": [
+                  "Postgres 17,",
+                  "SQLite in dev"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "voice",
+                "c": 1,
+                "r": 2,
+                "title": "Voice service",
+                "lines": [
+                  "Pipecat, Wave 6b",
+                  "not on main"
+                ],
+                "state": "planned",
+                "link": "voicesession"
+              },
+              {
+                "id": "idx",
+                "c": 2,
+                "r": 2,
+                "kind": "store",
+                "title": "Content index",
+                "lines": [
+                  "DuckDB, MiniLM",
+                  "built by the indexer"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "mcp",
+                "c": 3,
+                "r": 2,
+                "title": "MCP server",
+                "lines": [
+                  "local and remote"
+                ],
+                "state": "built",
+                "link": "tools"
+              }
+            ],
+            "edges": [
+              {
+                "from": "learner",
+                "to": "spa",
+                "label": "via Caddy"
+              },
+              {
+                "from": "spa",
+                "to": "api",
+                "label": "REST"
+              },
+              {
+                "from": "api",
+                "to": "llm",
+                "label": "streamed"
+              },
+              {
+                "from": "api",
+                "to": "db",
+                "label": "rows"
+              },
+              {
+                "from": "api",
+                "to": "idx",
+                "label": "search"
+              },
+              {
+                "from": "mcp",
+                "to": "idx",
+                "label": "reads"
+              },
+              {
+                "from": "spa",
+                "to": "voice",
+                "label": "WebRTC audio",
+                "dashed": true
+              },
+              {
+                "from": "voice",
+                "to": "idx",
+                "label": "turns",
+                "dashed": true,
+                "fs": "r",
+                "ts": "l"
+              }
+            ]
+          },
+          "finding": "Only the dashed boxes are missing. Every other path in this figure exists on main.",
+          "caption": "Around these: Caddy terminates TLS, a backup job, and Prometheus, blackbox and Grafana watch the API. Terraform for one AWS host is written and never applied. CI runs on GitHub Actions and was red on main in the last run `docs/status.md` records (2026-11-08).",
+          "tables": [
+            {
+              "head": [
+                "Container",
+                "Responsibility",
+                "Technology",
+                "State"
+              ],
+              "rows": [
+                [
+                  "SPA",
+                  "Courses, slides, labs, chat panel, narration",
+                  "React 18, Vite, TypeScript",
+                  "@built"
+                ],
+                [
+                  "API",
+                  "Auth, courses, chat stream, admin, metrics",
+                  "FastAPI, Pydantic v2",
+                  "@built"
+                ],
+                [
+                  "Database",
+                  "Accounts, feedback, chat and agent logs",
+                  "Postgres 17; SQLite in dev",
+                  "@built"
+                ],
+                [
+                  "Content index",
+                  "Wiki and course search",
+                  "DuckDB, MiniLM embeddings",
+                  "@built"
+                ],
+                [
+                  "MCP server",
+                  "Search, read page, domain briefing, code-map tools",
+                  "MCP, local and remote",
+                  "@built"
+                ],
+                [
+                  "Voice service",
+                  "A call turn by turn over WebRTC; recognition and synthesis",
+                  "Pipecat, SmallWebRTC, faster-whisper, Kokoro",
+                  "@planned:q1 Source on an unmerged branch"
+                ],
+                [
+                  "Edge and ops",
+                  "TLS, backup, metrics, dashboards",
+                  "Caddy, Prometheus, blackbox, Grafana",
+                  "@built"
+                ],
+                [
+                  "Hosting",
+                  "One AWS host",
+                  "Terraform",
+                  "@planned:q5 Never applied"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trust",
+          "num": "03",
+          "title": "Trust boundaries",
+          "tag": "TRUST",
+          "toc": "What the chat path lets each party cause",
+          "claim": "Every chat request passes sign-in, the chat switch, a burst limit and two daily spend caps before a model is called.",
+          "figure": {
+            "aria": "Trust path for chat: signed-in user, chat switch, limiter, brief builders, then the agent loop and the model.",
+            "cols": 5,
+            "gap": 80,
+            "nodes": [
+              {
+                "id": "user",
+                "c": 0,
+                "r": 0,
+                "kind": "person",
+                "title": "Signed-in user",
+                "lines": [
+                  "401 if not"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "sw",
+                "c": 1,
+                "r": 0,
+                "title": "Chat switch",
+                "lines": [
+                  "chat_enabled",
+                  "404 when off"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "lim",
+                "c": 2,
+                "r": 0,
+                "title": "ChatLimiter",
+                "lines": [
+                  "429 or 503",
+                  "before any call"
+                ],
+                "state": "built",
+                "link": "chatroute"
+              },
+              {
+                "id": "brief",
+                "c": 3,
+                "r": 0,
+                "title": "Briefs",
+                "lines": [
+                  "lab 413, 404",
+                  "study 404"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "loop",
+                "c": 4,
+                "r": 0,
+                "title": "Agent loop",
+                "lines": [
+                  "8 turns,",
+                  "4 chat tools"
+                ],
+                "state": "built",
+                "link": "agentloop"
+              }
+            ],
+            "edges": [
+              {
+                "from": "user",
+                "to": "sw",
+                "label": "POST"
+              },
+              {
+                "from": "sw",
+                "to": "lim",
+                "label": "on"
+              },
+              {
+                "from": "lim",
+                "to": "brief",
+                "label": "admitted"
+              },
+              {
+                "from": "brief",
+                "to": "loop",
+                "label": "text"
+              }
+            ]
+          },
+          "finding": "The model sees course text only after the route has refused private and oversized input.",
+          "caption": "A spoken turn would have to enter through this same path. The branch's voice session is drawn on [its own plate](#voicesession).",
+          "tables": [
+            {
+              "head": [
+                "Principal",
+                "May submit",
+                "Can cause",
+                "State"
+              ],
+              "rows": [
+                [
+                  "Anonymous caller",
+                  "Nothing on chat",
+                  "A 401; the credential is checked before the route runs",
+                  "@built"
+                ],
+                [
+                  "Member",
+                  "A question, history, optional lab or study context",
+                  "One request counted against 20 a minute per process and 1.00 USD a day",
+                  "@built"
+                ],
+                [
+                  "Admin",
+                  "The same",
+                  "Counted against the 5.00 USD global day cap only",
+                  "@built"
+                ],
+                [
+                  "The model",
+                  "Tool calls to the four chat tools",
+                  "A read of public wiki or lesson text; no write",
+                  "@built"
+                ],
+                [
+                  "A speaking learner",
+                  "Audio",
+                  "A turn through the same limits",
+                  "@planned:q1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "failure",
+          "num": "04",
+          "title": "What breaks first",
+          "tag": "FAILURE",
+          "toc": "Dependencies and what each does when it fails",
+          "claim": "Two things are wrong in what is on main: the worker-count documentation disagrees with the setting, and the last recorded CI run is red.",
+          "tables": [
+            {
+              "head": [
+                "Dependency",
+                "What happens",
+                "Gap or decision",
+                "State"
+              ],
+              "rows": [
+                [
+                  "Spend cannot be read",
+                  "The cap refuses with 503",
+                  "Fails closed",
+                  "@built"
+                ],
+                [
+                  "Model call times out",
+                  "The stream appends a retry notice and still ends with its closing events",
+                  "Message text, not a typed error",
+                  "@built"
+                ],
+                [
+                  "Browser has no speechSynthesis",
+                  "Narration is off; the player advances on a 2.5 s timer instead",
+                  "Silent slides use the same timer",
+                  "@built"
+                ],
+                [
+                  "Burst limit with several workers",
+                  "N workers allow N times 20 a minute",
+                  "The daily budget is read from the database, so it holds",
+                  "@built"
+                ],
+                [
+                  "Worker count",
+                  "`docs/ops/slo.md` says 2, the setting defaults to 1",
+                  "Documentation and code disagree",
+                  "@gap:q4"
+                ],
+                [
+                  "CI",
+                  "Red on main at the last recorded run",
+                  "Not re-run for this page",
+                  "@gap:q3"
+                ],
+                [
+                  "Voice latency under load",
+                  "Gaps of 526 to 1854 ms with a fake model, on one machine",
+                  "No target adopted",
+                  "@planned:q2"
+                ],
+                [
+                  "Voice source",
+                  "Cannot be built or run from main",
+                  "Unmerged branch",
+                  "@gap:q1"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "label": "Components",
+      "mark": "C3",
+      "plates": [
+        {
+          "id": "narration",
+          "num": "05",
+          "title": "Slide narration",
+          "tag": "C3 · BUILT",
+          "toc": "The server picks what is read; the browser reads it a sentence at a time",
+          "claim": "The server chooses the text and the browser speaks it. State and timing live in one 63-line hook.",
+          "figure": {
+            "aria": "Narration: the deck yaml goes through _spoken to a frame's narration, the slides route serves frames, SlidesView passes text to useNarration, which speaks sentence by sentence and advances on the last.",
+            "cols": 4,
+            "gap": 56,
+            "rowgap": 50,
+            "nodes": [
+              {
+                "id": "yaml",
+                "c": 0,
+                "r": 0,
+                "kind": "store",
+                "title": "Deck yaml",
+                "lines": [
+                  "narration or",
+                  "speaker notes"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "spoken",
+                "c": 1,
+                "r": 0,
+                "title": "_spoken()",
+                "lines": [
+                  "narration, else notes,",
+                  "else fallback"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "route",
+                "c": 2,
+                "r": 0,
+                "title": "Slides route",
+                "lines": [
+                  "frames, in order",
+                  "deck_frames.py"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "view",
+                "c": 3,
+                "r": 0,
+                "title": "SlidesView",
+                "lines": [
+                  "rates 1, 1.25, 1.5",
+                  "play, pause"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "hook",
+                "c": 3,
+                "r": 1,
+                "title": "useNarration",
+                "lines": [
+                  "one utterance a",
+                  "sentence"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "tts",
+                "c": 2,
+                "r": 1,
+                "kind": "ext",
+                "title": "speechSynthesis",
+                "lines": [
+                  "browser voice"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "timer",
+                "c": 3,
+                "r": 2,
+                "title": "Silent timer",
+                "lines": [
+                  "2,500 ms when",
+                  "no text"
+                ],
+                "state": "built"
+              }
+            ],
+            "edges": [
+              {
+                "from": "yaml",
+                "to": "spoken",
+                "label": "fields"
+              },
+              {
+                "from": "spoken",
+                "to": "route",
+                "label": "text"
+              },
+              {
+                "from": "route",
+                "to": "view",
+                "label": "frames"
+              },
+              {
+                "from": "view",
+                "to": "hook",
+                "label": "text, rate"
+              },
+              {
+                "from": "hook",
+                "to": "tts",
+                "label": "speak"
+              },
+              {
+                "from": "hook",
+                "to": "timer",
+                "label": "no text"
+              }
+            ]
+          },
+          "finding": "Pausing keeps the sentence and resuming speaks that sentence again from its start.",
+          "caption": "Values read from `useNarration.ts` and `deck_frames.py` on main. Chrome cuts a long utterance off, so the text is split into sentences with a regular expression and each is one utterance.",
+          "tables": [
+            {
+              "head": [
+                "Rule",
+                "Where",
+                "Value",
+                "State"
+              ],
+              "rows": [
+                [
+                  "What is spoken",
+                  "`_spoken()` in `deck_frames.py`",
+                  "Slide narration, else speaker notes, else a fallback string",
+                  "@built"
+                ],
+                [
+                  "Unit of speech",
+                  "`sentences()`",
+                  "Split on `.`, `!`, `?` followed by closing marks",
+                  "@built"
+                ],
+                [
+                  "Silent slide",
+                  "`SILENT_MS`",
+                  "2,500 ms before the player moves on",
+                  "@built"
+                ],
+                [
+                  "Speeds offered",
+                  "`RATES` in `SlidesView`",
+                  "1, 1.25, 1.5",
+                  "@built"
+                ],
+                [
+                  "A real speech error",
+                  "`u.onerror`",
+                  "Skips to the next sentence; a cancel does not",
+                  "@built"
+                ],
+                [
+                  "Text changes",
+                  "`useEffect` on `text`",
+                  "Restart at the first sentence",
+                  "@built"
+                ],
+                [
+                  "Last sentence ends",
+                  "`onDone`",
+                  "Called once; the player advances",
+                  "@built"
+                ],
+                [
+                  "Browser lacks speech",
+                  "`canSpeak()`",
+                  "Returns false, the hook speaks nothing",
+                  "@built"
+                ]
+              ]
+            }
+          ],
+          "callout": "**Tested, partly.** `SlidesView.test.tsx` exercises narration with a fake `speechSynthesis`. No test names `useNarration` directly, and no real voice was heard for this page."
+        },
+        {
+          "id": "chatroute",
+          "num": "06",
+          "title": "Chat stream route and its gates",
+          "tag": "C3 · BUILT",
+          "toc": "POST /api/chat/stream, in the order the checks run",
+          "claim": "The route refuses before it spends: sign-in, switch, limits, then lab and study briefs, then the stream.",
+          "figure": {
+            "aria": "Chat route: switch, limiter, lab brief, study brief, then the stream generator, which calls run_agent_stream.",
+            "cols": 4,
+            "gap": 56,
+            "rowgap": 50,
+            "nodes": [
+              {
+                "id": "on",
+                "c": 0,
+                "r": 0,
+                "title": "chat_enabled",
+                "lines": [
+                  "404 when off"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "adm",
+                "c": 1,
+                "r": 0,
+                "title": "admit()",
+                "lines": [
+                  "429 which limit,",
+                  "503 unreadable"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "lab",
+                "c": 2,
+                "r": 0,
+                "title": "Lab brief",
+                "lines": [
+                  "413 over 200,000",
+                  "404 unknown"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "study",
+                "c": 3,
+                "r": 0,
+                "title": "Study brief",
+                "lines": [
+                  "404 unknown",
+                  "or private"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "gen",
+                "c": 3,
+                "r": 1,
+                "title": "generate()",
+                "lines": [
+                  "SSE, no-cache",
+                  "X-Accel-Buffering no"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "run",
+                "c": 2,
+                "r": 1,
+                "title": "run_agent_stream",
+                "lines": [
+                  "see agent loop"
+                ],
+                "state": "built",
+                "link": "agentloop"
+              },
+              {
+                "id": "use",
+                "c": 1,
+                "r": 1,
+                "kind": "store",
+                "title": "Usage log",
+                "lines": [
+                  "record_usage",
+                  "feeds the cap"
+                ],
+                "state": "built"
+              }
+            ],
+            "edges": [
+              {
+                "from": "on",
+                "to": "adm",
+                "label": "on"
+              },
+              {
+                "from": "adm",
+                "to": "lab",
+                "label": "admitted"
+              },
+              {
+                "from": "lab",
+                "to": "study",
+                "label": "ok"
+              },
+              {
+                "from": "study",
+                "to": "gen",
+                "label": "briefs"
+              },
+              {
+                "from": "gen",
+                "to": "run",
+                "label": "query"
+              },
+              {
+                "from": "run",
+                "to": "use",
+                "label": "usage"
+              }
+            ]
+          },
+          "finding": "A refused request costs no model call; the 429 comes before either brief is built.",
+          "caption": "Values from `config.py` defaults and `security.py`. The burst limit is per process; the daily caps are read from the database, so they hold across workers.",
+          "tables": [
+            {
+              "head": [
+                "Gate",
+                "Value",
+                "On failure",
+                "State"
+              ],
+              "rows": [
+                [
+                  "Chat switch",
+                  "`chat_enabled`, default on",
+                  "404 chat is disabled",
+                  "@built"
+                ],
+                [
+                  "Burst limit",
+                  "20 requests per 60 s, per process",
+                  "429 naming the limit",
+                  "@built"
+                ],
+                [
+                  "Global day cap",
+                  "5.00 USD",
+                  "429",
+                  "@built"
+                ],
+                [
+                  "Member day cap",
+                  "1.00 USD each; admins exempt",
+                  "429",
+                  "@built"
+                ],
+                [
+                  "Cap unreadable",
+                  "When a cap is on and spend cannot be read",
+                  "503, never an answer",
+                  "@built"
+                ],
+                [
+                  "Lab file size",
+                  "200,000 characters a file",
+                  "413",
+                  "@built"
+                ],
+                [
+                  "Study item",
+                  "Unknown and private look the same",
+                  "404",
+                  "@built"
+                ],
+                [
+                  "Provider",
+                  "`chat_provider`: anthropic or gemini",
+                  "Gemini goes through an adapter in `gemini.py`",
+                  "@built"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agentloop",
+          "num": "07",
+          "title": "Agent loop",
+          "tag": "C3 · BUILT",
+          "toc": "The tool-use loop, its limits, and the order of events a client sees",
+          "claim": "At most 8 model turns, each of up to 8,192 tokens, then a closing grounding check. The event order is fixed.",
+          "figure": {
+            "aria": "Agent loop: history is trimmed, the model streams tokens, tools run together, the loop repeats up to 8 turns, then grounding, highlight and done events are sent.",
+            "cols": 5,
+            "gap": 90,
+            "rowgap": 50,
+            "nodes": [
+              {
+                "id": "hist",
+                "c": 0,
+                "r": 0,
+                "title": "History",
+                "lines": [
+                  "last 10 turns,",
+                  "24,000 chars"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "model",
+                "c": 1,
+                "r": 0,
+                "title": "Model turn",
+                "lines": [
+                  "streamed, max",
+                  "8,192 tokens"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "tools",
+                "c": 2,
+                "r": 0,
+                "title": "Tools",
+                "lines": [
+                  "run together,",
+                  "100,000 char cap"
+                ],
+                "state": "built",
+                "link": "tools"
+              },
+              {
+                "id": "ground",
+                "c": 3,
+                "r": 0,
+                "title": "Grounding",
+                "lines": [
+                  "claim check,",
+                  "judge behind a flag"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "done",
+                "c": 4,
+                "r": 0,
+                "title": "Closing events",
+                "lines": [
+                  "highlight, then",
+                  "done"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "tok",
+                "c": 1,
+                "r": 1,
+                "kind": "note",
+                "title": "token events",
+                "lines": [
+                  "one per text delta"
+                ],
+                "state": "none"
+              },
+              {
+                "id": "cap",
+                "c": 2,
+                "r": 1,
+                "kind": "note",
+                "title": "Stop notes",
+                "lines": [
+                  "max turns, refusal,",
+                  "timeout, error"
+                ],
+                "state": "none"
+              }
+            ],
+            "edges": [
+              {
+                "from": "hist",
+                "to": "model",
+                "label": "messages"
+              },
+              {
+                "from": "model",
+                "to": "tools",
+                "label": "calls"
+              },
+              {
+                "from": "tools",
+                "to": "ground",
+                "label": "done"
+              },
+              {
+                "from": "ground",
+                "to": "done",
+                "label": "grounding"
+              },
+              {
+                "from": "model",
+                "to": "tok",
+                "label": "text"
+              },
+              {
+                "from": "tools",
+                "to": "cap",
+                "label": "limit",
+                "dashed": true
+              }
+            ]
+          },
+          "finding": "Order on the wire: token events as they come, then one grounding event, then highlight only if a page was read, then done.",
+          "caption": "Values from `loop.py` and `config.py`. A limit never raises to the client: it appends a bracketed sentence as a token and the stream still ends with its closing events.",
+          "tables": [
+            {
+              "head": [
+                "Limit",
+                "Value",
+                "Where",
+                "State"
+              ],
+              "rows": [
+                [
+                  "Model turns",
+                  "8",
+                  "`MAX_TURNS`",
+                  "@built"
+                ],
+                [
+                  "Tokens a turn",
+                  "8,192",
+                  "`MAX_TOKENS`",
+                  "@built"
+                ],
+                [
+                  "History",
+                  "10 turns, 24,000 characters",
+                  "`MAX_HISTORY_TURNS`, `MAX_HISTORY_CHARS`",
+                  "@built"
+                ],
+                [
+                  "Brief caps",
+                  "60,000 characters lab, 30,000 study",
+                  "`agent_brief_max_chars`, `agent_study_max_chars`",
+                  "@built"
+                ],
+                [
+                  "One tool result",
+                  "100,000 characters, with a note of what was cut",
+                  "`agent_tool_result_max_chars`",
+                  "@built"
+                ],
+                [
+                  "Refusal",
+                  "Appends a notice, stops",
+                  "`stop_reason == refusal`",
+                  "@built"
+                ],
+                [
+                  "Timeout, error",
+                  "Appends a notice, still closes",
+                  "`TimeoutError`, general except",
+                  "@built"
+                ],
+                [
+                  "Client went away",
+                  "No further events; the log still writes",
+                  "`CancelledError`",
+                  "@built"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tools",
+          "num": "08",
+          "title": "Tools",
+          "tag": "C3 · BUILT",
+          "toc": "One registry, two surfaces",
+          "claim": "Four tools for the chat, eleven for MCP, from one registry that checks a surface's names exist.",
+          "figure": {
+            "aria": "Tools: one registry, filtered by surface to the chat loop's four tools or the MCP server's eleven.",
+            "cols": 3,
+            "gap": 110,
+            "rowgap": 60,
+            "nodes": [
+              {
+                "id": "reg",
+                "c": 0,
+                "r": 0,
+                "h": 2,
+                "title": "TOOLS registry",
+                "lines": [
+                  "tools_for(surface)",
+                  "KeyError on a",
+                  "name it lacks"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "chat",
+                "c": 1,
+                "r": 0,
+                "title": "Chat surface",
+                "lines": [
+                  "search_wiki, read_page,",
+                  "search_lessons,",
+                  "get_domain_briefing"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "mcp",
+                "c": 1,
+                "r": 1,
+                "title": "MCP surface",
+                "lines": [
+                  "wiki, domain, and",
+                  "seven code-map tools"
+                ],
+                "state": "built"
+              },
+              {
+                "id": "loop",
+                "c": 2,
+                "r": 0,
+                "title": "Agent loop",
+                "lines": [
+                  "concurrent calls"
+                ],
+                "state": "built",
+                "link": "agentloop"
+              },
+              {
+                "id": "srv",
+                "c": 2,
+                "r": 1,
+                "title": "MCP server",
+                "lines": [
+                  "local, remote"
+                ],
+                "state": "built"
+              }
+            ],
+            "edges": [
+              {
+                "from": "reg",
+                "to": "chat",
+                "label": "4"
+              },
+              {
+                "from": "reg",
+                "to": "mcp",
+                "label": "11"
+              },
+              {
+                "from": "chat",
+                "to": "loop",
+                "label": "schemas"
+              },
+              {
+                "from": "mcp",
+                "to": "srv",
+                "label": "schemas"
+              }
+            ]
+          },
+          "finding": "The chat model can read the wiki and lessons and nothing else: no tool writes.",
+          "caption": "Counts from `agent/tools.py`: four tools with `_ONLY_CHAT`, eleven with `_ONLY_MCP`. A voice session would reuse the chat four; none is voice-specific.",
+          "tables": [
+            {
+              "head": [
+                "Tool",
+                "Surface",
+                "Kind",
+                "State"
+              ],
+              "rows": [
+                [
+                  "`search_wiki`, `read_page`",
+                  "Chat; MCP has its own copies",
+                  "Read",
+                  "@built"
+                ],
+                [
+                  "`search_lessons`",
+                  "Chat",
+                  "Read",
+                  "@built"
+                ],
+                [
+                  "`get_domain_briefing`",
+                  "Chat; MCP copy",
+                  "Read",
+                  "@built"
+                ],
+                [
+                  "`list_domain`, `list_pages`, `list_repos`",
+                  "MCP",
+                  "Read",
+                  "@built"
+                ],
+                [
+                  "`find_symbol`, `get_file_symbols`, `find_references`, `find_callers`, `semantic_find_symbol`, `repo_map`",
+                  "MCP",
+                  "Read, code map",
+                  "@built"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "voicesession",
+          "num": "09",
+          "title": "Conversational voice session",
+          "tag": "C3 · DESIGNED",
+          "toc": "Planned in Wave 6b; the source is not on main",
+          "claim": "The source for this session is missing from main. It is drawn here from the plan and a research document, and none of it was run for this page.",
+          "figure": {
+            "aria": "Voice session, planned: microphone over SmallWebRTC to voice activity detection and turn detection, then faster-whisper, then the existing chat loop, then Kokoro, then the speaker.",
+            "cols": 5,
+            "gap": 90,
+            "rowgap": 50,
+            "nodes": [
+              {
+                "id": "mic",
+                "c": 0,
+                "r": 0,
+                "kind": "person",
+                "title": "Microphone",
+                "lines": [
+                  "browser"
+                ],
+                "state": "planned",
+                "link": "q1"
+              },
+              {
+                "id": "rtc",
+                "c": 1,
+                "r": 0,
+                "title": "SmallWebRTC",
+                "lines": [
+                  "audio both ways"
+                ],
+                "state": "planned",
+                "link": "q1"
+              },
+              {
+                "id": "vad",
+                "c": 2,
+                "r": 0,
+                "title": "Silero VAD",
+                "lines": [
+                  "+ smart-turn",
+                  "stop 0.2 s"
+                ],
+                "state": "planned",
+                "link": "q1"
+              },
+              {
+                "id": "stt",
+                "c": 3,
+                "r": 0,
+                "title": "Whisper",
+                "lines": [
+                  "tiny.en, int8"
+                ],
+                "state": "planned",
+                "link": "q1"
+              },
+              {
+                "id": "loop",
+                "c": 4,
+                "r": 0,
+                "title": "Chat agent loop",
+                "lines": [
+                  "the built one"
+                ],
+                "state": "built",
+                "link": "agentloop"
+              },
+              {
+                "id": "tts",
+                "c": 4,
+                "r": 1,
+                "title": "Kokoro",
+                "lines": [
+                  "voice af_heart"
+                ],
+                "state": "planned",
+                "link": "q1"
+              },
+              {
+                "id": "spk",
+                "c": 3,
+                "r": 1,
+                "kind": "person",
+                "title": "Speaker",
+                "lines": [
+                  "browser"
+                ],
+                "state": "planned",
+                "link": "q1"
+              },
+              {
+                "id": "lim",
+                "c": 1,
+                "r": 1,
+                "kind": "note",
+                "title": "Session limits",
+                "lines": [
+                  "idle 300 s, max 1,800 s,",
+                  "60 turns, 60,000 tokens"
+                ],
+                "state": "planned",
+                "link": "q1"
+              }
+            ],
+            "edges": [
+              {
+                "from": "mic",
+                "to": "rtc",
+                "label": "audio"
+              },
+              {
+                "from": "rtc",
+                "to": "vad",
+                "label": "frames"
+              },
+              {
+                "from": "vad",
+                "to": "stt",
+                "label": "a turn"
+              },
+              {
+                "from": "stt",
+                "to": "loop",
+                "label": "text"
+              },
+              {
+                "from": "loop",
+                "to": "tts",
+                "label": "answer"
+              },
+              {
+                "from": "tts",
+                "to": "spk",
+                "label": "audio"
+              },
+              {
+                "from": "rtc",
+                "to": "lim",
+                "label": "bounded by",
+                "dashed": true
+              }
+            ]
+          },
+          "finding": "The voice source exists on branch chore/cartographer-telemetry-ingest-worker at commit 5fc93ac1 (2026-11-27), unmerged. Main has only stale `__pycache__` for it.",
+          "caption": "Values in this plate that name a limit or a model were read from that branch with `git show`, not run. The wording of the plan, `.claude/docs/plans/2026-11-03-learning-platform.md`, calls the browser option Wave 6a (Web Speech API) and this one Wave 6b (Pipecat). Option C, hosted voice widgets, stays a fallback spike.",
+          "tables": [
+            {
+              "title": "Latency budget: measured with a fake model client",
+              "head": [
+                "Case",
+                "Gap, you stop to it starts",
+                "State"
+              ],
+              "rows": [
+                [
+                  "Quiet machine, load 2 to 5",
+                  "476.8, 488.3, 486.2 ms; recognition 114 to 133 ms, first audio 141 to 150 ms",
+                  "@planned:q2 Fake model, about 11 ms"
+                ],
+                [
+                  "CPU contention, load 20 to 30",
+                  "526 to 1854 ms; first audio up to 1104 ms",
+                  "@planned:q2"
+                ],
+                [
+                  "Before a warm-up fix, load about 10",
+                  "3424 to 3945 ms",
+                  "@gap:q2"
+                ],
+                [
+                  "Real model",
+                  "Not measured: add real first-token latency to every figure",
+                  "@gap:q2"
+                ],
+                [
+                  "Target",
+                  "A 1.5 s bar is not established and not adopted",
+                  "@gap:q2"
+                ]
+              ]
+            },
+            {
+              "title": "Options the research document compared",
+              "head": [
+                "Option",
+                "What it is",
+                "State"
+              ],
+              "rows": [
+                [
+                  "A, Wave 6a",
+                  "Browser Web Speech API for input and `speechSynthesis` for output",
+                  "@partial:q1 Output built, input and the `useSpeech` source on the branch only"
+                ],
+                [
+                  "B, Wave 6b",
+                  "Pipecat session with SmallWebRTC, Silero VAD, smart-turn, faster-whisper, Kokoro (`pipecat-ai` 1.15.0 on the branch)",
+                  "@planned:q1"
+                ],
+                [
+                  "C",
+                  "Hosted voice widgets, a fallback spike",
+                  "@planned:q6 Not adopted"
+                ]
+              ]
+            }
+          ],
+          "callout": {
+            "warn": true,
+            "text": "**Not on main.** A reader looking for the voice code in this repository's tracked tree will not find it. The branch is unmerged, was not run for this page, and the branch's own latency figures come from a machine with no real microphone and no real model."
+          }
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "label": "Code",
+      "mark": "C4",
+      "plates": [
+        {
+          "id": "codemap",
+          "num": "10",
+          "title": "Code map",
+          "tag": "C4 · COMPUTED",
+          "toc": "The voice-relevant files by name, the rest by directory",
+          "claim": "Eleven files carry the narration, chat and tools behaviour above; everything else in both source roots is rolled up by directory.",
+          "prose": [
+            "The table is computed from the tracked source when the page is rendered, over two roots in two languages: `src/librarian` (Python) and `app/src` (TypeScript). The files are listed one by one where they carry a plate above, and the rest are summarised by directory. Because some files are read by pattern and not by a parser, the TypeScript counts may be low."
+          ],
+          "inventory": {
+            "src": [
+              "../src/librarian",
+              "../app/src"
+            ],
+            "tests": [
+              "../tests",
+              "../app/src"
+            ],
+            "alias": {
+              "@": "../app/src"
+            },
+            "rel_to": "..",
+            "mode": "both",
+            "include": [
+              "src/librarian/agent/loop.py",
+              "src/librarian/agent/tools.py",
+              "src/librarian/agent/support.py",
+              "src/librarian/agent/gemini.py",
+              "src/librarian/api/routers/chat.py",
+              "src/librarian/api/security.py",
+              "src/librarian/courses/deck_frames.py",
+              "src/librarian/config.py",
+              "app/src/components/courses/useNarration.ts",
+              "app/src/components/courses/SlidesView.tsx",
+              "app/src/hooks/useChatStream.ts"
+            ],
+            "rollup": 3,
+            "purpose": {
+              "src/librarian/agent/loop.py": "The streaming tool-use loop and its limits",
+              "src/librarian/agent/tools.py": "The tool registry, chat and MCP surfaces",
+              "src/librarian/agent/support.py": "Claim and citation support check",
+              "src/librarian/agent/gemini.py": "Gemini adapter for the same loop",
+              "src/librarian/api/routers/chat.py": "POST /api/chat/stream",
+              "src/librarian/api/security.py": "Auth, CSRF, ChatLimiter",
+              "src/librarian/courses/deck_frames.py": "Slide frames and _spoken()",
+              "src/librarian/config.py": "Settings and their defaults",
+              "app/src/components/courses/useNarration.ts": "Sentence-by-sentence narration hook",
+              "app/src/components/courses/SlidesView.tsx": "The slide player",
+              "app/src/hooks/useChatStream.ts": "Reads the chat SSE stream"
+            },
+            "rollup_purpose": {
+              "app/src": "App shell, routes and shared types",
+              "app/src/components": "Map, chat, course, account and feedback components",
+              "app/src/hooks": "Data and stream hooks: auth, chat stream, courses, glossary, labs",
+              "app/src/schemas": "Response schemas for account, courses and graph",
+              "app/src/theme": "Design tokens and stylesheets",
+              "app/src/utils": "API client, graph layout and ranking helpers",
+              "src/librarian": "Package root: config, logging, top-level CLI",
+              "src/librarian/accounts": "Users, sessions, keys, invites, OAuth, rate limits, audit log",
+              "src/librarian/agent": "The chat agent: loop, tools, provider adapter",
+              "src/librarian/api": "FastAPI app, routers, security, startup, metrics",
+              "src/librarian/courses": "Course catalogue, imports, decks, drills, labs, attempts",
+              "src/librarian/db": "Engine, tables and migrations",
+              "src/librarian/feedback": "Feedback store and summary",
+              "src/librarian/ingest": "Source ingestion (PDF, Notion, Linear), gates and manifest",
+              "src/librarian/jobs": "Background job runner",
+              "src/librarian/mcp": "MCP server, local and remote",
+              "src/librarian/metrics": "Metrics data and reports",
+              "src/librarian/ops": "Backup, restore, upgrade, schedule, alerts",
+              "src/librarian/release": "Packaging and install",
+              "src/librarian/retrieval": "Index, embeddings, ranking, citations, graph expansion",
+              "src/librarian/tools": "Developer tools: cartographer, codemap, presenter, slides",
+              "src/librarian/wiki": "Wiki pages, graph, ontology, lint and health checks"
+            }
+          },
+          "tables": [
+            {
+              "title": "Where the voice source is not",
+              "head": [
+                "Path",
+                "On main",
+                "State"
+              ],
+              "rows": [
+                [
+                  "`src/librarian/voice/`",
+                  "No tracked file; a stale `__pycache__` only",
+                  "@gap:q1"
+                ],
+                [
+                  "`tests/voice/`",
+                  "No tracked file",
+                  "@gap:q1"
+                ],
+                [
+                  "App voice components and `useSpeech`",
+                  "No tracked file",
+                  "@gap:q1"
+                ],
+                [
+                  "The same, on branch commit `5fc93ac1`",
+                  "About 4,200 lines of source and tests, read not run",
+                  "@planned:q1"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "label": "Roadmap",
+      "mark": "Δ",
+      "plates": [
+        {
+          "id": "queue",
+          "num": "11",
+          "title": "Build queue",
+          "tag": "Δ",
+          "toc": "Six rows; every box that is not built points at one",
+          "claim": "Six rows. The first decides whether conversational voice exists on main at all.",
+          "tables": [
+            {
+              "head": [
+                "Id",
+                "Today",
+                "The change",
+                "Reopens when",
+                "State"
+              ],
+              "rows": [
+                {
+                  "id": "q1",
+                  "cells": [
+                    "V1",
+                    "Voice source only on an unmerged branch (5fc93ac1)",
+                    "Review, run its tests, merge or drop it",
+                    "Open now: an owner's call",
+                    "@gap"
+                  ]
+                },
+                {
+                  "id": "q2",
+                  "cells": [
+                    "V2",
+                    "Latency measured with a fake model, no real model or microphone",
+                    "Measure with the real model, pick a target",
+                    "After V1",
+                    "@planned"
+                  ]
+                },
+                {
+                  "id": "q3",
+                  "cells": [
+                    "V3",
+                    "CI red on main at the last recorded run",
+                    "Re-run, fix, record",
+                    "Open now",
+                    "@gap"
+                  ]
+                },
+                {
+                  "id": "q4",
+                  "cells": [
+                    "V4",
+                    "`slo.md` says 2 workers, `config.py` defaults to 1",
+                    "Make one say what the other does",
+                    "Open now",
+                    "@gap"
+                  ]
+                },
+                {
+                  "id": "q5",
+                  "cells": [
+                    "V5",
+                    "Terraform for one AWS host, never applied",
+                    "Plan and apply by the owner",
+                    "Needs a spend cap",
+                    "@planned"
+                  ]
+                },
+                {
+                  "id": "q6",
+                  "cells": [
+                    "V6",
+                    "Hosted voice widgets are a fallback spike",
+                    "Spike only if Wave 6b is dropped",
+                    "V1 says drop",
+                    "@planned"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decisions",
+          "num": "12",
+          "title": "Decisions",
+          "tag": "ADR",
+          "toc": "What the plan chose, its cost, and what reopens it",
+          "claim": "Four decisions the plan and research document record. Each names its cost.",
+          "tables": [
+            {
+              "head": [
+                "Id",
+                "Decision",
+                "Why",
+                "Cost",
+                "Reopens when"
+              ],
+              "rows": [
+                [
+                  "D1",
+                  "Browser speech first (Wave 6a), Pipecat after (Wave 6b)",
+                  "Browser narration needs no server and no spend",
+                  "Voices vary by browser and cut off long utterances",
+                  "A server voice is needed on every device"
+                ],
+                [
+                  "D2",
+                  "Open-weight recognition and synthesis on the host, no hosted voice",
+                  "No per-minute spend; no audio leaves the host",
+                  "Latency depends on the host's CPU",
+                  "Gaps under contention stay above the target"
+                ],
+                [
+                  "D3",
+                  "The voice loop reuses the chat agent loop and its limits",
+                  "One set of gates for text and speech",
+                  "A turn waits for the whole loop",
+                  "A first-token path is needed"
+                ],
+                [
+                  "D4",
+                  "One narration hook with sentence units",
+                  "Chrome cuts long utterances; a sentence is the resume unit",
+                  "A resume repeats its sentence",
+                  "Word-level captions are wanted"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coverage",
+          "num": "13",
+          "title": "Coverage",
+          "tag": "COVERAGE",
+          "toc": "What shows each claim holds",
+          "claim": "Narration has a component test; the chat gates are drawn from the code; the conversational voice has no evidence on main.",
+          "tables": [
+            {
+              "head": [
+                "Requirement",
+                "Designed in",
+                "Evidence",
+                "State"
+              ],
+              "rows": [
+                [
+                  "Slides read aloud",
+                  "[Narration](#narration)",
+                  "`SlidesView.test.tsx` with a fake `speechSynthesis`",
+                  "@built"
+                ],
+                [
+                  "Chat refuses before it spends",
+                  "[Chat route](#chatroute)",
+                  "Read in `chat.py` and `security.py`; tests not run",
+                  "@built"
+                ],
+                [
+                  "Fixed event order",
+                  "[Agent loop](#agentloop)",
+                  "Read in `loop.py`; tests not run",
+                  "@built"
+                ],
+                [
+                  "Speak to the chat",
+                  "[Voice session](#voicesession)",
+                  "None on main; branch tests not run",
+                  "@planned:q1"
+                ],
+                [
+                  "Turn latency",
+                  "[Voice session](#voicesession)",
+                  "Fake-model figures only",
+                  "@gap:q2"
+                ]
+              ]
+            },
+            {
+              "title": "Targets",
+              "head": [
+                "Quality",
+                "Target",
+                "Measured"
+              ],
+              "rows": [
+                [
+                  "Voice turn gap",
+                  "None adopted (1.5 s is not established)",
+                  "477 to 488 ms quiet, 526 to 1854 ms contended, fake model"
+                ],
+                [
+                  "Chat burst",
+                  "20 per 60 s per process",
+                  "Not measured"
+                ],
+                [
+                  "Daily spend",
+                  "5.00 USD global, 1.00 USD a member",
+                  "Not measured for this page"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "notverified",
+          "num": "14",
+          "title": "Not verified",
+          "tag": "HONESTY",
+          "toc": "What this page states that nobody checked",
+          "claim": "Seven things this page states and nobody ran.",
+          "tables": [
+            {
+              "head": [
+                "Claim",
+                "Why it is unchecked"
+              ],
+              "rows": [
+                [
+                  "Everything about the voice session",
+                  "Read from the plan, a research document and the branch with `git show`; nothing was run"
+                ],
+                [
+                  "Branch values: idle 300 s, max 1,800 s, 60 turns, 60,000 tokens, tiny.en int8, af_heart, stop 0.2 s",
+                  "Read from branch files at 5fc93ac1, not exercised"
+                ],
+                [
+                  "Latency figures",
+                  "Quoted from the research document's build-time measurement with a fake model"
+                ],
+                [
+                  "No real voice was heard for narration",
+                  "Tests use a fake `speechSynthesis`"
+                ],
+                [
+                  "The test suites",
+                  "None was run: not Python, not the app's"
+                ],
+                [
+                  "CI red on main",
+                  "Taken from `docs/status.md`; not re-run"
+                ],
+                [
+                  "Rows for AWS, Caddy, backup, Prometheus, Grafana",
+                  "Taken from the operations docs, not checked against a running host"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
