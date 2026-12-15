@@ -30,8 +30,10 @@
 set -uo pipefail
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-NVM_BIN="$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | tail -1)"
-export PATH="${NVM_BIN:+$NVM_BIN:}/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+# shellcheck source=nightly-lib.sh
+. "$REPO/scripts/papers/nightly-lib.sh"
+PATH="$(launchd_path)"
+export PATH
 # claude's keychain login lookup needs these; without them -p reports "Not logged in"
 export USER="${USER:-$(id -un)}" LOGNAME="${LOGNAME:-$(id -un)}"
 # by default claude -p kills background agents after 600s, losing their unreported work
