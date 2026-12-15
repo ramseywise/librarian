@@ -1,10 +1,27 @@
 ---
-imported_hash: 79bdce737167dc7e
+imported_hash: f52cd8e281ad7aa5
 title: '11 — Retrieval improvements: reading an ablation'
 summary: 'Tallybook''s support bot still gets refund questions wrong, and everyone on the team has a favourite fix: a newer model, multi-query, HyDE, a corrective loop, fine-tuning.'
 order: 19
 kind: reading
 section: Notes
+wiki:
+- crag-retry-logic
+origin: curated
+sources:
+- https://arxiv.org/abs/2602.03442
+- https://arxiv.org/abs/2401.15884
+- https://arxiv.org/abs/2212.10496
+- https://arxiv.org/abs/2409.12941
+- https://arxiv.org/abs/2603.04384
+- https://arxiv.org/abs/2411.07396
+- https://arxiv.org/abs/2410.04343
+- https://arxiv.org/abs/2501.07391
+- https://arxiv.org/abs/2410.18050
+- Lakshmanan & Hapke, *Generative AI Design Patterns* (O'Reilly, 2025), ch. 4
+- https://arxiv.org/abs/2610.35868
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/11-retrieval-improvements.md
 ---
 
@@ -311,6 +328,8 @@ toy dense - bge-small          -0.036  95% interval [-0.180, +0.104]  wins 2, lo
 ```
 
 Dense retrieval beats BM25 on this set by a margin the interval can resolve. Among the real embedders it can't: e5-large and bge-small tie on 16 of 20 queries, and the interval on their difference spans zero, while e5-large took about twelve times as long per query on this machine. Fusing BM25 lowered MRR for all four real models, presumably because BM25's much weaker list drags the fusion down. The two intervals printed for that comparison reach zero, so this is no evidence that hybrid helps on these queries, and not proof that it hurts. The toy row is a hand-built stand-in, so don't rank it against real models. None of this moves the production pipeline's MRR of 0.42, or says what it would become.
+
+**A retriever-free alternative.** Everything above still searches by matching embeddings on distance. A different design skips the index entirely: a decision model reads the query together with batches of candidate documents in shared context and picks the most promising branch, repeating as it navigates a hierarchy, with no vector search at all. Untrained, it beat dense retrieval plus an 8B reranker by 13.8 R@1 points on MultiDoc2Dial and 17.4 Hit@1 points on NQ; a separate ablation found that scoring candidates together in shared context rather than one at a time raised R@1 by 7.7 points on its own (36.7 to 44.4, MultiDoc2Dial design turns); and an 8B version fine-tuned for the task reached 60.7 R@1 on MultiDoc2Dial, 5.7 points above the best published task-trained retriever, while running 34-145x faster than token-by-token generative navigation. It depends on a commercial API decision model (Jev) whose internals the paper doesn't disclose, and the paper doesn't release code for it, so it is not something this pipeline can swap in ([arXiv:2610.35868](https://arxiv.org/abs/2610.35868), Wan et al., 2026-10, preprint).
 
 **How many passages to pass.** A controlled study held the reader fixed and varied only what retrieval handed it. With Mistral-7B-Instruct-v0.3, BGE-base and two-shot ALCE-style prompts on ASQA, exact-match recall climbed to 38.7 at k=10 (27.3 closed-book, 50.7 with only gold passages in the prompt) and then declined (32.8 at k=100), while citation precision fell from 63.7 at k=1 to 24.0 at k=100. Gold passages typically sat 7th to 13th among the nearest neighbours. Gold-document recall mattered far more than how exactly the ANN search matched exact search: setting the search recall@10 to 0.7 cost only 2-3% of gold-document recall (BGE-base, graph ANN). No latency or memory numbers are reported. Noise never helped here: gold plus 5th-10th neighbours scored 49.9 and gold plus 95th-100th neighbours 49.2 against 50.7 for gold only, so it does not replicate the "power of noise" claim (Wu et al. found small gains from synthetic noise, setups differ: see [06](06-generation-for-rag.md#why-rag-works-attention)). One run per condition, temperature 1, two 7B readers ([arXiv:2411.07396](https://arxiv.org/abs/2411.07396), Leto et al., 2024-11, preprint).
 

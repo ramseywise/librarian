@@ -1,5 +1,5 @@
 ---
-imported_hash: f875742099d450a7
+imported_hash: c59e21acb10bdf93
 title: LC 84 — Largest Rectangle in Histogram
 summary: Given an array heights where each element is the height of a bar of width 1 in a histogram, return the area of the largest rectangle that fits entirely within the histogram.
 order: 43
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - stack
+url: https://leetcode.com/problems/largest-rectangle-in-histogram/
 source: learn-ai-engineering/programming/drills/coding/algorithms/084-largest-rectangle-in-histogram.md
 ---
 

@@ -1,10 +1,30 @@
 ---
-imported_hash: 0949d309e1a31003
+imported_hash: 0040f1037d9cb5d1
 title: Embeddings and similarity
 summary: To a TF-IDF model, "hotel" and "motel" are exactly as far apart as "hotel" and "banana", because each word is its own axis.
 order: 5
 kind: reading
 section: Notes
+tier: foundations
+origin: synthesis
+sources:
+- ../practice/text-analytics-with-python/Ch04 - Feature Engineering for Text Representation/Ch04b - Feature Engineering Text Data - Advanced Deep Learning Strategies.ipynb
+- ../practice/text-analytics-with-python/Ch07 - Text Similarity and Clustering/
+- ../../02-deep-learning/practice/ng-deep-learning/Sequence Models/Week2/
+- Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
+- ../practice/intro-to-nlp/word2vec/word_embeddings_word2vec.ipynb
+- ../practice/intro-to-nlp/tensorFlow/encoding-embeddings/
+- ../practice/intro-to-nlp/tensorFlow/text-processing/text_preprocessing_and_word_embeddings.ipynb
+- https://arxiv.org/abs/1301.3781
+- https://arxiv.org/abs/1908.10084
+- https://nlp.stanford.edu/projects/glove/
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 1
+- https://aclanthology.org/Q18-1034/
+- https://doi.org/10.1162/tacl_a_00051
+- https://arxiv.org/abs/1310.4546
+- https://arxiv.org/abs/1607.06520
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/03-nlp/notes/04-embeddings-and-similarity.md
 ---
 
@@ -225,6 +245,8 @@ good/bad 0.796  good/excellent 0.806
 ```
 
 Occupation words line up along the direction: receptionist and nurse towards "woman", engineer and warrior towards "man". After neutralising, the projection is zero by construction. "Good" and "bad" have a cosine of 0.80, about the same as "good" and "excellent" at 0.81, which is the antonym problem described below. Embeddings learned from text inherit the text's associations, and any similarity system built on them does too.
+
+### What shared contexts cannot separate
 
 Two more properties follow from "similar means shares contexts" (*Building AI Agents with LLMs, RAG, and Knowledge Graphs*, ch. 1). First, **antonyms land close together**: "good" and "bad" fill the same slots, so a word2vec neighbour list mixes synonyms and antonyms. The context window decides which kind of similarity you get. Windows of about 2 group words by part of speech. Wider windows group them by topic. Second, **one vector holds every sense of a word**. Arora et al. ([TACL 2018](https://aclanthology.org/Q18-1034/)) show that a polysemous word's vector is approximately a linear superposition of its sense vectors, weighted by how often each sense occurs. "Apple" is mostly fruit or mostly company depending on the corpus. Sparse coding over the embeddings can pull the senses apart. Contextual models ([what attention fixed](../../02-deep-learning/notes/06-neural-text-models.md#what-attention-fixed)) remove the problem by giving each occurrence of a word its own vector.
 
@@ -462,9 +484,9 @@ Everything in RAG is here in small: documents become vectors (TF-IDF, BM25 or a 
 
 | Notebook | Covers | Runs |
 |---|---|---|
-| [`Ch04b - Advanced Deep Learning Strategies`](https://github.com/ramseywise/learn-ai-engineering/blob/main/data-science/03-nlp/practice/text-analytics-with-python/Ch04%20-%20Feature%20Engineering%20for%20Text%20Representation/Ch04b%20-%20Feature%20Engineering%20Text%20Data%20-%20Advanced%20Deep%20Learning%20Strategies.ipynb) | CBOW and skip-gram in Keras, gensim word2vec, document vectors, GloVe via spaCy, FastText | Needs `nltk` Gutenberg data, spaCy `en_vecs` (→ `en_core_web_md`); standalone `keras` 2.x; gensim 3 argument names (`size`, `iter`) |
-| [`Ch07a`](https://github.com/ramseywise/learn-ai-engineering/tree/main/data-science/03-nlp/practice/text-analytics-with-python/Ch07%20-%20Text%20Similarity%20and%20Clustering), `Ch07b` | Distance metrics, TF-IDF movie recommender, BM25 | Runs offline; `tmdb_5000_movies.csv.gz` included |
-| [`Operations on word vectors - v2`](https://github.com/ramseywise/learn-ai-engineering/blob/main/data-science/02-deep-learning/practice/ng-deep-learning/Sequence%20Models/Week2/Word%20Vector%20Representation/Operations%20on%20word%20vectors%20-%20v2.ipynb), [`Emojify - v2`](https://github.com/ramseywise/learn-ai-engineering/blob/main/data-science/02-deep-learning/practice/ng-deep-learning/Sequence%20Models/Week2/Emojify/Emojify%20-%20v2.ipynb) (own) | Cosine, analogies, debiasing; GloVe-based classifier | Legacy: needs the course's `w2v_utils`/`emo_utils` and `glove.6B.50d.txt` (not in the repo) |
+| `Ch04b - Advanced Deep Learning Strategies` | CBOW and skip-gram in Keras, gensim word2vec, document vectors, GloVe via spaCy, FastText | Needs `nltk` Gutenberg data, spaCy `en_vecs` (→ `en_core_web_md`); standalone `keras` 2.x; gensim 3 argument names (`size`, `iter`) |
+| `Ch07a`, `Ch07b` | Distance metrics, TF-IDF movie recommender, BM25 | Runs offline; `tmdb_5000_movies.csv.gz` included |
+| `Operations on word vectors - v2`, `Emojify - v2` (own) | Cosine, analogies, debiasing; GloVe-based classifier | Legacy: needs the course's `w2v_utils`/`emo_utils` and `glove.6B.50d.txt` (not in the repo) |
 
 ## Pitfalls
 
@@ -565,4 +587,4 @@ Neutralising made "receptionist" nearly equally similar to "man" and "woman" (0.
 
 ## Next
 
-[Semantic analysis and NER](05-semantic-analysis-and-ner.md) looks at meaning beyond vectors: WordNet, named entities, taggers and semantic representations.
+[Semantic analysis and NER](05-semantic-analysis-and-ner.md) looks at meaning beyond vectors: WordNet and semantic representations. [Named entity recognition](05b-named-entity-recognition.md) follows it.

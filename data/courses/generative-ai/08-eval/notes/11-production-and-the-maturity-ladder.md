@@ -1,10 +1,25 @@
 ---
-imported_hash: 62793325e0f964aa
+imported_hash: 720fd489775f1b01
 title: 11 — Production and the Maturity Ladder
 summary: Offline evals only cover the failures you already thought of, and a system that passes them can still decay when a provider updates a model or the questions change.
 order: 16
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2306.13651
+- https://www.aibuilderclub.com/blog/how-to-evaluate-ai-agents
+- https://arxiv.org/abs/2307.09009
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://developers.openai.com/cookbook/examples/realtime_eval_guide
+- https://nicktalwar.substack.com/p/6-things-your-ai-agents-need-that
+- Bojie Li, AI Agents in Depth (2026), ch. 6 — https://github.com/bojieli/ai-agent-book
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 10
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 10
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 10
+- Paul Iusztin & Maxime Labonne, LLM Engineer's Handbook (Packt, 2024), appendix
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/11-production-and-the-maturity-ladder.md
 ---
 

@@ -1,10 +1,34 @@
 ---
-imported_hash: 0239029c4877399e
+imported_hash: a7b6a68e52d0a7db
 title: 3 — Keyword, semantic and hybrid search
 summary: A Tallybook customer pastes X-Tally-Signature into the help widget, and an embedding search can answer with pages that merely feel related, because an identifier carries little meaning for a model to embed.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 1, 2, 6, 7, 11, 12, 18
+- https://arxiv.org/abs/2104.08821
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 5
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 2, "Information Retrieval and Search Foundations" + Assignment 2)
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4
+- https://arxiv.org/abs/2312.15503
+- https://arxiv.org/abs/2403.15246
+- https://doi.org/10.1561/1500000019
+- https://arxiv.org/abs/2004.04906
+- https://arxiv.org/abs/2007.00808
+- https://arxiv.org/abs/2112.09118
+- https://doi.org/10.18653/v1/2022.emnlp-main.669
+- https://arxiv.org/abs/2209.11755
+- https://arxiv.org/abs/1906.00300
+- https://arxiv.org/abs/2301.12652
+- https://arxiv.org/abs/2412.13663
+- https://arxiv.org/abs/2502.03824
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/03-keyword-semantic-and-hybrid-search.md
 ---
 

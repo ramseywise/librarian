@@ -1,10 +1,21 @@
 ---
-imported_hash: 5dd8415073a2a6e9
+imported_hash: f614e8ccd55dc0c0
 title: 1 — Selecting, Sorting and Filtering
 summary: Build them with bash practice/setup.sh, then open one with sqlite3 -header -column practice/data/survey.db.
 order: 2
 kind: reading
 section: Notes
+wiki:
+- sql-select
+- sql-where
+- sql-order-by
+- sql-distinct
+- sql-limit
+origin: curated
+sources:
+- Software Carpentry, Databases and SQL, episodes 01–03 — https://swcarpentry.github.io/sql-novice-survey/ (CC-BY 4.0)
+- PGExercises, Simple SQL Queries — https://pgexercises.com/questions/basic/ (CC BY-SA 3.0)
+cleaned: 2026-11-01
 source: learn-ai-engineering/programming/sql/notes/01-select-and-filter.md
 ---
 

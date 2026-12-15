@@ -1,10 +1,19 @@
 ---
-imported_hash: 887d2b7a3d62cac4
+imported_hash: a5b533411e165d0d
 title: '10 — Capstone: The SQL Murder Mystery'
 summary: 'Start from what you know: a murder, on 2018-01-15, in SQL City.'
 order: 11
 kind: reading
 section: Notes
+wiki:
+- sql-joins
+- sql-subqueries
+- sql-like
+- sql-investigation
+origin: curated
+sources:
+- Knight Lab, SQL Murder Mystery — https://github.com/NUKnightLab/sql-mysteries (MIT)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/sql/notes/10-capstone-murder-mystery.md
 ---
 

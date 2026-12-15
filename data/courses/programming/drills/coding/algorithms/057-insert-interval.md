@@ -1,5 +1,5 @@
 ---
-imported_hash: 2314005ce68c924c
+imported_hash: 058d2fdb861dfa26
 title: LC 57 — Insert Interval
 summary: Given a list of sorted, non-overlapping intervals ([start, end]) and a newInterval, insert the new interval so the result stays sorted and non-overlapping, merging any intervals it overlaps.
 order: 34
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - greedy-intervals
+url: https://leetcode.com/problems/insert-interval/
 source: learn-ai-engineering/programming/drills/coding/algorithms/057-insert-interval.md
 ---
 

@@ -1,10 +1,19 @@
 ---
-imported_hash: 2382016b0c704aa9
+imported_hash: e8625bbd8f652721
 title: 4 — Transactions and isolation
 summary: A rider pays for a trip and three balances change.
 order: 5
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 7
+- https://www.postgresql.org/docs/current/transaction-iso.html
+- https://www.sqlite.org/isolation.html
+- https://arxiv.org/abs/1208.4179
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/04-transactions-and-isolation.md
 ---
 

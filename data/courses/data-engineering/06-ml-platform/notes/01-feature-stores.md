@@ -1,10 +1,24 @@
 ---
-imported_hash: adf42eb5b969cb44
+imported_hash: 53d990b6a7dc0d76
 title: Feature stores
 summary: A taxi-duration model scores an RMSE of 2.79 minutes offline and 5.48 in production, and nothing in the code is broken.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/01-intro
+- https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/04-deployment
+- https://docs.feast.dev/getting-started/concepts/point-in-time-joins
+- https://docs.feast.dev/getting-started/quickstart
+- https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+- https://www.manning.com/books/machine-learning-engineering-in-action
+- https://arxiv.org/abs/2209.09125
+- https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+- https://duckdb.org/docs/stable/guides/sql_features/asof_join
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/06-ml-platform/notes/01-feature-stores.md
 ---
 

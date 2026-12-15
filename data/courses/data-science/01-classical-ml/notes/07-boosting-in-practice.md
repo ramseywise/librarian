@@ -1,10 +1,29 @@
 ---
-imported_hash: 5b6cb8a9405e4fbd
+imported_hash: 77bcb3e6a26b70cb
 title: Boosting in Practice
 summary: The original benchmarks agree in shape. CatBoost's authors report their library ahead of LightGBM and XGBoost on all nine of their datasets, by about 2% in log-loss on Adult (0.270 against +2.4% and +2.2%), though by their paired t-test the…
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- ../practice/boosting-comparison/compare_boosters.py
+- https://arxiv.org/abs/1706.09516
+- https://arxiv.org/abs/2301.09627
+- https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree
+- https://scikit-learn.org/stable/modules/ensemble.html
+- https://xgboost.readthedocs.io/
+- https://lightgbm.readthedocs.io/
+- https://catboost.ai/docs/
+- https://arxiv.org/abs/1603.02754
+- https://arxiv.org/abs/2207.08815
+- James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 8
+- Bruce and Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017), ch. 6
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 17
+- Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 10
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/01-classical-ml/notes/07-boosting-in-practice.md
 ---
 

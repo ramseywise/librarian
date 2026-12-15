@@ -1,10 +1,19 @@
 ---
-imported_hash: 48969214cbbdda7b
+imported_hash: 9efdf7c91080affe
 title: 'Survival and event history: when will a customer leave?'
 summary: Fernhill now sells a monthly subscription box, and new subscribers sometimes get a welcome call.
 order: 8
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), chapter 9, survival analysis and the EM algorithm
+- James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), https://www.statlearning.com/ (chapter 11, survival analysis and censored data)
+- 'https://miguelhernan.org/whatifbook (Hernán and Robins, Causal Inference: What If, chapter 17)'
+- https://lifelines.readthedocs.io/en/latest/jupyter_notebooks/Proportional%20hazard%20assumption.html (lifelines documentation, Testing the proportional hazard assumption and Time varying survival regression)
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/07-survival-and-event-history.md
 ---
 

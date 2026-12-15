@@ -1,5 +1,5 @@
 ---
-imported_hash: 5136295e50c31990
+imported_hash: c059fe22e8314034
 title: Run-length encoding
 summary: 'Implement run-length encoding (RLE): compress a string by replacing each run of identical consecutive characters with the character followed by its count (e.g.'
 order: 91
@@ -11,6 +11,7 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - math-strings
+url: https://github.com/alexeygrigorev/ai-engineering-gym
 source: learn-ai-engineering/programming/drills/coding/algorithms/rle-encoding.md
 ---
 

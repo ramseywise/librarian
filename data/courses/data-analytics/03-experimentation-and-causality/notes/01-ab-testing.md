@@ -1,10 +1,23 @@
 ---
-imported_hash: 7a189e905da07588
+imported_hash: 94990555cca2414b
 title: 1 — A/B Testing
 summary: Larkspur's designers have rebuilt the checkout, and everyone who has seen it thinks it is better.
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- McElreath, Statistical Rethinking (CRC Press, 2015) (ch. 15, Horoscopes)
+- ../practice/AB-Bayes/AB_Testing_with_Python.ipynb
+- ../../02-probability-and-statistics/practice/5_Statistical_Analysis.ipynb
+- https://www.kaggle.com/datasets/zhangluyuan/ab-testing (ab_data.csv, not included)
+- https://www.statsmodels.org/stable/stats.html#power-and-sample-size-calculations
+- https://doi.org/10.1007/s10618-008-0114-1 (Kohavi et al., DMKD, 2009)
+- Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 2, Statistical Power; ch. 3, Pseudoreplication; ch. 6, Double-Dipping in the Data)
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 3)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/03-experimentation-and-causality/notes/01-ab-testing.md
 ---
 

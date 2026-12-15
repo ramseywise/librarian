@@ -1,5 +1,5 @@
 ---
-imported_hash: ba7e1580fc594133
+imported_hash: cd682f55a6faf7ca
 title: LC 652 — Find Duplicate Subtrees
 summary: Given the root of a binary tree, return one representative root node for each group of duplicate subtrees.
 order: 85
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - trees
+url: https://leetcode.com/problems/find-duplicate-subtrees/
 source: learn-ai-engineering/programming/drills/coding/algorithms/652-find-duplicate-subtrees.md
 ---
 

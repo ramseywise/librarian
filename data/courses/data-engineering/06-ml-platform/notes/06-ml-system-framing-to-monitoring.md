@@ -1,10 +1,17 @@
 ---
-imported_hash: 33ac03b8fe43d078
+imported_hash: e9d0fdda9237a61e
 title: An ML system from framing to monitoring
 summary: 'Tallybook''s finance lead sends one line: "Can we use AI to read supplier invoices, so nobody has to type them?" Nothing in that line says what must be right, what a mistake costs, who will know when one happens, or whether a model is needed…'
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+- https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+- Wilson, Machine Learning Engineering in Action (Manning, 2022), ch. 1-4
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/06-ml-platform/notes/06-ml-system-framing-to-monitoring.md
 ---
 

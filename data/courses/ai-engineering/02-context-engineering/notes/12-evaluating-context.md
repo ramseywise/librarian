@@ -1,10 +1,20 @@
 ---
-imported_hash: 27342aa68004aa24
+imported_hash: 8a4b7bcfe942c907
 title: 12 — Evaluating Context
 summary: An end-to-end score tells you that something failed, but not where.
 order: 14
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2407.01370
+- https://github.com/davidkimai/Context-Engineering (00_COURSE/09_evaluation_methodologies/00–03, 40_reference/eval_checklist.md — snapshot 2026-08-14)
+- https://arxiv.org/abs/2507.13334
+- https://research.trychroma.com/context-rot
+- https://docs.ragas.io/en/stable/concepts/metrics/
+- https://arxiv.org/abs/2402.10790
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/12-evaluating-context.md
 ---
 

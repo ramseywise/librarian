@@ -1,10 +1,35 @@
 ---
-imported_hash: 291d88e6aab58377
+imported_hash: d687bbfa5ec5b042
 title: 3b — Learning from experience
 summary: ContinualSkillBench tests the skill-file version directly (arXiv:2608.03874 (Guan et al., 2026-08, preprint)).
 order: 9
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- Guan et al. 2026, ContinualSkillBench — https://arxiv.org/abs/2608.03874
+- Kim et al. 2026, Memory Transfer Learning — https://arxiv.org/abs/2604.14004
+- Tang et al. 2026, From Memory to Skills (MSCE) — https://arxiv.org/abs/2607.16621
+- Wu et al. 2026, AutoMem — https://arxiv.org/abs/2607.01224
+- Yao et al. 2026, AtomMem — https://arxiv.org/abs/2606.19847
+- Ho et al. 2025, ArcMemo — https://arxiv.org/abs/2509.04439
+- Chang et al. 2026, MemCollab — https://arxiv.org/abs/2603.23234
+- 'Quek et al. 2026, MEMO: Memory as a Model — https://arxiv.org/abs/2605.15156'
+- Qiao et al. 2026, Memory Intelligence Agent — https://arxiv.org/abs/2604.04503
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 5, 11
+- Li et al. 2026, OCR-Memory — https://arxiv.org/abs/2604.26622
+- Philip et al. 2026, Routed Continual Learning — https://arxiv.org/abs/2610.38796
+- Lee et al. 2026, WikiTrace — https://arxiv.org/abs/2611.14320
+- Xiao et al. 2026, Zero-Mem — https://arxiv.org/abs/2607.29377
+- Yu et al. 2026, Recuris — https://arxiv.org/abs/2608.24876
+- Bousetouane 2026, AI Agents Need Memory Control — https://arxiv.org/abs/2601.11653
+- Srinivasan 2026, Stateless Decision Memory — https://arxiv.org/abs/2604.20158
+- Piskala 2026, MAPLE — https://arxiv.org/abs/2602.13258
+- 'Zhao et al. 2024, ExpeL: LLM Agents Are Experiential Learners — https://arxiv.org/abs/2308.10144'
+- Liu et al. 2023, Chain of Hindsight Aligns Language Models with Feedback — https://arxiv.org/abs/2302.02676
+- 'Paul et al. 2024, REFINER: Reasoning Feedback on Intermediate Representations — https://doi.org/10.18653/v1/2024.eacl-long.67'
+confidence: medium
+cleaned: 2026-11-06
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/03b-learning-from-experience.md
 ---
 
@@ -40,6 +65,8 @@ ExpeL is the cleanest early version of this split ([arXiv:2308.10144](https://ar
 
 *Image Source: Zhao et al., [ExpeL: LLM Agents Are Experiential Learners](https://arxiv.org/abs/2308.10144) (2024), Fig. 1*
 
+WikiTrace keeps the insight layer but links each insight back to the raw trajectory it came from, so the agent can descend into the source run when an insight looks thin, contradicts another, or just failed ([arXiv:2611.14320](https://arxiv.org/abs/2611.14320) (Lee et al., 2026-11, preprint)). On a prior 355-failure audit of five memory methods (ExpeL, ReasoningBank, AWM, Insights Only, WikiTrace, each tested only on tasks the agent had solved in every no-memory trial but failed with memory), 52% of the failures traced to a memory item the agent had followed, most often (in 20% of all 355 failures — the single largest cause, not a majority of the followed-item share) because the item was simply wrong; being able to check a questionable insight against its source run, rather than trust it blind, is what the link buys. Across 8 suites (ALFWorld, ScienceWorld, PlanCraft, AppWorld, tau3-Bench Retail) with deepseek-v4-flash, WikiTrace averaged 90.2 against 79.5 for no memory and 87.0 for the same insights with no source link, and its **regression rate — tasks the agent used to solve that it now gets wrong — fell to 4.5%, against 6.5% for insights alone and 9.7% for a rerun baseline**, at 1.17x the cost of the insights-only system. Descents got more frequent as tasks got harder (22% of runs on easy tasks, 44% on hard). Descents made after a problem — a blocked attempt or a doubt about an insight, 36% of all descents — beat insights-only by 10.4 points, against 3.7 points for descents made with nothing gone wrong; separately, in the 43% of descending runs where opening the source run actually changed the agent's plan, WikiTrace beat insights-only by 8.3 points, against 4.4 when the opened run only confirmed the plan or went unused — the link pays off most exactly where a bare insight would otherwise be trusted past its evidence. The insights themselves are still built from binary success/failure, so a wrong diagnosis can still be written down; the link only lets the agent check it, not fix it in the store.
+
 
 ---
 
@@ -48,6 +75,8 @@ ExpeL is the cleanest early version of this split ([arXiv:2308.10144](https://ar
 Two more results set the limits of distilled experience. ArcMemo stores abstract, reusable concepts from solved puzzles rather than whole solutions ([arXiv:2509.04439](https://arxiv.org/abs/2509.04439) (Ho et al., 2025-09, preprint)). On a 100-puzzle subset of ARC-AGI-1 with o4-mini, a frozen concept memory seeded from 160 human-written solutions raised the official score from 55.17 to 59.33. It was the only memory design the authors tried that beat no memory at every compute setting. **The gain shrank as compute grew.** With two retries, no memory scored 69.00 against 70.83, and a rewritten-cheatsheet baseline beat both (71.33). The authors' explanation is that with more attempts "the model can rediscover ideas through exploration". Matching was by attempts, not tokens, the runs used memory-augmented outputs that were longer, and the baseline's standard deviation (3.18) is close to the gap. Memory, like a team in [4b](04b-when-more-agents-pay.md), has to beat spending the same tokens on more tries.
 
 MemCollab tests whose memories to use ([arXiv:2603.23234](https://arxiv.org/abs/2603.23234) (Chang et al., 2026-03, preprint)). Memory distilled from a Qwen2.5-32B agent's trajectories *hurt* a Qwen2.5-7B agent: HumanEval fell from 42.7 to 34.1 against no memory. That matches Kim et al.'s finding above that an agent's own memories help it more. Their fix pairs a right and a wrong trajectory from *different* models on the same task, and stores only the contrast as a rule ("when …, enforce …; avoid …"), tagged with the models involved. For the 7B agent, that raised the four-benchmark average to 71.6, against 59.8 with its own memories and 57.1 with none. Contrasting two samples from the same model reached 67.5. Building the memory needs several models run on 1,000 training items and a correctness check, and the tests use held-out items from the same math and code benchmarks. Most tables are single runs, and the 7B HumanEval baseline has a standard deviation of 5.3 points across seeds. For the restock agent, a lesson borrowed from a stronger model is a guess until it has been checked against your own model's mistakes.
+
+Both of the results above distill *within* one history. Routed Continual Learning asks whether an agent should even be keeping one history: it has a router partition an interleaved task stream into clusters by task, and gives each cluster its own memory system drawn from a library of five (ICL, ReasoningBank, hierarchical regression, hierarchical discrete-event state, persistent-entity state), instead of one global in-context log ([arXiv:2610.38796](https://arxiv.org/abs/2610.38796) (Philip et al., 2026-10, preprint)). Across four models and five rollouts on CL-Bench and tau3-Bench, routed memory **raised normalized reward by 15–30% of the maximum attainable normalized reward over a single global in-context history, at 65–72% lower cost**, since each cluster's memory system stays small and matched to that task instead of one history growing to cover everything. An unlabelled router (no ground-truth task id) still agreed with the privileged, source-task-aware memory-system choice 86% of the time and the cluster partition 91% of the time; its disagreements were over-fragmenting a cluster or merging two that should have stayed separate. For the restock agent, that argues for routing by task kind before choosing how to store the memory, not after.
 
 ---
 
@@ -217,6 +246,7 @@ The lead-time lesson is not injected after one sighting, and becomes active once
 ## Pitfalls
 
 - **No baseline without the store.** Several memory systems scored below no memory (MIA, MSCE baselines). Always run the agent without the store and with the history in context.
+- **Trusting an insight you can't check.** Over half of memory-induced failures traced to a memory item the agent followed, most often a wrong one (20% of all such failures — the single largest cause) (WikiTrace). Link insights back to their source trajectory so the agent can verify one before acting on it.
 - **Skills for open-ended work.** Skill files helped on exact-match and programmatic tasks and lost on rubric-graded ones (ContinualSkillBench).
 - **Replaying raw commands in a new environment.** Trajectories carried across benchmarks hurt where commands no longer applied. Transfer insights, not trajectories (Memory Transfer Learning).
 - **Borrowing a stronger model's memory.** A 32B agent's memories made a 7B agent worse than no memory (MemCollab).

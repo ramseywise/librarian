@@ -1,10 +1,21 @@
 ---
-imported_hash: c8f8b505621cfa5d
+imported_hash: 6e94979eebec53a3
 title: 2 — The Anatomy of Effective Context
 summary: An agent can have the right facts and still fail because they sit in the wrong place.
 order: 3
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.promptingguide.ai/guides/context-engineering-guide
+- https://developers.openai.com/api/docs/guides/compaction
+- https://github.com/davidkimai/Context-Engineering (00_foundations/01–03, 00_COURSE/01_context_retrieval_generation/01–03) — snapshot 2026-08-14)
+- Bojie Li, AI Agents in Depth (2026), ch. 2 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2608.12610
+- https://arxiv.org/abs/2609.02702
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/02-context-anatomy.md
 ---
 

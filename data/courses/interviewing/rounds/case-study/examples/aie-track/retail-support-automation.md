@@ -1,10 +1,13 @@
 ---
-imported_hash: 888438f8f642aea5
+imported_hash: d8737a2b608bdc02
 title: 'Worked Example: Retail Support Automation (Live Case)'
 summary: ''
 order: 12
 kind: reading
 section: Case study / Examples / Aie track
+units:
+- generative-ai/07-agentic-applications/notes/07-scoping-an-ai-product.md
+- generative-ai/08-eval/notes/13-case-study-support-agent.md
 source: learn-ai-engineering/practice/interviewing/rounds/case-study/examples/aie-track/retail-support-automation.md
 ---
 

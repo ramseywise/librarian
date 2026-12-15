@@ -1,10 +1,19 @@
 ---
-imported_hash: 314fe2911d9503a4
+imported_hash: 7d9e9b3208b946c9
 title: 2 — Metrics and KPI Design
 summary: Microsoft once moved a page module higher up, and its click-through rate per user fell by 40%.
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://doi.org/10.1145/3097983.3098024 (Dmitriev et al., A Dirty Dozen, KDD 2017)
+- https://doi.org/10.1007/s10618-008-0114-1 (Kohavi et al., DMKD, 2009)
+- https://doi.org/10.1145/3219819.3219919 (Deng, Knoblich and Lu, Applying the Delta Method in Metric Analytics, KDD 2018; not held)
+- https://doi.org/10.1145/2783258.2788583 (Hohnhold, O'Brien and Tang, Focusing on the Long-term, KDD 2015; not held)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/03-experimentation-and-causality/notes/02-metrics-and-kpi-design.md
 ---
 

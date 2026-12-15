@@ -1,8 +1,8 @@
 ---
 name: chapter
-description: "Fold one book chapter (a PDF under some home's sources/<book-slug>/chNN-*.pdf) into the notes it belongs to: prose, code and figures merged into existing sections, a Books row in references.md that maps chapters to notes, and the ledger row marked integrated. Never writes a chapter-summary note. Usage: /chapter ai-systems-performance-engineering ch05, /chapter huyen-ai-engineering, or /chapter with no argument to take the next queued chapter. Run from the librarian repo; its pipeline commands run in `../learn-ai-engineering`."
+description: "Fold one book chapter (a PDF under some home's sources/<book-slug>/chNN-*.pdf) into the notes it belongs to: prose, code and figures merged into existing sections, a Books row in references.md that maps chapters to notes, and the ledger row marked integrated. Never writes a chapter-summary note. Usage: /chapter ai-systems-performance-engineering ch05, /chapter huyen-ai-engineering, or /chapter with no argument to take the next queued chapter. Run from the librarian repo."
 ---
-<!-- Generated from .claude/skills/_shared/chapter.md in the librarian repo (uv run python -m librarian.tools.skillsync sync). Edit the template, not this file. -->
+<!-- Generated from .claude/skills/_shared/chapter.md (uv run python -m librarian.tools.skillsync sync). Edit the template, not this file. -->
 
 You are folding a book chapter into the course notes. The notes are the product. A
 chapter earns its place by sharpening, extending or evidencing what the notes already
@@ -14,23 +14,17 @@ style for notes, figures and references.
 
 ## Where commands run
 
-This skill spans two checkouts. The reading pipeline exists only in the sibling `learn-ai-engineering` repo
-(`../learn-ai-engineering`, the same checkout as `COURSE_SOURCES_DIR`): `scripts/papers/` (`potw.py`, the ledger,
-`extract.py`, `figures.py`, `citegraph.py`), the PDFs under `<home>/sources/` and the extractions. The notes are
-authored there too and mirrored here. Paths below are written as the ledger gives them, relative to the sibling.
+Run everything from the librarian repo root. `scripts/papers/` holds the reading pipeline (`potw.py`, the ledger,
+`extract.py`, `figures.py`, `citegraph.py`) and the extractions. The notes, `references.md` and `README.md` are
+edited in place under `data/courses/`; there is no other copy to import from.
 
-- **In the sibling** (`cd ../learn-ai-engineering` first): every `scripts/papers/` command, every `make papers*`,
-  `ledger-check` and `extract-*` target, and every `sources/` path.
-- **Edit the sibling's note**, `references.md` and `README.md` (a ledger `note` path such as
-  `ai-engineering/02-context-engineering/notes/05-x.md` is relative to the sibling), then mirror them here with
-  `uv run librarian courses import --subject <course>`. The mirror lands at `data/courses/<same path>` (modules are
-  lower-cased); a file edited in `data/courses/` is never overwritten and stops following the sibling, so do not
-  edit the mirror. `make chapter-check`, `make link-check` and `/curriculum` run here, after the import.
-- **`mark integrated`** runs in the sibling and finds the citation in the sibling's note and `references.md`.
-- **The `source-reader` agent** in this repo is read-only and writes no extraction. The reader that writes
-  `scripts/papers/extractions/<key>.json` is the sibling's (it has the Write tool). Where a step below says the reader
-  writes or checks an extraction, run that step in a session started in the sibling, or note in the report that the
-  extraction is missing and the key needs `/extract <key>` there.
+- **Paths.** A ledger `note` path (`ai-engineering/02-context-engineering/notes/05-x.md`) is relative to
+  `data/courses/`. A `local_pdf` path (`<home>/sources/<file>.pdf`) is relative to the PDF library,
+  `PAPERS_PDF_DIR` (default `COURSE_SOURCES_DIR`), which keeps the `<home>/sources/` layout; `potw.py where` and
+  `extract.py next` print the full path. A "home's `sources/`" below means that folder in the PDF library.
+- **Figures** derived from a PDF have no licence to share: they go to the private tree,
+  `data/courses/private/<home>/assets/sources/images/`, never to a tracked path.
+- **The `source-reader` agent** reads the PDF and writes `scripts/papers/extractions/<key>.json` itself.
 
 ---
 
@@ -112,13 +106,12 @@ adds nothing. Note that in its references row, run
   ```bash
   uv run -q --with pymupdf python scripts/papers/figures.py list <pdf>
   uv run -q --with pymupdf python scripts/papers/figures.py extract <pdf> --page P --xref X \
-      --out <home>/sources/images/<book-slug>-fig<N-M>.png
+      --out data/courses/private/<home>/assets/sources/images/<book-slug>-fig<N-M>.png
   uv run -q --with pymupdf python scripts/papers/figures.py page <pdf> --page P --out /tmp/p.png  # then Read it
   uv run -q --with pymupdf python scripts/papers/figures.py crop <pdf> --page P --clip x0,y0,x1,y1 \
-      --out <home>/sources/images/<book-slug>-fig<N-M>.png
+      --out data/courses/private/<home>/assets/sources/images/<book-slug>-fig<N-M>.png
   ```
-  Then copy each PNG you keep to `data/courses/<home>/assets/sources/images/` in this repo's private mirror
-  (`data/courses/private/...`, no licence to share) and embed it as `../assets/sources/images/<file>`.
+  The PNGs go to the private tree (no licence to share); embed each as `../assets/sources/images/<file>`.
   Look at every saved PNG with Read before embedding it. Caption it:
   `*Image Source: <Author>, *<Book>* (<Publisher>, <year>), Fig. N-M*`
 - **Inline citations.** Cite as `(*<Short title>*, ch. N)`. Do not link the PDF from a note.
@@ -142,7 +135,7 @@ from `.claude/skills/pillar/references/pillar-layout.md`.
 ```bash
 python3 scripts/papers/extract.py check <key>
 python3 scripts/papers/potw.py mark integrated <key>
-make link-check   # run here: checks data/courses/ (the sibling's own script checks only the sibling)
+make link-check   # checks data/courses/
 ```
 
 `mark integrated` refuses a key with no citation in the home's notes or `references.md`, and sets the row's `note` to
@@ -158,4 +151,4 @@ user reviews the diff.
 
 ## Chapter standard and subject homes
 
-A note you touch must still meet the chapter section of `.claude/skills/pillar/references/pillar-layout.md`. Run `make chapter-check PILLAR=<pillar>` after editing (here it checks the `data/courses/` mirror; edit in the sibling and import first). In the four subject areas, notes live in `<subject>/<NN-pillar>/notes/` and PDFs stay in `<subject>/sources/`. Add the row to the `references.md` of the pillar whose note it maps to.
+A note you touch must still meet the chapter section of `.claude/skills/pillar/references/pillar-layout.md`. Run `make chapter-check PILLAR=<pillar>` after editing. In the four subject areas, notes live in `<subject>/<NN-pillar>/notes/` and PDFs stay in `<subject>/sources/`. Add the row to the `references.md` of the pillar whose note it maps to.

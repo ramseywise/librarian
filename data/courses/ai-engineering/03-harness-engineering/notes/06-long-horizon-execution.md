@@ -1,10 +1,32 @@
 ---
-imported_hash: e7a9959beb6e3824
+imported_hash: eff7ff493abd1b29
 title: 6 — Long-Horizon Execution
 summary: Models don't run out of ability on long tasks so much as they run out of window, and a session boundary erases the reasoning behind the work.
 order: 9
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.anthropic.com/engineering/harness-design-long-running-apps
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://addyosmani.com/blog/agent-harness-engineering/
+- https://www.langchain.com/blog/the-anatomy-of-an-agent-harness
+- https://docs.langchain.com/oss/python/deepagents/overview
+- https://www.promptingguide.ai/agents/deep-agents
+- https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- https://openai.com/index/harness-engineering/
+- https://github.com/walkinglabs/learn-harness-engineering
+- Faldor, Singh, Raileanu, A team of Gemini 4 Argon agents beats Minecraft (2026), arXiv 2610.22319 — https://arxiv.org/abs/2610.22319
+- https://arxiv.org/abs/2608.23552
+- https://arxiv.org/abs/2604.13018
+- https://arxiv.org/abs/2606.02373
+- https://arxiv.org/abs/2609.01481
+- https://arxiv.org/abs/2512.10398
+- https://arxiv.org/abs/2511.09030
+- https://arxiv.org/abs/2610.13075
+- https://arxiv.org/abs/2212.06817
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/06-long-horizon-execution.md
 ---
 

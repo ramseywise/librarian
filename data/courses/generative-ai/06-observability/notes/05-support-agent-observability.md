@@ -1,10 +1,18 @@
 ---
-imported_hash: 36cd84925f3effa9
+imported_hash: 8c98c19489322bcd
 title: 5 — Support Agent Observability
 summary: Every query in the last four chapters worked because the turn had recorded its route, release, prompt version and tokens.
 order: 6
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- ./01-tracing-with-langfuse.md
+- https://arxiv.org/abs/2411.05285
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- ../practice/support_agent/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/06-observability/notes/05-support-agent-observability.md
 ---
 

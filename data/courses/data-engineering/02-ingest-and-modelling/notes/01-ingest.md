@@ -1,10 +1,25 @@
 ---
-imported_hash: 74c032a8a6332d5f
+imported_hash: 54e4354134a26ae3
 title: 1 — Ingest
 summary: Every number your company reports begins with someone copying rows out of a system that was not built to be copied from.
 order: 2
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/01-docker-terraform
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/06-streaming
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2024/workshops/dlt.md
+- https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2024/workshops/rising-wave.md
+- https://dlthub.com/docs/intro
+- https://kafka.apache.org/documentation/
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 2, 3
+- https://github.com/PacktPublishing/LLM-Engineers-Handbook
+- https://debezium.io/documentation/reference/stable/features.html
+- Kimball and Ross, The Data Warehouse Toolkit, 2nd ed. (Wiley, 2002), ch. 16, 17
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/02-ingest-and-modelling/notes/01-ingest.md
 ---
 

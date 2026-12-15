@@ -1,10 +1,33 @@
 ---
-imported_hash: 454d6dae5ab2a5ba
+imported_hash: 7c1e9b1ecadc969d
 title: 8b — Releasing and Measuring Self-Edits
 summary: The gate may itself need to change as tasks change.
 order: 10
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://github.com/karpathy/autoresearch
+- https://arxiv.org/abs/2608.19072 (Strategy Lock-In, agents running post-training rarely switch method)
+- https://arxiv.org/abs/2603.23420
+- https://www.anthropic.com/institute/recursive-self-improvement
+- Bojie Li, AI Agents in Depth (2026), ch. 9 — https://github.com/bojieli/ai-agent-book
+- https://arxiv.org/abs/2305.16291
+- https://arxiv.org/abs/2607.13104
+- https://arxiv.org/abs/2607.12227
+- https://arxiv.org/abs/2610.23839
+- https://arxiv.org/abs/2610.25858
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 11
+- https://arxiv.org/abs/2601.03315
+- https://arxiv.org/abs/2604.25850
+- https://arxiv.org/abs/2605.30621
+- https://arxiv.org/abs/2606.09498
+- https://arxiv.org/abs/2608.19013
+- https://arxiv.org/abs/2608.18066
+- https://arxiv.org/abs/2605.13821
+- https://arxiv.org/abs/2608.24735
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/08b-releasing-self-edits.md
 ---
 

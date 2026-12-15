@@ -1,10 +1,20 @@
 ---
-imported_hash: 63c0f453fbbdb6e6
+imported_hash: 8863e3a5fbc7ca71
 title: 3 — Loops and Loop Patterns
 summary: 'for word in ["a", "b"]: # a definite loop: runs once per item print(word)'
 order: 4
 kind: reading
 section: Foundations / Notes
+wiki:
+- python-loops
+- python-while
+- python-for
+- python-loop-patterns
+- python-break-continue
+origin: curated
+sources:
+- Charles Severance, Python for Everybody, ch. 5 — https://www.py4e.com/book (CC BY-NC-SA 3.0; paraphrased)
+cleaned: 2026-10-29
 source: learn-ai-engineering/programming/python/01-foundations/notes/03-loops.md
 ---
 

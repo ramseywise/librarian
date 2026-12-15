@@ -1,8 +1,8 @@
 ---
 title: Toolformer Self-Supervised Tool Use
-tags: [llm, concept]
+tags: [llm, agent-training, concept]
 summary: Fine-tuning recipe in which a model samples API calls into plain text, executes them and keeps only those that lower the loss on following tokens; GPT-J 6.7B so trained is reported to beat GPT-3 175B on several zero-shot tasks (self-reported).
-updated: 2026-11-10
+updated: 2026-11-19
 sources:
   - data/raw/papers/2026-11-07-schick-2023-toolformer.md
 ---
@@ -36,3 +36,5 @@ Zero-shot, greedy decoding with the call started when it is in the top k=10 toke
 - [[Rejection Sampling Fine-Tuning]] — related (keep-what-helps filtering of self-generated data)
 - [[LLM Reasoning Surveys and the Can-LLMs-Reason Debate]] — related
 - [[ViperGPT Visual Inference via Python Execution]] — related (tool composition for vision)
+- [[TALM Tool-Augmented Language Models]] — alternative-to
+- [[WebGPT Browser-Assisted Question Answering]] — alternative-to

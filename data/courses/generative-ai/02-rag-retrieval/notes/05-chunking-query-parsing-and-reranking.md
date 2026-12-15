@@ -1,10 +1,35 @@
 ---
-imported_hash: e68c791c1386edeb
+imported_hash: c647ecdb6ab32e83
 title: 5 — Chunking, query parsing and reranking
 summary: A Tallybook customer asks how long a refund takes.
 order: 9
 kind: reading
 section: Notes
+wiki:
+- rag-knowledge-preparation
+origin: synthesis
+sources:
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 10
+- https://arxiv.org/abs/2407.02485
+- https://arxiv.org/abs/2411.02959
+- Weaviate, Advanced RAG Techniques (vendor ebook, 2025; date from PDF metadata)
+- https://arxiv.org/abs/2306.17563
+- https://arxiv.org/abs/2212.10496
+- https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/
+- https://github.com/MohammadWasiq0786/Deeplearning.ai-RAG (Module 3 part 2, ungraded lab "Chunking" + Assignment 3 "Building RAG systems with a Vector Database")
+- https://github.com/FullStackRetrieval-com/RetrievalTutorials (Kamradt, "5 Levels of Text Splitting", cited by the course)
+- https://arxiv.org/abs/2402.05131
+- https://arxiv.org/abs/2407.01219
+- https://arxiv.org/abs/2410.13070
+- https://aclanthology.org/2024.naacl-industry.23/
+- Huyen, *AI Engineering* (O'Reilly, 2025), ch. 6
+- Oshin & Campos, *Learning LangChain* (O'Reilly, 2025), ch. 2, ch. 3
+- Phoenix & Taylor, *Prompt Engineering for Generative AI* (O'Reilly, 2024), ch. 5
+- Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
+- Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4, ch. 9
+- https://arxiv.org/abs/2310.04408
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/05-chunking-query-parsing-and-reranking.md
 ---
 

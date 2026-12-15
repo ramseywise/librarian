@@ -1,10 +1,19 @@
 ---
-imported_hash: 48d427c6860c19cf
+imported_hash: a6c56bb547c9ac4a
 title: 12 — Build a tiny GPT
 summary: You have read about tokens, attention and sampling, and you could probably pass a quiz on them.
 order: 17
 kind: reading
 section: Notes
+origin: curated
+sources:
+- https://karpathy.ai/zero-to-hero.html
+- https://github.com/karpathy/nanoGPT
+- https://github.com/rasbt/LLMs-from-scratch
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 2–5, appendix A
+- https://arxiv.org/abs/2005.08025
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/12-build-a-tiny-gpt.md
 ---
 

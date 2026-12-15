@@ -1,10 +1,28 @@
 ---
-imported_hash: 3d27d44ed0a3b189
+imported_hash: 341cc5147e7be458
 title: 8b — Serving Encoders and Vision Models
 summary: The numbers come from practice/serving_encoders_vlm_lab.py, on an M4 Pro with 24 GB using its GPU, in one process with no server.
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- ../practice/serving_encoders_vlm_lab.py (generated text and invoices, M4 Pro, 24 GB)
+- https://arxiv.org/abs/2311.03285
+- https://arxiv.org/abs/2010.05680
+- https://raw.githubusercontent.com/huggingface/text-embeddings-inference/main/README.md
+- https://docs.vllm.ai/en/latest/models/pooling_models/
+- https://sbert.net/docs/sentence_transformer/usage/efficiency.html
+- https://sbert.net/docs/cross_encoder/usage/efficiency.html
+- https://www.runpod.io/blog/gpu-embedding-workloads-benchmark
+- https://vllm.ai/blog/v1-alpha-release
+- https://docs.vllm.ai/en/latest/design/mm_processing/
+- https://docs.vllm.ai/en/latest/configuration/optimization/
+- https://docs.vllm.ai/en/latest/features/multimodal_inputs/
+- https://docs.vllm.ai/en/latest/features/lora/
+- https://vllm.ai/blog/vllm-epd
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/08b-serving-encoders-and-vision-models.md
 ---
 

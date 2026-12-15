@@ -1,10 +1,18 @@
 ---
-imported_hash: 2428f54a2e27d200
+imported_hash: 858a324be1cb5181
 title: 7 — LCEL Composition in Practice
 summary: Inside the research agent's model node there is usually more than one model call.
 order: 8
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 4
+- Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 1
+- https://python.langchain.com/docs/concepts/lcel/
+- https://python.langchain.com/docs/concepts/structured_outputs/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/07-lcel-composition-in-practice.md
 ---
 

@@ -1,10 +1,24 @@
 ---
-imported_hash: 001343aef52d3e5b
+imported_hash: acedc7076ca66e54
 title: 1 — What a Loop Is
 summary: 'Most agent work still stalls on a person: someone reads the output, decides what is next and types the next prompt.'
 order: 2
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://addyosmani.com/blog/loop-engineering/
+- https://medium.com/@adnanmasood/loop-engineering-a-guide-for-engineers-and-practitioners-893bb65ea943
+- https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering
+- https://www.langchain.com/blog/the-art-of-loop-engineering
+- https://claude.com/blog/building-agents-with-the-claude-agent-sdk
+- https://www.anthropic.com/engineering/building-effective-agents
+- https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook
+- https://notes.kodekloud.com/docs/Loop-Engineering/What-Is-a-Loop/What-is-Loop-Engineering/page.md
+- https://notes.kodekloud.com/docs/Loop-Engineering/Tie-It-All-Together/Designing-Your-Own-Loop/page.md
+- https://github.com/walkinglabs/learn-harness-engineering (lecture 13)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/01-what-a-loop-is.md
 ---
 

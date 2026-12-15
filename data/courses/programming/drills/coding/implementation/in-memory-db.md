@@ -1,5 +1,5 @@
 ---
-imported_hash: 1ab4f42a6722d983
+imported_hash: d23a56d2d70f2b68
 title: In-memory database
 summary: Design an in-memory SQL-like database (cf.
 order: 234
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - implementation
+url: https://leetcode.com/discuss/interview-question/949850/in-memory-sql-like-database-ood-machine-coding/
 source: learn-ai-engineering/programming/drills/coding/implementation/in-memory-db.md
 ---
 

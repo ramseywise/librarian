@@ -1,10 +1,12 @@
 ---
-imported_hash: dabddc2f81a400b7
+imported_hash: 8d8def7ae10cdb45
 title: '13 · Case Study: Evaluating a Multi-Agent Support System'
 summary: The notes teach the method. This note shows where the method bends when it meets a real backlog, a small calibration sample and a grader that was being fed the wrong input.
 order: 18
 kind: reading
 section: Notes
+origin: synthesis
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/13-case-study-support-agent.md
 ---
 

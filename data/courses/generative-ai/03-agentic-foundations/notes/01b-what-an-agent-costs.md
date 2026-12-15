@@ -1,10 +1,21 @@
 ---
-imported_hash: d631d67dfdab1904
+imported_hash: e0dbb3ea60f79f22
 title: 1b — What an agent costs
 summary: The evidence is thin. There is one systematic study of components on one benchmark, plus a survey that names the levers but measures nothing.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- 'Wang et al. 2025, Efficient Agents: Building Effective Agents While Reducing Cost — https://arxiv.org/abs/2508.02694'
+- 'Yang et al. 2026, Toward Efficient Agents: A Survey of Memory, Tool Use, and Planning — https://arxiv.org/abs/2601.14192'
+- Xing et al. 2026, Critique of Agent Model — https://arxiv.org/abs/2606.23991
+- Zhao & Zhao 2026, Runtime-Independent Persistent Agents — https://arxiv.org/abs/2609.00546
+- Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 2, 11
+- Li et al. 2026, AgentBaton — https://arxiv.org/abs/2610.35959
+- Park et al. 2026, Agency — https://arxiv.org/abs/2611.12122
+confidence: medium
+cleaned: 2026-11-06
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/01b-what-an-agent-costs.md
 ---
 
@@ -124,6 +135,11 @@ The survey sorts the levers by where they cut cost. The table keeps the ones wit
 | Cheaper backbone per role | Price per token | Success rate, so check cost-of-pass, not price | [01](01-agent-fundamentals.md#choosing-a-model) |
 | Cache skills and plans | Repeat work | Building and maintaining them; pays only with reuse | [03b](03b-learning-from-experience.md) |
 | Fewer agents, sparser messages | Coordination tokens | Diversity, where it helped | [04b](04b-when-more-agents-pay.md) |
+| Hand off mid-task to a cheaper model | Price per token on the remaining steps | A trained detector to run, and not every pairing is worth it | this note, below |
+
+One more lever the survey doesn't cover: handing a task off from a capable model to a cheaper one partway through, instead of picking one model for the whole run. AgentBaton trains a small detector (Qwen3.5-2B, fine-tuned) that reads the trajectory after every turn and signals when the remaining steps are easy enough to route to a cheaper model ([arXiv:2610.35959](https://arxiv.org/abs/2610.35959) (Li et al., 2026-10, preprint)). Across 11 model pairs on Terminal-Bench 2.1 and DeepSWE, the handoff **cut API cost by 65.9% on average**; going from Claude Opus 5 to GPT-5.6 Luna on DeepSWE raised accuracy from 67.3% to 76.1% while cutting cost 70.5%, because the cheaper model still finishes the easy tail. The detector itself adds a median 338 ms per check. The gain isn't universal: only 12 of 22 model-pair/benchmark settings held accuracy or lost under 5% relative, so the detector has to be checked per pairing, not assumed to transfer.
+
+Agency measures what drives the cost up in the first place, across two commercial harnesses (Claude Code, Codex) and a basic ReAct loop, on 100 coding tasks and 100 office-document tasks ([arXiv:2611.12122](https://arxiv.org/abs/2611.12122) (Park et al., 2026-11, preprint)). Harness choice alone roughly doubles cost (up to 2.6x) at near-equal accuracy; as context grows, cache reads come to dominate the bill (13-30% of cost early, 53-73% late); and tool calls multiply cost at a fixed context size by 1.6-26x, compounding close to quadratically as independent subtasks pile into one context. Tool output is mostly wasted: only 27% of it is read again later, 36% never is. Agency combines five fixes for this — compacting tool output, a learned context garbage collector, a subtask stack instead of one flat context, metadata-assisted file search instead of repeated directory listings, and batching tool calls — and **cuts mean cost to 0.77x at 0.97x mean accuracy** across all three harnesses and four backbones. The savings grow with run length (0.94x on runs of 4 tool calls or fewer, 0.72x on runs of 16 or more). The accuracy side doesn't hold evenly: one backbone (GPT-6 Luna) drops to 0.93x accuracy, misusing the new SQLite-backed search, which is a real cost against the paper's own claim of no accuracy loss.
 
 *Agentic Architectural Patterns* (ch. 2) adds two serving-side levers that the survey does not cover. First, split the work by role: a larger model orchestrates and delegates sub-tasks to smaller specialised models or plain tools, so the flagship price is paid only where the reasoning needs it. Its two worked examples are a research assistant that reads dozens of papers (large model, large context, higher cost accepted) and a smart-home controller that only maps a short voice command to an API call (a small distilled model, minimal cost per task). Second, cut round trips: if one tool's output can feed the next tool directly, skip the intermediate reasoning step, or let the model plan several tool calls in a single pass instead of deciding, calling and waiting one call at a time. The chapter also notes that a fast model does not help if the tools are slow. These are the authors' design guidance. The chapter gives no measured savings for either.
 

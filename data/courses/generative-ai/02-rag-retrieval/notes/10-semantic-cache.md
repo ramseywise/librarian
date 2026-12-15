@@ -1,10 +1,18 @@
 ---
-imported_hash: ef861cfe94063329
+imported_hash: a394a5519c65f9c3
 title: 10 — Semantic cache for support agents
 summary: 'Tallybook''s support bot answers "how do I get a refund on my annual plan?" dozens of times a day, in dozens of wordings, and each time it runs the whole pipeline: rewrite, retrieve, grade, generate.'
 order: 18
 kind: reading
 section: Notes
+wiki:
+- semantic-cache
+origin: curated
+sources:
+- https://aclanthology.org/2023.nlposs-1.24/
+- https://arxiv.org/abs/2512.21309
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/10-semantic-cache.md
 ---
 

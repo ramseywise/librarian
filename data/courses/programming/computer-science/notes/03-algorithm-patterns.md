@@ -1,10 +1,30 @@
 ---
-imported_hash: 48ffe1f839a0d734
+imported_hash: afd17691b1286684
 title: 3 — Algorithm patterns
 summary: Start by asking what's being thrown away.
 order: 4
 kind: reading
 section: Notes
+wiki:
+- two-pointers
+- sliding-window
+- binary-search
+- backtracking
+- dynamic-programming
+- greedy-intervals
+- graphs
+- monotonic-stack
+- memoization
+- topological-sort
+- dijkstra
+- union-find
+- quickselect
+origin: synthesis
+sources:
+- Jeff Erickson, Algorithms (2019), free online — https://jeffe.cs.illinois.edu/teaching/algorithms/
+- 'Python docs: bisect, functools.lru_cache, heapq — https://docs.python.org/3.14/library/bisect.html'
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/computer-science/notes/03-algorithm-patterns.md
 ---
 

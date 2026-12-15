@@ -1,10 +1,20 @@
 ---
-imported_hash: 9a5bfeb58c8c79b5
+imported_hash: ef6c762b2e47ecbf
 title: 6 — Cost and Latency Dashboards
 summary: On 14 October the support agent's bill more than tripled, and nothing broke.
 order: 7
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://platform.claude.com/docs/en/about-claude/pricing
+- https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- https://langfuse.com/docs/observability/features/token-and-cost-tracking
+- https://langfuse.com/docs/metrics/features/metrics-api
+- https://arxiv.org/abs/2411.05285
+- ../practice/support_agent/
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/06-observability/notes/06-cost-and-latency-dashboards.md
 ---
 

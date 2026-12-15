@@ -1,5 +1,5 @@
 ---
-imported_hash: 587317f6ba4009fc
+imported_hash: f46131704b145ad6
 title: LC 460 — LFU Cache
 summary: Design a Least Frequently Used (LFU) cache with a fixed capacity.
 order: 82
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - design
+url: https://leetcode.com/problems/lfu-cache/
 source: learn-ai-engineering/programming/drills/coding/algorithms/460-lfu-cache.md
 ---
 

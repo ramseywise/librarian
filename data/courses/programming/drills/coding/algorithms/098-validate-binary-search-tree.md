@@ -1,5 +1,5 @@
 ---
-imported_hash: 7a1eb50d960f47ff
+imported_hash: e742bf4f4d6d9aa2
 title: LC 98 — Validate Binary Search Tree
 summary: Given the root of a binary tree, return true if it is a valid binary search tree.
 order: 48
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - trees
+url: https://leetcode.com/problems/validate-binary-search-tree/
 source: learn-ai-engineering/programming/drills/coding/algorithms/098-validate-binary-search-tree.md
 ---
 

@@ -1,10 +1,20 @@
 ---
-imported_hash: d61cc94a09554800
+imported_hash: f3492a8f7b2e2097
 title: Imbalance, Errors and Drift
 summary: 'The data is Default of Credit Card Clients: 30,000 card customers in Taiwan in 2005, CC BY 4.0, with six months of repayment status, bills and payments, and one label: did they default next month.'
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
+origin: synthesis
+sources:
+- https://doi.org/10.24432/C55S3H
+- ../practice/credit-default-lab/credit_default_lab.py
+- https://arxiv.org/abs/1106.1813
+- https://doi.org/10.1093/jamia/ocac093
+- https://arxiv.org/abs/2201.08528
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-science/01-classical-ml/notes/10-imbalance-errors-and-drift.md
 ---
 

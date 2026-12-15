@@ -1,10 +1,30 @@
 ---
-imported_hash: 1833a5ac28cea76b
+imported_hash: bfcdd51f7c1e55eb
 title: 'nanoGPT: the transformer from scratch'
 summary: The last chapter's best model looks back eight characters through a fixed tree.
 order: 4
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- ../practice/nn-zero-to-hero/nanogpt/
+- https://www.youtube.com/watch?v=kCc8FmEb1nY
+- https://www.youtube.com/watch?v=l8pRSuU81PU
+- https://github.com/karpathy/build-nanogpt
+- https://arxiv.org/abs/1706.03762
+- https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+- https://arxiv.org/abs/2005.14165
+- https://arxiv.org/abs/2002.04745
+- https://arxiv.org/abs/1608.05859
+- https://arxiv.org/abs/2406.17557
+- https://arxiv.org/abs/1512.03385
+- https://arxiv.org/abs/1606.08415
+- https://arxiv.org/abs/1607.06450
+- https://arxiv.org/abs/1611.01462
+- https://arxiv.org/abs/1711.05101
+- https://arxiv.org/abs/1905.07830
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/09-llms-from-scratch/notes/03-nanogpt.md
 ---
 

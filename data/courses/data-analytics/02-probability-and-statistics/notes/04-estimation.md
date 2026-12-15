@@ -1,10 +1,28 @@
 ---
-imported_hash: a9fcb691612c07f6
+imported_hash: 4d13148bbb6d1e3c
 title: 4 — Estimation
 summary: Larkspur's finance lead asks for revenue per user from a sample of 4,000 users.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
+depth: core
+depth_sections:
+  Why this chapter: intro
+  Estimators, bias and variance: intro
+  The method of moments: deep
+  Percentile and BCa: deep
+  Estimating after you selected: deep
+origin: synthesis
+sources:
+- Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 2, Data and Sampling Distributions)
+- Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/ (Efron & Hastie, ch. 1-2, 4-5, 10-11, 20)
+- https://doi.org/10.1214/aos/1176344552 (Efron, Bootstrap Methods, Annals of Statistics, 1979; not held)
+- https://doi.org/10.1007/s10618-008-0114-1 (sample-size rule of thumb)
+- James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), https://www.statlearning.com/ (ch. 3, Linear Regression)
+- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 8, Estimation)
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/notes/04-estimation.md
 ---
 

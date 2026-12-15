@@ -1,10 +1,23 @@
 ---
-imported_hash: 34bb2f8fb7b2263b
+imported_hash: 3df2843277c87ec0
 title: 11 — Multi-Agent RL and RL in RAG
 summary: 'Two support agents learn side by side: one triages, the other resolves.'
 order: 19
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2108.00573 (MuSiQue, Trivedi et al., TACL 2022)
+- 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020)'
+- https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 5)
+- https://arxiv.org/abs/2112.09332
+- https://arxiv.org/abs/2503.09516
+- https://arxiv.org/abs/2503.23513
+- https://arxiv.org/abs/2505.04588
+- https://arxiv.org/abs/2601.07055 (Dr. Zero, data-free self-evolving search agents)
+- https://arxiv.org/abs/2505.07903 (SEM, learning when not to search)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/11-multi-agent-and-rag-rl.md
 ---
 

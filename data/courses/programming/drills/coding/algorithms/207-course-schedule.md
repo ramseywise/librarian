@@ -1,5 +1,5 @@
 ---
-imported_hash: 98987eae0f4c9d0f
+imported_hash: 6a9673dca9e81286
 title: LC 207 — Course Schedule
 summary: You must take numCourses courses labeled 0 to numCourses - 1.
 order: 68
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - graphs
+url: https://leetcode.com/problems/course-schedule/
 source: learn-ai-engineering/programming/drills/coding/algorithms/207-course-schedule.md
 ---
 

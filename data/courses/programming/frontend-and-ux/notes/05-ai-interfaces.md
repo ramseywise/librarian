@@ -1,10 +1,56 @@
 ---
-imported_hash: 624a8f99aed69192
+imported_hash: c59f2089ef5a5a6f
 title: 5 — AI interfaces
 summary: Everything from chapters 1 to 4 still applies.
 order: 6
 kind: reading
 section: Notes
+wiki:
+- server-sent-events
+- stream-failure-modes
+- stall-detection
+- streaming-accessibility
+- live-regions-for-streams
+- inline-citations
+- citation-verification
+- uncertainty-display
+- overreliance
+- cognitive-forcing
+- human-handoff
+- error-taxonomy
+- output-rendering-security
+- content-security-policy
+- human-ai-guidelines
+origin: synthesis
+sources:
+- 'WHATWG, HTML Living Standard: server-sent events — https://html.spec.whatwg.org/multipage/server-sent-events.html'
+- MDN, Using server-sent events — https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
+- MDN, Using readable streams — https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams
+- nginx, ngx_http_proxy_module (proxy_buffering) — https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+- MDN, AbortController — https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+- Anthropic, Streaming messages — https://platform.claude.com/docs/en/build-with-claude/streaming
+- Anthropic, Citations — https://platform.claude.com/docs/en/build-with-claude/citations
+- OpenAI, Streaming API responses — https://platform.openai.com/docs/guides/streaming-responses
+- Amershi et al., Guidelines for Human-AI Interaction, CHI 2019, doi:10.1145/3290605.3300233 — https://www.microsoft.com/en-us/research/uploads/prod/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf
+- Liu, Zhang, Liang, Evaluating Verifiability in Generative Search Engines, Findings of EMNLP 2023, arXiv:2304.09848 — https://arxiv.org/abs/2304.09848
+- 'Kim et al., "I''m Not Sure, But...": Examining the Impact of Large Language Models'' Uncertainty Expression on User Reliance and Trust, FAccT 2024, arXiv:2405.00623 — https://arxiv.org/abs/2405.00623'
+- Buçinca, Malaya, Gajos, To Trust or to Think, CSCW 2021, arXiv:2102.09692 — https://arxiv.org/abs/2102.09692
+- Bansal et al., Does the Whole Exceed its Parts?, CHI 2021, arXiv:2006.14779 — https://arxiv.org/abs/2006.14779
+- 'Google PAIR, People + AI Guidebook: Errors + Graceful Failure — https://pair.withgoogle.com/chapter/errors-failing/'
+- 'Google PAIR, People + AI Guidebook: Explainability + Trust — https://pair.withgoogle.com/chapter/explainability-trust/'
+- 'Google PAIR, People + AI Guidebook: Feedback + Control — https://pair.withgoogle.com/chapter/feedback-controls/'
+- 'Google PAIR, People + AI Guidebook: Mental Models — https://pair.withgoogle.com/chapter/mental-models/'
+- Megan Chan, Explainable AI in Chat Interfaces (Nielsen Norman Group) — https://www.nngroup.com/articles/explainable-ai/
+- 'Jakob Nielsen, Response Times: The 3 Important Limits (Nielsen Norman Group) — https://www.nngroup.com/articles/response-times-3-important-limits/'
+- OWASP, LLM05:2025 Improper Output Handling — https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
+- MDN, Content Security Policy — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+- MDN, the a element — https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a
+- MDN, ARIA live regions — https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions
+- MDN, aria-busy — https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy
+- 'W3C, Understanding WCAG 2.2: Pause, Stop, Hide — https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html'
+- 'W3C, Understanding WCAG 2.2: Status Messages — https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html'
+confidence: medium
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/frontend-and-ux/notes/05-ai-interfaces.md
 ---
 

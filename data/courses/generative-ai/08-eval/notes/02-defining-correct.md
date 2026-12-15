@@ -1,10 +1,25 @@
 ---
-imported_hash: 447f32a4df651066
+imported_hash: cd1fc74abb8422f2
 title: 2 — Defining "Correct"
 summary: A team builds a grader for "helpfulness", the score sits at 0.8 for months, and users keep complaining about wrong menu paths that the grader never looks at.
 order: 3
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2308.05374
+- https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- https://hamel.dev/blog/posts/field-guide/
+- https://arxiv.org/abs/2404.12272
+- https://arxiv.org/abs/2401.05561
+- https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 4
+- 13-case-study-support-agent.md
+- https://aclanthology.org/P19-1073/
+- https://arxiv.org/abs/2512.01948
+- https://arxiv.org/abs/2212.13138
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/02-defining-correct.md
 ---
 

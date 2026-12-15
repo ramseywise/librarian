@@ -1,10 +1,45 @@
 ---
-imported_hash: a919fd9a2fa9234f
+imported_hash: 3847453cd4a6631c
 title: 7 — Continued pretraining and supervised fine-tuning
 summary: The ticket assistant now has a base model, which continues text and answers nothing.
 order: 12
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://doi.org/10.1023/a:1007379606734
+- https://arxiv.org/abs/1703.03400
+- https://arxiv.org/abs/2501.09223
+- Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1, 5–7
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 1, 5–8
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
+- https://arxiv.org/abs/2303.03378
+- https://arxiv.org/abs/2308.12966
+- https://arxiv.org/abs/2004.10964
+- https://arxiv.org/abs/2311.00176
+- https://arxiv.org/abs/2401.02415
+- https://arxiv.org/abs/2109.01652
+- https://arxiv.org/abs/2110.08207
+- https://arxiv.org/abs/2210.11416
+- https://arxiv.org/abs/2305.11206
+- https://arxiv.org/abs/2405.05904
+- https://arxiv.org/abs/2308.10792
+- https://arxiv.org/abs/2510.15103
+- https://arxiv.org/abs/2302.03169
+- https://arxiv.org/abs/2403.07816
+- https://arxiv.org/abs/2203.13474
+- https://arxiv.org/abs/2308.12950
+- https://arxiv.org/abs/2206.14858
+- https://arxiv.org/abs/2310.10631
+- https://arxiv.org/abs/2409.12186
+- https://arxiv.org/abs/2104.08773
+- https://arxiv.org/abs/1901.11504
+- https://arxiv.org/abs/2005.00700
+- https://arxiv.org/abs/2104.08835
+- https://arxiv.org/abs/2106.10328
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/07-sft-and-instruction-tuning.md
 ---
 

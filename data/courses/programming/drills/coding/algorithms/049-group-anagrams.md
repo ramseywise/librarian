@@ -1,5 +1,5 @@
 ---
-imported_hash: 0d30581484604edd
+imported_hash: 4525ad425f0d73c3
 title: LC 49 — Group Anagrams
 summary: Given an array of strings strs, group together the strings that are anagrams of one another (same letters rearranged) and return the groups in any order.
 order: 28
@@ -11,6 +11,7 @@ difficulty: medium
 timebox_min: 25
 wiki:
 - arrays-hashing
+url: https://leetcode.com/problems/group-anagrams/
 source: learn-ai-engineering/programming/drills/coding/algorithms/049-group-anagrams.md
 ---
 

@@ -1,10 +1,41 @@
 ---
-imported_hash: e9450d2e7792bb6d
+imported_hash: 5bc0e41239570933
 title: 2 — React and state
 summary: In the previous chapter you changed the DOM by hand.
 order: 3
 kind: reading
 section: Notes
+wiki:
+- declarative-ui
+- render-as-a-function
+- state-as-a-snapshot
+- minimal-state
+- derived-state
+- reducers
+- discriminated-union-state
+- effects
+- effect-cleanup
+- race-conditions
+- keys
+- strict-mode
+origin: synthesis
+sources:
+- React docs, Sharing State Between Components — https://react.dev/learn/sharing-state-between-components
+- React legacy docs, Introducing JSX — https://legacy.reactjs.org/docs/introducing-jsx.html
+- React docs, Thinking in React — https://react.dev/learn/thinking-in-react
+- React docs, State as a snapshot — https://react.dev/learn/state-as-a-snapshot
+- 'React docs, State: a component''s memory — https://react.dev/learn/state-a-components-memory'
+- React docs, Choosing the state structure — https://react.dev/learn/choosing-the-state-structure
+- React docs, Extracting state logic into a reducer — https://react.dev/learn/extracting-state-logic-into-a-reducer
+- React docs, Queueing a series of state updates — https://react.dev/learn/queueing-a-series-of-state-updates
+- React docs, Synchronizing with Effects — https://react.dev/learn/synchronizing-with-effects
+- React docs, You might not need an Effect — https://react.dev/learn/you-might-not-need-an-effect
+- React docs, Preserving and resetting state — https://react.dev/learn/preserving-and-resetting-state
+- React docs, Rendering lists — https://react.dev/learn/rendering-lists
+- React docs, Keeping components pure — https://react.dev/learn/keeping-components-pure
+- React docs, Common components (dangerouslySetInnerHTML) — https://react.dev/reference/react-dom/components/common
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/frontend-and-ux/notes/02-react-and-state.md
 ---
 

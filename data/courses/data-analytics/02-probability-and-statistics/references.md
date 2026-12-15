@@ -1,10 +1,16 @@
 ---
-imported_hash: 79347e2b42dff68d
+imported_hash: 046eaf2547b7047f
 title: References
 summary: ''
 order: 12
 kind: reading
 section: References
+origin: curated
+sources:
+- ../sources/
+- ../references.md
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/data-analytics/02-probability-and-statistics/references.md
 ---
 

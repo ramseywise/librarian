@@ -1,5 +1,5 @@
 ---
-imported_hash: 7799d1470c1f8623
+imported_hash: 512bfac9dd607b30
 title: LC 25 — Reverse Nodes in k-Group
 summary: Given the head of a linked list, reverse the nodes k at a time and return the modified list.
 order: 18
@@ -11,6 +11,7 @@ difficulty: hard
 timebox_min: 40
 wiki:
 - linked-list
+url: https://leetcode.com/problems/reverse-nodes-in-k-group/
 source: learn-ai-engineering/programming/drills/coding/algorithms/025-reverse-nodes-in-k-group.md
 ---
 

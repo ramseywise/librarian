@@ -1,10 +1,24 @@
 ---
-imported_hash: 95bea4a88803708b
+imported_hash: 084755e68ba4730a
 title: 7 — Failure Modes at Scale
 summary: A graph can pass every internal check while being wrong.
 order: 9
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.eigent.ai/blog/graph-engineering-ai-agents
+- https://docs.langchain.com/langgraph
+- https://youmind.com/landing/x-viral-articles/graph-engineering-ai-agent-loops
+- https://www.anthropic.com/engineering/multi-agent-research-system
+- https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter10.md
+- https://arxiv.org/abs/2512.08296
+- Salvatore Raieli & Gabriele Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 9
+- https://arxiv.org/abs/2301.05327
+- https://arxiv.org/abs/2509.05396
+- https://arxiv.org/abs/2609.04170
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/07-failure-modes-at-scale.md
 ---
 

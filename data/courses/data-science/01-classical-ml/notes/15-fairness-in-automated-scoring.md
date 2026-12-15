@@ -1,10 +1,43 @@
 ---
-imported_hash: 1d197631fdb4c470
+imported_hash: 573aafbcdfbf82b9
 title: 'Fairness in Automated Scoring: What to Measure, and What No Metric Settles'
 summary: Brackwater Freight is invented. It wants to screen applicants for shift supervisor with a model, and has capacity to interview the top 20%.
 order: 19
 kind: reading
 section: Notes
+tier: specialist
+origin: synthesis
+sources:
+- ../practice/fairness_audit_lab.py
+- https://arxiv.org/abs/1610.02413
+- https://arxiv.org/abs/1703.00056
+- https://doi.org/10.1089/big.2016.0047
+- https://arxiv.org/abs/1610.07524
+- https://arxiv.org/abs/1609.05807
+- https://doi.org/10.4230/LIPIcs.ITCS.2017.43
+- https://arxiv.org/abs/1701.08230
+- https://arxiv.org/abs/1711.07076
+- https://arxiv.org/abs/1811.11154
+- https://arxiv.org/abs/1711.05144
+- https://doi.org/10.1126/science.aax2342
+- https://proceedings.mlr.press/v81/buolamwini18a.html
+- https://www.law.cornell.edu/cfr/text/29/1607.4
+- https://www.law.cornell.edu/uscode/text/42/2000e-2
+- https://www.reginfo.gov/public/do/eoDetails?rrid=1545969
+- https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=3046-AB43
+- https://www.justice.gov/olc/media/1444871/dl
+- https://ogletree.com/insights-resources/blog-posts/eeoc-sends-oira-final-rule-rescinding-uniform-guidelines-on-employee-selection-procedures/
+- https://rules.cityofnewyork.us/wp-content/uploads/2023/04/DCWP-NOA-for-Use-of-Automated-Employment-Decisionmaking-Tools-2.pdf
+- http://data.europa.eu/eli/reg/2024/1689/oj
+- http://data.europa.eu/eli/reg/2026/1744/oj
+- https://artificialintelligenceact.eu/article/10/
+- https://artificialintelligenceact.eu/article/4a/
+- https://artificialintelligenceact.eu/annex/3/
+- https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html
+- https://fairlearn.org/main/user_guide/mitigation/postprocessing.html
+- https://fairlearn.org/main/user_guide/fairness_in_machine_learning.html
+confidence: medium
+cleaned: 2026-11-04
 source: learn-ai-engineering/data-science/01-classical-ml/notes/15-fairness-in-automated-scoring.md
 ---
 

@@ -1,10 +1,37 @@
 ---
-imported_hash: fac607c4f0b77801
+imported_hash: 2023143b15200bda
 title: '4 — Retrieval: One Lever on the Window'
 summary: 'The RAG-era assumption was: retrieve before inference.'
 order: 5
 kind: reading
 section: Notes
+origin: web-authored
+sources:
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://www.anthropic.com/news/contextual-retrieval
+- https://www.promptingguide.ai/guides/context-engineering-guide
+- https://medium.com/ai-in-plain-english/10-context-engineering-techniques-every-ai-engineer-should-know-b54b486a6921
+- https://ai.google.dev/gemini-api/docs/caching
+- https://github.com/davidkimai/Context-Engineering (00_COURSE/04_retrieval_augmented_generation/00–04, 40_reference/retrieval_indexing.md) — snapshot 2026-08-14)
+- https://arxiv.org/abs/2406.13121
+- https://arxiv.org/abs/2407.16833
+- https://arxiv.org/abs/2308.14508
+- Bojie Li, AI Agents in Depth (2026), ch. 3 — https://github.com/bojieli/ai-agent-book
+- Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 6
+- https://arxiv.org/abs/2412.15605
+- https://arxiv.org/abs/2305.01625
+- https://arxiv.org/abs/2605.15184
+- https://arxiv.org/abs/2603.20432
+- https://arxiv.org/abs/2406.14550
+- https://arxiv.org/abs/2501.01880
+- https://arxiv.org/abs/2607.02509
+- https://arxiv.org/abs/2607.17598
+- https://arxiv.org/abs/2606.32025
+- https://arxiv.org/abs/2608.14036
+- https://arxiv.org/abs/2409.07429
+- https://arxiv.org/abs/2405.15318
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/04-retrieval.md
 ---
 

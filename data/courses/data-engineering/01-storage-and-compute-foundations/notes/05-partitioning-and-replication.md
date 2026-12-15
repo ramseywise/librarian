@@ -1,10 +1,18 @@
 ---
-imported_hash: b343322cef47588b
+imported_hash: 2b401944c7d01693
 title: 5 — Partitioning and replication
 summary: Once data lives on many machines, two questions come up and they are easy to confuse.
 order: 6
 kind: reading
 section: Notes
+origin: book-condensed
+sources:
+- Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 5 and 6
+- https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+- https://research.google.com/archive/bigtable-osdi06.pdf
+- https://dataintensive.net/
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/data-engineering/01-storage-and-compute-foundations/notes/05-partitioning-and-replication.md
 ---
 

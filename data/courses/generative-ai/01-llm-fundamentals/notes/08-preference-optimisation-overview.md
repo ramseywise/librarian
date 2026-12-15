@@ -1,10 +1,22 @@
 ---
-imported_hash: 997e8c845decffc4
+imported_hash: 75ed97c6033e111d
 title: '8 — Preference optimisation: an overview'
 summary: Two replies to the same ticket are both accurate and both in the right format.
 order: 13
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2501.09223
+- Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 1, 5–8
+- Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
+- https://arxiv.org/abs/2305.18290
+- https://arxiv.org/abs/2212.08073
+- https://arxiv.org/abs/2112.09332
+- https://arxiv.org/abs/2203.02155
+- https://papers.nips.cc/paper/1713-policy-gradient-methods-for-reinforcement-learning-with-function-approximation
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/08-preference-optimisation-overview.md
 ---
 

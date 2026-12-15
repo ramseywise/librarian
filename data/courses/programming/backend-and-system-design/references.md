@@ -1,10 +1,17 @@
 ---
-imported_hash: 47b6158c5d50a986
+imported_hash: 8ff49c6a87a6c232
 title: References
 summary: Every row here was read for this track, and the "Read" column says how much.
 order: 13
 kind: reading
 section: References
+origin: curated
+sources:
+- https://www.rfc-editor.org/rfc/rfc9110
+- https://sre.google/sre-book/handling-overload/
+- https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+confidence: high
+cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/references.md
 ---
 

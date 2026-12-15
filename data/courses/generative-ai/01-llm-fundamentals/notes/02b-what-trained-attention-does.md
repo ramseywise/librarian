@@ -1,10 +1,32 @@
 ---
-imported_hash: 4dd339875ec8e334
+imported_hash: cc81bcd1b9c0e457
 title: '2b — What trained attention does: probes, images and sinks'
 summary: The weights are easy to plot, and the plots are easy to over-read.
 order: 5
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2309.16588
+- https://arxiv.org/abs/1902.10186
+- https://arxiv.org/abs/2104.05904
+- https://arxiv.org/abs/2504.02732
+- https://arxiv.org/abs/2603.05498
+- https://arxiv.org/abs/2608.10296
+- https://arxiv.org/abs/2308.16898
+- https://arxiv.org/abs/2010.11929
+- https://arxiv.org/abs/2307.06304
+- https://arxiv.org/abs/2104.14294
+- https://arxiv.org/abs/2111.07832
+- https://arxiv.org/abs/1703.01365
+- https://arxiv.org/abs/1602.04938
+- https://arxiv.org/abs/1912.01991
+- https://arxiv.org/abs/1906.04341
+- https://aclanthology.org/P11-1015/
+- https://arxiv.org/abs/1905.09418
+- https://arxiv.org/abs/1905.05950
+confidence: high
+cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/01-llm-fundamentals/notes/02b-what-trained-attention-does.md
 ---
 

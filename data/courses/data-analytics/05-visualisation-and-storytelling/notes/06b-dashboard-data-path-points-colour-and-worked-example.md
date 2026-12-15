@@ -1,10 +1,26 @@
 ---
-imported_hash: 13dab43647961771
+imported_hash: ed715bb57ad6518e
 title: 'Dashboard stacks, part 2: the data path, many points, colour and the finished pages'
 summary: This is the draft from the opening, as a runnable block.
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
+depth: core
+depth_sections:
+  When there are many points: deep
+  Maps: deep
+origin: synthesis
+sources:
+- FastAPI, React, TypeScript documentation, read 2026-11-02
+- plotly.py, Plotly performance and colour, Altair, Folium, OpenStreetMap tile policy, read 2026-11-02
+- HoloViews, hvPlot, Datashader, ECharts, Recharts, D3, react-plotly.js, Tailwind, plotly.js-basic-dist-min README, read 2026-11-02
+- OWASP API Security Top 10 2023; WCAG 2.2; WCAG 2.2 Understanding Non-text Content and Non-text Contrast, read 2026-11-02
+- Wilke, Fundamentals of Data Visualization (O'Reilly, 2019; web manuscript), colour pitfalls and geospatial chapters
+- PostgreSQL LIMIT and OFFSET; Winand, Pagination Done the PostgreSQL Way, 2013
+- MDN ETag and Cache-Control; scikit-learn KMeans and clustering, read 2026-11-02
+confidence: medium
+cleaned: 2026-11-03
 source: learn-ai-engineering/data-analytics/05-visualisation-and-storytelling/notes/06b-dashboard-data-path-points-colour-and-worked-example.md
 ---
 

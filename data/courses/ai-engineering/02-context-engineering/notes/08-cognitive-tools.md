@@ -1,10 +1,16 @@
 ---
-imported_hash: 9939dabc49edc123
+imported_hash: 742f8137031fed6c
 title: 8 — Cognitive Tools and Prompt Programs
 summary: The key design choice is that each tool runs in its own context.
 order: 10
 kind: reading
 section: Notes
+origin: synthesis
+sources:
+- https://arxiv.org/abs/2506.12115
+- https://github.com/davidkimai/Context-Engineering (00_foundations/05_cognitive_tools.md, 07_prompt_programming.md, cognitive-tools/cognitive-templates/, cognitive-tools/cognitive-programs/, cognitive-tools/cognitive_patterns.md — snapshot 2026-08-14)
+confidence: medium
+cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/08-cognitive-tools.md
 ---
 
