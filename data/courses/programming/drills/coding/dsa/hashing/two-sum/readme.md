@@ -1,25 +1,32 @@
 ---
-imported_hash: eea9577b567a9f57
-title: Two Sum
-summary: Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
+title: Two sum
+summary: 'Find two different positions whose values add up to a target by remembering earlier values in a dict.'
 order: 167
 kind: reading
 section: Coding / Dsa / Hashing / Two sum
-source: learn-ai-engineering/programming/drills/coding/dsa/hashing/two_sum/README.md
+source: original
 ---
 
-# Two Sum
+# Two sum
 
-**Source**: [https://leetcode.com/problems/two-sum/](https://leetcode.com/problems/two-sum/)
+## Problem
 
-## Problem Description
+A shopper has a gift card with exactly `budget` credit and wants to spend all of it on two items from a price list.
+Write `pair_with_total(prices, budget)` that finds two different positions whose prices add up to the budget.
 
-Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`. You may assume each input has exactly one solution, and you may not use the same element twice.
+- Return `(i, j)` with `i < j`. The same position cannot be used twice, but two positions with equal prices can.
+- If several pairs work, return the one with the smallest `j`, and among those the smallest `i`.
+- If no pair exists, return `None`. Prices are integers and may be negative or zero. The list may be empty.
+- Aim for O(n) time.
 
-**Example**: `nums = [2, 7, 11, 15], target = 9` → `[0, 1]`
+## Example
 
-## Solutions
+`pair_with_total([14, 3, 9, 6, 11, 5], 20)` returns `(0, 3)`: `14 + 6 = 20`. No earlier index completes a pair
+for positions 1 or 2. `pair_with_total([5], 10)` returns `None` because one price cannot be used twice.
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)
+
+Similar problem: [LeetCode two sum](https://leetcode.com/problems/two-sum/).

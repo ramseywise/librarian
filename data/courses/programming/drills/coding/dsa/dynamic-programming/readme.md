@@ -1,17 +1,24 @@
 ---
-imported_hash: dc323b370edb09ae
-title: Dynamic Programming
-summary: Dynamic programming solves complex problems by breaking them into overlapping subproblems.
+title: Dynamic programming
+summary: 'Solve a problem from the answers to smaller versions of itself, storing each answer once; three problems that build the habit.'
 order: 143
 kind: reading
 section: Coding / Dsa / Dynamic programming
-source: learn-ai-engineering/programming/drills/coding/dsa/dynamic_programming/Readme.md
+source: original
 ---
 
-# Dynamic Programming
+# Dynamic programming
 
-Dynamic programming solves complex problems by breaking them into overlapping subproblems. The key steps are: define the state, write the recurrence relation, identify the base case, and decide top-down (memoization) vs bottom-up (tabulation).
+A problem is a dynamic programming problem when its answer for size `n` can be written from answers for smaller sizes,
+and the same smaller answers are needed many times. A plain recursion would recompute them and blow up; storing each one
+once turns the work into a table fill.
 
-- Climbing Stairs [[Leetcode](https://leetcode.com/problems/climbing-stairs/)] [[Solution](climbing-stairs)] [[Thinking](climbing-stairs/thinking.md)]
-- Longest Increasing Subsequence [[Leetcode](https://leetcode.com/problems/longest-increasing-subsequence/)] [[Solution](longest-increasing-subsequence)] [[Thinking](longest-increasing-subsequence/thinking.md)]
-- Coin Change (Min Count) [[Leetcode](https://leetcode.com/problems/coin-change/)] [[Solution](coin-change-min-count)] [[Thinking](coin-change-min-count/thinking.md)]
+To recognise one, ask for the last step. "The final move is a 1-tile or a 2-tile", "the final stamp is one of these
+values", "the subsequence ends at this element". If the answer to what came before that last step is itself the same
+kind of problem, define the table by that smaller problem, fill it in order, and read the answer off.
+
+| Problem | The idea it drills | Time |
+|---|---|---|
+| [Climbing stairs](climbing-stairs/readme.md) | The answer for n uses the two before it, so keep only two values | O(n) |
+| [Coin change min count](coin-change-min-count/readme.md) | Table of best counts per amount; try each value as the last stamp | O(target * values) |
+| [Longest increasing subsequence](longest-increasing-subsequence/readme.md) | Keep the smallest tail for each length and binary search it | O(n log n) |

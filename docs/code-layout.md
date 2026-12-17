@@ -11,11 +11,13 @@ Streamlit visualizer — it was deprecated and the script has since been removed
 **Agent layer:** `src/librarian/agent/` — `tools.py` is the one registry of read-only tools (typed
 params, schema, implementation) that both the chat agent and the MCP server build from, and `loop.py`
 is the Anthropic-based chat agent (#96) tool loop, streamed via SSE (`POST /api/chat/stream`) to the React graph UI's chat panel. No
-write-back route or tool exists; the UI is read-only over the wiki.
+write-back route or tool exists; the UI is read-only over the wiki. The same registry is served to MCP clients twice: over
+stdio (`src/librarian/mcp/server.py`, `librarian mcp`) and over HTTP at `/mcp` (`src/librarian/api/hosted_mcp.py`), both through
+`src/librarian/agent/mcp_adapter.py`.
 
 **Feature notes:** the map filter panel, the atlas and glossary, the skill verbs, the retrieval eval
 gate and the code index (`src/librarian/tools/codemap/`, MCP `find_symbol`/`repo_map`) are described in the wiki page
-[Librarian Repo Feature Notes](docs/feature-notes.md). Rules that survive from them:
+[Librarian Repo Feature Notes](feature-notes.md). Rules that survive from them:
 
 - The graph UI's map panel is an overlay: `data/wiki/` directories stay the canonical domains for tags, MCP and `/lint`. Private pages never appear in it. The domain grouping (`src/librarian/wiki/areas.py`, directories at the courses' grain as areas, one per course) is part of that overlay: a directory in no area shows as its own sector and `wiki sync-check` notes it.
 - Every wiki verb/skill (`/quiz`, `/gaps`, `/challenge`, `/wiki-weekly`, `/harness-audit`, `/evals-bootstrap`, `/wiki-graph`, `/write`) skips private pages. `/wiki-weekly` is the wiki's report; `/weekly` is the course's. `/wiki-rename` (`librarian.wiki.rename`) rewrites links in `private/` too, reporting those only as a count.

@@ -1,25 +1,33 @@
 ---
-imported_hash: 444b086647a54e61
-title: Group Anagrams
-summary: Given an array of strings strs, group the anagrams together.
+title: Group anagrams
+summary: 'Bucket words that use the same letters by hashing a canonical key, and keep input order within each bucket.'
 order: 165
 kind: reading
 section: Coding / Dsa / Hashing / Group anagrams
-source: learn-ai-engineering/programming/drills/coding/dsa/hashing/group_anagrams/README.md
+source: original
 ---
 
-# Group Anagrams
+# Group anagrams
 
-**Source**: [https://leetcode.com/problems/group-anagrams/](https://leetcode.com/problems/group-anagrams/)
+## Problem
 
-## Problem Description
+A word-game app wants to show players which words in a list are rearrangements of each other. Write
+`group_anagrams(words)` that returns the words split into groups, where two words share a group exactly when one
+can be made by reordering the letters of the other.
 
-Given an array of strings `strs`, group the anagrams together. You can return the answer in any order.
+- Words are lowercase and may be empty. The list may be empty, which returns `[]`.
+- Within a group, keep the words in input order, repeats included.
+- Order the groups by where each group's first word appears in the input.
+- Aim for O(n * k log k) time for n words of length up to k.
 
-**Example**: `["eat","tea","tan","ate","nat","bat"]` → `[["bat"], ["nat","tan"], ["ate","eat","tea"]]`
+## Example
 
-## Solutions
+`group_anagrams(["tone", "note", "bat", "eton", "tab", "zip"])` returns
+`[["tone", "note", "eton"], ["bat", "tab"], ["zip"]]`. `group_anagrams(["", ""])` returns `[["", ""]]`.
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)
+
+Similar problem: [LeetCode group anagrams](https://leetcode.com/problems/group-anagrams/).

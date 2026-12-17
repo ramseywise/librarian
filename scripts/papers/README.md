@@ -13,6 +13,7 @@ the repo**. It is not a library: PDFs live in their home's `sources/`. It covers
 
 A PDF does not stay here. Once triage gives it a home, `route` moves it into that home's
 `sources/` folder, where the notes that use it live.
+PDFs are kept privately for personal study and are not redistributed; git ignores them.
 
 ## Homes
 

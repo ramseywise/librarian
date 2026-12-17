@@ -118,7 +118,7 @@ After the call, in a batch queue
 - **The score hides what the channel did.** A bad line, a cut-off or a language mismatch can all read as a weak answer. CANNOT_GRADE and a re-contact path help, but they don't remove it.
 - **Tone is gone.** A cascade scores words only. That's a choice, and some verticals may ask for more.
 - **The evidence here is generated.** The lab's audio isn't speech and its pipeline stages are timed stubs, so its numbers show what to measure and which way things move. They are not targets.
-- **Topics the course doesn't teach yet.** I'd raise these and say my understanding is thin: phone-channel audio such as narrowband codecs, detecting voicemail and answering machines (which also pollutes the score), consent to record per jurisdiction, removing the agent's own voice from the line (the lab assumes this is done), and dialler pacing.
+- **Topics the course doesn't teach yet.** I'd raise these and say my understanding is thin: consent to record per jurisdiction, removing the agent's own voice from the line (the lab assumes this is done), and dialler pacing. Phone audio, product names and [telling voicemail from a person](../../../../ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary.md#who-picked-up) (which also pollutes the score) are in [chapter 4b](../../../../ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary.md).
 
 ## Step 5: Close with measurement (2 min)
 

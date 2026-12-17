@@ -1,22 +1,29 @@
 ---
-imported_hash: 9cc2ae8a51773cfc
-title: Unique Characters In String
-summary: Implement an algorithm to determine if a string has all unique characters.
+title: Unique characters in string
+summary: 'Check whether a string has any repeated character, and see when a set beats comparing every pair.'
 order: 134
 kind: reading
 section: Coding / Dsa / Arrays and strings / Unique characters in string
-source: learn-ai-engineering/programming/drills/coding/dsa/arrays_and_strings/unique_characters_in_string/README.md
+source: original
 ---
 
-# Unique Characters In String
+# Unique characters in string
 
-## Problem Description
+## Problem
 
-Implement an algorithm to determine if a string has all unique characters.
-What if you can not use additional data structures?
+A kiosk issues one-off codes and rejects any code that uses the same character twice. Write `all_unique(text)` that
+returns `True` if no character appears more than once in `text`, and `False` otherwise.
 
-## Solutions
+- Comparison is case sensitive, so `"aA"` is unique. A space counts as a character like any other.
+- The empty string and a one-character string are unique.
+- Stop as soon as a repeat is found. Aim for O(n) time for a string of n characters.
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+## Example
+
+`all_unique("planet")` is `True`. `all_unique("kiosk")` is `False` because `k` appears twice. `all_unique("a  b")`
+is `False`: the two spaces are equal characters.
+
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)

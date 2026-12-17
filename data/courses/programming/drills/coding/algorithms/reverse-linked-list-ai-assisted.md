@@ -1,7 +1,6 @@
 ---
-imported_hash: 505dbc59f0627e5a
 title: Reverse a linked list
-summary: 'Reverse a singly linked list in place. This was reported in an AI-assisted coding round (Microsoft Applied AI/ML): you may use an LLM, but the interviewer modifies the constraints mid-problem and watches how you re-prompt and verify.'
+summary: 'Review an AI assistant''s buggy reversal of a singly linked list, find its faults and write a correct in-place reverse.'
 order: 90
 kind: drill
 section: Coding / Algorithms
@@ -12,90 +11,154 @@ timebox_min: 15
 wiki:
 - linked-list
 url: https://leetcode.com/problems/reverse-linked-list/
-source: learn-ai-engineering/programming/drills/coding/algorithms/reverse-linked-list-ai-assisted.md
+source: original
 ---
 
 ## Prompt
 
-Reverse a singly linked list in place. This was reported in an AI-assisted coding
-round (Microsoft Applied AI/ML): you may use an LLM, but the interviewer modifies
-the constraints mid-problem and watches how you re-prompt and verify. Give the
-iterative and recursive solutions and the constraint variants.
+You asked an AI assistant for a function that reverses a singly linked list in place and returns the new head. It gave
+you the code in the Starter, with a confident explanation. Don't trust it. Your job is to review it, find what is
+wrong and write the corrected version.
+
+The function is `reverse_list(head)`.
+
+- `head` is the first node of a list of `ListNode` objects, or `None` for an empty list. Return the first node of the
+  reversed list, or `None`.
+- Reverse in place: reuse the same node objects and only change their `next` links. Don't build new nodes.
+- A list can hold 100,000 nodes.
+
+Work in this order: read the assistant's code, run it on the Tests to see what fails, write each bug you found as a
+comment above your fixed function, then replace the function with a correct one. The Tests are written against the
+behaviour above, not against the assistant's code.
+
+Example: the list 1, 2, 3 becomes 3, 2, 1, and the node that held 3 is the new head.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+class ListNode:
+    def __init__(self, val: int, next: "ListNode | None" = None) -> None:
+        self.val = val
+        self.next = next
+
+
+def build(values: list[int]) -> ListNode | None:
+    head = None
+    for v in reversed(values):
+        head = ListNode(v, head)
+    return head
+
+
+def to_list(head: ListNode | None) -> list[int]:
+    out: list[int] = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+        assert len(out) <= 1_000_000, "the list has a cycle"
+    return out
+
+
+# Written by the assistant. "Reverses the list recursively. The last node becomes the head."
+def reverse_list(head: ListNode | None) -> ListNode | None:
+    if head.next is None:
+        return head
+    new_head = reverse_list(head.next)
+    head.next.next = head
+    return new_head
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+assert to_list(reverse_list(build([1, 2, 3]))) == [3, 2, 1]
+# an empty list has no nodes to reverse
+assert reverse_list(None) is None
+# one node: it is its own reverse and must not point at anything
+single = build([4])
+assert reverse_list(single) is single and single.next is None
+# two nodes: the old head must end the list and point at nothing
+first = build([1, 2])
+second = first.next
+head = reverse_list(first)
+assert head is second and head.next is first and first.next is None
+# the reversed list has the same length and every value once
+assert to_list(reverse_list(build([5, 5, 6, 7, 5]))) == [5, 7, 6, 5, 5]
+# it works in place: the old last node is the new head
+nodes_head = build([1, 2, 3, 4])
+last = nodes_head.next.next.next
+assert reverse_list(nodes_head) is last
+# reversing twice gives back the original
+assert to_list(reverse_list(reverse_list(build(list(range(10)))))) == list(range(10))
+
+# 100,000 nodes: a version that calls itself once per node runs out of stack
+n = 100_000
+assert to_list(reverse_list(build(list(range(n))))) == list(range(n - 1, -1, -1))
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Track a prev pointer (start null). For each node: save next, repoint node.next to prev, then advance prev and the cursor.
+Run the assistant's code by hand on `[1, 2]`. Follow the `next` links of both nodes at the end. Then try `None`, and
+then a very long list. Each of the three runs shows a different kind of problem.
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-The invariant is that everything up to prev is already reversed. When the cursor is null, prev is the new head.
+After `head.next.next = head`, the old head still points at the node that now points back at it. What does that make?
+For the other two faults, ask what the first line does when `head` is `None`, and how deep the recursion goes for
+100,000 nodes.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-In an AI-assisted round, verify the model's code on a 2-3 node example. Re-prompt precisely when the interviewer adds a constraint (O(1) space, reverse m..n, groups of k).
+Drop the recursion. Keep `prev` (starting at `None`) and `current` (starting at `head`). While `current` exists: save
+`current.next`, point `current.next` at `prev`, move `prev` to `current`, and move `current` to the saved node. Return
+`prev`.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: three faults, and an iterative reversal</summary>
 
-Reverse the pointers in a single pass, keeping a prev pointer that starts at null. For each node, save its next, point the node back to prev, then advance both prev and the cursor. When the cursor runs off the end, prev is the new head. This is O(n) time, O(1) space, and doesn't allocate new nodes. The recursive version reverses the tail first and then flips the link between the current node and its successor, at O(n) stack cost. In an AI-assisted round the code is easy. The signal is how you work: state the invariant (everything before prev is already reversed) and verify the LLM's output against a tiny example. When the interviewer adds a constraint ("O(1) space", "reverse only nodes m..n", "in groups of k"), re-prompt precisely and check edge cases (empty list, single node) rather than pasting blindly.
+The assistant's code has three faults. First, `head.next` fails on an empty list, because `None` has no `next`.
+Second, it never clears the old head's `next`, so after `head.next.next = head` the first node and the second point at
+each other and the list ends in a loop. Third, it recurses once per node, which overflows the stack on long lists. An
+iterative version reverses each link as it walks, keeps the previous node, and ends with `current` past the old tail,
+so the answer is `prev`. A starting `prev` of `None` makes the old head point at nothing.
 
 ```python
-# iterative, O(1) space
-def reverse(head):
-    prev, node = None, head
-    while node:
-        nxt = node.next
-        node.next = prev
-        prev = node
-        node = nxt
+# Bugs found in the assistant's code:
+# 1. head.next crashes when head is None (empty list).
+# 2. The old head keeps its next link, so the first two nodes point at each other and the list loops.
+# 3. One recursive call per node exceeds the recursion limit on long lists.
+def reverse_list(head: ListNode | None) -> ListNode | None:
+    prev: ListNode | None = None
+    current = head
+    while current is not None:
+        following = current.next
+        current.next = prev
+        prev = current
+        current = following
     return prev
-
-# recursive, O(n) stack
-def reverse_rec(node, prev=None):
-    if node is None: return prev
-    nxt = node.next
-    node.next = prev
-    return reverse_rec(nxt, node)
 ```
 
-**Complexity** — time O(n); space O(1) iterative; O(n) recursion stack
-
-Full Python solution: `LeetCodeCheat/reverse-linked-list.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n) time and O(1) extra memory.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Reverse only nodes between positions m and n in one pass (LeetCode 92).
-- Reverse the list in groups of k (LeetCode 25).
-- State the recursion's stack cost and when it would overflow.
-- In an AI-assisted round, how do you show the interviewer you understand the generated code rather than pasting it?
-- How would you test your reversal, and what edge cases must the tests cover?
-
-Sources:
-
-- [LeetCode — 206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
-- [Reddit — Microsoft SWE Applied AI/ML Summer 2026 (r/csMajors)](https://www.reddit.com/r/csMajors/comments/1nqfzhq/microsoft_swe_applied_aiml_summer_2026_redmond)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/aieng-reverse-linked-list.yaml`.
+- **Common slip**: returning `current` instead of `prev`. The loop ends with `current` equal to `None`, so every list
+  comes back empty and the very first assertion fails.
+- **Reviewing generated code**: a confident explanation is not evidence. The checks that expose bugs here are the edge
+  cases (empty, one node, two nodes) and the size, not the example in the prompt.
+- **Follow-up**: write the recursive version correctly, then decide when you would still prefer the loop.
+- Similar problem: [LeetCode 206](https://leetcode.com/problems/reverse-linked-list/).

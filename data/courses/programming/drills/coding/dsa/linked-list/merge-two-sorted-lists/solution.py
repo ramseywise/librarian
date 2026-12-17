@@ -1,63 +1,59 @@
-"""
-https://leetcode.com/problems/merge-two-sorted-lists/
+"""Merge two ascending linked lists by relinking their nodes, taking ties from the first list."""
+from __future__ import annotations
 
-Merge two sorted linked lists and return it as a sorted list.
-The list should be made by splicing together the nodes of the first two lists.
-
-Example: list1 = [1,2,4], list2 = [1,3,4] → [1,1,2,3,4,4]
-"""
+import random
 
 
 class ListNode:
-    """Definition for singly-linked list."""
-    def __init__(self, val=0, next=None):
+    def __init__(self, val: int = 0, next: ListNode | None = None) -> None:
         self.val = val
         self.next = next
 
 
-class Solution:
-    def mergeTwoLists(self, list1: ListNode, list2: ListNode) -> ListNode:
-        # ------------------------------------------------------------------
-        # TWO-POINTER MERGE INSIGHT: Use a dummy head to avoid edge cases.
-        # Compare current nodes of both lists, append the smaller one.
-        # When one list is exhausted, append the remainder of the other.
-        # ------------------------------------------------------------------
-
-        # Step 1: Create a dummy node to serve as the head of merged list
-        #         This avoids special-casing the first node
-        dummy = ListNode(-1)
-        current = dummy
-
-        # Step 2: Compare and append the smaller node from each list
-        while list1 and list2:
-            if list1.val <= list2.val:
-                current.next = list1
-                list1 = list1.next
-            else:
-                current.next = list2
-                list2 = list2.next
-            current = current.next
-
-        # Step 3: Append the remaining nodes (one list may still have elements)
-        current.next = list1 if list1 else list2
-
-        # Step 4: Return the merged list (skip the dummy head)
-        return dummy.next
+def build(values: list[int]) -> ListNode | None:
+    head = None
+    for value in reversed(values):
+        head = ListNode(value, head)
+    return head
 
 
-# ---- Quick verification ----
-def to_list(node):
-    """Helper to convert linked list to Python list for printing."""
-    result = []
-    while node:
-        result.append(node.val)
-        node = node.next
-    return result
+def to_list(head: ListNode | None) -> list[int]:
+    out = []
+    while head:
+        out.append(head.val)
+        head = head.next
+    return out
 
-s = Solution()
-l1 = ListNode(1, ListNode(2, ListNode(4)))
-l2 = ListNode(1, ListNode(3, ListNode(4)))
-print(to_list(s.mergeTwoLists(l1, l2)))  # Expected: [1, 1, 2, 3, 4, 4]
 
-print(to_list(s.mergeTwoLists(None, None)))  # Expected: []
-print(to_list(s.mergeTwoLists(None, ListNode(0))))  # Expected: [0]
+def merge(a: ListNode | None, b: ListNode | None) -> ListNode | None:
+    dummy = tail = ListNode()
+    while a and b:
+        # Strict < on b's side means an equal value is taken from a, which keeps the merge stable.
+        if b.val < a.val:
+            tail.next, b = b, b.next
+        else:
+            tail.next, a = a, a.next
+        tail = tail.next
+    tail.next = a or b
+    return dummy.next
+
+
+if __name__ == "__main__":
+    first, second = build([1, 4, 6]), build([2, 4, 9])
+    four_from_a = first.next
+    merged = merge(first, second)
+    assert to_list(merged) == [1, 2, 4, 4, 6, 9]
+    assert merged.next.next is four_from_a
+    assert to_list(merge(None, build([3, 5]))) == [3, 5]
+    assert to_list(merge(build([3, 5]), None)) == [3, 5]
+    assert merge(None, None) is None
+    assert to_list(merge(build([1, 2, 3]), build([4, 5]))) == [1, 2, 3, 4, 5]
+    assert to_list(merge(build([4, 5]), build([1, 2, 3]))) == [1, 2, 3, 4, 5]
+    assert to_list(merge(build([2, 2]), build([2]))) == [2, 2, 2]
+
+    rng = random.Random(4)
+    for _ in range(300):
+        x = sorted(rng.randint(0, 9) for _ in range(rng.randint(0, 8)))
+        y = sorted(rng.randint(0, 9) for _ in range(rng.randint(0, 8)))
+        assert to_list(merge(build(x), build(y))) == sorted(x + y)
+    print("ok")

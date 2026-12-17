@@ -1,15 +1,23 @@
 ---
-imported_hash: 0771686416b13c6a
-title: Meet in the Middle
-summary: The meet-in-the-middle technique splits a problem in half, solves each half independently, and combines results.
+title: Meet in the middle
+summary: 'Split a search into two halves, solve each, and join them with a hash lookup to halve the exponent.'
 order: 180
 kind: reading
 section: Coding / Dsa / Meet in the middle
-source: learn-ai-engineering/programming/drills/coding/dsa/meet_in_the_middle/Readme.md
+source: original
 ---
 
-# Meet in the Middle
+# Meet in the middle
 
-The meet-in-the-middle technique splits a problem in half, solves each half independently, and combines results. This reduces exponential complexity from O(2ⁿ) to O(2^(n/2)).
+The pattern splits a problem whose condition is a sum, or another combination of independent parts, into two halves. You
+enumerate everything on each side, store one side in a hash map, and for each item on the other side look up what
+completes it. Work that would be n^k for k nested choices becomes about n^(k/2) on each side, paid for with memory to
+hold one side.
 
-- 4Sum II [[Leetcode](https://leetcode.com/problems/4sum-ii/)] [[Solution](four-sum-count)] [[Thinking](four-sum-count/thinking.md)]
+Look for it when the brute force has a high power or an exponential in its cost, the parts contribute independently,
+and the target is an equality you can rearrange as "left part equals the negation of the right part". If the parts
+interact, the halves cannot be solved separately and the pattern does not apply.
+
+| Problem | The idea it drills | Time |
+|---------|--------------------|------|
+| [Four sum count](four-sum-count/readme.md) | Hash pair sums of one half, look up the other | O(n^2) |

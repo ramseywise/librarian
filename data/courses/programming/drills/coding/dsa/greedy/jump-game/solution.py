@@ -1,49 +1,42 @@
-"""
-https://leetcode.com/problems/jump-game/
+"""Decide whether you can hop from the first stone to the last, tracking the farthest stone reachable so far."""
 
-Given an integer array nums, you are initially positioned at the first index
-of the array. Each element in the array represents your maximum jump length
-at that position. Return True if you can reach the last index, or False otherwise.
-
-Example 1: nums = [2,3,1,1,4] -> True  (jump 1 to index 1, then 3 to last)
-Example 2: nums = [3,2,1,0,4] -> False (always arrive at index 3, stuck)
-"""
+import random
 
 
-class Solution:
-    def canJump(self, nums: list[int]) -> bool:
-        # ------------------------------------------------------------------
-        # GREEDY INSIGHT: Track the farthest index we can reach so far.
-        # As we walk forward, if the current index is beyond our farthest
-        # reach, we are stuck. Otherwise, update the farthest reach.
-        # ------------------------------------------------------------------
+def can_reach_end(hops: list[int]) -> bool:
+    """hops[i] is the longest hop allowed from stone i; any shorter hop (including 0) is also fine."""
+    farthest = 0
+    for i, hop in enumerate(hops):
+        if i > farthest:
+            return False  # a gap that no earlier stone can span
+        farthest = max(farthest, i + hop)
+        if farthest >= len(hops) - 1:
+            return True
+    return True  # reached only for an empty list
 
-        # Step 1: Initialize the farthest position we can reach
-        farthest = 0
 
-        for i in range(len(nums)):
-            # Step 2: If the current index is beyond our farthest reach,
-            #         we can never get here — return False
-            if i > farthest:
-                return False
-
-            # Step 3: Update the farthest position we can reach from index i
-            #         farthest = max(farthest, i + nums[i])
-            farthest = max(farthest, i + nums[i])
-
-            # Step 4 (early exit): If farthest already reaches or passes
-            #         the last index, we're done
-            if farthest >= len(nums) - 1:
-                return True
-
-        # Step 5: If we finish the loop without returning False,
-        #         we can reach the end
+def _brute(hops: list[int]) -> bool:
+    if not hops:
         return True
+    reachable = [False] * len(hops)
+    reachable[0] = True
+    for i, hop in enumerate(hops):
+        if reachable[i]:
+            for j in range(i + 1, min(i + hop, len(hops) - 1) + 1):
+                reachable[j] = True
+    return reachable[-1]
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.canJump([2, 3, 1, 1, 4]))   # Expected: True
-print(s.canJump([3, 2, 1, 0, 4]))   # Expected: False
-print(s.canJump([0]))                # Expected: True  (already at last index)
-print(s.canJump([1, 0, 1, 0]))      # Expected: False
+if __name__ == "__main__":
+    assert can_reach_end([1, 4, 0, 0, 0, 2, 0]) is True
+    assert can_reach_end([2, 1, 0, 0, 5]) is False
+    assert can_reach_end([0]) is True
+    assert can_reach_end([0, 3]) is False
+    assert can_reach_end([1, 0, 1]) is False
+    assert can_reach_end([3, 0, 0, 0]) is True
+    assert can_reach_end([]) is True
+    rng = random.Random(10)
+    for _ in range(500):
+        data = [rng.randint(0, 3) for _ in range(rng.randint(1, 10))]
+        assert can_reach_end(data) == _brute(data), data
+    print("ok")

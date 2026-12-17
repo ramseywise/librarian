@@ -184,9 +184,13 @@ def deck_parts(spec: Path) -> list[dict[str, Any]]:
     ]
 
 
+# libyaml's safe loader parses the decks about ten times faster than the pure-Python one.
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
 def _load_spec(spec: Path) -> dict[str, Any]:
     try:
-        data = yaml.safe_load(spec.read_text(encoding="utf-8"))
+        data = yaml.load(spec.read_text(encoding="utf-8"), Loader=_YAML_LOADER)
     except (OSError, yaml.YAMLError) as e:
         log.warning("slides.spec_unreadable", spec=spec.name, error=str(e))
         return {}

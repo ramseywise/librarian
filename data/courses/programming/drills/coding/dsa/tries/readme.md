@@ -1,16 +1,23 @@
 ---
-imported_hash: 1e7e1beb45a4bad1
 title: Tries
-summary: A Trie (prefix tree) is a tree-like data structure that stores strings character by character.
+summary: 'Prefix trees store many words so that sharing a prefix means sharing work, for autocomplete and for searching a grid for many words.'
 order: 227
 kind: reading
 section: Coding / Dsa / Tries
-source: learn-ai-engineering/programming/drills/coding/dsa/tries/Readme.md
+source: original
 ---
 
 # Tries
 
-A Trie (prefix tree) is a tree-like data structure that stores strings character by character. It enables efficient prefix-based operations — insert, search, and startsWith — all in O(L) time where L is the string length.
+A trie (prefix tree) stores words one letter per edge, so words that start the same way share a path. Asking "does any
+word start with these letters?" is one walk down the tree, no matter how many words are stored. Reach for a trie when
+a problem has many words and many prefix questions, or when a search over letters should stop as soon as no word can
+continue.
 
-- Design a simple **Trie** that supports insert and search operation [[Solution](trie/)] [[Thinking](trie/thinking.md)]
-- Word Search II [[Leetcode](https://leetcode.com/problems/word-search-ii/)] [[Solution](word-search-2)] [[Thinking](word-search-2/thinking.md)]
+The first problem builds the structure. The second uses it as a pruning tool inside a depth-first search, which is where
+it saves the most time.
+
+| Problem | Idea it drills | Time |
+|---|---|---|
+| [Trie](trie/readme.md) | Letter-to-child map, end-of-word flag, pass-through count | O(L) per call |
+| [Word search 2](word-search-2/readme.md) | Walk grid and trie together; prune dead prefixes | O(m * 3^L) worst |

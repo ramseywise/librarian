@@ -36,6 +36,8 @@ CURRENT = "current"
 # Builds kept after a successful one (the live one included), so a rollback is a repoint.
 KEEP_BUILDS = 3
 _BUILD_FILE_RE = re.compile(r"^[0-9a-f]{12}\.duckdb$")
+# What `_build_into` writes before the rename, and DuckDB's write-ahead log beside it.
+_PARTIAL_BUILD_RE = re.compile(r"\.duckdb\.\d+\.tmp(\.wal)?$")
 # Meta rows that depend on when the build ran, not on what it contains.
 _VOLATILE_META = ("built_at",)
 
@@ -87,6 +89,17 @@ def prune(index_dir: Path, keep: int = KEEP_BUILDS) -> list[Path]:
     return removed
 
 
+def _remove_partial_builds(index_dir: Path) -> None:
+    """Delete what killed builds left behind (a full-size file each). Call it holding `_build_lock`.
+
+    Every build in the directory holds that lock, so a partial file seen under it has no writer.
+    """
+    for p in index_dir.iterdir():
+        if _PARTIAL_BUILD_RE.search(p.name):
+            log.info("index.partial_build_removed", file=p.name)
+            p.unlink(missing_ok=True)
+
+
 def _stamp(con: duckdb.DuckDBPyConnection, build_id: str) -> None:
     """Record what built the file, so a reader can refuse one made with another model."""
     index._write_embedding_meta(con)  # embedding_model and embedding_dim, as the index records them
@@ -107,6 +120,7 @@ def build_artifact(
     target = out or corpus.INDEX_DIR / f"{build_id}.duckdb"
     target.parent.mkdir(parents=True, exist_ok=True)
     with _build_lock(target.parent):
+        _remove_partial_builds(target.parent)
         _build_into(target, build_id, base)
         repoint(target.parent, target)
         prune(target.parent, keep)
@@ -182,14 +196,22 @@ def canonical_digest(path: Path) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """`librarian index build [--out FILE] [--keep N]`."""
+    """`librarian index build [--out FILE] [--keep N] [--incremental]`."""
     ap = argparse.ArgumentParser(prog="librarian index build", description=__doc__)
     ap.add_argument(
         "--out", type=Path, help="file to write (default: <state dir>/index/<id>.duckdb)"
     )
     ap.add_argument("--keep", type=int, default=KEEP_BUILDS, help="builds to keep (default 3)")
+    ap.add_argument(
+        "--incremental",
+        action="store_true",
+        help="start from the build `current` names and embed only the pages that changed;"
+        " from scratch when there is none, or it has another schema or embedding model",
+    )
     args = ap.parse_args(argv)
-    path = build_artifact(args.out, keep=args.keep)
+    index_dir = args.out.parent if args.out else corpus.INDEX_DIR
+    base = resolve_current(index_dir) if args.incremental else None
+    path = build_artifact(args.out, base=base, keep=args.keep)
     print(f"{path}  current -> {path.name}  digest {canonical_digest(path)[:16]}")
     return 0
 

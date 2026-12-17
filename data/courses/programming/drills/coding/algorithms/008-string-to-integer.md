@@ -1,7 +1,6 @@
 ---
-imported_hash: 5e09c153e6c341f5
 title: LC 8 — String to Integer (atoi)
-summary: 'Implement atoi: convert a string s to a 32-bit signed integer.'
+summary: 'Parse a leading integer out of a messy text line, skipping spaces, reading a sign and digits, and clamping to 32 bits (atoi).'
 order: 10
 kind: drill
 section: Coding / Algorithms
@@ -12,75 +11,152 @@ timebox_min: 25
 wiki:
 - math-strings
 url: https://leetcode.com/problems/string-to-integer-atoi/
-source: learn-ai-engineering/programming/drills/coding/algorithms/008-string-to-integer.md
+source: original
 ---
 
 ## Prompt
 
-Implement `atoi`: convert a string `s` to a 32-bit signed integer. Skip leading
-spaces, read an optional `+`/`-` sign, then consume consecutive digits, stopping at
-the first non-digit character. Ignore any trailing characters. If no digits were
-read, return `0`. Clamp the result to the 32-bit signed range `[-2^31, 2^31 - 1]`.
-Example: `"   -42abc"` -> `-42`; `"4193 with words"` -> `4193`; `"words 99"` -> `0`.
+A sensor sends lines such as `"   -42 units"`. You need the number at the front, and you must be forgiving about the
+rest. This is the string to integer (atoi) problem.
+
+Write `parse_reading(line)` that follows these rules, in this order:
+
+1. Skip any leading spaces. Only the space character `' '` counts, not tabs.
+2. Read one optional sign, `+` or `-`.
+3. Read digits `0` to `9` until the first character that is not a digit, or the end of the line.
+4. If there were no digits, the result is 0.
+5. Clamp the result to the signed 32-bit range: anything above 2,147,483,647 becomes 2,147,483,647, and anything below
+   -2,147,483,648 becomes -2,147,483,648.
+
+- Don't call `int()` on the whole line. A line can have 100,000 digits, and Python refuses to parse that many at once.
+  Stop reading as soon as the value passes the limit.
+- Leading zeros are fine. Anything after the digits is ignored.
+
+Example: `parse_reading("   -42 units")` is `-42`. The spaces are skipped, the sign makes it negative, the digits `42`
+are read, and the space after them ends the number.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def parse_reading(line: str) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+import re
+
+assert parse_reading("   -42 units") == -42
+assert parse_reading("4193 with words") == 4193
+# words first means no number
+assert parse_reading("words 987") == 0
+assert parse_reading("") == 0
+assert parse_reading("   ") == 0
+# a sign alone, or two signs
+assert parse_reading("-") == 0
+assert parse_reading("+-5") == 0
+assert parse_reading("+7") == 7
+# a space after the sign ends it
+assert parse_reading("- 5") == 0
+# only spaces are skipped
+assert parse_reading("\t5") == 0
+# leading zeros, and a decimal point stops the read
+assert parse_reading("  -0012a") == -12
+assert parse_reading("3.99") == 3
+# clamping at both ends, and exactly on the limit
+assert parse_reading("2147483647") == 2147483647
+assert parse_reading("2147483648") == 2147483647
+assert parse_reading("-2147483648") == -2147483648
+assert parse_reading("-2147483649") == -2147483648
+assert parse_reading("99999999999999999999") == 2147483647
+
+
+def reference(line):
+    m = re.match(r" *([+-]?)([0-9]+)", line)
+    if not m:
+        return 0
+    value = int(m.group(2))
+    value = -value if m.group(1) == "-" else value
+    return max(-(2**31), min(2**31 - 1, value))
+
+
+rng = random.Random(8)
+for _ in range(2000):
+    line = "".join(rng.choice(" +-0123456789a.") for _ in range(rng.randint(0, 14)))
+    assert parse_reading(line) == reference(line), repr(line)
+# int() on 100,000 digits raises an error; an Arabic-Indic digit is not a digit here
+assert parse_reading("٣") == 0
+assert parse_reading("9" * 100_000) == 2147483647
+assert parse_reading("-" + "9" * 100_000) == -2147483648
+assert parse_reading(" " * 100_000 + "12") == 12
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Scan the string as a small state machine: first skip leading spaces, then read an optional sign character.
+Think of the line as three stages with an index moving through it: spaces, then a sign, then digits. What does each
+stage do when its character is missing?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Consume digits while building result = result * 10 + digit, stopping as soon as you hit a non-digit character.
+Build the number one digit at a time with `value = value * 10 + digit`. Clamp against the limit that matches the sign,
+and stop reading as soon as you pass it, so the value never grows large.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Detect 32-bit overflow immediately after each multiply-and-add and clamp to INT_MAX or INT_MIN based on the sign, giving an O(n) single pass.
+Keep `i`. While `line[i] == " "`, advance. If the next character is `+` or `-`, set `sign` and advance. Then while
+`line[i]` is a digit, update `value`. If `value > limit` where `limit = 2**31 - 1` for plus or `2**31` for minus,
+return the clamped number at once.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: three stages and an early clamp</summary>
 
-Scan the characters as a careful state machine: first skip leading spaces and read an optional +/- sign. Then consume digits, building the result as result * 10 + digit, stopping at the first non-digit. The tricky part is 32-bit overflow: after each multiply-and-add, detect that the accumulation wrapped and clamp to INT_MAX or INT_MIN according to the sign. Anything that isn't a valid prefix yields 0.
+Each stage moves the index forward over what it recognises and leaves it alone otherwise, so a missing sign or missing
+digits needs no special code: no digits means `value` stays 0. The limit for a negative number is one larger than for
+a positive one, because -2,147,483,648 fits. Checking the limit after each digit keeps the value small.
 
 ```python
-skip leading spaces
-read optional '+' / '-' -> sign
-result = 0
-while next char c is a digit:
-    d = c - '0'
-    result = result * 10 + d
-    if overflow detected:
-        return sign > 0 ? INT_MAX : INT_MIN
-return sign * result
+def parse_reading(line: str) -> int:
+    i, n = 0, len(line)
+    while i < n and line[i] == " ":
+        i += 1
+    sign = 1
+    if i < n and line[i] in "+-":
+        sign = -1 if line[i] == "-" else 1
+        i += 1
+    limit = 2**31 if sign < 0 else 2**31 - 1
+    value = 0
+    while i < n and "0" <= line[i] <= "9":
+        value = value * 10 + (ord(line[i]) - ord("0"))
+        if value > limit:
+            return sign * limit
+        i += 1
+    return sign * value
 ```
 
-**Complexity** — time O(n); space O(1)
-
-Full Python solution: `LeetCodeCheat/string-to-integer-atoi.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n) time in the worst case (all spaces), and the digit loop stops after about 10 digits past the
+zeros. O(1) memory.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/008-string-to-integer.yaml`.
+- **Common slip**: no clamp. `"99999999999999999999"` returns the full 20-digit number, and the clamping tests catch
+  it.
+- **Another slip**: using `line[i].isdigit()`, which also accepts other Unicode digits. Here only `0` to `9` count.
+- **Follow-up**: why is the negative limit one larger than the positive one?
+- Similar problem: [LeetCode 8](https://leetcode.com/problems/string-to-integer-atoi/).

@@ -101,7 +101,7 @@ def expansion_section(seed_paths: list[str]) -> str:
         con.close()
 
     lines = [
-        f"- **{meta.get(path, (path, ''))[0]}** (`{path}`) "
+        f"- **{meta.get(path, (Path(path).stem, ''))[0]}** (`{corpus.wiki_ref(path)}`) "
         f"— {rel} of `{Path(sorted(seeds)[0]).stem}`\n"
         f"  {meta.get(path, ('', ''))[1]}"
         for path, rel, seeds in neighbours
@@ -136,13 +136,13 @@ def search_text(query: str, domain: str = "", limit: int = 10, expand: bool = Fa
 
     results = []
     for path, title, tags, summary, content, backlinks, _score in rows:
+        ref = corpus.course_ref(path) if in_courses else corpus.wiki_ref(path)
         location = (
-            f"Page: `{corpus.course_ref(path)}`\nDomain: {corpus.course_domain(path)}\n"
+            f"Page: `{ref}`\nDomain: {corpus.course_domain(path)}\n"
             if in_courses
-            else f"Path: `{path}`\nTags: {tags} · Backlinks: {backlinks}\n"
+            else f"Path: `{ref}`\nTags: {tags} · Backlinks: {backlinks}\n"
         )
         if path in best:
-            ref = corpus.course_ref(path) if in_courses else path
             results.append(
                 f"**{title}**\n{location}Summary: {summary}\n" + best_section_block(ref, best[path])
             )

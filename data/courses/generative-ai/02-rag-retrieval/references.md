@@ -163,7 +163,7 @@ source: learn-ai-engineering/generative-ai/02-rag-retrieval/references.md
 | [Lin 2004, ROUGE: A Package for Automatic Evaluation of Summaries](https://openalex.org/W2154652894) | ⚑ | 5 | 4 | read ([PDF](../01-llm-fundamentals/sources/lin-2004-rouge.pdf)) |
 | [Fan 2019, ELI5: Long Form Question Answering](https://arxiv.org/abs/1907.09190) | ACL (1) 2019 | 5 | 3 | read ([PDF](sources/fan-2019-eli5.pdf)) |
 
-19 more in [the citation report](../../scripts/papers/reports/citegraph-rag.md).
+19 more in the citation report (`scripts/papers/citegraph.py report --home rag`).
 <!-- citegraph:origins end -->
 
 ## AI Papers of the Week

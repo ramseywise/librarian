@@ -236,7 +236,7 @@ These PDFs came in with the old `readings/` folder. They are not cited by the 01
 | [Wei 2022, Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models](https://doi.org/10.52202/068431-1800) | NeurIPS 2022 | 20 | 3 | read ([PDF](../../ai-engineering/01-prompt-engineering/sources/wei-2022-chain-thought-prompting-elicits-reasoning.pdf)) |
 | [Kudo 2018, SentencePiece: A simple and language independent subword tokenizer and](https://arxiv.org/abs/1808.06226) | EMNLP (Demonstration) 2018 | 19 | 6 | read ([PDF](sources/kudo-2018-sentencepiece.pdf)) |
 
-96 more in [the citation report](../../scripts/papers/reports/citegraph-llm-fundamentals.md).
+96 more in the citation report (`scripts/papers/citegraph.py report --home llm-fundamentals`).
 <!-- citegraph:origins end -->
 
 ## AI Papers of the Week

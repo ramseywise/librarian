@@ -506,7 +506,7 @@ information retrieval, recommenders, time series and product metrics).
 
 ### M10. Explain the bias-variance tradeoff and place common models on it.
 
-**Answer:** Expected test error = bias² + variance + noise. Bias is error from a model too simple for the pattern; variance is error from sensitivity to the particular training set. Linear and logistic regression and Naive Bayes are high bias, low variance. Deep trees and k-nearest neighbours with small k are low bias, high variance. Bagging lowers variance, boosting lowers bias, regularisation trades variance for bias.
+**Answer:** Expected test error = bias² + variance + noise. Bias is how far off the model is on average because it cannot represent the pattern; variance is how much its predictions move when the training sample changes. Linear and logistic regression and Naive Bayes are high bias, low variance. Deep trees and k-nearest neighbours with small k are low bias, high variance. Bagging lowers variance, boosting lowers bias, regularisation trades variance for bias.
 
 **Deeper:** [statistical foundations](../../../data-science/01-classical-ml/notes/01-statistical-foundations.md) · Lab: [overfit_curve.py](../../../data-science/01-classical-ml/practice/overfit_curve.py)
 
@@ -682,7 +682,7 @@ information retrieval, recommenders, time series and product metrics).
 
 ### U6. What does the expectation-maximisation (EM) algorithm do?
 
-**Answer:** It fits a model with hidden variables, such as the cluster labels of a Gaussian mixture, by alternating two steps. The E-step computes each point's responsibilities: the probability that it came from each component under the current parameters. The M-step re-fits the weights, means and covariances using those responsibilities as weights. The likelihood never falls, but EM finds only a local optimum, so run several restarts and keep the best.
+**Answer:** It fits a model with hidden variables, such as the cluster labels of a Gaussian mixture, by alternating two steps. The E-step computes each point's responsibilities: the probability that it came from each component under the current parameters. The M-step re-fits the weights, means and covariances using those responsibilities as weights. The likelihood never falls, but EM finds only a local optimum, so start it from several initialisations and take the fit with the highest likelihood.
 
 **Deeper:** [Bayesian machine learning](../../../data-analytics/04-bayesian-analysis/notes/06-bayesian-machine-learning.md)
 

@@ -335,7 +335,7 @@ If something downstream reads the transcript, such as a model that scores the ca
 ## Pitfalls
 
 - **Benchmarking on read speech.** Clean audiobook WER predicts little about a call centre. Build a test set from your own channel.
-- **Confirming nothing.** A misheard amount becomes a real action. Read back any value you will act on, and confirm it before calling the tool.
+- **Confirming nothing.** A misheard amount becomes a real action. Read back any value you will act on, and confirm it before calling the tool. [Chapter 4b](04b-phone-lines-and-product-vocabulary.md#reading-back) covers when to read back and how.
 - **Telling the model it said what it never said.** Commit only spoken text to history, as the state machine above does.
 - **Treating the VAD threshold as a detail.** It decides both responsiveness and how often you cut people off.
 - **Assuming a voice is proof of identity.** Short samples can clone a voice. Use a real authentication factor for account actions.
@@ -374,4 +374,4 @@ If something downstream reads the transcript, such as a model that scores the ca
 
 ## Next
 
-[Chapter 5 — How image generators work](05-how-image-generators-work.md) turns from understanding media to making it, starting with how a diffusion model gets from noise to a picture.
+[Chapter 4b — Phone lines and product vocabulary](04b-phone-lines-and-product-vocabulary.md) takes the same agent onto a phone call, where the audio is narrower and the caller uses product names the recogniser has never heard.

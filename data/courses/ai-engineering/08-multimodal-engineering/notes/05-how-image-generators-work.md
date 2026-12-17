@@ -2,7 +2,7 @@
 imported_hash: fef66108a68648dc
 title: 5 — How Image Generators Work
 summary: Marketing for the invoice assistant wants generated illustrations for its help pages, and a developer's first attempt behaves strangely.
-order: 7
+order: 8
 kind: reading
 section: Notes
 origin: synthesis

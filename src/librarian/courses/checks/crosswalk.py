@@ -10,7 +10,6 @@ without being named: `librarian wiki check` owns that blocker.
 Checks, one line per problem, exit 1 on any:
 - every `units:` entry in drill and round frontmatter exists, relative to the courses dir;
 - every relative link in those files resolves and does not point at a gitignored file.
-programming/drills/coding/dsa/ is upstream material, so its links are not checked and it has no units.
 
 `units:` accepts an inline list or a YAML block list, of folders or single lessons:
     units: [programming/sql, data-analytics/06-applied-analyses/06-sql-for-analytics.md]
@@ -41,7 +40,6 @@ from librarian.wiki.course_leaks import reaches_private
 
 ROOTS = ("programming/drills/", "interviewing/")
 DRILLS = "programming/drills/"
-SKIP_LINKS = "programming/drills/coding/dsa/"
 LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HEADER = """# Crosswalk: curriculum to practice
 
@@ -99,8 +97,6 @@ def validate(files: dict[str, str], root: Path) -> tuple[list[str], dict[str, li
                 problems.append(f"{name}: unit does not exist: {unit}")
             else:
                 pending.append((name, unit))
-        if name.startswith(SKIP_LINKS):
-            continue
         base = (root / name).parent
         for target in link_targets(text):
             if reaches_private(target, root / name, root):

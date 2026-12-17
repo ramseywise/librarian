@@ -1,27 +1,28 @@
 ---
-imported_hash: 1a7d4dc848efb5bd
 title: ML coding drills
-summary: Implement the maths an AI-engineering round asks for from scratch in NumPy — no sklearn, no torch.
+summary: Nine short exercises that build common machine-learning maths in plain NumPy and check it with tests.
 order: 237
 kind: reading
 section: Coding / Ml coding
-source: learn-ai-engineering/programming/drills/coding/ml-coding/README.md
+source: original
 ---
 
 # ML coding drills
 
-Implement the maths an AI-engineering round asks for from scratch in NumPy — no sklearn, no torch. Bank entries with the grading signals are in [`practice/interviewing/rounds/coding-challenge/questions.md`](../../../../interviewing/rounds/coding-challenge/questions.md) §ML coding.
+Nine short exercises in plain NumPy. Each asks for a calculation that a library normally does for you, and the tests check
+the numbers as well as the shapes. Write down the shape of every array before you code.
+
+Start with softmax and cosine similarity, because later drills reuse both. What an interviewer looks for is in
+[the coding question bank](../../../../interviewing/rounds/coding-challenge/questions.md), under "ML Coding".
 
 | Drill | Difficulty |
 |---|---|
-| [Cosine similarity in NumPy](cosine-similarity-numpy.md) | easy |
-| [Debug an embeddings pipeline](debug-embeddings.md) | medium |
-| [Gradient check: MSE for linear regression](gradient-check-numpy.md) | medium |
-| [K-means in NumPy](kmeans-numpy.md) | medium |
-| [Logistic regression in NumPy](logistic-regression-numpy.md) | hard |
-| [Low-rank approximation with the SVD](low-rank-svd.md) | medium |
-| [Self-attention forward pass](self-attention-forward.md) | hard |
 | [Softmax in NumPy](softmax-numpy.md) | easy |
+| [Cosine similarity in NumPy](cosine-similarity-numpy.md) | easy |
 | [Softmax cross-entropy: stable loss and its gradient](softmax-cross-entropy-grad.md) | medium |
-
-Source: [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/aieng-*.yaml`, converted 2026-10-29. The gradient-check, softmax cross-entropy and SVD drills are original to this repo.
+| [Gradient check: MSE for linear regression](gradient-check-numpy.md) | medium |
+| [Debug an embeddings pipeline](debug-embeddings.md) | medium |
+| [K-means in NumPy](kmeans-numpy.md) | medium |
+| [Low-rank approximation with the SVD](low-rank-svd.md) | medium |
+| [Logistic regression in NumPy](logistic-regression-numpy.md) | hard |
+| [Self-attention forward pass](self-attention-forward.md) | hard |

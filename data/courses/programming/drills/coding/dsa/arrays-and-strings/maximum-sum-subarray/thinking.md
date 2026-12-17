@@ -1,40 +1,60 @@
 ---
-imported_hash: 75ec8f7ea4c77f8b
-title: Maximum Sum Subarray (Kadane's) — First-Principles Thinking Guide
-summary: 'At each position, decide: extend the current subarray or start fresh?'
+title: 'Maximum sum subarray: how to think about it'
+summary: 'Why a running total that restarts when it goes negative finds the best contiguous stretch in one pass.'
 order: 121
 kind: reading
 section: Coding / Dsa / Arrays and strings / Maximum sum subarray
-source: learn-ai-engineering/programming/drills/coding/dsa/arrays_and_strings/maximum_sum_subarray/THINKING.md
+source: original
 ---
 
-# Maximum Sum Subarray (Kadane's) — First-Principles Thinking Guide
+# Maximum sum subarray: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Find the contiguous subarray with the largest sum.
+Try every start day and every end day, and add up each run. That is O(n^2) pairs, and O(n^3) if you re-add each run
+from scratch. Keeping a running sum per start day brings it to O(n^2), which is still too slow for a long list.
 
-## 2. Key Insight (Kadane's Algorithm)
+## The idea
 
-At each position, decide: **extend** the current subarray or **start fresh**?
+Ask a smaller question at each day: what is the best run that ends exactly here? That run is either the day by itself
+or the best run ending yesterday with today added. So `ending_here = max(value, ending_here + value)`. The overall
+answer is the largest `ending_here` seen on any day, because the best run must end somewhere.
 
-`max_ending_here = max(nums[i], max_ending_here + nums[i])`
+The max says when to restart. If the run ending yesterday has a negative total, adding it to today only makes things
+worse, so you drop it and start fresh. A prefix with a negative sum is never worth keeping in front of anything.
 
-If adding the current element makes the running sum negative, it's better to start a new subarray from the current element.
+## Walk through
 
-## 3. Building the Solution
+Using `[2, -4, 3, 5, -2, 4, -9, 1]`:
 
-```text
-max_overall = -infinity
-max_ending_here = 0
+| day value | ending_here | best |
+|-----------|-------------|------|
+| 2 | 2 | 2 |
+| -4 | -2 | 2 |
+| 3 | 3 | 3 |
+| 5 | 8 | 8 |
+| -2 | 6 | 8 |
+| 4 | 10 | 10 |
+| -9 | 1 | 10 |
+| 1 | 2 | 10 |
 
-For each element:
-    max_ending_here += element
-    max_overall = max(max_overall, max_ending_here)
-    If max_ending_here < 0: reset to 0, update start index
-```
+On the day with value 3, yesterday's run total was -2, so `max(3, -2 + 3)` restarts at 3.
 
-## 4. Complexity
+## Cost
 
-**Time**: O(n) — single pass.
-**Space**: O(1) — only tracking sums and indices.
+O(n) time for n days, one pass. O(1) space: two integers.
+
+## Slips
+
+- Starting both variables at 0. With all-negative input that returns 0, an empty run, which the problem forbids. Start
+  from the first value.
+- Resetting `ending_here` to 0 when it goes negative and then skipping the update of `best`. The reset has to happen
+  after the day's value has been considered.
+- Updating `best` before `ending_here`, so it lags one day behind.
+- Treating a run total of exactly 0 as a reason to restart. Either choice gives the same sum, but be consistent.
+
+## Go further
+
+- How would you also return the first and last day of the best run?
+- What changes if the days are arranged in a circle, so a run may wrap from the end back to the start?
+- What if the run may have at most k days?

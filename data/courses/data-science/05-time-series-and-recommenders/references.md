@@ -55,6 +55,14 @@ source: learn-ai-engineering/data-science/05-time-series-and-recommenders/refere
 | De Meer Pardo et al., *GraLMatch: Matching Groups of Entities with Graphs and Language Models* (EDBT 2025) | Pairwise F1 against group F1 before and after cleanup. With DistilBERT on real companies 96.53 falls to 56.92 and recovers to 91.64; its securities data doesn't fall | [arXiv](https://arxiv.org/abs/2406.15015) | [04](notes/04-entity-matching-and-learning-to-rank.md#splitting-pairs-without-leaking-the-answer) |
 | Park and Marcotte, *Flaws in evaluation schemes for pair-input computational predictions* (*Nature Methods*, 2012) | The classic statement of pair-class leakage, from protein interactions, and when a seen-entity score is still fine | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3531800/) | [04](notes/04-entity-matching-and-learning-to-rank.md#splitting-pairs-without-leaking-the-answer) |
 
+### Order lines and repeat buying
+
+| Paper | Why read it | Link | Maps to |
+|---|---|---|---|
+| Ariannezhad et al., *ReCANet: A Repeat Consumption-Aware Neural Network for Next Basket Recommendation in Grocery Shopping* (SIGIR 2022) | How much of next-basket recall comes from items the shopper has bought before, on six consumer grocery datasets. Not trade orders, and no message to read | [PDF](https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/ariannezhad-2022-recanet.pdf), [DOI](https://doi.org/10.1145/3477495.3531708) | [04b](notes/04b-matching-order-lines-to-a-catalogue.md#choosing-one) |
+| Hu et al., *Modeling Personalized Item Frequency Information for Next-basket Recommendation* (SIGIR 2020) | How often each person bought each item, as the main signal. Abstract read | [arXiv](https://arxiv.org/abs/2006.00556) | [04b](notes/04b-matching-order-lines-to-a-catalogue.md#choosing-one) |
+| Ai et al., *A Zero Attention Model for Personalized Product Search* (CIKM 2019) | When personal history should not decide a search. Abstract read | [arXiv](https://arxiv.org/abs/1908.11322) | [04b](notes/04b-matching-order-lines-to-a-catalogue.md#a-buyer-youve-never-seen) |
+
 ### Learning a similarity function
 
 | Paper | Why read it | Link | Maps to |

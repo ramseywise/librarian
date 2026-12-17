@@ -1,47 +1,61 @@
-"""
-https://leetcode.com/problems/implement-stack-using-queues/
+"""A stack built on one FIFO queue: each push rotates the queue so the newest item sits at the front."""
+from __future__ import annotations
 
-Implement a last-in-first-out (LIFO) stack using only two queues.
-The implemented stack should support push, top, pop, and empty.
-
-Key Insight: After each push, rotate the queue so the newest element
-is at the front. This makes pop and top O(1) at the cost of O(n) push.
-"""
+import random
 from collections import deque
 
 
-class MyStack:
-    def __init__(self):
-        # Step 1: We only need a single queue
-        self.queue = deque()
+class QueueStack:
+    def __init__(self) -> None:
+        # Only append, popleft, [0] and len are used, so this is a plain FIFO queue.
+        self._queue: deque[int] = deque()
 
     def push(self, x: int) -> None:
-        # Step 2: Add the new element to the back of the queue
-        self.queue.append(x)
-
-        # Step 3: Rotate all previous elements behind the new one
-        #         This puts the newest element at the front (LIFO order)
-        for _ in range(len(self.queue) - 1):
-            self.queue.append(self.queue.popleft())
+        self._queue.append(x)
+        # Rotate every older item behind the new one; the new item is then the oldest in the queue.
+        for _ in range(len(self._queue) - 1):
+            self._queue.append(self._queue.popleft())
 
     def pop(self) -> int:
-        # Step 4: The front of the queue is the "top" of the stack
-        return self.queue.popleft()
+        if not self._queue:
+            raise IndexError("pop from empty stack")
+        return self._queue.popleft()
 
     def top(self) -> int:
-        # Step 5: Peek at the front
-        return self.queue[0]
+        if not self._queue:
+            raise IndexError("top of empty stack")
+        return self._queue[0]
 
     def empty(self) -> bool:
-        return len(self.queue) == 0
+        return not self._queue
 
 
-# ---- Quick verification ----
-stack = MyStack()
-stack.push(1)
-stack.push(2)
-print(stack.top())    # Expected: 2
-print(stack.pop())    # Expected: 2
-print(stack.empty())  # Expected: False
-print(stack.pop())    # Expected: 1
-print(stack.empty())  # Expected: True
+if __name__ == "__main__":
+    s = QueueStack()
+    assert s.empty()
+    for v in (1, 2, 3):
+        s.push(v)
+    assert s.top() == 3 and s.pop() == 3 and s.pop() == 2
+    s.push(4)
+    assert s.top() == 4 and s.pop() == 4 and s.pop() == 1 and s.empty()
+    for call in (s.pop, s.top):
+        try:
+            call()
+        except IndexError:
+            pass
+        else:
+            raise AssertionError("expected IndexError")
+
+    rng = random.Random(7)
+    for _ in range(200):
+        s, model = QueueStack(), []
+        for _ in range(60):
+            if model and rng.random() < 0.45:
+                assert s.top() == model[-1]
+                assert s.pop() == model.pop()
+            else:
+                x = rng.randint(0, 99)
+                s.push(x)
+                model.append(x)
+            assert s.empty() == (not model)
+    print("ok")

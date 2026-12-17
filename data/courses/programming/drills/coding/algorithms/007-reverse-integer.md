@@ -1,85 +1,137 @@
 ---
-imported_hash: e7d4a8a18fb26377
 title: LC 7 — Reverse Integer
-summary: Given a signed 32-bit integer x, return x with its digits reversed, keeping the sign.
+summary: 'Reverse the digits of a signed 32-bit integer, keeping the sign and returning 0 if the result overflows (reverse integer).'
 order: 9
 kind: drill
 section: Coding / Algorithms
 track: coding
 topic: algorithms
-difficulty: medium
+difficulty: easy
 timebox_min: 25
 wiki:
 - math-strings
 url: https://leetcode.com/problems/reverse-integer/
-source: learn-ai-engineering/programming/drills/coding/algorithms/007-reverse-integer.md
+source: original
 ---
 
 ## Prompt
 
-Given a signed 32-bit integer `x`, return `x` with its digits reversed, keeping the
-sign. If the reversed value falls outside the 32-bit signed range
-`[-2^31, 2^31 - 1]`, return `0`. Example: `x = 123` -> `321`; `x = -123` -> `-321`;
-`x = 120` -> `21`.
+A counter display shows a signed number and a mirror test flips its digits: 123 becomes 321, and -450 becomes -54. The
+display can only hold a signed 32-bit integer, from -2,147,483,648 to 2,147,483,647. This is the reverse integer
+problem.
+
+Write `mirror_count(n)` returning `n` with its decimal digits reversed and its sign kept. If the reversed number does
+not fit in 32 bits, return 0.
+
+- `n` is itself a signed 32-bit integer.
+- Trailing zeros vanish when reversed, because they become leading zeros.
+- Do the work with arithmetic on digits (`%` and `//`). Don't convert to a string. Python integers never overflow, so
+  you must check the range yourself.
+- Take care with negative numbers: in Python, `-123 % 10` is `7`, not `-3`.
+
+Example: `mirror_count(-450)` is `-54`. The digits of 450 reversed are 054, which is 54, and the sign stays negative.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def mirror_count(n: int) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+assert mirror_count(-450) == -54
+assert mirror_count(123) == 321
+assert mirror_count(0) == 0
+# trailing zeros vanish
+assert mirror_count(1200) == 21
+# a negative sign is kept
+assert mirror_count(-123) == -321
+# the reverse just fits
+assert mirror_count(1463847412) == 2147483641
+assert mirror_count(-1463847412) == -2147483641
+# the reverse is too big for 32 bits
+assert mirror_count(1534236469) == 0
+assert mirror_count(2147483647) == 0
+# the reverse of the most negative number is far out of range
+assert mirror_count(-2147483648) == 0
+
+
+def reference(n):
+    sign = -1 if n < 0 else 1
+    r = sign * int(str(abs(n))[::-1])
+    return r if -(2**31) <= r <= 2**31 - 1 else 0
+
+
+rng = random.Random(7)
+# there is no input here big enough to make a slow solution slow, so this is a bulk check instead
+for _ in range(200_000):
+    n = rng.randint(-(2**31), 2**31 - 1)
+    assert mirror_count(n) == reference(n), n
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Work on the absolute value and peel off digits one at a time using mod and integer division by 10.
+Peel off the last digit with `% 10`, shrink the number with `// 10`, and push the digit onto the end of a result with
+`result * 10 + digit`. What do you do about the sign so these operators behave?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Rebuild the reversed number by repeatedly multiplying the accumulator by 10 and adding the next digit, then restore the original sign at the end.
+Work on `abs(n)` and put the sign back at the end. Then the digit loop never meets a negative number. Where should the
+range check go: inside the loop, or once at the end?
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Guard against 32-bit overflow by checking after each step that dividing the accumulator back by the same power of ten still returns the digit you added. Return 0 if not.
+Python integers don't overflow, so one check at the end is enough. Compute `result` for the absolute value, apply the
+sign, and return 0 unless `-2**31 <= result <= 2**31 - 1`.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: peel digits off the absolute value</summary>
 
-Pull digits off the number one at a time with mod/divide by 10. Rebuild the reversed value by multiplying the accumulator by 10 and adding each digit. Handle the sign separately by working on the absolute value. The one subtlety is 32-bit overflow: after each step check that dividing the accumulator back by the current power of ten still yields the digit you added. If it doesn't, the value overflowed, so return 0.
+Taking the absolute value first means `%` and `//` always see a non-negative number, so they give plain digits. Each
+loop step moves the last digit of `rest` onto the end of `result`. Because Python never overflows, you can finish the
+reversal and then test the signed result against the 32-bit range, which is also the check that carries over to
+languages with fixed-width integers (done there before each multiply).
 
 ```python
-sign = sign(x); x = abs(x)
-digits = []
-while x != 0: digits.push(x % 10); x /= 10
-result = 0; pow = 1
-for d in digits (most significant first):
-    result += pow * d
-    if result / pow != d: return 0     # overflow
-    pow *= 10
-return sign * result
+def mirror_count(n: int) -> int:
+    rest = abs(n)
+    result = 0
+    while rest:
+        rest, digit = divmod(rest, 10)
+        result = result * 10 + digit
+    if n < 0:
+        result = -result
+    if -(2**31) <= result <= 2**31 - 1:
+        return result
+    return 0
 ```
 
-**Complexity** — time O(log10(x)) — number of digits; space O(log10(x))
-
-Full Python solution: `LeetCodeCheat/reverse-integer.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(d) time for d digits, which is at most 10. O(1) memory.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — Reverse Integer](https://leetcode.com/problems/reverse-integer/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/007-reverse-integer.yaml`.
+- **Common slip**: leaving out the range check. `mirror_count(1534236469)` returns 9646324351 instead of 0, and the
+  overflow tests catch it.
+- **Another slip**: using `%` and `//` directly on a negative number. Python rounds `//` down, so the digits come out
+  wrong, and `-1 // 10` stays `-1`, so the loop never ends. The negative tests time out.
+- **Follow-up**: how would you check for overflow before the multiply if your integers were really 32 bits wide?
+- Similar problem: [LeetCode 7](https://leetcode.com/problems/reverse-integer/).

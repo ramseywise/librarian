@@ -34,6 +34,15 @@ This repo contains the material for the "Building Agents from Scratch" workshop.
 
 Eval questions and answers taken from the RACE evals from [Deepresearch Bench](https://github.com/Ayanami0730/deep_research_bench)
 
+The judging criteria (1 MB) are not stored here. Fetch them before running an eval, from this folder:
+
+```bash
+curl -fsSL --create-dirs -o data/criteria_data/criteria.jsonl \
+  https://raw.githubusercontent.com/Ayanami0730/deep_research_bench/main/data/criteria_data/criteria.jsonl
+shasum -a 256 data/criteria_data/criteria.jsonl
+# 4dbd2451bc487647b3588193e52b00be1fbe5540174da3b3707db57197697edb
+```
+
 ```bibtex
 @article{du2025deepresearch,
   author    = {Mingxuan Du and Benfeng Xu and Chiwei Zhu and Xiaorui Wang and Zhendong Mao},

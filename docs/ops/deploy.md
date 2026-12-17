@@ -17,6 +17,7 @@ applied): see [`infra/README.md`](../../infra/README.md). It stops at an empty `
 
 Locally the same verbs work with `./librarian --local start` (builds, API on http://127.0.0.1:8000, no TLS).
 `./librarian --dry-run <command>` prints what it would run. Upgrades: `upgrade.md`. Restore: `restore.md`.
+What the stack runs and who can sign in: [docker-and-sign-in.md](docker-and-sign-in.md).
 
 ## Secrets as files (optional)
 

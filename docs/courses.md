@@ -47,9 +47,9 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   leading folder number is dropped from a module title. The course's own pages (`00-start-here`, and
   a `sources` folder with no lessons) are not modules: the catalog serves them as the course's
   `guide`, `readings` and `references`, shown at the end of the course page.
-- `../learn-ai-engineering` is the source and `data/courses/` its mirror: notes, `slides/` deck specs
-  and practice code are authored there and brought in with `uv run librarian courses import [--subject X]
-  [--dry-run]` (`make import-courses`; `src/librarian/courses/importer.py`). Generated lessons and decks carry an
+- Notes, `slides/` deck specs and practice code are authored here, in `data/courses/`. They came from
+  `../learn-ai-engineering`, whose GitHub repo was deleted on 2026-12-01; the local checkout is kept read-only. The
+  importer still reads it: `uv run librarian courses import [--subject X] [--dry-run]` (`make import-courses`; `src/librarian/courses/importer.py`). Generated lessons and decks carry an
   `imported_hash` line; a file edited here (hash mismatch) or written here with no hash is never overwritten
   and is reported as `kept_local_edit`. Practice code comes by sibling git history: files committed since the
   commit recorded in `_mirror.json` are copied when their lab folder is already mirrored (a new lab folder is

@@ -84,7 +84,7 @@ Each question has three parts:
 
 **60-second answer**: Temperature scales the logits before softmax — lower temperature makes the distribution peakier (more deterministic), higher temperature flattens it (more random). At temperature 0 you get greedy decoding; higher temperatures increase diversity and creativity at the cost of coherence.
 
-**One level deeper**: Temperature alone doesn't control all sampling behavior. Top-p (nucleus) sampling truncates the distribution to the smallest set of tokens whose cumulative probability exceeds p, then samples from that set — this avoids sampling from the long tail regardless of temperature. Top-k limits to the k highest probability tokens. In practice: production systems often combine temperature + top-p. For reasoning tasks, low temperature + greedy or beam search. For creative tasks, higher temperature + nucleus. Temperature also interacts with the model's calibration — an overconfident model at T=1 may need T>1 to see diversity.
+**One level deeper**: Temperature alone doesn't control all sampling behavior. Top-p (nucleus) sampling sorts tokens by probability, keeps just enough of them from the top to reach a total of p, and samples among those, so the long tail is cut off whatever the temperature. Top-k limits to the k highest probability tokens. In practice: production systems often combine temperature + top-p. For reasoning tasks, low temperature + greedy or beam search. For creative tasks, higher temperature + nucleus. Temperature also interacts with the model's calibration — an overconfident model at T=1 may need T>1 to see diversity.
 
 **Study ref**: inference-and-sampling guide
 
@@ -94,7 +94,7 @@ Each question has three parts:
 
 ### 8. Walk me through a RAG pipeline
 
-**60-second answer**: Offline: chunk documents, embed each chunk, store in a vector index. Online: embed the query, retrieve top-k similar chunks by cosine/dot-product similarity, inject them into the prompt as context, generate. The core idea: keep knowledge external and updatable instead of baked into weights.
+**60-second answer**: Offline: chunk documents, embed each chunk, store in a vector index. Online: turn the question into a vector with the same model, fetch the k nearest chunks, put them in the prompt, and generate from that. The core idea: keep knowledge external and updatable instead of baked into weights.
 
 **One level deeper**: Each stage has failure modes. Chunking: too small = no context, too large = dilutes relevance, wrong boundary = splits semantic units. Embedding: general-purpose embeddings may miss domain vocabulary; fine-tuning on domain pairs helps. Retrieval: ANN (approximate nearest neighbor) trades recall for speed. Generation: long retrieved context triggers lost-in-the-middle; reranking helps. Key eval split: retrieval quality (recall@k, MRR) is separate from generation quality (faithfulness, answer relevance) — you need both evals.
 
@@ -188,7 +188,7 @@ Each question has three parts:
 
 ### 17. How do you evaluate an LLM system beyond accuracy?
 
-**60-second answer**: Accuracy on a golden set is the floor, not the ceiling. You also need: faithfulness (does the answer match the sources?), answer relevance (does it address the question?), coherence, latency/cost per query, and for RAG systems — retrieval recall separately from generation quality.
+**60-second answer**: Accuracy on a golden set is the floor, not the ceiling. You also need: faithfulness (is every claim supported by the sources?), relevance (did it answer what was asked?), coherence, latency/cost per query, and for RAG systems — retrieval recall separately from generation quality.
 
 **One level deeper**: The RAGAS framework decomposes RAG eval into: faithfulness (generated claims are grounded in retrieved context), answer relevance (the answer addresses the actual question), context precision (retrieved chunks are actually relevant), context recall (the retrieved set covers the needed information). Each measures something different and can fail independently. Beyond RAGAS: calibration (is the model's confidence well-calibrated?), robustness (does it degrade on rephrased queries?), and longitudinal drift (does quality change as the model or data updates?). Production evals need online components — shadow testing, human spot-check queues, and automated flagging of low-confidence outputs.
 
@@ -457,7 +457,7 @@ Solutions:
 
 Know the **Global Interpreter Lock (GIL)**
 
-- Only one Python thread executes Python bytecode at a time.
+- In a standard build, threads take turns: one runs Python code while the others wait.
 - True parallelism requires:
 
   - Multiprocessing

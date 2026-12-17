@@ -1,46 +1,38 @@
-"""
-Sort an array of 0s, 1s and 2s
-https://practice.geeksforgeeks.org/problems/sort-an-array-of-0s-1s-and-2s/0/?ref=self
-"""
+"""Sort a list holding only 0, 1 and 2 in place in one pass with three pointers (Dutch flag), O(n) time."""
+import random
 
 
-def sort_0_1_2s(numbers):
-    """
-    Write a program to sort an array of 0's,1's and 2's in ascending order.
-    """
-    count_zeros = count_ones = count_twos = 0
-    for number in numbers:
-        if number == 0:
-            count_zeros += 1
-        elif number == 1:
-            count_ones += 1
-        elif number == 2:
-            count_twos += 1
-    return (count_zeros, count_ones, count_twos)
+def sort_priorities(tags: list[int]) -> None:
+    low, mid, high = 0, 0, len(tags) - 1
+    # Invariant: tags[:low] are 0, tags[low:mid] are 1, tags[high + 1:] are 2, tags[mid:high + 1] unseen.
+    while mid <= high:
+        if tags[mid] == 0:
+            tags[low], tags[mid] = tags[mid], tags[low]
+            low += 1
+            mid += 1
+        elif tags[mid] == 1:
+            mid += 1
+        else:
+            # The value swapped in from the right is unseen, so mid must not advance.
+            tags[mid], tags[high] = tags[high], tags[mid]
+            high -= 1
 
 
-def main():
-    """
-    driver function
-    """
-    test_cases = int(input())
-    while test_cases > 0:
-        size = int(input())
-        numbers = list(map(int, input().strip().split(" ")))
-        (count_zeros, count_ones, count_twos) = sort_0_1_2s(numbers)
-        counter = count_zeros + count_ones + count_twos
-        i = 0
-        while i < counter:
-            if i < count_zeros:
-                print(0, end=" ")
-            elif i < count_zeros + count_ones:
-                print(1, end=" ")
-            else:
-                print(2, end=" ")
-            i += 1
-
-        test_cases -= 1
-        print("")
-
-
-main()
+if __name__ == "__main__":
+    data = [2, 0, 1, 2, 0, 1, 1, 0]
+    sort_priorities(data)
+    assert data == [0, 0, 0, 1, 1, 1, 2, 2]
+    empty: list[int] = []
+    sort_priorities(empty)
+    assert empty == []
+    for case in ([1], [2, 2], [2, 1, 0], [0, 0, 1], [1, 2]):
+        expected = sorted(case)
+        sort_priorities(case)
+        assert case == expected
+    rng = random.Random(5)
+    for _ in range(500):
+        case = [rng.randint(0, 2) for _ in range(rng.randint(0, 15))]
+        expected = sorted(case)
+        sort_priorities(case)
+        assert case == expected
+    print("ok")

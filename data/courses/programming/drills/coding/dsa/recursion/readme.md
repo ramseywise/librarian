@@ -1,16 +1,23 @@
 ---
-imported_hash: cf67a354a3a17937
 title: Recursion
-summary: Recursion solves problems by breaking them into smaller instances of the same problem.
+summary: 'Two problems that show recursion as a tool: generating arrangements as a reference, and halving a problem to get logarithmic depth.'
 order: 195
 kind: reading
 section: Coding / Dsa / Recursion
-source: learn-ai-engineering/programming/drills/coding/dsa/recursion/Readme.md
+source: original
 ---
 
 # Recursion
 
-Recursion solves problems by breaking them into smaller instances of the same problem. A recursive solution has a base case (stopping condition) and a recursive case (self-referencing step).
+A recursive function solves a problem by solving a smaller copy of it. Two things decide whether that is a good idea:
+the base case that stops it, and how fast the input shrinks. Removing one element per call gives deep stacks and often
+exponential work; halving per call gives logarithmic depth. The problems here show both sides.
 
-- Permutation in String [[Leetcode](https://leetcode.com/problems/permutation-in-string/)] [[Solution](permutations-in-string)] [[Thinking](permutations-in-string/thinking.md)]
-- Pow(x, n) [[Leetcode](https://leetcode.com/problems/powx-n/)] [[Solution](power-of-n)] [[Thinking](power-of-n/thinking.md)]
+You are looking at a recursion problem when the answer for the whole input is built from the answer for a part of it,
+or when you need to enumerate arrangements. Check the depth against Python's limit of about 1000 frames, and check
+whether the same subproblem is solved more than once.
+
+| Problem | Idea it drills | Time |
+|---|---|---|
+| [Permutation in a string](permutations-in-string/readme.md) | Recursive reference, then a counted window | O(n + m) |
+| [Power of n](power-of-n/readme.md) | Halve the exponent, square the half | O(log e) |

@@ -87,15 +87,14 @@ examples:
     verification_note: "Tried `uv run ch09_marketing_measurement.py` in a temporary copy and it timed out after 120s; not confirmed."
     licence: course
   - path: "practice/ch10_operations_supply_chain.py"
-    purpose: "Chapter 10 decides how much of each product the warehouse should hold and how many packers on a Monday."
+    purpose: "Chapter 10 decides how much of each product the warehouse should hold, including products that rarely sell, and how many packers on a Monday."
     demonstrates:
       - "notes/10-operations-and-supply-chain.md"
       - "notes/10b-packers-queues-and-a-shift-plan.md"
     pattern: analysis
     language: python
     runs_offline: true
-    verified_by: none
-    verification_note: "Tried `uv run ch10_operations_supply_chain.py` in a temporary copy and it timed out after 120s; not confirmed."
+    verified_by: "uv run ch10_operations_supply_chain.py"
     licence: course
   - path: "practice/ch11_metric_trees.py"
     purpose: "Chapter 11 asks which number Fernhill should run on, what feeds it and what would catch it being gamed."

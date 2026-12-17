@@ -1,7 +1,6 @@
 ---
-imported_hash: 0e9e772dc1ffd19d
 title: LC 115 — Distinct Subsequences
-summary: Given two strings s and t, return the number of distinct subsequences of s that equal t.
+summary: 'Count the ways a short word can be picked, in order, from the letters of a longer text, the distinct subsequences problem, using dynamic programming.'
 order: 51
 kind: drill
 section: Coding / Algorithms
@@ -12,80 +11,126 @@ timebox_min: 40
 wiki:
 - dynamic-programming
 url: https://leetcode.com/problems/distinct-subsequences/
-source: learn-ai-engineering/programming/drills/coding/algorithms/115-distinct-subsequences.md
+source: original
 ---
 
 ## Prompt
 
-Given two strings `s` and `t`, return the number of distinct subsequences of `s`
-that equal `t`. A subsequence keeps the original order but may drop characters.
-Example: `s = "rabbbit"`, `t = "rabbit"` -> `3` (three different ways to pick the
-matching characters).
+A monitoring tool reads a stream of single-letter event codes. It wants to know how many different ways a pattern of
+codes occurred inside the stream, in order but not necessarily next to each other. Two ways are different if they pick
+different positions in the stream, even when they spell the same word. This is the "number of distinct subsequences"
+problem.
+
+Write `count_ways(stream, pattern)` returning that count as an exact integer.
+
+- Python integers have no limit, so don't take a modulus. The answer can have hundreds of digits.
+- The stream can be 2,000 letters long and the pattern 700, so trying every choice of positions is hopeless. Aim for
+  `O(len(stream) * len(pattern))`.
+- An empty pattern can be picked in exactly one way (pick nothing), even from an empty stream. A pattern longer than
+  the stream has no ways.
+
+Example: `count_ways("xyxxy", "xy")` is `4`. The `x` at position 0 pairs with the `y` at 1 or the `y` at 4. The `x` at
+position 2 pairs only with the `y` at 4, and so does the `x` at position 3. That is 2 + 1 + 1.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def count_ways(stream: str, pattern: str) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+from itertools import combinations
+from math import comb
+
+assert count_ways("xyxxy", "xy") == 4
+# an empty pattern is always one way
+assert count_ways("", "") == 1
+assert count_ways("abc", "") == 1
+# nothing to pick from, or a pattern that is too long
+assert count_ways("", "a") == 0
+assert count_ways("ab", "abc") == 0
+# the letters are there, but in the wrong order
+assert count_ways("ba", "ab") == 0
+# identical strings fit one way, and one letter repeated gives a choice
+assert count_ways("abc", "abc") == 1
+assert count_ways("aaaa", "aa") == 6
+assert count_ways("aaaa", "aaaaa") == 0
+
+
+def slow(stream, pattern):
+    return sum(1 for picks in combinations(range(len(stream)), len(pattern))
+               if all(stream[i] == c for i, c in zip(picks, pattern)))
+
+
+rng = random.Random(0)
+for _ in range(400):
+    stream = "".join(rng.choice("abc") for _ in range(rng.randint(0, 10)))
+    pattern = "".join(rng.choice("abc") for _ in range(rng.randint(0, 4)))
+    assert count_ways(stream, pattern) == slow(stream, pattern), (stream, pattern)
+# 2,000 letters and 700: plain recursion repeats the same subproblems an astronomical number of times
+assert count_ways("a" * 2000, "a" * 700) == comb(2000, 700)
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Think about counting matches between prefixes of the source string and prefixes of the target rather than the whole strings.
+Think about the last letter of the pattern and the last letter of the stream. Either the stream's last letter is used
+to match the pattern's last letter, or it is not used at all. Can you count each case with a smaller problem?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Build a table where each cell adds the ways that skip the current source character. When characters match, it also adds the ways that use it to complete the target.
+Let `ways[i][j]` be the number of ways to pick the first `j` pattern letters from the first `i` stream letters. The
+stream letter can always be skipped. It can also be used when it equals the `j`th pattern letter. What do the two
+cases add up to?
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Filling this 2D table bottom-up gives an O(n*m) time and space solution.
+`ways[i][0] = 1` for every `i`. Then `ways[i][j] = ways[i-1][j]`, plus `ways[i-1][j-1]` when
+`stream[i-1] == pattern[j-1]`. Only the previous row is needed, so one list works if you fill each row from right to
+left.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: dynamic programming with one row</summary>
 
-Count how many distinct subsequences of s equal t. Fill a table `dp[i][j]` holding the number of times `t[:i]` occurs in `s[:j]`. The first row is all ones (an empty target is always matched once) and the first column below it is zero. If the characters differ, `s[j]` can't help, so `dp[i][j]` = `dp[i][j-1]` (same count as without `s[j]`). If they match, `dp[i][j]` = `dp[i][j-1] + dp[i-1][j-1]`: the ways that ignore `s[j]` plus the ways where `s[j]` completes the current target character.
+Every way of picking the first `j` pattern letters either ignores the latest stream letter, which leaves
+`ways[i-1][j]` choices, or ends on it, which is possible only on a match and leaves `ways[i-1][j-1]` choices for the
+rest. The two groups do not overlap, so the counts add. A single row is enough if the update runs from the longest
+prefix down, so that `ways[j-1]` still holds the value from the previous stream letter when it is read.
 
 ```python
-dp[0][*] = 1                 # empty t matched once
-dp[i>0][0] = 0               # empty s can't contain non-empty t
-for i in 1..len(t):
-    for j in 1..len(s):
-        if t[i-1] == s[j-1]:
-            dp[i][j] = dp[i][j-1] + dp[i-1][j-1]
-        else:
-            dp[i][j] = dp[i][j-1]
-return dp[len(t)][len(s)]
+def count_ways(stream: str, pattern: str) -> int:
+    ways = [1] + [0] * len(pattern)
+    for letter in stream:
+        for j in range(len(pattern), 0, -1):
+            if pattern[j - 1] == letter:
+                ways[j] += ways[j - 1]
+    return ways[len(pattern)]
 ```
 
-**Complexity** — time O(n*m); space O(n*m)
-
-Full Python solution: `LeetCodeCheat/distinct-subsequences.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(len(stream) * len(pattern)) time. O(len(pattern)) memory.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Reduce to O(m) memory with a rolling row over s.
-- Explain the match case `dp[i][j-1] + dp[i-1][j-1]` with a small example.
-- How would counts overflow, and how do you guard against it?
-
-Sources:
-
-- [LeetCode - Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/115-distinct-subsequences.yaml`.
+- **Common slip**: updating the row from left to right. A letter then pairs with a prefix that already used the same
+  letter, so one stream letter is counted twice. `count_ways("aaaa", "aa")` catches it.
+- **Follow-up**: why does the right-to-left order matter, and what would the two-dimensional table look like instead?
+- **Follow-up**: this is the counting version of the "is it a subsequence" check. Which question does each answer?
+- Similar problem: [LeetCode 115](https://leetcode.com/problems/distinct-subsequences/).

@@ -146,7 +146,7 @@ These came in with the old `2-llm-rlhf/` dump and are not about RL. They are kep
 | [Wang 2023, Self-Instruct: Aligning Language Models with Self-Generated Instructio](https://doi.org/10.18653/v1/2023.acl-long.754) | ACL (1) 2023 | 12 | 2 | read ([PDF](sources/wang-2023-self-instruct.pdf)) |
 | [Sanh 2021, Multitask Prompted Training Enables Zero-Shot Task Generalization](https://arxiv.org/abs/2110.08207) | ICLR 2022 | 11 | 2 | read ([PDF](sources/sanh-2021-multitask-prompted-training-enables-zero.pdf)) |
 
-50 more in [the citation report](../../scripts/papers/reports/citegraph-post-training.md).
+50 more in the citation report (`scripts/papers/citegraph.py report --home post-training`).
 <!-- citegraph:origins end -->
 
 ## AI Papers of the Week

@@ -1,50 +1,51 @@
-"""
-https://leetcode.com/problems/powx-n/
+"""Raise a float to an integer power by repeated squaring, with O(log |exponent|) recursion depth."""
+from __future__ import annotations
 
-Implement pow(x, n), which calculates x raised to the power n.
-
-Example: x = 2.0, n = 10 → 1024.0
-Example: x = 2.0, n = -2 → 0.25
-"""
+import math
+import random
 
 
-class Solution:
-    def myPow(self, x: float, n: int) -> float:
-        # ------------------------------------------------------------------
-        # DIVIDE AND CONQUER INSIGHT (Fast Exponentiation):
-        # Instead of multiplying x by itself n times (O(n)), use:
-        #   x^n = (x^(n/2))^2          if n is even
-        #   x^n = x * (x^(n/2))^2      if n is odd
-        # This halves the problem at each step → O(log n)
-        # ------------------------------------------------------------------
-
-        # Step 1: Handle negative exponent
-        #         x^(-n) = 1 / x^n
-        if n < 0:
-            x = 1 / x
-            n = -n
-
-        # Step 2: Recursive fast exponentiation
-        def fast_pow(base: float, exp: int) -> float:
-            # Base case
-            if exp == 0:
-                return 1.0
-
-            # Step 3: Compute half the power
-            half = fast_pow(base, exp // 2)
-
-            # Step 4: Combine — square the half result
-            if exp % 2 == 0:
-                return half * half         # Even: x^n = (x^(n/2))^2
-            else:
-                return half * half * base  # Odd:  x^n = x * (x^(n/2))^2
-
-        return fast_pow(x, n)
+def power(base: float, exponent: int) -> float:
+    if exponent < 0:
+        # Invert once here; the recursion below only sees non-negative exponents.
+        return 1.0 / _power(base, -exponent)
+    return _power(base, exponent)
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.myPow(2.0, 10))    # Expected: 1024.0
-print(s.myPow(2.1, 3))     # Expected: 9.261
-print(s.myPow(2.0, -2))    # Expected: 0.25
-print(s.myPow(0.0, 5))     # Expected: 0.0
+def _power(base: float, exponent: int) -> float:
+    if exponent == 0:
+        return 1.0
+    half = _power(base, exponent // 2)  # computed once; calling it twice would make the cost linear
+    if exponent % 2 == 0:
+        return half * half
+    return base * half * half
+
+
+if __name__ == "__main__":
+    assert power(2.0, 10) == 1024.0
+    assert power(2.0, -3) == 0.125
+    assert power(5.0, 0) == 1.0
+    assert power(0.0, 0) == 1.0
+    assert power(0.0, 5) == 0.0
+    assert power(-2.0, 3) == -8.0
+    assert power(-2.0, 4) == 16.0
+    assert power(1.0, 2 ** 40) == 1.0
+    assert power(-1.0, 2 ** 40 + 1) == -1.0
+    assert power(2.0, 40) == float(2 ** 40)
+    assert power(3.0, -2) == 1.0 / 9.0
+    try:
+        power(0.0, -1)
+    except ZeroDivisionError:
+        pass
+    else:
+        raise AssertionError("expected ZeroDivisionError")
+
+    rng = random.Random(11)
+    for _ in range(500):
+        base = rng.randint(-5, 5)
+        exp = rng.randint(0, 12)
+        assert power(float(base), exp) == float(base ** exp)
+        fbase = rng.uniform(0.5, 2.0)
+        fexp = rng.randint(-20, 20)
+        assert math.isclose(power(fbase, fexp), fbase ** fexp, rel_tol=1e-9)
+    print("ok")

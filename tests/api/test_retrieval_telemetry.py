@@ -9,6 +9,7 @@ import duckdb
 import pytest
 
 from librarian import retrieval
+from librarian.config import get_settings
 from librarian.retrieval import corpus, embeddings, index
 
 if TYPE_CHECKING:
@@ -30,6 +31,24 @@ def test_log_retrieval_appends_valid_json_line(
     assert entry["query"] == "crag"
     assert entry["n_results"] == 3
     assert "ts" in entry
+
+
+@pytest.mark.parametrize("caller", ["", "other-repo"])
+def test_a_line_names_its_caller_only_when_one_is_set(
+    caller: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(corpus, "LOGS_DIR", tmp_path)
+    monkeypatch.setattr(corpus, "RETRIEVAL_LOG", tmp_path / "retrieval.jsonl")
+    monkeypatch.setenv("LIBRARIAN_CALLER", caller)
+    get_settings.cache_clear()
+    try:
+        corpus.log_retrieval("search_wiki", query="crag")
+    finally:
+        monkeypatch.delenv("LIBRARIAN_CALLER")
+        get_settings.cache_clear()
+
+    entry = json.loads((tmp_path / "retrieval.jsonl").read_text())
+    assert entry.get("caller") == (caller or None)
 
 
 class _ExplodingPath:

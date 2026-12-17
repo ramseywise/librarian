@@ -1,61 +1,24 @@
 ---
-imported_hash: fe874e6109f3a9c0
-title: AI Property Search
-summary: A semantic search system for real estate properties using FastAPI, FAISS, and sentence transformers.
+title: Rental search code
+summary: The given code for the property-search problem, a keyword search over 20 invented rental listings with filters, paging and a cache.
 order: 257
 kind: reading
 section: Coding / Problems / Property search / Src
-source: learn-ai-engineering/programming/drills/coding/problems/property-search/src/README.md
+source: original
 ---
 
-# AI Property Search
+# Rental search code
 
-A semantic search system for real estate properties using FastAPI, FAISS, and sentence transformers.
+The given code for [the property-search problem](../prompts.md). It needs Python 3.11 or later and nothing else.
 
-## Files
+| File | What it holds |
+|---|---|
+| `search.py` | `RentalSearch`: a word index, filters, ranking, paging and a result cache |
+| `listings.json` | 20 invented listings; rent is quoted per month or per week |
 
-- `main.py` - FastAPI application with search logic
-- `properties.json` - Property catalog (50 real estate listings)
-- `index.html` - Web interface
-
-## Usage
-
-Search for properties using natural language queries like:
-
-- "condo"
-- "waterfront home"
-- "family home with yard"
-- "downtown apartment"
-
-## Setup
-
-1. Create and activate a virtual environment:
+Copy the folder to `programming/drills/coding/scratch/` and work there, so the original stays as it was.
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python search.py balcony
+python search.py garden
 ```
-
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Run the application:
-
-```bash
-uvicorn main:app --reload
-```
-
-4. Open your browser and navigate to:
-
-```text
-http://localhost:8000
-```
-
-## Code Test Instructions
-
-Review the codebase and identify any issues with the search functionality.
-
-After debugging, be prepared to discuss how you would implement additional filtering features.

@@ -1,7 +1,6 @@
 ---
-imported_hash: e742bf4f4d6d9aa2
 title: LC 98 — Validate Binary Search Tree
-summary: Given the root of a binary tree, return true if it is a valid binary search tree.
+summary: 'Check that a tree of price tags is a valid binary search tree, where every node respects bounds from all its ancestors, not only its parent.'
 order: 48
 kind: drill
 section: Coding / Algorithms
@@ -12,79 +11,166 @@ timebox_min: 25
 wiki:
 - trees
 url: https://leetcode.com/problems/validate-binary-search-tree/
-source: learn-ai-engineering/programming/drills/coding/algorithms/098-validate-binary-search-tree.md
+source: original
 ---
 
 ## Prompt
 
-Given the `root` of a binary tree, return `true` if it is a valid binary search
-tree. Valid means every node's entire left subtree holds strictly smaller values,
-its entire right subtree holds strictly larger values, and both subtrees are
-themselves valid BSTs. Example: root `[2,1,3]` -> `true`; `[5,1,4,null,null,3,6]` -> `false`.
+A shop keeps price tags in a binary tree. For a tag with price `p`, every tag in its left subtree must be cheaper than
+`p`, and every tag in its right subtree must cost more than `p`. That has to hold for the whole subtree, not just the
+direct children. This is a binary search tree, and you are asked to validate one.
+
+Write `is_price_tree(root)` returning `True` if the tree obeys that rule everywhere.
+
+- Equal prices are not allowed anywhere on one side: a repeated price makes the tree invalid.
+- The tree can hold 50,000 nodes and be a single long chain, deeper than Python's recursion limit, so don't recurse.
+- Comparing each node with every node of its subtree is quadratic, which is too slow for a chain that long.
+- An empty tree (`None`) is valid. Don't change the tree.
+
+Example: a root priced 5 with left child 3 and right child 8 is valid. Give 8 a left child 4 and it becomes invalid:
+`4` is below `8`, so it is fine there, but it sits in the right subtree of `5` and is cheaper than `5`.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+from typing import Optional
+
+
+class Tag:
+    def __init__(self, price: int, cheaper: Optional["Tag"] = None, dearer: Optional["Tag"] = None) -> None:
+        self.price = price
+        self.cheaper = cheaper
+        self.dearer = dearer
+
+
+def tree(spec) -> Optional[Tag]:
+    """Build from nested tuples: None, or (price, left_spec, right_spec)."""
+    if spec is None:
+        return None
+    price, left, right = spec
+    return Tag(price, tree(left), tree(right))
+
+
+def is_price_tree(root: Optional[Tag]) -> bool:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+assert is_price_tree(tree((5, (3, None, None), (8, None, None)))) is True
+assert is_price_tree(tree((5, (3, None, None), (8, (4, None, None), None)))) is False
+# empty tree and single node
+assert is_price_tree(None) is True
+assert is_price_tree(tree((7, None, None))) is True
+# a repeated price is invalid on either side
+assert is_price_tree(tree((5, (5, None, None), None))) is False
+assert is_price_tree(tree((5, None, (5, None, None)))) is False
+# a node that fits its parent but not a grandparent
+assert is_price_tree(tree((10, (5, None, (12, None, None)), None))) is False
+assert is_price_tree(tree((10, None, (15, (8, None, None), None)))) is False
+# a bushy valid tree, then a 7 in the left subtree of 6 where every parent and child pair looks fine
+assert is_price_tree(tree((2, (1, None, None), (4, (3, None, None), (5, None, None))))) is True
+assert is_price_tree(tree((6, (1, None, (7, None, None)), (9, None, None)))) is False
+# the tightest legal values, next to the bounds
+assert is_price_tree(tree((5, (4, (-100, None, None), None), (6, None, (7, None, None))))) is True
+assert is_price_tree(tree((0, (-1, None, None), (1, None, None)))) is True
+
+
+def inorder(node):
+    return inorder(node.cheaper) + [node.price] + inorder(node.dearer) if node else []
+
+
+def random_spec(rng, size, lo, hi):
+    if size == 0:
+        return None
+    left = rng.randint(0, size - 1)
+    return (rng.randint(lo, hi), random_spec(rng, left, lo, hi), random_spec(rng, size - 1 - left, lo, hi))
+
+
+rng = random.Random(0)
+valid = 0
+for _ in range(1500):
+    root = tree(random_spec(rng, rng.randint(0, 6), 0, 6))
+    values = inorder(root)
+    expected = all(x < y for x, y in zip(values, values[1:]))
+    valid += expected
+    assert is_price_tree(root) == expected, values
+assert valid > 20  # the random trees include valid ones, so the test is not one-sided
+# a chain of 50,000 nodes: recursion overflows, and a subtree-by-subtree check is quadratic
+chain = None
+for price in range(50_000, 0, -1):
+    chain = Tag(price, None, chain)
+assert is_price_tree(chain) is True
+bad = chain
+while bad.dearer.dearer is not None:
+    bad = bad.dearer
+bad.dearer.dearer = Tag(1)  # a cheap price at the very bottom of a right chain
+assert is_price_tree(chain) is False
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Recall that visiting a binary search tree in-order produces its values in sorted order.
+Comparing a node with its children is not enough, as the example shows. What do you know about a node's price just
+from the path you took to reach it?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Traverse the tree in-order and compare each value to the one visited right before it.
+Going left means "below the price of the node I left". Going right means "above it". So each node lives inside an open
+interval `(low, high)` that shrinks as you go down. What are the bounds at the root?
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-A single O(n) pass checking for strictly increasing values confirms validity.
+Use an explicit stack of `(node, low, high)`, starting with `(root, None, None)` for no bounds. Pop a node and fail if
+its price is not strictly between its bounds. Push the left child with `high = price` and the right child with
+`low = price`.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: carry bounds down</summary>
 
-An in-order traversal of a binary search tree yields values in strictly increasing order. Traverse in-order collecting the values, then check that every adjacent pair is strictly increasing. Any equal-or-decreasing pair means the tree isn't a valid BST.
+A node is valid when its price is strictly inside the interval set by all its ancestors. Passing the interval down
+makes each node a constant-time check. The bounds tighten by one end at each step: a left turn lowers the upper bound
+and a right turn raises the lower bound. A stack of pending nodes replaces recursion, so a very deep tree is fine.
 
 ```python
-values = []
-inorder(node):
-    if node is null: return
-    inorder(node.left); values.append(node.val); inorder(node.right)
-inorder(root)
-for i in 1..len(values)-1:
-    if values[i-1] >= values[i]: return false
-return true
+def is_price_tree(root: Optional[Tag]) -> bool:
+    stack: list[tuple[Optional[Tag], Optional[int], Optional[int]]] = [(root, None, None)]
+    while stack:
+        node, low, high = stack.pop()
+        if node is None:
+            continue
+        if (low is not None and node.price <= low) or (high is not None and node.price >= high):
+            return False
+        stack.append((node.cheaper, low, node.price))
+        stack.append((node.dearer, node.price, high))
+    return True
 ```
 
-**Complexity** — time O(n); space O(n)
-
-Full Python solution: `LeetCodeCheat/validate-binary-search-tree.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n) time, one constant-time check per node. O(h) memory for the stack, up to O(n) for a chain.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Do it in O(h) space by tracking only the previously visited value during traversal.
-- Alternatively pass down (low, high) bounds to each node - how does that work?
-- Handle duplicate values per the problem's chosen convention.
-
-Sources:
-
-- [LeetCode - Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/098-validate-binary-search-tree.yaml`.
+- **Common slip**: checking each node only against its parent. The grandparent tests, such as a `12` hanging in the
+  left subtree of `10`, catch it.
+- **Another slip**: using `<=` for the bounds the wrong way round and accepting repeated prices. The equal-price tests
+  catch it.
+- **Follow-up**: an in-order walk of a valid tree is strictly increasing. Can you validate with that alone, keeping
+  just the previous value?
+- Similar problem: [LeetCode 98](https://leetcode.com/problems/validate-binary-search-tree/).

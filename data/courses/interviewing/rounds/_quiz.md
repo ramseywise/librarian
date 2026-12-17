@@ -692,12 +692,10 @@ questions:
   prompt: 'Anthropic''s distinction between workflows and agents:'
   options:
   - Workflows use one model call; agents use many
-  - Workflows orchestrate through predefined code paths; agents let the LLM dynamically direct its own
-    process and tool use
+  - In a workflow your code fixes the order of steps; in an agent the model picks the next step and the tool
   - Workflows are stateless; agents are stateful
   - Workflows run locally; agents run as services
-  answer: Workflows orchestrate through predefined code paths; agents let the LLM dynamically direct its
-    own process and tool use
+  answer: In a workflow your code fixes the order of steps; in an agent the model picks the next step and the tool
   explanation: 'From Anthropic''s "Building effective agents": in a workflow your code decides the steps, and in
     an agent the model does. The number of calls and whether state is kept are not the distinction.'
   lesson: interviewing/rounds/technical-questions/mcq-bank

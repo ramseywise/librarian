@@ -1,46 +1,59 @@
 ---
-imported_hash: 65110f4cc6280e78
-title: Implement Stack Using Queues — First-Principles Thinking Guide
-summary: 'pop(): return queue.dequeue() top(): return queue.front()'
+title: 'Implement a stack using a queue: how to think about it'
+summary: 'After each push, rotate the older items behind the new one so the front of the queue is always the top of the stack.'
 order: 190
 kind: reading
 section: Coding / Dsa / Queues / Implement stack using queues
-source: learn-ai-engineering/programming/drills/coding/dsa/queues/implement_stack_using_queues/THINKING.md
+source: original
 ---
 
-# Implement Stack Using Queues — First-Principles Thinking Guide
+# Implement a stack using a queue: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Simulate LIFO behavior using only FIFO operations.
+Append on push, and on pop move all but the last item to a second queue, return the last one, then swap the queues.
+That works, but pop is O(n), it needs two queues, and `top` needs the same shuffle. The task allows a single queue, and
+the extra queue is only there to hold the rotated items.
 
-**Core tension**: Queue gives us the *oldest* element first. Stack needs the *newest* first.
+## The idea
 
-## 2. Building Intuition
+A queue gives you the oldest item first, a stack wants the newest. Make the newest item the oldest by keeping the queue
+in reverse arrival order at all times. The invariant is that the front of the queue is the top of the stack, the second
+item is the one pushed before it, and so on.
 
-**Key trick**: After pushing a new element to the back, rotate all other elements behind it. Now the newest element is at the front — achieving LIFO order.
+To keep it true, a push does two things: append the new item at the back, then rotate every older item behind it. Doing
+that means taking `len - 1` items from the front and appending each to the back. The new item is then at the front.
+After that, `pop` is just `popleft`, `top` is `queue[0]`, and `empty` is `not queue`. You move the cost of reordering to
+the one operation that can afford it.
 
-**Trade-off**: Push becomes O(n) but pop/top become O(1). Alternatively, we could make push O(1) and pop O(n).
+## Walk through
 
-## 3. Building the Solution
+Queue shown front to back.
 
-```text
-push(x):
-    queue.enqueue(x)
-    Rotate (len-1) times: dequeue from front, enqueue to back
+| call | after append | rotations | queue |
+|---|---|---|---|
+| push 1 | 1 | 0 | 1 |
+| push 2 | 1, 2 | move 1 | 2, 1 |
+| push 3 | 2, 1, 3 | move 2, then 1 | 3, 2, 1 |
+| pop | | | 2, 1 (returned 3) |
+| pop | | | 1 (returned 2) |
+| push 4 | 1, 4 | move 1 | 4, 1 |
 
-pop():   return queue.dequeue()
-top():   return queue.front()
-```
+Later `pop` returns 4 and then 1, the order of a real stack.
 
-**Dry-run**: push(1), push(2), pop
+## Cost
 
-```text
-push(1): queue=[1]
-push(2): queue=[1,2] → rotate 1: queue=[2,1]
-pop():   dequeue → 2 ✓ (LIFO!)
-```
+`push` is O(n) with n items already stored, because it moves each of them once. `pop`, `top` and `empty` are O(1).
+Space is O(n) for the single queue. If pops dominate, you can flip it: make `push` O(1) and rotate on `pop`.
 
-## 4. Complexity
+## Slips
 
-**Push**: O(n), **Pop/Top**: O(1), **Space**: O(n).
+- Rotating `len` times instead of `len - 1` times, which brings the order back to where it started.
+- Counting the rotations before the append, so the new item is rotated away too.
+- Forgetting the empty check. `pop` still raises `IndexError`, but the message talks about a deque, not your stack.
+- Using indexing other than `[0]`, which breaks the rule that only queue operations are allowed.
+
+## Go further
+
+- Can you make both `push` and `pop` O(1) amortised using two queues, or is that impossible?
+- How would you build a queue out of two stacks, and what is the amortised cost of its operations?

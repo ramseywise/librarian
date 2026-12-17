@@ -7,19 +7,25 @@ LIBRARIAN_TEST_DATABASE_URL=postgresql://postgres:pw@localhost:55432/postgres uv
 from __future__ import annotations
 
 import os
+import shutil
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import pytest
 from fastapi import HTTPException
 from sqlalchemy import Engine, create_engine, text
 
 from librarian import accounts
+from librarian.accounts import keys, rate_limits, sessions
 from librarian.api.security import ChatLimiter
 from librarian.config import Settings, get_settings
 from librarian.courses import attempts, progress
 from librarian.db import engine as db_engine
 from librarian.db import get_engine
-from librarian.db.migrate import upgrade
+from librarian.db.migrate import pending, upgrade
+from librarian.ops import dbtools
+from librarian.ops.restore import PostgresTarget
 from librarian.pricing import TokenUsage
 
 URL = os.environ.get("LIBRARIAN_TEST_DATABASE_URL", "")
@@ -78,3 +84,78 @@ def test_spend_cap_holds_across_two_engines() -> None:
         with pytest.raises(HTTPException):
             limiter.admit(settings)
     assert ChatLimiter(create_engine(db_engine.database_url())).spent_usd() == pytest.approx(0.06)
+
+
+def test_sessions_and_keys_resolve_until_revoked(pg: Engine) -> None:
+    ada = accounts.add_user(pg, "ada@example.com")
+    token = sessions.create_session(pg, ada.id)
+    info, key = accounts.create_key(pg, "ada@example.com", scopes="read")
+    for found in (sessions.resolve_session(pg, token), keys.resolve_key(pg, key)):
+        assert found is not None and found.id == ada.id
+    sessions.revoke_session(pg, token)
+    assert keys.revoke_key(pg, info.id)
+    assert sessions.resolve_session(pg, token) is None
+    assert keys.resolve_key(pg, key) is None
+
+
+def test_concurrent_hits_are_all_counted(pg: Engine) -> None:
+    """Two workers counting the same caller at once must not both read the same total."""
+    with ThreadPoolExecutor(8) as pool:
+        counts = list(pool.map(lambda _: rate_limits.hit(pg, "k", 60, now=100.0).hits, range(40)))
+    assert sorted(counts) == list(range(1, 41))
+
+
+def test_upgrade_keeps_the_rows_of_an_older_database(pg: Engine) -> None:
+    """Every release upgrades a database people already use, never an empty one."""
+    with pg.begin() as conn:
+        conn.execute(text("DROP SCHEMA public CASCADE"))
+        conn.execute(text("CREATE SCHEMA public"))
+    upgrade(pg, "0003")
+    with pg.begin() as conn:
+        conn.execute(
+            text(
+                "INSERT INTO users (id, email, role, created_at) "
+                "VALUES ('u1', 'ada@example.com', 'member', now())"
+            )
+        )
+    assert pending(pg)
+    upgrade(pg)
+    assert pending(pg) == []
+    token = sessions.create_session(pg, "u1")
+    found = sessions.resolve_session(pg, token)
+    assert found is not None and found.email == "ada@example.com"
+
+
+@pytest.mark.skipif(
+    not (shutil.which("pg_dump") and shutil.which("pg_restore")) and not os.environ.get("CI"),
+    reason="needs pg_dump and pg_restore",
+)
+def test_a_dump_restores_over_a_changed_database(pg: Engine, tmp_path: Path) -> None:
+    """The real tools against a real server: the other restore tests replace both with fakes."""
+    base = PostgresTarget(db_engine.normalize_url(URL))
+    base._admin("DROP DATABASE IF EXISTS drill", "CREATE DATABASE drill")
+    url = base._url_for("drill")
+    engine = create_engine(url)
+    renamed = ""
+    try:
+        upgrade(engine)
+        accounts.add_user(engine, "ada@example.com")
+        saved = dbtools.dump_database(url, tmp_path / "drill.dump")
+        accounts.add_user(engine, "late@example.com")
+        engine.dispose()
+
+        target = PostgresTarget(url)
+        scratch = target.scratch("t1")
+        target.load(tmp_path / "drill.dump", scratch)
+        restored = dbtools.read_state(scratch)
+        assert (restored.counts, restored.revision) == (saved.counts, saved.revision)
+        renamed = target.swap(scratch, "t1")
+
+        with engine.connect() as conn:
+            emails = conn.execute(text("SELECT email FROM users")).scalars().all()
+        assert "ada@example.com" in emails and "late@example.com" not in emails
+    finally:
+        engine.dispose()
+        for name in ("drill", "drill_restore_t1", renamed):
+            if name:
+                base._admin(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')

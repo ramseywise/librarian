@@ -190,7 +190,7 @@ Everything on your resume is in scope. For each item on your resume that touches
 
 1. **What you built**: be specific — not "built a RAG system" but "built a RAG pipeline using LangChain + Pinecone with hybrid search and BGE reranking, serving X queries/day."
 2. **Why you made the key decisions**: chunking strategy, model choice, eval approach. Know the trade-offs you actually navigated.
-3. **What didn't work**: the honest failure story is often the most interesting part. What did you try that didn't work and why?
+3. **What didn't work**: interviewers often learn most from a failure told straight. Name one approach you dropped and the evidence that made you drop it.
 4. **The metrics**: what did you measure, what did you hit? Even rough numbers ("reduced hallucination rate by ~30% on our golden set") are better than vague claims.
 5. **The follow-up question**: for every claim, assume they'll ask "can you go deeper?" Prepare one more layer.
 

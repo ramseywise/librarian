@@ -1,7 +1,6 @@
 ---
-imported_hash: 6a9673dca9e81286
 title: LC 207 — Course Schedule
-summary: You must take numCourses courses labeled 0 to numCourses - 1.
+summary: 'Decide whether build steps with prerequisites can all be run, by detecting a cycle in a directed graph with a topological sort.'
 order: 68
 kind: drill
 section: Coding / Algorithms
@@ -12,84 +11,146 @@ timebox_min: 25
 wiki:
 - graphs
 url: https://leetcode.com/problems/course-schedule/
-source: learn-ai-engineering/programming/drills/coding/algorithms/207-course-schedule.md
+source: original
 ---
 
 ## Prompt
 
-You must take `numCourses` courses labeled `0` to `numCourses - 1`. You are given
-a list `prerequisites` where `[a, b]` means you must take course `b` before course
-`a`. Return `true` if it is possible to finish all courses, `false` otherwise
-(i.e., whether the dependency graph is free of cycles). Example:
-`numCourses = 2`, `prerequisites = [[1,0],[0,1]]` -> `false`.
+A build system has `steps` numbered `0` to `steps - 1`. Some steps need others to finish first. Each entry of `needs`
+is a pair `(step, before)`, meaning `before` must run before `step` can start.
+
+Write `can_run_all(steps, needs)` that returns `True` when some order exists that runs every step with all its
+prerequisites done first, and `False` otherwise. In graph terms this is cycle detection in a directed graph, and the
+standard tool is a topological sort. This is the course schedule problem.
+
+- `steps` can be 100,000 and `needs` can hold 100,000 pairs, so recursion is not safe. Use a loop.
+- The same pair can appear twice. A step is never listed as needing itself unless the input is a cycle, and then the
+  answer is `False`.
+- `steps == 0` returns `True`. Don't change `needs`.
+
+Example: `can_run_all(3, [(1, 0), (2, 1)])` is `True`, run 0, then 1, then 2. `can_run_all(2, [(0, 1), (1, 0)])` is
+`False`, because each step waits for the other.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def can_run_all(steps: int, needs: list[tuple[int, int]]) -> bool:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+assert can_run_all(3, [(1, 0), (2, 1)]) is True
+assert can_run_all(2, [(0, 1), (1, 0)]) is False
+# nothing to run, and steps with no rules
+assert can_run_all(0, []) is True
+assert can_run_all(4, []) is True
+# a step that needs itself
+assert can_run_all(1, [(0, 0)]) is False
+# a diamond is not a cycle: 3 is reached by two paths
+assert can_run_all(4, [(1, 0), (2, 0), (3, 1), (3, 2)]) is True
+# a long cycle that does not touch every step
+assert can_run_all(5, [(1, 0), (2, 1), (3, 2), (1, 3), (4, 0)]) is False
+# repeated pairs
+assert can_run_all(2, [(1, 0), (1, 0)]) is True
+
+
+def slow(steps, needs):
+    done = set()
+    progress = True
+    while progress:
+        progress = False
+        for s in range(steps):
+            if s not in done and all(b in done for a, b in needs if a == s):
+                done.add(s)
+                progress = True
+    return len(done) == steps
+
+
+rng = random.Random(2)
+for _ in range(400):
+    n = rng.randint(1, 7)
+    pairs = [(rng.randrange(n), rng.randrange(n)) for _ in range(rng.randint(0, 9))]
+    copy = pairs[:]
+    assert can_run_all(n, pairs) == slow(n, pairs), (n, pairs)
+    assert pairs == copy
+# one chain of 100,000 steps: recursion overflows, and rescanning for ready steps is quadratic
+n = 100_000
+chain = [(i, i - 1) for i in range(1, n)]
+assert can_run_all(n, chain) is True
+assert can_run_all(n, chain + [(0, n - 1)]) is False
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Model prerequisites as a directed graph and ask whether that graph contains a cycle.
+Which steps can you run right now? Think about what makes a step ready, and what running it does to the steps that
+were waiting for it.
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Run DFS marking nodes as currently being visited versus fully finished. Reaching a node still marked as being visited means you found a back edge.
+Count, for every step, how many prerequisites are still unfinished. Steps at zero are ready. Finishing a step lowers
+the count of each step that waits for it, so you need a way to get from a step to its waiters.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Detecting any such cycle runs in O(V + E) time and means the schedule is infeasible.
+Build `waiting[before]`, a list of the steps that need `before`, and `missing[step]`, its count of prerequisites. Put
+all steps with `missing == 0` in a queue. Pop one, count it as run, and decrement its waiters, queuing any that hit
+zero. If the number run equals `steps`, there was no cycle.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: run ready steps, count how many ran</summary>
 
-Courses and their prerequisites form a directed graph. The schedule is feasible if and only if the graph has no cycle. Run DFS marking each node VISITING when entered and VISITED when finished. Reaching a node still marked VISITING means a back edge and thus a cycle, so it's infeasible. Translating the recursion to an explicit stack means pushing each node twice. Push once to open it (mark VISITING), and once with a counter to close it (mark VISITED).
+A step on a cycle always has an unfinished prerequisite from that cycle, so its count never reaches zero and it never
+enters the queue. Every other step eventually becomes ready, because its prerequisites chain back to steps with none.
+So the number of steps that ran equals `steps` exactly when there is no cycle. Duplicate pairs are harmless, since the
+count and the number of list entries go up together.
 
 ```python
-build adjacency list: edge prereq -> course
-for each unvisited node: if not DFS(node): return false
+from collections import deque
 
-DFS(start):
-    stack = [(start, 0)]
-    while stack:
-        (n, cnt) = pop
-        if cnt == 0 and status[n] == VISITING: return false     # cycle
-        if cnt > 0: status[n] = VISITED; continue
-        status[n] = VISITING; push (n, 1)
-        for m in graph[n]: if status[m] != VISITED: push (m, 0)
-    return true
+
+def can_run_all(steps: int, needs: list[tuple[int, int]]) -> bool:
+    waiting: list[list[int]] = [[] for _ in range(steps)]
+    missing = [0] * steps
+    for step, before in needs:
+        waiting[before].append(step)
+        missing[step] += 1
+    ready = deque(s for s in range(steps) if missing[s] == 0)
+    ran = 0
+    while ready:
+        done = ready.popleft()
+        ran += 1
+        for step in waiting[done]:
+            missing[step] -= 1
+            if missing[step] == 0:
+                ready.append(step)
+    return ran == steps
 ```
 
-**Complexity** — time O(V + E); space O(V + E)
-
-Full Python solution: `LeetCodeCheat/course-schedule.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(steps + needs) time and memory.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Return a valid course ordering, not just yes/no (LeetCode 210).
-- Solve it with Kahn's algorithm using in-degrees and a queue.
-- How does the two-push counter emulate the recursive call stack?
-
-Sources:
-
-- [LeetCode - Course Schedule](https://leetcode.com/problems/course-schedule/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/207-course-schedule.yaml`.
+- **Common slip**: a depth-first search that calls any revisited step a cycle. The diamond test catches it, because
+  step 3 is reached twice with no cycle. A real cycle means reaching a step that is still on the current path.
+- **Follow-up**: return one valid order, or the steps of one cycle when none exists.
+- **Follow-up**: how would you run independent steps in parallel and report the length of the longest chain?
+- Similar problem: [LeetCode 207](https://leetcode.com/problems/course-schedule/).

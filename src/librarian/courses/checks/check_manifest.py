@@ -77,6 +77,7 @@ OPTIONAL = ("verification_note",)
 EXEMPT = {
     "README.md",
     "readme.md",  # the librarian mirror lower-cases README.md
+    "README-data.txt",  # says where the data comes from; not an example
     ".gitignore",
     "data",
     "fetch_data.sh",

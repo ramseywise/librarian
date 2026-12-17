@@ -85,7 +85,7 @@ To resolve a conflict in `data/wiki/_conflicts.md`:
 
 Things that get their own page (ingest step 3): `semantic caching`, `RRF fusion`, `inter-annotator agreement`, `prefix caching`, `CRAG retry loop`, `HistoryCondenser`. Rule of thumb: if it has a name and a non-obvious mechanism, it gets a page. Do NOT bury these as bullets inside a coarser page — they become nodes in the graph only if they are pages.
 
-Typed relink candidates are added manually in this shape: `- [[Page]] — extends`. Adding untyped links is what the graph already has too many of (see `data/wiki/meta/wiki-graph-engineering.md`).
+Typed relink candidates are added manually in this shape: `- [[Page]] — extends`. Adding untyped links is what the graph already has too many of (typed links are sparse and deliberate; untyped ones run about 24 to a page).
 
 Decision file name example: `2026-04-24-adk-vs-langgraph.md`. File name example: `langgraph-vs-adk-comparison.md`.
 

@@ -1,121 +1,57 @@
 ---
-imported_hash: e6d09eb3cacd8856
-title: Contributing to Hello, Interview!
-summary: Thank you for your interest in contributing to Hello, Interview!
+title: Contributing
+summary: 'How the practice set is laid out and the rules for adding a problem: original wording, the files it needs and how its solution must run.'
 order: 100
 kind: reading
 section: Coding / Dsa
-source: learn-ai-engineering/programming/drills/coding/dsa/CONTRIBUTING.md
+source: original
 ---
 
-<!-- markdownlint-disable-next-line MD026 -->
-# Contributing to Hello, Interview!
+# Contributing
 
-Thank you for your interest in contributing to **Hello, Interview!** Our goal is to make this repository the gold standard for learning Data Structures and Algorithms (DSA).
+## Layout
 
-By contributing, you are helping fellow developers master the art of problem-solving.
-
-## Project Vision
-
-We aim to provide:
-
-1. **Unique Conceptual Problems**: Not just a collection of every problem, but those that teach fundamental concepts.
-2. **Clean, Efficient Code**: Solutions that are easy to read and follow best practices — in any language.
-3. **Clear Explanations**: Problems should be accompanied by concise but thorough conceptual explanations.
-
-## Repository Structure
-
-The repo is organized by **topic**, then by **problem**. Each problem has its own directory containing a `README.md` and solution files in one or more languages.
-
-```text
-<topic>/
-├── <problem_name>/
-│   ├── README.md          ← problem description, complexity, links
-│   ├── solution.py
-│   ├── solution.java
-│   ├── solution.cpp
-│   └── solution.go
-└── Readme.md              ← category overview (list of problems)
+```
+readme.md                  how to use the set
+contributing.md            this file
+<topic>/readme.md          what the topic's problems share, and a table of them
+<topic>/<problem>/readme.md     the problem, one or two worked examples, links
+<topic>/<problem>/thinking.md   how to get from brute force to the idea
+<topic>/<problem>/solution.py   one clean solution that checks itself
 ```
 
-## How to Contribute
+Folder names are lowercase with hyphens. A topic holds problems; the `python`, `object-oriented-design` and
+`system-design` topics are guides and design exercises and follow their own readmes.
 
-### 1. Adding a Solution in a New Language
+## Rules for a problem
 
-If a problem already exists but only has solutions in some languages:
+1. **Original wording and examples.** Write the scenario, the names, the inputs and the numbers yourself. Do not paste
+   or lightly reword a statement, example or constraint list from a book or a practice site. If your problem resembles
+   a well-known one, end the readme with `Similar problem:` and a link to it and put nothing else from that site in
+   it.
+2. **A precise contract.** The readme says what goes in, what comes out, how ties and empty input are handled and the
+   expected complexity. A worked example must be correct; check it by running the code.
+3. **Three files per problem.** `readme.md`, `thinking.md` (start from the obvious, the idea, walk through, cost,
+   slips, go further) and `solution.py`.
+4. **Solutions run on their own.** `solution.py` uses only the standard library, imports nothing from sibling folders
+   and reads no input. Under `if __name__ == "__main__":` it asserts your example, edge cases and, where sensible, a
+   seeded random comparison with a brute force, then prints `ok`. Check it with `python3 -I solution.py` from its
+   folder.
+5. **Docs match code.** The function names and complexity claims in the text are those of the file.
+6. **Plain style.** Lines of at most 120 characters, no emoji, no invented statistics.
+7. **Links are relative** and must resolve inside the set.
 
-- Navigate to the problem directory (e.g., `arrays_and_strings/four_sum/`).
-- Add your solution file named `solution.<ext>` (see supported extensions below).
-- Update the problem's `README.md` to add your language to the Solutions table.
+## Frontmatter
 
-### 2. Adding a New Problem
+Every markdown file starts with these keys:
 
-- **Directory**: Create a new folder in the appropriate category using `snake_case`, e.g., `arrays_and_strings/two_sum/`.
-- **Solution file**: Name it `solution.<ext>` (e.g., `solution.py`, `solution.java`).
-- **Problem README**: Create a `README.md` inside the problem folder using the template below.
-- **Category README**: Update the category's `Readme.md` to list the new problem with a link.
+| Key | Meaning |
+|---|---|
+| `title` | The page title; quote it if it contains a colon |
+| `summary` | One plain sentence, under 180 characters, saying what the reader learns |
+| `order` | A number that fixes the reading order across the set |
+| `kind` | `reading` for these pages |
+| `section` | The trail the page sits under, such as `Coding / Dsa / Trees / Max depth` |
+| `source` | `original` for pages written for this set |
 
-### 3. Proposing a New Problem
-
-If you have a unique problem that you think belongs here:
-
-- Check if it's already in the repository.
-- Create an issue to discuss the problem before implementation (optional but recommended).
-- Ensure the problem has a clear title and a link to its source (e.g., LeetCode, HackerRank).
-
-## Problem README Template
-
-Each problem directory should have a `README.md` like this:
-
-```markdown
-# Problem Name
-
-**Source**: [link to LeetCode/HackerRank/etc.](https://...)
-
-## Problem Description
-
-Concise description of the problem.
-
-## Solutions
-
-| Language   | File                           |
-|------------|--------------------------------|
-| Python     | [solution.py](solution.py)     |
-| Java       | [solution.java](solution.java) |
-| C++        | [solution.cpp](solution.cpp)   |
-```
-
-## Supported Languages & Conventions
-
-| Language   | Extension | Style Guide |
-|------------|-----------|-------------|
-| Python     | `.py`     | PEP 8       |
-| Java       | `.java`   | Google Java Style |
-| C++        | `.cpp`    | Google C++ Style |
-| Go         | `.go`     | `gofmt`     |
-| JavaScript | `.js`     | Airbnb Style Guide |
-| TypeScript | `.ts`     | Airbnb Style Guide |
-| Rust       | `.rs`     | `rustfmt`   |
-| C          | `.c`      | K&R Style   |
-| Kotlin     | `.kt`     | Kotlin Coding Conventions |
-| Swift      | `.swift`  | Swift API Design Guidelines |
-
-> Other languages are welcome too — just use `solution.<ext>` as the filename.
-
-## Coding Standards (All Languages)
-
-- Include **time and space complexity** in comments at the top of the solution.
-- Include a docstring/comment at the top with the **problem description and source link**.
-- Prioritize **readability and conceptual clarity** over micro-optimizations.
-- (Optional) Include driver/test code at the bottom for verification.
-
-## Reporting Bugs
-
-If you find a bug in a solution or an error in a description:
-
-- Open an issue describing the problem.
-- Or, even better, submit a PR with the fix!
-
----
-
-Happy Coding! 🚀
+The page body then starts with `# <title>`; a thinking page is titled `<Problem>: how to think about it`.

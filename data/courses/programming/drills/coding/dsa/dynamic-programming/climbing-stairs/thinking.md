@@ -1,68 +1,58 @@
 ---
-imported_hash: b19d98116fe503d0
-title: Climbing Stairs — First-Principles Thinking Guide
-summary: Since we only need the last two values, we optimize to O(1) space.
+title: 'Climbing stairs: how to think about it'
+summary: 'Split on the last tile to get ways(n) = ways(n-1) + ways(n-2), then notice that two stored values are enough.'
 order: 145
 kind: reading
 section: Coding / Dsa / Dynamic programming / Climbing stairs
-source: learn-ai-engineering/programming/drills/coding/dsa/dynamic_programming/climbing_stairs/THINKING.md
+source: original
 ---
 
-# Climbing Stairs — First-Principles Thinking Guide
+# Climbing stairs: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Count the number of distinct paths from step 0 to step n, where each move goes up 1 or 2 steps.
+Count recursively: `ways(n) = ways(n - 1) + ways(n - 2)`, with `ways(0) = ways(1) = 1`. The recurrence is right but the
+calls form a tree, and `ways(n - 2)` is computed again inside `ways(n - 1)`. The number of calls grows like the answer
+itself, roughly 1.6 times per extra metre, so `n = 50` is already out of reach.
 
-**Base cases**: `n=1` → 1 way. `n=2` → 2 ways (1+1 or 2).
+## The idea
 
-## 2. Building Intuition
+Look at the last tile of any valid sequence. It is either 1 metre, and what precedes it covers `n - 1`, or 2 metres, and
+what precedes it covers `n - 2`. Those two groups share no sequence (they end differently) and together contain all of
+them, so the counts add. That gives the recurrence and shows why it is correct, not just plausible.
 
-**What category?** This is a **counting paths** problem. At each step, I have a choice (1 or 2). The number of choices compounds.
+Each value depends only on the two before it. So you never need the full table: keep the last two answers and slide them
+forward. The loop runs `n` times and `previous` ends up holding `ways(n)`.
 
-**Recursive structure**: To reach step `n`, I must have been at step `n-1` or step `n-2`. So: `ways(n) = ways(n-1) + ways(n-2)`. This is the Fibonacci recurrence!
+## Walk through
 
-## 3. Brute Force First
+Variables `previous`, `current` start at `ways(0)`, `ways(1)` = 1, 1. Each step replaces them with `current` and
+`previous + current`.
 
-**Naive recursion**: Directly compute `ways(n) = ways(n-1) + ways(n-2)`.
+| After step | previous | current |
+|---|---|---|
+| 0 | 1 | 1 |
+| 1 | 1 | 2 |
+| 2 | 2 | 3 |
+| 3 | 3 | 5 |
+| 4 | 5 | 8 |
 
-**Complexity**: O(2^n) — the recursion tree branches at every call. Massive redundant computation.
+After 4 steps `previous` is 5, which is `tile_ways(4)`. After a fifth step it is 8.
 
-## 4. Identifying the Optimization
+## Cost
 
-**Overlapping subproblems**: `ways(5)` calls `ways(4)` and `ways(3)`. But `ways(4)` also calls `ways(3)`. The same subproblem is solved many times.
+Time is O(n), one addition per metre, where `n` is the corridor length. Space is O(1) because only two integers are
+kept. The numbers themselves grow, about 0.2 digits per step, so for huge `n` the additions are not constant time.
 
-**Two DP approaches**:
+## Slips
 
-1. **Top-down (memoization)**: Cache results → O(n) time, O(n) space
-2. **Bottom-up (tabulation)**: Build from base cases → O(n) time, O(1) space
+- Returning `current` instead of `previous` after the loop, which is off by one step.
+- Starting from `ways(1) = 1, ways(2) = 2` and forgetting that `n = 0` and `n = 1` need a result too.
+- Treating `1+2` and `2+1` as the same arrangement and so undercounting.
+- Using the plain recursion because it matches the recurrence, then timing out at `n` around 40.
 
-Since we only need the last two values, we optimize to O(1) space.
+## Go further
 
-## 5. Building the Solution Step-by-Step
-
-```text
-prev2 = 1  (ways to reach step 1)
-prev1 = 2  (ways to reach step 2)
-
-For i = 3 to n:
-    current = prev1 + prev2
-    prev2 = prev1
-    prev1 = current
-
-return prev1
-```
-
-**Dry-run**: `n = 5`
-
-```text
-i=3: current=2+1=3, prev2=2, prev1=3
-i=4: current=3+2=5, prev2=3, prev1=5
-i=5: current=5+3=8, prev2=5, prev1=8
-Result: 8 ✓ (1+1+1+1+1, 1+1+1+2, 1+1+2+1, 1+2+1+1, 2+1+1+1, 1+2+2, 2+1+2, 2+2+1)
-```
-
-## 6. Complexity Analysis
-
-**Time**: O(n) — single loop.
-**Space**: O(1) — only two variables.
+- Add a 3-metre tile. What is the recurrence, and how many values do you keep now?
+- Forbid two 2-metre tiles in a row. What extra state do you need?
+- Can you get the answer in O(log n) arithmetic steps?

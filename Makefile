@@ -327,14 +327,14 @@ papers-route:  ## Move triaged PDFs from the scripts/papers/inbox/ to their home
 
 papers-install:  ## Install the weekly launchd job (Monday 11:00)
 	@mkdir -p .claude/logs
-	@cp scripts/papers/com.wiseer.potw.plist ~/Library/LaunchAgents/
+	@sed "s|__REPO__|$(CURDIR)|g" scripts/papers/com.wiseer.potw.plist > ~/Library/LaunchAgents/com.wiseer.potw.plist
 	@launchctl bootout gui/$$(id -u)/com.wiseer.potw 2>/dev/null || true
 	@launchctl bootstrap gui/$$(id -u) ~/Library/LaunchAgents/com.wiseer.potw.plist
 	@echo "Installed com.wiseer.potw — log: .claude/logs/potw.log"
 
 papers-nightly-install:  ## Install the weekly /papers, /chapter, /extract and librarian ingestion job (Tuesdays 02:30)
 	@mkdir -p .claude/logs
-	@cp scripts/papers/com.wiseer.papers-nightly.plist ~/Library/LaunchAgents/
+	@sed "s|__REPO__|$(CURDIR)|g" scripts/papers/com.wiseer.papers-nightly.plist > ~/Library/LaunchAgents/com.wiseer.papers-nightly.plist
 	@launchctl bootout gui/$$(id -u)/com.wiseer.papers-nightly 2>/dev/null || true
 	@launchctl bootstrap gui/$$(id -u) ~/Library/LaunchAgents/com.wiseer.papers-nightly.plist
 	@echo "Installed com.wiseer.papers-nightly — log: .claude/logs/papers-nightly.log"

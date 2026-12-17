@@ -1,7 +1,6 @@
 ---
-imported_hash: 65d56191a693d9f2
 title: LC 85 — Maximal Rectangle
-summary: Given a rows x cols binary matrix filled with '0' and '1' characters, find the largest rectangle containing only '1's and return its area.
+summary: 'Find the largest block of free seats in a theatre grid, the maximal rectangle of ones in a binary matrix, by building a histogram per row.'
 order: 44
 kind: drill
 section: Coding / Algorithms
@@ -12,80 +11,149 @@ timebox_min: 40
 wiki:
 - stack
 url: https://leetcode.com/problems/maximal-rectangle/
-source: learn-ai-engineering/programming/drills/coding/algorithms/085-maximal-rectangle.md
+source: original
 ---
 
 ## Prompt
 
-Given a `rows x cols` binary matrix filled with `'0'` and `'1'` characters, find the
-largest rectangle containing only `'1'`s and return its area. Example:
-`[["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]`
--> `6`.
+A small theatre stores its seating plan as a list of strings, one per row. In each string `.` is a free seat and `#`
+is a taken seat. A school group wants to sit together in a solid rectangle of free seats: some run of neighbouring
+rows and some run of neighbouring seats, with every seat in the block free. This is the "maximal rectangle in a binary
+matrix" problem.
+
+Write `biggest_free_block(plan)` returning the number of seats in the largest such rectangle.
+
+- All rows have the same length. There can be up to 800 rows of 800 seats, so testing every possible rectangle is far
+  too slow. Aim for `O(rows * seats)`.
+- An empty plan, or a plan with no free seats, returns 0. Don't change the input.
+
+Example: the plan `["#...", "....", "..#."]` gives `6`. Rows 0 and 1 are both free in seats 1 to 3, a block of 2 by 3.
+No other block is larger: the whole of row 1 is only 4.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def biggest_free_block(plan: list[str]) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+assert biggest_free_block(["#...", "....", "..#."]) == 6
+# nothing to sit on
+assert biggest_free_block([]) == 0
+assert biggest_free_block(["###"]) == 0
+assert biggest_free_block(["##", "##"]) == 0
+# a single free seat
+assert biggest_free_block(["#.#"]) == 1
+# one row only
+assert biggest_free_block(["..#..."]) == 3
+# one column only
+assert biggest_free_block(["."] * 4 + ["#"] + ["."] * 2) == 4
+# a taken seat must reset the height of its column, not just pause it
+assert biggest_free_block([".#.", "...", "#.#"]) == 3
+assert biggest_free_block(["..", "#.", ".."]) == 3
+# the best block does not touch the top row
+assert biggest_free_block(["###", ".##", "..."]) == 3
+# whole grid is free
+assert biggest_free_block(["...."] * 3) == 12
+
+
+def slow(plan):
+    rows, cols = len(plan), len(plan[0]) if plan else 0
+    best = 0
+    for r1 in range(rows):
+        for r2 in range(r1, rows):
+            for c1 in range(cols):
+                for c2 in range(c1, cols):
+                    if all(plan[r][c] == "." for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)):
+                        best = max(best, (r2 - r1 + 1) * (c2 - c1 + 1))
+    return best
+
+
+rng = random.Random(0)
+for _ in range(300):
+    rows, cols = rng.randint(1, 5), rng.randint(1, 6)
+    plan = ["".join(rng.choice("..#") for _ in range(cols)) for _ in range(rows)]
+    copy = plan[:]
+    assert biggest_free_block(plan) == slow(plan), plan
+    assert plan == copy
+# checking every rectangle of an 800 by 800 plan would take years
+assert biggest_free_block(["." * 800] * 800) == 640_000
+mixed = ["." * 800 if r % 100 else "." * 400 + "#" + "." * 399 for r in range(800)]
+assert biggest_free_block(mixed) == 800 * 400
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Treat each row as the baseline of a histogram formed by the run of consecutive 1s stacked above it.
+Walk down the rows. For each seat, count how many free seats are stacked directly above it, including itself. What
+does a single row of those counts look like to you?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-For each column, track the running height plus how far left and right that height still holds, updating these bounds row by row.
+A row of stack heights is a bar chart. The best block whose bottom edge lies on this row is the largest rectangle that
+fits under the bars. You can solve that in one pass with a stack of rising bars. What happens to a column's count when
+you meet a taken seat?
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Combining height times width at every cell across all rows yields an O(rows * cols) solution.
+Keep `heights`, one number per seat. For each row: `heights[c] += 1` if the seat is free, else `heights[c] = 0`. Then
+run the largest-rectangle-in-a-histogram routine on `heights` (with a sentinel height 0 at the end) and take the
+maximum over all rows.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: one histogram per row</summary>
 
-The clean solution builds histograms row by row and uses DP with three helper arrays. For each cell, `heights[i][j]` counts the consecutive 1s stacked above (and including) cell (i,j). `left[i][j]` is the leftmost column the all-1s bar at (i,j) can extend to, and `right[i][j]` is the rightmost such column. heights updates trivially from the row above. For left, sweep the row left to right maintaining left_start (reset to j+1 on a 0), and on a 1 set left = max(left-from-row-above, left_start). right is symmetric, sweeping right to left with right_end. Compute each cell's area as heights * (right - left + 1), and take the max over all cells. Alternatively, run the histogram solution from problem 84 on the height array of each row, or grow rectangles with DFS.
+Any free rectangle has a bottom row. If you stand on that row and count free seats stacked upwards in each column, the
+rectangle is a set of neighbouring columns whose counts are all at least its height. So the answer is the best
+rectangle under the bar chart of counts, for some row. The counts update in constant time per seat, and a stack of
+rising bars finds the best rectangle of one row in linear time.
 
 ```python
-for each row:
-    for each col:                    # heights
-        height[col] = matrix[r][c]=='1' ? height[col]+1 : 0
-    left_start = 0                    # left bounds, sweep left->right
-    for col 0..m-1:
-        if '1': left[col] = max(left[col], left_start)
-        else:   left[col] = 0; left_start = col+1
-    right_end = m-1                   # right bounds, sweep right->left
-    for col m-1..0:
-        if '1': right[col] = min(right[col], right_end)
-        else:   right[col] = m-1; right_end = col-1
-    for each col with '1':
-        area = height[col] * (right[col] - left[col] + 1)
-        best = max(best, area)
-return best
+def biggest_free_block(plan: list[str]) -> int:
+    if not plan:
+        return 0
+    heights = [0] * len(plan[0])
+    best = 0
+    for row in plan:
+        for c, seat in enumerate(row):
+            heights[c] = heights[c] + 1 if seat == "." else 0
+        stack: list[tuple[int, int]] = []  # (left edge, height), heights rising
+        for right in range(len(heights) + 1):
+            height = heights[right] if right < len(heights) else 0
+            left = right
+            while stack and stack[-1][1] >= height:
+                left, closed = stack.pop()
+                best = max(best, closed * (right - left))
+            stack.append((left, height))
+    return best
 ```
 
-**Complexity** — time O(rows * cols); space O(cols)
-
-Full Python solution: `LeetCodeCheat/maximal-rectangle.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(rows * seats) time, because each row costs one linear stack pass. O(seats) memory.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/085-maximal-rectangle.yaml`.
+- **Common slip**: adding 1 for a free seat but leaving the count alone for a taken seat, so a block appears to stand
+  on taken seats. `[".#.", "...", "#.#"]` catches it.
+- **Follow-up**: the per-row routine is the largest rectangle under a bar chart, the idea behind the histogram task
+  from the same set. Try it on its own first if the stack step feels unfamiliar.
+- **Follow-up**: can you solve it with dynamic programming over left and right limits instead of a stack?
+- Similar problem: [LeetCode 85](https://leetcode.com/problems/maximal-rectangle/).

@@ -7,6 +7,7 @@ serves page text excludes `data/wiki/private/` here, once, for the MCP tools and
 from __future__ import annotations
 
 import glob
+from collections import Counter
 from pathlib import Path
 
 from librarian.retrieval import corpus, index, sections
@@ -15,6 +16,18 @@ from librarian.wiki.common import parse_frontmatter, slugify, text_aliases
 # Courses are far bigger than wiki domains: a whole subject is megabytes of context. The
 # largest AI Engineering module is under this limit.
 COURSE_BRIEFING_MAX_CHARS = 1_000_000
+# About 20k tokens: MCP clients cut or refuse longer tool results (Claude Code at 25k tokens).
+LISTING_MAX_CHARS = 80_000
+
+
+def _fit(entries: list[str], narrow: str) -> str:
+    """Join listing entries up to LISTING_MAX_CHARS, saying how many were left out."""
+    used = 0
+    for i, entry in enumerate(entries):
+        used += len(entry) + 1
+        if used > LISTING_MAX_CHARS:
+            return "\n".join(entries[:i]) + f"\n\n[{len(entries) - i} more not shown. {narrow}]"
+    return "\n".join(entries)
 
 
 def _pages_formerly_named(slug: str) -> list[Path]:
@@ -130,15 +143,6 @@ def _read_whole(path_or_title: str) -> str:
     if not matches:
         matches = _pages_formerly_named(slug)
     if not matches:
-        words = path_or_title.lower().split()
-        for word in words:
-            matches = [
-                p for p in wiki_dir.rglob(f"*{glob.escape(word)}*.md") if not corpus.is_private(p)
-            ]
-            if matches:
-                break
-
-    if not matches:
         corpus.log_retrieval("read_page", path=path_or_title, found=False)
         return not_found
 
@@ -149,7 +153,9 @@ def _read_whole(path_or_title: str) -> str:
     corpus.log_retrieval(
         "read_page", path=path_or_title, found=False, ambiguous=True, n_matches=len(matches)
     )
-    paths = "\n".join(f"  - {m}" for m in matches[:10])
+    # Relative to the wiki: read_page accepts that form, and a remote caller has no use for (and no
+    # business seeing) where the files sit on the server.
+    paths = "\n".join(f"  - {m.relative_to(wiki_dir)}" for m in matches[:10])
     return f"Multiple pages match {path_or_title!r}. Be more specific:\n{paths}"
 
 
@@ -238,7 +244,7 @@ def list_domain(domain: str) -> str:
     if domain_dir is None:
         return _unknown_domain(domain)
 
-    pages = sorted(p for p in domain_dir.glob("*.md") if not p.name.startswith("_"))
+    pages = corpus.domain_pages(domain_dir)
     if not pages:
         return f"No pages found in domain '{domain}'"
 
@@ -254,7 +260,7 @@ def list_domain(domain: str) -> str:
             (
                 bl,
                 (
-                    f"- **{meta.get('title', page.stem)}** (`{page}`) · ↑{bl} backlinks\n"
+                    f"- **{meta.get('title', page.stem)}** (`{corpus.wiki_ref(page)}`) · ↑{bl} backlinks\n"
                     f"  Tags: {', '.join(page_tags) or 'none'}\n"
                     f"  {meta.get('summary', '')}"
                 ),
@@ -264,7 +270,7 @@ def list_domain(domain: str) -> str:
     results.sort(key=lambda x: x[0], reverse=True)
     corpus.log_retrieval("list_domain", domain=domain, n_results=len(results))
     header = f"**{len(results)} page(s) in `data/wiki/{domain}/`** (sorted by backlinks):\n\n"
-    return header + "\n".join(r[1] for r in results)
+    return header + _fit([r[1] for r in results], "Use search_wiki with this domain.")
 
 
 def list_pages(tag: str = "", directory: str = "") -> str:
@@ -306,7 +312,7 @@ def list_pages(tag: str = "", directory: str = "") -> str:
 
         bl = bl_map.get(str(page), 0)
         results.append(
-            f"- **{meta.get('title', page.stem)}** (`{page}`) · ↑{bl}\n"
+            f"- **{meta.get('title', page.stem)}** (`{corpus.wiki_ref(page)}`) · ↑{bl}\n"
             f"  Tags: {', '.join(page_tags) or 'none'}\n"
             f"  {meta.get('summary', '')}"
         )
@@ -326,7 +332,20 @@ def list_pages(tag: str = "", directory: str = "") -> str:
 
     corpus.log_retrieval("list_pages", tag=tag, directory=directory, n_results=len(results))
     header = f"**{len(results)} page(s)**" + (f" tagged '{tag}'" if tag else "") + ":\n\n"
-    return header + "\n".join(results)
+    if not (tag or directory) and sum(map(len, results)) > LISTING_MAX_CHARS:
+        return header + _directory_counts(pages, lessons)
+    return header + _fit(results, "Narrow with `directory` or `tag`, or use search_wiki.")
+
+
+def _directory_counts(pages: list[Path], lessons: list[Path]) -> str:
+    """What an unfiltered listing shows when every page would not fit: where the pages are."""
+    counts = Counter(Path(corpus.wiki_ref(p)).parent.as_posix() for p in pages)
+    refs = [Path(corpus.course_ref(p)) for p in lessons]
+    counts.update("/".join(ref.parent.parts[:3]) for ref in refs)
+    lines = [f"- `{d}`: {n}" for d, n in sorted(counts.items()) if d != "."]
+    return "Too many to list. Call list_pages with one of these as `directory`:\n\n" + "\n".join(
+        lines
+    )
 
 
 def domain_briefing(domain: str) -> str:
@@ -350,7 +369,7 @@ def domain_briefing(domain: str) -> str:
         domain_dir = corpus.resolve_domain_dir(domain)
         if domain_dir is None:
             return _unknown_domain(domain)
-        pages = sorted(p for p in domain_dir.glob("*.md") if not p.name.startswith("_"))
+        pages = corpus.domain_pages(domain_dir)
     if not pages:
         return f"No pages found in domain '{domain}'"
 

@@ -94,6 +94,47 @@ jobs:
       - run: uv run lint-imports
       - run: uv run pyright
 
+  postgres:
+    # Production runs on Postgres; the `ci / test` suite runs on SQLite. Same version as the
+    # `postgres` service in docker-compose.yml.
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      LIBRARIAN_TEST_DATABASE_URL: postgresql://postgres:pw@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      # pg_dump refuses a server newer than itself, so the runner's own client may be too old.
+      - name: Install the Postgres 17 client
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -yq postgresql-client-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - run: uv sync --group dev
+      # A skipped test here means the database was never reached, so a skip fails the job.
+      - name: Test against Postgres
+        run: |
+          set -o pipefail
+          uv run pytest tests/db/test_postgres.py -q -rs | tee /tmp/pg.txt
+          ! grep -q skipped /tmp/pg.txt
+
   frontend:
     # The React graph/courses/chat UI. Separate job: the shared python-ci workflow
     # knows nothing about Node, and the two suites have no shared setup.
@@ -157,8 +198,8 @@ jobs:
 
   e2e-container:
     # The built image, from outside: 401 without the token, 200 with it, the UI at /, and two
-    # Playwright smoke tests. Same script as `make e2e-container`. The first start builds the
-    # search index (~150 s locally), so the readiness wait is generous.
+    # Playwright smoke tests. Same script as `make e2e-container`: it builds the search index in
+    # a one-off container, then starts the API on it.
     # The container mounts data/, but a content-only PR skips this: the push to main still runs it.
     needs: changes
     if: needs.changes.outputs.image == 'true'
@@ -181,10 +222,18 @@ jobs:
           enable-cache: true
       - run: uv sync --group dev
       - run: uv run playwright install --with-deps chromium
+      # Embedding the whole corpus takes most of this job, so the index is kept between runs and only
+      # changed pages are embedded. A change to the retrieval code starts from nothing. A pull
+      # request restores main's cache, so the push to main is what keeps it warm.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: var/e2e-index
+          key: e2e-index-${{ hashFiles('src/librarian/retrieval/**') }}-${{ hashFiles('data/wiki/**', 'data/courses/**') }}
+          restore-keys: |
+            e2e-index-${{ hashFiles('src/librarian/retrieval/**') }}-
       - run: tests/e2e/run_container.sh
         env:
           SKIP_BUILD: "1"
-          READY_TIMEOUT: "1200"
 
   sbom:
     # CycloneDX bills of materials for what the image ships: Python from uv.lock, the app from

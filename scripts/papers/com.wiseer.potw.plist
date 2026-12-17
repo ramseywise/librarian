@@ -12,11 +12,11 @@
          `make papers-install`. -->
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/ramsey-wise/workspace/librarian/scripts/papers/potw-cron.sh</string>
+        <string>__REPO__/scripts/papers/potw-cron.sh</string>
     </array>
 
     <key>WorkingDirectory</key>
-    <string>/Users/ramsey-wise/workspace/librarian</string>
+    <string>__REPO__</string>
 
     <key>StartCalendarInterval</key>
     <dict>
@@ -29,9 +29,9 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>/Users/ramsey-wise/workspace/librarian/.claude/logs/potw.log</string>
+    <string>__REPO__/.claude/logs/potw.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/ramsey-wise/workspace/librarian/.claude/logs/potw.log</string>
+    <string>__REPO__/.claude/logs/potw.log</string>
 </dict>
 </plist>

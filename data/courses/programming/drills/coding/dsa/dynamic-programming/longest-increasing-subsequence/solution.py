@@ -1,44 +1,40 @@
-"""
-https://leetcode.com/problems/longest-increasing-subsequence/
+"""Length of the longest strictly rising subsequence of a list, in O(n log n) with a table of smallest tails."""
 
-Given an integer array nums, return the length of the longest strictly
-increasing subsequence.
-
-Example: nums = [10, 9, 2, 5, 3, 7, 101, 18] → 4 ([2, 3, 7, 101])
-"""
+import random
+from bisect import bisect_left
 
 
-class Solution:
-    def lengthOfLIS(self, nums: list[int]) -> int:
-        # ------------------------------------------------------------------
-        # DP INSIGHT: dp[i] = length of longest increasing subsequence
-        # ending at index i. For each i, look back at all j < i where
-        # nums[j] < nums[i], and take the best dp[j] + 1.
-        # ------------------------------------------------------------------
-
-        if not nums:
-            return 0
-
-        n = len(nums)
-
-        # Step 1: Initialize dp array — every element is an LIS of length 1
-        dp = [1] * n
-
-        # Step 2: For each position i, check all previous positions j
-        for i in range(1, n):
-            for j in range(i):
-                # Step 3: If nums[j] < nums[i], we can extend the subsequence
-                #         ending at j by appending nums[i]
-                if nums[j] < nums[i]:
-                    dp[i] = max(dp[i], dp[j] + 1)
-
-        # Step 4: The answer is the maximum value in the dp array
-        #         (the LIS could end at any position)
-        return max(dp)
+def longest_rise(values: list[int]) -> int:
+    # tails[k] = smallest last value of any rising subsequence of length k + 1 seen so far
+    tails: list[int] = []
+    for value in values:
+        spot = bisect_left(tails, value)  # bisect_left, so an equal value replaces and never extends
+        if spot == len(tails):
+            tails.append(value)
+        else:
+            tails[spot] = value
+    return len(tails)
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.lengthOfLIS([10, 9, 2, 5, 3, 7, 101, 18]))  # Expected: 4
-print(s.lengthOfLIS([0, 1, 0, 3, 2, 3]))              # Expected: 4
-print(s.lengthOfLIS([7, 7, 7, 7, 7, 7, 7]))           # Expected: 1
+def _quadratic(values: list[int]) -> int:
+    best = [1] * len(values)
+    for i in range(len(values)):
+        for j in range(i):
+            if values[j] < values[i]:
+                best[i] = max(best[i], best[j] + 1)
+    return max(best, default=0)
+
+
+if __name__ == "__main__":
+    assert longest_rise([4, 9, 5, 6, 7, 2, 8]) == 5
+    assert longest_rise([]) == 0
+    assert longest_rise([3]) == 1
+    assert longest_rise([5, 5, 5]) == 1
+    assert longest_rise([9, 7, 4, 1]) == 1
+    assert longest_rise([1, 2, 3, 4]) == 4
+    assert longest_rise([2, 2, 3, 3, 4]) == 3
+    rng = random.Random(5)
+    for _ in range(300):
+        data = [rng.randint(-5, 10) for _ in range(rng.randint(0, 14))]
+        assert longest_rise(data) == _quadratic(data), data
+    print("ok")

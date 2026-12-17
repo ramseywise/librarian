@@ -1,89 +1,55 @@
 ---
-imported_hash: fdf2deec5d3e69b2
-title: Two Sum — First-Principles Thinking Guide
-summary: 'For each index i, value num: complement = target - num If complement in seen: return [seen[complement], i] seen[num] = i'
+title: 'Two sum: how to think about it'
+summary: 'How a dict of values seen so far turns the search for a partner into a constant-time lookup.'
 order: 168
 kind: reading
 section: Coding / Dsa / Hashing / Two sum
-source: learn-ai-engineering/programming/drills/coding/dsa/hashing/two_sum/THINKING.md
+source: original
 ---
 
-# Two Sum — First-Principles Thinking Guide
+# Two sum: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Given an array of numbers and a target, find two numbers that add up to the target. Return their indices.
+Try every pair of positions and test whether the two prices add up to the budget. That is about n^2 / 2 pairs, so O(n^2)
+time and O(1) space. Sorting plus two pointers gets O(n log n), but sorting loses the original positions you must
+return.
 
-**Inputs**: Integer array `nums`, integer `target`.
-**Output**: Two indices `[i, j]` where `nums[i] + nums[j] == target`.
-**Constraints**: Exactly one solution exists. Can't use the same element twice.
+## The idea
 
-**Manual walkthrough**:
+Fix the later position `j`. Its partner must be a price equal to `budget - prices[j]` at some earlier position. So
+instead of searching for the partner, look it up: keep a dict from each price to the earliest index where it appeared.
+At each `j`, ask the dict for `budget - prices[j]`. If present, you have a pair; if not, record `prices[j]` and move
+on.
 
-```text
-nums = [2, 7, 11, 15], target = 9
-Check each pair: 2+7=9 ✓ → return [0, 1]
-```
+Checking the dict before adding the current price is what stops a position pairing with itself. Because you scan `j`
+from left to right and stop at the first success, the pair has the smallest `j`. Storing only the first index of each
+price gives the smallest `i` for that `j`.
 
-## 2. Building Intuition
+## Walk through
 
-**What category?** This is a **lookup/search** problem. For each element, we need to find if its partner exists.
+`prices = [14, 3, 9, 6, 11, 5]`, budget 20:
 
-**Simpler version**: If the array were sorted, could I use two pointers? Yes — start pointers at both ends, move inward. But that loses the original indices.
+| j | price | looks up | dict before | result |
+|---|-------|----------|-------------|--------|
+| 0 | 14 | 6 | empty | not found, store 14 |
+| 1 | 3 | 17 | 14 | not found, store 3 |
+| 2 | 9 | 11 | 14, 3 | not found, store 9 |
+| 3 | 6 | 14 | 14, 3, 9 | found at 0, return (0, 3) |
 
-**Key insight**: For each number `x`, I need to know if `target - x` exists *and where*. This is a **complement lookup** — exactly what hash maps excel at.
+## Cost
 
-## 3. Brute Force First
+O(n) time for n prices, with average O(1) dict operations. O(n) space for the dict.
 
-**Naive approach**: Check every pair of elements.
+## Slips
 
-```python
-for i in range(n):
-    for j in range(i+1, n):
-        if nums[i] + nums[j] == target:
-            return [i, j]
-```
+- Adding the price to the dict before the lookup, so `[5]` with budget 10 wrongly pairs 5 with itself.
+- Overwriting the stored index when a price repeats, so a tie returns a later `i` than needed.
+- Returning the values instead of the positions.
+- Using `if first_index.get(x)` as the test, which fails when the stored index is 0. Compare with `None`.
 
-**Complexity**: O(n²) time, O(1) space.
+## Go further
 
-**Why insufficient?** For `n = 10^4`, this is 50 million comparisons. We can do much better.
-
-## 4. Identifying the Optimization
-
-**Repeated work**: For each element, we're scanning the entire array to find its complement. But checking "does value X exist?" is exactly what hash maps do in O(1).
-
-**The trade-off**: We spend O(n) space on a hash map to reduce time from O(n²) to O(n). This is the classic **space-time trade-off**.
-
-**Single-pass trick**: We don't need to build the entire map first. As we iterate, we check if the complement is already in the map. If not, add the current element. This handles duplicates correctly — by the time we reach the second copy, the first is already stored.
-
-## 5. Building the Solution Step-by-Step
-
-```text
-seen = {}    ← maps value → index
-
-For each index i, value num:
-    complement = target - num
-    If complement in seen:
-        return [seen[complement], i]
-    seen[num] = i
-```
-
-**Dry-run**: `nums = [3, 2, 4], target = 6`
-
-```text
-i=0, num=3: complement=3, not in {}. seen={3:0}
-i=1, num=2: complement=4, not in {3:0}. seen={3:0, 2:1}
-i=2, num=4: complement=2, found in seen! Return [1, 2] ✓
-```
-
-**Edge cases**:
-
-- Duplicate values: `[3, 3], target=6` → works because second 3 finds first 3 in map
-- Negative numbers: `[-1, 2], target=1` → complement of -1 is 2, works normally
-
-## 6. Complexity Analysis
-
-**Time**: O(n) — single pass, O(1) hash map lookups.
-**Space**: O(n) — hash map stores up to n elements.
-
-This is optimal for time since we must read each element at least once.
+- Return every pair, not only the first. How does the output size change the cost?
+- The prices arrive one at a time and queries come later. How would you organise that?
+- Extend it to three positions. What is the best time you can reach?

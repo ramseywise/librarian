@@ -116,7 +116,8 @@ def stale_pages(con: duckdb.DuckDBPyConnection) -> list[Path]:
     Returns an empty list when the index is fully fresh and no pages have been deleted.
     A file whose mtime and size match the indexed row is fresh without being read. Only a
     mismatch is hashed: unchanged content (a checkout that touched the file) is fresh, and its
-    stored mtime and size are updated so the next pass skips it too.
+    stored mtime and size are updated so the next pass skips it too (not on a read-only
+    connection, as a handle's is: there the page is hashed again next time).
     A tombstone with no index row is correct, not stale: read_pages never indexes one. One that
     still has a row was retired since the last build, so it stays stale until _update_pages prunes it.
     """
@@ -142,7 +143,11 @@ def stale_pages(con: duckdb.DuckDBPyConnection) -> list[Path]:
         elif row is not None or not _is_unindexed(p):
             stale.append(p)
     if touched:
-        _record_signatures(con, touched)
+        try:
+            _record_signatures(con, touched)
+        except duckdb.InvalidInputException as exc:
+            # Only a saving for the next pass: it must not hide the stale pages found in this one.
+            log.debug("signatures_not_recorded", pages=len(touched), error=str(exc))
     return stale
 
 

@@ -1,61 +1,31 @@
-'''
-Implement an algorithm to determine if a string has all unique characters.
-What if you can not use additional data structures?
-'''
+"""Check whether every character of a string is different, using a set with early exit, O(n) time."""
+import random
 
-def isUniqueCharsString(s):
-    '''
-    in: string
-    out: bool
-    '''
 
-    # Approach 1: Brute Force
-    # -----------------------
-    # length = len(s)
-    # for i in range(length):
-    #     for j in range(i + 1, length):
-    #         if s[i] == s[j]:
-    #             return False
-    # return True
-
-    # Approach 2: Use a dictionary to store already occured chars
-    # -----------------------------------------------------------
-    # chars = {}
-    # for ch in s:
-    #     if ch not in chars:
-    #         chars[ch] = True
-    #     else:
-    #         return False
-    # return True
-
-    # Approach 3: Using constant size array
-    # -------------------------------------
-    # Assumption: strings contain lowercase characters
-    value = [1 for i in range(26)]
-    base = 97
-    for ch in s:
-        pos = ord(ch) - base
-        if value[pos] == 0:
+def all_unique(text: str) -> bool:
+    seen: set[str] = set()
+    for char in text:
+        if char in seen:
             return False
-        else:
-            value[pos] = 0
+        seen.add(char)
     return True
 
 
-def main():
-    '''
-    driver function
-    '''
-    s1 = 'abcdef'
-    s2 = 'abcdefe'
-    if isUniqueCharsString(s1):
-        print('Pass for', s1)
-    else:
-        print('Failed for', s1)
-    if not isUniqueCharsString(s2):
-        print('Passed for', s2)
-    else:
-        print('Failed for', s2)
+def brute_force(text: str) -> bool:
+    return all(text[i] != text[j] for i in range(len(text)) for j in range(i + 1, len(text)))
 
 
-main()
+if __name__ == "__main__":
+    assert all_unique("kiosk") is False
+    assert all_unique("planet")
+    assert all_unique("")
+    assert all_unique("a")
+    assert not all_unique("aa")
+    assert all_unique("aA")
+    assert all_unique("a b")
+    assert not all_unique("a  b")
+    rng = random.Random(8)
+    for _ in range(500):
+        s = "".join(rng.choice("abcdefgh") for _ in range(rng.randint(0, 9)))
+        assert all_unique(s) == brute_force(s), s
+    print("ok")

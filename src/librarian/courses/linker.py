@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from typing import Any
 
 import frontmatter
@@ -39,7 +40,32 @@ def _prose(body: str) -> str:
     return "\n".join(out)
 
 
+def _prefix_tree(titles: Iterable[str]) -> str:
+    """A regex matching any of `titles`, longest first, with shared prefixes factored out.
+
+    A flat alternation of every page title tries them all at each word of a lesson. That took
+    50 s over the courses, and `re` holds the GIL while it matches, so every other request waited.
+    """
+    tree: dict[str, Any] = {}
+    for title in titles:
+        node = tree
+        for char in title:
+            node = node.setdefault(char, {})
+        node[""] = {}
+
+    def render(node: dict[str, Any]) -> str:
+        branches = [re.escape(c) + render(child) for c, child in node.items() if c]
+        if not branches:
+            return ""
+        body = branches[0] if len(branches) == 1 else f"(?:{'|'.join(branches)})"
+        # Greedy, so a longer title wins over one that is its prefix.
+        return f"(?:{body})?" if "" in node else body
+
+    return render(tree)
+
+
 def _concept_matcher(wiki: dict[str, WikiRef]) -> tuple[re.Pattern[str] | None, dict[str, str]]:
+    """The pattern expects lower-cased text; `by_title` maps what it matched to a page id."""
     by_title: dict[str, str] = {}
     for ref in wiki.values():
         t = ref.title.strip().lower()
@@ -47,10 +73,7 @@ def _concept_matcher(wiki: dict[str, WikiRef]) -> tuple[re.Pattern[str] | None, 
             by_title.setdefault(t, ref.id)
     if not by_title:
         return None, by_title
-    alts = sorted(by_title, key=len, reverse=True)
-    pattern = re.compile(
-        r"(?<![\w-])(" + "|".join(re.escape(t) for t in alts) + r")(?![\w-])", re.I
-    )
+    pattern = re.compile(r"(?<![\w-])(" + _prefix_tree(by_title) + r")(?![\w-])")
     return pattern, by_title
 
 
@@ -90,8 +113,8 @@ def _rank_concepts(
     if matcher:
         counts: dict[str, int] = {}
         text = f"{fm(post).get('title') or ''}\n{_prose(post.content)}"
-        for m in matcher.finditer(text):
-            pid = by_title[m.group(1).lower()]
+        for m in matcher.finditer(text.lower()):
+            pid = by_title[m.group(1)]
             counts[pid] = counts.get(pid, 0) + 1
         for pid, _ in sorted(counts.items(), key=lambda kv: -kv[1]):
             if pid not in ranked:

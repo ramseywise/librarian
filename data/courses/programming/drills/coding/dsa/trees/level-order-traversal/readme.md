@@ -1,23 +1,42 @@
 ---
-imported_hash: 5dac050299682331
-title: Binary Tree Level Order Traversal
-summary: Given the root of a binary tree, return the level order traversal of its nodes' values (left to right, level by level).
+title: Level order traversal
+summary: 'Return a binary tree grouped into one list per level, left to right, using a queue that you drain one level at a time.'
 order: 223
 kind: reading
 section: Coding / Dsa / Trees / Level order traversal
-source: learn-ai-engineering/programming/drills/coding/dsa/trees/level_order_traversal/README.md
+source: original
 ---
 
-# Binary Tree Level Order Traversal
+# Level order traversal
 
-**Source**: [https://leetcode.com/problems/binary-tree-level-order-traversal/](https://leetcode.com/problems/binary-tree-level-order-traversal/)
+## Problem
 
-## Problem Description
+A company org chart is stored as a binary tree of employee ids. Write `levels(root)` that returns the ids grouped by
+distance from the top: first the root alone, then its direct children, then the next layer, and so on. Inside a layer
+the ids go left to right.
 
-Given the root of a binary tree, return the level order traversal of its nodes' values (left to right, level by level).
+- Return a list of lists. An empty tree returns `[]`.
+- Missing children are skipped, so a layer may be shorter than the one above it.
+- Expected cost: O(n) time, O(w) extra space for the widest layer w.
 
-## Solutions
+## Example
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+```
+        4
+       / \
+      7   2
+     / \   \
+    1   3   9
+           /
+          5
+```
+
+`levels(root)` returns `[[4], [7, 2], [1, 3, 9], [5]]`. The node `2` has no left child, so the third layer reads
+1, 3 (children of 7) and then 9 (child of 2).
+
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)
+
+Similar problem: [LeetCode level order traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/).

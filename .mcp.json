@@ -2,14 +2,7 @@
   "mcpServers": {
     "librarian": {
       "command": "uv",
-      "args": [
-        "run",
-        "librarian",
-        "mcp"
-      ],
-      "env": {
-        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
-      }
+      "args": ["run", "librarian", "mcp"]
     }
   }
 }

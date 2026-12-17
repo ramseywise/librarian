@@ -45,6 +45,15 @@ examples:
     runs_offline: true
     verified_by: "uv run pair_eval_lab.py"
     licence: course
+  - path: "practice/phone_line_lab.py"
+    purpose: "What a phone line does to speech and product names: mu-law coding and keypad tones through packet loss on generated waveforms, then phrase biasing and read-back on a toy recogniser, standard library only."
+    demonstrates:
+      - "notes/04b-phone-lines-and-product-vocabulary.md"
+    pattern: other
+    language: python
+    runs_offline: true
+    verified_by: "uv run phone_line_lab.py"
+    licence: course
   - path: "practice/vlm_finetune.py"
     purpose: "Helper module for vlm_finetune_lab.py: collator, LoRA setup, training loop and field accuracy; imports torch and is not run on its own."
     demonstrates:

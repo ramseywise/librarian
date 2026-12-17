@@ -31,7 +31,7 @@ stays in the gitignored `private/` mirror.
 | TypeScript (+ HTML/CSS) | [`typescript/`](typescript/readme.md) | ESLint reference, 1 types drill | Thin, biggest gap |
 | Terraform | [`terraform/`](terraform/readme.md) | Track plan, 1 review drill | Started |
 | Tooling | [`tooling/`](tooling/readme.md) | Git workflow reference | Bash and Docker to add |
-| Coding rounds | `coding/` | [Prompts](coding/prompts/readme.md), [seeded-bug problems](coding/problems/readme.md), [Hello, Interview!](coding/dsa/readme.md) as a DSA reference | Active |
+| Coding rounds | `coding/` | [Prompts](coding/prompts/readme.md), [seeded-bug problems](coding/problems/readme.md), [data structures and algorithms](coding/dsa/readme.md) by topic | Active |
 
 `coding/` keeps its layout because the drill tooling depends on its paths.
 
@@ -91,6 +91,6 @@ into librarian) to show attempt counts per drill.
 
 ## Third-party material
 
-[`coding/dsa/`](coding/dsa/readme.md) is "Hello, Interview!" by Dileep Pandey, MIT licence, kept
-in [`coding/dsa/LICENSE`](coding/dsa/LICENSE). Other upstreams are recorded in
-`THIRD_PARTY.md`.
+[`coding/dsa/`](coding/dsa/readme.md) is written here. Its layout and choice of problems follow
+"Hello, Interview!" by Dileep Pandey, credited in [`coding/dsa/LICENSE`](coding/dsa/LICENSE). Other
+upstreams are recorded in `THIRD_PARTY.md`.

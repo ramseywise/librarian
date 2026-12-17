@@ -222,6 +222,33 @@ cards:
 - front: Does cancelling a task on barge-in cancel the tool call?
   back: It shouldn't, and it can't undo the server anyway. Cancel the turn's tasks, let the call own the tool, record the outcome, and use an idempotency key against retries.
   lesson: ai-engineering/08-multimodal-engineering/notes/04-speech-and-voice-agents
+- front: What is the difference between SIP and RTP?
+  back: SIP sets up and ends the call. RTP carries the audio, usually over a different path, so a call can connect and still be silent.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: Why does a good recogniser do worse on the phone?
+  back: Phone audio is sampled at 8 kHz, so nothing above 4 kHz survives, and packets go missing. A model trained only on wideband audio has not seen that. Upsampling doesn't restore it.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: What is mu-law for?
+  back: It spaces 256 levels logarithmically, so quiet speech keeps detail that evenly spaced levels would lose.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: How should you collect an account number on a call?
+  back: By keypad, sent as DTMF events and not as tones in the audio, since a lost packet can corrupt a tone while a repeated event still arrives. Then read it back.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: How do you get a recogniser to hear product names?
+  back: Contextual biasing with a short list per caller, taken from their order history, and a modest boost. Then a matcher that can abstain.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: What is the risk of biasing, and how do you test for it?
+  back: False insertions, where ordinary speech becomes a listed phrase. Test on speech with no listed phrase, as well as on speech that has them.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: Why not load the whole catalogue?
+  back: Similar names all get the same boost, so misses barely fall, and with thousands of phrases something always sounds close.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: When do you confirm explicitly?
+  back: When a mistake is costly or the recogniser's margin is small. Confirming everything adds time, and callers still wave some errors through.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
+- front: How far do you trust voicemail detection?
+  back: As a first guess. Open with a line that suits a person or a machine, keep listening, and exclude machine-answered calls from quality metrics.
+  lesson: ai-engineering/08-multimodal-engineering/notes/04b-phone-lines-and-product-vocabulary
 - front: What is a diffusion model trained to do?
   back: Predict the noise added to an image at a random step, conditioned on the caption. Sampling starts from noise and applies that prediction repeatedly.
   lesson: ai-engineering/08-multimodal-engineering/notes/05-how-image-generators-work

@@ -1,54 +1,39 @@
-"""
-https://leetcode.com/problems/letter-combinations-of-a-phone-number/
+"""Expand a string of keypad digits into every letter combination, given a digit-to-letters keymap."""
 
-Given a string containing digits from 2-9, return all possible letter
-combinations that the number could represent (phone keyboard mapping).
-
-Example: "23" → ["ad","ae","af","bd","be","bf","cd","ce","cf"]
-"""
+import itertools
+import random
 
 
-class Solution(object):
+def expand(digits: str, keymap: dict[str, str]) -> list[str]:
+    if not digits:
+        return []
+    results: list[str] = []
+    path: list[str] = []
 
-    def backtrack(self, current_comb, next_digits, mapping, result):
-        """
-        DFS/BACKTRACKING:
-        At each level of recursion, we process one digit and try all
-        its possible letters.
-        """
-        # Step 1: Base case — no more digits to process
-        if len(next_digits) == 0:
-            result.append(current_comb)
-        else:
-            # Step 2: Get the letters for the current digit
-            current_digit = next_digits[0]
+    def extend(pos: int) -> None:
+        if pos == len(digits):
+            results.append("".join(path))
+            return
+        for letter in keymap[digits[pos]]:
+            path.append(letter)
+            extend(pos + 1)
+            path.pop()
 
-            # Step 3: Try each letter mapped to this digit
-            for ch in mapping[current_digit]:
-                # Step 4: Recurse with the letter appended
-                #         and remaining digits
-                self.backtrack(current_comb + ch,
-                               next_digits[1:], mapping, result)
-
-    def letterCombinations(self, digits):
-        """
-        :type digits: str
-        :rtype: List[str]
-        """
-        # Phone keyboard mapping
-        mapping = {
-            "2": "abc", "3": "def", "4": "ghi", "5": "jkl",
-            "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz"
-        }
-        result = []
-        if digits:
-            self.backtrack("", digits, mapping, result)
-        return result
+    extend(0)
+    return results
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.letterCombinations("23"))
-# Expected: ['ad', 'ae', 'af', 'bd', 'be', 'bf', 'cd', 'ce', 'cf']
-print(s.letterCombinations(""))
-# Expected: []
+if __name__ == "__main__":
+    small = {"2": "ab", "3": "cd", "4": "e"}
+    assert expand("23", small) == ["ac", "ad", "bc", "bd"]
+    assert expand("342", small) == ["cea", "ceb", "dea", "deb"]
+    assert expand("4", small) == ["e"]
+    assert expand("", small) == []
+    assert expand("22", small) == ["aa", "ab", "ba", "bb"]
+    rng = random.Random(7)
+    for _ in range(200):
+        keymap = {str(d): "".join(rng.sample("abcdefgh", rng.randint(1, 4))) for d in range(2, 6)}
+        digits = "".join(rng.choice("2345") for _ in range(rng.randint(1, 5)))
+        brute = ["".join(p) for p in itertools.product(*(keymap[d] for d in digits))]
+        assert expand(digits, keymap) == brute
+    print("ok")

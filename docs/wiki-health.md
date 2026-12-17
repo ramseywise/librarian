@@ -31,7 +31,7 @@ Output a prioritised list: BLOCKER (conflicts, dead links, private leak) → WAR
 
 ## Health numbers (`make wiki-stats`)
 
-Deterministic. Private pages, tombstones and underscore files are out of every rate; page count is printed but is not a health number. Between the bands reads `watch`. The bands are local heuristics, not research results: see [Wiki Health Metrics](data/wiki/meta/wiki-health-metrics.md) for where each comes from. Average degree counts both ends of a link, so it reads double a links-per-page figure.
+Deterministic. Private pages, tombstones and underscore files are out of every rate; page count is printed but is not a health number. Between the bands reads `watch`. The bands are local heuristics, not research results. Average degree counts both ends of a link, so it reads double a links-per-page figure.
 
 | Number | Definition | Healthy | Broken |
 |---|---|---|---|

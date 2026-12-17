@@ -1,23 +1,40 @@
 ---
-imported_hash: 2fec92fd644e7556
-title: Number of Islands
-summary: Given an m x n 2D binary grid representing a map of '1's (land) and '0's (water), return the number of islands.
+title: Number of islands
+summary: 'Count separate patches of marked cells in a grid by starting one traversal per unseen patch.'
 order: 157
 kind: reading
 section: Coding / Dsa / Graph / Number of islands
-source: learn-ai-engineering/programming/drills/coding/dsa/graph/number_of_islands/README.md
+source: original
 ---
 
-# Number of Islands
+# Number of islands
 
-**Source**: [https://leetcode.com/problems/number-of-islands/](https://leetcode.com/problems/number-of-islands/)
+## Problem
 
-## Problem Description
+A satellite photo of a forest is a grid of strings. A `#` is a tree and a `.` is open ground. Write
+`count_patches(grid)` that returns how many separate patches of trees there are.
 
-Given an `m x n` 2D binary grid representing a map of `'1'`s (land) and `'0'`s (water), return the number of islands.
+- Two trees belong to the same patch if you can get from one to the other through trees that share a side. Cells that
+  touch only at a corner are not connected.
+- An empty grid returns 0. All rows have the same length.
+- Do not change the input. Expect O(rows * cols) time.
 
-## Solutions
+## Example
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+```
+##..#
+#...#
+..#..
+.##..
+```
+
+`count_patches` of these four rows is 3: the top-left corner `(0,0), (0,1), (1,0)`, the right edge `(0,4), (1,4)`, and
+the middle group `(2,2), (3,1), (3,2)`. The grid `["#.#", ".#.", "#.#"]` has 5 patches, because the five trees touch
+only diagonally.
+
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)
+
+Similar problem: [LeetCode Number of Islands](https://leetcode.com/problems/number-of-islands/).

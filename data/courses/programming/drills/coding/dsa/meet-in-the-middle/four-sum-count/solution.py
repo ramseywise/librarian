@@ -1,51 +1,27 @@
-"""
-https://leetcode.com/problems/4sum-ii/
-
-Given four integer arrays nums1, nums2, nums3, and nums4, all of length n,
-return the number of tuples (i, j, k, l) such that:
-    nums1[i] + nums2[j] + nums3[k] + nums4[l] == 0
-
-Example:
-    nums1 = [1, 2], nums2 = [-2, -1], nums3 = [-1, 2], nums4 = [0, 2]
-    Output: 2  →  (0,0,0,1) and (1,1,0,0)
-"""
+"""Count index tuples across four lists that sum to zero by hashing pair sums of two halves, O(n^2) time."""
+import random
 from collections import Counter
+from itertools import product
 
 
-class Solution:
-    def fourSumCount(
-        self, nums1: list[int], nums2: list[int],
-        nums3: list[int], nums4: list[int]
-    ) -> int:
-        # ------------------------------------------------------------------
-        # MEET IN THE MIDDLE INSIGHT:
-        # Instead of checking all n^4 combinations, split into two halves:
-        #   Half A: all possible sums of nums1[i] + nums2[j]  → O(n²)
-        #   Half B: all possible sums of nums3[k] + nums4[l]  → O(n²)
-        # Then for each sum_a, count how many sum_b = -sum_a exist.
-        # Total: O(n²) instead of O(n⁴).
-        # ------------------------------------------------------------------
-
-        # Step 1: Compute all pairwise sums from the first two arrays
-        #         and count the frequency of each sum
-        sum_ab = Counter()
-        for a in nums1:
-            for b in nums2:
-                sum_ab[a + b] += 1
-
-        # Step 2: For each pairwise sum from the last two arrays,
-        #         check how many first-half sums are its complement
-        count = 0
-        for c in nums3:
-            for d in nums4:
-                # We need sum_ab + (c + d) == 0, so look up -(c + d)
-                complement = -(c + d)
-                count += sum_ab.get(complement, 0)
-
-        return count
+def four_sum_count(a: list[int], b: list[int], c: list[int], d: list[int]) -> int:
+    left = Counter(x + y for x in a for y in b)
+    # Each (c, d) pair needs a left pair summing to its negation; the Counter holds how many there are.
+    return sum(left[-(x + y)] for x in c for y in d)
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.fourSumCount([1, 2], [-2, -1], [-1, 2], [0, 2]))  # Expected: 2
-print(s.fourSumCount([0], [0], [0], [0]))                   # Expected: 1
+def brute_force(a: list[int], b: list[int], c: list[int], d: list[int]) -> int:
+    return sum(1 for t in product(a, b, c, d) if sum(t) == 0)
+
+
+if __name__ == "__main__":
+    assert four_sum_count([1, 2], [-2, -1], [0, 1], [0, -1]) == 6
+    assert four_sum_count([0], [0], [0], [0]) == 1
+    assert four_sum_count([1], [1], [1], [1]) == 0
+    assert four_sum_count([], [1], [2], [3]) == 0
+    assert four_sum_count([1, 1], [-1], [2], [-2, -2]) == 4
+    rng = random.Random(11)
+    for _ in range(300):
+        lists = [[rng.randint(-3, 3) for _ in range(rng.randint(0, 5))] for _ in range(4)]
+        assert four_sum_count(*lists) == brute_force(*lists), lists
+    print("ok")

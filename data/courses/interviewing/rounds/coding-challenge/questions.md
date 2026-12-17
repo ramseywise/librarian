@@ -415,7 +415,7 @@ These assume a browser editor with no network and no AI assistant — stdlib onl
 
 ## Implementation Rounds (multi-level)
 
-One problem revealed in levels over 45–90 minutes; each level extends the last. Reported at Anthropic and OpenAI. The grade is mostly whether the level-1 design absorbs levels 2 and 3 without a rewrite. Drill files with hints and reference designs: `drills/coding/implementation/`.
+One problem revealed in levels over 45–90 minutes; each level extends the last. Reported at Anthropic and OpenAI. Most of the grade is whether what you wrote at level 1 still stands when level 3 arrives. Drill files with hints and reference designs: `drills/coding/implementation/`.
 
 ### 16. Key-value store (SET/GET/DELETE → TTL → persistence)
 
@@ -425,7 +425,7 @@ One problem revealed in levels over 45–90 minutes; each level extends the last
 
 1. Clarify: single-threaded or concurrent? What durability is required?
 2. L1: thin class over a dict, but store a record `{value, expires_at}`, not the bare value
-3. L2: lazy expiry on `get` (evict and return `None`); name an active sweep (heap keyed by expiry) as the memory-vs-work trade-off
+3. L2: lazy expiry on `get` (evict and return `None`); name the alternative, an active sweep over a heap ordered by expiry, which frees memory sooner but costs work even when nobody reads
 4. L3: write-ahead log replayed on start vs. periodic snapshot; persist expiry and drop already-expired keys on load
 
 **Key signals**: The record shape appears in L1 before TTL is asked for. Says "lazy vs. active" by name. Contrasts WAL vs. snapshot on durability and recovery time, and says real systems combine them.
@@ -440,10 +440,10 @@ One problem revealed in levels over 45–90 minutes; each level extends the last
 
 **Approach**:
 
-1. Rows in a dict keyed by id per table; one monotonically increasing counter per table
+1. Each table owns a `{row_id: row}` dict and its own id counter, which only ever goes up
 2. `insert` assigns `next_id`; `delete` removes the key and never decrements the counter
 3. `select_cell` is O(1) via the dict; `export` iterates ids in order to CSV
-4. Follow-up `WHERE`: full scan first, then a secondary index (value → set of ids) maintained on insert and delete
+4. Follow-up `WHERE`: start with a full scan; if reads dominate, map each column value to the ids that hold it, and update that map on every write
 
 **Key signals**: Picks a dict over a list because a delete must not shift ids. States that the counter is never rolled back. When adding the index, names the consistency obligation on every write path.
 
@@ -458,7 +458,7 @@ One problem revealed in levels over 45–90 minutes; each level extends the last
 **Approach**:
 
 1. Each grant is a lot `{remaining, expires_at}`; keep the lots in a min-heap by expiry
-2. Charge at time t: drop lots with `expires_at <= t`, then drain from the heap top
+2. Charge at time t: pop every lot that has already lapsed by t, then take credit from the top of the heap until the charge is covered
 3. Expiry is driven by the event timestamp; no wall-clock timer
 4. Out of order: make state a pure function of timestamped events, either buffer, sort and replay, or re-derive from the earliest affected timestamp
 
@@ -474,8 +474,8 @@ One problem revealed in levels over 45–90 minutes; each level extends the last
 
 **Approach**:
 
-1. L1: a frontier queue, a visited set, and a fetch → parse → normalize → enqueue loop; normalize URLs (resolve relative links, strip fragments) *before* dedup
-2. L2: per-host last-fetch time; defer URLs whose host was hit too recently; honour `Retry-After`, back off with jitter
+1. L1: loop over a queue of pending URLs, fetching and parsing each one, and enqueue only links not seen before; normalize URLs (resolve relative links, strip fragments) *before* dedup
+2. L2: remember when each host was last contacted and push its URLs back until the delay has passed; honour `Retry-After`, back off with jitter
 3. L3: N workers over a thread-safe frontier; lock the visited set and per-host timers; count in-flight work to detect completion
 
 **Key signals**: Normalizes before checking visited. Rate limits per host, not globally. Knows the crawl is I/O-bound and argues asyncio or a thread pool on that basis. Has a termination condition for the concurrent version that doesn't rely on an empty queue alone.
@@ -492,11 +492,11 @@ Implement the maths, not the library call. Usually NumPy is allowed and sklearn 
 
 **Testing**: Numerical stability, broadcasting.
 
-**Approach**: Subtract the row max (shift invariance), exponentiate, divide by the row sum; reduce along `axis=-1` with `keepdims=True`.
+**Approach**: Adding a constant to a row leaves its softmax unchanged, so shift each row to put its maximum at 0, then exponentiate and normalize. Reduce over the last axis and keep it as a size-1 dimension so the division lines up.
 
 **Key signals**: Demonstrates the overflow on a logit like 1000 before fixing it. Explains why shift invariance makes the max subtraction free. Mentions log-softmax for cross-entropy.
 
-**Common pitfalls**: The naive formula. Reducing over the wrong axis on a 2-D batch. Losing `keepdims`, so the division broadcasts wrongly.
+**Common pitfalls**: The naive formula. On a 2-D batch, reducing over the batch axis. Dropping the reduced axis, so the division broadcasts against columns instead of rows.
 
 ---
 
@@ -528,7 +528,7 @@ Implement the maths, not the library call. Usually NumPy is allowed and sklearn 
 
 **Testing**: Gradient derivation, training-loop hygiene. Reported at Mistral.
 
-**Approach**: Use `p = sigmoid(Xw + b)`; the BCE gradient w.r.t. z is `p - y`; update per example on a shuffled order; add `λw` to the weight gradient only; track validation loss each epoch, keep the best weights, stop after `patience` epochs without improvement.
+**Approach**: Use `p = sigmoid(Xw + b)`; the BCE gradient w.r.t. z is `p - y`; update per example on a shuffled order; add `λw` to the weight gradient only; measure validation loss each epoch, copy the weights whenever it reaches a new low, and stop once `patience` epochs pass with no new low.
 
 **Key signals**: Derives `p - y` rather than reciting it. Does not regularize the bias. Restores the best weights, not the last. Clips or stably computes the sigmoid. Offers gradient checking.
 

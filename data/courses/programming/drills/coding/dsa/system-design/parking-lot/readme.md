@@ -1,52 +1,36 @@
 ---
-imported_hash: d7131e2cff500409
-title: Design a Parking Lot
-summary: Design a parking lot that handles different types of vehicles (Car, Bike, Van) and different types of slots (Small, Compact, Large).
+title: Parking lot
+summary: 'Design a multi-level car park that assigns spots, issues tickets and charges on exit; the prompt and what is in and out of scope.'
 order: 217
 kind: reading
 section: Coding / Dsa / System design / Parking lot
-source: learn-ai-engineering/programming/drills/coding/dsa/system_design/parking_lot/README.md
+source: original
 ---
 
-# Design a Parking Lot
+# Parking lot
 
-## Problem Statement
+## Problem
 
-Design a parking lot that handles different types of vehicles (Car, Bike, Van) and different types of slots (Small, Compact, Large).
+A city wants software for a multi-storey car park. Drivers arrive at an entry gate, get a ticket, park, and pay at an
+exit gate. Design the classes and the main operations: which spot a vehicle gets, how the ticket is created, how the
+fee is computed and what happens when the lot is full.
 
-## Requirements
+## Scope
 
-### Functional
+In scope:
 
-- **vehicle Entry**: Assign a parking spot to an incoming vehicle if available.
-- **Vehicle Exit**: Mark the spot as free and calculate the parking fee.
-- **Capacity Tracking**: Show the number of available spots per type/floor.
-- **Vehicle Support**: Large vehicles (Vans) might need multiple compact spots or a large spot.
+- Several levels, each with spots of different sizes.
+- Vehicles of different sizes: motorbike, car, van.
+- A ticket on entry and a fee on exit based on time parked.
+- Telling the entry gate whether any suitable spot is free.
 
-## Key Components
+Out of scope for this exercise:
 
-- **Parking Lot**: Singleton that manages floors and entry/exit gates.
-- **Parking Floor**: Contains spots and display boards.
-- **Parking Spot**: Entity with state (Occupied/Free) and type.
-- **Vehicle**: Base class for Car, Bike, Van.
-- **Parking Ticket**: Issued at entry, used at exit to calculate fare.
+- Real payment processing, number plate recognition, hardware for the barrier.
+- Reservations made in advance, season passes and multi-site management.
+- A user interface. Think in terms of methods like `enter(vehicle)` and `exit(ticket)`.
 
-## Data Model
+## Files
 
-- **Vehicle**: `license_plate`, `type`
-- **ParkingSpot**: `spot_id`, `type`, `is_free`, `floor_id`
-- **ParkingTicket**: `ticket_id`, `vehicle_id`, `entry_time`, `spot_id`
-- **FareStrategy**: Interface for different hourly/flat rate calculations.
-
-## High-Level Workflow
-
-1. **Entry**:
-    - Identify vehicle type.
-    - Query `ParkingLot` for an available spot of compatible type.
-    - Create `ParkingTicket`.
-    - Mark spot as Occupied.
-2. **Exit**:
-    - Scan ticket.
-    - Calculate fee based on duration.
-    - Mark spot as Free.
-    - Process payment.
+- [requirements.md](requirements.md): the questions worth asking and the answers this design settles on.
+- [how to think about it](thinking.md): object model, spot allocation, concurrency, pricing and trade-offs.

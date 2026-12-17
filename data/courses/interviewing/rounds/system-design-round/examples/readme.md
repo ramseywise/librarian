@@ -22,3 +22,4 @@ Each file walks through a full system design using the five-step process from th
 | Part matching | [part-matching.md](part-matching.md) | "Find interchangeable parts in industrial catalogues" | Retrieval ceiling, attributes vs similarity, cost-priced routing, closure, document reading |
 | Scaling & cost | [scaling.md](scaling.md) | "Scale a RAG system 100x" | Per-component scaling, model routing, caching, cost model |
 | Voice agent | [voice-agent.md](voice-agent.md) | "Design a voice agent that conducts thousands of structured phone conversations a day and scores each one" | Cascade vs speech-to-speech, endpointing, barge-in with tools, per-vertical config, calibrated scoring |
+| Order-taking agent | [order-taking-agent.md](order-taking-agent.md) | "Design an agent that reads orders arriving as emails, chat messages, photos and voicemails, and books them" | Catalogue matching, cost-priced confidence gate, touchless rate, booking once, per-supplier calibration |

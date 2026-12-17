@@ -1,73 +1,78 @@
-class MyCircularQueue:
+"""A fixed-capacity FIFO queue on one list, using a head index and a size so every operation is O(1)."""
+from __future__ import annotations
 
-    def __init__(self, k: int):
-        """
-        Initialize your data structure here. Set the size of the queue to be k.
-        """
-        self.size = 0
-        self.MAX_SIZE = k
-        self.items = [0] * self.MAX_SIZE
-        self.front = -1
-        self.rear = -1
+import random
+from collections import deque
 
-    def enQueue(self, value: int) -> bool:
-        """
-        Insert an element into the circular queue. Return true if the operation is successful.
-        """
-        if self.size == self.MAX_SIZE:
+
+class Ring:
+    def __init__(self, capacity: int) -> None:
+        if capacity < 1:
+            raise ValueError("capacity must be at least 1")
+        self._slots: list[int | None] = [None] * capacity
+        self._head = 0
+        self._size = 0
+
+    def offer(self, x: int) -> bool:
+        if self.is_full():
             return False
-        else:
-            if self.rear == -1:
-                self.front = self.rear = 0
-            else:
-                self.rear = (self.rear + 1) % self.MAX_SIZE
-            self.items[self.rear] = value
-            self.size += 1
-            return True
-
-    def deQueue(self) -> bool:
-        """
-        Delete an element from the circular queue. Return true if the operation is successful.
-        """
-        if self.size == 0:
-            return False
-        if self.rear == self.front:
-            self.rear = self.front = -1
-        else:
-            self.front = (self.front + 1) % self.MAX_SIZE
-        self.size -= 1
+        # The size is the number of live items, so head + size is the first free slot.
+        self._slots[(self._head + self._size) % len(self._slots)] = x
+        self._size += 1
         return True
 
-    def Front(self) -> int:
-        """
-        Get the front item from the queue.
-        """
-        return self.items[self.front] if self.size != 0 else -1
+    def poll(self) -> int | None:
+        if self.is_empty():
+            return None
+        value = self._slots[self._head]
+        self._slots[self._head] = None
+        self._head = (self._head + 1) % len(self._slots)
+        self._size -= 1
+        return value
 
-    def Rear(self) -> int:
-        """
-        Get the last item from the queue.
-        """
-        return self.items[self.rear] if self.size != 0 else -1
+    def peek(self) -> int | None:
+        return None if self.is_empty() else self._slots[self._head]
 
-    def isEmpty(self) -> bool:
-        """
-        Checks whether the circular queue is empty or not.
-        """
-        return self.size == 0
+    def is_empty(self) -> bool:
+        return self._size == 0
 
-    def isFull(self) -> bool:
-        """
-        Checks whether the circular queue is full or not.
-        """
-        return self.size == self.MAX_SIZE
+    def is_full(self) -> bool:
+        return self._size == len(self._slots)
+
+    def __len__(self) -> int:
+        return self._size
 
 
-# Your MyCircularQueue object will be instantiated and called as such:
-# obj = MyCircularQueue(k)
-# param_1 = obj.enQueue(value)
-# param_2 = obj.deQueue()
-# param_3 = obj.Front()
-# param_4 = obj.Rear()
-# param_5 = obj.isEmpty()
-# param_6 = obj.isFull()
+if __name__ == "__main__":
+    ring = Ring(3)
+    assert [ring.offer(10), ring.offer(20), ring.offer(30)] == [True, True, True]
+    assert ring.offer(40) is False and ring.is_full()
+    assert ring.poll() == 10
+    assert ring.offer(40) is True
+    assert ring.peek() == 20 and len(ring) == 3
+    assert [ring.poll(), ring.poll(), ring.poll(), ring.poll()] == [20, 30, 40, None]
+    assert ring.is_empty() and ring.peek() is None
+
+    one = Ring(1)
+    assert one.offer(7) and not one.offer(8) and one.poll() == 7 and one.poll() is None and one.offer(9)
+    assert one.peek() == 9
+
+    rng = random.Random(6)
+    for _ in range(200):
+        cap = rng.randint(1, 5)
+        ring, model = Ring(cap), deque()
+        for _ in range(60):
+            op = rng.choice(["offer", "offer", "poll", "peek"])
+            if op == "offer":
+                x = rng.randint(0, 99)
+                ok = len(model) < cap
+                if ok:
+                    model.append(x)
+                assert ring.offer(x) is ok
+            elif op == "poll":
+                assert ring.poll() == (model.popleft() if model else None)
+            else:
+                assert ring.peek() == (model[0] if model else None)
+            assert len(ring) == len(model)
+            assert ring.is_full() == (len(model) == cap) and ring.is_empty() == (not model)
+    print("ok")

@@ -171,6 +171,9 @@ class Settings(BaseSettings):
     override_logs_dir: Path | None = Field(
         default=None, validation_alias=_env("LIBRARIAN_LOGS_DIR")
     )
+    # Which repo or tool started this process, recorded on each retrieval log line (e.g. the `env`
+    # block of another repo's .mcp.json). Unset: the line has no `caller`.
+    caller: str = Field(default="", validation_alias=_env("LIBRARIAN_CALLER"))
     # User state (attempts, chat spend): SQLAlchemy URL, e.g. postgresql://user:pw@host/db.
     # Unset: a SQLite file in the state dir (see `database_url_or_default`).
     database_url: str = Field(default="", validation_alias=_env("DATABASE_URL"))
@@ -273,6 +276,18 @@ class Settings(BaseSettings):
     umap_rate_limit: int = Field(default=6, validation_alias=_env("LIBRARIAN_UMAP_RATE_LIMIT"))
     # Off: /api/tools answers 404, so a deployment can refuse remote MCP clients outright.
     tools_enabled: bool = Field(default=True, validation_alias=_env("LIBRARIAN_TOOLS_ENABLED"))
+    # Who may use the hosted MCP server at /mcp (librarian.api.hosted_mcp): nobody, callers with an
+    # API key, or anyone. The public limits count requests per compute_rate_window_s: one
+    # address's, and all anonymous callers' together. 0 turns a limit off.
+    mcp_access: Literal["off", "key", "public"] = Field(
+        default="key", validation_alias=_env("LIBRARIAN_MCP_ACCESS")
+    )
+    mcp_public_rate_limit: int = Field(
+        default=30, validation_alias=_env("LIBRARIAN_MCP_PUBLIC_RATE_LIMIT")
+    )
+    mcp_public_total_limit: int = Field(
+        default=300, validation_alias=_env("LIBRARIAN_MCP_PUBLIC_TOTAL_LIMIT")
+    )
     # Most seconds uvicorn waits for open requests (a chat stream) to finish after SIGTERM. Keep
     # the compose `stop_grace_period` above it, or Docker kills the process first.
     shutdown_grace_s: int = Field(

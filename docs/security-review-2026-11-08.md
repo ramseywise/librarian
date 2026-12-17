@@ -19,7 +19,7 @@ column. The full analysis of each finding (location, mechanism, what the review 
 "Findings in full" further down. Fifteen findings are listed: S1 to S13 from the original review, and two found on
 2026-11-17 (S14 and S15).
 
-Roadmap ids: the refactor roadmap (`/Users/ramsey-wise/workspace/refactor-roadmap.md`, outside this repository) numbers
+Roadmap ids: the refactor roadmap (kept outside this repository) numbers
 its librarian backend items LB1, LB2 and so on. LB2 is "rate-limit the compute routes", LB3 is "decide what the spend
 cap does when the database cannot be read", and LB6 is "a safe outbound HTTP client for the scrapers". "Fix in
 progress" means another change for that item was being written when this table was made; its code was deliberately not

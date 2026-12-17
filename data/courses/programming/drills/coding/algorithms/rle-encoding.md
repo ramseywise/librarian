@@ -1,7 +1,6 @@
 ---
-imported_hash: c059fe22e8314034
 title: Run-length encoding
-summary: 'Implement run-length encoding (RLE): compress a string by replacing each run of identical consecutive characters with the character followed by its count (e.g.'
+summary: 'Compress a string of letters with run-length encoding, writing each run as its count then its letter, and expand it back.'
 order: 91
 kind: drill
 section: Coding / Algorithms
@@ -11,92 +10,151 @@ difficulty: easy
 timebox_min: 15
 wiki:
 - math-strings
-url: https://github.com/alexeygrigorev/ai-engineering-gym
-source: learn-ai-engineering/programming/drills/coding/algorithms/rle-encoding.md
+source: original
 ---
 
 ## Prompt
 
-Implement run-length encoding (RLE): compress a string by replacing each run of
-identical consecutive characters with the character followed by its count (e.g.
-"aaabbc" -> "a3b2c1"). Also write the matching decoder.
+A tiny sensor sends a long row of status letters, and most neighbours are equal. To save bandwidth you compress the
+row with run-length encoding: each run of the same letter becomes its length followed by the letter. Write two
+functions.
+
+- `squash(text)` returns the encoded string. `"aaabccdd"` becomes `"3a1b2c2d"`. A run of one is still written, as
+  `1b`.
+- `expand(code)` turns an encoded string back into the original text.
+
+Rules:
+
+- The text holds lowercase letters `a` to `z` only, so a digit in the code is always part of a count. Counts can have
+  several digits: twelve `x` in a row is `12x`.
+- The empty string encodes to the empty string, and the other way round.
+- `expand(squash(text))` must give back `text` for every valid text.
+- The text can be two million characters long. Both functions should take linear time, so don't rescan or re-slice the
+  string at every step.
+
+Example: `squash("aaabccdd")` is `"3a1b2c2d"` because the runs are three a, one b, two c and two d.
+`expand("3a1b2c2d")` returns `"aaabccdd"`.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def squash(text: str) -> str:
+    raise NotImplementedError
+
+
+def expand(code: str) -> str:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your functions above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+from itertools import groupby
+
+assert squash("aaabccdd") == "3a1b2c2d"
+assert expand("3a1b2c2d") == "aaabccdd"
+# empty both ways
+assert squash("") == "" and expand("") == ""
+# a single letter, and a single run (the last run must still be written)
+assert squash("q") == "1q"
+assert squash("zzzz") == "4z"
+# the same letter in separate runs is not merged
+assert squash("abab") == "1a1b1a1b"
+assert squash("aabaa") == "2a1b2a"
+# counts with several digits
+assert squash("x" * 12) == "12x"
+assert expand("12x1y") == "x" * 12 + "y"
+assert squash("a" * 100 + "b") == "100a1b"
+
+
+def slow(text):
+    return "".join(f"{len(list(group))}{letter}" for letter, group in groupby(text))
+
+
+rng = random.Random(0)
+for _ in range(500):
+    text = "".join(rng.choice("abc") for _ in range(rng.randint(0, 40)))
+    assert squash(text) == slow(text), text
+    assert expand(squash(text)) == text, text
+
+# two million letters: re-scanning from each position is about 10^12 steps
+big = ("a" * 1000 + "b" * 3 + "c") * 500 + "d" * 1_500_000
+code = squash(big)
+assert code.endswith("1500000d")
+assert expand(code) == big
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-In one pass, track the current char and a run count, and emit (char, count) each time the char changes.
+A run ends when the next letter is different, or when the text ends. Which of those two endings is easy to forget?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Don't forget to flush the final run after the loop ends. That's the usual off-by-one bug.
+Walk the text once with an index. At each run start, move a second index forward while the letter is the same, then
+write the length and the letter and continue from where the second index stopped. For decoding, collect digits into a
+number until you meet a letter.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Decoding must parse multi-digit counts (a run of 12 is 'a12'), and state your assumption about digits in the input so encode/decode round-trip.
+In `squash`, use `i` and `j`: `j = i`, `while j < len(text) and text[j] == text[i]: j += 1`, append
+`f"{j - i}{text[i]}"`, and set `i = j`. Collect pieces in a list and join once. In `expand`, keep `count` as a string of
+digits, and on a letter append `letter * int(count)` and reset it.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: one pass over runs, one pass over counts</summary>
 
-RLE is a single linear scan. Iterate over the string, tracking the current character and a run counter. When the next character differs (or you reach the end), emit the character and its count, then reset. The only subtlety is flushing the final run after the loop, a classic off-by-one. Decoding is the inverse: read a character, read its count, repeat the character that many times. Watch the ambiguity when the data contains digits (real RLE variants escape counts or use fixed markers). For the interview version, state the assumption (alphabetic input, or counts always emitted even for runs of length 1) so encode/decode round-trip exactly.
+Each character is looked at once. The inner `while` finds the end of the run, which handles the last run because the
+bounds check stops it at the end of the text. Decoding relies on the rule that digits only appear in counts: gather
+digits until a letter arrives, then repeat that letter. Building a list and joining once avoids repeatedly copying a
+growing string.
 
 ```python
-def encode(s):
-    if not s: return ""
-    out, prev, count = [], s[0], 1
-    for c in s[1:]:
-        if c == prev:
-            count += 1
-        else:
-            out.append(prev + str(count))
-            prev, count = c, 1
-    out.append(prev + str(count))     # flush the last run
-    return "".join(out)
+def squash(text: str) -> str:
+    pieces: list[str] = []
+    i = 0
+    while i < len(text):
+        j = i
+        while j < len(text) and text[j] == text[i]:
+            j += 1
+        pieces.append(f"{j - i}{text[i]}")
+        i = j
+    return "".join(pieces)
 
-def decode(s):
-    out, i = [], 0
-    while i < len(s):
-        ch = s[i]; i += 1
-        num = ""
-        while i < len(s) and s[i].isdigit():
-            num += s[i]; i += 1
-        out.append(ch * int(num))
-    return "".join(out)
+
+def expand(code: str) -> str:
+    pieces: list[str] = []
+    digits = ""
+    for ch in code:
+        if ch.isdigit():
+            digits += ch
+        else:
+            pieces.append(ch * int(digits))
+            digits = ""
+    return "".join(pieces)
 ```
 
-**Complexity** — time O(n) to encode and O(output length) to decode; space O(n) for the output (RLE can expand incompressible input, so it isn't in-place)
+**Complexity**: O(n) time and memory for both functions.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- How do you handle input that already contains digits without breaking the decoder?
-- When does RLE make the output larger, and how would you guard against that?
-- How would you encode runs of length 1 more compactly?
-- How would you adapt RLE to a byte stream / binary image rather than a string?
-
-Sources:
-
-- [Techie Delight — Run Length Encoding (RLE) Data Compression Algorithm](https://www.techiedelight.com/run-length-encoding-rle-data-compression-algorithm/)
-- [Michael Dipperstein — Run Length Encoding (RLE) Discussion and Implementation](https://michaeldipperstein.github.io/rle.html)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/aieng-rle-encoding.yaml`.
+- **Common slip**: writing a run only when the next letter differs, so the last run is never written. `squash("zzzz")`
+  and `squash("q")` catch it.
+- **Another slip**: reading only one digit of a count in `expand`, so `12x` expands to the wrong number of `x`.
+  The `12x` checks catch it.
+- **Follow-up**: how would you encode text that can itself contain digits?

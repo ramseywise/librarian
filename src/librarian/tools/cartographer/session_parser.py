@@ -182,6 +182,92 @@ _LANG_MAP: dict[str, str] = {
 }
 
 
+# Commands worth naming in tool_sequence. An allowlist, not free text: anything else in a
+# command line (arguments, paths, heredoc bodies) can carry secrets and never reaches the store.
+_SUBCOMMAND_TOOLS = frozenset(
+    {
+        "git",
+        "gh",
+        "uv",
+        "make",
+        "npm",
+        "npx",
+        "pnpm",
+        "yarn",
+        "docker",
+        "kubectl",
+        "terraform",
+        "gcloud",
+        "aws",
+        "brew",
+        "launchctl",
+        "alembic",
+    }
+)
+_PLAIN_TOOLS = frozenset({"pytest", "ruff", "mypy", "pyright", "sqlite3", "curl", "pre-commit"})
+_SHELL_KEYWORDS = frozenset({"do", "then", "else", "if", "while", "until", "time", "!", "{", "("})
+_VALUE_OPTIONS = frozenset({"-C", "-c", "-R", "-f", "--repo", "--directory", "--project", "--with"})
+_HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?^\s*\2\s*$", re.DOTALL | re.MULTILINE)
+_QUOTED = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"")
+_COMMAND_SPLIT = re.compile(r"&&|\|\||\$\(|[;\n|&`]")
+_ASSIGNMENT = re.compile(r"^\w+=")
+_SUBCOMMAND = re.compile(r"^[a-z][a-z0-9-]{0,30}$")
+
+
+def _first_operand(words: list[str]) -> int | None:
+    """Index of the first word that is neither an option nor an option's value."""
+    i = 0
+    while i < len(words):
+        if words[i] in _VALUE_OPTIONS:
+            i += 2
+        elif words[i].startswith("-"):
+            i += 1
+        else:
+            return i
+    return None
+
+
+def _command_name(words: list[str]) -> str | None:
+    """Name one simple command (`git add`, `gh pr view`, `pytest`), or None if not listed."""
+    while words and (words[0] in _SHELL_KEYWORDS or _ASSIGNMENT.match(words[0])):
+        words = words[1:]
+    if not words:
+        return None
+    tool, rest = words[0].rsplit("/", 1)[-1], words[1:]
+    if tool in ("python", "python3") and rest[:1] == ["-m"]:
+        return _command_name(rest[1:])
+    if tool in _PLAIN_TOOLS:
+        return tool
+    if tool not in _SUBCOMMAND_TOOLS:
+        return None
+    at = _first_operand(rest)
+    if at is None or not _SUBCOMMAND.match(rest[at]):
+        return tool
+    if tool == "uv" and rest[at] == "run":
+        run = rest[at + 1 :]
+        start = _first_operand(run)
+        return (_command_name(run[start:]) if start is not None else None) or "uv run"
+    name = f"{tool} {rest[at]}"
+    # `gh pr` and `npm run` say little without the next word.
+    if (tool == "gh" or rest[at] == "run") and _SUBCOMMAND.match((rest[at + 1 :] or [""])[0]):
+        name += f" {rest[at + 1]}"
+    return name
+
+
+def _sequence_tokens(name: str, tool_input: object) -> list[str]:
+    """Tokens one tool call adds to tool_sequence.
+
+    Bash calls expand to one `Bash:<command>` per recognised command, because the bare name
+    covers everything from git to tests. A call with none stays `Bash`.
+    """
+    command = tool_input.get("command") if isinstance(tool_input, dict) else None
+    if name != "Bash" or not isinstance(command, str):
+        return [name]
+    text = _QUOTED.sub("Q", _HEREDOC.sub("", command))
+    names = (_command_name(part.split()) for part in _COMMAND_SPLIT.split(text))
+    return [f"Bash:{n}" for n in names if n] or ["Bash"]
+
+
 def parse_session(path: Path) -> dict[str, Any] | None:
     """Parse a single JSONL session file into a stats dict."""
     lines = path.read_text(errors="replace").splitlines()
@@ -242,7 +328,7 @@ def parse_session(path: Path) -> dict[str, Any] | None:
             if isinstance(block, dict) and block.get("type") == "tool_use":
                 name = block.get("name", "unknown")
                 tool_counts[name] += 1
-                tool_sequence.append(name)
+                tool_sequence.extend(_sequence_tokens(name, block.get("input")))
 
     # Agent spawn metadata from parent sessions
     agent_spawns: list[dict[str, str | None]] = []

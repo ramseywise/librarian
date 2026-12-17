@@ -210,7 +210,7 @@ def test_unscoped_search_ranks_wiki_and_points_at_lessons(tree: Path) -> None:
 
     out = retrieval.search("chunking")
     wiki_part, _, course_part = out.partition("**Course lessons")
-    assert "wiki/rag/chunking.md" in wiki_part
+    assert "`rag/chunking.md`" in wiki_part
     assert "courses/" not in wiki_part
     assert "course/generative-ai/02-rag/chunking.md" in course_part
     assert 'domain="course"' in course_part
@@ -398,17 +398,48 @@ def test_list_domain_unknown_names_course_domains(tree: Path) -> None:
 
 def test_list_pages_walks_both_roots_and_scopes(tree: Path) -> None:
     both = retrieval.list_pages()
-    assert "wiki/rag/chunking.md" in both
+    assert "(`rag/chunking.md`)" in both
     assert "course/ai-engineering/01-prompt/basics.md" in both
     assert "acme" not in both.lower()
 
     scoped = retrieval.list_pages(directory="course/generative-ai")
     assert "course/generative-ai/02-rag/chunking.md" in scoped
-    assert "wiki/rag" not in scoped
+    assert "(`rag/" not in scoped
 
     wiki_only = retrieval.list_pages(directory="rag")
     assert "courses/" not in wiki_only
     assert "course/" not in wiki_only
+
+
+def test_no_listing_or_result_shows_where_the_server_keeps_its_files(tree: Path) -> None:
+    outputs = [
+        retrieval.list_pages(),
+        retrieval.list_domain("rag"),
+        retrieval.search("chunking", expand=True),
+    ]
+    for out in outputs:
+        assert "rag/chunking.md" in out
+        assert str(tree) not in out
+    assert "# " in retrieval.read_page("rag/chunking.md")
+
+
+def test_listings_too_long_for_a_client_are_cut(
+    tree: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(pages, "LISTING_MAX_CHARS", 10)
+    everything = retrieval.list_pages()
+    assert "- `rag`: " in everything
+    assert "- `course/ai-engineering/01-prompt`: " in everything
+    assert "more not shown" in retrieval.list_pages(directory="rag")
+    assert "more not shown" in retrieval.list_domain("rag")
+
+
+def test_a_domain_includes_its_subdirectories(tree: Path) -> None:
+    page = tree / "wiki" / "rag" / "adk" / "nested.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("---\ntitle: Nested Page\ntags: [rag, concept]\n---\n\n# Nested Page\n")
+    assert "rag/adk/nested.md" in retrieval.list_domain("rag")
+    assert "Nested Page" in retrieval.domain_briefing("rag")
 
 
 def test_domain_briefing_for_course_scope(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:

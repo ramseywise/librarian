@@ -8,7 +8,7 @@ fixing.
 
 | | Lives in | Written by | Made from |
 |---|---|---|---|
-| **Course** | `data/courses/`, a mirror of `../learn-ai-engineering` | authored in the source repo, brought in by `librarian courses import` | books, papers, labs |
+| **Course** | `data/courses/` | authored here (first imported from `../learn-ai-engineering`, now a read-only checkout) | books, papers, labs |
 | **Wiki** | `data/wiki/` | Claude only, by the ingest protocol | `data/raw/` (append-only) |
 | **Glossary** | `data/glossary.yaml` | by hand | each definition paraphrases one public wiki page |
 
@@ -79,7 +79,7 @@ Rubric for tier and depth: `.claude/skills/pillar/references/depth-rubric.md`.
 ## Where the detail is
 
 - The whole syllabus, every module's objectives and every note with its wiki pages:
-  [syllabus.md](syllabus.md) (generated: `uv run librarian courses syllabus`)
+  run `uv run librarian courses syllabus`, which writes `docs/syllabus.md` (not tracked)
 - Course internals, mirror, quizzes, labs, private overlay: [courses.md](courses.md)
 - Wiki directories and tags: [wiki-schema.md](wiki-schema.md)
 - Map panel, atlas, glossary on the map: [feature-notes.md](feature-notes.md)

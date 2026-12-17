@@ -30,7 +30,7 @@ torch, fastapi) load only for the verbs that need them.
     librarian feedback export|prune                    reader feedback to data/raw/, retention
     librarian users add|list|invite|invites|promote|disable|enable  accounts and who may sign in
     librarian keys create|list|revoke                  API keys (lk_…), each printed once
-    librarian index build [--out FILE]                 build the search index file the servers read
+    librarian index build [--out FILE] [--incremental]  build the search index file the servers read
     librarian release build|pull|pin|unpin|list        content releases the API pulls and swaps in
     librarian mcp [--rebuild]                          the wiki MCP server (stdio)
     librarian api [--port N] [--workers N] [--reload]  the FastAPI backend (uvicorn)

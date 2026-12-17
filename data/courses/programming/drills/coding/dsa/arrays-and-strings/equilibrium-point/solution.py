@@ -1,45 +1,37 @@
-"""
-Equilibrium Point
-https://practice.geeksforgeeks.org/problems/equilibrium-point/0
-"""
+"""Find the first index whose left-hand sum equals its right-hand sum, using one running total."""
+
+import random
 
 
-def equilibrium_point(numbers, size):
-    """
-    Given an array A your task is to tell at which position the equilibrium
-    first occurs in the array. Equilibrium position in an array is a position
-    such that the sum of elements below it is equal to the sum of elements
-    after it.
-    """
-    if size == 1:
-        return 1
-    i = 0
-    j = size - 1
-    left_sum = 0
-    right_sum = 0
-    while i < j:
-        if left_sum < right_sum:
-            left_sum += numbers[i]
-            i += 1
-        else:
-            right_sum += numbers[j]
-            j -= 1
-    if left_sum == right_sum:
-        return i + 1
-    else:
-        return -1
+def balance_index(weights: list[int]) -> int:
+    total = sum(weights)
+    left = 0
+    for i, w in enumerate(weights):
+        # Right sum is derived, so no second array is needed.
+        if left == total - left - w:
+            return i
+        left += w
+    return -1
 
 
+def balance_index_brute(weights: list[int]) -> int:
+    for i in range(len(weights)):
+        if sum(weights[:i]) == sum(weights[i + 1 :]):
+            return i
+    return -1
 
-def main():
-    """
-    driver function
-    """
-    test_cases = int(input())
-    while test_cases > 0:
-        size = int(input())
-        numbers = list(map(int, input().strip().split(" ")))
-        print(equilibrium_point(numbers, size))
-        test_cases -= 1
 
-main()
+if __name__ == "__main__":
+    assert balance_index([5, 2, 9, 3, 4]) == 2
+    assert balance_index([]) == -1
+    assert balance_index([8]) == 0
+    assert balance_index([0, 0, 0]) == 0
+    assert balance_index([1, 2]) == -1
+    assert balance_index([-2, 4, -6, 1, 1]) == 0  # the first match wins over index 2
+    assert balance_index([-2, 4, -3, 1, 1]) == 2
+    assert balance_index([4, 1, 0, 6]) == -1
+    rng = random.Random(3)
+    for _ in range(500):
+        arr = [rng.randint(-4, 6) for _ in range(rng.randint(0, 9))]
+        assert balance_index(arr) == balance_index_brute(arr), arr
+    print("ok")

@@ -223,6 +223,100 @@ ax.set_ylabel("Share of cycles with no stockout, simulated")
 ax.set_title("A flat reorder point misses its target when the season arrives", loc="left")
 cs.save(fig, "applied-safety-stock-service.png")
 
+# %% slow_movers
+# Every draw here comes from its own generator, so the cells above and below print what they did before this one existed.
+WARM, TEST, WEEKS, ALPHA = 52, 156, 208, 0.1
+
+
+def make_slow_movers(gen, n=300, fade_from=130):
+    """Weekly units for products that sell in 5% to 50% of weeks. The first two thirds stay steady. In the rest, the chance of a sale halves every 13 weeks from week 130."""
+    chance = np.repeat(gen.uniform(.05, .5, n)[:, None], WEEKS, 1)
+    size = gen.uniform(1, 5, n)[:, None]
+    fading = np.arange(n) >= n * 2 // 3
+    chance[fading, fade_from:] *= .5 ** (np.arange(WEEKS - fade_from) / 13)
+    units = (gen.random((n, WEEKS)) < chance) * (1 + gen.poisson(size - 1, (n, WEEKS)))
+    return units, chance * size, fading
+
+
+def smooth(y, alpha=ALPHA, warm=WARM):
+    """One-week-ahead forecasts, one row per product. Each week is forecast before its sales are seen."""
+    start, sold = y[:, :warm], y[:, :warm] > 0
+    level = start.mean(1)                                                # simple smoothing: average units per week
+    size = start.sum(1) / np.maximum(sold.sum(1), 1)                     # average units in a week that sells
+    size = np.where(size > 0, size, 1.0)
+    chance = np.maximum(sold.mean(1), 1 / warm)                          # TSB: chance that a week sells
+    gap, croston_size, since = 1 / chance, size.copy(), np.ones(len(y))  # Croston: average weeks between sales
+    out = {name: np.full(y.shape, np.nan) for name in ("Always zero", "Simple smoothing", "Croston", "SBA", "TSB")}
+    for t in range(warm, y.shape[1]):
+        out["Always zero"][:, t] = 0
+        out["Simple smoothing"][:, t] = level
+        out["Croston"][:, t] = croston_size / gap
+        out["SBA"][:, t] = (1 - alpha / 2) * croston_size / gap
+        out["TSB"][:, t] = chance * size
+        now = y[:, t]
+        hit = now > 0
+        level = level + alpha * (now - level)
+        croston_size = np.where(hit, croston_size + alpha * (now - croston_size), croston_size)
+        gap = np.where(hit, gap + alpha * (since - gap), gap)
+        since = np.where(hit, 1, since + 1)
+        size = np.where(hit, size + alpha * (now - size), size)
+        chance = chance + alpha * (hit - chance)
+    return out
+
+
+scores = []
+for seed in range(5):
+    gen = np.random.default_rng(seed)
+    slow, rate, fading = make_slow_movers(gen)
+    scale = np.sqrt((np.diff(slow[:, :TEST], axis=1) ** 2).mean(1))      # RMSSE divides by last week's error on the past
+    for method, f in smooth(slow).items():
+        for group, rows in (("steady", ~fading), ("fading", fading)):
+            error = (f - slow)[rows, TEST:]
+            scores.append({"group": group, "method": method, "MAE": np.abs(error).mean(), "RMSSE": (np.sqrt((error ** 2).mean(1)) / scale[rows]).mean(),
+                           "forecast / true": f[rows, TEST:].sum() / rate[rows, TEST:].sum()})
+    if seed == 0:
+        sold = slow[:, :TEST] > 0
+        in_sale = np.where(sold, slow[:, :TEST], np.nan)
+        cv2 = np.nanvar(in_sale, axis=1) / np.nanmean(in_sale, axis=1) ** 2
+        print(f"{(slow == 0).mean():.2f} of weeks have no sale; weeks per sale {1 / sold.mean(1).max():.1f} to {1 / sold.mean(1).min():.1f}; largest CV2 {np.nanmax(cv2):.2f}")
+        # for the chart: the best seller among fading products that had stopped by week 165
+        stopped = fading & (slow[:, 165:].sum(1) == 0)
+        example = int(np.flatnonzero(stopped)[np.argmax((slow[stopped, :130] > 0).sum(1))])
+        shown = {name: f[example] for name, f in smooth(slow).items()}
+        sales = slow[example]
+scores = pd.DataFrame(scores)
+print(scores.groupby(["group", "method"], sort=False).mean().loc[["steady", "fading"]].round(3).to_string())
+fig, ax = plt.subplots(figsize=(8.5, 4))
+weeks = np.arange(WARM, WEEKS)
+ax.bar(weeks, sales[WARM:], color=cs.MUTED, width=.8, label="Units sold")
+ax.plot(weeks, shown["Croston"][WARM:], color=cs.ORANGE, label="Croston")
+ax.plot(weeks, shown["TSB"][WARM:], color=cs.BLUE, label="TSB")
+ax.set(xlabel="Week", ylabel="Units per week", title="Croston can't see a product die")
+ax.legend()
+cs.save(fig, "applied-slow-movers.png")
+print(f"last week: Croston {shown['Croston'][-1]:.2f}, TSB {shown['TSB'][-1]:.2f}; last sale in week {np.flatnonzero(sales)[-1]}")
+
+# %% slow_mover_stock
+# Stock for a four-week lead time, on the products that aren't fading: the normal formula against resampled weeks.
+LEAD = 4
+cover = []
+for seed in range(5):
+    gen = np.random.default_rng(seed)
+    slow, rate, fading = make_slow_movers(gen)
+    past, future = slow[~fading, :TEST], slow[~fading, TEST:]
+    total = np.cumsum(np.pad(future, ((0, 0), (1, 0))), axis=1)
+    needed = total[:, LEAD:] - total[:, :-LEAD]                          # units sold in every four-week window of the test year
+    draws = np.stack([gen.choice(row, (4000, LEAD)).sum(1) for row in past])
+    slowest = (past > 0).mean(1) < .2
+    for target in (.90, .95, .99):
+        rules = {"normal formula": np.ceil(past.mean(1) * LEAD + norm.ppf(target) * past.std(1, ddof=1) * LEAD ** .5),
+                 "resampled weeks": np.quantile(draws, target, axis=1, method="higher")}
+        for rule, level in rules.items():
+            covered = (needed <= level[:, None]).mean(1)
+            cover.append({"target": target, "rule": rule, "all": covered.mean(), "slowest": covered[slowest].mean(), "units": level.mean()})
+print(pd.DataFrame(cover).groupby(["target", "rule"]).mean().round(3).to_string())
+
+
 # %% packing_line
 line, line_truth = load_packing_line(), load_truth("packing_line")
 service = line_truth["service_rate_per_hour"]

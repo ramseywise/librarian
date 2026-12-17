@@ -399,7 +399,7 @@ Say what the number does not cover. The exam is one quarter, and the costs are a
 
 - **Skipping the baseline.** A MASE of 0.6 means nothing to a manager until you add "and the thing we do now scores 1.2".
 - **Random cross-validation on a time series.** It leaks the future. Use rolling origins, and make every choice, such as K here, inside the fold.
-- **MAPE by default.** It is undefined at zero and treats over- and under-forecasting differently. Use a scaled error and report bias separately.
+- **MAPE by default.** It is undefined at zero and treats over- and under-forecasting differently. Use a scaled error and report bias separately. For products that sell nothing in most weeks, a scaled absolute error still rewards a forecast of zero, so use a squared one: see [slow movers](10-operations-and-supply-chain.md#slow-movers-when-most-weeks-are-zero).
 - **Reading MASE as "relative to the benchmark's forecast".** The scale is in-sample and one-season-ahead, so the seasonal naive need not score 1 out of sample.
 - **Reusing the exam.** Once the final quarter has chosen a model or a buffer, it is a selection set, and its score is flattering.
 - **Selecting on one quarter.** STL plus ETS and harmonic regression swap places on the exam. Eleven origins are what make the ranking trustworthy.

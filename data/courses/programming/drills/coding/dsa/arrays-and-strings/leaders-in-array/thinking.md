@@ -1,40 +1,62 @@
 ---
-imported_hash: e2556989fd3f048c
-title: Leaders in an Array — First-Principles Thinking Guide
-summary: 'For i from n-2 down to 0: If arr[i] > max_from_right: leaders.append(arr[i]) max_from_right = arr[i]'
+title: 'Leaders in array: how to think about it'
+summary: 'Learn to scan from the right while carrying the maximum seen so far, so each element is judged in constant time.'
 order: 111
 kind: reading
 section: Coding / Dsa / Arrays and strings / Leaders in array
-source: learn-ai-engineering/programming/drills/coding/dsa/arrays_and_strings/leaders_in_array/THINKING.md
+source: original
 ---
 
-# Leaders in an Array — First-Principles Thinking Guide
+# Leaders in array: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: An element is a leader if it is greater than all elements to its right. The rightmost element is always a leader.
+For each element, look at everything to its right and check that all of it is smaller. That is a scan per element, so
+O(n^2) time. It is easy to get right and a good oracle for testing, but the scans repeat the same comparisons over
+and over.
 
-## 2. Key Insight (Scan Right-to-Left)
+## The idea
 
-**Brute force**: For each element, check all elements to its right → O(n²).
+Whether `x` at position `i` is a leader depends only on one number: the maximum of the suffix after `i`. If `x` is
+strictly larger than that maximum, it is larger than every element after it, and if not, some element is at least as
+large. So going from the right, keep `best`, the maximum of everything already seen (which is exactly the suffix after
+the current element). The current element leads if and only if it exceeds `best`, and then it becomes the new `best`.
 
-**Optimized**: Scan from right to left, tracking the maximum so far. If current > max_from_right, it's a leader.
+The invariant is that `best` always equals the maximum of the elements to the right of the current one. Because a
+leader must beat the previous `best`, the leaders you collect while scanning leftward form a strictly increasing
+sequence. That is also why you must flip the list at the end: you found them last-to-first and the contract asks for
+input order. For the last element, there is nothing to its right, so the "no best yet" state counts as a win; use
+`None` rather than `0`, since values can be negative.
 
-## 3. Building the Solution
+## Walk through
 
-```text
-max_from_right = arr[-1]
-leaders = [max_from_right]
+`nums = [9, 4, 7, 7, 2, 5, 1]`, scanning from the right:
 
-For i from n-2 down to 0:
-    If arr[i] > max_from_right:
-        leaders.append(arr[i])
-        max_from_right = arr[i]
+| x | best before | leader? | best after | collected |
+|---|-------------|---------|------------|-----------|
+| 1 | none | yes | 1 | 1 |
+| 5 | 1 | yes | 5 | 1, 5 |
+| 2 | 5 | no | 5 | 1, 5 |
+| 7 | 5 | yes | 7 | 1, 5, 7 |
+| 7 | 7 | no (tie) | 7 | 1, 5, 7 |
+| 4 | 7 | no | 7 | 1, 5, 7 |
+| 9 | 7 | yes | 9 | 1, 5, 7, 9 |
 
-Reverse leaders (to maintain original order)
-```
+Reversing gives `[9, 7, 5, 1]`.
 
-## 4. Complexity
+## Cost
 
-**Time**: O(n) — single pass from right.
-**Space**: O(k) — where k is the number of leaders.
+Time is O(n) for n elements: one right-to-left pass plus a reverse of the output. Extra space is O(1) beyond the
+output list.
+
+## Slips
+
+- Using `>=`, which keeps the first `7` in the example when the contract says strictly greater.
+- Starting `best` at `0`, so a list of negative values reports no leaders at all, including the last element.
+- Returning the answer in right-to-left order.
+- Scanning left to right with a running maximum, which finds prefix maxima, a different problem.
+
+## Go further
+
+- How does the answer change if "leader" means greater than or equal to everything to its right?
+- What is the relationship between leaders and a monotonic stack?
