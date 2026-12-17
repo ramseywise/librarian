@@ -52,9 +52,11 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
   ci:
-    # Pinned to a commit: the repo has no release tags (its two tags are archive/preserve markers),
-    # so main as of 2026-11-07. Move it deliberately; Dependabot does not bump reusable workflows.
-    uses: ramseywise/ai-project-template/.github/workflows/python-ci.yml@86705a49b18d7e721b6fe729d7599203c49afbb2 # main as of 2026-11-07
+    # Pinned to a commit: galactus has no release tags to pin to, so main as of 2026-12-17
+    # (the workflow is identical to the ai-project-template copy this replaces, which galactus
+    # absorbed). The repo must stay public: a public repo cannot call a private one's workflow.
+    # Move the pin deliberately; Dependabot does not bump reusable workflows.
+    uses: ramseywise/galactus/.github/workflows/python-ci.yml@fa55d913a6b7b8bc78a54ca6fba81547ebce9243 # main as of 2026-12-17
     with:
       # Explicit, so scripts/check_versions.py can compare it with the Dockerfile and .python-version.
       python-version: "3.12"
