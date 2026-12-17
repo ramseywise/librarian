@@ -1,46 +1,44 @@
 ---
-imported_hash: 4204190c824f63cc
-title: Design Amazon Locker
-summary: Design a secure, scalable, and efficient system for an Amazon Locker service.
+title: Amazon locker
+summary: 'Design a parcel locker bank with different door sizes, one-time pickup codes and expiry, and run a compact Java model of it.'
 order: 213
 kind: reading
 section: Coding / Dsa / System design / Amazon locker
-source: learn-ai-engineering/programming/drills/coding/dsa/system_design/amazon_locker/README.md
+source: original
 ---
 
-# Design Amazon Locker
+# Amazon locker
 
-## Problem Statement
+## Problem
 
-Design a secure, scalable, and efficient system for an Amazon Locker service. Customers receive a code to pick up their packages from a physical locker located at various hubs.
+A courier drops parcels into a bank of lockers in a station hall. Recipients collect them with a code. Design the
+model.
 
-## Requirements
+- The bank has doors of three sizes: small, medium, large.
+- A courier deposits a parcel of a given size. The system picks the smallest free door that fits and returns a
+  six-digit code. If no door fits, it refuses the parcel.
+- A recipient enters the code to open the door and take the parcel. Each code works once.
+- A parcel is held for a fixed number of days. After that the code stops working and a clean-up step returns the
+  parcel to the courier and frees the door.
 
-### Functional
+## Run it
 
-- **Locker Allocation**: System should find and assign a locker of appropriate size to a package.
-- **Package Drop-off**: Delivery person drops off the package and a notification is sent to the customer.
-- **Package Pickup**: Customer enters a code at the locker hub to open the assigned locker.
-- **Locker Management**: Lockers should be marked as available once the package is picked up.
-- **Expiration**: If a package is not picked up within 3 days, it should be marked for return.
+The reference model is [AmazonLocker.java](AmazonLocker.java). It runs as one source file, no build step:
 
-### Non-Functional
+```
+java AmazonLocker.java
+```
 
-- **Availability**: The system must be highly available for both delivery and pickup.
-- **Scalability**: Support millions of lockers globally.
-- **Security**: Locker codes must be secure and unique.
-- **Low Latency**: Assignment and pickup operations should be fast.
+It needs Java 16 or newer (it uses a record) and prints `ok` when its checks pass.
 
-## Key Components
+## Example
 
-- **Locker Service**: Orchestrates the allocation and tracking of lockers.
-- **Hub Service**: Manages the state and location of physical hubs.
-- **Notification Service**: Sends SMS/Email codes to customers.
-- **Locker Hub Controller**: Local software at the hub that interacts with the physical hardware.
+A bank with one door of each size and a hold time of 3 days. Deposit three small parcels on day 0. The first takes the
+small door, the second the medium door, the third the large door, and a fourth is refused. A recipient collecting the
+first parcel on day 1 frees the small door. A code for a parcel held since day 0 is accepted on day 3 and refused on
+day 4.
 
-## Data Model
+## Files
 
-- **Hub**: `hub_id`, `location`, `locker_list`
-- **Locker**: `locker_id`, `hub_id`, `size` (S, M, L, XL), `status` (Available, Occupied, OutOfOrder)
-- **Package**: `package_id`, `size`, `customer_id`
-- **Booking**: `booking_id`, `locker_id`, `package_id`, `otp`, `booking_time`, `expiry_time`
+- [AmazonLocker.java](AmazonLocker.java)
+- [how to think about it](thinking.md)

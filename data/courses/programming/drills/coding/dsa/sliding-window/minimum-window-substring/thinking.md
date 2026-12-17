@@ -1,59 +1,65 @@
 ---
-imported_hash: 061162d4553ec4f3
-title: Minimum Window Substring — First-Principles Thinking Guide
-summary: Check all O(n²) substrings, validate each in O(n) → O(n³).
+title: 'Minimum window substring: how to think about it'
+summary: 'Grow the right end until the window covers the requirement, then shrink the left end as far as it stays covered, and record the best.'
 order: 204
 kind: reading
 section: Coding / Dsa / Sliding window / Minimum window substring
-source: learn-ai-engineering/programming/drills/coding/dsa/sliding_window/minimum_window_substring/THINKING.md
+source: original
 ---
 
-# Minimum Window Substring — First-Principles Thinking Guide
+# Minimum window substring: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Find the shortest substring of `s` that contains every character of `t` (with correct frequencies).
+Try every start and end: O(n^2) windows, and checking one costs O(n + m) with a counter, so O(n^3) overall. Better: for
+each start, extend the end until the window covers the need and stop, giving O(n^2). Still slow, and it repeats work, as
+the window for start `i + 1` is nearly the window for start `i`.
 
-## 2. Building Intuition
+## The idea
 
-**What category?** Variable-size sliding window. We need to find the smallest valid window, not a fixed-size one.
+Use two pointers `left` and `right` that only move forward. Track `need`, how many of each character the window still
+lacks, and `missing`, the total lacking. Expand `right` one character at a time, updating those counts. The moment
+`missing` reaches 0 the window covers the requirement, so start shrinking from the left.
 
-**Two-pointer pattern**:
+While the window is covering, record it if it is strictly shorter than the best so far, then drop `text[left]` and
+advance `left`. Stop shrinking when removing a character makes `missing` positive again, and go back to expanding.
 
-- **Expand** right pointer to make the window valid
-- **Shrink** left pointer to find the minimum valid window
-- Track character frequencies to know when the window is "valid"
+Why is this complete? For a fixed `right`, the best window ending there is the one with the largest valid `left`, and
+shrinking finds it. If the window covers at `(left, right)` then it also covers `(left, right + 1)`, so moving `left`
+forward never skips a better answer: any window starting before `left` that could still win would have been recorded
+earlier. Using a strict "shorter" test means that on equal length the earlier window stays, which gives the leftmost
+tie.
 
-## 3. Brute Force
+## Walk through
 
-Check all O(n²) substrings, validate each in O(n) → O(n³). Far too slow.
+`text = "ttgcatgacgt"`, `need = "tag"`. The window `[left, right]` is shown with its text.
 
-## 4. Key Optimization
+| right | window after growing | missing | action |
+|---|---|---|---|
+| 0 to 3 | `ttgc` | 1 (no a yet) | keep growing |
+| 4 | `ttgca` | 0 | covers: record `ttgca` (5). Drop t: still covers, record `tgca` (4). Drop t: lacks t, stop |
+| 5 | `gcat` | 0 | covers, length 4 is not shorter than 4. Drop g: lacks g, stop |
+| 6 | `catg` | 0 | covers, 4 is not shorter. Drop c: still covers, record `atg` (3). Drop a: lacks a, stop |
+| 7 | `tga` | 0 | covers, 3 is not shorter. Drop t: lacks t, stop |
 
-**Expand/shrink sliding window**: Instead of checking all substrings, maintain a window that we expand until valid, then shrink while still valid. We track:
+After right = 7 the best is `atg` with length 3. No later window can beat length 3, since a cover needs three
+characters, and `tga` ties but starts later, so the strict `<` keeps `atg`.
 
-- `required` — frequency map of t
-- `window_counts` — frequency map of current window
-- `formed` — how many unique chars have met their required count
+## Cost
 
-## 5. Building the Solution
+O(n + m) time, where n is `len(text)` and m is `len(need)`: each pointer moves at most n steps and each step is O(1).
+Space is O(k) for k distinct characters in `need`.
 
-```text
-required = Counter(t)
-left = 0, formed = 0
+## Slips
 
-For right in range(len(s)):
-    Add s[right] to window_counts
-    If s[right] meets required count → formed++
+- Recording a window only when it first covers, not after each shrink step, which returns a window that is longer than
+  necessary.
+- Tracking only the set of characters seen instead of counts, so `gg` is satisfied by one `g`.
+- Letting `missing` change for characters that are not in `need`, or for surplus copies of a needed one.
+- Using `<=` when comparing lengths, which moves the answer to a later window on ties.
 
-    While formed == needed:
-        Update min window if smaller
-        Remove s[left] from window_counts
-        If s[left] drops below required → formed--
-        left++
-```
+## Go further
 
-## 6. Complexity
-
-**Time**: O(|s| + |t|) — each character enters/exits the window at most once.
-**Space**: O(|s| + |t|) — hash maps for character frequencies.
+- How would you return the start index and length instead of the substring, and what changes if you want the longest
+  window that lacks a character?
+- What if `need` is huge and the alphabet is Unicode: which data structure keeps the counts cheap?

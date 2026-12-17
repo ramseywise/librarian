@@ -1,43 +1,51 @@
-"""
-Given an unsorted array, find the maximum difference between the successive
-elements in its sorted form.
-Return 0 if the array contains less than 2 elements.
-"""
-import unittest as ut
+"""Largest difference between neighbours in sorted order, in linear time with equal-width buckets and no sort."""
+
+import random
 
 
-class Solution(object):
-
-    def maximum_gap_using_sorting(self, nums):
-        """Return the maximum gap in nums.
-        Complexity = O(n * log n)
-        """
-        if len(nums) < 2:
-            return 0
-
-        nums.sort()
-        gap = 0
-        for i in range(1, len(nums)):
-            gap = max(gap, nums[i] - nums[i - 1])
-        return gap
-
-    def maximum_using_pigeonhole_principle(self, nums):
-        pass
-
-
-class Tests(ut.TestCase):
-    def test_for_invalid_array(self):
-        s = Solution()
-        self.assertEqual(s.maximum_gap_using_sorting([1]), 0)
-
-    def test_same_elements(self):
-        s = Solution()
-        self.assertEqual(s.maximum_gap_using_sorting([1, 1, 1, 1]), 0)
-
-    def test_unsorted_array(self):
-        s = Solution()
-        self.assertEqual(s.maximum_gap_using_sorting([1, 3, 2, 6]), 3)
+def widest_gap(nums: list[int]) -> int:
+    n = len(nums)
+    if n < 2:
+        return 0
+    lo, hi = min(nums), max(nums)
+    if lo == hi:
+        return 0
+    # The widest gap is at least (hi - lo) / (n - 1), so a bucket this wide cannot contain it inside.
+    size = max(1, (hi - lo) // (n - 1))
+    count = (hi - lo) // size + 1
+    mins: list[int | None] = [None] * count
+    maxs: list[int | None] = [None] * count
+    for x in nums:
+        b = (x - lo) // size
+        if mins[b] is None or x < mins[b]:
+            mins[b] = x
+        if maxs[b] is None or x > maxs[b]:
+            maxs[b] = x
+    best = 0
+    prev_max = lo
+    for b in range(count):
+        if mins[b] is None:
+            continue
+        best = max(best, mins[b] - prev_max)
+        prev_max = maxs[b]
+    return best
 
 
-if __name__ == '__main__':
-    ut.main()
+def widest_gap_sorted(nums: list[int]) -> int:
+    s = sorted(nums)
+    return max((b - a for a, b in zip(s, s[1:])), default=0)
+
+
+if __name__ == "__main__":
+    assert widest_gap([3, 11, 1, 20, 6, 14]) == 6
+    assert widest_gap([]) == 0
+    assert widest_gap([9]) == 0
+    assert widest_gap([4, 4, 4]) == 0
+    assert widest_gap([1, 10]) == 9
+    assert widest_gap([-8, 0, 5]) == 8
+    assert widest_gap([1, 2, 3, 4, 5]) == 1
+    rng = random.Random(13)
+    for _ in range(500):
+        arr = [rng.randint(-50, 200) for _ in range(rng.randint(0, 12))]
+        assert widest_gap(arr) == widest_gap_sorted(arr), arr
+    print("ok")

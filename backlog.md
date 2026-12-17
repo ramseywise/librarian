@@ -52,7 +52,7 @@ The working tree holds the refactor uncommitted, on `main`. Branch first.
 
 ## 6. Open from the 2026-11-19 design review
 
-What the review proposed and was not done. Done items are in `docs/status.md` and frame 12 of `docs/librarian.excalidraw`; the target is `docs/librarian-to-be.excalidraw`.
+What the review proposed and was not done. Done items are in `docs/status.md` and frame 12 of `docs/librarian.excalidraw`; the target is `docs/librarian-to-be.excalidraw` (both diagrams are local files, not tracked).
 
 - [ ] P3: run `make eval-grounding` once (billed, about $0.71, $6.86 ceiling) for the first baseline of the 0.5 support threshold, which was never tuned.
 - [ ] P2 abstain floor. Top scores of answered and unanswerable questions overlap, so any fixed floor refuses good answers or passes bad ones. Waits for enough P13 golden cases to pick it from; must clear all six `make eval-gate` arms.

@@ -1,57 +1,61 @@
-"""
-https://leetcode.com/problems/permutation-in-string/
+"""Check whether a text has a substring that is a rearrangement of a pattern, with a fixed-size window."""
+from __future__ import annotations
 
-Given two strings s1 and s2, return true if s2 contains a permutation of s1.
-In other words, one of s1's permutations is a substring of s2.
-
-Example: s1 = "ab", s2 = "eidbaooo" → True ("ba" is a permutation of "ab")
-"""
+import random
 from collections import Counter
 
 
-class Solution:
-    def checkInclusion(self, s1: str, s2: str) -> bool:
-        # ------------------------------------------------------------------
-        # FIXED-SIZE SLIDING WINDOW + FREQUENCY MATCH INSIGHT:
-        # A permutation of s1 has exactly the same character frequencies.
-        # Slide a window of size len(s1) over s2 and compare frequency maps.
-        # ------------------------------------------------------------------
-
-        if len(s1) > len(s2):
-            return False
-
-        # Step 1: Count character frequencies in s1
-        s1_count = Counter(s1)
-        window_size = len(s1)
-
-        # Step 2: Initialize the first window in s2
-        window_count = Counter(s2[:window_size])
-
-        # Step 3: Check if the first window matches
-        if s1_count == window_count:
-            return True
-
-        # Step 4: Slide the window across s2
-        for i in range(window_size, len(s2)):
-            # Add the new character entering the window
-            window_count[s2[i]] += 1
-
-            # Remove the character leaving the window
-            left_char = s2[i - window_size]
-            window_count[left_char] -= 1
-            if window_count[left_char] == 0:
-                del window_count[left_char]
-
-            # Step 5: Check if current window matches s1's frequencies
-            if s1_count == window_count:
-                return True
-
+def has_permutation(pattern: str, text: str) -> bool:
+    m = len(pattern)
+    if m > len(text):
         return False
+    need = Counter(pattern)
+    missing = m  # characters the window still lacks in total
+    for i, ch in enumerate(text):
+        if need[ch] > 0:
+            missing -= 1
+        need[ch] -= 1
+        if i >= m:
+            gone = text[i - m]
+            need[gone] += 1
+            # Only a character the pattern actually needs can make the window lack something again.
+            if need[gone] > 0:
+                missing += 1
+        if missing == 0:
+            return True
+    return False
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.checkInclusion("ab", "eidbaooo"))  # Expected: True
-print(s.checkInclusion("ab", "eidboaoo"))  # Expected: False
-print(s.checkInclusion("adc", "dcda"))      # Expected: True
-print(s.checkInclusion("a", "a"))           # Expected: True
+def arrangements(chars: str) -> set[str]:
+    """Every distinct rearrangement of chars, built recursively. Reference for small inputs only."""
+    if len(chars) <= 1:
+        return {chars}
+    out: set[str] = set()
+    for i, ch in enumerate(chars):
+        for rest in arrangements(chars[:i] + chars[i + 1:]):
+            out.add(ch + rest)
+    return out
+
+
+def has_permutation_brute(pattern: str, text: str) -> bool:
+    return any(p in text for p in arrangements(pattern))
+
+
+if __name__ == "__main__":
+    assert has_permutation("aab", "cabaz") is True
+    assert has_permutation("abc", "abxcxb") is False
+    assert has_permutation("abc", "") is False
+    assert has_permutation("abc", "ab") is False
+    assert has_permutation("a", "a") is True
+    assert has_permutation("ab", "aab") is True
+    assert has_permutation("aab", "ab") is False
+    assert has_permutation("aab", "abab") is True
+    assert has_permutation("Ab", "ba") is False
+    assert has_permutation("abc", "xxcabxx") is True
+
+    rng = random.Random(10)
+    for _ in range(500):
+        pattern = "".join(rng.choice("abc") for _ in range(rng.randint(1, 5)))
+        text = "".join(rng.choice("abcd") for _ in range(rng.randint(0, 10)))
+        assert has_permutation(pattern, text) == has_permutation_brute(pattern, text)
+    print("ok")

@@ -363,6 +363,8 @@ harsh judge  target 4.70  reference 5.94  normalized 0.442
 | Fuzzy criterion matching, fallback to the mean weight | The judge paraphrasing a criterion doesn't drop it |
 | `weave.Evaluation` with `trials=2`, `limit=20` by default | Each run is a traced, comparable experiment in W&B |
 
+The criteria file is downloaded, not stored in this repo: the lab's readme has the command.
+
 ```bash
 # Simple agent, 20 English prompts, 2 trials
 uv run eval_simple_agent.py --wandb_entity <you> --limit 20 --trials 2

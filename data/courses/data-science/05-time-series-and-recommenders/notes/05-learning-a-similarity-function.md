@@ -2,7 +2,7 @@
 imported_hash: 807f91346735c142
 title: Learning a similarity function
 summary: A pretrained sentence encoder, asked to find other records of the same part in a catalogue of short part descriptions, found 13.4% of them.
-order: 6
+order: 7
 kind: reading
 section: Notes
 tier: specialist

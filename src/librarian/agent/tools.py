@@ -115,7 +115,7 @@ def _clean(schema: dict[str, Any]) -> dict[str, Any]:
 # --- chat implementations -------------------------------------------------------------------
 
 _FRONTMATTER_RE = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
-_WIKI_PATH_RE = re.compile(r"\(`(/[^`]+\.md)`\)")
+_WIKI_PATH_RE = re.compile(r"\(`((?!course/)[^`]+\.md)`\)")
 
 
 def _strip_frontmatter(text: str) -> str:

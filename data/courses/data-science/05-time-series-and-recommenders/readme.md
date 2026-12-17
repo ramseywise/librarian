@@ -31,6 +31,7 @@ An operator needs tomorrow's bike demand by midnight. A copy of last week is the
 | 2 | [Collaborative filtering and matrix factorisation](notes/02-collaborative-filtering-and-matrix-factorisation.md) | Why can the most accurate rating predictor make the worst list? |
 | 3 | [Two-tower retrieval and evaluation](notes/03-two-tower-and-evaluation.md) | How do you serve millions of items and new items, and how do you know it works? |
 | 4 | [Entity matching and learning to rank](notes/04-entity-matching-and-learning-to-rank.md) | Which record does this one match, if any, and how do you train on the order of a list? |
+| 4b | [Matching order lines to a catalogue](notes/04b-matching-order-lines-to-a-catalogue.md) | Which product did this customer mean, how many, and when should you ask? |
 | 5 | [Learning a similarity function](notes/05-learning-a-similarity-function.md) | When is an encoder worth tuning, how many pairs does it take, and what does hard-negative mining buy? |
 
 Comes after [classical ML](../01-classical-ml/readme.md) and [deep learning](../02-deep-learning/readme.md). Chapter 3 points at [LLM embeddings as features](../03-nlp/notes/07-llm-embeddings-as-features.md) for content features.
@@ -86,6 +87,7 @@ The [customer segments lab](practice/customer-segments-lab/readme.md) backs the 
 uv run --with scikit-learn --with pandas --with torch python practice/run_note.py notes/01-time-series-ml.md
 uv run --with numpy --with pandas --with scipy python practice/02_cf_lab.py
 cd practice && uv run 04_matching_lab.py   # entity matching, on a generated ledger
+cd practice && uv run 04b_order_lines_lab.py   # order lines, on generated orders
 cd practice && uv run ledger_reconciliation_lab.py   # posting those links into a double-entry ledger, with a period close
 ```
 

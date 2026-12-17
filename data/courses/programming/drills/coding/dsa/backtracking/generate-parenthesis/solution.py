@@ -1,54 +1,47 @@
-"""
-https://leetcode.com/problems/generate-parentheses/
+"""List every balanced bracket string made of n pairs, in lexicographic order with "(" before ")"."""
 
-Given n pairs of parentheses, write a function to generate all combinations
-of well-formed parentheses.
-
-Example: n = 3 → ["((()))","(()())","(())()","()(())","()()()"]
-"""
+import itertools
 
 
-class Solution(object):
-    def generateParanthesisHelper(self, left, right, current, result, n):
-        """
-        CONSTRAINED BACKTRACKING:
-        - left = remaining '(' to place
-        - right = remaining ')' to place
-        - We can place '(' if left > 0
-        - We can place ')' only if right > left (more '(' placed than ')')
-        """
-        # Step 1: Base case — used all closing parens → valid combination
-        if right == 0:
-            result.append(current)
+def balanced_brackets(n: int) -> list[str]:
+    results: list[str] = []
+    path: list[str] = []
+
+    def extend(opened: int, closed: int) -> None:
+        if closed == n:
+            # closed <= opened <= n, so every bracket has been placed
+            results.append("".join(path))
             return
+        if opened < n:
+            path.append("(")
+            extend(opened + 1, closed)
+            path.pop()
+        # a ")" is only legal while some "(" is still unmatched
+        if closed < opened:
+            path.append(")")
+            extend(opened, closed + 1)
+            path.pop()
 
-        # Step 2: Try adding '(' if we have any left
-        if left > 0:
-            self.generateParanthesisHelper(
-                left - 1, right, current + '(', result, n)
-
-        # Step 3: Try adding ')' only if it won't create invalid nesting
-        #         (more ')' used means right count is less, so right > left
-        #          means we've placed more '(' than ')')
-        if right > left:
-            self.generateParanthesisHelper(
-                left, right - 1, current + ')', result, n)
-
-    def generateParenthesis(self, n):
-        """
-        :type n: int
-        :rtype: List[str]
-        """
-        result = []
-        if n:
-            # Start with n opening and n closing parens available
-            self.generateParanthesisHelper(n, n, "", result, n)
-        return result
+    extend(0, 0)
+    return results
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.generateParenthesis(3))
-# Expected: ['((()))', '(()())', '(())()', '()(())', '()()()']
-print(s.generateParenthesis(1))
-# Expected: ['()']
+def _is_balanced(text: str) -> bool:
+    depth = 0
+    for ch in text:
+        depth += 1 if ch == "(" else -1
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+if __name__ == "__main__":
+    assert balanced_brackets(0) == [""]
+    assert balanced_brackets(1) == ["()"]
+    assert balanced_brackets(2) == ["(())", "()()"]
+    assert balanced_brackets(3) == ["((()))", "(()())", "(())()", "()(())", "()()()"]
+    for size in range(0, 7):
+        brute = ["".join(p) for p in itertools.product("()", repeat=2 * size) if _is_balanced("".join(p))]
+        assert balanced_brackets(size) == brute, size
+    assert len(balanced_brackets(8)) == 1430
+    print("ok")

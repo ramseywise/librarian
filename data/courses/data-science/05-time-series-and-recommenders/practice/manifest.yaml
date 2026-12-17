@@ -74,6 +74,24 @@ examples:
     verified_by: none
     verification_note: "Tried `uv run 04_part_pairs_lab.py` in a temporary copy and it timed out after 290s; not confirmed."
     licence: course
+  - path: "practice/04b_order_lines_lab.py"
+    purpose: "Quantities, candidates, buyer history and an order-level gate on seeded generated order messages (about a minute)."
+    demonstrates:
+      - "notes/04b-matching-order-lines-to-a-catalogue.md"
+    pattern: analysis
+    language: python
+    runs_offline: true
+    verified_by: "uv run 04b_order_lines_lab.py"
+    licence: course
+  - path: "practice/order_lines.py"
+    purpose: "Generated catalogue, buyers and order messages, with the line parser and unit conversion the note and lab import."
+    demonstrates:
+      - "notes/04b-matching-order-lines-to-a-catalogue.md"
+    pattern: analysis
+    language: python
+    runs_offline: true
+    verified_by: "uv run 04b_order_lines_lab.py"
+    licence: course
   - path: "practice/05_similarity_lab.py"
     purpose: "Compares frozen against tuned similarity recall, labelled-pair count and negative mining with all-MiniLM-L6-v2 (downloads about 90 MB, 15 to 25 minutes on an M4 GPU)."
     demonstrates:

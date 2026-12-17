@@ -3,6 +3,7 @@
 What this tree copied from other people, recorded so its origin and licence are not lost. Lesson text cites its own
 sources in frontmatter or in a module's `references`. This file covers only lab and practice material that was
 **copied in**, and it does not grant any rights in that material. Each licensed folder keeps its own `LICENSE`.
+The repo's own licences (MIT for code, CC BY 4.0 for content) do not apply to anything listed here.
 
 ## Licensed labs and data
 
@@ -12,7 +13,6 @@ sources in frontmatter or in a module's `references`. This file covers only lab 
 | `programming/typescript/practice/type-challenges/` | https://github.com/type-challenges/type-challenges | MIT | 26 easy and medium challenges with their test cases. The solutions are written here |
 | `programming/sql/practice/data/survey.db` | https://github.com/swcarpentry/sql-novice-survey | CC-BY 4.0 | The Antarctic survey database (8 KB) |
 | `programming/sql/practice/data/clubdata.sql` | https://pgexercises.com/ | CC BY-SA 3.0 | PGExercises club data converted from Postgres to SQLite. `clubdata.db` is built from it and gitignored |
-| `programming/drills/coding/dsa/` | https://github.com/dileeppandey/hello-interview | MIT, (c) 2019 Dileep Pandey | "Hello, Interview!" data structures and algorithms material, with its `LICENSE` kept alongside. Its problem statements derive from LeetCode, which the licence does not cover |
 | `data-analytics/01-python-for-data-analysis/practice/mckinney/` | https://github.com/wesm/pydata-book (`2nd-edition`) | MIT (code) | Chapter lessons from the book's notebooks. The datasets (~240 MB) are not copied |
 | `generative-ai/09-llms-from-scratch/practice/nn-zero-to-hero/` | https://github.com/karpathy/nn-zero-to-hero | MIT, (c) 2022 Andrej Karpathy | Lecture code (micrograd, makemore, nanoGPT). The 1.1 MB `input.txt` files are not copied, see `README-data.txt` there |
 | `generative-ai/07-agentic-applications/practice/deep-research-bot/` | https://github.com/morganmcg1/deep-research-bot | Apache-2.0 | Deep research agent lab, with its `LICENSE` |
@@ -23,12 +23,38 @@ sources in frontmatter or in a module's `references`. This file covers only lab 
 (CC-BY 4.0). No book text, slides or `mbox` data files are copied. The sample e-mail addresses in the regex exercises
 are made up.
 
-## Practice material: upstreams with no licence
+## Not cleared: no licence covers these
 
-Coding drills were condensed from the repository below. **It carries no licence**, and a repository with no licence
-grants no right to copy or redistribute it. This table records where the material came from. It is not permission to
-reuse it, and clearing it is still open.
+A repository with no licence grants no right to copy or redistribute it. Copied material from one goes in this table until
+it is rewritten from scratch, moved to the gitignored `private/` tree, or cleared with its owner. The table is empty now.
 
-| Upstream | Licence | Condensed into |
-|---|---|---|
-| https://github.com/alexeygrigorev/ai-engineering-gym | None | Coding drills in `programming/drills/coding/` (`algorithms/`, `implementation/`). 87 of the 89 `algorithms/` drills name a LeetCode problem as their `source:`; no licence here covers those problem statements |
+`Files` is the number of tracked files in the folder. It may only go down: `tests/core/test_third_party.py` fails when an
+uncleared folder grows or when a listed folder is missing.
+
+| Path | Files | Upstream | What's here | Status |
+|---|---|---|---|---|
+
+## Rewritten here: do not copy from these again
+
+Earlier versions of these folders held text or code that no licence covers: the repositories have none, or, for `dsa/`, the
+problem statements derived from LeetCode, which the repository's MIT licence does not reach. It was replaced on 2026-12-17.
+A lesson that names one of these upstreams as its `url:`, or says it was adapted from one, fails the test.
+
+Overlap is the share of 8-word sequences that also appear in the upstream, before and after.
+
+| Path | Former upstream | Overlap | How it was replaced |
+|---|---|---|---|
+| `programming/drills/coding/algorithms/` | https://github.com/alexeygrigorev/ai-engineering-gym | 64% → under 0.1% | 89 drills written from the problem title and topic: new prompts, tests, hints, solutions and notes |
+| `programming/drills/coding/implementation/` | https://github.com/alexeygrigorev/ai-engineering-gym | 81% → under 0.1% | 4 drills written the same way |
+| `programming/drills/coding/ml-coding/` | https://github.com/alexeygrigorev/ai-engineering-gym | 42% → under 0.1% | 6 drills written the same way; the other 3 were original |
+| `programming/drills/python/advanced/` | https://github.com/gostak-dd/fifty-advanced-python-concepts | 69% → under 0.1% | Five new handbook pages with their own examples; the old ones were deleted |
+| `programming/drills/coding/dsa/` | https://github.com/dileeppandey/hello-interview | copied whole → 0.5% against our old copy: stock phrases and link addresses | All 194 files written from the problem title and topic. The folder layout and choice of problems still follow the upstream, so its MIT `LICENSE` ((c) 2019 Dileep Pandey) stays alongside as credit |
+| `interviewing/` | https://github.com/alexeygrigorev/ai-engineering-gym, https://github.com/alexeygrigorev/ai-engineering-field-guide, https://github.com/alexeygrigorev/ai-system-design-interview-studio | 0.2% → generic phrases only | The closest passages in `interviewing/rounds/` were reworded |
+
+The exercise in `programming/drills/coding/problems/property-search/` came from an unknown source. Its prompts and code are
+new, and the code is in the repository.
+
+## Papers and books
+
+PDFs are kept privately for personal study and are not redistributed. The repository tracks citations, notes written from
+the reading, and short extractions in `scripts/papers/extractions/`, never the PDF.

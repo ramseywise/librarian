@@ -1,54 +1,47 @@
-"""
-Maximum of all subarrays of size k
-https://practice.geeksforgeeks.org/problems/maximum-of-all-subarrays-of-size-k/0
+"""Maximum of every window of k consecutive values, using a deque of indices whose values are decreasing."""
 
-Given an array and an integer K, find the maximum for each contiguous
-subarray of size K.
-
-Example: arr = [1, 2, 3, 1, 4, 5, 2, 3, 6], K = 3
-Output:  [3, 3, 4, 5, 5, 5, 6]
-"""
+import random
 from collections import deque
 
 
-def max_of_subarrays(arr: list[int], k: int) -> list[int]:
-    # ------------------------------------------------------------------
-    # MONOTONIC DEQUE INSIGHT:
-    # Maintain a deque of indices in decreasing order of their values.
-    # The front of the deque is always the index of the maximum in the
-    # current window. When sliding the window:
-    #   1. Remove front if it's out of the window
-    #   2. Remove back elements smaller than the new element (they can
-    #      never be the maximum while the new element is in the window)
-    #   3. Add the new element's index to the back
-    # ------------------------------------------------------------------
-
-    result = []
-    dq = deque()  # Stores indices, not values
-
-    for i in range(len(arr)):
-        # Step 1: Remove elements outside the current window
-        while dq and dq[0] <= i - k:
-            dq.popleft()
-
-        # Step 2: Remove smaller elements from the back
-        #         (they'll never be the max while arr[i] is in the window)
-        while dq and arr[dq[-1]] <= arr[i]:
+def window_maxima(nums: list[int], k: int) -> list[int]:
+    if k < 1:
+        raise ValueError("k must be at least 1")
+    out: list[int] = []
+    dq: deque[int] = deque()  # indices; nums[dq[0]] is the current window's maximum
+    for i, x in enumerate(nums):
+        # A smaller value to the left of x can never be a maximum again, so drop it.
+        while dq and nums[dq[-1]] <= x:
             dq.pop()
-
-        # Step 3: Add current index
         dq.append(i)
-
-        # Step 4: Once we've filled the first window, start recording maxes
+        if dq[0] <= i - k:
+            dq.popleft()
         if i >= k - 1:
-            result.append(arr[dq[0]])  # Front is always the max
+            out.append(nums[dq[0]])
+    return out
 
-    return result
+
+def window_maxima_brute(nums: list[int], k: int) -> list[int]:
+    return [max(nums[i : i + k]) for i in range(len(nums) - k + 1)]
 
 
-# ---- Quick verification ----
-print(max_of_subarrays([1, 2, 3, 1, 4, 5, 2, 3, 6], 3))
-# Expected: [3, 3, 4, 5, 5, 5, 6]
-
-print(max_of_subarrays([8, 5, 10, 7, 9, 4, 15, 12, 90, 13], 4))
-# Expected: [10, 10, 10, 15, 15, 90, 90]
+if __name__ == "__main__":
+    assert window_maxima([4, 2, 12, 3, 8, 1, 9, 5], 3) == [12, 12, 12, 8, 9, 9]
+    assert window_maxima([], 3) == []
+    assert window_maxima([5, 1], 3) == []
+    assert window_maxima([5, 1, 7], 1) == [5, 1, 7]
+    assert window_maxima([5, 1, 7], 3) == [7]
+    assert window_maxima([3, 3, 3, 3], 2) == [3, 3, 3]
+    assert window_maxima([1, 2, 3, 4], 2) == [2, 3, 4]
+    assert window_maxima([4, 3, 2, 1], 2) == [4, 3, 2]
+    try:
+        window_maxima([1], 0)
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+    rng = random.Random(21)
+    for _ in range(500):
+        arr = [rng.randint(-9, 9) for _ in range(rng.randint(0, 12))]
+        k = rng.randint(1, 6)
+        assert window_maxima(arr, k) == window_maxima_brute(arr, k), (arr, k)
+    print("ok")

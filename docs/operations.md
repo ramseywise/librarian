@@ -31,7 +31,7 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 
 
 ```
-ANTHROPIC_API_KEY=       # Required for MCP server and scripts
+ANTHROPIC_API_KEY=       # For the chat, claim judge and skills run headless; the MCP servers and search need no key
 LIBRARIAN_CHAT_PROVIDER= # anthropic (default) or gemini: who answers the chat, claim judge and intake
 GEMINI_API_KEY=          # or GOOGLE_API_KEY; required when LIBRARIAN_CHAT_PROVIDER=gemini
 GEMINI_MODEL=            # default gemini-2.5-flash (Flash-Lite returned empty turns after a tool call)
@@ -41,22 +41,44 @@ DROPBOX_PDF_PATH=        # Path to local Dropbox PDF directory
 LIBRARIAN_AGENT_LOG_RETENTION_DAYS=90  # logs/agent.jsonl lines older than this are dropped; 0 keeps all
 ```
 
-Agent log retention (`LIBRARIAN_AGENT_LOG_RETENTION_DAYS`, default 90, added 2026-11-17, not yet committed): `logs/agent.jsonl`
+Agent log retention (`LIBRARIAN_AGENT_LOG_RETENTION_DAYS`, default 90): `logs/agent.jsonl`
 holds each answer's query text and user id. Each API worker prunes it at start and then daily (a lock lets one do the work),
 and `librarian ops prune-logs [--days N] [--dry-run]` does it on demand (on the compose host:
 `docker compose exec librarian librarian ops prune-logs --dry-run`). It rewrites only that file, keeps any line it cannot
 date, and never touches `data/raw/`, `data/wiki/` or the other logs. The compose `backup` service does not mount that volume,
 so `ops schedule` does not prune it. The product metrics read this file, so a window longer than the retention shows less history.
 
-`POST /admin/reload` signature (2026-11-17, not yet committed): the request format is unchanged
+`POST /admin/reload` signature: the request format is unchanged
 (`X-Librarian-Timestamp`, `X-Librarian-Signature` over `<timestamp>.<body>`), but each signature is accepted once. A repeat
 gets 401 "Signature already used."; a retry needs a new timestamp. The used signatures are rows in `accounts.rate_limits`
 (`release-sig:<hash>`), shared across workers, so no migration. If the database cannot be read the call answers 503.
 
-Source from `.env` (gitignored). See `.env.example`.
+Source from `.env` (gitignored). `.env.example` lists every setting most people need, with its default.
+
+## Hosted MCP
+
+The API serves the wiki to any MCP client at `POST <public url>/mcp` (stateless HTTP, `src/librarian/api/hosted_mcp.py`).
+Five read-only tools: `search_wiki`, `read_page`, `list_domain`, `list_pages`, `get_domain_briefing`. The code tools are
+not offered there, and `/api/tools` gives them to admins only.
+
+| `LIBRARIAN_MCP_ACCESS` | Who gets in |
+|---|---|
+| `key` (default) | Clients sending `Authorization: Bearer lk_...`, from `librarian keys create <email>` |
+| `public` | Anyone. Without a key: 30 requests a minute from one address (`LIBRARIAN_MCP_PUBLIC_RATE_LIMIT`) and 300 a minute in total (`LIBRARIAN_MCP_PUBLIC_TOTAL_LIMIT`) |
+| `off` | Nobody; the path answers 404 |
+
+```bash
+claude mcp add --transport http librarian https://librarian.example.com/mcp
+claude mcp add --transport http librarian https://librarian.example.com/mcp --header "Authorization: Bearer lk_..."
+```
+
+A request body may be at most 64 KB. `get_domain_briefing` returns an outline of at most 40,000 characters here; the local
+stdio server returns the full pages. Queries are written to `logs/retrieval.jsonl`, which has no retention limit yet:
+settle that before choosing `public`.
 
 ## Not verified
 
+- The hosted MCP on a real host. It was tested on 2026-12-17 against a local server only.
 - The `./librarian` verbs on a host. The script's `upgrade` control flow is tested against a fake `docker`; nothing
   else here has run on a real host (`docs/status.md`).
 - The content-release path end to end. The workflow has never run: there is no bucket, no real upload and no webhook

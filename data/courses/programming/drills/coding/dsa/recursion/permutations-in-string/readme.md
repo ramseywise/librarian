@@ -1,25 +1,39 @@
 ---
-imported_hash: 1441b8183df270ec
-title: Permutations In String
-summary: Given two strings s1 and s2, write a function to return true if s2 contains the permutation of s1.
+title: Permutation in a string
+summary: 'Decide whether any contiguous piece of a text is a rearrangement of a pattern, comparing a recursive brute force with a fixed window.'
 order: 196
 kind: reading
 section: Coding / Dsa / Recursion / Permutations in string
-source: learn-ai-engineering/programming/drills/coding/dsa/recursion/permutations_in_string/README.md
+source: original
 ---
 
-# Permutations In String
+# Permutation in a string
 
-**Source**: [https://leetcode.com/problems/permutation-in-string/](https://leetcode.com/problems/permutation-in-string/)
+## Problem
 
-## Problem Description
+A word-game checker wants to know whether a pattern can be spelled with a run of consecutive tiles on the board. Write
+`has_permutation(pattern, text)` that returns `True` if some contiguous substring of `text` uses exactly the same
+characters as `pattern`, each the same number of times, in any order.
 
-Given two strings s1 and s2, write a function to return true if s2 contains the
-permutation of s1. In other words, one
-of the first string's permutations is the substring of the second string.
+- `pattern` has at least one character. `text` can be empty.
+- Characters are any single code points, not just lowercase letters. Case matters.
+- If `pattern` is longer than `text`, the answer is `False`.
+- Expected: O(len(text)) time with a fixed-size window, plus O(distinct characters of pattern) space.
 
-## Solutions
+The recursion angle: first write the obvious recursive generator of all arrangements of `pattern`. It is the reference
+the fast version must agree with, and it shows why generating arrangements does not scale.
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+## Example
+
+`has_permutation("aab", "cabaz")` is `True`: the substring `aba` has two a's and one b. The other windows of length 3
+are
+`cab` and `baz`.
+
+`has_permutation("abc", "abxcxb")` is `False`. The windows `abx`, `bxc`, `xcx` and `cxb` each miss one of the letters.
+
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)
+
+Similar problem: [LeetCode permutation in string](https://leetcode.com/problems/permutation-in-string/).

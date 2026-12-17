@@ -1,28 +1,31 @@
 ---
-imported_hash: a91dd8eb17b63f65
-title: Activity Selection
-summary: Given a list of activities with start and end times, select the maximum number of non-overlapping activities that can be performed by a single person.
+title: Activity selection
+summary: 'Book the largest number of non-overlapping time slots, and learn why picking the earliest finish is safe.'
 order: 160
 kind: reading
 section: Coding / Dsa / Greedy / Activity selection
-source: learn-ai-engineering/programming/drills/coding/dsa/greedy/activity_selection/README.md
+source: original
 ---
 
-# Activity Selection
+# Activity selection
 
-## Problem Description
+## Problem
 
-Given a list of activities with start and end times, select the maximum number of non-overlapping activities that can be performed by a single person.
+A single rehearsal room receives booking requests, each a time slot `(start, end)` in whole hours. Only one group can
+use the room at a time. Write `max_bookings(slots)` that returns the largest number of requests you can accept without
+any two overlapping.
 
-**Example**:
+- A slot covers `[start, end)`: a slot that ends at 12 and one that starts at 12 do not overlap.
+- Every slot has `start < end`. Identical slots overlap each other, so at most one of them is taken.
+- An empty list returns 0. Do not change the input. Expect O(n log n) time, dominated by sorting.
 
-```text
-activities = [(1,4), (3,5), (0,6), (5,7), (3,9), (5,9), (6,10), (8,11), (8,12), (2,14), (12,16)]
-Output: 4  →  [(1,4), (5,7), (8,11), (12,16)]
-```
+## Example
 
-## Solutions
+For `[(9, 11), (10, 12), (11, 13), (9, 10), (12, 14), (13, 15), (10, 16)]` the answer is 3. One choice is `(9, 10), (10,
+12), (12, 14)`. For `[(1, 10), (2, 3), (4, 5), (6, 7)]` the answer is 3: the long slot `(1, 10)` would block everything
+else, so it is left out.
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)

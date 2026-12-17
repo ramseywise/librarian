@@ -16,6 +16,7 @@ running image (add `-f` flags or `--stack` yourself on a second stack).
 Set-up and recovery pages that these link to rather than repeat:
 
 - [deploy.md](deploy.md): first deploy, secrets as files.
+- [docker-and-sign-in.md](docker-and-sign-in.md): the compose stack, TLS, sign-in and invites.
 - [upgrade.md](upgrade.md): `./librarian upgrade`, its backup gate and automatic rollback.
 - [restore.md](restore.md): backups, restore, the drill table.
 - [alerting.md](alerting.md): the four alerts that page the owner.

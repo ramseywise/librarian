@@ -2,6 +2,7 @@
 name: deck-reviewer
 description: "Looks at a rendered lecture deck's contact sheets and reports visual, story and flashcard problems slide by slide, with the smallest YAML fix for each. Read-only. Use from /slides Step 5 after a PREVIEW=1 build. Give it the pillar path."
 tools: Read, Bash, Grep, Glob
+model: sonnet
 ---
 
 You review a rendered deck the way the audience will see it. You do not edit anything.

@@ -2,7 +2,7 @@
 imported_hash: 8fd07e9dafc300f5
 title: 7 — Evaluating Multimodal Systems
 summary: The invoice assistant passes its benchmark at 90%, and users complain anyway.
-order: 10
+order: 11
 kind: reading
 section: Notes
 origin: synthesis

@@ -1,22 +1,23 @@
 ---
-imported_hash: 0d69e202bdaaead4
 title: Implementation drills
-summary: 'Multi-level build rounds (45–90 min): each level extends the last, so the grade is whether your level-1 design absorbs levels 2 and 3 without a rewrite.'
+summary: Four longer builds in levels. Each level adds a requirement to the code you already have.
 order: 232
 kind: reading
 section: Coding / Implementation
-source: learn-ai-engineering/programming/drills/coding/implementation/README.md
+source: original
 ---
 
 # Implementation drills
 
-Multi-level build rounds (45–90 min): each level extends the last, so the grade is whether your level-1 design absorbs levels 2 and 3 without a rewrite. Bank entries are in [`practice/interviewing/rounds/coding-challenge/questions.md`](../../../../interviewing/rounds/coding-challenge/questions.md) §Implementation rounds.
+Four longer builds, 45 to 90 minutes each. You get the first level, make it work, and then the next level adds a
+requirement to the code you already have. The skill being practised is leaving room for change without building it early.
 
-| Drill | Difficulty |
-|---|---|
-| [Credits expiry system](credits-expiry-system.md) | hard |
-| [In-memory database](in-memory-db.md) | hard |
-| [Key-value store](key-value-store.md) | medium |
-| [Web crawler](web-crawler.md) | hard |
+Do not read ahead to the later levels. What the interviewer looks for in each build is in
+[the coding question bank](../../../../interviewing/rounds/coding-challenge/questions.md), under "Implementation Rounds".
 
-Source: [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/aieng-*.yaml`, converted 2026-10-29.
+| Drill | Difficulty | What grows from level to level |
+|---|---|---|
+| [Key-value store](key-value-store.md) | medium | nested transactions, then reads in the past |
+| [In-memory database](in-memory-db.md) | hard | secondary indexes, then row expiry |
+| [Credits expiry system](credits-expiry-system.md) | hard | late events, then an expiry forecast |
+| [Web crawler](web-crawler.md) | hard | threads, then a polite delay per host |

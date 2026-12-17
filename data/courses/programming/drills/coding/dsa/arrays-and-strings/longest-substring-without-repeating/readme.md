@@ -1,23 +1,37 @@
 ---
-imported_hash: 4145d53d71634c1f
-title: Longest Substring Without Repeating
-summary: Given a string, find the length of the longest substring without repeating characters.
+title: Longest substring without repeating
+summary: 'Find the length of the longest contiguous stretch of a string in which no character appears twice.'
 order: 112
 kind: reading
 section: Coding / Dsa / Arrays and strings / Longest substring without repeating
-source: learn-ai-engineering/programming/drills/coding/dsa/arrays_and_strings/longest_substring_without_repeating/README.md
+source: original
 ---
 
-# Longest Substring Without Repeating
+# Longest substring without repeating
 
-**Source**: [https://leetcode.com/problems/longest-substring-without-repeating-characters/](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+## Problem
 
-## Problem Description
+A turnstile scanner reads a stream of one-character badge codes. A "clean run" is a stretch of consecutive scans in
+which no code shows up twice. Report how long the longest clean run was.
 
-Given a string, find the length of the longest substring without repeating characters.
+Write `longest_distinct_run(s)` returning that length.
 
-## Solutions
+- The run must be contiguous (a substring, not a subsequence).
+- Characters are compared exactly: `a` and `A` differ, and a space is an ordinary character.
+- An empty string returns `0`. A non-empty string returns at least `1`.
+- Expected time is O(n) for a string of length n.
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+## Example
+
+`longest_distinct_run("rotorcraft")` returns `5`. The string is `r o t o r c r a f t`. Runs such as `rot`, `tor` and
+`orc` have length 3, but `craft` (positions 5 to 9) has five different letters and cannot be extended left, because
+the `r` before it would repeat.
+
+`longest_distinct_run("abba")` returns `2`.
+
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)
+
+Similar problem: [LeetCode Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/).

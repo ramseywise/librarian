@@ -1,56 +1,42 @@
-"""
-Activity Selection / Interval Scheduling Maximization
+"""Book the largest number of non-overlapping time slots by always taking the slot that ends earliest."""
 
-Given a list of activities with start and end times, select the maximum number
-of non-overlapping activities that can be performed by a single person.
-
-Example:
-    activities = [(1,4), (3,5), (0,6), (5,7), (3,9), (5,9), (6,10), (8,11), (8,12), (2,14), (12,16)]
-    Output: 4  →  [(1,4), (5,7), (8,11), (12,16)]
-"""
+import random
 
 
-class Solution:
-    def maxActivities(self, activities: list[tuple[int, int]]) -> list[tuple[int, int]]:
-        # ------------------------------------------------------------------
-        # GREEDY INSIGHT: Always pick the activity that finishes earliest.
-        # This leaves the most room for subsequent activities.
-        # ------------------------------------------------------------------
-
-        # Step 1: Sort activities by their end (finish) time
-        #         This is the key greedy choice — earliest finish first
-        sorted_activities = sorted(activities, key=lambda x: x[1])
-
-        # Step 2: Always select the first activity (earliest finish)
-        selected = [sorted_activities[0]]
-        last_end = sorted_activities[0][1]
-
-        # Step 3: Iterate through remaining activities
-        for i in range(1, len(sorted_activities)):
-            start, end = sorted_activities[i]
-
-            # Step 4: If this activity starts at or after the last selected
-            #         activity ends, it's compatible — select it
-            if start >= last_end:
-                selected.append((start, end))
-                last_end = end
-                # We greedily commit to this choice and never revisit it
-
-        return selected
+def max_bookings(slots: list[tuple[int, int]]) -> int:
+    """Slots are half-open (start, end) with start < end; a slot ending at t fits before one starting at t."""
+    booked = 0
+    free_from = None  # end of the last booked slot
+    for start, end in sorted(slots, key=lambda s: (s[1], s[0])):
+        if free_from is None or start >= free_from:
+            booked += 1
+            free_from = end
+    return booked
 
 
-# ---- Quick verification ----
-s = Solution()
-activities = [
-    (1, 4), (3, 5), (0, 6), (5, 7), (3, 9),
-    (5, 9), (6, 10), (8, 11), (8, 12), (2, 14), (12, 16)
-]
-result = s.maxActivities(activities)
-print(f"Selected {len(result)} activities: {result}")
-# Expected: 4 activities, e.g. [(1,4), (5,7), (8,11), (12,16)]
+def _brute(slots: list[tuple[int, int]]) -> int:
+    best = 0
+    for mask in range(1 << len(slots)):
+        chosen = [slots[i] for i in range(len(slots)) if mask >> i & 1]
+        chosen.sort()
+        if all(a[1] <= b[0] for a, b in zip(chosen, chosen[1:])):
+            best = max(best, len(chosen))
+    return best
 
-print(s.maxActivities([(1, 2), (3, 4), (5, 6)]))
-# Expected: [(1,2), (3,4), (5,6)] — all 3, no overlap
 
-print(s.maxActivities([(1, 10), (2, 3), (4, 5)]))
-# Expected: [(2,3), (4,5)] — skip the long one
+if __name__ == "__main__":
+    day = [(9, 11), (10, 12), (11, 13), (9, 10), (12, 14), (13, 15), (10, 16)]
+    assert max_bookings(day) == 3
+    assert max_bookings([]) == 0
+    assert max_bookings([(1, 5)]) == 1
+    assert max_bookings([(1, 3), (3, 5), (5, 7)]) == 3  # touching slots are compatible
+    assert max_bookings([(1, 10), (2, 3), (4, 5), (6, 7)]) == 3  # one long slot loses to three short ones
+    assert max_bookings([(1, 4), (1, 4), (1, 4)]) == 1
+    rng = random.Random(8)
+    for _ in range(300):
+        slots = []
+        for _ in range(rng.randint(0, 8)):
+            s = rng.randint(0, 10)
+            slots.append((s, s + rng.randint(1, 5)))
+        assert max_bookings(slots) == _brute(slots), slots
+    print("ok")

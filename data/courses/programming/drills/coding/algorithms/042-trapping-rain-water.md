@@ -1,7 +1,6 @@
 ---
-imported_hash: 660c5d934a04dc11
 title: LC 42 — Trapping Rain Water
-summary: Given n non-negative integers height representing an elevation map where each bar has width 1, compute how much rainwater is trapped between the bars after raining.
+summary: 'Work out how much rain a row of walls of different heights holds, using two pointers that move inward from both ends.'
 order: 25
 kind: drill
 section: Coding / Algorithms
@@ -12,74 +11,142 @@ timebox_min: 40
 wiki:
 - two-pointers
 url: https://leetcode.com/problems/trapping-rain-water/
-source: learn-ai-engineering/programming/drills/coding/algorithms/042-trapping-rain-water.md
+source: original
 ---
 
 ## Prompt
 
-Given `n` non-negative integers `height` representing an elevation map where each bar
-has width `1`, compute how much rainwater is trapped between the bars after raining.
-Example: `height = [0,1,0,2,1,0,1,3,2,1,2,1]` -> `6`.
+A canal is lined with concrete blocks, each 1 metre wide, and `walls[i]` is the height of block `i`. After a storm,
+water sits in the dips between blocks. Water at a position stands as high as the lower of the tallest wall to its left
+and the tallest wall to its right, and cannot go below the block itself. Water that would spill off either end is
+lost. This is the trapping rain water problem.
+
+Write `water_held(walls)` returning the total volume of water held, in cubic metres per metre of canal width (one unit
+per cell).
+
+- Heights are non-negative integers. The list can be empty or have a single wall, and the answer is then 0.
+- There can be 200,000 walls. Finding the tallest wall on each side by scanning for every position is far too slow.
+  Aim for one pass.
+- Don't change the input.
+
+Example: `water_held([3, 0, 1, 4, 0, 2])` is `7`. Above position 1 the water stands at 3 (the lower of 3 and 4), so it
+holds 3. Above position 2 it also stands at 3, so it holds 2. Above position 4 it stands at 2 (the right end is only 2
+tall), so it holds 2. In total 3 + 2 + 2 = 7.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def water_held(walls: list[int]) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+assert water_held([3, 0, 1, 4, 0, 2]) == 7
+# too short to hold anything
+assert water_held([]) == 0
+assert water_held([5]) == 0
+assert water_held([2, 3]) == 0
+# a plain basin
+assert water_held([2, 0, 2]) == 2
+# water cannot stand above the lower side: right wall lower
+assert water_held([5, 0, 0, 1]) == 2
+# a left wall lower
+assert water_held([1, 0, 0, 5]) == 2
+# a slope, rising or falling, holds nothing (water spills off the end)
+assert water_held([1, 2, 3, 4]) == 0
+assert water_held([4, 3, 2, 1]) == 0
+# a pit inside a pit
+assert water_held([4, 1, 2, 0, 3]) == 6
+# equal heights everywhere
+assert water_held([3, 3, 3]) == 0
+
+
+def slow(walls):
+    total = 0
+    for i, h in enumerate(walls):
+        total += max(0, min(max(walls[: i + 1]), max(walls[i:])) - h)
+    return total
+
+
+rng = random.Random(10)
+for _ in range(500):
+    walls = [rng.randint(0, 6) for _ in range(rng.randint(0, 14))]
+    copy = walls[:]
+    assert water_held(walls) == slow(walls), walls
+    assert walls == copy
+# the per-position scan is quadratic: 200,000 walls means 20 billion steps
+mountain = list(range(100_000)) + list(range(100_000, 0, -1))
+assert water_held(mountain) == 0
+big = [100_000] + [1] * 199_998 + [100_000]
+assert water_held(big) == 99_999 * 199_998
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-The water trapped above any bar depends only on the tallest bar to its left and the tallest bar to its right.
+Think about one position at a time. Its water level is the smaller of two numbers: the tallest wall up to and
+including it on the left, and the tallest on the right. The water above it is that level minus its own height.
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Sweep inward from both ends toward the position of the global maximum, tracking a running left_max and right_max as you go.
+You don't need both maxima for the position you are looking at. Compare the two end walls. If the left one is lower,
+the left side is the limit for the left cell, whatever lies in between. Which pointer can you safely settle?
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-This two-pointer sweep computes the total trapped water in a single O(n) time, O(1) space pass.
+Keep `left`, `right`, `left_max`, `right_max`. If `walls[left] < walls[right]`, update `left_max` with `walls[left]`,
+add `left_max - walls[left]`, and move `left` in. Otherwise do the same on the right.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: two pointers moving inward</summary>
 
-Water above a bar is bounded by the tallest bar to its left and the tallest to its right. The trapped amount at that bar is min(left_max, right_max) - height. Sweep from both ends toward the global maximum: from the left, track the running left_max and add left_max - height wherever the current bar is lower. Do the same symmetrically from the right with right_max. The two sweeps meet at the tallest bar, which correctly bounds both sides. Every position is counted once in a single O(n) pass with O(1) space.
+Compare the two ends. Suppose the left wall is the lower one. Then the right side holds a wall at least that tall, so
+the water level at the left cell is set by the left maximum alone: nothing to the right can be lower than the left
+wall. That cell can be finished, and the left pointer moves in. The same reasoning applies when the right wall is
+lower or equal. Each cell is settled once, so the pass is linear.
 
 ```python
-m = index/height of global max
-left_max = h[0]
-for left from 0 while h[left] < m:
-    if h[left] <= left_max: water += left_max - h[left]
-    else:                   left_max = h[left]
-right_max = h[last]
-for right from last while h[right] < m:
-    if h[right] <= right_max: water += right_max - h[right]
-    else:                     right_max = h[right]
-return water
+def water_held(walls: list[int]) -> int:
+    left, right = 0, len(walls) - 1
+    left_max = right_max = 0
+    total = 0
+    while left < right:
+        if walls[left] < walls[right]:
+            left_max = max(left_max, walls[left])
+            total += left_max - walls[left]
+            left += 1
+        else:
+            right_max = max(right_max, walls[right])
+            total += right_max - walls[right]
+            right -= 1
+    return total
 ```
 
-**Complexity** — time O(n); space O(1)
-
-Full Python solution: `LeetCodeCheat/trapping-rain-water.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n) time in a single pass. O(1) extra memory.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/042-trapping-rain-water.yaml`.
+- **Common slip**: using only the tallest wall on the left and forgetting the right side, so water that should spill
+  off the right end is counted. `[4, 3, 2, 1]` and the lower-right-wall test catch it.
+- **Another slip**: adding the full wall height instead of the gap above the block when the pointer moves.
+- **Follow-up**: the same answer comes from two precomputed arrays of running maxima, which uses O(n) memory. A stack
+  of falling heights finds it too. How would you write the stack version?
+- Similar problem: [LeetCode 42](https://leetcode.com/problems/trapping-rain-water/).

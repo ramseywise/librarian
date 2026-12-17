@@ -1,52 +1,40 @@
 ---
-imported_hash: fd37c61d6e99f0a7
-title: Design an LRU Cache
-summary: Design a data structure for a Least Recently Used (LRU) cache.
+title: LRU cache
+summary: 'Build a fixed-size cache that drops the least recently used entry, with get and put both in constant time.'
 order: 215
 kind: reading
 section: Coding / Dsa / System design / Lru cache
-source: learn-ai-engineering/programming/drills/coding/dsa/system_design/lru_cache/README.md
+source: original
 ---
 
-# Design an LRU Cache
+# LRU cache
 
-## Problem Statement
+## Problem
 
-Design a data structure for a Least Recently Used (LRU) cache. It should support two operations: `get` and `put`.
+A thumbnail service keeps a small in-memory cache of recently shown images. Write a class `LRUCache(capacity)` with:
 
-- `get(key)`: Get the value of the key if the key exists in the cache, otherwise return -1.
-- `put(key, value)`: Set or insert the value if the key is not already present. When the cache reaches its capacity, it should invalidate the least recently used item before inserting a new item.
+- `get(key) -> int | None`: the stored value, or `None` if absent. A hit makes the key the most recently used.
+- `put(key, value)`: store the value and make the key the most recently used. Updating an existing key never
+  evicts. When a new key would push the size over `capacity`, first remove the least recently used key.
+- `__len__`: the number of entries.
 
-Both operations must run in **O(1)** time complexity.
+Keys are strings, values are integers, and `capacity` is at least 1 (smaller raises `ValueError`). Both operations must
+run in O(1) on average.
 
-## Requirements
+## Example
 
-### Functional
+With capacity 2: `put("a", 1)`, `put("b", 2)`, `get("a")` returns `1`, so `b` is now the oldest. `put("c", 3)` evicts
+`b`, so `get("b")` is `None`. Then `put("a", 10)` only updates `a`, and `put("d", 4)` evicts `c`.
 
-- **Capacity Management**: Fixed maximum number of items.
-- **Eviction Policy**: Remove the least recently used item when full.
-- **Fast Access**: O(1) time complexity for both `get` and `put`.
+## Run it
 
-## Key Components
+```
+python3 LRUCache.py
+```
 
-- **Hash Map**: Provides O(1) lookup for keys.
-- **Doubly Linked List**: Maintains the order of usage. The most recently used item is at the head, and the least recently used is at the tail.
+It prints `ok` when its asserts pass.
 
-## Data Model
+## Files
 
-- **Node**: contains `key`, `value`, `prev`, `next`.
-- **LRUCache**: contains `capacity`, `hash_map`, `head`, `tail`.
-
-## High-Level Workflow
-
-1. **get(key)**:
-    - If key in hash map:
-        - Move the corresponding node to the head of the list.
-        - Return the value.
-    - Else, return -1.
-2. **put(key, value)**:
-    - If key in hash map:
-        - Update value and move node to head.
-    - Else:
-        - Add new node to head and hash map.
-        - If capacity exceeded, remove tail node and its key from hash map.
+- [LRUCache.py](LRUCache.py)
+- [how to think about it](thinking.md)

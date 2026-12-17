@@ -276,6 +276,36 @@ cards:
 - front: Similar versus interchangeable?
   back: Similar means same family and dimensions. Interchangeable means same spec, safe to swap. Text rewards both, so the score proposes, extracted attributes decide, and unread ones go to a person.
   lesson: data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank
+- front: Why not just embed the line and take the nearest product?
+  back: The words name a family. In our generated orders a phrase stood for about 20 products across buyers and 2 within one. Text alone picked the right one 14% of the time, against 82% with buyer history and names.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: Where do candidates come from?
+  back: Text search plus everything this buyer bought before. Recall of 0.78 and 0.89 alone, 0.98 together. History is what finds nicknames.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: How do you handle units?
+  back: Read the count and what it counts, pick a candidate, then convert with that product's own pack size. Stated facts that contradict the product are hard conflicts.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: A buyer writes "12 cola". Cases or bottles?
+  back: Check which reading matched their past deliveries, and compare with their usual quantity. If neither settles it, ask.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: How do you learn private names?
+  back: A table per buyer and phrase, filled from confirmed orders, used as a feature with its count, and never shared between buyers.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: What about a new customer?
+  back: Fall back to popularity, accept fewer lines automatically, and seed the history with a first order taken by a person.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: Your line accuracy is 98%. What's the order accuracy?
+  back: $0.98^{10} = 0.82$ for ten lines if errors are independent. They cluster, so it's usually a bit higher. Measure it.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: What is a touchless rate, and how is it gamed?
+  back: The share of orders nobody handled. Lowering the gate raises it, so report it beside an audited error rate. At 4.8% line error, 22% of our touchless orders had a mistake.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: What should the language model do here?
+  back: Fill the schema from messy input. Let it leave fields null, and don't let it write product codes or convert units.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: What leaks in this problem?
+  back: History that includes the order being scored, and random splits. Replay the orders in time.
+  lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
 - front: When should you tune an embedding model?
   back: When a small tuned run beats the frozen model by more than your seed noise on your text. Measure frozen and a character baseline first. Ours scored 0.134 and 0.456, and tuning reached 0.908. Published gains run from none to large.
   lesson: data-science/05-time-series-and-recommenders/notes/05-learning-a-similarity-function

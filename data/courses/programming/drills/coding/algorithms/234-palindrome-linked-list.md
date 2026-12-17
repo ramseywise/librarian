@@ -1,7 +1,6 @@
 ---
-imported_hash: d1df9550244e4f0b
 title: LC 234 — Palindrome Linked List
-summary: Given the head of a singly linked list, return true if the sequence of values reads the same forward and backward, false otherwise.
+summary: 'Check whether a linked list reads the same forwards and backwards by reversing its second half in place, in O(1) extra memory.'
 order: 72
 kind: drill
 section: Coding / Algorithms
@@ -12,74 +11,149 @@ timebox_min: 15
 wiki:
 - linked-list
 url: https://leetcode.com/problems/palindrome-linked-list/
-source: learn-ai-engineering/programming/drills/coding/algorithms/234-palindrome-linked-list.md
+source: original
 ---
 
 ## Prompt
 
-Given the `head` of a singly linked list, return `true` if the sequence of values
-reads the same forward and backward, `false` otherwise. Example:
-`1 -> 2 -> 2 -> 1` -> `true`; `1 -> 2` -> `false`.
+A message is stored one character code per node in a singly linked list. Each `Link` has a `code` and a `next`, and
+the last one has `next` set to `None`. Write `reads_same(head)` that returns `True` when the codes read the same from
+front to back and from back to front. This is the palindrome linked list task.
+
+- You can only walk forwards. The list can hold 100,000 nodes.
+- Copying the codes into a Python list is allowed and passes the tests, but the aim is O(1) extra memory: find the
+  middle, reverse the second half and compare.
+- An empty list and a one-node list are palindromes.
+- You may leave the list rearranged. The tests read only your answer and never look at the list afterwards.
+
+Example: `1 -> 2 -> 2 -> 1` is `True`. `1 -> 2 -> 3` is `False`, because it reads `3 -> 2 -> 1` backwards.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+from __future__ import annotations
+
+
+class Link:
+    def __init__(self, code: int, next: Link | None = None) -> None:
+        self.code = code
+        self.next = next
+
+
+def build(codes: list[int]) -> Link | None:
+    head = None
+    for code in reversed(codes):
+        head = Link(code, head)
+    return head
+
+
+def reads_same(head: Link | None) -> bool:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+assert reads_same(build([1, 2, 2, 1])) is True
+assert reads_same(build([1, 2, 3])) is False
+# empty and one node
+assert reads_same(None) is True
+assert reads_same(build([5])) is True
+# two nodes, same and different
+assert reads_same(build([4, 4])) is True
+assert reads_same(build([4, 5])) is False
+# odd length: the middle node matches itself
+assert reads_same(build([1, 2, 3, 2, 1])) is True
+assert reads_same(build([1, 2, 3, 4, 1])) is False
+# the halves hold the same values in the wrong order
+assert reads_same(build([1, 2, 3, 1, 2])) is False
+assert reads_same(build([1, 2, 1, 2])) is False
+
+rng = random.Random(6)
+for _ in range(500):
+    codes = [rng.randint(0, 2) for _ in range(rng.randint(0, 9))]
+    assert reads_same(build(codes)) == (codes == codes[::-1]), codes
+# 100,000 nodes: comparing every node with every other node is far too slow
+half = list(range(50_000))
+assert reads_same(build(half + half[::-1])) is True
+assert reads_same(build(half + [0] + half[::-1])) is True
+assert reads_same(build(half + [1] + half[::-1])) is True
+assert reads_same(build(half + half[::-1][:-1] + [-1])) is False
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-A palindrome check just means comparing the list to its own reverse.
+A palindrome is a list whose first half equals its second half read backwards. You can't read a singly linked list
+backwards, so how could you make the second half readable in the other direction?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Copy the list in reverse, or find the midpoint and reverse the second half, then walk both parts in lockstep comparing values.
+You can reverse a linked list in place. Find the middle first. A slow pointer that moves one node while a fast pointer
+moves two lands on the middle when the fast one runs out.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-The midpoint-reverse approach reaches O(n) time with O(1) extra space.
+Move `slow` one node and `fast` two while `fast.next.next` exists. Then `slow` is on the end of the first half, or on
+the middle node when the length is odd. In both cases the second half starts at `slow.next`. Reverse from there, then
+walk both halves together until the reversed half runs out.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: reverse the second half and compare</summary>
 
-Build a reversed copy of the list, then walk the original and the reversed copy in lockstep comparing values. If every value matches, the list is a palindrome. The O(1)-space variant instead finds the middle, reverses the second half in place, and compares the two parts.
+With `fast` advancing two nodes per step, `slow` stops on the last node of the first half (the exact middle when the
+length is odd). Everything after `slow` is the second half. Reversing it in place means its first node is the original
+last node, so walking the reversed half beside the head compares the first node with the last, the second with the
+second last, and so on. The comparison stops when the reversed half ends, which skips an odd middle node
+automatically.
 
 ```python
-reversed = a new list with the nodes copied in reverse order
-walk original and reversed together:
-    if any pair of values differs: return false
-return true
+def reads_same(head: Link | None) -> bool:
+    slow = fast = head
+    while fast is not None and fast.next is not None and fast.next.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+    if slow is None:
+        return True
+    previous = None
+    current = slow.next
+    while current is not None:
+        behind = current.next
+        current.next = previous
+        previous = current
+        current = behind
+    left, right = head, previous
+    while right is not None:
+        if left.code != right.code:
+            return False
+        left = left.next
+        right = right.next
+    return True
 ```
 
-**Complexity** — time O(n); space O(n)
-
-Full Python solution: `LeetCodeCheat/palindrome-linked-list.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n) time, O(1) extra memory.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Do it in O(1) space by reversing the second half in place.
-- Restore the original list after an in-place reversal.
-- Use fast/slow pointers to locate the midpoint.
-
-Sources:
-
-- [LeetCode - Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/234-palindrome-linked-list.yaml`.
+- **Common slip**: comparing the two halves without reversing the second. `[1, 2, 2, 1]` then looks like `[1, 2]`
+  against `[2, 1]` and fails.
+- **Another slip**: mishandling the middle of an odd list, such as starting the second half one node too late. The
+  odd-length tests catch it.
+- **Follow-up**: restore the list before returning. Reverse the second half again and attach it back.
+- Similar problem: [LeetCode 234](https://leetcode.com/problems/palindrome-linked-list/).

@@ -1,43 +1,61 @@
-"""
-https://leetcode.com/problems/linked-list-cycle/
+"""Detect a loop in a linked list with slow and fast pointers, O(1) space."""
+from __future__ import annotations
 
-Given head, determine if the linked list has a cycle in it.
-"""
-
-
-class ListNode(object):
-    def __init__(self, x):
-        self.val = x
-        self.next = None
+import random
 
 
-class Solution(object):
-    def hasCycle(self, head):
-        """
-        :type head: ListNode
-        :rtype: bool
+class ListNode:
+    def __init__(self, val: int = 0, next: ListNode | None = None) -> None:
+        self.val = val
+        self.next = next
 
-        FLOYD'S TORTOISE AND HARE:
-        Use two pointers — slow (1 step) and fast (2 steps).
-        If there's a cycle, fast eventually catches slow.
-        If no cycle, fast reaches None.
-        """
-        # Step 1: Handle edge cases
-        if head is None or head.next is None:
-            return False
 
-        # Step 2: Initialize slow and fast pointers
-        slow = head
-        fast = head
+def build(values: list[int], pos: int = -1) -> ListNode | None:
+    """Build a list; if pos >= 0 the last node points back to the node at index pos."""
+    if not values:
+        return None
+    nodes = [ListNode(v) for v in values]
+    for left, right in zip(nodes, nodes[1:]):
+        left.next = right
+    if pos >= 0:
+        nodes[-1].next = nodes[pos]
+    return nodes[0]
 
-        # Step 3: Move pointers until they meet or fast reaches end
-        while fast is not None and fast.next is not None:
-            slow = slow.next        # Move slow by 1
-            fast = fast.next.next   # Move fast by 2
 
-            # Step 4: If they meet, there's a cycle
-            if slow == fast:
-                return True
+def has_cycle(head: ListNode | None) -> bool:
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        # Compare after moving, otherwise every non-empty list would start as a match.
+        if slow is fast:
+            return True
+    return False
 
-        # Step 5: Fast reached end → no cycle
-        return False
+
+def has_cycle_with_set(head: ListNode | None) -> bool:
+    seen: set[int] = set()
+    while head:
+        if id(head) in seen:
+            return True
+        seen.add(id(head))
+        head = head.next
+    return False
+
+
+if __name__ == "__main__":
+    assert has_cycle(build([3, 1, 4, 1, 5], 1)) is True
+    assert has_cycle(build([3, 1, 4, 1, 5])) is False
+    assert has_cycle(None) is False
+    assert has_cycle(build([7])) is False
+    assert has_cycle(build([7], 0)) is True
+    assert has_cycle(build([7, 7, 7, 7, 7, 7, 7, 7, 7, 7])) is False
+    assert has_cycle(build([1, 2], 0)) is True
+
+    rng = random.Random(3)
+    for _ in range(500):
+        n = rng.randint(0, 14)
+        pos = rng.randint(-1, n - 1) if n else -1
+        head = build([rng.randint(0, 1) for _ in range(n)], pos)
+        assert has_cycle(head) == has_cycle_with_set(head) == (pos >= 0)
+    print("ok")

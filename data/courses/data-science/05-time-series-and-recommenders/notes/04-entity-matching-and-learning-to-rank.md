@@ -528,4 +528,4 @@ No, all three balance. The close's invoice-level checks notice: 149 invoices ove
 
 ## Next
 
-A matcher's candidates are only as good as its encoder, so carry on with [learning a similarity function](05-learning-a-similarity-function.md), which tunes one on these parts. [DE 06/06](../../../data-engineering/06-ml-platform/notes/06-ml-system-framing-to-monitoring.md) places the bank-line matcher among the other jobs of one invoice system.
+[Matching order lines](04b-matching-order-lines-to-a-catalogue.md) adds customers with habits. Then [learning a similarity function](05-learning-a-similarity-function.md) tunes an encoder on these parts. [DE 06/06](../../../data-engineering/06-ml-platform/notes/06-ml-system-framing-to-monitoring.md) places the bank-line matcher among the other jobs of one invoice system.

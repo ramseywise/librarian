@@ -1,31 +1,27 @@
 ---
-imported_hash: 21a48d55a498e745
-title: Binary Tree And Binary Search Tree
-summary: Trees are hierarchical data structures with a root node and child relationships.
+title: Trees
+summary: 'Binary trees and search trees: walking one by recursion or with a queue, and keeping order when you insert and remove.'
 order: 220
 kind: reading
 section: Coding / Dsa / Trees
-source: learn-ai-engineering/programming/drills/coding/dsa/trees/Readme.md
+source: original
 ---
 
-# Binary Tree And Binary Search Tree
+# Trees
 
-Trees are hierarchical data structures with a root node and child relationships. Binary trees have at most 2 children per node. BSTs maintain sorted order: left < root < right.
+A tree problem is nearly always one of two moves. Either you solve the question for a node by combining the answers
+for its left and right subtrees (height, validity, sums), or you visit nodes in a chosen order (depth first with a
+stack or recursion, level by level with a queue). If the question says "layer", "level", "shortest" or "nearest",
+reach for the queue. If it says "for every subtree", reach for recursion. A search tree adds an order rule that lets
+each comparison discard half of what is left.
 
-## Traversals using Recursion and Iteration
+The three problems below each build on a small node class. The helper files in this folder are separate tools you can
+run alone: [tree_node.py](tree_node.py) (the node), [binary_tree.py](binary_tree.py) (build a tree from a level-order
+list and read it back) and [tree.py](tree.py) (a tree with any number of children). Each problem's `solution.py`
+defines what it needs and runs on its own.
 
-- inorder
-- preorder
-- postorder
-
-## Problems
-
-- Binary Search Tree (insert/search) [[Solution](binary-search-tree)] [[Thinking](binary-search-tree/thinking.md)]
-- Maximum depth of a binary tree [[Leetcode](https://leetcode.com/problems/maximum-depth-of-binary-tree/)] [[Solution](max-depth)] [[Thinking](max-depth/thinking.md)]
-- Level Order Traversal [[Leetcode](https://leetcode.com/problems/binary-tree-level-order-traversal/)] [[Solution](level-order-traversal)] [[Thinking](level-order-traversal/thinking.md)]
-- Check if a binary tree is symmetric [[Leetcode](https://leetcode.com/problems/symmetric-tree/)]
-- Check if Binary Tree is BST
-- Least Common Ancestor of a binary tree / BST
-- Balance a Tree
-- Restore BST if two nodes are swapped
-- Construct binary tree from inorder and preorder traversals
+| Problem | Idea it drills | Time |
+|---|---|---|
+| [Max depth](max-depth/readme.md) | Height by recursion, and the same number by counting levels with a queue | O(n) |
+| [Level order traversal](level-order-traversal/readme.md) | Freeze the queue length to split levels | O(n) |
+| [Binary search tree](binary-search-tree/readme.md) | Order rule; remove via the in-order successor | O(h) per call |

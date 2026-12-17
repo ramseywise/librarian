@@ -1,40 +1,58 @@
 ---
-imported_hash: a4f6e5861e7725f8
-title: Designing an LRU Cache — First-Principles Thinking Guide
-summary: ''
+title: LRU cache
+summary: 'A hash map finds an entry in constant time and a doubly linked list moves it to the front in constant time; together they give O(1) get and put.'
 order: 216
 kind: reading
 section: Coding / Dsa / System design / Lru cache
-source: learn-ai-engineering/programming/drills/coding/dsa/system_design/lru_cache/THINKING.md
+source: original
 ---
 
-# Designing an LRU Cache — First-Principles Thinking Guide
+# LRU cache: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Goal**: Create a data structure that discards the least recently used items first when it reaches its capacity.
+Store each entry with a timestamp or counter. `get` is a dict lookup. Eviction scans every entry for the smallest
+stamp, which is O(n). A list ordered by recency makes eviction easy (take the end) but finding and moving an item is a
+scan. Each structure alone gives one fast operation and one slow one.
 
-**Constraints**: O(1) time for both search and insertion/update.
+## The idea
 
-## 2. Choosing the Right Data Structures
+Combine them so each covers the other's weakness. A dict maps each key to its list node, so you can find a node in
+O(1). A doubly linked list orders nodes by recency, newest at the front. Because every node knows its `prev` and
+`next`, you can unlink it from the middle in O(1) with no scan, then relink it at the front. Eviction takes the node
+at the back.
 
-- **Why a Hash Map?**: We need O(1) lookup for `get(key)`.
-- **Why a Doubly Linked List?**:
-  - We need to maintain order of usage.
-  - Moving a node to the front (most recently used) or removing a node from the back (least recently used) is O(1) *if* we have a pointer to the node.
-  - A doubly linked list allows O(1) removal of any node once we have it.
+In [LRUCache.py](LRUCache.py) a single sentinel node closes the list into a ring. `head.next` is the newest entry and
+`head.prev` the oldest, so an empty list and a one-element list need no special cases. The invariants: the dict and
+the list hold the same keys, and the list order is exactly the order of last use.
 
-## 3. Building the Solution
+## Walk through
 
-**The Map-List Link**: The hash map stores keys as keys, and the values are pointers to the corresponding nodes in the doubly linked list.
+Capacity 2, newest first:
 
-**The "MRU" (Most Recently Used) logic**:
+| step | list | note |
+|---|---|---|
+| put a, put b | b, a | b is newest |
+| get a | a, b | a moved to the front |
+| put c | c, a | full, so b (oldest) is evicted first |
+| put a=10 | a, c | an update, no eviction, a moves up |
+| put d | d, a | c is the oldest and is evicted |
 
-- Every time a key is accessed (`get`) or updated (`put`), move its node to the "head".
-- Every time a new key is added, check capacity. If full, remove the "tail" node.
+## Cost
 
-## 4. Edge Cases to Handle
+n is the capacity. `get` and `put` are O(1) time on average (hash lookup plus a constant number of pointer changes).
+Space is O(n) for the dict and the nodes.
 
-- **Cache Capacity = 1**: The head and tail are the same node.
-- **Updating an existing key**: Ensure the value is updated *and* the node is moved to head.
-- **Duplicate items**: The problem usually assumes unique keys.
+## Slips
+
+- Updating the value of an existing key without moving it to the front.
+- Evicting before checking whether the key already exists, which removes an entry that was about to be updated.
+- Deleting the evicted node from the list but not from the dict, so `len` is wrong and stale keys answer `get`.
+- Storing no key in the node, so you cannot delete the dict entry when you evict from the back.
+
+## Go further
+
+- How would you make it safe for several threads? What does a single lock cost?
+- How would you add a time to live per entry?
+- Python has `OrderedDict.move_to_end`. What does `ModelLRU` in `LRUCache.py` use it for, and what does building
+  the list by hand teach you that using it does not?

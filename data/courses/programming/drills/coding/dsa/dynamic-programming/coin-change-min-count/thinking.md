@@ -1,62 +1,62 @@
 ---
-imported_hash: 5f530f839339a9a6
-title: Coin Change — First-Principles Thinking Guide
-summary: ''
+title: 'Coin change min count: how to think about it'
+summary: 'Define best[a] as the fewest stamps for amount a, try each value as the last stamp, and fill amounts upward.'
 order: 147
 kind: reading
 section: Coding / Dsa / Dynamic programming / Coin change min count
-source: learn-ai-engineering/programming/drills/coding/dsa/dynamic_programming/coin_change_min_count/THINKING.md
+source: original
 ---
 
-# Coin Change — First-Principles Thinking Guide
+# Coin change min count: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Given coin denominations and a target amount, find the minimum number of coins needed. If impossible, return -1.
+Recurse: to make `a`, try every value `v <= a` as one stamp and solve `a - v`, taking the best. The same remainders come
+up again and again, so the call tree grows exponentially in `target`. Greedy, always taking the largest stamp that fits,
+is fast but wrong: with values 1, 4, 5 and target 8 it gives 4 stamps where `4 + 4` needs 2.
 
-**Inputs**: `coins = [1, 2, 5]`, `amount = 11`.
-**Output**: `3` (5 + 5 + 1).
+## The idea
 
-## 2. Building Intuition
+Let `best[a]` be the fewest stamps that sum to `a`. Consider the last stamp of an optimal solution for `a`, with value
+`v`. Removing it leaves a solution for `a - v` that must itself be optimal: if a better one existed, swapping it in
+would beat the original. So `best[a] = 1 + min(best[a - v])` over the values `v <= a`. That is optimal substructure.
 
-**What category?** This is an optimization (minimum) over choices → **Dynamic Programming**.
+Fill `a` from 1 up to `target`, so every `best[a - v]` is ready when needed. Start `best[0] = 0` and every other cell at
+`target + 1`, a count no real answer can reach because every value is at least 1. At the end, a cell still holding that
+sentinel means unreachable.
 
-**Why not greedy?** Greedy (always take the largest coin) fails: coins `[1, 3, 4]`, amount `6`. Greedy: 4+1+1=3 coins. Optimal: 3+3=2 coins.
+## Walk through
 
-**Subproblem**: `dp(amount)` = minimum coins to make `amount`.
+Values 1, 4, 5, target 8:
 
-## 3. Brute Force First
+| a | candidates (best[a - v] + 1) | best[a] |
+|---|---|---|
+| 0 | | 0 |
+| 1 | best[0] + 1 | 1 |
+| 2 | best[1] + 1 | 2 |
+| 3 | best[2] + 1 | 3 |
+| 4 | best[3] + 1 = 4, best[0] + 1 = 1 | 1 |
+| 5 | best[4] + 1 = 2, best[1] + 1 = 2, best[0] + 1 = 1 | 1 |
+| 6 | best[5] + 1 = 2, best[2] + 1 = 3, best[1] + 1 = 2 | 2 |
+| 7 | best[6] + 1 = 3, best[3] + 1 = 4, best[2] + 1 = 3 | 3 |
+| 8 | best[7] + 1 = 4, best[4] + 1 = 2, best[3] + 1 = 4 | 2 |
 
-**Naive recursion**: Try each coin, recurse on the remaining amount.
+## Cost
 
-```text
-coinChange(amount) = 1 + min(coinChange(amount - coin)) for each coin
-```
+Time is `O(target * m)` where `m` is the number of distinct values, since each amount tries every value. Space is
+O(target) for the table.
 
-**Complexity**: O(S^n) where S = amount, n = number of coins — exponential.
+## Slips
 
-## 4. Identifying the Optimization
+- Using a sentinel of 0 or `-1` inside the `min`, which makes an unreachable amount look like the best choice.
+- Choosing a sentinel that is too small, such as `target`. A real answer can equal it (`target` stamps of value 1), so
+  you can no longer tell it from "unreachable".
+- Looping values on the outside and amounts on the inside for a min count. It still works here, but it is the loop order
+  for counting combinations, and mixing the two up breaks the follow-up.
+- Returning `best[target]` without translating the sentinel to `-1`.
 
-**Overlapping subproblems**: `coinChange(11)` calls `coinChange(6)` (via coin 5), and `coinChange(9)` (via coin 2) also eventually calls `coinChange(6)`. Memoize!
+## Go further
 
-**Recurrence**: `dp[a] = 1 + min(dp[a - coin])` for all coins where `coin <= a`.
-**Base case**: `dp[0] = 0` (zero coins needed for amount 0).
-
-## 5. Building the Solution Step-by-Step
-
-**Dry-run**: `coins = [1, 2, 5], amount = 5`
-
-```text
-dp[0]=0
-dp[1]=min(dp[0]+1)=1
-dp[2]=min(dp[1]+1, dp[0]+1)=1
-dp[3]=min(dp[2]+1, dp[1]+1)=2
-dp[4]=min(dp[3]+1, dp[2]+1)=2
-dp[5]=min(dp[4]+1, dp[3]+1, dp[0]+1)=1
-Result: 1 ✓ (just one 5-coin)
-```
-
-## 6. Complexity Analysis
-
-**Time**: O(amount × len(coins)) — fill each cell, checking each coin.
-**Space**: O(amount) — the dp table.
+- How many distinct combinations make `target`, ignoring order? What changes in the loop nesting?
+- Recover which stamps were used, not only how many.
+- When does the greedy "largest first" rule happen to be right for a set of values?

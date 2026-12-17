@@ -1,73 +1,67 @@
 ---
-imported_hash: c8999a517f0a4928
-title: Valid Parentheses — First-Principles Thinking Guide
-summary: 'For each char: If closing bracket: If stack empty or top doesn''t match → False Pop the stack Else (opening bracket): Push to stack'
+title: 'Valid brackets: how to think about it'
+summary: 'The bracket that closes next must be the one opened last, which is exactly what a stack returns.'
 order: 211
 kind: reading
 section: Coding / Dsa / Stacks / Valid parentheses
-source: learn-ai-engineering/programming/drills/coding/dsa/stacks/valid_parentheses/THINKING.md
+source: original
 ---
 
-# Valid Parentheses — First-Principles Thinking Guide
+# Valid brackets: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: I have a string of brackets. I need to check that every opening bracket has a matching closing bracket, and they're properly nested (no interleaving).
+Repeatedly delete the innermost matched pairs: find `()`, `[]` or `{}` next to each other, remove them, and repeat until
+nothing changes. The string is balanced if it ends empty. It works, but each removal rescans or rebuilds the string, so
+a
+deeply nested input such as `((((...))))` takes O(n^2) time. Counting each bracket type separately is faster but wrong:
+it accepts `([)]`.
 
-**Inputs**: String containing only `(){}[]`.
-**Output**: Boolean — is the string valid?
+## The idea
 
-**What "valid" means precisely**:
+Nesting means last opened, first closed. When you meet a closer, the only bracket it may legally close is the most
+recently opened one that is still unclosed. A stack stores the unclosed openers with the newest on top, so the check is
+`pop` and compare.
 
-- `"{[]}"` — valid (properly nested)
-- `"([)]"` — invalid (interleaved, not nested)
-- `"((("` — invalid (unclosed)
+Scan left to right. On an opener, push it. On a closer, fail if the stack is empty (nothing to close) or if the popped
+opener is not the partner of this closer. Ignore every other character. At the end the stack must be empty, otherwise
+some opener was never closed. The invariant is that the stack always holds the unclosed openers of the prefix scanned so
+far, in order, and the prefix has had no mismatch.
 
-## 2. Building Intuition
+Store the partner of each closer in a dictionary, `{")": "(", "]": "[", "}": "{"}`. A character is a closer if it is a
+key, and an opener if it is one of the values.
 
-**Key property**: The most recently opened bracket must be closed first. This is **LIFO** (Last In, First Out) — the core property of a stack.
+## Walk through
 
-**Physical analogy**: Think of Russian nesting dolls. You must close the innermost doll before closing any outer ones. If you try to close an outer one while inner ones are still open, it's invalid.
+`a[(b)]{c`:
 
-## 3. Brute Force First
+| char | action | stack after |
+|---|---|---|
+| a | ignore | empty |
+| [ | push | [ |
+| ( | push | [ ( |
+| b | ignore | [ ( |
+| ) | pop `(`, matches | [ |
+| ] | pop `[`, matches | empty |
+| { | push | { |
+| c | ignore | { |
 
-**Naive approach**: Repeatedly scan for adjacent matching pairs and remove them: `"([])"` → remove `"[]"` → `"()"` → remove `"()"` → `""` → valid.
+The text ends with `{` still on the stack, so the result is `False`. For `([)]`: push `(`, push `[`, then `)` pops `[`,
+which is not its partner, so it fails at once.
 
-**Complexity**: O(n²) — each scan is O(n), and we may need O(n) scans.
+## Cost
 
-## 4. Identifying the Optimization
+O(n) time for n characters, since each character is pushed and popped at most once. Space is O(n) in the worst case, for
+an input that is all openers; it is O(depth of nesting) in general.
 
-**Stack approach**: Process left to right. Push opening brackets. When hitting a closing bracket, check if it matches the most recent opening bracket (stack top). If yes, pop; if no, invalid.
+## Slips
 
-**Why stack works**: The stack exactly models the nesting structure. "Most recent opening bracket" = stack top.
+- Returning `True` as soon as the scan ends without checking that the stack is empty.
+- Popping from an empty list on a stray closer, which raises `IndexError` instead of returning `False`.
+- Comparing only that the popped item is any opener, not the matching one.
+- Treating other characters as errors. Here they are ignored.
 
-## 5. Building the Solution Step-by-Step
+## Go further
 
-```text
-matching = {')': '(', '}': '{', ']': '['}
-stack = []
-
-For each char:
-    If closing bracket:
-        If stack empty or top doesn't match → False
-        Pop the stack
-    Else (opening bracket):
-        Push to stack
-
-Return stack is empty
-```
-
-**Dry-run**: `"{[]}"`
-
-```text
-'{' → push. stack=['{']
-'[' → push. stack=['{','[']
-']' → closing, top='[', matches ']' → pop. stack=['{']
-'}' → closing, top='{', matches '}' → pop. stack=[]
-End: stack empty → True ✓
-```
-
-## 6. Complexity Analysis
-
-**Time**: O(n) — single pass through the string.
-**Space**: O(n) — stack can hold up to n/2 opening brackets.
+- How would you report the index of the first bracket that breaks the balance?
+- What is the minimum number of brackets you must add to make a string balanced, and does it need a stack at all?

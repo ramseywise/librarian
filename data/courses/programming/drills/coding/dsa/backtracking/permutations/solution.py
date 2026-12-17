@@ -1,58 +1,40 @@
-"""
-https://leetcode.com/problems/permutations/
+"""Return every ordering of a list of distinct items, ordered by the items' positions in the input."""
 
-Given a collection of distinct integers, return all possible permutations.
-
-Example: nums = [1, 2, 3]
-Output: [[1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]]
-"""
+import itertools
+import random
 
 
-class Solution:
-    def permute(self, nums: list[int]) -> list[list[int]]:
-        # ------------------------------------------------------------------
-        # BACKTRACKING INSIGHT: Build permutations one element at a time.
-        # At each position, try every unused number. When we've placed all
-        # numbers, we've found a complete permutation. Then backtrack
-        # (undo the last choice) and try the next option.
-        # ------------------------------------------------------------------
+def orderings(items: list[int]) -> list[list[int]]:
+    results: list[list[int]] = []
+    path: list[int] = []
+    used = [False] * len(items)
 
-        result = []
+    def extend() -> None:
+        if len(path) == len(items):
+            results.append(path[:])  # copy: path keeps changing after this
+            return
+        for i, item in enumerate(items):
+            if used[i]:
+                continue
+            used[i] = True
+            path.append(item)
+            extend()
+            path.pop()
+            used[i] = False
 
-        def backtrack(current: list[int], remaining: list[int]) -> None:
-            """
-            current:   the permutation we're building so far
-            remaining: numbers we haven't placed yet
-            """
-            # Step 1: Base case — all numbers placed → found a permutation
-            if not remaining:
-                result.append(current[:])  # append a COPY
-                return
-
-            # Step 2: Try each remaining number at the current position
-            for i in range(len(remaining)):
-                # Step 3: CHOOSE — pick remaining[i]
-                current.append(remaining[i])
-
-                # Step 4: EXPLORE — recurse with the remaining numbers
-                #         (exclude the one we just picked)
-                backtrack(current, remaining[:i] + remaining[i + 1:])
-
-                # Step 5: UNCHOOSE (backtrack) — remove the last pick
-                #         so we can try the next option
-                current.pop()
-
-        backtrack([], nums)
-        return result
+    extend()
+    return results
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.permute([1, 2, 3]))
-# Expected: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
-
-print(s.permute([0, 1]))
-# Expected: [[0,1],[1,0]]
-
-print(s.permute([1]))
-# Expected: [[1]]
+if __name__ == "__main__":
+    assert orderings([1, 2, 3]) == [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+    assert orderings([]) == [[]]
+    assert orderings([9]) == [[9]]
+    assert orderings([5, 4]) == [[5, 4], [4, 5]]
+    rng = random.Random(3)
+    for _ in range(100):
+        items = rng.sample(range(-20, 20), rng.randint(0, 6))
+        copy = items[:]
+        assert orderings(items) == [list(p) for p in itertools.permutations(items)]
+        assert items == copy
+    print("ok")

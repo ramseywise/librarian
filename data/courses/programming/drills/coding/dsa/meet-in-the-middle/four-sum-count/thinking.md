@@ -1,69 +1,56 @@
 ---
-imported_hash: a388e4288b360988
-title: 4Sum II — First-Principles Thinking Guide
-summary: 'count = 0 For each c in nums3, d in nums4: count += sum_ab[-(c + d)]'
+title: 'Four sum count: how to think about it'
+summary: 'Why splitting the four lists into two halves and joining them through a counter cuts n^4 work to n^2.'
 order: 182
 kind: reading
 section: Coding / Dsa / Meet in the middle / Four sum count
-source: learn-ai-engineering/programming/drills/coding/dsa/meet_in_the_middle/four_sum_count/THINKING.md
+source: original
 ---
 
-# 4Sum II — First-Principles Thinking Guide
+# Four sum count: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Four arrays, each of length n. Count how many 4-tuples (one element from each array) sum to zero.
+Four nested loops, one per list, testing whether the sum is 0. With n entries per list that is n^4 sums. Even for
+n = 200 that is 1.6 billion. A hash of three lists cuts it to n^3, which is still too slow.
 
-**Inputs**: Four integer arrays of equal length.
-**Output**: Integer count of valid tuples.
+## The idea
 
-## 2. Building Intuition
+Split the problem in half. A tuple adds to zero exactly when `a + b` equals `-(c + d)`. The left half depends only
+on `a` and `b`, and the right half only on `c` and `d`, so you can handle them separately and meet in the middle.
 
-**What category?** This is a "meet in the middle" problem — split the work into two halves and combine.
+Compute every `a + b` sum and count how many times each occurs in a Counter. That is n^2 sums. Then for every
+`c + d` sum, add the Counter's count for its negation. Each right pair joins with every left pair that cancels it,
+and a Counter answers "how many" in one lookup. The two halves cost n^2 each, so the total is O(n^2), against n^4.
 
-**Key observation**: `a + b + c + d = 0` means `a + b = -(c + d)`. If we precompute all possible `a + b` sums, then for each `c + d` sum, we just look up how many `a + b` sums equal its negation.
+## Walk through
 
-## 3. Brute Force First
+`a = [1, 2]`, `b = [-2, -1]`, `c = [0, 1]`, `d = [0, -1]`.
 
-**Naive**: Four nested loops → O(n⁴). For `n = 500`, that's ~62 billion operations.
+Left sums: `1-2=-1`, `1-1=0`, `2-2=0`, `2-1=1`, so the Counter is `{-1: 1, 0: 2, 1: 1}`.
 
-## 4. Identifying the Optimization
+| c + d | needs left sum | times in Counter |
+|-------|----------------|------------------|
+| 0 + 0 = 0 | 0 | 2 |
+| 0 - 1 = -1 | 1 | 1 |
+| 1 + 0 = 1 | -1 | 1 |
+| 1 - 1 = 0 | 0 | 2 |
 
-**Split into two halves**:
+The total is 2 + 1 + 1 + 2 = 6.
 
-- Half 1: All `a + b` sums → O(n²) sums, stored in a hash map with counts
-- Half 2: For each `c + d` sum, look up `-(c+d)` in the hash map → O(n²) lookups
+## Cost
 
-**Total**: O(n²) time + O(n²) space.
+O(n^2) time and O(n^2) space, where n is the longest list: the Counter holds up to n^2 distinct left sums.
 
-**This is the "Meet in the Middle" paradigm**: reduce exponential to its square root by splitting the problem, solving each half independently, and combining via hash lookup.
+## Slips
 
-## 5. Building the Solution Step-by-Step
+- Storing only whether a left sum exists, as a set, which collapses repeats and undercounts.
+- Looking up `c + d` instead of its negation.
+- Counting distinct value combinations instead of position combinations, when the lists contain repeats.
+- Reading `left[key]` from a plain dict, which raises on a missing key. A Counter returns 0.
 
-```text
-sum_ab = Counter of all (a + b) values
+## Go further
 
-count = 0
-For each c in nums3, d in nums4:
-    count += sum_ab[-(c + d)]
-
-return count
-```
-
-**Dry-run**: `[1,2], [-2,-1], [-1,2], [0,2]`
-
-```text
-sum_ab: {-1: 1, 0: 1, 0: +1=2, 1: 1} → {-1:1, 0:1, 1:1, 0:already counted}
-Actually: 1+(-2)=-1, 1+(-1)=0, 2+(-2)=0, 2+(-1)=1 → {-1:1, 0:2, 1:1}
-
-c=-1,d=0: need 1. sum_ab[1]=1. count=1
-c=-1,d=2: need -1. sum_ab[-1]=1. count=2
-c=2,d=0:  need -2. sum_ab[-2]=0. count=2
-c=2,d=2:  need -4. sum_ab[-4]=0. count=2
-Result: 2 ✓
-```
-
-## 6. Complexity Analysis
-
-**Time**: O(n²) — two double loops.
-**Space**: O(n²) — hash map of first-half sums.
+- Choose which two lists go on each side to shrink the Counter when one list is much shorter.
+- The same split works for a subset-sum search over 40 items. How big are the two halves?
+- How would you count tuples that add to a target other than 0?

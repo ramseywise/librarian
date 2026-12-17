@@ -1,53 +1,44 @@
-"""
-https://practice.geeksforgeeks.org/problems/parenthesis-checker/0 (GFG)
-https://leetcode.com/problems/valid-parentheses/ (LeetCode)
+"""Check that (), [] and {} are balanced and properly nested, ignoring other characters, with a stack."""
+import random
 
-Given an expression string exp, examine whether the pairs and the orders
-of “{“,”}”,”(“,”)”,”[“,”]” are correct in exp.
-"""
+PAIRS = {")": "(", "]": "[", "}": "{"}
 
-def parantesis_checker(text: str) -> bool:
-    """
-    Checks if the parentheses in the given string are balanced.
-    """
-    # ------------------------------------------------------------------
-    # STACK INSIGHT: Use a LIFO stack to store opening brackets.
-    # When we see a closing bracket, it MUST match the most recent
-    # (top of stack) opening bracket. This ensures proper nesting.
-    # ------------------------------------------------------------------
 
-    # Step 1: Initialize an empty stack
-    stack = []
-
-    # Step 2: Define mapping for easier lookups
-    mapping = {')': '(', '}': '{', ']': '['}
-
-    # Step 3: Iterate through each character in the text
+def is_balanced(text: str) -> bool:
+    stack: list[str] = []
     for char in text:
-        # Step 4: If it's an opening bracket, push to stack
-        if char in mapping.values():
+        if char in PAIRS.values():
             stack.append(char)
-        # Step 5: If it's a closing bracket
-        elif char in mapping:
-            # Step 6: It must match the top of the stack
-            if not stack or stack.pop() != mapping[char]:
+        elif char in PAIRS:
+            # The most recent unclosed opener is the only one this closer may match.
+            if not stack or stack.pop() != PAIRS[char]:
                 return False
-        # Optional: Ignore non-bracket characters
-
-    # Step 7: Balanced only if the stack is ultimately empty
-    return len(stack) == 0
+    return not stack
 
 
-# ---- Quick verification ----
+def brute_force(text: str) -> bool:
+    # Repeatedly delete adjacent matched pairs; balanced text shrinks to nothing.
+    brackets = "".join(c for c in text if c in "()[]{}")
+    previous = None
+    while previous != brackets:
+        previous = brackets
+        for pair in ("()", "[]", "{}"):
+            brackets = brackets.replace(pair, "")
+    return brackets == ""
+
+
 if __name__ == "__main__":
-    test_cases = [
-        ("{([])}", True),
-        ("()", True),
-        ("([]", False),
-        ("([)]", False),
-        ("}", False)
-    ]
-
-    for text, expected in test_cases:
-        result = parantesis_checker(text)
-        print(f"Text: {text:10} | Result: {str(result):5} | Expected: {str(expected):5} | {'PASS' if result == expected else 'FAIL'}")
+    assert is_balanced("{a[b(c)]d}")
+    assert not is_balanced("([)]")
+    assert is_balanced("")
+    assert is_balanced("no brackets at all")
+    assert not is_balanced("((")
+    assert not is_balanced("))")
+    assert not is_balanced("(]")
+    assert is_balanced("()[]{}")
+    assert not is_balanced("{[}")
+    rng = random.Random(4)
+    for _ in range(1000):
+        s = "".join(rng.choice("()[]{}x") for _ in range(rng.randint(0, 10)))
+        assert is_balanced(s) == brute_force(s), s
+    print("ok")

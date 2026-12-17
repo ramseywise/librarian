@@ -1,7 +1,6 @@
 ---
-imported_hash: fdc2d64250177ffa
 title: LC 51 — N-Queens
-summary: Given an integer n, place n queens on an n x n chessboard so that no two attack each other (no shared row, column, or diagonal).
+summary: 'List every way to place n queens on an n by n board so none attack each other, the N-Queens puzzle solved by backtracking.'
 order: 29
 kind: drill
 section: Coding / Algorithms
@@ -12,71 +11,139 @@ timebox_min: 40
 wiki:
 - backtracking
 url: https://leetcode.com/problems/n-queens/
-source: learn-ai-engineering/programming/drills/coding/algorithms/051-n-queens.md
+source: original
 ---
 
 ## Prompt
 
-Given an integer `n`, place `n` queens on an `n x n` chessboard so that no two attack
-each other (no shared row, column, or diagonal). Return all distinct solutions; each
-board is a list of `n` strings using `'Q'` for a queen and `'.'` for an empty cell.
+A robot arm must put `n` sensors on an `n` by `n` tray. No two sensors may share a row, a column or a diagonal, in
+either diagonal direction. This is the n-queens puzzle.
+
+Write `sensor_layouts(n)` that returns every valid layout.
+
+- A layout is a tuple of length `n`. Entry `r` is the column of the sensor in row `r`, counting from 0.
+- Return the layouts sorted in ascending order as tuples (lexicographic order).
+- `n` is at least 1. When no layout exists, return `[]`.
+- `n` can be 10, where trying every placement is far too slow. Aim for backtracking that drops a partial layout the
+  moment two sensors clash.
+
+Example: `sensor_layouts(4)` is `[(1, 3, 0, 2), (2, 0, 3, 1)]`. In the first, row 0 uses column 1, row 1 column 3, row
+2 column 0 and row 3 column 2. No two share a column, and no two are the same number of columns apart as rows apart,
+so no two share a diagonal.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def sensor_layouts(n: int) -> list[tuple[int, ...]]:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+from itertools import permutations
+
+assert sensor_layouts(4) == [(1, 3, 0, 2), (2, 0, 3, 1)]
+# a single sensor always fits
+assert sensor_layouts(1) == [(0,)]
+# no layout exists for these sizes
+assert sensor_layouts(2) == []
+assert sensor_layouts(3) == []
+# known counts, which catch a missing diagonal check
+assert len(sensor_layouts(5)) == 10
+assert len(sensor_layouts(6)) == 4
+assert len(sensor_layouts(8)) == 92
+
+
+def slow(n):
+    found = []
+    for cols in permutations(range(n)):
+        if len({r + c for r, c in enumerate(cols)}) == n and len({r - c for r, c in enumerate(cols)}) == n:
+            found.append(cols)
+    return found
+
+
+for n in range(1, 8):
+    assert sensor_layouts(n) == slow(n), n
+# trying all 10**10 placements, or even all 3.6 million permutations, is far too slow
+assert len(sensor_layouts(10)) == 724
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Since exactly one queen goes in each row, place queens row by row while tracking which columns and diagonals are already under attack.
+Fill the rows one at a time, top to bottom. If every row gets exactly one sensor, which of the three rules is already
+satisfied for free?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Backtrack at each row by trying every free column and marking the cells that queen attacks (its column and both diagonals). Recurse into the next row before undoing the choice.
+For each new row you try each column and ask whether it clashes with a sensor already placed. A column is easy to
+remember. For the diagonals, look for a number that is the same along every diagonal going one way, and another for
+the other way.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Reaching row n with a valid placement means a full board is found. This exponential backtracking is bounded by the number of ways to place n non-attacking queens.
+Along one diagonal `row + col` is constant, along the other `row - col` is constant. Keep three sets: used columns,
+used sums and used differences. Recurse on `row + 1`, add the choice before the call and remove it after.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: backtracking row by row</summary>
 
-Backtrack row by row, since each row holds exactly one queen. Place a queen in some free column of the current row, mark all cells it attacks (its column and both diagonals) as taken, and recurse to the next row on a copy of that attack mask. When every free column in a row has been tried, backtrack. Reaching row n means all queens are placed, so reconstruct the board from the mask and record it as a solution.
+One sensor per row removes row clashes by construction. For each row, try the columns in ascending order and skip any
+column, sum or difference already in use. A choice that survives goes into the three sets and the search moves to the
+next row. When it returns, the choice is removed so the next column starts clean. Trying columns in ascending order
+produces the layouts already sorted.
 
 ```python
-solve(row, mask, solutions):
-    if row == n:
-        solutions.add(board from mask); return
-    for c in 0..n-1:
-        if mask[row][c] is empty:
-            copy = mask with queen at (row,c) and its attacks marked
-            solve(row+1, copy, solutions)
+def sensor_layouts(n: int) -> list[tuple[int, ...]]:
+    found: list[tuple[int, ...]] = []
+    cols: set[int] = set()
+    sums: set[int] = set()
+    diffs: set[int] = set()
+    placed: list[int] = []
+
+    def place(row: int) -> None:
+        if row == n:
+            found.append(tuple(placed))
+            return
+        for col in range(n):
+            if col in cols or row + col in sums or row - col in diffs:
+                continue
+            cols.add(col)
+            sums.add(row + col)
+            diffs.add(row - col)
+            placed.append(col)
+            place(row + 1)
+            placed.pop()
+            cols.remove(col)
+            sums.remove(row + col)
+            diffs.remove(row - col)
+
+    place(0)
+    return found
 ```
 
-**Complexity** — time exponential (bounded by n! placements); space O(n^2) per board mask plus recursion
-
-Full Python solution: `LeetCodeCheat/n-queens.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: exponential in the worst case, but pruning keeps the search small: the tree has far fewer than n^n
+nodes. O(n) memory for the sets and the current layout, plus the output.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — N-Queens](https://leetcode.com/problems/n-queens/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/051-n-queens.yaml`.
+- **Common slip**: checking only one diagonal direction. The counts for `n = 5`, `6` and `8` catch it.
+- **Common slip**: forgetting to undo a choice after the recursive call, so later columns see stale clashes.
+- **Follow-up**: if you only need how many layouts exist, you can drop the layouts and track the three sets as bit
+  masks. See [LC 52 — N-Queens II](052-n-queens-ii.md).
+- Similar problem: [LeetCode 51](https://leetcode.com/problems/n-queens/).

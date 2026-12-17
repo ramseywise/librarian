@@ -8,6 +8,8 @@ is a deterministic fake, so a build is fast and comparable.
 from __future__ import annotations
 
 import hashlib
+import os
+import threading
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -139,11 +141,67 @@ def test_current_is_repointed_atomically_and_old_builds_pruned(wiki: Path) -> No
     assert built[0].name not in remaining
 
 
+def test_a_build_removes_what_killed_builds_left_behind(wiki: Path) -> None:
+    index_dir = corpus.INDEX_DIR
+    index_dir.mkdir(parents=True, exist_ok=True)
+    left_behind = [
+        index_dir / "0123456789ab.duckdb.4242.tmp",
+        index_dir / "0123456789ab.duckdb.4242.tmp.wal",
+    ]
+    unrelated = index_dir / "notes.tmp"
+    for p in [*left_behind, unrelated]:
+        p.write_bytes(b"partial")
+    built = artifact.build_artifact()
+    assert built.is_file()
+    assert not any(p.exists() for p in left_behind)
+    assert unrelated.exists()
+
+
 def test_rebuilding_unchanged_content_reuses_the_file(wiki: Path) -> None:
     first = artifact.build_artifact()
     digest = _file_sha(first)
     assert artifact.build_artifact() == first
     assert _file_sha(first) == digest
+
+
+def test_an_incremental_build_embeds_only_what_changed(
+    wiki: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    embedded: list[str] = []
+
+    def _recorded(texts: list[str]):  # noqa: ANN202
+        embedded.extend(texts)
+        return _encode(texts)
+
+    monkeypatch.setattr(embeddings, "encode", _recorded)
+    assert artifact.main(["--incremental"]) == 0  # no build to start from: from scratch
+    assert any("Beta talks" in t for t in embedded)
+
+    embedded.clear()
+    _write(wiki, "alpha", "Alpha now says something else.")
+    assert artifact.main(["--incremental"]) == 0
+    assert any("something else" in t for t in embedded)
+    assert not any("Beta talks" in t for t in embedded)
+
+    built = artifact.resolve_current(corpus.INDEX_DIR)
+    assert built is not None
+    assert built.stem == artifact.corpus_id()
+    scratch = artifact.build_artifact(tmp_path / "scratch" / "index.duckdb")
+    assert artifact.canonical_digest(built) == artifact.canonical_digest(scratch)
+
+
+def test_an_incremental_build_starts_over_when_the_base_has_another_schema(
+    wiki: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    artifact.build_artifact()
+    monkeypatch.setattr(index, "SCHEMA_VERSION", "next")
+    assert artifact.main(["--incremental"]) == 0
+    built = artifact.resolve_current(corpus.INDEX_DIR)
+    assert built is not None
+    con = duckdb.connect(str(built), read_only=True)
+    version = con.execute("SELECT val FROM meta WHERE key = 'schema_version'").fetchone()
+    con.close()
+    assert version == ("next",)
 
 
 # -- the read-only handle --------------------------------------------------------------------
@@ -276,6 +334,38 @@ def test_no_index_and_no_autobuild_is_not_ready(wiki: Path) -> None:
         handle.cursor()
 
 
+@pytest.mark.parametrize("build_takes_too_long", [False, True])
+async def test_the_stdio_server_waits_for_the_first_build(
+    wiki: Path, monkeypatch: pytest.MonkeyPatch, build_takes_too_long: bool
+) -> None:
+    from fastmcp import Client
+
+    from librarian.mcp import server
+
+    release = threading.Event()
+    build = artifact.build_artifact
+
+    def slow_build(**kwargs: object) -> Path:
+        release.wait(10)
+        return build(**kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(artifact, "build_artifact", slow_build)
+    monkeypatch.setattr(server, "FIRST_BUILD_WAIT_S", 0.05 if build_takes_too_long else 10)
+    handle = IndexHandle(autobuild=True)
+    retrieval.set_handle(handle)
+    try:
+        handle.start()
+        if not build_takes_too_long:
+            threading.Timer(0.2, release.set).start()
+        async with Client(server.mcp) as client:
+            text = (await client.call_tool("search_wiki", {"query": "memory"})).content[0].text
+        assert ("being built for the first time" in text) is build_takes_too_long
+    finally:
+        release.set()
+        handle.wait_ready(10)
+        retrieval.set_handle(None)
+
+
 # -- the API ---------------------------------------------------------------------------------
 
 
@@ -368,3 +458,53 @@ def test_dev_mode_rebuilds_when_a_page_changes(wiki: Path, monkeypatch: pytest.M
         1,
     )
     con.close()
+
+
+def test_a_touched_page_does_not_stop_the_refresh_of_an_edited_one(wiki: Path) -> None:
+    """The handle is read-only, so the touched page's new mtime cannot be stored in it."""
+    artifact.build_artifact()
+    beta = wiki / "notes" / "beta.md"
+    st = beta.stat()
+    os.utime(beta, ns=(st.st_atime_ns, st.st_mtime_ns + 5_000_000_000))
+    _write(wiki, "alpha", "Alpha was edited, and is much longer now.")
+    handle = IndexHandle(autobuild=True)
+    handle.start(wait=True)
+    con = handle.cursor()
+    assert con.execute("SELECT count(*) FROM pages WHERE content LIKE '%edited%'").fetchone() == (
+        1,
+    )
+    con.close()
+
+
+def test_the_mcp_server_answers_while_the_index_builds(
+    wiki: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A client gives up after 30 s, so a build must not hold up the handshake."""
+    import threading
+
+    from librarian.mcp import server
+
+    gate = threading.Event()
+    real_build = artifact.build_artifact
+
+    def slow_build(*args: object, **kwargs: object) -> Path:
+        gate.wait(10)
+        return real_build(*args, **kwargs)  # type: ignore[arg-type]
+
+    states: list[str] = []
+    installed: list[IndexHandle] = []
+
+    def run() -> None:
+        states.append(installed[0].state)
+
+    monkeypatch.setattr(artifact, "build_artifact", slow_build)
+    monkeypatch.setattr(server.retrieval, "set_handle", installed.append)
+    monkeypatch.setattr(server.mcp, "run", run)
+    monkeypatch.setenv("LIBRARIAN_INDEX_AUTOBUILD", "1")
+    get_settings.cache_clear()
+    assert server.main([]) == 0
+    assert states == ["building"]
+    gate.set()
+    assert installed[0]._builder is not None
+    installed[0]._builder.join(20)
+    assert installed[0].state == "ready"

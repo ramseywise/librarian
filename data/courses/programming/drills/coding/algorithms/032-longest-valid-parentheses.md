@@ -1,7 +1,6 @@
 ---
-imported_hash: edfc3599b73600ca
 title: LC 32 — Longest Valid Parentheses
-summary: Given a string s containing only ( and ), return the length of the longest contiguous substring that is well-formed (properly matched) parentheses.
+summary: 'Find the length of the longest well-formed run of round brackets inside a string, using a stack of indices.'
 order: 20
 kind: drill
 section: Coding / Algorithms
@@ -12,80 +11,143 @@ timebox_min: 40
 wiki:
 - stack
 url: https://leetcode.com/problems/longest-valid-parentheses/
-source: learn-ai-engineering/programming/drills/coding/algorithms/032-longest-valid-parentheses.md
+source: original
 ---
 
 ## Prompt
 
-Given a string `s` containing only `(` and `)`, return the length of the longest
-contiguous substring that is well-formed (properly matched) parentheses. Example:
-`s = "(()"` -> `2` (the substring `"()"`); `s = ")()())"` -> `4` (the substring
-`"()()"`); `s = ""` -> `0`.
+A sensor logs each tick as `(` when a door opens and `)` when it closes. Because the log has glitches, some ticks have
+no partner. You want the longest stretch of the log that is a clean sequence of open and close pairs. This is the
+longest valid parentheses problem.
+
+Write `longest_clean_run(ticks)` returning the length of the longest contiguous substring of `ticks` that is balanced.
+Balanced means every `(` has a later matching `)`, every `)` has an earlier matching `(`, and the pairs nest properly.
+
+- `ticks` contains only `(` and `)`.
+- The answer is a contiguous stretch, so two separate balanced pieces only count together when nothing sits between
+  them.
+- An empty string, or one with no pair at all, gives 0.
+- The log can have 200,000 ticks. Checking every substring is far too slow. Aim for linear time.
+
+Example: `longest_clean_run(")()())")` is `4`. The stretch `()()` at positions 1 to 4 is balanced. The `)` at
+positions 0 and 5 have no partner.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def longest_clean_run(ticks: str) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+assert longest_clean_run(")()())") == 4
+# nothing to match
+assert longest_clean_run("") == 0
+assert longest_clean_run("((((") == 0
+assert longest_clean_run("))))") == 0
+# a lone pair
+assert longest_clean_run("()") == 2
+# a break splits two good pieces: the total of matched pairs is 4 but the best run is 2
+assert longest_clean_run("()(()") == 2
+# pieces that touch must be added together
+assert longest_clean_run("()(())") == 6
+assert longest_clean_run("(()())") == 6
+# a stray close in the middle cuts the run
+assert longest_clean_run("()())()()()") == 6
+# an unmatched open at the front
+assert longest_clean_run("(()") == 2
+assert longest_clean_run("((()()") == 4
+
+
+def slow(ticks):
+    best = 0
+    for i in range(len(ticks)):
+        depth = 0
+        for j in range(i, len(ticks)):
+            depth += 1 if ticks[j] == "(" else -1
+            if depth < 0:
+                break
+            if depth == 0:
+                best = max(best, j - i + 1)
+    return best
+
+
+rng = random.Random(6)
+for _ in range(500):
+    ticks = "".join(rng.choice("()") for _ in range(rng.randint(0, 16)))
+    assert longest_clean_run(ticks) == slow(ticks), ticks
+# trying every start is quadratic: 200,000 ticks is 20 billion steps
+assert longest_clean_run("()" * 100_000) == 200_000
+assert longest_clean_run("(" * 100_000 + ")" * 100_000) == 200_000
+assert longest_clean_run("()" * 50_000 + ")" + "()" * 40_000) == 100_000
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Think about tracking, for each opening bracket, the index where its matching closing bracket occurs, using a stack of indices.
+When you match a `)` with a `(`, the clean run that ends here starts right after the last thing that is not part of a
+clean run. What is that last thing, and how can you keep track of it?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-After recording all matches with a single left-to-right stack pass, chain together consecutive matched pairs starting from each position to measure contiguous valid runs.
+Use a stack of indices. Unmatched `(` and unmatched `)` both act as barriers. After you pop to match a `)`, the new
+top of the stack is the nearest barrier to the left of the run.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-A single O(n) pass with a stack and an array of match endpoints gets you the answer in O(n) time and O(n) space.
+Start the stack with `-1` as a barrier. For each index `i`: if it is `(`, push `i`. If it is `)`, pop. If the stack is
+now empty, push `i` as a new barrier. Otherwise the run length is `i - stack[-1]`, and you keep the maximum.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: a stack of barriers</summary>
 
-Match parentheses with a stack of indices, then measure runs. Scan left to right, pushing the index of each '('. On a ')', if the stack is non-empty, pop the matching '(' index and record that it closes at the current position (end_ptr[open] = i). This gives, for every opening bracket that's part of a valid pair, where its pair ends. Then sweep the string: whenever a position has a recorded end, chain forward through consecutive matched segments to accumulate the length of a contiguous valid run, keeping the maximum.
+The stack always holds the indices of unmatched `(` characters on top of one bottom barrier, which is either `-1` or
+the last unmatched `)`. When a `)` matches, everything from just after the new stack top up to `i` is balanced,
+because the only unmatched characters are at or before the top. So `i - stack[-1]` is the length of the clean run
+ending at `i`. If the pop empties the stack, the `)` had no partner and becomes the new bottom barrier.
 
 ```python
-end_ptr = array of -1
-stack = []
-for i, c in s:
-    if c == '(': stack.push(i)
-    else if stack not empty:
-        open = stack.pop(); end_ptr[open] = i
-best = 0; i = 0
-while i < n:
-    length = 0
-    while end_ptr[i] != -1:
-        length += end_ptr[i] - i + 1
-        i = end_ptr[i] + 1
-    best = max(best, length)
-    i++
-return best
+def longest_clean_run(ticks: str) -> int:
+    best = 0
+    stack = [-1]
+    for i, ch in enumerate(ticks):
+        if ch == "(":
+            stack.append(i)
+        else:
+            stack.pop()
+            if not stack:
+                stack.append(i)
+            else:
+                best = max(best, i - stack[-1])
+    return best
 ```
 
-**Complexity** — time O(n); space O(n)
-
-Full Python solution: `LeetCodeCheat/longest-valid-parentheses.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n) time, as each index is pushed and popped at most once. O(n) memory in the worst case.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — Longest Valid Parentheses](https://leetcode.com/problems/longest-valid-parentheses/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/032-longest-valid-parentheses.yaml`.
+- **Common slip**: counting the number of matched pairs and doubling it. It gives 4 for `()(()`, where the best
+  contiguous run is 2. The `()(()` test catches it.
+- **Another slip**: leaving out the `-1` barrier, so the first run has nothing to measure from and `()` comes out as 1
+  or crashes.
+- **Follow-up**: this can be done with two counters and no stack, by scanning left to right and then right to left.
+  Why does the second pass matter?
+- Similar problem: [LeetCode 32](https://leetcode.com/problems/longest-valid-parentheses/).

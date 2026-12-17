@@ -1,64 +1,40 @@
-"""
-Minimum Platforms
-https://practice.geeksforgeeks.org/problems/minimum-platforms/0/?ref=self
-"""
+"""Fewest bays so no bus waits: sort arrivals and departures apart and sweep, O(n log n) time."""
+import random
 
 
-def minimum_platform(arrival_time, departure_time, size):
-    """
-    Given arrival and departure times of all trains that reach a railway
-    station, find the minimum number of platforms required for the railway
-    station so that no train waits.
-    """
-    print(arrival_time, departure_time, size)
-    platform_count = 1
-    if size < 1:
-        return 0
-    i = 1
+def min_bays(arrivals: list[int], departures: list[int]) -> int:
+    arrive = sorted(arrivals)
+    leave = sorted(departures)
+    in_use = peak = 0
     j = 0
-    while i < size and j < size:
-        if arrival_time[i] >= departure_time[j]:
-            i += 1
+    for time in arrive:
+        # Free every bay whose bus has left by this arrival; leaving at the same minute counts as left.
+        while leave[j] <= time:
+            in_use -= 1
             j += 1
-        else:
-            i += 1
-            platform_count += 1
-    return platform_count
+        in_use += 1
+        peak = max(peak, in_use)
+    return peak
 
 
-def main():
-    """
-    driver function
-    """
-    test_cases = int(input())
-    while test_cases > 0:
-        size = int(input())
-        arrival_time = list(map(int, input().strip().split(" ")))
-        departure_time = list(map(int, input().strip().split(" ")))
-        departure_time_sorted = sorted(departure_time)
-        platform_count = minimum_platform(arrival_time, departure_time_sorted,
-                                          size)
-        print(platform_count)
-        test_cases -= 1
+def brute_force(arrivals: list[int], departures: list[int]) -> int:
+    # A bus holds its bay during [arrival, departure). The peak occurs at some arrival time.
+    return max(
+        sum(a <= t < d for a, d in zip(arrivals, departures))
+        for t in arrivals
+    )
 
 
-def main_h():
-    """
-    driver function
-    """
-    size = int(input())
-    arrival_time = []
-    departure_time = []
-    j = size
-    while j > 0:
-        i = list(map(int, input().strip().split(" ")))
-        arrival_time.append(i[0])
-        departure_time.append(i[1])
-        j -= 1
-
-    departure_time_sorted = sorted(departure_time)
-    platform_count = minimum_platform(arrival_time, departure_time_sorted, size)
-    print(platform_count)
-
-
-main_h()
+if __name__ == "__main__":
+    assert min_bays([5, 10, 12, 30, 31], [20, 14, 35, 33, 40]) == 3
+    assert min_bays([10, 20], [20, 30]) == 1
+    assert min_bays([7], [9]) == 1
+    assert min_bays([1, 1, 1], [2, 3, 4]) == 3
+    assert min_bays([1, 5, 9], [2, 6, 10]) == 1
+    rng = random.Random(2)
+    for _ in range(500):
+        n = rng.randint(1, 10)
+        arr = [rng.randint(0, 20) for _ in range(n)]
+        dep = [a + rng.randint(1, 8) for a in arr]
+        assert min_bays(arr, dep) == brute_force(arr, dep), (arr, dep)
+    print("ok")

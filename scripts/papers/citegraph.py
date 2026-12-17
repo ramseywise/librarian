@@ -1670,7 +1670,7 @@ def origins_md(db, home, folder, n=25):
         )
     if len(picks) > n:
         out.append(
-            f"\n{len(picks) - n} more in [the citation report](../../scripts/papers/reports/citegraph-{home}.md)."
+            f"\n{len(picks) - n} more in the citation report (`scripts/papers/citegraph.py report --home {home}`)."
         )
     return "\n".join(out)
 

@@ -1,68 +1,63 @@
 ---
-imported_hash: 48c6f810ac4dddfb
-title: Course Schedule — First-Principles Thinking Guide
-summary: 'DFS(node): If GRAY → cycle! return True If BLACK → already done, return False Mark GRAY For each neighbor: if DFS(neighbor) → cycle Mark BLACK return False'
+title: 'Course schedule: how to think about it'
+summary: 'Dependency ordering as a directed graph, and why a job that never becomes ready is the signal of a cycle.'
 order: 154
 kind: reading
 section: Coding / Dsa / Graph / Course schedule
-source: learn-ai-engineering/programming/drills/coding/dsa/graph/course_schedule/THINKING.md
+source: original
 ---
 
-# Course Schedule — First-Principles Thinking Guide
+# Course schedule: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Can we topologically order courses given prerequisites? Equivalently: does the prerequisite graph contain a cycle?
+Try every ordering of the jobs and test each against the rules. That is `n!` orderings, hopeless beyond a dozen jobs.
+You can also see why it might fail: if A waits for B, B for C and C for A, no ordering works, but listing all of them is
+a very slow way to find that out.
 
-**Key insight**: This is a **cycle detection** problem on a **directed graph**.
+## The idea
 
-## 2. Building Intuition
+Draw each rule as an arrow from `before` to `after`. A valid run order is a way of lining the jobs up so every arrow
+points forwards. This is dependency ordering, a topological order. It exists exactly when the graph has no directed
+cycle: a cycle means each job in it must finish before the next, so the first of them would have to finish before
+itself.
 
-**Why directed graph?** "Must take B before A" is a directed edge B → A. If there's a cycle (A requires B, B requires C, C requires A), it's impossible.
+To build the order, count for each job how many unfinished jobs it still waits on. A job with count 0 is safe to run.
+Run it, then reduce the count of every job it unlocks, and queue those that reach 0. If you manage to run every job, the
+order is valid. If you stop early, the jobs left over all have a positive count, meaning each waits on another leftover
+job, which can only happen on a cycle or behind one. So "the number of jobs run is less than `job_count`" is precisely
+cycle detection, with no separate search for the cycle.
 
-**Two approaches**:
+## Walk through
 
-1. **DFS with 3-coloring** — detect back edges
-2. **Kahn's algorithm (BFS)** — topological sort via in-degree counting
+`can_order(4, [(0, 1), (1, 2), (0, 3)])`: waiting counts start as `[0, 1, 1, 1]`.
 
-## 3. DFS 3-Coloring
+| Step | Run | Counts after | Ready queue |
+|---|---|---|---|
+| start | | 0, 1, 1, 1 | 0 |
+| 1 | 0 | 0, 0, 1, 0 | 1, 3 |
+| 2 | 1 | 0, 0, 0, 0 | 3, 2 |
+| 3 | 3 | unchanged | 2 |
+| 4 | 2 | unchanged | empty |
 
-**Colors**:
+Four jobs run, so the answer is `True`. For the loop `(0,1), (1,2), (2,0)` every count starts at 1, the queue starts
+empty and zero jobs run, so the answer is `False`.
 
-- **WHITE (0)**: Unvisited
-- **GRAY (1)**: Currently in the DFS path (being explored)
-- **BLACK (2)**: Fully explored (all descendants processed)
+## Cost
 
-**Cycle detection**: If DFS hits a GRAY node, we've found a back edge → cycle!
+Time is `O(J + R)` where `J` is the number of jobs and `R` the number of rules: each job is queued once, each rule
+touched once. Space is O(J + R) for the adjacency lists and counts.
 
-## 4. Building the Solution Step-by-Step
+## Slips
 
-```text
-Build adjacency list from prerequisites
-color = [WHITE] * numCourses
+- Reversing the arrow, so counts are attached to the wrong job. The check still runs but orders the opposite way, which
+  hides the bug until a test checks the order.
+- Counting a repeated rule once in the lists but twice in the counts, or the reverse, leaving a job stuck at 1.
+- Forgetting jobs that appear in no rule. They start with count 0 and must still be counted as run.
+- Looking only for a cycle reachable from job 0 and missing one in a separate part of the graph.
 
-DFS(node):
-    If GRAY → cycle! return True
-    If BLACK → already done, return False
-    Mark GRAY
-    For each neighbor: if DFS(neighbor) → cycle
-    Mark BLACK
-    return False
+## Go further
 
-For each course: if DFS(course) → return False
-return True
-```
-
-**Dry-run**: `prerequisites = [[1,0], [0,1]]`
-
-```text
-Graph: 0→1, 1→0
-DFS(0): color[0]=GRAY, visit 1
-  DFS(1): color[1]=GRAY, visit 0
-    DFS(0): color[0]==GRAY → CYCLE! → False ✓
-```
-
-## 5. Complexity Analysis
-
-**Time**: O(V + E) — visit each node and edge once.
-**Space**: O(V + E) — adjacency list + color array + recursion stack.
+- Return one valid order, or an empty list when none exists.
+- Among all valid orders, produce the one that is smallest in lexicographic order.
+- Find the minimum number of rounds if any number of ready jobs can run in parallel.

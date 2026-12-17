@@ -923,9 +923,11 @@
     "id": "programming-107",
     "category": "course",
     "query": "What's the difference between Python's array module and a list, and how do the GIL, concurrency versus parallelism and method resolution order come up in senior interviews?",
-    "expected_answer": "A senior-level Python interview reference, concepts 1-10: array module, garbage collection and circular references, mutable returns, MRO, walrus operator, attrgetter, CPython, the GIL, concurrency versus parallelism, multithreading.",
+    "expected_answer": "The advanced Python handbook: an array stores raw values of one type while a list stores references; the GIL lets one thread run bytecode at a time, so threads help waiting work and processes help CPU work; the MRO fixes the order in which base classes are searched.",
     "source_pages": [
-      "data/courses/programming/drills/python/advanced/handbook/concepts-1-10.md"
+      "data/courses/programming/drills/python/advanced/handbook/runtime-and-memory.md",
+      "data/courses/programming/drills/python/advanced/handbook/concurrency.md",
+      "data/courses/programming/drills/python/advanced/handbook/classes-and-data-model.md"
     ],
     "difficulty": "medium"
   },

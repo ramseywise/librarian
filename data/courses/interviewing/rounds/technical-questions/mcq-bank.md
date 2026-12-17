@@ -1054,7 +1054,7 @@ D21-B · D22-D
 Anthropic's distinction between workflows and agents:
 
 A. Workflows use one model call; agents use many
-B. Workflows orchestrate through predefined code paths; agents let the LLM dynamically direct its own process and tool use
+B. In a workflow your code fixes the order of steps; in an agent the model picks the next step and the tool
 C. Workflows are stateless; agents are stateful
 D. Workflows run locally; agents run as services
 

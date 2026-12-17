@@ -17,7 +17,8 @@ live in `librarian.retrieval` (see its docstring), shared with the chat agent an
 
 Remote mode: with LIBRARIAN_API_KEY set (and LIBRARIAN_API_URL, default http://localhost:8000)
 the wiki tools are answered by that API (`librarian.mcp.remote`) and no local index is opened.
-Without it, the owner's local mode reads the index directly.
+Without it, the owner's local mode reads the index directly. `librarian.api.hosted_mcp` serves the
+wiki tools over HTTP from the API, for clients that install nothing.
 
 Usage:
     uv run librarian mcp [--rebuild]
@@ -26,14 +27,14 @@ Usage:
 
 from __future__ import annotations
 
-import inspect
-from typing import Annotated, Any
+from collections.abc import Mapping
+from typing import Any
 
 from dotenv import load_dotenv
 from fastmcp import FastMCP
-from pydantic import Field
 
 from librarian import retrieval
+from librarian.agent.mcp_adapter import register
 from librarian.agent.tools import MCP, Tool, ToolContext, tools_for
 from librarian.config import get_settings
 from librarian.log_config import configure_logging, get_logger
@@ -46,42 +47,31 @@ log = get_logger(__name__)
 
 mcp = FastMCP("librarian")
 
+# How long a call waits for the first index of a fresh clone before it answers without one.
+FIRST_BUILD_WAIT_S = 45.0
+
 
 def _register(tool: Tool) -> None:
-    """Expose a registry tool through FastMCP.
+    """Expose a registry tool: run here, or by the API in remote mode."""
 
-    FastMCP builds the schema from a function signature, so each tool gets a thin adapter
-    whose signature is rebuilt from the tool's parameter model: one definition, same schema.
-    """
-
-    def adapter(**kwargs: Any) -> str:  # noqa: ANN401
+    def run(args: Mapping[str, Any]) -> str:
         settings = get_settings()
         if settings.remote_api_key and tool.remote_proxy:
-            return remote.call(settings, tool.name, kwargs)
-        return tool.run(kwargs, ToolContext(surface=MCP))
+            return remote.call(settings, tool.name, args)
+        try:
+            return tool.run(args, ToolContext(surface=MCP))
+        except retrieval.IndexNotReadyError as exc:
+            handle = retrieval.get_handle()
+            if handle is not None and handle.wait_ready(FIRST_BUILD_WAIT_S):
+                return tool.run(args, ToolContext(surface=MCP))
+            if handle is not None and handle.state == "building":
+                return (
+                    "The search index is being built for the first time, which takes a few minutes. "
+                    "Try again shortly; read_page already works."
+                )
+            return f"Search is unavailable: {exc}. Run `uv run librarian index build`."
 
-    fields = {
-        name: Annotated[f.annotation, Field(description=f.description)]
-        for name, f in tool.params.model_fields.items()
-    }
-    required = {name for name, f in tool.params.model_fields.items() if f.is_required()}
-    defaults = {name: f.default for name, f in tool.params.model_fields.items()}
-    adapter.__signature__ = inspect.Signature(  # type: ignore[attr-defined]
-        [
-            inspect.Parameter(
-                name,
-                inspect.Parameter.POSITIONAL_OR_KEYWORD,
-                default=inspect.Parameter.empty if name in required else defaults[name],
-                annotation=ann,
-            )
-            for name, ann in fields.items()
-        ],
-        return_annotation=str,
-    )
-    adapter.__annotations__ = fields | {"return": str}
-    adapter.__name__ = tool.name
-    adapter.__doc__ = tool.description
-    mcp.tool(name=tool.name, description=tool.description)(adapter)
+    register(mcp, tool, run)
 
 
 for _tool in tools_for(MCP):
@@ -106,12 +96,13 @@ def main(argv: list[str] | None = None) -> int:
         mcp.run()
         return 0
 
-    # The same read-only handle the API serves from. With no built index (or autobuild on, the
-    # dev default) it builds one first; the stdio server has nothing to answer before it exists.
+    # The same read-only handle the API serves from. A build or refresh (autobuild, the dev
+    # default) runs behind the server: it can outlast a client's connect timeout (30 s in Claude
+    # Code), and a killed process would start it again from nothing on every connect.
     handle = retrieval.IndexHandle(autobuild=settings.index_autobuild)
-    handle.start(wait=True)
+    handle.start()
     retrieval.set_handle(handle)
-    if handle.state != "ready":
+    if handle.state not in ("ready", "building"):
         log.error("mcp_index_unavailable", **handle.status(), hint="run: librarian index build")
 
     log.info(

@@ -1,0 +1,22 @@
+[
+  {"id": "r01", "title": "Sunny flat with balcony", "description": "Two rooms on the third floor, balcony facing south.", "rent": 1150, "period": "month", "bedrooms": 1, "pets": true},
+  {"id": "r02", "title": "Studio near the station", "description": "Compact studio, shared laundry, no balcony.", "rent": 780, "period": "month", "bedrooms": 0, "pets": false},
+  {"id": "r03", "title": "Garden flat", "description": "Ground floor, private garden and a small shed.", "rent": 1320, "period": "month", "bedrooms": 2, "pets": true},
+  {"id": "r04", "title": "Short let by the canal", "description": "Furnished, balcony over the water, bills included.", "rent": 450, "period": "week", "bedrooms": 1, "pets": false},
+  {"id": "r05", "title": "Family house with garden", "description": "Quiet street, large garden, garage for one car.", "rent": 2100, "period": "month", "bedrooms": 4, "pets": true},
+  {"id": "r06", "title": "Loft in the old mill", "description": "High ceilings, open kitchen, lift to the door.", "rent": 1680, "period": "month", "bedrooms": 1, "pets": false},
+  {"id": "r07", "title": "Top-floor flat", "description": "Balcony, city view, four flights of stairs.", "rent": 990, "period": "month", "bedrooms": 1, "pets": false},
+  {"id": "r08", "title": "Two-bed flat with balcony", "description": "Balcony off the living room, bike store.", "rent": 1240, "period": "month", "bedrooms": 2, "pets": true},
+  {"id": "r09", "title": "Quiet courtyard studio", "description": "Faces the courtyard, quiet at night.", "rent": 840, "period": "month", "bedrooms": 0, "pets": true},
+  {"id": "r10", "title": "Furnished room by the park", "description": "Room in a shared flat, park across the road.", "rent": 210, "period": "week", "bedrooms": 1, "pets": false},
+  {"id": "r11", "title": "Terraced house", "description": "Small garden, new boiler, close to schools.", "rent": 1750, "period": "month", "bedrooms": 3, "pets": true},
+  {"id": "r12", "title": "New-build flat with balcony", "description": "Third floor, lift, balcony, parking space.", "rent": 1490, "period": "month", "bedrooms": 2, "pets": false},
+  {"id": "r13", "title": "Basement flat", "description": "Own entrance, low rent, some damp reported.", "rent": 690, "period": "month", "bedrooms": 1, "pets": true},
+  {"id": "r14", "title": "Penthouse", "description": "Wraparound balcony, two bathrooms, concierge.", "rent": 3200, "period": "month", "bedrooms": 3, "pets": false},
+  {"id": "r15", "title": "Cottage on the edge of town", "description": "Wood stove, vegetable garden, bus every hour.", "rent": 1080, "period": "month", "bedrooms": 2, "pets": true},
+  {"id": "r16", "title": "Weekly let for contractors", "description": "Three single rooms, parking for vans.", "rent": 390, "period": "week", "bedrooms": 3, "pets": false},
+  {"id": "r17", "title": "Bright one-bed flat", "description": "Large windows, balcony, near the tram.", "rent": 1090, "period": "month", "bedrooms": 1, "pets": true},
+  {"id": "r18", "title": "Student house", "description": "Five rooms, two kitchens, garden, close to campus.", "rent": 2600, "period": "month", "bedrooms": 5, "pets": false},
+  {"id": "r19", "title": "Accessible ground-floor flat", "description": "Step-free entrance, wide doors, parking space.", "rent": 1010, "period": "month", "bedrooms": 1, "pets": true},
+  {"id": "r20", "title": "Flat above a bakery", "description": "Warm in winter, early starts, balcony at the back.", "rent": 870, "period": "month", "bedrooms": 1, "pets": true}
+]

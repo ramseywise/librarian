@@ -1,41 +1,57 @@
 ---
-imported_hash: e2379e11f1734822
-title: BFS Graph Traversal — First-Principles Thinking Guide
-summary: BFS uses a FIFO queue. Enqueue the source, then repeatedly dequeue a node, process it, and enqueue its unvisited neighbors.
+title: 'Bfs: how to think about it'
+summary: 'Why a queue explores stops in order of distance, so the first time the goal is seen is the shortest route.'
 order: 152
 kind: reading
 section: Coding / Dsa / Graph / Bfs
-source: learn-ai-engineering/programming/drills/coding/dsa/graph/bfs/THINKING.md
+source: original
 ---
 
-# BFS Graph Traversal — First-Principles Thinking Guide
+# Bfs: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Visit all reachable nodes from a source, level by level.
+Explore every route from the start, following links until you reach the goal or loop back, and keep the shortest. The
+number of simple routes can grow exponentially with the number of stops, and you must track the stops on the current
+route to avoid cycles. Most of that work rediscovers the same stop by longer ways.
 
-## 2. Key Insight (Queue)
+## The idea
 
-BFS uses a FIFO queue. Enqueue the source, then repeatedly dequeue a node, process it, and enqueue its unvisited neighbors. This guarantees shortest-path ordering in unweighted graphs.
+Process stops in rings. The start is ring 0, its neighbours are ring 1, theirs not already seen are ring 2, and so on. A
+FIFO queue does this naturally: everything at distance `d` is queued before anything at distance `d + 1`, because
+distance-`d + 1` stops are only added while distance-`d` stops are being processed. So the queue is always ordered by
+hop count, and the first time a stop is discovered it is by a shortest route. That is why a stop is marked seen on
+discovery, not later, and never needs a second visit.
 
-## 3. Building the Solution
+Returning when the goal is discovered, rather than when it is dequeued, saves a few steps and is still correct for the
+same reason.
 
-```text
-queue = [source]
-visited = {source}
-level = {source: 0}
+## Walk through
 
-While queue not empty:
-    node = dequeue
-    For each neighbor of node:
-        If neighbor not visited:
-            visited.add(neighbor)
-            level[neighbor] = level[node] + 1
-            enqueue neighbor
-```
+On the network from the readme, start `A`, goal `F`:
 
-## 4. Properties
+| Dequeued (hops) | Discovered | Queue after |
+|---|---|---|
+| A (0) | B, C at 1 | B, C |
+| B (1) | D at 2 | C, D |
+| C (1) | E at 2 (D already seen) | D, E |
+| D (2) | F at 3, the goal | return 3 |
 
-- **Shortest path** in unweighted graphs
-- **Level-order** traversal of trees
-- **Time**: O(V + E), **Space**: O(V)
+## Cost
+
+Time is `O(V + E)` where `V` is the number of stops and `E` the number of links, since each stop is queued once and each
+link examined once. Space is O(V) for the seen set and queue.
+
+## Slips
+
+- Marking stops seen only when dequeued. The same stop can then be queued many times, and on dense graphs the queue
+  blows up.
+- Using a list with `pop(0)` as the queue, which makes every dequeue O(n). Use `collections.deque`.
+- Forgetting `start == goal`, which would return 1 or -1 instead of 0.
+- Using this on weighted links. Rings count hops, not distance, so weighted edges need a different algorithm.
+
+## Go further
+
+- Return the route itself, not just its length. What do you store per stop?
+- How would you search from both the start and the goal at once, and why can that be faster?
+- If some links cost 0 and others cost 1, what small change to the queue keeps the answer correct?

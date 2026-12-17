@@ -2,7 +2,7 @@
 imported_hash: 1ffef0e9edb7a09b
 title: 6b — Editing and customizing images
 summary: 'The invoice assistant''s illustrator has a picture that is nearly right: one region is wrong, or the product has to look the same in every image.'
-order: 9
+order: 10
 kind: reading
 section: Notes
 origin: synthesis

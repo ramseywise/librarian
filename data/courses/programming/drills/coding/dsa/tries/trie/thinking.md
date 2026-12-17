@@ -1,55 +1,61 @@
 ---
-imported_hash: 7afb60a7bd4f7bc7
-title: Trie (Prefix Tree) — First-Principles Thinking Guide
-summary: Each node represents a character. A path from root to a marked node spells a word.
+title: Trie
+summary: 'A trie spends memory to make every word and prefix question cost only the length of the question, not the size of the dictionary.'
 order: 229
 kind: reading
 section: Coding / Dsa / Tries / Trie
-source: learn-ai-engineering/programming/drills/coding/dsa/tries/trie/THINKING.md
+source: original
 ---
 
-# Trie (Prefix Tree) — First-Principles Thinking Guide
+# Trie: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Design a data structure that supports efficient insert and search for strings.
+Keep the words in a set. `search` is O(L) to hash the word, which is fine. But `starts_with` and `count_prefix` have to
+test every stored word, O(n * L) for n words. A sorted list plus binary search improves the prefix test to O(L log n)
+but still makes counting awkward, and inserts shift items.
 
-## 2. Key Insight (Character-by-Character Tree)
+## The idea
 
-Each node represents a character. A path from root to a marked node spells a word. This enables O(L) operations where L = word length, regardless of how many words are stored.
+Give each node a dictionary from a letter to the next node. Inserting a word follows or creates one node per letter, so
+two words with the same first k letters share their first k nodes. A prefix question is the same walk: if you can
+follow every letter, a stored word runs through that point (for `starts_with`); if you cannot, none does.
 
-## 3. Operations
+Two extra fields turn that into the full interface. `is_word` marks a node where a word ends, which separates `ca`
+(only a path) from `car` (a word). `passing` counts how many words went through a node, so `count_prefix` is the count
+stored at the node where the prefix ends. Because `insert` first checks `search` and returns on a repeat, a word is
+never counted twice. The invariant: `passing` on a node equals the number of distinct stored words that have the
+node's path as a prefix.
 
-### Insert
+## Walk through
 
-```text
-insert(word):
-    node = root
-    For each char in word:
-        If char not in node.children:
-            node.children[char] = TrieNode()
-        node = node.children[char]
-    node.is_end = True
-```
+Inserting `cat`, `car`, `card`, `dog` builds these counts:
 
-### Search
+| path | passing | is_word |
+|---|---|---|
+| c | 3 | no |
+| ca | 3 | no |
+| cat | 1 | yes |
+| car | 2 | yes |
+| card | 1 | yes |
+| d, do, dog | 1 each | only dog |
 
-```text
-search(word):
-    node = root
-    For each char in word:
-        If char not in node.children: return False
-        node = node.children[char]
-    Return node.is_end
-```
+So `count_prefix("ca")` reads 3, and `search("ca")` ends on a node whose `is_word` is false, giving `False`.
 
-## 4. Advantages Over Hash Sets
+## Cost
 
-- Prefix queries (startsWith)
-- Alphabetical ordering
-- Memory sharing for common prefixes
+L is the length of the word or prefix. Each operation takes O(L) time. Space is O(total letters stored) in the worst
+case, with one node and one dictionary entry per distinct prefix. Shared prefixes reduce this.
 
-## 5. Complexity
+## Slips
 
-**Time**: O(L) per operation.
-**Space**: O(total characters across all words).
+- Returning `True` from `search` as soon as the walk succeeds, without checking `is_word`. That turns `search("ca")`
+  into `True`.
+- Incrementing the counts again on a repeated insert, so `count_prefix` reports words that are not distinct.
+- Forgetting that `starts_with("")` is `True`, because the walk ends at the root having read nothing.
+- Using a fixed list of 26 children and indexing with a non-lowercase character.
+
+## Go further
+
+- How would you list every word under a prefix, in alphabetical order?
+- How would you support `remove`, and when can you free a node?

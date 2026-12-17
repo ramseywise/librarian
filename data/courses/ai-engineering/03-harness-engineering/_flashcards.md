@@ -210,6 +210,12 @@ cards:
 - front: How do you design a tool that takes minutes?
   back: Name the initiation (`initiate_phone_call`), return a task ID at once, give it `get_status` and `cancel`, and deliver completion as a later event.
   lesson: ai-engineering/03-harness-engineering/notes/03b-mcp-write-safety-and-async-tools
+- front: An agent quotes and books orders. What may the model decide?
+  back: It reads the request into products and quantities, and explains the result. The customer confirms the products and quantities, because code can't see a wrong product at the right price. Code looks up the price, checks the discount and takes the customer from the session. A person approves large orders, through a route the model can't call.
+  lesson: ai-engineering/03-harness-engineering/notes/03b-mcp-write-safety-and-async-tools
+- front: How do you stop a customer talking the agent into a discount?
+  back: Give the model nowhere to put a price. The tool checks any requested discount against the agreement, and commit takes only the token of a prepared quote. Prompt rules are requests, not limits.
+  lesson: ai-engineering/03-harness-engineering/notes/03b-mcp-write-safety-and-async-tools
 - front: Rank the isolation options.
   back: OS-level (Seatbelt, seccomp, Landlock), then container, then microVM such as Firecracker, each with quotas on CPU, memory, disk, network and wall-clock time. A `venv` isn't on the ladder.
   lesson: ai-engineering/03-harness-engineering/notes/04-execution-boundaries

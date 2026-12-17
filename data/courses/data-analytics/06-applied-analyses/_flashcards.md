@@ -1293,6 +1293,15 @@ cards:
 - front: Why might a 95% buffer give 79%?
   back: The reorder point used a year-round mean through a season where demand runs 60% higher
   lesson: data-analytics/06-applied-analyses/notes/10-operations-and-supply-chain
+- front: Why not score slow movers on MAE or MAPE?
+  back: MAE is lowest at the median, which is zero when most weeks have no sale. MAPE divides by zero. Use a scaled squared error and report bias
+  lesson: data-analytics/06-applied-analyses/notes/10-operations-and-supply-chain
+- front: How do Croston, SBA and TSB differ?
+  back: Croston divides average size by average gap, updating only on a sale. SBA scales that down by 1 − α/2 for its bias. TSB updates the chance of a sale every week, so it sees a product die
+  lesson: data-analytics/06-applied-analyses/notes/10-operations-and-supply-chain
+- front: When does the normal safety-stock formula fail on a slow mover?
+  back: At very high targets, where the long right tail matters. Resample past weeks of demand and read the quantile of the sums instead
+  lesson: data-analytics/06-applied-analyses/notes/10-operations-and-supply-chain
 - front: What does Little's law assume?
   back: Stationarity and finite means. Nothing about distributions, servers or discipline
   lesson: data-analytics/06-applied-analyses/notes/10b-packers-queues-and-a-shift-plan

@@ -1,84 +1,64 @@
 ---
-imported_hash: 614d80f3a133e8d1
-title: Min Stack — First-Principles Thinking Guide
-summary: 'pop(): stack.pop() min_stack.pop()'
+title: 'Min stack: how to think about it'
+summary: 'Each stack entry remembers the minimum of everything beneath and including it, so popping restores the previous minimum for free.'
 order: 209
 kind: reading
 section: Coding / Dsa / Stacks / Min stack
-source: learn-ai-engineering/programming/drills/coding/dsa/stacks/min_stack/THINKING.md
+source: original
 ---
 
-# Min Stack — First-Principles Thinking Guide
+# Min stack: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Build a stack with all normal operations, but also support `getMin()` in O(1) time.
+Keep a normal list and compute `min(stack)` when asked. Push and pop are O(1) but `minimum` is O(n), so a loop that
+asks for the minimum after every push is quadratic. The next idea is a single variable `smallest` updated on push. It is
+fast, but on `pop` of the minimum you do not know what the previous minimum was, and rescanning is O(n) again.
 
-**Inputs**: Sequence of push/pop/top/getMin operations.
-**Output**: Correct return values for top() and getMin() at every point.
-**Constraints**: All operations must be O(1).
+## The idea
 
-**Why is this interesting?** A normal stack gives O(1) push/pop/top, but finding the minimum normally requires scanning all elements — O(n). We need to do better.
+The minimum of a stack depends only on what is in it, and the stack below any position never changes while that item is
+there. So the minimum of "everything from the bottom up to this item" is fixed at the moment the item is pushed. Store
+it
+with the item as a pair `(value, min_so_far)`. On push, `min_so_far` is the smaller of the new value and the previous
+top's `min_so_far` (or the value itself if the stack is empty).
 
-## 2. Building Intuition
+Now `minimum()` reads the top pair's second field, and `pop` removes the pair, which makes the pair below it the top,
+with
+its own correct minimum already stored. Nothing is recomputed. The invariant is that every entry's second field is the
+minimum of the entries from the bottom up to and including it.
 
-**The core tension**: The minimum can change when we push (new value might be smaller) or pop (we might remove the current minimum). How do we track the minimum without scanning?
+## Walk through
 
-**Simpler version**: What if we only pushed and never popped? We'd just keep a running `min_so_far` variable. But popping breaks this — when we pop the minimum, what's the *previous* minimum?
+Pairs are `(value, min so far)`, bottom to top:
 
-**Key insight**: We need to remember not just the *current* minimum, but the **entire history of minimums**. What data structure stores a history that we add to and remove from in LIFO order? A stack!
+| call | stack | minimum() |
+|---|---|---|
+| push 5 | (5, 5) | 5 |
+| push 3 | (5, 5), (3, 3) | 3 |
+| push 7 | (5, 5), (3, 3), (7, 3) | 3 |
+| push 3 | (5, 5), (3, 3), (7, 3), (3, 3) | 3 |
+| pop (returns 3) | (5, 5), (3, 3), (7, 3) | 3 |
+| pop (returns 7) | (5, 5), (3, 3) | 3 |
+| pop (returns 3) | (5, 5) | 5 |
 
-## 3. Brute Force First
+The duplicate 3 is the reason a single `smallest` variable can fail: popping one 3 must not forget that another is
+still on the stack. The pairs handle this because each carries its own history.
 
-**Naive approach**: Store a single `min_value`. On push, update it. On pop, if we popped the minimum, scan the remaining stack to find the new minimum.
+## Cost
 
-**Complexity**: push O(1), pop O(n), getMin O(1).
+Every operation is O(1) time. Space is O(n) for n items, with one extra integer per item.
 
-**Why insufficient?** Pop is O(n). The problem requires all operations to be O(1).
+## Slips
 
-## 4. Identifying the Optimization
+- Keeping one `smallest` variable and resetting it when the minimum is popped, which cannot know the new minimum.
+- Using a second stack and pushing to it only when the value is strictly smaller than the current minimum. With
+  duplicates, popping the first 3 then removes the minimum too early. Push on `<=` instead.
+- Reading `stack[-1]` without checking for an empty stack and raising a confusing error.
+- Storing the minimum only for the first push and not updating it for later ones.
 
-**Repeated work**: When we pop the minimum, we re-scan to find the next minimum. But we *already knew* the next minimum at the time we pushed the current one!
+## Go further
 
-**Solution — auxiliary min stack**:
-
-- Maintain a second stack (`min_stack`) in parallel
-- On each push, also push `min(val, current_min)` onto min_stack
-- On each pop, also pop from min_stack
-- getMin() is just `min_stack[-1]`
-
-**Why this works**: Each level of the min_stack records "what was the minimum when this many elements existed." When we pop, we revert to the previous minimum automatically.
-
-## 5. Building the Solution Step-by-Step
-
-```text
-push(val):
-    stack.push(val)
-    min_stack.push(min(val, min_stack.top()))
-
-pop():
-    stack.pop()
-    min_stack.pop()
-
-top():     return stack.top()
-getMin():  return min_stack.top()
-```
-
-**Dry-run**: push(-2), push(0), push(-3), getMin, pop, top, getMin
-
-```text
-push(-2): stack=[-2], min_stack=[-2]
-push(0):  stack=[-2,0], min_stack=[-2,-2]
-push(-3): stack=[-2,0,-3], min_stack=[-2,-2,-3]
-getMin:   min_stack top = -3 ✓
-pop:      stack=[-2,0], min_stack=[-2,-2]
-top:      stack top = 0 ✓
-getMin:   min_stack top = -2 ✓  ← minimum correctly reverted!
-```
-
-## 6. Complexity Analysis
-
-**Time**: O(1) for all operations.
-**Space**: O(n) — the min_stack doubles the space usage.
-
-**Space optimization**: Instead of storing a min for every push, only push onto min_stack when the new value is ≤ current min. But this complicates the logic and the asymptotic space is still O(n).
+- Can you cut the space by pushing to a second stack only when a new minimum appears, and what must you do about
+  duplicates?
+- How would you add `maximum()` too, and then a `median()`? Which one is no longer O(1)?

@@ -55,3 +55,21 @@ def test_compute_embeddings_is_serialised(monkeypatch: pytest.MonkeyPatch) -> No
     for t in threads:
         t.join()
     assert peak == 1
+
+
+def test_the_search_model_warms_before_the_catalog(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every search waits for the model, so nothing may be queued ahead of it at startup."""
+    from fastapi.testclient import TestClient
+
+    from librarian.retrieval import embeddings
+
+    order: list[str] = []
+    monkeypatch.setenv("LIBRARIAN_SKIP_WARMUP", "0")
+    warm = main.get_settings().model_copy(update={"skip_warmup": False})
+    monkeypatch.setattr(main, "get_settings", lambda: warm)
+    monkeypatch.setattr(embeddings, "warmup", lambda: order.append("model"))
+    monkeypatch.setattr(main, "_warm_course_data", lambda: order.append("catalog"))
+    monkeypatch.setattr(main, "_in_background", lambda job: job())
+    with TestClient(main.app):
+        pass
+    assert order == ["model", "catalog"]

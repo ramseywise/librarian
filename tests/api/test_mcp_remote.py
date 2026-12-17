@@ -54,7 +54,9 @@ def _via(client: TestClient) -> httpx.MockTransport:
 def test_the_route_lists_and_runs_the_mcp_tools(client: TestClient, read_key: str) -> None:
     bearer = {"Authorization": f"Bearer {read_key}"}
     names = client.get("/api/tools", headers=bearer).json()
-    assert names == [t.name for t in tools_for(MCP)]
+    # The code tools read repositories on the server's disk, so an invited user never gets them.
+    assert names == [t.name for t in tools_for(MCP) if t.remote_proxy]
+    assert client.get("/api/tools/list_repos", headers=bearer).status_code == 404
     local = tools_for(MCP, ["list_domain"])[0].run({"domain": "rag"}, ToolContext(surface=MCP))
     resp = client.get("/api/tools/list_domain", params={"domain": "rag"}, headers=bearer)
     assert (resp.status_code, resp.text) == (200, local)
@@ -126,12 +128,12 @@ CODEMAP_TOOLS = [
 ]
 
 
-def test_the_route_lists_and_runs_the_codemap_tools(
-    client: TestClient, read_key: str, monkeypatch: pytest.MonkeyPatch
+def test_the_route_lists_and_runs_the_codemap_tools_for_an_admin(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from librarian.tools.codemap import client as codemap_client
 
-    bearer = {"Authorization": f"Bearer {read_key}"}
+    bearer = {"Authorization": f"Bearer {TOKEN}"}
     assert set(CODEMAP_TOOLS) <= set(client.get("/api/tools", headers=bearer).json())
     monkeypatch.setattr(
         codemap_client,

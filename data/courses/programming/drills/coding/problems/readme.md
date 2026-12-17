@@ -17,6 +17,7 @@ drill time, into `solutions/<phase>.md`.
 |---|---|---|---|---|
 | `token-service/` | env1 | security + PII | 45 min | `prompts.md` — 4 phases |
 | `rate-limiter/` | env1 | OOD | 45 min | `prompts.md` — 4 phases |
+| `property-search/` | any | debugging from user reports | 50 min | `prompts.md` — 3 phases, code in `src/` |
 | `feed-ranker/` | env2 | AI-sandbox feature build | 30 min | `prompts.md` — 1 feature request |
 
 ## Layout
@@ -38,6 +39,6 @@ At drill time, create `problems/<name>/solutions/<phase>.md` with: question → 
 
 ## Sourcing note
 
-`dsa/` (the "Hello, Interview!" open-source repo) is **reference, not drill material** —
-every problem ships with its solution and THINKING doc, so reading one spends it. Use it
-to refresh a pattern, not to rehearse cold.
+[`dsa/`](../dsa/readme.md) is for **learning a pattern**: every problem ships with its solution
+and a thinking page. To rehearse cold, use the timed problems in
+[`algorithms/`](../algorithms/readme.md).

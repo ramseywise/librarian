@@ -1,7 +1,6 @@
 ---
-imported_hash: cc5f76173d5e665a
 title: LC 30 — Substring with Concatenation of All Words
-summary: Given a string s and an array words of strings that all have the same length, return the starting indices of every substring of s that is a concatenation of all the words in words exactly once, in any order and with no characters in between.
+summary: 'Find every start index in a text where all the given equal-length words appear once each, back to back, using a sliding window.'
 order: 19
 kind: drill
 section: Coding / Algorithms
@@ -12,80 +11,169 @@ timebox_min: 40
 wiki:
 - sliding-window
 url: https://leetcode.com/problems/substring-with-concatenation-of-all-words/
-source: learn-ai-engineering/programming/drills/coding/algorithms/030-substring-concatenation.md
+source: original
 ---
 
 ## Prompt
 
-Given a string `s` and an array `words` of strings that all have the same length,
-return the starting indices of every substring of `s` that is a concatenation of all
-the words in `words` exactly once, in any order and with no characters in between.
-Example: `s = "barfoothefoobarman"`, `words = ["foo","bar"]` -> `[0,9]` (`"barfoo"`
-at index 0 and `"foobar"` at index 9).
+A lab reads DNA-like strings made of short, fixed-length tags. A run of tags is a valid "bundle" when it uses every
+tag from a given kit exactly once each, in any order, with nothing between them. This is the substring with
+concatenation of all words problem.
+
+Write `find_bundles(text, tags)` returning a sorted list of every index in `text` where a bundle starts.
+
+- All tags have the same length. `tags` may contain duplicates, and a duplicated tag must then appear that many times.
+- A bundle is a substring of length `len(tags) * len(tags[0])` that splits into pieces matching the kit as a multiset.
+- Bundles can overlap, so report every start index.
+- If `tags` is empty or the text is shorter than a bundle, return `[]`.
+- `text` can be 100,000 characters and the kit 1,000 tags. Re-splitting the window at every start index is too slow.
+
+Example: `find_bundles("xabcabcyab", ["ab", "ca"])` is `[1]`. A bundle is 4 characters long. At index 1 the text reads
+`abca`, which splits into `ab` and `ca`, so 1 is a start. Index 2 reads `bcab` and index 4 reads `abcy`. Neither
+splits into the two tags.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def find_bundles(text: str, tags: list[str]) -> list[int]:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+from collections import Counter
+
+assert find_bundles("xabcabcyab", ["ab", "ca"]) == [1]
+# nothing to look for
+assert find_bundles("abc", []) == []
+# text shorter than a bundle
+assert find_bundles("ab", ["ab", "ab"]) == []
+# duplicated tags need the right count
+assert find_bundles("ababab", ["ab", "ab"]) == [0, 2]
+assert find_bundles("zbaabz", ["ab", "ba"]) == [1]
+# a start that is not a multiple of the tag length (catches a scan that steps by the tag length from index 0)
+assert find_bundles("zzabcdzz", ["ab", "cd"]) == [2]
+assert find_bundles("zabcdzz", ["cd", "ab"]) == [1]
+# overlapping bundles
+assert find_bundles("abcabc", ["abc"]) == [0, 3]
+assert find_bundles("aaaa", ["aa"]) == [0, 1, 2]
+# a piece that is not in the kit resets the window
+assert find_bundles("abxcdxab", ["ab", "cd"]) == []
+
+
+def slow(text, tags):
+    size = len(tags[0]) if tags else 0
+    total = size * len(tags)
+    want = Counter(tags)
+    out = []
+    for i in range(len(text) - total + 1):
+        pieces = [text[j : j + size] for j in range(i, i + total, size)]
+        if Counter(pieces) == want:
+            out.append(i)
+    return out if tags else []
+
+
+rng = random.Random(5)
+for _ in range(400):
+    size = rng.randint(1, 3)
+    kit = ["".join(rng.choice("ab") for _ in range(size)) for _ in range(rng.randint(1, 4))]
+    text = "".join(rng.choice("ab") for _ in range(rng.randint(0, 25)))
+    assert find_bundles(text, kit) == slow(text, kit), (text, kit)
+
+# 100,000 characters, 1,000 tags: re-splitting a 2,000 character window at every start does about 98 million piece
+# checks
+big = "ab" * 50_000
+assert find_bundles(big, ["ab"] * 1_000) == list(range(0, 100_000 - 2_000 + 1, 2))
+assert find_bundles(big, ["ab"] * 999 + ["ba"]) == []
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Since every word has the same fixed length, precompute for each position in the string which of the words, if any, starts there.
+Every piece of a bundle starts at the same position modulo the tag length. So think of the text as `len(tag)` separate
+tracks, one per starting offset, each cut into tag-sized pieces.
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-For each candidate start index, try to greedily consume the required words with backtracking. Track how many of each distinct word are still needed, undoing a choice when it leads nowhere.
+On one track, a window of exactly `len(tags)` consecutive pieces is a bundle when its piece counts equal the kit's
+counts. Slide the window one piece at a time, adding the new piece and dropping the oldest. When a piece is not in the
+kit at all, or the window holds too many of one tag, shrink from the left.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Restricting attempts to starts whose total span fits, and stopping early at positions with no matching word, keeps this close to O(n * total words) in typical cases.
+For each offset in `range(size)`, keep `left`, a `seen` counter and a piece count. For each piece: if unknown, clear
+everything and set `left` just past it. Otherwise add it, then while its count exceeds the kit's, drop the piece at
+`left`. When the window holds `len(tags)` pieces, record `left`, then drop one piece from the left to keep sliding.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: one sliding window per offset</summary>
 
-All words have the same length, and we want every start index where some permutation of all the words appears back to back. Precompute, for each position i in s, which words match starting at i (a small candidate list per position). Also count how many times each distinct word must be used. Then, for each viable start (one whose total span fits), try to consume the words greedily with backtracking. At the current position pick an unused matching word, decrement its remaining count, jump forward by its length, and recurse until all words are consumed, undoing on failure. Record starts that succeed.
+Splitting at offset `o` turns the text into a sequence of tag-sized pieces, and any bundle that starts at an index
+congruent to `o` is a run of consecutive pieces on that track. A window that never holds more of a piece than the kit
+allows, and has the right number of pieces, must hold exactly the kit. Each piece enters and leaves the window at most
+once per track, so a track costs O(n / size) piece steps and the tracks together cost O(n) piece steps.
 
 ```python
-L = word length; total = number of words
-counts = required count per distinct word
-matches[i] = list of words that equal s[i : i+L]
-for start in 0 .. len(s) - total*L:
-    if can_consume(start, matches, counts_copy, total):
-        output start
+from collections import Counter
 
-can_consume(pos, matches, counts, remaining):
-    if remaining == 0: return true
-    for w in matches[pos] with counts[w] > 0:
-        counts[w]--
-        if can_consume(pos + L, matches, counts, remaining - 1): return true
-        counts[w]++
-    return false
+
+def find_bundles(text: str, tags: list[str]) -> list[int]:
+    if not tags:
+        return []
+    size = len(tags[0])
+    kit_total = len(tags)
+    need = Counter(tags)
+    starts: list[int] = []
+    for offset in range(size):
+        left = offset
+        seen: Counter[str] = Counter()
+        count = 0
+        for right in range(offset, len(text) - size + 1, size):
+            piece = text[right : right + size]
+            if piece not in need:
+                seen.clear()
+                count = 0
+                left = right + size
+                continue
+            seen[piece] += 1
+            count += 1
+            while seen[piece] > need[piece]:
+                seen[text[left : left + size]] -= 1
+                left += size
+                count -= 1
+            if count == kit_total:
+                starts.append(left)
+                seen[text[left : left + size]] -= 1
+                left += size
+                count -= 1
+    return sorted(starts)
 ```
 
-**Complexity** — time roughly O(n * total) in the good cases; backtracking worst case is higher; space O(n + total)
-
-Full Python solution: `LeetCodeCheat/substring-with-concatenation-of-all-words.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n) piece steps with each step slicing `size` characters, so O(n) time in all for a fixed tag length.
+O(k) memory for the counters, where k is the number of distinct tags.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — Substring with Concatenation of All Words](https://leetcode.com/problems/substring-with-concatenation-of-all-words/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/030-substring-concatenation.yaml`.
+- **Common slip**: scanning only from offset 0 and stepping by the tag length, which misses bundles starting at other
+  indices. The `"zabcdzz"` test catches it, because the bundle starts at index 1 and the tags are 2 long.
+- **Another slip**: using a set of tags instead of a counter, which accepts `["ab", "ab"]` for text with a single
+  `ab`. The duplicate tests catch it.
+- **Follow-up**: what changes if the tags have different lengths? The per-offset trick no longer works, so think about
+  what you could hash instead.
+- Similar problem: [LeetCode 30](https://leetcode.com/problems/substring-with-concatenation-of-all-words/).

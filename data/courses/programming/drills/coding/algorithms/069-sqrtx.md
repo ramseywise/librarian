@@ -1,7 +1,6 @@
 ---
-imported_hash: 06fe9af53a38862e
 title: LC 69 — Sqrt(x)
-summary: Given a non-negative integer x, return the integer square root of x, i.e.
+summary: 'Compute the whole number part of a square root without floats or the power operator, an integer square root found by binary search.'
 order: 36
 kind: drill
 section: Coding / Algorithms
@@ -12,71 +11,113 @@ timebox_min: 15
 wiki:
 - binary-search
 url: https://leetcode.com/problems/sqrtx/
-source: learn-ai-engineering/programming/drills/coding/algorithms/069-sqrtx.md
+source: original
 ---
 
 ## Prompt
 
-Given a non-negative integer `x`, return the integer square root of `x`, i.e. `sqrt(x)`
-rounded down to the nearest integer. Do not use any built-in exponent/sqrt function.
-Example: `x = 8` -> `2` (since `2.828...` truncates to `2`); `x = 4` -> `2`.
+A tiling shop wants to know the largest square tile, with whole-number sides, that fits in `n` square centimetres of
+floor. Write `floor_root(n)` returning the largest integer `r` with `r * r <= n`. This is the integer square root.
+
+- `n` is a non-negative integer, possibly very large, with hundreds of digits.
+- Don't use `math.sqrt`, `math.isqrt`, `** 0.5` or any float. Floats lose digits on large values.
+- Counting `r` up from 0 is too slow for large `n`. Aim for time logarithmic in `n`.
+
+Example: `floor_root(40)` is `6`, because `6 * 6 = 36` fits and `7 * 7 = 49` is too big.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def floor_root(n: int) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+assert floor_root(40) == 6
+# zero and one
+assert floor_root(0) == 0
+assert floor_root(1) == 1
+# just below and exactly on a perfect square
+assert floor_root(15) == 3
+assert floor_root(16) == 4
+assert floor_root(17) == 4
+# every small value against a plain count
+for n in range(2000):
+    r = 0
+    while (r + 1) * (r + 1) <= n:
+        r += 1
+    assert floor_root(n) == r, n
+# a float square root rounds up here and gives the wrong answer
+k = 10**8 + 3
+assert floor_root(k * k - 1) == k - 1
+assert floor_root(k * k) == k
+# huge values: counting up from 0 would never finish
+big = 10**150 + 12345
+assert floor_root(big * big) == big
+assert floor_root(big * big - 1) == big - 1
+assert floor_root(big * big + 2 * big) == big
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-The function g -> g*g is monotonic over non-negative g, which means you can bracket the true root instead of testing every candidate.
+The answer lies somewhere between 0 and `n`. For any guess `m`, comparing `m * m` with `n` tells you whether the
+answer is at least `m` or less. What does that let you do to the range of possible answers?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Binary search over the range from 1 to x, narrowing the bounds based on whether the midpoint squared is smaller or larger than x.
+Keep a range of candidates and test its middle. If the middle squared is too big, the answer is below it. If not, the
+middle might itself be the answer, or the answer is above. Decide carefully which side keeps the middle.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Stop once the guess is close enough and take the floor of it, giving O(log x) time and O(1) space.
+Use `lo = 0`, `hi = n`. While `lo < hi`, set `mid = (lo + hi + 1) // 2`. If `mid * mid <= n` set `lo = mid`, else set
+`hi = mid - 1`. Return `lo`. The `+ 1` rounds up so the loop always shrinks.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: binary search on the answer</summary>
 
-Binary search for the square root. The root of x lies in [1, x]. Repeatedly take the midpoint g and compare g*g against x, moving the low bound up when g*g is too small and the high bound down when it's too big, until the guess is close enough. Since the problem wants the integer part, round the converged guess down (with a small epsilon to decide whether to round the boundary case). Bracketing on a monotonic function is the core idea. (0 and 1 are returned directly.)
+The squares `r * r` rise with `r`, so "r squared fits in n" is true for small `r` and false from some point on. The
+answer is the last `r` where it is true. Binary search finds that boundary. Rounding the midpoint up means a passing
+midpoint is kept as `lo` and the range always gets smaller, so the loop ends. Python integers are exact at any size,
+so no precision is lost.
 
 ```python
-if x <= 1: return x
-lo = 1; hi = x
-loop:
-    g = (lo + hi) / 2
-    if |g*g - x| small enough: break
-    if g*g < x: lo = g else hi = g
-return floor(g)     # integer part
+def floor_root(n: int) -> int:
+    lo, hi = 0, n
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if mid * mid <= n:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
 ```
 
-**Complexity** — time O(log x); space O(1)
-
-Full Python solution: `LeetCodeCheat/sqrtx.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(log n) steps, each a multiplication of numbers up to n. O(1) extra memory.
 
 </details>
 
 ## Notes
 
-Sources:
-
-- [LeetCode — Sqrt(x)](https://leetcode.com/problems/sqrtx/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/069-sqrtx.yaml`.
+- **Common slip**: rounding the midpoint down while keeping `lo = mid`, which loops forever, or returning the upper
+  bound, which gives the next whole number up for non-squares. `floor_root(15)` returning 4 catches the second.
+- **Another slip**: `int(n ** 0.5)`. It works for small `n` but is wrong for `k * k - 1` with a large `k`.
+- **Follow-up**: Newton's method, `x = (x + n // x) // 2`, finds the root in far fewer steps. Why does it never
+  overshoot once it starts above the root?
+- **Follow-up**: the search ran from 0 to `n`. What tighter upper bound could you start with?
+- Similar problem: [LeetCode 69](https://leetcode.com/problems/sqrtx/).

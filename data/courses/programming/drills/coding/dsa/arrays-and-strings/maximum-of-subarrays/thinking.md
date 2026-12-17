@@ -1,37 +1,65 @@
 ---
-imported_hash: 08d23d0c0218cee0
-title: Maximum of All Subarrays of Size K — First-Principles Thinking Guide
-summary: Use a deque that stores indices in decreasing order of their values.
+title: 'Maximum of subarrays: how to think about it'
+summary: 'Learn the monotonic deque, which keeps only the indices that could still become a window maximum and so answers each window in constant time.'
 order: 117
 kind: reading
 section: Coding / Dsa / Arrays and strings / Maximum of subarrays
-source: learn-ai-engineering/programming/drills/coding/dsa/arrays_and_strings/maximum_of_subarrays/THINKING.md
+source: original
 ---
 
-# Maximum of All Subarrays of Size K — First-Principles Thinking Guide
+# Maximum of subarrays: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Given an array and window size K, find the maximum element in each window of size K.
+For each window, call `max` on its `k` values. There are `n - k + 1` windows, so the cost is O(n * k). When `k` is
+close to `n / 2` that is quadratic. A heap helps a bit (O(n log n)) but needs lazy deletion of values that have left
+the window. Both approaches forget something obvious: neighbouring windows share `k - 1` values.
 
-## 2. Key Insight (Monotonic Deque)
+## The idea
 
-Use a deque that stores indices in decreasing order of their values. The front always holds the index of the maximum in the current window.
+Suppose the new value `x` arrives and an older value `y <= x` is still in the window. Then `y` can never be the
+maximum of any future window: `x` is to its right, so `x` stays in every window that contains `y`, and it is at least
+as large. So `y` is useless and can be discarded at once.
 
-## 3. Building the Solution
+Keep a deque of indices whose values are strictly decreasing from front to back. On each new element, pop from the
+back while the back value is `<= x`, then push the new index. The front of the deque is then the maximum of the
+current window, because everything that could beat it was either removed for being smaller than a later value, or
+is the front itself. One more rule handles expiry: if the front index is `<= i - k`, it has slid out of the window,
+so pop it from the front. Each index is pushed once and popped at most once, which gives linear time overall even
+though there is a `while` loop inside the `for`.
 
-```text
-deque = []
-result = []
+Store indices, not values, so you can tell when the front has expired.
 
-For each index i:
-    Remove indices from back while arr[deque.back] <= arr[i]
-    Add i to back
-    Remove front if it's out of window (i - K)
-    If i >= K-1: result.append(arr[deque.front])
-```
+## Walk through
 
-## 4. Complexity
+`nums = [4, 2, 12, 3, 8, 1, 9, 5]`, `k = 3`. The deque holds indices, shown with their values.
 
-**Time**: O(n) — each element added/removed from deque at most once.
-**Space**: O(K) — deque size.
+| i | x | deque after (values) | output |
+|---|---|----------------------|--------|
+| 0 | 4 | 4 | |
+| 1 | 2 | 4, 2 | |
+| 2 | 12 | 12 | 12 |
+| 3 | 3 | 12, 3 | 12 |
+| 4 | 8 | 12, 8 | 12 |
+| 5 | 1 | 8, 1 | 8 |
+| 6 | 9 | 9 | 9 |
+| 7 | 5 | 9, 5 | 9 |
+
+At `i = 5` the 12 (index 2) has expired because `2 <= 5 - 3`, so 8 becomes the front.
+
+## Cost
+
+Time is O(n) for n readings, since every index enters and leaves the deque once. Extra space is O(k) for the deque.
+
+## Slips
+
+- Storing values instead of indices, so you cannot tell whether the front has left the window.
+- Popping with `<` instead of `<=`: equal values then pile up, and while the answer stays right, the deque is no
+  longer strictly decreasing and expiry becomes harder to reason about.
+- Dropping the expiry check, so a large old value keeps winning after it has left the window.
+- Emitting a result before `i >= k - 1`, so the first windows are incomplete.
+
+## Go further
+
+- How would you find the minimum of each window instead, and could one deque serve both?
+- What changes if the window is defined by a time span rather than a count?

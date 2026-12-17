@@ -1,19 +1,26 @@
 ---
-imported_hash: 6449356617076602
-title: Linked List
-summary: A linked list is a linear data structure where elements are stored in nodes, each pointing to the next.
+title: Linked list
+summary: 'Five linked-list problems that drill pointer rewiring: carrying through digits, merging, reversing and finding loops.'
 order: 169
 kind: reading
 section: Coding / Dsa / Linked list
-source: learn-ai-engineering/programming/drills/coding/dsa/linked_list/Readme.md
+source: original
 ---
 
-# Linked List
+# Linked list
 
-A linked list is a linear data structure where elements are stored in nodes, each pointing to the next. Unlike arrays, linked lists allow O(1) insertion/deletion at known positions but require O(n) for random access.
+A singly linked list gives you one node at a time and no index. Every problem here is solved by walking with one or two
+pointers and changing `next` links carefully, usually in one pass and with O(1) extra space. The bugs are almost always
+about order: overwriting a `next` before you have saved it, or reading a `next` on `None`.
 
-- Reverse a Linked List [[Leetcode](https://leetcode.com/problems/reverse-linked-list/)] [[Solution](reverse-linked-list)] [[Thinking](reverse-linked-list/thinking.md)]
-- Add two numbers represented as linked list [[Leetcode](https://leetcode.com/problems/add-two-numbers/)] [[Solution](add-two-numbers)] [[Thinking](add-two-numbers/thinking.md)]
-- Detect cycle in a singly linked list [[Leetcode](https://leetcode.com/problems/linked-list-cycle/)] [[Solution](detect-cycle)] [[Thinking](detect-cycle/thinking.md)]
-- Given a linked list return the index where cycle begins [[Leetcode](https://leetcode.com/problems/linked-list-cycle-ii/)] [[Solution](cycle-at-index)] [[Thinking](cycle-at-index/thinking.md)]
-- Merge Two Sorted Lists [[Leetcode](https://leetcode.com/problems/merge-two-sorted-lists/)] [[Solution](merge-two-sorted-lists)] [[Thinking](merge-two-sorted-lists/thinking.md)]
+You are looking at a linked-list problem when the input is a chain of nodes and the task is to reorder, combine or
+inspect it without random access. A dummy head node removes the special case for the first node, and two pointers moving
+at different speeds answer questions about loops and positions.
+
+| Problem | Idea it drills | Time |
+|---|---|---|
+| [Add two digit lists](add-two-numbers/readme.md) | Column addition with a carry | O(max(m, n)) |
+| [Cycle at index](cycle-at-index/readme.md) | Meet in the loop, reset one pointer to the head | O(n) |
+| [Detect a cycle](detect-cycle/readme.md) | Fast pointer gains one node per step | O(n) |
+| [Merge two sorted lists](merge-two-sorted-lists/readme.md) | Take the smaller front, dummy head | O(m + n) |
+| [Reverse a linked list](reverse-linked-list/readme.md) | Reversed prefix, save `next` first | O(n) |

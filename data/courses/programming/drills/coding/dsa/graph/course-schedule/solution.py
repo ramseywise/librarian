@@ -1,70 +1,49 @@
-"""
-https://leetcode.com/problems/course-schedule/
+"""Decide whether jobs with must-finish-before rules can be ordered, by peeling off jobs with no waiting rules."""
 
-There are numCourses courses labeled from 0 to numCourses - 1. You are given
-an array prerequisites where prerequisites[i] = [ai, bi] indicates that you
-must take course bi first before taking course ai.
-
-Return true if you can finish all courses. (i.e., detect if there's a cycle
-in the prerequisite graph — if there is, it's impossible.)
-
-Example: numCourses = 2, prerequisites = [[1,0]] → True (take 0, then 1)
-Example: numCourses = 2, prerequisites = [[1,0],[0,1]] → False (cycle!)
-"""
-from collections import defaultdict
+import itertools
+import random
+from collections import deque
 
 
-class Solution:
-    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
-        # ------------------------------------------------------------------
-        # GRAPH INSIGHT: Model courses as nodes, prerequisites as directed
-        # edges. If the graph has a cycle, we can't finish all courses.
-        # We use DFS with 3-coloring to detect cycles:
-        #   WHITE (0) = unvisited
-        #   GRAY  (1) = currently being processed (in the current DFS path)
-        #   BLACK (2) = fully processed
-        # A cycle exists iff we encounter a GRAY node during DFS.
-        # ------------------------------------------------------------------
-
-        # Step 1: Build adjacency list
-        graph = defaultdict(list)
-        for course, prereq in prerequisites:
-            graph[prereq].append(course)
-
-        # Step 2: Track the state of each node (0=white, 1=gray, 2=black)
-        color = [0] * numCourses
-
-        def has_cycle(node: int) -> bool:
-            """Returns True if a cycle is detected from this node."""
-            if color[node] == 1:
-                # Step 3a: We've hit a gray node — cycle detected!
-                return True
-            if color[node] == 2:
-                # Step 3b: Already fully processed, no cycle from here
-                return False
-
-            # Step 4: Mark as gray (in progress)
-            color[node] = 1
-
-            # Step 5: Visit all neighbors
-            for neighbor in graph[node]:
-                if has_cycle(neighbor):
-                    return True
-
-            # Step 6: Mark as black (complete) — no cycle found from this node
-            color[node] = 2
-            return False
-
-        # Step 7: Check every course (graph may be disconnected)
-        for course in range(numCourses):
-            if has_cycle(course):
-                return False
-
-        return True
+def can_order(job_count: int, rules: list[tuple[int, int]]) -> bool:
+    """Each rule (before, after) says job `before` must finish first. True if some order obeys every rule."""
+    waiting_on = [0] * job_count  # how many unfinished jobs each job still needs
+    unlocks: list[list[int]] = [[] for _ in range(job_count)]
+    for before, after in rules:
+        unlocks[before].append(after)
+        waiting_on[after] += 1
+    ready = deque(job for job in range(job_count) if waiting_on[job] == 0)
+    done = 0
+    while ready:
+        job = ready.popleft()
+        done += 1
+        for nxt in unlocks[job]:
+            waiting_on[nxt] -= 1
+            if waiting_on[nxt] == 0:
+                ready.append(nxt)
+    # jobs on a cycle never reach zero, so they are never counted
+    return done == job_count
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.canFinish(2, [[1, 0]]))              # Expected: True
-print(s.canFinish(2, [[1, 0], [0, 1]]))      # Expected: False (cycle)
-print(s.canFinish(4, [[1, 0], [2, 1], [3, 2]]))  # Expected: True (chain)
+def _brute(job_count: int, rules: list[tuple[int, int]]) -> bool:
+    for order in itertools.permutations(range(job_count)):
+        place = {job: i for i, job in enumerate(order)}
+        if all(place[b] < place[a] for b, a in rules):
+            return True
+    return False
+
+
+if __name__ == "__main__":
+    assert can_order(4, [(0, 1), (1, 2), (0, 3)]) is True
+    assert can_order(3, [(0, 1), (1, 2), (2, 0)]) is False
+    assert can_order(2, [(1, 1)]) is False
+    assert can_order(0, []) is True
+    assert can_order(3, []) is True
+    assert can_order(2, [(0, 1), (0, 1)]) is True  # a repeated rule is harmless
+    assert can_order(5, [(0, 1), (1, 2), (3, 4), (4, 3)]) is False  # a cycle apart from the rest
+    rng = random.Random(9)
+    for _ in range(400):
+        n = rng.randint(0, 6)
+        rules = [(rng.randrange(n), rng.randrange(n)) for _ in range(rng.randint(0, 7))] if n else []
+        assert can_order(n, rules) == _brute(n, rules), (n, rules)
+    print("ok")

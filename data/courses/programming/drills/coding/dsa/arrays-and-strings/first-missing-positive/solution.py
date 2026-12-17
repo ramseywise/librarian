@@ -1,35 +1,42 @@
-"""
-Given an unsorted integer array, find the smallest missing positive integer.
+"""Smallest positive integer not in the list, in O(n) time and O(1) extra space, by placing each value at index v - 1."""
 
-https://leetcode.com/problems/first-missing-positive/
-"""
-
-import sys
+import random
 
 
-class Solution:
-    def firstMissingPositive(self, nums: List[int]) -> int:
-        minPos = sys.maxsize
-        maxPos = -sys.maxsize
-        count = 0
-        length = len(nums)
-        for i in range(length):
-            if nums[i] > 0 and nums[i] <= length:
-                minPos = min(minPos, nums[i])
-                maxPos = max(maxPos, nums[i])
-            else:
-                nums[i] = 1
+def first_gap(nums: list[int]) -> int:
+    """Rearranges nums in place."""
+    n = len(nums)
+    for i in range(n):
+        # Keep swapping until the value at i is out of range or already sits in its home slot.
+        while 1 <= nums[i] <= n and nums[nums[i] - 1] != nums[i]:
+            home = nums[i] - 1
+            nums[i], nums[home] = nums[home], nums[i]
+    for i in range(n):
+        if nums[i] != i + 1:
+            return i + 1
+    return n + 1
 
-        if minPos > 1:
-            return 1
 
-        result = [-1] * (length)
+def first_gap_brute(nums: list[int]) -> int:
+    seen = set(nums)
+    k = 1
+    while k in seen:
+        k += 1
+    return k
 
-        for i, j in enumerate(nums):
-            if j > 0:
-                result[j-minPos] = 1
-        print(result)
-        for i, j in enumerate(result):
-            if j == -1:
-                return i + minPos
-        return maxPos + 1
+
+if __name__ == "__main__":
+    assert first_gap([7, 2, 5, 1, 3, -4, 2]) == 4
+    assert first_gap([]) == 1
+    assert first_gap([1]) == 2
+    assert first_gap([2]) == 1
+    assert first_gap([1, 2, 3]) == 4
+    assert first_gap([-5, 0, 0]) == 1
+    assert first_gap([2, 2, 2, 2]) == 1
+    assert first_gap([1, 1, 2, 2]) == 3
+    assert first_gap([10**9, 3, 2, 1]) == 4
+    rng = random.Random(11)
+    for _ in range(500):
+        arr = [rng.randint(-3, 9) for _ in range(rng.randint(0, 8))]
+        assert first_gap(list(arr)) == first_gap_brute(arr), arr
+    print("ok")

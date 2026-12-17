@@ -1,7 +1,6 @@
 ---
-imported_hash: afcaefd02744da14
 title: LC 204 — Count Primes
-summary: Given an integer n, return the number of prime numbers that are strictly less than n.
+summary: 'Count the prime numbers below a limit with the sieve of Eratosthenes, fast enough for millions of lockers.'
 order: 66
 kind: drill
 section: Coding / Algorithms
@@ -12,77 +11,124 @@ timebox_min: 25
 wiki:
 - math-strings
 url: https://leetcode.com/problems/count-primes/
-source: learn-ai-engineering/programming/drills/coding/algorithms/204-count-primes.md
+source: original
 ---
 
 ## Prompt
 
-Given an integer `n`, return the number of prime numbers that are strictly less
-than `n`. A prime is an integer greater than 1 with no positive divisors other
-than 1 and itself. Example: `n = 10` -> `4` (the primes below 10 are 2, 3, 5, 7).
+A storage hall has lockers numbered from 0 up to, but not including, `limit`. The caretaker paints a locker green when
+its number is prime. Write `count_below(limit)` that returns how many lockers are painted green.
+
+This is the classic "count primes below n" task, and the tool for it is the sieve of Eratosthenes.
+
+- `limit` is a non-negative integer. It can be as large as 5,000,000, so testing each number by trial division is too
+  slow. Aim for a bit more than linear time.
+- 0 and 1 are not prime. The limit itself is not counted, even when it is prime.
+- Any `limit` below 3 returns 0.
+
+Example: `count_below(10)` is `4`. The primes below 10 are 2, 3, 5 and 7. Locker 10 is not prime, and 11 is out of
+range.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def count_below(limit: int) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+assert count_below(10) == 4
+# too small to hold any prime
+assert count_below(0) == 0
+assert count_below(1) == 0
+assert count_below(2) == 0
+# the limit is excluded, even when it is prime
+assert count_below(3) == 1
+assert count_below(11) == 4
+assert count_below(12) == 5
+assert count_below(100) == 25
+assert count_below(1000) == 168
+
+
+def is_prime(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+
+# compare with trial division on every small limit
+for n in range(0, 400):
+    assert count_below(n) == sum(is_prime(k) for k in range(n)), n
+# trial division on every number up to five million takes minutes
+assert count_below(5_000_000) == 348513
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Instead of testing each number for primality individually, mark composite numbers in bulk.
+Asking "is this number prime?" over and over repeats work. Turn it round: once you know 2 is prime, which numbers can
+you rule out straight away?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Use the Sieve of Eratosthenes: walk upward, and whenever a number is still marked prime, cross out all of its multiples as composite.
+Keep one flag per number, all set to "maybe prime" at the start. For each number still flagged, cross out its
+multiples. How far do you have to go before every remaining flag is certain?
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-Striking multiples rather than checking each number individually gives O(n log log n) time.
+Cross out multiples of `p` starting at `p * p`, because smaller multiples have a smaller factor and were already
+crossed out. Stop looking for `p` once `p * p >= limit`. Count the flags left.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: cross out multiples with a sieve</summary>
 
-Count primes below n with the Sieve of Eratosthenes, marking all numbers prime initially. Walking the odd numbers upward, count each one that's still marked prime and strike out all of its multiples as composite. Striking multiples is far cheaper than testing each number individually for primality.
+Every composite number below `limit` has a prime factor no larger than its square root. So crossing out the multiples
+of each prime `p` with `p * p < limit` removes every composite. Starting at `p * p` is safe because a smaller multiple
+`p * m` with `m < p` already has the smaller factor `m` and was crossed out earlier. A slice assignment on a
+`bytearray` crosses out a whole run in one step.
 
 ```python
-is_prime[2..n-1] = true
-count = 1                       # account for 2
-for i = 3, 5, 7, ... < n:
-    if not is_prime[i]: continue
-    count += 1
-    for j = 2i, 3i, ... < n: is_prime[j] = false
-return count
+from math import isqrt
+
+
+def count_below(limit: int) -> int:
+    if limit < 3:
+        return 0
+    flags = bytearray([1]) * limit
+    flags[0] = flags[1] = 0
+    for p in range(2, isqrt(limit - 1) + 1):
+        if flags[p]:
+            flags[p * p::p] = bytes(len(range(p * p, limit, p)))
+    return sum(flags)
 ```
 
-**Complexity** — time O(n log log n); space O(n)
-
-Full Python solution: `LeetCodeCheat/count-primes.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(n log log n) time. O(n) memory for the flags.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Why can you start striking multiples from i*i rather than 2*i?
-- Reduce memory with a segmented sieve.
-- Compare against trial-division primality testing per number.
-
-Sources:
-
-- [LeetCode - Count Primes](https://leetcode.com/problems/count-primes/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/204-count-primes.yaml`.
+- **Common slip**: sizing the flags `limit + 1`, which counts the limit itself. `count_below(11)` then returns 5, not 4.
+- **Another slip**: forgetting to clear flags 0 and 1, which adds two to every answer.
+- **Follow-up**: how would you list the primes in a range far from zero, such as 10^12 to 10^12 + 10^6? A segmented
+  sieve reuses the small primes up to the square root.
+- Similar problem: [LeetCode 204](https://leetcode.com/problems/count-primes/).

@@ -136,21 +136,25 @@ last-audit: 2026-07-20
      more via register_codemap_tools(mcp) at server.py:614 — the true surface
      was already 12, i.e. 140% of an unnoticed budget. -->
 
-- paths: app/mcp_server/server.py, app/mcp_server/codemap_tools.py
+- paths: src/librarian/agent/{tools,mcp_adapter}.py, src/librarian/mcp/server.py,
+  src/librarian/tools/codemap/, src/librarian/api/hosted_mcp.py
 - contract: Wiki + codemap tools exposed to other agents are an external
   interface; signature changes and additions are drift needing justification.
 - budget: 12 tools; additions need justification in the PR
-- current: 12 — 5 wiki + 7 codemap (2026-07-20)
+- current: 14 on the local stdio server — 7 wiki and course + 7 codemap — which
+  is over the budget of 12; raise the budget or drop two (human decision). The
+  hosted /mcp endpoint offers 5, all read-only wiki tools (2026-12-17)
 
 ### Backend agent graph
 
-- paths: app/backend/agent.py
+- paths: src/librarian/agent/loop.py, src/librarian/agent/tools.py
 - contract: Single chat agent with read-only wiki tools, streamed via SSE. New
   tools or multi-agent topology is control-flow growth needing justification. A
   write-back tool would additionally touch the data/raw/-immutability and
   wiki-provenance invariants above and is a Buyi-level change.
-- budget: 1 agent, 2 tools; growth needs justification
-- current: 1 agent / 2 tools — _search_wiki, _read_page (2026-07-20)
+- budget: 1 agent, 2 tools; growth needs justification (over: raise it or drop tools, human decision)
+- current: 1 agent / 6 tools — search_wiki, read_page, search_lessons,
+  get_domain_briefing, learning_next, concept_status; all read-only (2026-12-17)
 
 ## 变易 Bianyi
 

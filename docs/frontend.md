@@ -39,6 +39,28 @@ The catalogue is at the top of the file.
 - API replies are validated with zod at one boundary: `apiJson(schema, url)`, `postJson(schema, url, body)` or `parseJson(response, schema)` in `utils/api.ts`. Schemas are in `src/schemas/`, and the TypeScript types are inferred from them. A reply that fails validation throws `ApiError("Unexpected reply from the server (...)")`, which takes the normal error path.
 - `ErrorBoundary` wraps the lazy course views in `App.tsx` and resets when the route changes.
 
+## Courses tab
+
+The **Courses** tab (`#/courses`) is a learning UI over `data/courses/`: a course catalog,
+module/lesson sidebar with progress, rendered lessons (GFM, KaTeX math, images, copyable
+code), on-page TOC, and lesson search. Lessons are linked to wiki pages — explicit
+`wiki: [page-id]` frontmatter, inline `[[wikilinks]]`, and verbatim mentions of multi-word
+wiki titles — so "Concepts in the graph" jumps to the node in the graph, and a graph
+node's open card lists the lessons that cover it. Progress is per-browser (localStorage).
+
+Content is plain markdown, laid out `<course>/<module>/[section dirs/]<lesson>.md` with
+`_course.md` / `_module.md` frontmatter (`title`, `summary`, `order`). Lessons are authored
+here, directly in `data/courses/`.
+
+Lecture decks for every course are built here from `data/courses/<course>/<module>/slides/deck.yaml`
+and the module's `assets/`: `make slides PILLAR=<course>/<module> [PREVIEW=1] [PDF=1]`, or
+`make slides-all`. Built files are gitignored. See `.claude/skills/slides/SKILL.md`.
+
+Each `slides/deck.yaml` in a source module also becomes flashcards: one card per slide with a
+takeaway (front = `recall` or `title`, back = `takeaway`), attached to the lesson its
+`source:` names. Study them from a module or lesson with "Study N flashcards" (flip, next,
+shuffle). There is no scheduling.
+
 ## Checks
 
 `npm run typecheck`, `npm run lint` (includes `jsx-a11y` and `@typescript-eslint/no-floating-promises`), `npm test`, `npx vite build`. Dependency versions in `package.json` are exact and match `package-lock.json`.

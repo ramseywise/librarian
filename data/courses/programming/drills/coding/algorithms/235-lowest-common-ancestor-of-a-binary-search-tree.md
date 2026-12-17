@@ -1,7 +1,6 @@
 ---
-imported_hash: 22e8ed991d366eb0
 title: LC 235 — Lowest Common Ancestor of a Binary Search Tree
-summary: 'Given the root of a binary search tree and two nodes p and q present in it, return their lowest common ancestor: the deepest node that has both p and q as descendants (a node may be a descendant of itself).'
+summary: 'Find the lowest common ancestor of two values in a binary search tree by walking down from the root, no recursion needed.'
 order: 73
 kind: drill
 section: Coding / Algorithms
@@ -12,76 +11,165 @@ timebox_min: 25
 wiki:
 - trees
 url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
-source: learn-ai-engineering/programming/drills/coding/algorithms/235-lowest-common-ancestor-of-a-binary-search-tree.md
+source: original
 ---
 
 ## Prompt
 
-Given the `root` of a binary search tree and two nodes `p` and `q` present in it,
-return their lowest common ancestor: the deepest node that has both `p` and `q` as
-descendants (a node may be a descendant of itself). Example: in a BST rooted at 6,
-the LCA of `2` and `8` is `6`, and the LCA of `2` and `4` is `2`.
+A company gives each employee a unique badge number and arranges the badges in a binary search tree: for every node,
+smaller badges are in its `left` subtree and larger badges are in its `right` subtree. The tree is used as a chain of
+command. Write `meeting_badge(root, a, b)` that returns the badge number of the lowest node that has both `a` and `b`
+in its subtree. This is the lowest common ancestor of a binary search tree.
+
+- Both `a` and `b` are in the tree. They can be equal, and a node counts as its own ancestor.
+- The tree can be 100,000 levels deep, so use a loop, not recursion. Use the search-tree order: you do not need to
+  look at both subtrees.
+- Don't change the tree.
+
+Example: for the tree with root 20, left child 10 (children 5 and 15) and right child 30, `meeting_badge(root, 5, 15)`
+is `10`. `meeting_badge(root, 5, 30)` is `20`. `meeting_badge(root, 10, 15)` is `10`, because 10 is itself an ancestor
+of 15.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+from __future__ import annotations
+
+
+class Node:
+    def __init__(self, val: int, left: Node | None = None, right: Node | None = None) -> None:
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def build_bst(values: list[int]) -> Node | None:
+    root = None
+    for v in values:
+        if root is None:
+            root = Node(v)
+            continue
+        node = root
+        while True:
+            side = "left" if v < node.val else "right"
+            nxt = getattr(node, side)
+            if nxt is None:
+                setattr(node, side, Node(v))
+                break
+            node = nxt
+    return root
+
+
+def meeting_badge(root: Node | None, a: int, b: int) -> int:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+
+tree = build_bst([20, 10, 30, 5, 15])
+assert meeting_badge(tree, 5, 15) == 10
+assert meeting_badge(tree, 5, 30) == 20
+# one value is the ancestor of the other
+assert meeting_badge(tree, 10, 15) == 10
+assert meeting_badge(tree, 15, 10) == 10
+assert meeting_badge(tree, 20, 5) == 20
+# the arguments in either order
+assert meeting_badge(tree, 30, 5) == 20
+# the same value twice
+assert meeting_badge(tree, 15, 15) == 15
+# a one-node tree
+assert meeting_badge(Node(3), 3, 3) == 3
+
+
+def path(root, target):
+    out = []
+    node = root
+    while True:
+        out.append(node.val)
+        if node.val == target:
+            return out
+        node = node.left if target < node.val else node.right
+
+
+rng = random.Random(7)
+for _ in range(200):
+    values = rng.sample(range(100), rng.randint(1, 20))
+    root = build_bst(values)
+    a, b = rng.choice(values), rng.choice(values)
+    pa, pb = path(root, a), path(root, b)
+    expected = [x for x, y in zip(pa, pb) if x == y][-1]
+    assert meeting_badge(root, a, b) == expected, (values, a, b)
+# a chain 100,000 deep: recursion overflows, and building both paths each time is wasteful
+chain = Node(0)
+tail = chain
+for v in range(1, 100_000):
+    tail.right = Node(v)
+    tail = tail.right
+assert meeting_badge(chain, 99_998, 99_999) == 99_998
+assert meeting_badge(chain, 5, 99_999) == 5
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-BST ordering tells you which subtree both target nodes must lie in at each step.
+Stand at the root. If `a` and `b` are both smaller than the root, can the answer be the root? Which side must it be
+on? What about when they are both larger?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-Starting at the root, move left if both values are smaller and right if both are larger. Stop where they diverge or one matches the current node.
+The answer is the first node on the way down where the two values stop going the same way. That is a node whose badge
+lies between `a` and `b`, or is equal to one of them.
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-That first split point gives the LCA in O(h) time and O(1) space.
+Start at `node = root`. While `a` and `b` are both below `node.val`, go left. While both are above it, go right.
+Otherwise return `node.val`.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: walk down until the values split</summary>
 
-Use the BST ordering, walking down from the root. Go left if both p and q are smaller than the current node, and go right if both are larger. The first node where they split is the lowest common ancestor, as is any node that equals p or q. The implementation traces the root-to-p and root-to-q paths and returns their last common node.
+If both values are smaller than the current node, then both live in its left subtree, and so does their lowest common
+ancestor. The same holds on the right. The first node where that is no longer true has one value on each side, or is
+equal to one of them. It is an ancestor of both, and no node below it is, so it is the lowest. Equal values are
+handled because the test is strict: a node equal to `a` is not "above" or "below" `a`, so the walk stops there.
 
 ```python
-node = root
-loop:
-    if p.val < node.val and q.val < node.val: node = node.left
-    elif p.val > node.val and q.val > node.val: node = node.right
-    else: return node        # split point, or node equals p or q
+def meeting_badge(root: Node | None, a: int, b: int) -> int:
+    node = root
+    while node is not None:
+        if a < node.val and b < node.val:
+            node = node.left
+        elif a > node.val and b > node.val:
+            node = node.right
+        else:
+            return node.val
+    raise ValueError("a and b must be in the tree")
 ```
 
-**Complexity** — time O(h); space O(1)
-
-Full Python solution: `LeetCodeCheat/lowest-common-ancestor-of-a-binary-search-tree.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(h) time for tree height `h`, O(1) extra memory.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Solve the general (non-BST) tree version (LeetCode 236).
-- Why is the first split point guaranteed to be the LCA?
-- Handle the case where one node is an ancestor of the other.
-
-Sources:
-
-- [LeetCode - Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/235-lowest-common-ancestor-of-a-binary-search-tree.yaml`.
+- **Common slip**: using `<=` in the left-going test. When `a` equals a node and `b` is smaller, the walk goes past
+  it, so `meeting_badge(tree, 10, 5)` returns 5 instead of 10.
+- **Another slip**: recursing on a degenerate tree and hitting the recursion limit.
+- **Follow-up**: the same question on a plain binary tree with no ordering. See [LC 236 — Lowest Common Ancestor of a
+  Binary Tree](236-lowest-common-ancestor-of-a-binary-tree.md).
+- Similar problem: [LeetCode 235](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/).

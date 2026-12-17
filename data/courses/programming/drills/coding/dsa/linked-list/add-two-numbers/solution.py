@@ -1,54 +1,72 @@
-"""
-https://leetcode.com/problems/add-two-numbers/
+"""Add two numbers stored as digit lists (least significant first) in one pass with a carry."""
+from __future__ import annotations
 
-Two non-negative integers are stored as reversed linked lists. Each node
-contains a single digit. Add the two numbers and return the sum as a
-linked list.
-
-Example: (2→4→3) + (5→6→4) = 7→0→8  (342 + 465 = 807)
-"""
+import random
 
 
 class ListNode:
-    def __init__(self, x):
-        self.val = x
-        self.next = None
+    def __init__(self, val: int = 0, next: ListNode | None = None) -> None:
+        self.val = val
+        self.next = next
 
 
-class Solution:
-    def addTwoNumbers(self, l1: ListNode, l2: ListNode) -> ListNode:
-        """
-        ELEMENTARY ADDITION WITH CARRY:
-        Process digits from both lists simultaneously, carrying over
-        values >= 10—just like manual addition.
-        """
-        # Step 1: Initialize pointers and a dummy head for the result
-        c1, c2 = l1, l2
-        res = ListNode(0)  # Dummy head simplifies edge cases
-        current = res
-        carry = 0
+def build(values: list[int]) -> ListNode | None:
+    head = None
+    for value in reversed(values):
+        head = ListNode(value, head)
+    return head
 
-        # Step 2: Process both lists digit by digit
-        while c1 is not None or c2 is not None:
-            # Get values (0 if one list is shorter)
-            v1 = 0 if c1 is None else c1.val
-            v2 = 0 if c2 is None else c2.val
 
-            # Step 3: Compute digit sum + carry
-            total = v1 + v2 + carry
-            carry = total // 10           # Carry for next digit
-            current.next = ListNode(total % 10)  # Current digit
+def to_list(head: ListNode | None) -> list[int]:
+    out = []
+    while head:
+        out.append(head.val)
+        head = head.next
+    return out
 
-            # Step 4: Advance all pointers
-            if c1 is not None:
-                c1 = c1.next
-            if c2 is not None:
-                c2 = c2.next
-            current = current.next
 
-        # Step 5: Don't forget a final carry (e.g., 99 + 1 = 100)
-        if carry > 0:
-            current.next = ListNode(carry)
+def add_digits(a: ListNode | None, b: ListNode | None) -> ListNode | None:
+    dummy = tail = ListNode()
+    carry = 0
+    # The carry term keeps the loop alive for the extra digit in 99 + 1.
+    while a or b or carry:
+        total = carry
+        if a:
+            total += a.val
+            a = a.next
+        if b:
+            total += b.val
+            b = b.next
+        carry, digit = divmod(total, 10)
+        tail.next = ListNode(digit)
+        tail = tail.next
+    return dummy.next
 
-        # Step 6: Return the result (skip the dummy head)
-        return res.next
+
+def number(digits: list[int]) -> int:
+    return int("".join(str(d) for d in reversed(digits)))
+
+
+if __name__ == "__main__":
+    assert to_list(add_digits(build([7, 4, 2]), build([5, 8]))) == [2, 3, 3]
+    assert to_list(add_digits(build([9, 9]), build([1]))) == [0, 0, 1]
+    assert to_list(add_digits(build([0]), build([0]))) == [0]
+    assert to_list(add_digits(build([5]), build([5]))) == [0, 1]
+    a, b = build([7, 4, 2]), build([5, 8])
+    add_digits(a, b)
+    assert to_list(a) == [7, 4, 2] and to_list(b) == [5, 8]
+
+    rng = random.Random(1)
+
+    def digits(n: int) -> list[int]:
+        out = [rng.randint(0, 9) for _ in range(n)]
+        if n > 1 and out[-1] == 0:
+            out[-1] = rng.randint(1, 9)
+        return out
+
+    for _ in range(300):
+        x, y = digits(rng.randint(1, 12)), digits(rng.randint(1, 12))
+        got = to_list(add_digits(build(x), build(y)))
+        assert number(got) == number(x) + number(y)
+        assert got == [int(c) for c in reversed(str(number(x) + number(y)))]
+    print("ok")

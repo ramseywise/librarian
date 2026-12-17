@@ -173,6 +173,20 @@ def authenticate(conn: HTTPConnection) -> User:
     return user
 
 
+def authenticate_bearer(conn: HTTPConnection) -> User:
+    """The user named by the bearer credential, for an endpoint where every call is a read
+    whatever its method (`/mcp` is all POST): a read-only key is enough. Cookies are refused, so
+    another site cannot spend a signed-in visitor's session on it."""
+    settings = get_settings()
+    if _supplied_credential(conn) is None and not settings.open_mode:
+        _deny(conn, 401, "Missing API key.")
+    try:
+        return _resolve_user(conn, settings)[0]
+    except SQLAlchemyError as e:
+        log.error("auth.lookup_failed", error=str(e))
+        _deny(conn, 503, "Accounts database unavailable.")
+
+
 def require_user(user: Annotated[User | None, Depends(current_user)]) -> User:
     """Route dependency: the signed-in user (FastAPI resolves `current_user` once per request)."""
     if user is None:

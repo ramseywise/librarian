@@ -1,16 +1,23 @@
 ---
-imported_hash: 1e756c3110c2a74f
 title: Hashing
-summary: Hash tables provide O(1) average-case lookup, insertion, and deletion.
+summary: 'Two problems that use a dict to replace a nested search with a lookup, and how to spot that shape.'
 order: 164
 kind: reading
 section: Coding / Dsa / Hashing
-source: learn-ai-engineering/programming/drills/coding/dsa/hashing/Readme.md
+source: original
 ---
 
 # Hashing
 
-Hash tables provide O(1) average-case lookup, insertion, and deletion. They're the go-to data structure when you need to quickly check membership, count frequencies, or map keys to values.
+Hashing problems share one move: replace a search through the data with a dict lookup. Either you ask "have I seen the
+value that completes this one?", or you compute a canonical key so that items that should be treated as the same land in
+one bucket. Both turn an O(n^2) comparison of pairs into one pass with O(1) average lookups, paid for with O(n) space.
 
-- Two Sum [[Leetcode](https://leetcode.com/problems/two-sum/)] [[Solution](two-sum)] [[Thinking](two-sum/thinking.md)]
-- Group Anagrams [[Leetcode](https://leetcode.com/problems/group-anagrams/)] [[Solution](group-anagrams)] [[Thinking](group-anagrams/thinking.md)]
+You can recognise one when the brute force compares each item with every other, and the comparison is an equality on
+something you can compute from a single item: a complement, a sorted form, a count, a prefix sum. If the condition is
+an order or a range instead of an equality, a hash will not help and you want sorting or a tree.
+
+| Problem | The idea it drills | Time |
+|---------|--------------------|------|
+| [Two sum](two-sum/readme.md) | Look up the complement among values already seen | O(n) |
+| [Group anagrams](group-anagrams/readme.md) | Use a canonical key to bucket equivalent items | O(n * k log k) |

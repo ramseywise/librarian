@@ -1,45 +1,53 @@
+"""A small module whose docstrings double as tests; run it to check them."""
 import doctest
 
-def add(a, b):
-    """
-    Returns the sum of a and b.
 
-    >>> add(2, 3)
+def clamp(value: int, low: int, high: int) -> int:
+    """Return value limited to the range low..high.
+
+    >>> clamp(5, 0, 10)
     5
-    >>> add(-1, 1)
+    >>> clamp(-3, 0, 10)
     0
+    >>> clamp(99, 0, 10)
+    10
     """
-    return a + b
+    return max(low, min(value, high))
 
-class Calculator:
+
+def first_repeat(items: list[str]) -> str | None:
+    """Return the first item that has already appeared, or None.
+
+    >>> first_repeat(["a", "b", "a", "b"])
+    'a'
+    >>> first_repeat(["a", "b"]) is None
+    True
+    >>> first_repeat([])
     """
-    A simple calculator class.
+    seen: set[str] = set()
+    for item in items:
+        if item in seen:
+            return item
+        seen.add(item)
+    return None
 
-    >>> calc = Calculator()
-    >>> calc.multiply(10, 5)
-    50
-    """
-    def multiply(self, x, y):
-        return x * y
 
-def divide(a, b):
-    """
-    Returns the division of a by b.
-    Handles zero division by showing tracebacks in doctest.
+def split_ints(text: str) -> list[int]:
+    """Parse a comma separated string of integers.
 
-    >>> divide(10, 2)
-    5.0
-    >>> divide(10, 0)
+    >>> split_ints("3, 4,5")
+    [3, 4, 5]
+    >>> split_ints("")
+    []
+    >>> split_ints("1,x")
     Traceback (most recent call last):
         ...
-    ZeroDivisionError: division by zero
+    ValueError: invalid literal for int() with base 10: 'x'
     """
-    return a / b
+    return [int(part) for part in text.split(",") if part.strip()]
+
 
 if __name__ == "__main__":
-    print("Running doctests...")
-    results = doctest.testmod()
-    if results.failed == 0:
-        print(f"All {results.attempted} tests passed!")
-    else:
-        print(f"{results.failed} tests failed out of {results.attempted} attempted.")
+    result = doctest.testmod()
+    assert result.failed == 0 and result.attempted == 9
+    print("ok")

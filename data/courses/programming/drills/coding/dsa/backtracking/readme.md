@@ -1,17 +1,23 @@
 ---
-imported_hash: 0687d88051f3f777
 title: Backtracking
-summary: Backtracking builds solutions incrementally, abandoning a path as soon as it determines that the path cannot lead to a valid solution.
+summary: 'Build answers one choice at a time, undo the choice, and try the next; three problems that drill that loop.'
 order: 136
 kind: reading
 section: Coding / Dsa / Backtracking
-source: learn-ai-engineering/programming/drills/coding/dsa/backtracking/Readme.md
+source: original
 ---
 
 # Backtracking
 
-Backtracking builds solutions incrementally, abandoning a path as soon as it determines that the path cannot lead to a valid solution. It follows the **choose → explore → unchoose** pattern.
+Every problem here asks for all the answers, not one: all balanced bracket strings, all letter combinations, all
+orderings. The shape is the same each time. You build a partial answer, make one choice, recurse, then undo that choice
+and try the next one. The recursion tree is the set of answers, so the cost is set by how many answers there are.
 
-- Letter Combinations of a Phone Number [[Leetcode](https://leetcode.com/problems/letter-combinations-of-a-phone-number/)] [[Solution](letter-combination-of-digits)] [[Thinking](letter-combination-of-digits/thinking.md)]
-- Generate valid parenthesis given a number [[Leetcode](https://leetcode.com/problems/generate-parentheses/)] [[Solution](generate-parenthesis)] [[Thinking](generate-parenthesis/thinking.md)]
-- Permutations [[Leetcode](https://leetcode.com/problems/permutations/)] [[Solution](permutations/)] [[Thinking](permutations/thinking.md)]
+You can spot the family by the words "list every", "generate all" or "return all". The skill is deciding which choices
+are legal at each step, so dead branches are cut early instead of being built and thrown away.
+
+| Problem | The idea it drills | Time |
+|---|---|---|
+| [Generate parenthesis](generate-parenthesis/readme.md) | Prune with two counters so only legal prefixes grow | O(n * C(n)), C(n) the Catalan number |
+| [Letter combination of digits](letter-combination-of-digits/readme.md) | One recursion level per input position, loop over that position's options | O(k^n * n) |
+| [Permutations](permutations/readme.md) | Track which items are used, choose any unused one next | O(n * n!) |

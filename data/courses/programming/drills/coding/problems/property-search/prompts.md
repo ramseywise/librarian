@@ -1,72 +1,75 @@
 ---
-imported_hash: 1d615893ce731404
-title: property-search — env1 drill (60 min)
-summary: 'Semantic search over 50 real-estate listings: FastAPI + sentence-transformers (all-MiniLM-L6-v2) + a FAISS inner-product index.'
+title: property-search — support tickets on a rental search (50 min)
+summary: A small rental search runs without errors, yet users are complaining. Reproduce each ticket, find the cause, fix it and say which ticket is not a bug.
 order: 256
 kind: reading
 section: Coding / Problems / Property search
-source: learn-ai-engineering/programming/drills/coding/problems/property-search/prompts.md
+source: original
 ---
 
-# property-search — env1 drill (60 min)
+# property-search — support tickets on a rental search (50 min)
 
-Semantic search over 50 real-estate listings: FastAPI + sentence-transformers
-(`all-MiniLM-L6-v2`) + a FAISS inner-product index. Cheaper listings are supposed to be
-boosted up the ranking. **It runs and returns results without errors.**
+You have joined a team that runs a small rental site. The search works and no exception has been logged,
+but six tickets came in this week. The code is about 100 lines of standard-library Python:
+see [the code folder](src/readme.md).
 
 ```bash
-cd programming/drills/coding/scratch && cp -r ../problems/property-search/src property-search && cd property-search
-python -m venv .venv && source .venv/bin/activate
-pip install fastapi uvicorn sentence-transformers faiss-cpu numpy pydantic
-uvicorn main:app --reload        # then open http://localhost:8000
+cd programming/drills/coding/scratch
+cp -r ../problems/property-search/src property-search && cd property-search
+python search.py balcony
 ```
 
-First run downloads the embedding model (~90 MB). `requirements.txt` also lists `openai`,
-which the code never imports — skip it. Work in `programming/drills/coding/scratch/`; don't edit `src/`.
-
-Answer as if an interviewer is reading. Name the actual functions, variables and lines.
-Trace execution in order. Explain *why*, not just *what*.
+Work in the copy. Read the docstrings first: they are the specification.
 
 ---
 
-## Phase 1 — comprehension (8 min)
+## Phase 1: read (8 min)
 
-**1a.** Walk `POST /search` from request to response for the query `"condo"`. What
-happens at each step, and what is the shape of the data between steps?
+**1a.** Follow `search("balcony", max_rent=1200)` through the code. Name each structure it touches
+and say what is in it at that moment.
 
-**1b.** Why does `load_properties` call `faiss.normalize_L2` before building an
-`IndexFlatIP`? What would change if it didn't?
+**1b.** The class keeps three pieces of state. For each one, say which method writes it and what must
+stay true between it and the other two.
 
----
-
-## Phase 2 — bug hunt (30 min)
-
-Search for **"condo"**. You should get five condos with similar names, and the cheaper
-ones should rank higher.
-
-**2a.** The ranking is wrong. Find every defect that makes it wrong. For each one: cite
-the line, show a concrete input → wrong output, and give the smallest fix.
-
-**2b.** Count what comes back. Is it what `max_results` promised? If not, why not?
-
-**2c.** For each fix, write the test that would have caught it, as an `assert` you
-could add without starting the server.
+Write 1b down before you open the tickets. You will need it.
 
 ---
 
-## Phase 3 — feature design (20 min, spoken)
+## Phase 2: the tickets (25 min)
 
-Product wants two new filters:
+| Ticket | What the user wrote |
+|---|---|
+| A | "My limit is 1,200 a month. The first place I opened costs 1,950." |
+| B | "I searched for balcony, then ticked *pets allowed*. The list didn't change." |
+| C | "I pressed Next on a full page and got an empty one." |
+| D | "We took the balcony out of our listing text a week ago. People still find us by searching balcony." |
+| E | "I searched *quiet garden*. You have several homes with gardens, and I only got one." |
+| F | "My partner and I typed the same search on two laptops and saw the homes in a different order." |
 
-1. **Size** — square footage, a new field on every listing.
-2. **Features in natural language** — "I want a pool and parking".
+One of these is the search doing what it was specified to do.
 
-**3a.** Where does `size_sqft` live — in the embedded text, or as a structured filter?
-Pre-filter or post-filter relative to the FAISS search? Defend it.
+For each ticket:
 
-**3b.** Compare a traditional NLP approach with an LLM approach for feature matching:
-latency, cost, determinism, failure modes, maintenance.
+1. Write the shortest call, or pair of calls, that shows the complaint.
+2. Say whether it is a bug, and point to the line of the specification you judged it by.
+3. If it is a bug, name the cause in one sentence and make the smallest change that removes it.
+4. Keep your call from step 1 as a test. It should fail before your change and pass after it.
 
-**3c.** Give three concrete queries where the NLP approach returns a false positive.
+Ticket D may have more than one cause. Check that your fix works when the same search has already been run.
 
-**3d.** How would you make the LLM approach deterministic enough to ship?
+---
+
+## Phase 3: what comes next (17 min, spoken)
+
+**3a.** For the ticket that is not a bug, what would you tell the user, and what would you tell the
+product manager?
+
+**3b.** The catalogue grows from 20 listings to 2 million, and 50 listings change every second. Which of
+the three pieces of state breaks first, and what would you replace it with?
+
+**3c.** Product wants a search for "somewhere calm with outdoor space" to find the quiet garden flat.
+Describe how you would add that, what you would keep from the current search, and how you would
+measure whether results improved.
+
+**3d.** Rent is stored in two units. Where would you convert it, and what would you do about the rows
+already stored?

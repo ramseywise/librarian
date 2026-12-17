@@ -1,92 +1,59 @@
 ---
-imported_hash: 2ba8bfa4907d7ffe
-title: Jump Game — First-Principles Thinking Guide
-summary: 'For each index i from 0 to n-1: If i > farthest: return False ← Can''t reach this index farthest = max(farthest, i + nums[i]) If farthest >= n - 1: return True ← Early exit'
+title: 'Jump game: how to think about it'
+summary: 'Keep one number, the farthest stone reachable so far, and fail the moment the scan passes it.'
 order: 163
 kind: reading
 section: Coding / Dsa / Greedy / Jump game
-source: learn-ai-engineering/programming/drills/coding/dsa/greedy/jump_game/THINKING.md
+source: original
 ---
 
-# Jump Game — First-Principles Thinking Guide
+# Jump game: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: I'm standing at index 0 of an array. The value at each index tells me the *maximum* number of steps I can jump forward. Can I reach the last index?
+Try every hop from every stone you can reach: recursion with choices from 1 up to `hops[i]`. Without memory that is
+exponential. With a table of "can I reach stone `j`" it is O(n * h), where `h` is the largest hop, because each
+reachable stone marks up to `h` stones ahead. That is correct but does more work than the question needs.
 
-**Inputs**: An integer array `nums` where `nums[i] >= 0`.
-**Output**: Boolean — can I reach `nums[len(nums) - 1]`?
-**Constraints**: `1 <= len(nums) <= 10^4`, `0 <= nums[i] <= 10^5`.
+## The idea
 
-**Manual walkthrough**:
+You do not need to know which stones are reachable, only how far the reachable region extends. Reachable stones form an
+unbroken stretch from 0 to some `farthest`. This is because from any reachable stone you may take a shorter hop, so
+every stone between it and its limit is reachable too. So scan left to right keeping `farthest`. At stone `i`, if `i >
+farthest`, the stretch ended before `i` and nothing beyond it is reachable: return `False`. Otherwise `i` is reachable,
+so update `farthest = max(farthest, i + hops[i])`. If `farthest` reaches the last index, return `True`.
 
-```text
-nums = [2, 3, 1, 1, 4]
-Index 0: can jump up to 2 → reachable indices {0, 1, 2}
-Index 1: can jump up to 3 → reachable indices {0, 1, 2, 3, 4} ← reached end!
-```
+The greedy choice is not to pick a hop at all, only to remember the best reach. Taking the maximum is safe because
+reaching farther never removes an option: any stone you could reach from a nearer point is still within the stretch.
 
-## 2. Building Intuition
+## Walk through
 
-**What category?** This looks like a reachability/path problem. But the key insight is we don't need to find the *path*, just whether the destination is *reachable*.
+`[2, 1, 0, 0, 5]`:
 
-**Simpler version**: What if all values were 1? Then we can always reach the end (step by step). What causes us to get stuck? A `0` — because we can't move forward from it. So the real question is: *can we always jump over every zero?*
+| i | hops[i] | i > farthest? | farthest after |
+|---|---|---|---|
+| 0 | 2 | no | 2 |
+| 1 | 1 | no | 2 |
+| 2 | 0 | no | 2 |
+| 3 | 0 | yes, 3 > 2 | return False |
 
-**Key observation**: If I can reach index `i`, then I can reach every index from `i` to `i + nums[i]`. This means reachability is *monotonically expanding* — a greedy property.
+And `[1, 4, 0, 0, 0, 2, 0]`: farthest is 1 at stone 0, then 5 at stone 1; stones 2 to 5 stay within reach; at i = 5, `5
++ 2 = 7` reaches the last index 6, so it returns `True`.
 
-## 3. Brute Force First
+## Cost
 
-**Naive approach**: Try every possible jump from every reachable position (DFS/BFS). At each index, branch into `nums[i]` possible next positions.
+Time is O(n) where `n` is the number of stones, one pass. Space is O(1): a single integer.
 
-**Complexity**: O(2^n) in the worst case — exponential due to branching.
+## Slips
 
-**Why insufficient?** Way too slow for `n = 10^4`. We're doing redundant work: if I've already determined index 5 is reachable, I don't need to prove it again via a different path.
+- Updating `farthest` before testing `i > farthest`, so a stone you cannot reach lends its hop length to the answer.
+- Checking only the final value `farthest >= n - 1` after the loop but never stopping at a gap, which accepts `[2, 1, 0,
+  0, 5]`.
+- Treating a 0 as an immediate failure. A 0 is fine when an earlier stone already reaches past it.
+- Comparing against `n` instead of the last index `n - 1`.
 
-## 4. Identifying the Optimization
+## Go further
 
-**Repeated work**: Multiple paths can reach the same index. We don't care *how* we got there.
-
-**Key insight**: We only need to track a single number — the *farthest index reachable so far*. As we scan left to right:
-
-- If `current_index > farthest`, we're stuck → return False
-- Otherwise, update `farthest = max(farthest, i + nums[i])`
-
-**Why greedy works**: Reachability is monotonic. If index `i` is reachable and `i + nums[i] = 7`, then indices 0 through 7 are all reachable. We never need to "undo" a reach.
-
-## 5. Building the Solution Step-by-Step
-
-```text
-Initialize farthest = 0
-
-For each index i from 0 to n-1:
-    If i > farthest:
-        return False          ← Can't reach this index
-    farthest = max(farthest, i + nums[i])
-    If farthest >= n - 1:
-        return True           ← Early exit
-
-return True
-```
-
-**Dry-run**: `nums = [3, 2, 1, 0, 4]`
-
-```text
-i=0: farthest = max(0, 0+3) = 3
-i=1: farthest = max(3, 1+2) = 3
-i=2: farthest = max(3, 2+1) = 3
-i=3: farthest = max(3, 3+0) = 3   ← farthest stuck at 3, can't reach index 4
-i=4: i(4) > farthest(3) → return False ✓
-```
-
-**Edge cases**:
-
-- Single element `[0]` → already at last index → True
-- All zeros `[0, 0, 0]` → stuck at index 0 → False
-- Very large first value `[10, 0, 0, 0]` → True
-
-## 6. Complexity Analysis
-
-**Time**: O(n) — single pass through the array.
-**Space**: O(1) — only one variable (`farthest`).
-
-This is optimal because we must read every element at least once to decide reachability.
+- Return the fewest hops needed to reach the end. What does the scan track now?
+- Can you list the stones that are dead ends, from which the end is unreachable?
+- What if hops could also go backward by the same amount?

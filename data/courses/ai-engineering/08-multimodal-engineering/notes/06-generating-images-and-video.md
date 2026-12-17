@@ -2,7 +2,7 @@
 imported_hash: 6e15cdb7a3ae92e6
 title: 6 — Generating Images and Video
 summary: The invoice assistant's help pages need illustrations, and the first images looked good until someone asked for the same picture with one change.
-order: 8
+order: 9
 kind: reading
 section: Notes
 origin: synthesis

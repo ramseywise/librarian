@@ -44,7 +44,7 @@ own engineering, which no existing pillar could hold.
 |---|---|
 | Image and document input: vision-language models, OCR vs. VLM, image token cost, resolution and cropping | How a ViT cuts an image into patch tokens, measured on 8×8 digits: [DS 02/05b](../../data-science/02-deep-learning/notes/05b-transformer-encoders.md#a-token-is-a-design-choice). [DS 02/04b](../../data-science/02-deep-learning/notes/04b-vision-in-practice.md#what-a-transformer-would-need) builds ViT-B/16 from the paper's equations and sets a small one trained from scratch against the frozen ImageNet weights, on generated 64×64 shapes, not real photos. CLIP gets a summary in [chapter 01](notes/01-image-input.md), and no chapter trains it |
 | Multimodal RAG: page-as-image retrieval (ColPali), captioning vs. embedding figures, tables | Text RAG pipelines: [generative-ai/02](../../generative-ai/02-rag-retrieval/readme.md) |
-| Speech: ASR, TTS, cascaded vs. end-to-end voice pipelines, latency budgets | Building a full voice or computer-use agent: [generative-ai/07 note 03](../../generative-ai/07-agentic-applications/notes/03-real-time-multimodal-agents.md) |
+| Speech: ASR, TTS, cascaded vs. end-to-end voice pipelines, latency budgets, phone audio, biasing recognition towards product names | Building a full voice or computer-use agent: [generative-ai/07 note 03](../../generative-ai/07-agentic-applications/notes/03-real-time-multimodal-agents.md) |
 | Image and video generation as an API: prompting, editing, cost, provenance | Serving the models on GPUs: [07-inference](../07-inference-engineering/readme.md) |
 | Evaluating multimodal output: VLM hallucination, grading images and transcripts | Multimodal jailbreaks and image-borne injection: [09-safety-and-security](../09-safety-and-security/readme.md) |
 
@@ -55,7 +55,8 @@ own engineering, which no existing pillar could hold.
 An invoice assistant works on text, then meets the world. A customer photographs an invoice, and a
 downscale erases the digit that mattered. A supplier sends a PDF, and the extraction drops a row with no
 error. A user asks about prices, and the answer sits in a chart the parser threw away. A customer phones,
-and suddenly every reply has a deadline and can be interrupted. Marketing wants illustrations, and nobody
+and suddenly every reply has a deadline and can be interrupted, and the product they ask for comes out
+as a word that isn't in the catalogue. Marketing wants illustrations, and nobody
 can reproduce the one they liked. Then the benchmark says 90% and users still complain, because the test
 rewarded guessing over looking. Each chapter takes one of those failures and gives you the mechanism
 behind it, a check that catches it, and the evidence for what to do about it.
@@ -69,6 +70,7 @@ behind it, a check that catches it, and the evidence for what to do about it.
 | 02b | [Fine-tuning a vision-language model](notes/02b-fine-tuning-a-vision-language-model.md) | When prompts aren't enough, what do you train, and what can quietly undo it? |
 | 03 | [Multimodal RAG](notes/03-multimodal-rag.md) | How do you retrieve an answer that exists only in a chart? |
 | 04 | [Speech and voice agents](notes/04-speech-and-voice-agents.md) | Cascade or speech-to-speech, and how do you spend the latency budget? |
+| 04b | [Phone lines and product vocabulary](notes/04b-phone-lines-and-product-vocabulary.md) | What does a phone line do to the audio, and how do you get product names right? |
 | 05 | [How image generators work](notes/05-how-image-generators-work.md) | What happens between noise and picture, and which families compete with diffusion? |
 | 06 | [Generating images and video](notes/06-generating-images-and-video.md) | Which controls do you set and record, and how do you handle provenance? |
 | 06b | [Editing and customizing images](notes/06b-editing-and-customizing-images.md) | How do you change one region of an image, or teach a model one subject, without a re-roll? |
@@ -107,6 +109,7 @@ the checks into one scorecard. Attacks that arrive through an image, a document 
 - Route per page: a text layer is cheaper and often more accurate than OCR or vision, and the 95th percentile page can cost twenty times the median.
 - On visually rich pages, improve ingestion before you swap embedders, and use late interaction as a second stage.
 - For a voice agent, write the budget down per stage at the 95th percentile, and commit only what the caller heard to history.
+- On a phone call, give the recogniser a short phrase list built for that caller, test it on speech that contains none of the phrases, and read back when the top two matches are close.
 - Pin and record the seed, sampler, steps, guidance and model version with every generated image.
 - Score fields and critical terms, not only edit distance or WER. One wrong digit looks almost perfect on both.
 - Build tests in which the shortcut fails: paired images, rotated options and plausible absent objects.
@@ -120,9 +123,10 @@ Every chapter's code runs on synthetic data with `uv run --with numpy --with pil
 "Try it" sections are the exercises. [`practice/invoice_pipeline.py`](practice/invoice_pipeline.py) runs generated invoices
 through routing, extraction and checks, for [chapter 2](notes/02-document-understanding.md#a-pipeline-you-can-run), and scores
 field F1 and cost per document: `uv run invoice_pipeline.py`, from `practice/`. It takes a few minutes on a laptop CPU, and
-it calls no vision model. Three more labs run in seconds on synthetic fixtures: [`practice/multimodal_rag_lab.py`](practice/multimodal_rag_lab.py)
+it calls no vision model. Four more labs run in seconds on synthetic fixtures: [`practice/multimodal_rag_lab.py`](practice/multimodal_rag_lab.py)
 for [chapter 3](notes/03-multimodal-rag.md), [`practice/voice_turn_lab.py`](practice/voice_turn_lab.py) for
-[chapter 4](notes/04-speech-and-voice-agents.md) and [`practice/pair_eval_lab.py`](practice/pair_eval_lab.py) for
+[chapter 4](notes/04-speech-and-voice-agents.md), [`practice/phone_line_lab.py`](practice/phone_line_lab.py) for
+[chapter 4b](notes/04b-phone-lines-and-product-vocabulary.md) and [`practice/pair_eval_lab.py`](practice/pair_eval_lab.py) for
 [chapter 7](notes/07-evaluating-multimodal-systems.md). [`practice/voice_stream_lab.py`](practice/voice_stream_lab.py) takes
 chapter 4 down to audio samples: VAD, endpointing and barge-in by task cancellation on generated waveforms, in under a
 minute, with an optional `--asr` flag that downloads a small speech model. [`practice/drawing_extraction_lab.py`](practice/drawing_extraction_lab.py)

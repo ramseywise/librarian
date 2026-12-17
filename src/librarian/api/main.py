@@ -16,9 +16,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.requests import Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.routing import Route
 
 from librarian import release, retrieval
 from librarian.api import prom
+from librarian.api.hosted_mcp import MCP_PATH, HostedMcp
 from librarian.api.routers import graph
 from librarian.api.routers.account import router as account_router
 from librarian.api.routers.auth import router as auth_router
@@ -155,7 +157,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     retrieval.set_handle(handle)
     handle.start()
     _install_reload_signal(handle)
-    jobs: list[Callable[[], None]] = [] if skip_warmup else [_warm_course_data]
+    jobs: list[Callable[[], None]] = []
     try:
         from librarian.retrieval.embeddings import warmup
     except ImportError as e:
@@ -164,6 +166,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         # Warmup in background so server accepts connections immediately
         if not skip_warmup:
             jobs.append(warmup)
+    # The model first: every search waits until it is loaded.
+    if not skip_warmup:
+        jobs.append(_warm_course_data)
     if get_settings().dev_watch:
         watcher = _start_watcher()
     poller = _start_task(poll_releases()) if get_settings().release_url else None
@@ -172,9 +177,11 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     )
     if jobs:
         _in_background(lambda: _run_in_order(jobs))
+    mcp_scope = hosted_mcp.app.lifespan(hosted_mcp.app) if hosted_mcp else contextlib.nullcontext()
     log.info("api.startup.ready", seconds=round(time.perf_counter() - _PROCESS_T0, 2))
     try:
-        yield
+        async with mcp_scope:
+            yield
     finally:
         retrieval.set_handle(None)
         await _shutdown(watcher, poller, log_pruner)
@@ -285,6 +292,11 @@ app.include_router(voice_router)
 if get_settings().tools_enabled:  # LIBRARIAN_TOOLS_ENABLED=false: no remote MCP tool surface
     app.include_router(tools_router)
 app.include_router(wiki_health_router)
+# The MCP server over HTTP. A plain route: it checks its own callers (hosted_mcp.py), since
+# `current_user` would refuse a read-only key on a POST.
+hosted_mcp = HostedMcp() if get_settings().mcp_access != "off" else None
+if hosted_mcp:
+    app.router.routes.append(Route(MCP_PATH, endpoint=hosted_mcp, include_in_schema=False))
 
 
 @app.get("/healthz")

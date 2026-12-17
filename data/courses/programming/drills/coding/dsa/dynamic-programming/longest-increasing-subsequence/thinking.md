@@ -1,64 +1,60 @@
 ---
-imported_hash: 9116edd7f0588d5e
-title: Longest Increasing Subsequence — First-Principles Thinking Guide
-summary: 'i=1 (9): no j where nums[j]<9 in valid range except none → dp[1]=1 i=2 (2): no j where nums[j]<2 → dp[2]=1 i=3 (5): j=2: nums[2]=2<5 → dp[3]=max(1, 1+1)=2 i=4 (3): j=2: nums[2]=2<3 → dp[4]=max(1, 1+1)=2 i=5 (7): j=2: 2<7→dp=2, j=3: 5<7→dp=m…'
+title: 'Longest increasing subsequence: how to think about it'
+summary: 'From the O(n^2) table to a sorted list of smallest tails that a binary search can maintain.'
 order: 149
 kind: reading
 section: Coding / Dsa / Dynamic programming / Longest increasing subsequence
-source: learn-ai-engineering/programming/drills/coding/dsa/dynamic_programming/longest_increasing_subsequence/THINKING.md
+source: original
 ---
 
-# Longest Increasing Subsequence — First-Principles Thinking Guide
+# Longest increasing subsequence: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Find the longest subsequence (not necessarily contiguous) where each element is strictly greater than the previous.
+Trying every subsequence is `2^n`. The standard dynamic programming step is cheaper: let `best[i]` be the longest rising
+subsequence ending exactly at index `i`. Then `best[i] = 1 + max(best[j])` over earlier `j` with `values[j] <
+values[i]`. That is O(n^2), fine for a few thousand items and too slow for 100,000.
 
-**Key distinction**: *Subsequence* ≠ *subarray*. Elements don't need to be adjacent, just in the original order.
+## The idea
 
-## 2. Building Intuition
+Keep a different table. Let `tails[k]` be the smallest possible last value of any rising subsequence of length `k + 1`
+found so far. Two facts make it work. First, `tails` is always strictly increasing: a length-3 subsequence contains a
+length-2 one ending lower. Second, for a new value `x`, the longest subsequence it can extend is the one at the largest
+`k` with `tails[k] < x`. So `x` either lands past the end, extending the best length by one, or it replaces the first
+tail that is `>= x`, giving a smaller or equal tail for that length. A smaller tail is never worse, because anything
+that could follow the old tail can follow the new one. Finding that spot in a sorted list is a binary search.
 
-**What category?** Optimization over subsequences → **Dynamic Programming**.
+The length of `tails` is the answer. The list is not itself the subsequence, only a record of the best endings.
 
-**Why DP?** At each element, we make a choice: include it in the LIS or skip it. The optimal choice depends on what came before — this is optimal substructure with overlapping subproblems.
+## Walk through
 
-**Subproblem**: `dp[i]` = length of the longest increasing subsequence *ending at* index `i`.
+`[4, 9, 5, 6, 7, 2, 8]`:
 
-## 3. Brute Force First
+| Value | Action | tails |
+|---|---|---|
+| 4 | append | 4 |
+| 9 | append | 4, 9 |
+| 5 | replace 9 | 4, 5 |
+| 6 | append | 4, 5, 6 |
+| 7 | append | 4, 5, 6, 7 |
+| 2 | replace 4 | 2, 5, 6, 7 |
+| 8 | append | 2, 5, 6, 7, 8 |
 
-**Naive**: Generate all 2^n subsequences, check each for being increasing, return max length.
+The length is 5. Note that `2, 5, 6, 7, 8` is not a real subsequence, since 2 comes after 5; only the length is trusted.
 
-**Complexity**: O(2^n · n) — totally impractical.
+## Cost
 
-## 4. Identifying the Optimization
+Time is `O(n log n)`, one binary search per value, where `n` is the number of readings. Space is O(n) for `tails`.
 
-**Recurrence**: For each `i`, look at all `j < i`. If `nums[j] < nums[i]`, we can extend the LIS ending at `j`: `dp[i] = max(dp[j] + 1)` for all valid `j`.
+## Slips
 
-**Base case**: `dp[i] = 1` for all `i` (each element alone is an LIS of length 1).
+- Using `bisect_right`, which lets an equal value extend the list and counts `[5, 5, 5]` as 3.
+- Reading `tails` as the answer subsequence. It is only correct for its length.
+- Treating `best[i]` as the global answer and returning `best[-1]` instead of the maximum.
+- Returning 0 for a single element; the answer for one reading is 1.
 
-**Answer**: `max(dp)` — the LIS can end anywhere.
+## Go further
 
-## 5. Building the Solution Step-by-Step
-
-**Dry-run**: `[10, 9, 2, 5, 3, 7, 101, 18]`
-
-```text
-dp starts: [1, 1, 1, 1, 1, 1, 1, 1]
-
-i=1 (9):  no j where nums[j]<9 in valid range except none → dp[1]=1
-i=2 (2):  no j where nums[j]<2 → dp[2]=1
-i=3 (5):  j=2: nums[2]=2<5 → dp[3]=max(1, 1+1)=2
-i=4 (3):  j=2: nums[2]=2<3 → dp[4]=max(1, 1+1)=2
-i=5 (7):  j=2: 2<7→dp=2, j=3: 5<7→dp=max(2,2+1)=3, j=4: 3<7→dp=max(3,2+1)=3
-i=6 (101): best from j=5 → dp[6]=3+1=4
-i=7 (18): best from j=5 → dp[7]=3+1=4
-
-dp = [1, 1, 1, 2, 2, 3, 4, 4] → max = 4 ✓
-```
-
-## 6. Complexity Analysis
-
-**Time**: O(n²) — double loop.
-**Space**: O(n) — dp array.
-
-**Note**: An O(n log n) solution exists using patience sorting (binary search on a "tails" array), but the O(n²) approach is clearer for learning.
+- How would you recover one actual longest subsequence, not only its length?
+- What changes if non-decreasing runs should count?
+- How many distinct longest subsequences are there? Does the tails table help?

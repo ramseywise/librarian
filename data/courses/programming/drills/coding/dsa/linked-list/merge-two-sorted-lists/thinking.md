@@ -1,46 +1,57 @@
 ---
-imported_hash: f5f6488946469d36
-title: Merge Two Sorted Lists — First-Principles Thinking Guide
-summary: 'While both lists have nodes: If list1.val <= list2.val: current.next = list1; list1 = list1.next Else: current.next = list2; list2 = list2.next current = current.next'
+title: 'Merge two sorted lists: how to think about it'
+summary: 'Always attach the smaller front node to the tail of the result, and hand over the rest when one list runs out.'
 order: 177
 kind: reading
 section: Coding / Dsa / Linked list / Merge two sorted lists
-source: learn-ai-engineering/programming/drills/coding/dsa/linked_list/merge_two_sorted_lists/THINKING.md
+source: original
 ---
 
-# Merge Two Sorted Lists — First-Principles Thinking Guide
+# Merge two sorted lists: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Given two sorted linked lists, combine them into one sorted list using the existing nodes.
+Copy every value into a Python list, sort it, and build a new linked list. That costs O((m + n) log (m + n)) time and
+O(m + n) extra space, and it ignores the fact that both inputs are already in order. It also throws away the original
+nodes, which breaks stability if callers hold references to them.
 
-## 2. Building Intuition
+## The idea
 
-**This is the merge step of merge sort**. Compare the heads of both lists, take the smaller, advance that pointer. Repeat.
+The smallest remaining element is always at the front of one of the two lists. So repeat: compare the two fronts,
+detach the smaller one, and append it to the result. The invariant is that the result so far holds the smallest
+elements of both lists in sorted order, and everything left in `a` and `b` is at least as large as its tail. Taking the
+smaller front keeps that true.
 
-**Dummy head pattern**: Using a sentinel node as the starting point eliminates edge cases for "which node is the new head?"
+A dummy head node means the first append needs no special case. When one list runs out, the other is already sorted and
+every node in it is at least as large as the tail, so link the whole remainder with one assignment instead of looping.
+For stability, take from `a` when the fronts are equal: use `b.val < a.val` as the test to pick `b`.
 
-## 3. Building the Solution
+## Walk through
 
-```text
-dummy = ListNode(-1)
-current = dummy
+`a = 1, 4, 6` and `b = 2, 4, 9`:
 
-While both lists have nodes:
-    If list1.val <= list2.val:
-        current.next = list1; list1 = list1.next
-    Else:
-        current.next = list2; list2 = list2.next
-    current = current.next
+| a front | b front | taken | result so far |
+|---|---|---|---|
+| 1 | 2 | a: 1 | 1 |
+| 4 | 2 | b: 2 | 1, 2 |
+| 4 | 4 | a: 4 (tie) | 1, 2, 4 |
+| 6 | 4 | b: 4 | 1, 2, 4, 4 |
+| 6 | 9 | a: 6 | 1, 2, 4, 4, 6 |
+| none | 9 | rest of b | 1, 2, 4, 4, 6, 9 |
 
-current.next = whichever list still has nodes
+## Cost
 
-return dummy.next
-```
+O(m + n) time, since each node is looked at once, and O(1) extra space: one dummy node and a few pointers. The nodes are
+reused, so the input lists no longer exist as separate lists afterwards.
 
-**Edge cases**: One or both lists empty → handled by the final assignment.
+## Slips
 
-## 4. Complexity Analysis
+- Using `<=` the wrong way round and breaking stability. Equal values must come from `a`.
+- Forgetting to link the leftover list, which silently drops the tail of the longer list.
+- Returning `dummy` instead of `dummy.next`.
+- Not advancing the chosen list after taking its node, which loops forever.
 
-**Time**: O(n + m) — each node processed once.
-**Space**: O(1) — we reuse existing nodes, only create one dummy node.
+## Go further
+
+- How would you write the recursive version, and how deep does its call stack get for two lists of 100,000 nodes?
+- What changes if the lists are in descending order, or if one is ascending and the other descending?

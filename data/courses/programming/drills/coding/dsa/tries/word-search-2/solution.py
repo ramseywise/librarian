@@ -1,102 +1,80 @@
-"""
-https://leetcode.com/problems/word-search-ii/
+"""Find which dictionary words can be traced through a letter grid, using a trie to share the work."""
+from __future__ import annotations
 
-Given an m x n board of characters and a list of strings words, return all
-words on the board. Each word must be constructed from letters of sequentially
-adjacent cells (horizontally or vertically), where the same cell may not be
-used more than once per word.
-
-Example:
-    board = [["o","a","a","n"],
-             ["e","t","a","e"],
-             ["i","h","k","r"],
-             ["i","f","l","v"]]
-    words = ["oath","pea","eat","rain"]
-    Output: ["eat","oath"]
-"""
+import random
 
 
 class TrieNode:
-    """Trie node for efficient prefix matching."""
-    def __init__(self):
-        self.children = {}
-        self.word = None  # Store the complete word at leaf nodes
+    def __init__(self) -> None:
+        self.children: dict[str, TrieNode] = {}
+        self.word: str | None = None
 
 
-class Solution:
-    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
-        # ------------------------------------------------------------------
-        # TRIE + BACKTRACKING INSIGHT:
-        # 1. Build a Trie from all target words → efficient prefix checking
-        # 2. DFS from every cell on the board
-        # 3. At each step, check if the current path is a valid Trie prefix
-        #    If not → prune (don't explore further)
-        #    If we reach a word end → add to results
-        # ------------------------------------------------------------------
+def find_words(grid: list[list[str]], words: list[str]) -> list[str]:
+    """Words traceable by stepping up, down, left or right without reusing a cell, sorted."""
+    root = TrieNode()
+    for word in words:
+        node = root
+        for ch in word:
+            node = node.children.setdefault(ch, TrieNode())
+        node.word = word
 
-        # Step 1: Build the Trie from all target words
-        root = TrieNode()
-        for word in words:
-            node = root
-            for char in word:
-                if char not in node.children:
-                    node.children[char] = TrieNode()
-                node = node.children[char]
-            node.word = word  # Mark the end of each word
+    found: set[str] = set()
+    rows, cols = len(grid), len(grid[0]) if grid else 0
 
-        rows, cols = len(board), len(board[0])
-        result = []
+    def walk(r: int, c: int, parent: TrieNode) -> None:
+        ch = grid[r][c]
+        node = parent.children.get(ch)
+        if node is None:
+            return
+        if node.word is not None:
+            found.add(node.word)
+        grid[r][c] = "#"  # marks the cell as used on this path; restored on the way back
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != "#":
+                walk(nr, nc, node)
+        grid[r][c] = ch
 
-        # Step 2: DFS with backtracking
-        def dfs(r: int, c: int, parent: TrieNode) -> None:
-            char = board[r][c]
-
-            # Step 3: Check if current char is a valid Trie prefix
-            if char not in parent.children:
-                return  # Prune — no word starts with this prefix
-
-            node = parent.children[char]
-
-            # Step 4: Check if we've found a complete word
-            if node.word is not None:
-                result.append(node.word)
-                node.word = None  # Avoid duplicates
-
-            # Step 5: Mark the cell as visited (using a sentinel)
-            board[r][c] = '#'
-
-            # Step 6: Explore all 4 directions
-            for dr, dc in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
-                nr, nc = r + dr, c + dc
-                if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] != '#':
-                    dfs(nr, nc, node)
-
-            # Step 7: Backtrack — restore the cell
-            board[r][c] = char
-
-            # Step 8: Optimization — prune empty Trie branches
-            if not node.children:
-                del parent.children[char]
-
-        # Step 9: Start DFS from every cell
-        for r in range(rows):
-            for c in range(cols):
-                dfs(r, c, root)
-
-        return result
+    for r in range(rows):
+        for c in range(cols):
+            walk(r, c, root)
+    return sorted(found)
 
 
-# ---- Quick verification ----
-s = Solution()
-board = [
-    ["o", "a", "a", "n"],
-    ["e", "t", "a", "e"],
-    ["i", "h", "k", "r"],
-    ["i", "f", "l", "v"]
-]
-print(sorted(s.findWords(board, ["oath", "pea", "eat", "rain"])))
-# Expected: ['eat', 'oath']
+def find_words_each(grid: list[list[str]], words: list[str]) -> list[str]:
+    """Brute force: one separate search per word."""
+    rows, cols = len(grid), len(grid[0]) if grid else 0
 
-board2 = [["a", "b"], ["c", "d"]]
-print(s.findWords(board2, ["abcb"]))
-# Expected: []
+    def has(word: str, r: int, c: int, used: frozenset[tuple[int, int]]) -> bool:
+        if grid[r][c] != word[0]:
+            return False
+        if len(word) == 1:
+            return True
+        used = used | {(r, c)}
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in used and has(word[1:], nr, nc, used):
+                return True
+        return False
+
+    return sorted({w for w in words if any(has(w, r, c, frozenset()) for r in range(rows) for c in range(cols))})
+
+
+if __name__ == "__main__":
+    board = [list("cats"), list("orae"), list("dent")]
+    dictionary = ["cat", "cats", "care", "card", "code", "tea", "ten", "seat", "rat", "zoo", "cod"]
+    expected = ["care", "cat", "cats", "cod", "code", "rat", "seat", "tea"]
+    assert find_words(board, dictionary) == expected
+    assert board == [list("cats"), list("orae"), list("dent")]  # the grid is left as it was found
+    assert find_words(board, ["ten", "card", "zoo"]) == []  # diagonal steps and missing letters do not count
+    assert find_words([list("aa")], ["aaa", "aa"]) == ["aa"]  # a cell is used once per word
+    assert find_words([], ["a"]) == [] and find_words(board, []) == []
+    assert find_words([list("a")], ["a", "a"]) == ["a"]
+    rng = random.Random(2)
+    for _ in range(150):
+        w, h = rng.randint(1, 4), rng.randint(1, 4)
+        g = [[rng.choice("abc") for _ in range(w)] for _ in range(h)]
+        ws = ["".join(rng.choice("abc") for _ in range(rng.randint(1, 5))) for _ in range(8)]
+        assert find_words([row[:] for row in g], ws) == find_words_each(g, ws)
+    print("ok")

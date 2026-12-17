@@ -1,7 +1,6 @@
 ---
-imported_hash: 34dca129a2993cfe
 title: LC 97 — Interleaving String
-summary: Given strings s1, s2, and s3, return true if s3 can be formed by interleaving the characters of s1 and s2 while preserving the left-to-right order within each.
+summary: 'Decide whether a merged log can be split into two source logs that keep their own order, the interleaving string problem, solved with dynamic programming.'
 order: 47
 kind: drill
 section: Coding / Algorithms
@@ -12,80 +11,153 @@ timebox_min: 25
 wiki:
 - dynamic-programming
 url: https://leetcode.com/problems/interleaving-string/
-source: learn-ai-engineering/programming/drills/coding/algorithms/097-interleaving-string.md
+source: original
 ---
 
 ## Prompt
 
-Given strings `s1`, `s2`, and `s3`, return `true` if `s3` can be formed by
-interleaving the characters of `s1` and `s2` while preserving the left-to-right
-order within each. This requires `len(s1) + len(s2) == len(s3)`.
-Example: `s1 = "aabcc"`, `s2 = "dbbca"`, `s3 = "aadbbcbcac"` -> `true`.
+Two sensors, A and B, each send a stream of letters to a logger. The logger writes them into one combined stream, and
+within the combined stream the letters from A keep A's order and the letters from B keep B's order. The two streams
+can be mixed in any pattern. This is called an interleaving of two strings.
+
+Write `is_merge(a, b, merged)` returning `True` if `merged` can be made by interleaving `a` and `b`, using every
+letter of both exactly once.
+
+- Letters can repeat across the streams, so a greedy choice such as "take from A when it matches" is not enough.
+- Each string can be up to 1,500 letters long, so trying every interleaving is hopeless. Aim for `O(len(a) * len(b))`.
+- Empty strings are allowed on any side. Two empty strings merge to the empty string.
+
+Example: `is_merge("ab", "ac", "acab")` is `True`. Take `a`, `c` from B, then `a`, `b` from A. Taking the first `a`
+from A instead leads to a dead end, because `c` is not the next letter of A and B would still start with `a`.
 
 ## Starter
 
-Blank file in `programming/drills/coding/scratch/`. Write the signature first, then say it out loud.
+```python
+def is_merge(a: str, b: str, merged: str) -> bool:
+    raise NotImplementedError
+```
 
 ## Tests
 
-Turn every example in the prompt into an `assert`, then add the edge cases you named while clarifying (empty input, one element, duplicates, the largest size) before you call it done.
+Put your function above this block in a file and run it. Every assertion must pass.
+
+```python
+import random
+from itertools import combinations
+
+assert is_merge("ab", "ac", "acab") is True
+assert is_merge("ab", "ac", "abca") is False
+# empty strings
+assert is_merge("", "", "") is True
+assert is_merge("", "xy", "xy") is True
+assert is_merge("xy", "", "yx") is False
+# lengths that cannot add up
+assert is_merge("a", "b", "abc") is False
+assert is_merge("ab", "c", "ab") is False
+# order inside one source must be kept
+assert is_merge("ab", "cd", "acdb") is True
+assert is_merge("ab", "cd", "bacd") is False
+# right letters, wrong counts
+assert is_merge("aa", "b", "abb") is False
+# greedy trap: the first letter fits A, but A is the wrong choice
+assert is_merge("aab", "aac", "aaabac") is True
+assert is_merge("aab", "aac", "aacaab") is True
+
+
+def slow(a, b, merged):
+    if len(a) + len(b) != len(merged):
+        return False
+    for picks in combinations(range(len(merged)), len(a)):
+        chosen = set(picks)
+        first = "".join(merged[i] for i in picks)
+        second = "".join(merged[i] for i in range(len(merged)) if i not in chosen)
+        if first == a and second == b:
+            return True
+    return False
+
+
+rng = random.Random(0)
+for _ in range(600):
+    a = "".join(rng.choice("ab") for _ in range(rng.randint(0, 5)))
+    b = "".join(rng.choice("ab") for _ in range(rng.randint(0, 5)))
+    if rng.random() < 0.5:
+        # build a real interleaving, then maybe spoil it
+        x, y, merged = list(a), list(b), []
+        while x or y:
+            merged.append(x.pop(0) if x and (not y or rng.random() < 0.5) else y.pop(0))
+        merged = "".join(merged)
+        if rng.random() < 0.3 and merged:
+            i = rng.randrange(len(merged))
+            merged = merged[:i] + rng.choice("ab") + merged[i + 1:]
+    else:
+        merged = "".join(rng.choice("ab") for _ in range(len(a) + len(b)))
+    assert is_merge(a, b, merged) == slow(a, b, merged), (a, b, merged)
+# 1,500 + 1,500 letters that almost fit: plain recursion explores an astronomical number of paths
+assert is_merge("a" * 1500, "a" * 1500, "a" * 3000) is True
+assert is_merge("a" * 1500, "a" * 1500, "a" * 2999 + "b") is False
+```
 
 ## Hints
 
-One at a time — open the next only after trying with the last.
+One at a time. Open the next only after trying with the last.
 
 <details><summary>Hint 1</summary>
 
-Track how many characters have been consumed from each of the two source strings as you match against the target.
+Think of the merged string being read left to right. At each letter you have used some letters of `a` and some of `b`.
+How many numbers describe that situation, and how many different situations can there be?
 
 </details>
 
 <details><summary>Hint 2</summary>
 
-At each pair of consumption counts, the next target character can only come from one of the two strings. Build a table of reachable states.
+Let `ok[i][j]` mean "the first `i` letters of `a` and the first `j` letters of `b` can make the first `i + j` letters
+of `merged`". The last letter was either `a[i - 1]` or `b[j - 1]`. Which earlier cells does each case need?
 
 </details>
 
 <details><summary>Hint 3</summary>
 
-A 2D table over prefixes of the two source strings solves it in O(n*m) time.
+Check the lengths first. Set `ok[0][0] = True`. Then
+`ok[i][j] = (ok[i-1][j] and a[i-1] == merged[i+j-1]) or (ok[i][j-1] and b[j-1] == merged[i+j-1])`. Read `ok[la][lb]`.
+You only need the previous row, so one list of length `lb + 1` is enough.
 
 </details>
 
 ## Solution
 
-<details><summary>Solution: reference approach</summary>
+<details><summary>Solution: dynamic programming over letters used</summary>
 
-Decide whether s3 is formed by interleaving s1 and s2 while preserving each string's order. Match from the front: the next character of s3 must come from s1 or s2, so recurse on both options. Memoize on the pair (i, j) of positions consumed in s1 and s2 so each state is solved once. The equivalent bottom-up form fills a DP table where `dp[i][j]` is true when `s1[:i]` and `s2[:j]` interleave to form `s3[:i+j]`. Each cell is reachable either from above (consume an s1 char) or from the left (consume an s2 char).
+A state is how many letters of each source have been consumed, which fixes the position in `merged`. A state is
+reachable if the state one letter earlier was reachable and the letter just placed matches the next letter of that
+source. Both ways of arriving are tried, so no choice is ever committed to early. Only one row of the table is live at
+a time.
 
 ```python
-if len(s1) + len(s2) != len(s3): return false
-dp[0][0] = true
-for i in 1..len(s1): dp[i][0] = dp[i-1][0] and s1[i-1] == s3[i-1]
-for j in 1..len(s2): dp[0][j] = dp[0][j-1] and s2[j-1] == s3[j-1]
-for i in 1..len(s1):
-    for j in 1..len(s2):
-        dp[i][j] = (dp[i-1][j] and s1[i-1] == s3[i+j-1])
-                or (dp[i][j-1] and s2[j-1] == s3[i+j-1])
-return dp[len(s1)][len(s2)]
+def is_merge(a: str, b: str, merged: str) -> bool:
+    if len(a) + len(b) != len(merged):
+        return False
+    ok = [False] * (len(b) + 1)
+    for i in range(len(a) + 1):
+        for j in range(len(b) + 1):
+            if i == 0 and j == 0:
+                ok[j] = True
+                continue
+            from_a = i > 0 and ok[j] and a[i - 1] == merged[i + j - 1]
+            from_b = j > 0 and ok[j - 1] and b[j - 1] == merged[i + j - 1]
+            ok[j] = from_a or from_b
+    return ok[len(b)]
 ```
 
-**Complexity** — time O(n*m); space O(n*m)
-
-Full Python solution: `LeetCodeCheat/interleaving-string.py` (local only — `programming/drills/python/leetcode/` is a gitignored nested repo).
+**Complexity**: O(len(a) * len(b)) time. O(len(b)) memory, since each row only needs the row before it and the cell to
+its left.
 
 </details>
 
 ## Notes
 
-Follow-ups an interviewer may push on:
-
-- Reduce the DP to O(min(n, m)) memory with a rolling row.
-- Reconstruct one valid interleaving instead of just a yes/no answer.
-- Why does a purely greedy (non-DP) match fail?
-
-Sources:
-
-- [LeetCode - Interleaving String](https://leetcode.com/problems/interleaving-string/)
-
-Adapted from [ai-engineering-gym](https://github.com/alexeygrigorev/ai-engineering-gym) `content/coding/097-interleaving-string.yaml`.
+- **Common slip**: a greedy scan that takes from `a` whenever it matches. The example `"ab"`, `"ac"`, `"acab"` fails
+  under it.
+- **Another slip**: not comparing lengths first. Strings with the right letters but the wrong total length can slip
+  through a table that is only read at one corner.
+- **Follow-up**: can you stop early when a whole row of the table is false?
+- Similar problem: [LeetCode 97](https://leetcode.com/problems/interleaving-string/).

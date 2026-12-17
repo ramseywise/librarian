@@ -1,37 +1,57 @@
 ---
-imported_hash: 8f70e0724bfa9f27
-title: Detect Cycle in Linked List — First-Principles Thinking Guide
-summary: 'Use two pointers: slow (moves 1 step) and fast (moves 2 steps).'
+title: 'Detect a cycle: how to think about it'
+summary: 'Two pointers at different speeds must meet if a loop exists, and fast reaching the end proves there is none.'
 order: 175
 kind: reading
 section: Coding / Dsa / Linked list / Detect cycle
-source: learn-ai-engineering/programming/drills/coding/dsa/linked_list/detect_cycle/THINKING.md
+source: original
 ---
 
-# Detect Cycle in Linked List — First-Principles Thinking Guide
+# Detect a cycle: how to think about it
 
-## 1. Understanding the Problem
+## Start from the obvious
 
-**Restate**: Determine if a linked list has a cycle.
+Walk the list and keep a set of the ids of the nodes already visited. If the next node is in the set you have a loop;
+if you reach `None` you do not. It is correct and easy, but it holds up to n ids, so memory grows with the list. The
+problem asks for constant space.
 
-## 2. Key Insight (Floyd's Tortoise and Hare)
+## The idea
 
-Use two pointers: slow (moves 1 step) and fast (moves 2 steps). If there's a cycle, fast will eventually meet slow inside the cycle. If no cycle, fast reaches null.
+Move two pointers: `slow` by one node per step and `fast` by two. Without a loop, `fast` falls off the end and you
+return `False`. With a loop, both end up circling inside it. Inside the loop, measure the gap from `fast` back to `slow`
+along the direction of travel. Each step `fast` gains one node on `slow`, so the gap shrinks by exactly 1. A gap that
+drops by 1 each step must hit 0, and it cannot jump over 0, so they meet. This is why the step ratio is 2 to 1: any
+larger difference could skip past the other pointer when the loop is short.
 
-## 3. Building the Solution
+## Walk through
 
-```text
-slow = fast = head
-While fast and fast.next:
-    slow = slow.next
-    fast = fast.next.next
-    If slow == fast: return True
-Return False
-```
+`3 -> 1 -> 4 -> 1 -> 5` with the last node pointing at index 1. Index in brackets.
 
-**Why it works**: In a cycle, the gap between fast and slow decreases by 1 each step, so they must meet.
+| step | slow | fast |
+|---|---|---|
+| start | 0 (3) | 0 (3) |
+| 1 | 1 (1) | 2 (4) |
+| 2 | 2 (4) | 4 (5) |
+| 3 | 3 (1) | 2 (4) via 1 |
+| 4 | 4 (5) | 4 (5) via 3 |
 
-## 4. Complexity
+At step 4 both stand on the last node, so they are the same object and the function returns `True`. The same list with
+a `None` tail has `fast` land on the last node at step 2, then run out of nodes on step 3, and returns `False`.
 
-**Time**: O(n).
-**Space**: O(1).
+## Cost
+
+O(n) time for n nodes: the slow pointer enters the loop within n steps and the gap then closes in at most the loop
+length. Space is O(1). The set version is also O(n) time but O(n) space.
+
+## Slips
+
+- Comparing `slow.val == fast.val`. Repeated values report loops that do not exist.
+- Testing `slow is fast` before moving them, so a one-node list reports `True` at the start.
+- Evaluating `fast.next.next` when `fast.next` is `None`.
+- Using a `while slow != fast` loop with a custom `__eq__` on the node, which compares values by accident.
+
+## Go further
+
+- Which nodes can you prove the pointers meet on, and does it depend on where the loop starts?
+- How would you detect a loop in a graph reachable from a single start node where each node has one successor, such as
+  a function applied repeatedly to a number?

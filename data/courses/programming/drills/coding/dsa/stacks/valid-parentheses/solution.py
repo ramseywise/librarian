@@ -1,56 +1,48 @@
-"""
-https://leetcode.com/problems/valid-parentheses/
+"""Check that (), [] and {} are balanced and correctly nested, ignoring other characters, with a stack."""
+from __future__ import annotations
 
-Given a string s containing just the characters '(', ')', '{', '}', '[' and ']',
-determine if the input string is valid.
+import random
 
-A string is valid if:
-  1. Open brackets are closed by the same type of brackets.
-  2. Open brackets are closed in the correct order.
-  3. Every close bracket has a corresponding open bracket of the same type.
-
-Example: s = "()[]{}" → True
-Example: s = "(]"    → False
-Example: s = "([)]"  → False
-"""
+PARTNER = {")": "(", "]": "[", "}": "{"}
+OPENERS = set(PARTNER.values())
 
 
-class Solution:
-    def isValid(self, s: str) -> bool:
-        # ------------------------------------------------------------------
-        # STACK INSIGHT: When we see an opening bracket, we "expect" a
-        # matching close later. The most recently opened bracket must be
-        # closed first (LIFO order). This is exactly what a stack models.
-        # ------------------------------------------------------------------
-
-        # Step 1: Define a mapping from closing to opening brackets
-        matching = {')': '(', '}': '{', ']': '['}
-
-        # Step 2: Initialize an empty stack
-        stack = []
-
-        # Step 3: Process each character
-        for char in s:
-            if char in matching:
-                # Step 4a: It's a closing bracket.
-                #          Pop the top of the stack and check for a match.
-                top = stack.pop() if stack else '#'  # '#' is a sentinel for empty stack
-                if top != matching[char]:
-                    # Mismatch! Not valid.
-                    return False
-            else:
-                # Step 4b: It's an opening bracket. Push onto stack.
-                stack.append(char)
-
-        # Step 5: Valid only if all opening brackets were matched (stack is empty)
-        return len(stack) == 0
+def is_balanced(s: str) -> bool:
+    stack: list[str] = []
+    for ch in s:
+        if ch in OPENERS:
+            stack.append(ch)
+        elif ch in PARTNER:
+            # A closer may only close the newest unclosed opener.
+            if not stack or stack.pop() != PARTNER[ch]:
+                return False
+    return not stack
 
 
-# ---- Quick verification ----
-s = Solution()
-print(s.isValid("()"))       # Expected: True
-print(s.isValid("()[]{}"))   # Expected: True
-print(s.isValid("(]"))       # Expected: False
-print(s.isValid("([)]"))     # Expected: False
-print(s.isValid("{[]}"))     # Expected: True
-print(s.isValid(""))         # Expected: True  (empty string is valid)
+def is_balanced_by_removal(s: str) -> bool:
+    """Quadratic reference: strip the characters that are not brackets, then delete adjacent pairs until stable."""
+    s = "".join(c for c in s if c in OPENERS or c in PARTNER)
+    while True:
+        shorter = s.replace("()", "").replace("[]", "").replace("{}", "")
+        if shorter == s:
+            return s == ""
+        s = shorter
+
+
+if __name__ == "__main__":
+    assert is_balanced("f(a[1], {k: 2})") is True
+    assert is_balanced("a[(b)]{c") is False
+    assert is_balanced("(]") is False
+    assert is_balanced(")") is False
+    assert is_balanced("((") is False
+    assert is_balanced("([)]") is False
+    assert is_balanced("") is True
+    assert is_balanced("no brackets here") is True
+    assert is_balanced("{[()]}") is True
+    assert is_balanced("()[]{}") is True
+
+    rng = random.Random(16)
+    for _ in range(1000):
+        s = "".join(rng.choice("()[]{}x") for _ in range(rng.randint(0, 10)))
+        assert is_balanced(s) == is_balanced_by_removal(s), s
+    print("ok")

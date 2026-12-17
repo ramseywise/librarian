@@ -51,6 +51,11 @@ def course_ref(path: Path | str) -> str:
     return f"{COURSE_DOMAIN}/{Path(path).relative_to(COURSES_DIR).as_posix()}"
 
 
+def wiki_ref(path: Path | str) -> str:
+    """A wiki page's path relative to the wiki, as read_page accepts it: no server directories."""
+    return Path(path).relative_to(WIKI_DIR).as_posix()
+
+
 def course_domains() -> list[str]:
     """`course` plus one `course/<subject>` per directory under data/courses/."""
     if not COURSES_DIR.is_dir():
@@ -130,6 +135,13 @@ def wiki_pages() -> list[Path]:
     ]
 
 
+def domain_pages(domain_dir: Path) -> list[Path]:
+    """Public pages of one domain, its subdirectories included (`frameworks/adk/`)."""
+    return sorted(
+        p for p in domain_dir.rglob("*.md") if not p.name.startswith("_") and not is_private(p)
+    )
+
+
 def course_pages(root: Path | None = None) -> list[Path]:
     """Indexable lessons under root (default all of data/courses/).
 
@@ -159,12 +171,15 @@ def log_retrieval(tool: str, **fields: object) -> None:
     Never raises — telemetry must not break retrieval. Rotates by size; concurrent writers are
     not locked (a lost line at rotation is acceptable for telemetry). Consumed by /compact-wiki
     as merge/retire evidence (see .claude/docs/plans/2026-07-17-knowledge-compaction.md).
+    `LIBRARIAN_CALLER`, when set, is recorded as `caller`.
     """
     try:
         LOGS_DIR.mkdir(exist_ok=True)
         if RETRIEVAL_LOG.exists() and RETRIEVAL_LOG.stat().st_size > RETRIEVAL_LOG_MAX_BYTES:
             RETRIEVAL_LOG.replace(RETRIEVAL_LOG.with_name(RETRIEVAL_LOG.name + ".1"))
         entry = {"ts": datetime.now(UTC).isoformat(), "tool": tool, **fields}
+        if caller := get_settings().caller:
+            entry["caller"] = caller
         with RETRIEVAL_LOG.open("a", encoding="utf-8") as f:
             f.write(json.dumps(entry) + "\n")
     except Exception as e:

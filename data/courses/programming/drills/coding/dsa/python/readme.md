@@ -1,92 +1,187 @@
 ---
-imported_hash: 928e7bdf8304e019
-title: Python
-summary: Functions to work with different collections
+title: Python for interviews
+summary: 'A working guide to the standard collections you reach for in interviews, with the cost of each operation and the slips that cost time.'
 order: 184
 kind: reading
 section: Coding / Dsa / Python
-source: learn-ai-engineering/programming/drills/coding/dsa/python/Readme.md
+source: original
 ---
 
-# Python
+# Python for interviews
 
-## Collections
+This is a reference, not a problem set. Every snippet below is a complete block that was run and passes its asserts.
+Costs assume CPython; "amortised" means a single call can be slow but the average over many is not.
 
-Functions to work with different collections
+## List as a stack
 
-### Stack
+`append` and `pop` work at the end in O(1) amortised. That is all a stack needs.
 
-Lists in python can act as a stack.
+```python
+stack = []
+for ch in "abc":
+    stack.append(ch)
+assert stack[-1] == "c"  # peek
+assert stack.pop() == "c" and stack == ["a", "b"]
+assert stack and not []  # an empty list is falsy; test it before pop(), which raises on empty
+```
 
-`stack = []`
+Slip: `pop(0)` and `insert(0, x)` are O(n) because every element shifts. Do not use a list as a queue.
 
-| Operation | Function | Description |
-| --------- | -------- | ----------- |
-| PUSH | `append(item)`| Adds element to the top of stack |
-| POP |  `pop()`| Removes and returns last element of stack |
-| TOP |  `len(stack) - 1` | Points to last element of the stack |
-| PEEK | `stack[-1]`|  Look at the last element of the stack |
+## deque
 
-### Queue
+`collections.deque` adds and removes at both ends in O(1). Use it for queues and for sliding windows.
 
-Python provides Queue class in collections library for working with Queue.
+```python
+from collections import deque
 
-`from collections import queue`
+queue = deque([1, 2, 3])
+queue.append(4)
+assert queue.popleft() == 1 and list(queue) == [2, 3, 4]
+queue.appendleft(0)
+assert queue[0] == 0
+window = deque(maxlen=3)  # old items fall off the left when full
+for x in range(5):
+    window.append(x)
+assert list(window) == [2, 3, 4]
+```
 
-`Q = queue.Queue(maxsize=0)` // Q is a FIFO Queue
+Slip: indexing into the middle of a deque is O(n); keep it for ends only.
 
-`lifo_Q = queue.LifoQueue()` // lifo_Q is a LIFO Queue
+## heapq
 
-`PQ = queue.PriorityQueue()` // Uses heapq module to maintain priority of elements
+`heapq` keeps a list as a min-heap: `heappush` and `heappop` are O(log n), reading `heap[0]` is O(1) and `heapify` is
+O(n). There is no max-heap, so negate the numbers.
 
-| Operation | Function | Description |
-| --------- | -------- | ----------- |
-| SIZE | `Q.qsize()` | Return the approximate size of the queue. |
-| EMPTY | `Q.empty()` | Return True if the queue is empty, False otherwise.|
-| FULL | `Q.full()` | Return True if the queue is full, False otherwise.|
-| PUT | `Q.put(item)` | Put item into the queue|
-| GET | `Q.get()` | Remove and return item from the queue.|
+```python
+import heapq
 
-### Priority Queue using `heap`
+heap = []
+for x in (5, 1, 4):
+    heapq.heappush(heap, x)
+assert heap[0] == 1 and heapq.heappop(heap) == 1 and heapq.heappop(heap) == 4
 
-Heaps are arrays for which `heap[k] <= heap[2*k+1] and heap[k] <= heap[2*k+2]` for all `k`, counting elements from zero. For the sake of comparison, non-existing elements are considered to be infinite. The interesting property of a heap is that `heap[0]` is always its **smallest** element.
+maxheap = [-x for x in (5, 1, 4)]
+heapq.heapify(maxheap)
+assert -heapq.heappop(maxheap) == 5
 
-To create a list, use a list initialized to `[]`, or call `heapify` on a list to transform it into a heap.
+pairs = []
+heapq.heappush(pairs, (2, "b"))
+heapq.heappush(pairs, (1, "z"))
+assert heapq.heappop(pairs) == (1, "z")  # tuples compare element by element
+assert heapq.nlargest(2, [3, 9, 1, 7]) == [9, 7]
+```
 
-`from collections import heapq`
+Slip: iterating a heap does not give sorted order; only `heap[0]` is the smallest. When priorities tie and the second
+tuple item cannot be compared (such as a custom object), add a counter as a tie-breaker.
 
-| Operation | Function | Description |
-| --------- | -------- | ----------- |
-| PUSH | `heapq.heappush(heap, item)` | Push the value item onto the heap, maintaining the heap invariant. |
-| POP |  `heapq.heappop(heap)` | Pop and return the smallest element from the heap, maintaining the heap invariant. |
-| PEEK | | Access smallest element using `heap[0]` |
-| N SMALLEST | `heapq.nsmallest(n, iterable[, key])` | Return a list with the n smallest elements from the dataset defined by iterable.  |
-| N LARGEST | `heapq.nlargest(n, iterable[, key])` | Return a list with the n largest elements from the dataset defined by iterable. |
-| PUSHPOP | `heapq.pushpop(heap, item)`  | Push item to the heap, then pop and return the smallest item. More efficient than  heappush() followed by heappop(). |
-| HEAPIFY |  `heapq.heapify(x)`   | Transform list x into a heap, in-place and in linear time. |
-| HEAPREPLACE | `heapq.heapreplace(heap, item)` | Pop and return the smallest item from the heap and also push the new item. Heap size unchanged. `IndexError` if heap is empty |
+## dict
 
-### Deque
+Lookup, insert and delete are O(1) on average. Insertion order is preserved.
 
-Deques are generalization of stacks and queues. Supports memory efficient approximately O(1) pop and append at both ends.
+```python
+ages = {"ana": 31, "ben": 27}
+assert ages.get("cy") is None and ages.get("cy", 0) == 0
+ages["cy"] = 40
+assert list(ages) == ["ana", "ben", "cy"]
+assert ages.pop("ben") == 27 and "ben" not in ages
+for name, age in ages.items():
+    assert isinstance(age, int)
+try:
+    ages["zed"]
+    raise AssertionError("expected KeyError")
+except KeyError:
+    pass
+```
 
-`collections.deque([iterable[, maxlen]])`
+Slip: changing a dict's size while looping over it raises `RuntimeError`. Loop over `list(d)` if you must delete. Keys
+must be hashable, so a list cannot be a key; use a tuple.
 
-Returns a new deque object initialized left-to-right (using `append()`) with data from iterable. If iterable is not specified, the new deque is empty.
+## defaultdict
 
-If `maxlen` is specified, the deque is bounded. If a new items is added in a bounded deque which is full at the moment, a corresponding number of items are removed from the other end.
+`defaultdict(factory)` creates a missing value on first access, which removes the "is the key there?" branch when
+grouping or counting.
 
-| Operation | Function | Description |
-| --------- | -------- | ----------- |
-| APPEND | `append(x)` | Add x to the right side of the deque. |
-| APPENDLEFT | `appendleft(x)` | Add x to left side of the deque |
-| POP | `pop()` | Remove and return an element from the right side of the deque. If no elements are present, raises an `IndexError`.|
-| POPLEFT | `popleft()` | Remove and return an element from the left side of the deque. If no elements are present, raises an `IndexError`. |
-| CLEAR | `clear()` | Remove all elements of deque, leaving it with length = 0 |
-| COUNT | `count(x)` | Count the number of elements in deque with value x |
+```python
+from collections import defaultdict
 
-## String
+groups = defaultdict(list)
+for word in ("tea", "eat", "ate", "dog"):
+    groups["".join(sorted(word))].append(word)
+assert groups["aet"] == ["tea", "eat", "ate"]
+assert "xyz" not in groups
+_ = groups["xyz"]  # merely reading a missing key creates it
+assert "xyz" in groups
+```
 
-| Operation | Function | Description |
-| --------- | -------- | ----------- |
-| START WITH | `str1.startswith(str2)` | Return `True` if `str1` starts with `str2`, else `False` |
+Slip: a read of a missing key inserts it, so `len` grows. Use `in` or `.get` when you only want to look.
+
+## Counter
+
+`Counter` is a dict from item to count. Missing items count as 0 and are not inserted.
+
+```python
+from collections import Counter
+
+counts = Counter("mississippi")
+assert counts["s"] == 4 and counts["z"] == 0 and "z" not in counts
+assert counts.most_common(2) == [("i", 4), ("s", 4)]  # ties keep first-seen order
+assert Counter("abc") == Counter("cab")  # a quick anagram test
+counts.update("ss")
+assert counts["s"] == 6
+assert (Counter("aab") - Counter("ab")) == Counter("a")  # subtraction drops zeros and negatives
+```
+
+Slip: `most_common()` sorts, O(n log n), and with a number argument it is O(n log k). Do not call it in a loop.
+
+## set
+
+Membership, add and remove are O(1) on average. Use it to deduplicate and to test "seen before".
+
+```python
+seen = set()
+duplicates = []
+for x in (3, 1, 3, 2, 1):
+    if x in seen:
+        duplicates.append(x)
+    seen.add(x)
+assert duplicates == [3, 1]
+a, b = {1, 2, 3}, {2, 3, 4}
+assert a & b == {2, 3} and a | b == {1, 2, 3, 4} and a - b == {1}
+assert set() == set([]) and {} != set()  # {} is an empty dict, not an empty set
+```
+
+Slip: sets are unordered, so never rely on the order you read them back. `x in some_list` is O(n); convert the list to
+a set first when you test many items.
+
+## Strings
+
+Strings are immutable. Building one by repeated `+=` in a loop can be quadratic; collect pieces and `join` once.
+
+```python
+s = "  Hello, World  "
+assert s.strip() == "Hello, World"
+assert s.strip().lower().split(", ") == ["hello", "world"]
+assert "-".join(["a", "b", "c"]) == "a-b-c"
+assert "abcdef"[::-1] == "fedcba" and "abcdef"[1:4] == "bcd"
+assert "banana".count("an") == 2 and "banana".find("x") == -1  # find returns -1, index would raise
+assert "banana".startswith("ban") and "x1".isalnum() and "12".isdigit()
+assert ord("a") == 97 and chr(98) == "b"
+assert "".join(sorted("cab")) == "abc"
+chars = list("abc")  # to edit in place, go through a list
+chars[0] = "z"
+assert "".join(chars) == "zbc"
+```
+
+Slip: `str.split()` with no argument splits on any run of whitespace and drops empties, while `split(" ")` keeps empty
+strings between double spaces.
+
+## Quick cost table
+
+| Structure | Operation | Cost |
+|---|---|---|
+| list | append, pop at end | O(1) amortised |
+| list | pop(0), insert(0, x), `x in list` | O(n) |
+| deque | append, appendleft, pop, popleft | O(1) |
+| heapq | push, pop | O(log n) |
+| dict, set | get, set, delete, `in` | O(1) average |
+| str | concatenate two, slice | O(length) |

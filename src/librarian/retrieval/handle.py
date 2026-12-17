@@ -155,6 +155,13 @@ class IndexHandle:
         if self.autobuild:
             self._start_build(base=self._path, wait=wait, verify=self._con is not None)
 
+    def wait_ready(self, timeout: float) -> bool:
+        """Wait up to `timeout` seconds for a running build; True if there is an index to read."""
+        builder = self._builder
+        if self._con is None and builder is not None:
+            builder.join(timeout)
+        return self._con is not None
+
     # -- dev-mode building -------------------------------------------------------------
 
     def _start_build(self, base: Path | None, *, wait: bool, verify: bool = False) -> None:

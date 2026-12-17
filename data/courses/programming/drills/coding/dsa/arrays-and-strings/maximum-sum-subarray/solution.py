@@ -1,51 +1,34 @@
-"""
-Kadane's Algorithm — Maximum Sum Contiguous Subarray
-https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0
-
-Given an array containing both negative and positive integers,
-find the contiguous sub-array with maximum sum.
-
-Example: [2, 3, -5, 3, 4, -2, 0, -1, 5] → sum=9, subarray=[3, 4, -2, 0, -1, 5]
-"""
-from sys import maxsize
+"""Best contiguous stretch of daily balance changes (Kadane's scan), O(n) time and O(1) space."""
+import random
 
 
-def max_subarray(scores):
-    """
-    KADANE'S ALGORITHM:
-    At each position, decide: extend the current subarray or start fresh?
-    If the running sum becomes negative, it's better to start over.
-    """
-    # Step 1: Initialize tracking variables
-    start = end = temp = 0
-    max_overall = -maxsize - 1  # Global maximum sum
-    max_till_here = 0           # Current subarray sum
-
-    for i in range(len(scores)):
-        # Step 2: Extend the current subarray
-        max_till_here += scores[i]
-
-        # Step 3: Update global max if current sum is larger
-        if max_overall < max_till_here:
-            start = temp    # Update start of best subarray
-            end = i         # Update end of best subarray
-            max_overall = max_till_here
-
-        # Step 4: If current sum drops negative, reset
-        #         (starting fresh from next element is better)
-        if max_till_here < 0:
-            temp = i + 1    # Next potential start
-            max_till_here = 0
-
-    return (start, end, max_overall)
+def best_stretch(deltas: list[int]) -> int:
+    # `ending_here` is the best sum of a stretch that must end at the current day.
+    ending_here = best = deltas[0]
+    for value in deltas[1:]:
+        # A running total below zero can only hurt, so restart at the current day instead.
+        ending_here = max(value, ending_here + value)
+        best = max(best, ending_here)
+    return best
 
 
-# ---- Quick verification ----
-print(max_subarray([2, 3, -5, 3, 4, -2, 0, -1, 5]))
-# Expected: (3, 8, 9)
+def brute_force(deltas: list[int]) -> int:
+    return max(
+        sum(deltas[i:j + 1])
+        for i in range(len(deltas))
+        for j in range(i, len(deltas))
+    )
 
-print(max_subarray([-2, -3, 4, -1, -2, 1, 5, -3]))
-# Expected: (2, 6, 7)
 
-print(max_subarray([-1, -2, -3]))
-# Expected: (0, 0, -1)
+if __name__ == "__main__":
+    assert best_stretch([2, -4, 3, 5, -2, 4, -9, 1]) == 10
+    assert best_stretch([-7, -2, -9]) == -2
+    assert best_stretch([6]) == 6
+    assert best_stretch([-3]) == -3
+    assert best_stretch([0, 0, 0]) == 0
+    assert best_stretch([4, -1, 4]) == 7
+    rng = random.Random(1)
+    for _ in range(500):
+        data = [rng.randint(-9, 9) for _ in range(rng.randint(1, 12))]
+        assert best_stretch(data) == brute_force(data), data
+    print("ok")

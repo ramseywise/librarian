@@ -1,25 +1,38 @@
 ---
-imported_hash: 3e66bdc773efefba
-title: Four Sum
-summary: Given an array nums of n integers and an integer target, are there elements a, b, c, and d in nums such that a + b + c + d = target?
+title: Four sum
+summary: 'List every distinct group of four values from a list that adds up to a target, without repeating a group.'
 order: 108
 kind: reading
 section: Coding / Dsa / Arrays and strings / Four sum
-source: learn-ai-engineering/programming/drills/coding/dsa/arrays_and_strings/four_sum/README.md
+source: original
 ---
 
-# Four Sum
+# Four sum
 
-**Source**: [https://leetcode.com/problems/4sum/](https://leetcode.com/problems/4sum/)
+## Problem
 
-## Problem Description
+A courier has a pile of parcels with known weights and a van that must carry exactly `target` kilograms using four
+parcels. List every distinct set of four weights that adds up to the target.
 
-Given an array nums of n integers and an integer target, are there elements a,
-b, c, and d in nums such that a + b + c + d = target? Find all unique
-quadruplets in the array which gives the sum of target.
+Write `four_sum(nums, target)` returning a list of quadruples, each a sorted list of four values.
 
-## Solutions
+- Four different positions must be used, but two positions may hold equal values.
+- Two quadruples are the same if they hold the same four values, whatever positions they came from. Report each once.
+- Return the quadruples in ascending order (compared element by element). No match, or fewer than four values,
+  returns `[]`.
+- Values may be negative or zero. Expected time is O(n^3) with O(1) extra space beyond the output and the sort.
 
-| Language | File |
-|----------|------|
-| Python   | [solution.py](solution.py) |
+## Example
+
+`four_sum([2, -1, 0, 1, 3, -2, 2], 3)` returns
+`[[-2, 0, 2, 3], [-2, 1, 2, 2], [-1, 0, 1, 3], [-1, 0, 2, 2]]`. For instance `-2 + 0 + 2 + 3 = 3`.
+
+`four_sum([5, 5, 5, 5, 5, 5], 20)` returns `[[5, 5, 5, 5]]`, one group even though there are fifteen ways to choose
+four of the six positions.
+
+## Files
+
+- [solution.py](solution.py)
+- [how to think about it](thinking.md)
+
+Similar problem: [LeetCode 4Sum](https://leetcode.com/problems/4sum/).
