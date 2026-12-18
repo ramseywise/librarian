@@ -2,8 +2,9 @@
 title: LLM Inference Economics
 tags: [infra, llm, concept]
 summary: Why prompt tokens and output tokens have different unit costs — the prefill/decode split — and the four levers (quantization, distillation, speculative decoding, output-length discipline) that move serving cost and latency.
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-nebius-com-customer-stories-revolut-278695fd.md
   - data/raw/repos/learn-ai-engineering/interviewing--guides--2-llm-fundamentals--interview-guide.md
   - data/raw/repos/sisyphus/interviewing--guides--2-llm-fundamentals--interview-guide.md
   - data/raw/repos/learn-ai-engineering/interviewing--guides--llm-fundamentals.md
@@ -86,6 +87,16 @@ Single-run demonstrations, not benchmarks; the figures below are the authors' ow
 
 Limits of this section:
 - No quality metrics for distillation or quantization; the authors concede students lose generality and inherit teacher biases. The speedup is stated as 20x in text and 23x in the repo. Prices and model names are June 2025.
+
+## Hosted open-weight inference after token cost rose (Nebius customer story)
+
+A vendor customer story (Nebius, about a fintech customer); every figure is self-reported by the vendor or customer, with no baseline workload or price list given. Financial-crime agents first ran on proprietary frontier models through an internal gateway, expecting prices to fall. As monitoring widened across the customer journey, token usage rose and margins tightened. The reported response had three parts:
+
+- **Isolate the token-heavy reasoning steps** and begin evaluating open models on a hosted inference service for them. DeepSeek R1 is reported to have had too little context capacity; Kimi K2 had quota instability under load; Kimi K2.5 (256k context) is reported at roughly a third of the cost (self-reported; what it was compared against and the workload are not stated).
+- **Stabilise with dedicated endpoints**, reported as the fix for the quota problem and for steady behaviour in a support chat orchestrator peaking at 1.2 million tickets monthly (self-reported). This is the capacity-side answer to the rate-limited-API row of the [[LLM System Bottleneck Table]].
+- **Stage the evaluation:** structured features narrow scope first, and large blocks of data move through the steps without consuming tokens, so tokens are spent only where reasoning is needed.
+
+The story also reports tabular transaction models (10M, 100M and 1B parameters) chosen by latency need and adapted with LoRA on 1 to 2% of parameters (self-reported; the 3x faster pre-training and 21% higher fraud precision claims carry no stated baseline). The "10x cost efficiency from open models" line is the customer's expectation, not a measurement.
 
 ## See Also
 - [[Prefix Caching]] — instance-of

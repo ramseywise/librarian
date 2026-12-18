@@ -2,8 +2,9 @@
 title: Simulated User Evaluation
 tags: [eval, agent-eval, llm, agents, pattern]
 summary: "Evaluate multi-turn agents with an LLM playing the user toward a goal — realistic only with progressive information disclosure (known facts plus rules for when to reveal them), optionally dual-control where the user acts on shared state — graded per turn and per conversation, versus canned conversations that cannot see compounding errors."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--06-evaluating-agents.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--references.md
   - data/raw/papers/2026-11-06-levi-2025-intellagent.md
@@ -62,7 +63,12 @@ goal), **environment state** (must follow business rules and reset to the same s
 **tools** (atomic — "solve the user's problem" skips the planning under test), **rubric**,
 and **interaction protocol** (single-shot, multi-turn, simulated user, dual control).
 
+## State-changing tools: a simulated environment instead of mocks (Monzo)
+
+Monzo's engineering post on its customer-operations agent reports that once the agent could act (replace a card, report fraud), replaying recorded conversations broke, because longer conversations drift from the recording even when the outcome matches. It switched to LLM-simulated users grounded in real conversations, and replaced brittle tool mocks with a simulated environment where calls run against realistic state: blocking a card updates its status, so later calls return accurate answers (self-reported; no agreement or cost figures given). See [[Process-Following with Markdown Playbooks]].
+
 ## See Also
+- [[Process-Following with Markdown Playbooks]] — instance-of (a production agent tested with simulated users and a stateful environment)
 - [[ADK User Simulation Eval]] — instance-of (framework-specific simulator)
 - [[Skill Pipeline Dryrun Testing]] — related (fixed-scenario simulated user for a skill chain)
 - [[Conversational Test Fixture Design]] — related (fixtures whose input is dialogue)

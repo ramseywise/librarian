@@ -2,7 +2,7 @@
 title: Multi-Agent Context
 tags: [context, context-management, llm, agents, concept]
 summary: Sub-agent isolation is the highest-cost context lever — a sub-agent burns 100k tokens and returns 2k, and the discarding of its window is the feature, not a side effect.
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--10-tools-and-multi-agent.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context--notes--06-multi-agent-context.md
@@ -12,6 +12,7 @@ sources:
   - data/raw/papers/2026-11-07-context-engineering-multi-agent-systems-ch10-blueprint-production-ready-ai.md
   - data/raw/papers/2026-11-08-context-engineering-multi-agent-systems-appendix-a-context-engine-reference-guid.md
   - data/raw/papers/2026-11-06-yang-2025-docagent.md
+  - data/raw/web/2026-12-18-www-zenml-io-llmops-database-context-engineering-for-product-6b3599e7.md
 ---
 
 # Multi-Agent Context
@@ -155,6 +156,7 @@ DocAgent, a 2025 code-documentation system, orders work by dependency so each co
 
 Limits: one small Python set, no repeats or variance; the extraction notes that table count columns do not reproduce the reported ratios and that prose values (3.69, 2.39) differ from table values (3.88, 2.35); context budgeting is done by truncation.
 
+Manus (self-reported, ZenML summary) names two modes: *by communicating* (sub-agent sees only the instruction; for short tasks where only the result matters) and *by sharing context* (sub-agent sees the full history with its own system prompt and tools; for deep research where intermediate notes matter, at the price of larger prefills and no cache reuse). It also divides agents by function (executor, planner, knowledge manager) rather than human-style roles, and returns sub-agent results through a schema set by the caller.
 ## Limits
 
 - The extraction notes that the chapter 2 notebook shows one console run on one topic against a hard-coded database.
@@ -177,3 +179,4 @@ Limits: one small Python set, no repeats or variance; the extraction notes that 
 - [[Diversity Collapse in Multi-Agent Ideation]] — related
 - [[LatentMAS and RecursiveMAS Latent Handoff]] — instance-of (latent handoff)
 - [[MASS-RAG]] — related (role-specific agents filtering retrieved passages)
+- [[Layered Action Space]] — related (fixed tool list keeps shared prefixes cacheable)

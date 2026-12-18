@@ -2,11 +2,12 @@
 title: Long-Horizon Execution
 tags: [llm, agents, infra, concept]
 summary: "Agents lose coherence and finish early over long tasks — the fix is externalizing progress to files so the loop is re-entrant, not stretching the context window."
-updated: 2026-11-08
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--06-long-horizon-execution.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--06-long-horizon-execution.md
   - data/raw/papers/2026-11-06-yu-2026-agentic-hardware-design-as-repository.md
+  - data/raw/web/2026-12-18-www-zenml-io-llmops-database-context-engineering-for-product-6b3599e7.md
 ---
 
 # Long-Horizon Execution
@@ -93,6 +94,8 @@ reads the full artifact only if it needs to.
 of the window spent. See [[Harness Anatomy]] for why the filesystem is the foundational
 primitive here.
 
+Manus (self-reported, ZenML summary) runs each session in a Linux VM and uses grep, glob and cat on the file system instead of a vector index, because indexes cannot be built on the fly at session start and data is human-scale; the source says vector indexes become necessary for enterprise knowledge or cross-session memory. Offloaded files are also what make old tool calls restorable: [[Reversible Compaction]].
+
 ## Structured Note-Taking
 
 Agents write notes to disk as they work — findings, dead ends, open questions.
@@ -167,3 +170,4 @@ Yu et al. (NVIDIA, 2026) run a hands-free loop over git worktrees in which the s
 - [[Effective Feedback Compute]] — related
 - [[Confucius Code Agent]] — related
 - [[Stagewise Recoverability Harness Granularity]] — related
+- [[Reversible Compaction]] — related (offloaded files make old calls restorable)

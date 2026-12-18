@@ -2,13 +2,14 @@
 title: "Model Rollout: Shadow, Canary and A/B"
 tags: [data-engineering, ml-platform, pattern]
 summary: "A model that won the offline gate has won on old data; shadow shows disagreement before labels exist, canary routes a stable hashed share, and A/B is the only option when predictions change future data."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/data-engineering--06-ml-platform--notes--03-batch-and-online-serving.md
   - data/raw/papers/2026-11-07-building-applications-with-ai-agents-ch10-monitoring-production.md
   - data/raw/papers/2026-11-08-ml-engineering-in-action-ch01-what-is-machine-learning-engineer.md
   - data/raw/papers/2026-11-08-ml-engineering-in-action-ch04-before-you-model-communication-logistics-projects.md
   - data/raw/papers/2026-11-08-ml-engineering-in-action-ch11-model-measurement-why-its-so-important.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Model Rollout: Shadow, Canary and A/B
@@ -34,6 +35,10 @@ Flow: gate, shadow (both run, champion answers), canary (small share gets the ch
 
 Albada (*Building Applications with AI Agents*, O'Reilly 2025, chapter 10) applies both stages to agent versions. In shadow mode the new version runs beside production on the same inputs, linked by a shared request ID, without serving its outputs to users. A canary then serves 1 to 5% of traffic, tags metrics by version, alerts on regressions and rolls back immediately. These are the chapter's recommendations, not measured results.
 
+## A shadow-mode gate in production (ZenML survey)
+
+The [[ZenML LLMOps Database]] summary post describes a finance-automation company that runs its agents in shadow mode on real transactions before any live action (self-reported, relayed secondhand). The agent predicts what it would do; a separate LLM judge compares that prediction with what the human actually did; live actions are enabled only when shadow accuracy reaches a set threshold. So guardrails are exercised on real financial transactions with no money at risk. The post names no threshold value, sample size or judge error rate. This differs from the Albada version above in that the promotion test is agreement with a human decision, which also means the shadow stage is only as trustworthy as the humans it is compared with; see [[User Feedback Loops]] for the same company's reason for not treating user decisions as ground truth. The shadow stage here covers an agent taking actions, so the feedback-loop limit above does not apply while the agent's actions are not executed.
+
 ## In Wilson's project advice
 
 Wilson (*Machine Learning Engineering in Action*) advises planning an A/B test before full rollout and agreeing the attribution measure with the business during planning; in his hypothetical, a good production model was cancelled when nobody could say what it earned. He advises setting up self-service A/B metrics datasets at the preproduction review, never releasing on a Friday, and asking stakeholders to hold judgement until the data is statistically valid. These are practitioner recommendations from his experience, not measured results.
@@ -56,3 +61,4 @@ Limits: all data are simulated; the power calculation assumes normality and bala
 - [[Peeking and Sequential Testing]] — related
 - [[Online Eval Sampling]] — related (what to score on the live traffic once a version is exposed)
 - [[ML Deployment Challenges: Interview Study and the Three Vs]] — related
+- [[ZenML LLMOps Database]] — related (source of the production shadow-mode account)

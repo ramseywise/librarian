@@ -2,8 +2,9 @@
 title: Eval Suite Maintenance
 tags: [eval, harness-and-ci, llm, agents, pattern]
 summary: "Fix the evaluation system before changing the agent — a dropped score is a claim about the eval as much as about the agent, and a suite everyone passes is saturated rather than solved."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/claude-docs/akira/docs/product-feasibility.md
   - data/raw/claude-docs/kiez-archive/docs/product-feasibility.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--eval-harness.md
@@ -114,6 +115,10 @@ Inspect traces
         ↓
 Add new failures and harder cases
 ```
+
+## Cost tiers: cheap checks often, expensive ones gated
+
+ZenML's July 2025 write-up of 287 LLMOps case studies warns that full evals on every commit can use up the inference budget quicker than live traffic does, and describes Notion AI's answer as a layered stack: cheap unit tests run often while the costlier offline regression runs only on defined triggers (self-reported; no costs given). It names the most sophisticated teams as layering prompt-template unit tests, an offline regression suite run when the model changes, and live guardrails acting as confidence filters. The same case-study set says Notion AI spends about 90% of its AI development time on evaluation and observability (self-reported). See [[Eval vs Test Distinction]] for why the cheap tier is tests and the gated tier is evals.
 
 ## Debug order, Goodhart, and eval debt (course synthesis)
 

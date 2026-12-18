@@ -2,8 +2,9 @@
 title: OpenDev Terminal Coding Agent
 tags: [harness, reference]
 summary: "A single-author engineering report on a terminal coding agent: scaffolding versus harness, staged context compaction, tool-output offloading, lazy MCP discovery, system reminders, doom-loop detection and schema-level safety; design constants with no benchmark."
-updated: 2026-11-08
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-another-419-case-stud-e3edc1dc.md
   - data/raw/papers/2026-11-06-bui-2026-building-effective-ai-coding-agents.md
 ---
 
@@ -18,6 +19,10 @@ Bui's report (March 2026, single author, a preprint) describes OpenDev, a Rust C
 - **Offloading:** tool outputs over 8,000 characters go to a scratch file with a 500-character preview and path. A test-suite output fell from 30,000 tokens to under 100; sessions ran 30 to 40 turns before overflow instead of 15 to 20 (the author's development history, no controlled test).
 - **Lazy MCP discovery:** loading every schema at the start took as much as 40% of context, and a discovery tool searching by keyword cut this to below 5%. Skills load only their frontmatter at startup.
 - **System reminders:** short single-purpose reminders injected as user-role messages before the decision point counter instruction fade-out seen after about 15 tool calls; each has a cap (todo nudges 2, error nudges 3). The author reports higher compliance than system-role injection, with no figure.
+  A production assistant at a commerce platform reports the same placement idea as
+  just-in-time instructions: short guidance injected next to the relevant tool output instead of
+  one monolithic system prompt, to handle a 20-plus-tool set; it reports 5-10% better instruction
+  adherence, with no setup given (self-reported, ZenML case-study summary).
 - **Doom-loop detection:** an MD5 fingerprint of tool name and arguments over a window of 20, with a threshold of 3 repeats, triggers a warning and then a human approval pause.
 - **Prompt cache split:** 19 of 21 prompt sections are stable; the author works out roughly an 88% saving in input cost for the cached portion from pricing, not from a test.
 - **Thinking separate from action:** a tool-free thinking call, on the author's claim that absent tool schemas change behaviour; no ablation.
@@ -37,3 +42,5 @@ Bui's report (March 2026, single author, a preprint) describes OpenDev, a Rust C
 - [[Loop Detection and the Two-Retry Rule]] — related
 - [[Dynamic Tool Discovery]] — related
 - [[Coding-Agent Search and Edit Schemes]] — related
+- [[Tool Masking]] — related (per-agent schema narrowing)
+- [[Reversible Compaction]] — related (same offload-with-path idea, reversible stage first)

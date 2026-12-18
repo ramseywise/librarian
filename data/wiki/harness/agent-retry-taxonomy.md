@@ -2,10 +2,11 @@
 title: Agent Retry Taxonomy
 tags: [llm, agents, infra, reference]
 summary: "Not all failures are retryable — a per-failure-mode response table, retry at both call and node level, and the move that makes a retry a re-plan: feed the error back as context — plus the layered failure/recovery/termination taxonomy with data-set ceilings."
-updated: 2026-11-04
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--05-verification-loops.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--05-verification-loops.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Agent Retry Taxonomy
@@ -116,7 +117,12 @@ stop hook that calls the LLM to write a commit message after a context overflow)
 recursion-depth counter. Above all of it sit max turns, a session budget, and escalation to a
 human.
 
+### A control-flow death spiral between two agents (ZenML survey)
+
+The control-flow row has a multi-agent form with no error in it. In a market-data research system, one agent asked a second for help and the second asked the first for clarification, each reply a valid request, so no failure ever classified as retryable or fatal. The loop ran undetected for 11 days and weekly cost rose from $127 to $47,000 over four weeks; the team then spent six weeks adding queues, breakers, spend limits and monitoring (self-reported by the company, relayed by the [[ZenML LLMOps Database]] summary post). A per-path failure counter would not have tripped, since nothing failed; the missing ceilings were the ones in [[Loop Termination Design]] (turn, cost and recursion depth across agents, not within one).
+
 ## See Also
+- [[ZenML LLMOps Database]] — related (source of the two-agent runaway account)
 - [[Agent Deployment Anti-Patterns]] <!-- auto-linked -->
 - [[Verification Loops]] — related
 - [[Loop Detection and the Two-Retry Rule]] — extends

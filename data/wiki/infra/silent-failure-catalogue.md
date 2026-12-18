@@ -2,7 +2,7 @@
 title: Silent Failure Catalogue
 tags: [infra, llm, reference]
 summary: "A code-review checklist of the ways errors disappear — swallowed exceptions, fallbacks indistinguishable from empty, un-awaited promises, retries that exhaust without surfacing, default values filling absent data — organised around one question for every handler: who finds out, and how?"
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
   - data/raw/claude-docs/galactus/docs/sources/dotclaude-silent-failure-hunter.md
   - data/raw/claude-docs/galactus/skills/review-silent-failure/SKILL.md
@@ -770,3 +770,4 @@ Defect classes from the earlier review wave that the section above does not alre
 - [[Rate-Limit Keying: Identity Over IP]] — related (limited vs write-failed told apart only by log level)
 - [[Positive-Only Judge Fixtures Measure Recall]] — related (null-on-error judge contract)
 - [[Transactional Email Sender Setup]] — related (DKIM misalignment and auth-mail throttling fail into the spam folder, not an error)
+- [[Fallback Chain With a Silently Dead Model]] — instance-of (fallback chain hiding a dead model)

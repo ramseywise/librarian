@@ -2,12 +2,13 @@
 title: Graph Topology Primitives
 tags: [llm, agents, langgraph, infra, reference]
 summary: "The four things a graph is made of — nodes that spend agency, edges that route, state that carries the coupling, and checkpointers that make interrupts and crash-resume the same mechanism."
-updated: 2026-11-08
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--graph-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--02-graph-primitives.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--03-state-and-reducers.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--04-durable-execution-and-interrupts.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Graph Topology Primitives
@@ -115,6 +116,17 @@ actions crossing a trust boundary (external API, another tenant), and on low-con
 decisions. The [[n8n AI Workflow Builder]] puts its one gate after the planner, because the
 plan is the cheapest thing to correct.
 
+### Production instances of durable execution (ZenML survey)
+
+The [[ZenML LLMOps Database]] summary post calls durable execution the single pattern that separates mature agent systems from fragile prototypes. Two company accounts, both self-reported and relayed secondhand:
+
+- **A workplace-messaging team** orchestrates a multi-agent escalation system, over 5,000 requests a month, with a workflow engine (Temporal). When a research agent dies partway through a long task, the workflow picks up at that point, not at the start of the conversation; state, automated retries and durability live in the engine's database and not in the agent.
+- **A deployment-platform team** runs autonomous remediation (detect an issue, draft a diagnostic plan, launch coding agents to open a pull request) on a durable workflow engine. Each successful step's result is cached, so a retry resumes at the failed step and does not repeat work that succeeded.
+
+Both put the checkpoint in the orchestrator, outside the model loop, which is the "state schema" point above. The caching variant also makes retries cheaper, since a successful step is not paid for twice. The post also reports agents wired as microservices: one professional-network team built agent-to-agent calls on its existing message queues and gRPC, with service discovery and the monitoring used for ordinary services, and a delivery platform uses orchestrators that split a request into subtasks, trackers for dependencies between them, and workspaces that persist so agents can share artefacts across sessions.
+
+A separate account shows a fixed graph used as containment: a payments company decomposed compliance investigations into small tasks run by a directed acyclic graph, with agents on strict rails to stop them following irrelevant data, and treats the model as a worker, not a manager. Its lead engineer calls end-to-end automation a "fairytale". Damage from a misbehaving model stays inside one task (self-reported).
+
 ## Typed edges — the knowledge-graph side
 
 On the [[Knowledge Graph Retrieval]] side of the discipline the claim is stronger:
@@ -156,3 +168,4 @@ radius of a stuck node instead of letting it consume the whole run's budget.
 - [[Graph Governance and Attribution]] — prerequisite-for
 - [[AgentConductor Topology Evolution]] — instance-of (evolves the topology)
 - [[Codebook Agent Amortized Topology Design]] — instance-of
+- [[ZenML LLMOps Database]] — related (source of the production durable-execution accounts)

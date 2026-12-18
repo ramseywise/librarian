@@ -2,8 +2,9 @@
 title: Confidence-Gated Escalation
 tags: [infra, pattern]
 summary: "A gate that escalates when a cheap model's confidence is low needs its threshold set on one labelled sample and checked on another, because thresholds can overrun their error budget on held-out data and a score measured on one task may not hold on the next."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
   - data/raw/web/2026-11-05-jev-independent-evaluations.md
   - data/raw/web/2026-11-05-jev-typesafe-vendor-sources.md
   - data/raw/web/2026-11-05-jev-practitioner-roundups.md
@@ -11,6 +12,7 @@ sources:
   - data/raw/web/2026-11-05-citation-check-corrections-jev-and-cascades.md
   - data/raw/web/2026-11-05-citation-check-corrections-third-pass.md
   - data/raw/papers/2026-11-05-li-2026-jev-as-judge.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Confidence-Gated Escalation
@@ -80,6 +82,20 @@ check on the same cases reached 99%. A roundup by the practitioner xbill (Septem
 a router given option names without descriptions routing every one of 40 hard tasks to the weaker model at a median
 confidence of 0.96, so the score did not flag the failure. One-line descriptions fixed 37 of 40.
 
+## A production deferral design: stated uncertainty plus user-set rules (ZenML survey)
+
+The [[ZenML LLMOps Database]] summary post describes an expense-approval agent at a finance-automation company that handles over 65% of approvals autonomously (self-reported). Three design choices bear on the gate:
+
+- **The agent may defer.** It is built to hand a case to a human when it is uncertain, and to give its reasoning with citations. The post does not say how uncertainty is measured, so this is a gate with no stated score and no calibration check, and the sections above are the checks it would need.
+- **Deterministic rules sit beside the model's decision.** Each customer sets where the agent may act alone through its workflow builder: dollar limits, vendor blocklists, category restrictions. A conservative team can require approval for every expense over $50, a more aggressive one can allow auto-approval up to $500 (the post's examples). The threshold is the customer's risk tolerance, not a value tuned on a sample.
+- **Shadow mode before the gate opens.** The agent first predicts what it would do on live transactions, a separate judge compares the prediction with the human's action, and live actions are enabled only once that shadow accuracy reaches a threshold ([[Model Rollout: Shadow, Canary and A/B]]). That is a held-out check of the threshold on real traffic, which is the step the empirical recipe above asks for.
+
+Rollout began with suggestions, then moved to autonomous action for the cases the agent was sure of. A second case, a classification agent that handles nearly all requests in under 10 seconds against under 3% coverage by human teams, is reported without any deferral rate, so it does not show where the gate sits.
+
+## Guardrail trips as the escalation trigger (Monzo)
+
+Monzo's customer-support agent has no confidence threshold in the sense above. Input and output guardrails detect hallucination or non-compliant text, and any trip hands the conversation to a human specialist; a triage prompt chooses between replying, handing off and closing. It then added a self-correcting loop: on a detected hallucination the agent is told to regenerate the answer, which Monzo says reduced unnecessary handovers while keeping quality (self-reported; no rates). It also found non-thinking models as effective for triage as costlier, slower ones. The gate is a binary detector, so the threshold checks above do not apply directly, and the post gives no detector error rates.
+
 ## Open questions
 
 - Whether a threshold tuned before an attack holds during one. Subramanian (unrefereed) matched Opus on LLMBar at 17%
@@ -102,3 +118,4 @@ confidence of 0.96, so the score did not flag the failure. One-line descriptions
 - [[AutoMix Self-Verification Routing]] — related (sampled self-verification as the confidence signal, routed by a POMDP)
 - [[Verbalized Probability Calibration and CalibratedMath]] — related (verbalized confidence as a gate input)
 - [[Temperature Scaling for Post-Hoc Calibration]] — related
+- [[Bounding Agents Rather Than Trusting Them]] — related (escalation as a first-class outcome)

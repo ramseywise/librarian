@@ -2,8 +2,9 @@
 title: Dynamic Tool Discovery
 tags: [llm, agents, mcp, pattern]
 summary: "Eagerly loading every tool schema can spend ~30% of a window before the first message — three lighter alternatives (retrieval pre-filter, proactive discovery via a tool_search meta-tool, skills as a greppable catalog) and the KV-cache rule for where a newly loaded schema goes."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-llmops-database-context-engineering-for-product-6b3599e7.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--03-tool-design.md
   - data/raw/papers/2026-11-06-lumer-2025-tool-agent-retrieval.md
   - data/raw/papers/2026-11-07-learning-langchain-ch06-agent-architecture.md
@@ -51,6 +52,8 @@ The cost: weaker models handle schemas that appear mid-trajectory poorly. See
 The same "append at the end, never mutate the prefix" rule governs the environment status
 bar in [[Harness Anatomy]].
 
+Manus (self-reported, ZenML summary of a webinar) avoids the problem rather than managing it: tool definitions sit at the front, so it keeps a fixed 10 to 20 function set and adds capability as sandbox utilities and agent-written code; see [[Layered Action Space]].
+
 ## Joint Tool and Agent Index (Tool-to-Agent Retrieval)
 
 When tools belong to agents or MCP servers, retrieving tools alone drops what the owner holds (authentication, parameter inference, access policy), and routing to agents first hides fine-grained tools. Tool-to-Agent Retrieval (Lumer et al., 2025) indexes tools together with their owning agents, retrieves the top N entries with BM25 plus dense search, maps each tool hit to its owner through metadata, and deduplicates until K unique agents are found. Queries are decomposed into steps and retrieved per step. All numbers are the authors' (self-reported), on LiveMCPBench (70 servers, 527 tools, 95 questions), retrieving the correct agent:
@@ -64,6 +67,7 @@ When tools belong to agents or MCP servers, retrieving tools alone drops what th
 - One benchmark, no intervals, no ablation of tool-only against agent-only against joint, and no end-to-end task success, latency or token saving, though token cost motivates the work. Its per-model table compares against MCP-Zero only, and its Recall@5 column averages about 0.85 against Table 1's 0.83 (the extraction notes this as its own computation, unexplained by the paper). The extraction notes that the abstract and the contributions list assign the 19.4% and 17.7% gains to opposite metrics. The authors also wrote ScaleMCP, so some baselines are their own.
 
 ## See Also
+- [[Layered Action Space]] — alternative-to (fixed function set, capability via sandbox)
 - [[Tool Design as Harness Surface]] — extends (tool discovery at scale)
 - [[MCP Protocol]] — related (runtime discovery at the protocol level)
 - [[Prefix Caching]] — prerequisite-for

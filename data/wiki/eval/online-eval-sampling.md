@@ -2,8 +2,9 @@
 title: Online Eval Sampling
 tags: [eval, production-and-failures, infra, llm, pattern]
 summary: "Score 10–20% of production traces by rule rather than at random — negative feedback, high-cost dialogues, time windows, and a full 48-hour review after any model or prompt change."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--eval-harness.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--eval-harness.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--observability.md
@@ -95,6 +96,10 @@ not the mechanism; test several doses, not just on/off. Kill switches for such e
 Albada (*Building Applications with AI Agents*, O'Reilly 2025, chapter 10) gives a decision tree for telling a systematic failure from expected variation in a probabilistic agent: set a success criterion (for example an evaluation score), rerun the case three to five times, and for failures that do not reproduce apply confidence and variance bounds. The chapter's drift detectors, all with illustrative thresholds, are a KS test on input and output features such as query length or latency, KL divergence on token or embedding frequency vectors for concept drift, the population stability index (below 0.1 stable, 0.1 to 0.25 minor drift, above 0.25 major, with a retrain priority when PSI above 0.25 persists for 48 hours; see [[Population Stability Index]]), and cosine similarity between current and historical query embeddings as a review trigger. Evidently AI is named for alerting.
 
 Limits: no experiment or data stands behind any threshold, and the chapter's code examples are simplified (a KS test on four values per sample, KL divergence on three tokens).
+
+## Tapering a QA sample as confidence grows (Monzo)
+
+Monzo launched its support agent with a human reviewing every message before it went out, which both gave feedback and showed safety in real conversations. Once it judged the agent safe, the agent spoke to customers directly, and QA moved to a sample of conversations: at first all of them, with the rate reduced over time as confidence grew (self-reported; no rates given).
 
 ## See Also
 - [[Eval vs Test Distinction]] <!-- auto-linked -->

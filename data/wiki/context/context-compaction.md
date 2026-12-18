@@ -2,7 +2,7 @@
 title: Context Compaction
 tags: [context, context-management, llm, agents, concept]
 summary: Transforming a large interaction history into a smaller continuation state — the technique that separates an agent that dies at the window limit from one that runs for hours.
-updated: 2026-11-08
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--05-compression-compaction.md
   - data/raw/claude-docs/playground/docs/support-agents/invocation-flow.md
@@ -10,6 +10,7 @@ sources:
   - data/raw/claude-docs/project-g/docs/support-agents/invocation-flow.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--context-management.md
   - data/raw/papers/2026-11-02-zhang-2026-autocompact.md
+  - data/raw/web/2026-12-18-www-zenml-io-llmops-database-context-engineering-for-product-6b3599e7.md
 ---
 
 # Context Compaction
@@ -203,7 +204,12 @@ callback strips passage **text** from all but the most recent tool response and 
 ID, URL, title and score. Citations to earlier passages still resolve, and the bulk is
 gone. The same pruning was implemented in both the Python and the TypeScript agents.
 
+## Reversible Before Lossy
+
+Manus (self-reported, via a ZenML summary of a webinar) orders reduction by reversibility: first drop call fields that can be rebuilt from the file system, keeping only a path, URL or query, and compact the oldest ~50% of calls; summarise with a fixed schema only when repeated compaction gains little. Detail and limits in [[Reversible Compaction]].
+
 ## See Also
+- [[Reversible Compaction]] — extends (reversible stage before lossy summarisation)
 - [[Long-Horizon Execution]] <!-- auto-linked -->
 - [[Context Anatomy]] <!-- auto-linked -->
 - [[Context Engineering]] — related (part of)

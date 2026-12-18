@@ -2,7 +2,7 @@
 title: TestGen-LLM Filter Cascade
 tags: [harness, pattern]
 summary: Meta's test-generation tool passes LLM-written unit tests through three deterministic filters (builds, passes five repeated runs, adds coverage) before any engineer sees them; reported at Instagram and Facebook with a 73% acceptance rate.
-updated: 2026-11-08
+updated: 2026-12-18
 sources:
   - data/raw/papers/2026-11-06-alshahwan-2024-automated-unit-test-improvement-using.md
 ---
@@ -35,3 +35,4 @@ TestGen-LLM (Alshahwan et al., Meta, FSE 2024) generates Kotlin unit tests for A
 - [[AlphaCodium Flow Engineering]] — related (also generates extra tests to gate a solution)
 - [[VeriHarness Agentic Verification]] — related
 - [[ChatTester Intention Prompt and Compile Repair]] — related
+- [[Learned Comment Ranker with a Behavioural Label]] — alternative-to (a learned, behaviour-trained filter instead of deterministic ones)

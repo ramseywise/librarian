@@ -2,7 +2,7 @@
 title: Skill Authoring Discipline
 tags: [agents, llm, pattern]
 summary: "How to write a skill rather than what a skill is — the description as routing logic under a token/precision tension, negative examples as the higher-leverage half, explicit invocation where routing must be deterministic, and why skills plus network access is an exfiltration path."
-updated: 2026-11-08
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--skills-design.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--skills-design.md
@@ -163,3 +163,4 @@ this is R3 and R8 with an egress path attached.
 - [[AGENTS.md Context File Evaluation]] — related
 - [[Synthetic Computers at Scale]] — related
 - [[Learned Skill and Action Libraries]] — related
+- [[Process-Following with Markdown Playbooks]] — instance-of (a production process-file agent)

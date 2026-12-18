@@ -2,8 +2,9 @@
 title: Tool Design as Harness Surface
 tags: [llm, agents, mcp, concept]
 summary: "Tools are designed for a reader with no docs and no follow-up question — capability form and granularity, the five-section contract whose negative sections do the work, parameter fidelity, output discipline, and the four gating questions that decide confirmation, retry, and serialization."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--03-tool-design.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--03-tool-design.md
   - data/raw/papers/2026-11-06-lakshmanan-hapke-genai-design-patterns-ch07-enabling-agents-to-take-action.md
@@ -11,6 +12,7 @@ sources:
   - data/raw/papers/2026-11-08-liang-2023-taskmatrix-ai.md
   - data/raw/papers/2026-11-06-zhang-2023-igniting-language-intelligence.md
   - data/raw/papers/2026-11-08-prompt-engineering-for-generative-ai-ch06-autonomous-agents-memory-tools.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Tool Design as Harness Surface
@@ -285,6 +287,21 @@ Phoenix and Taylor (*Prompt Engineering for Generative AI*, chapter 6) want desc
 - **Callbacks.** Constructor callbacks log for the whole agent, request callbacks stream one request, and verbose mode belongs to local debugging only.
 - **Token counting.** `get_openai_callback` reports tokens, cost and request counts for prompt tuning. In the chapter's tiny example one call used 25 tokens, and repeating it doubled that to 50 (default ChatOpenAI, model unnamed).
 
+## Reported tool-use error rates (ZenML case studies)
+
+ZenML's July 2025 write-up of 287 LLMOps case studies includes two data points (both self-reported, different setups). Snorkel built a simulated commercial-insurance underwriting environment with ReAct agents on LangGraph and reports a 36% tool-use error rate for frontier models, alongside hallucinated domain knowledge and an accuracy-versus-cost tradeoff. Neon built an evaluation using an LLM judge plus database-integrity checks for tool selection over a large tool set in migration workflows, and reports 100% tool-selection success after iterative prompt engineering. One tests frontier models out of the box on a hard environment, the other a tuned prompt on a narrower task, so they do not conflict. See also [[Agent-Oriented Error Messages]].
+
+## Production instances: names, counts and task-shaped tools (ZenML survey)
+
+Four accounts from the [[ZenML LLMOps Database]] summary post, each the company's own report relayed secondhand, bear on how a tool reads to the model.
+
+- **The name decides whether a tool is used.** A data-tooling company built a tool to help the model write SQL and called it `example_queries`. It went unused for two weeks. Renamed `known_good_queries`, with a long description signalling vetted, high-quality SQL, it moved to frequent use. The team's reading is that a model picks a tool by name and description similarity to the query, so a tool definition is a prompt (see [[Tool Definitions as Prompts]]). Only one tool and one rename are reported, so this is an instance and not a measured effect.
+- **Count and overlap.** A shopping-assistant team met a "tool complexity problem" going from 20 tools to over 50 with overlapping functions, and answered with just-in-time instructions placed beside the tool output they apply to. A code-review agent team that kept adding tools saw false positives rise until developers stopped trusting it; removing tools and requiring an explicit reasoning log before acting helped. A file-search assistant team calls the cost of too many retrieval tools "analysis paralysis": the model spent its effort choosing a tool. The count that hurts is not given in any of the accounts.
+- **Task-shaped over endpoint-shaped.** A grocery retailer wrapped over 50 internal platform APIs for an orchestration agent, but did not expose endpoints one to one: a single tool for "ingredients for shrimp pasta" calls the catalogue, pricing and inventory APIs and returns one shopping list. The team calls the abstraction layer critical for reliability. This is the granularity point in "Capability Form and Granularity" above, with the combination done server-side.
+- **Server design can bloat context.** A consultancy warns that a poorly designed MCP server can bloat the context window and "destroy agent reasoning", so a standard connector can be worse than a purpose-built one ([[MCP Server Architecture Patterns]]). A separate company, an accounting platform, declined MCP for production because all its data is internal and it sees security questions as unresolved.
+
+For narrowing the fields a tool shows, see [[Tool Masking]].
+
 ## Limits
 
 - The Phoenix and Taylor chapter is guidance with no experiments, written against 2023-24 LangChain APIs, and its comparison table of agent approaches records the authors' judgments, not measurements.
@@ -320,3 +337,7 @@ Phoenix and Taylor (*Prompt Engineering for Generative AI*, chapter 6) want desc
 - [[Toolformer Self-Supervised Tool Use]] — instance-of
 - [[GAP Graph-Based Parallel Tool Planning]] — related
 - [[Routine Structured Plan for Tool Calls]] — related
+- [[Tool Masking]] — extends (per-agent narrowing of a tool's fields)
+- [[ZenML LLMOps Database]] — related (source of the production naming, count and task-shaped tool accounts)
+- [[Agent-Oriented Error Messages]] — related (recoverable tool errors)
+- [[Layered Action Space]] — related (fixed function set, capability via sandbox)

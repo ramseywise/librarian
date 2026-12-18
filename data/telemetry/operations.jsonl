@@ -15,3 +15,5 @@
 {"date": "2026-11-19", "op": "ingest", "detail": "generative-ai 05-RL batch (179 of 180 sources) -> 102 new, 94 updated"}
 {"date": "2026-11-19", "op": "ingest", "detail": "generative-ai llm-fundamentals batch (385 sources) -> 213 new, 109 updated; 7 sources no pages"}
 {"date": "2026-11-19", "op": "ingest", "detail": "llm-fundamentals follow-up (C1-C3): 26 sources -> 1 new, 26 updated; 4 GenAI for Dummies chapters not ingested"}
+{"date": "2026-12-18", "op": "ingest", "detail": "data/raw/web/ -> 7 new, 36 updated, 154 links, 0 conflicts"}
+{"date": "2026-12-18", "op": "ingest", "detail": "data/raw/web/ -> 11 new, 43 updated, 189 links, 0 conflicts"}

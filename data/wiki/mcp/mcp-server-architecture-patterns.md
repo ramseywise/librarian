@@ -2,7 +2,7 @@
 title: MCP Server Architecture Patterns
 tags: [mcp, pattern]
 summary: "A 2026 industry paper sorts 15 MCP servers into five architecture patterns and reports from one voice-AI deployment that tool-selection accuracy dips below 90% between 10 and 15 tools for Haiku 4.5 and at 30 for Sonnet 4 (self-reported, observational)."
-updated: 2026-11-08
+updated: 2026-12-18
 sources:
   - data/raw/papers/2026-11-06-rodrigues-2026-mcp-server-architecture-patterns-llm.md
 ---
@@ -34,3 +34,4 @@ Open coding of 15 servers (5 of the authors' own, 10 public) gave five patterns,
 - [[Dynamic Tool Discovery]] — related (retrieval over tools as the answer to tool count)
 - [[Tool Design as Context Engineering]] — related
 - [[MCP Server Security Patterns]] — related
+- [[Tool Masking]] — extends (per-agent masks over a full-API MCP surface)

@@ -2,8 +2,9 @@
 title: Multi-Agent Topology Patterns
 tags: [graph, langgraph, agents, comparison, conflict]
 summary: "The five recurring graph shapes (generate-then-verify, supervisor, fan-out/fan-in, subgraph, handoff), what each costs and how each fails, plus the two design questions underneath them: is context shared, and who decides what runs next."
-updated: 2026-11-09
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--05-topology-patterns.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--03-state-and-reducers.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--OUTLINE.md
@@ -130,6 +131,10 @@ So **a reviewer earns its node when it can run something**: tests, a browser, a 
 checker. More steps alone also plateau — agents spend steps poorly unless told their budget,
 so a manager should **allocate step budgets per worker**.
 
+## Base rate: how many production agent systems are multi-agent
+
+ZenML's July 2025 write-up of 287 LLMOps case studies (a vendor's curated database of published case studies, not a random sample; every company figure below is self-reported) puts true multi-agent architectures at roughly 20% of the agent stories in its database, and that even those are often orchestrator-worker patterns: a main controller delegating tasks to specialised sub-modules. The same write-up describes the agents that work as narrow single-domain specialists under near-constant human supervision. The 20% is ZenML's own impression; the post does not say how it counted. Instances in its blurbs: a hierarchical multi-agent sales-development agent built on LangGraph reporting a 2% reply rate (self-reported); a telecom customer-service platform reporting 89% acceptable answers over more than 1 million queries, inside defined boundaries with escalation to humans (self-reported); and a Microsoft engineering-team warning that premature multi-agent adoption adds reliability, debugging and security problems ("unearned complexity"). This supports the supervisor-first, single-agent-by-default advice above as a description of what ships, not as a measured comparison. See also [[Eval Suite Maintenance]] for the eval cost that comes with each added agent.
+
 ## Coordination styles from one book chapter
 
 One book chapter (Albada ch08) describes four ways to coordinate several agents: democratic (peers decide together), manager (one agent assigns work), hierarchical (managers of managers) and actor-critic (one agent produces, another critiques). Its advice is to start with a single agent and add more only when one cannot cope, and to prefer a single agent when latency matters. It lists communication options between agents and suggests an actor framework once the agent count passes roughly 10-20; the chapter gives no data for that threshold, which is a rule of thumb. The extraction shows no measured comparison between the styles.
@@ -194,3 +199,5 @@ bytes**, so every interface needs a contract the receiver can check.
 - [[MedAgents Expert Consultation]] — instance-of
 - [[CoELA Modular Embodied Agents]] — instance-of
 - [[MetaCogAgent Self-Aware Task Delegation]] — related
+- [[Eval Suite Maintenance]] — related (eval cost grows with each added agent)
+- [[Cheap-First Gating and Model Cascades]] — related (small routing models in production)

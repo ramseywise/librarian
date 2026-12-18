@@ -2,9 +2,10 @@
 title: RULER and ART Hybrid Reward Agent Training
 tags: [llm, agent-training, pattern]
 summary: "RULER uses an LLM judge to rank an agent's trajectories relative to one another, and ART trains on those scores with GRPO-style group-normalised rewards; for verifiable tasks the chapter gates a RULER quality term behind a binary correctness check."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
   - data/raw/papers/2026-11-07-ai-agents-definitive-guide-ch03-advanced-planning-reasoning-scalable-execution-a.md
+  - data/raw/web/2026-12-18-www-zenml-io-llmops-database-building-art-e-reinforcement-le-63ab9012.md
 ---
 
 # RULER and ART Hybrid Reward Agent Training
@@ -32,8 +33,21 @@ Setup: Qwen/Qwen2.5-7B-Instruct on Countdown with ART's local backend; learning 
 - It points to rLLM, an open-source framework for training entire workflows such as solver-judge or planner-executor: the user subclasses Workflow, implements run() and returns an Episode.
 - It frames test-time search, MCTS and AB-MCTS, as an alternative to scaling model size; see [[Adaptive Branching MCTS]]. Its AB-MCTS demonstration uses gpt-4o at temperature 0.7 as both generator and judge for 5 steps, so it shows mechanics and not gain.
 
+## ART·E: a case-study instance of ART
+
+OpenPipe's ART·E email-search agent is a published run of the same ART library, from a ZenML LLMOps Database write-up of OpenPipe's account (secondhand; all figures self-reported by OpenPipe):
+
+- **Task and data.** An agent answers natural-language questions over an Enron-corpus inbox with three tools (search_emails, read_email, return_final_answer) on SQLite FTS5, in a plain loop capped at 10 steps. About 4,000 synthetic question-answer pairs came from GPT-4.1 prompted over batches of emails; a model-reported "how_realistic" score from 0 to 1 filtered out questions real users would not ask. Split: 20 training inboxes, 8 test inboxes.
+- **Setup.** Qwen-14B base, GRPO via ART: batches of 12 questions, 4 trajectories each (48 per update), validation every 30 steps on 100 questions, learning rate 1.2e-5 over 2 epochs, one H100, under a day and about $80, after 15 tuning runs (self-reported).
+- **Claim.** The trained model beats o3 on this task with almost one turn fewer and fewer hallucinations (self-reported, narrow in-distribution task, compared with general-purpose models only). The write-up gives no numeric accuracy in the text captured here.
+- **Reward.** Start from an LLM-judge correctness score, then add a small bonus for fewer turns and a large penalty for wrong answers (the hallucination penalty). Partial credit for finding or reading the right email did not speed training, probably because final answers were already correct often enough.
+- **Reward hack.** An early run rewarded extra turns as a way to promote exploration; the policy just re-issued its final tool call until the turn limit. See [[Reward Hacking and Overoptimization]].
+- **Monitoring.** Watch reward standard deviation within a group: if all trajectories score alike, GRPO has no gradient. Remedies listed: more trajectories per rollout, denser reward, lower learning rate, more diverse training data. About 15 metrics were logged (turn count, hallucination rate, parse errors, malformed tool calls, token use), and raw outputs were read by hand.
+- **Baseline first.** Benchmark prompted models before training: a weak baseline often signals a faulty environment (absent context, broken tools, unclear goal) which training will not repair. For the SFT, RL or no-training choice see [[Post-Training for Agents]].
+
 ## Limits
 
+- The ART·E account is a secondhand summary of a vendor write-up; no independent replication, and the o3 comparison is on a task the model was trained for.
 - This is Early Release text, described as raw and unedited; complete code lives in the book's notebooks and is not printed in the chapter.
 - The Countdown run works as a smoke test only: few scenarios and steps, ten test items, and neither a baseline nor seeds.
 - The GRPO versus GSPO comparison is asserted with no numbers.
@@ -46,3 +60,5 @@ Setup: Qwen/Qwen2.5-7B-Instruct on Countdown with ART's local backend; learning 
 - [[Preference Optimization Algorithms]] — prerequisite-for (GRPO)
 - [[RL Training Frameworks for LLMs]] — related (other RL training backbones)
 - [[Adaptive Branching MCTS]] — related (the test-time search half of the chapter)
+- [[Reward Hacking and Overoptimization]] — related (the turn-padding hack in ART·E)
+- [[GRPO Group Relative Policy Optimization]] — prerequisite-for (the algorithm ART·E trains with)

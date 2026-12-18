@@ -2,8 +2,9 @@
 title: Cloud Run + Cloud SQL Pattern
 tags: [infra, pattern]
 summary: Single-container Cloud Run service (FastAPI + SPA) connected to Cloud SQL via the built-in Auth Proxy unix socket — no public IP, no SSL config, private GCP-internal networking by default.
-updated: 2026-07-06
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-another-419-case-stud-e3edc1dc.md
   - data/raw/claude-docs/chat-agent/docs/architecture/cloud_deployment.md
   - data/raw/claude-docs/chat-agent/docs/TODO_production.md
 ---
@@ -130,6 +131,14 @@ Cloud Build trigger on `main` branch:
 - [ ] Staging environment with separate Cloud SQL instance
 
 ---
+## Reported incident: durable-workflow cache on Cloud Run
+
+An agent vendor running on Cloud Run with Temporal workflows reported container crashes from high
+memory use, traced to an oversized Temporal workflow cache. Tuning the cache fixed the crashes but
+broke autoscaling: the crashes had been what triggered new instances, so after the fix Cloud Run
+under-provisioned and agent latency rose (self-reported, ZenML case-study summary). Lesson: when a
+crash is the de facto scaling signal, fixing the crash means replacing the signal.
+
 
 ## See Also
 - [[Production Readiness Backlog]] — extends

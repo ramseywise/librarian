@@ -2,8 +2,10 @@
 title: Cheap-First Gating and Model Cascades
 tags: [infra, pattern]
 summary: "Send each request to a cheap model and let a gate decide whether it escalates; published savings run from modest to large by task and date, simple baselines often match learned routers, and routers fail on unfamiliar or adversarial queries."
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-another-419-case-stud-e3edc1dc.md
   - data/raw/web/2026-11-05-model-cascades-routers-and-calibration.md
   - data/raw/web/2026-11-05-jev-independent-evaluations.md
   - data/raw/web/2026-11-05-citation-check-corrections-jev-and-cascades.md
@@ -12,6 +14,7 @@ sources:
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch10-ai-engineering-architecture-user-feedback.md
   - data/raw/papers/2026-11-07-chen-2023-frugalgpt.md
   - data/raw/papers/2026-11-07-ong-2024-routellm.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Cheap-First Gating and Model Cascades
@@ -76,6 +79,10 @@ strategies are described but not evaluated.
 - **A weak first stage.** If the cheap stage has to defer most of the traffic, the gate saves
   little: see the LegalBench result in [[Confidence-Gated Escalation]].
 
+## Production instances from case studies (ZenML)
+
+All of these come from ZenML's July 2025 write-up of 287 LLMOps case studies and are company claims (self-reported), not independent measurements. An internal employee-support agent at NVIDIA used a data flywheel to fine-tune 1B-8B models for query routing and reports 94-96% routing accuracy, matching 70B models, with 98% cost savings and 70x lower latency. IDIADA reports 95% routing accuracy for a chatbot using embedding-based SVM and ANN classifiers over Cohere embeddings. Yelp describes a tiered setup for query understanding: GPT-4 during development, then fine-tuned smaller models and BERT/T5 in production. Gusto uses token log-probabilities as a confidence filter on support answers, reporting 76% accuracy for high-confidence outputs against 45% for low-confidence ones. The pattern across them is that routing and gating tasks go to small fine-tuned or classical models, while the expensive model handles the remainder; the setups differ, so the figures do not compare. See [[Self-Improvement Flywheel]] for the flywheel that produced the routing models.
+
 ## What argues against it
 
 Two benchmarks, both unrefereed arXiv preprints, cut against routers. RouterBench (405k outcomes, 2024) found no predictive
@@ -87,14 +94,33 @@ while keeping its accuracy. Before training a router, compare it with the best s
 
 ## Open questions
 
-- No industry post read gave measured production savings.
+- Few industry posts give measured production savings; the ones in the ZenML survey below are self-reported and omit baselines.
 - How far the benchmark results carry over to answer-then-score cascades beyond FrugalGPT, which LLMRouterBench names.
+
+## Small tuned models and multi-model stacks in production (ZenML survey)
+
+Three accounts from the [[ZenML LLMOps Database]] summary post, all self-reported by the companies and relayed secondhand, none a comparison against a routed baseline.
+
+- **A trading-app assistant** cut latency with a staged "hierarchical tuning" path: prompt optimisation first, then trajectory tuning that adds few-shot examples chosen per request, then LoRA fine-tuning (see [[LoRA Low-Rank Adaptation]]). Worst-case P90 latency dropped from about 55 seconds to below one, and the fine-tuned 8B model is said to match frontier-model quality for that use case. The point for cascades is the order: the cheap steps were tried before weights were touched, and the target was latency a frontier model could not meet, not price.
+- **A shopping assistant** moved from a custom in-house model to a multi-model design orchestrating a vendor's own family, a general frontier model and specialised models; the post gives no per-model traffic split or saving.
+- **A content-moderation system** serving billions of videos daily used tensor parallelism, INT8 quantisation and static batching on inference chips to cut cost by 50% while holding real-time latency. That is cost reduced on one model, the alternative to routing between two.
+
+A fourth account points the other way for context: a code-review agent that was given more tools produced more false positives until developers stopped trusting it, and improved after tools were removed and an explicit reasoning log was required. More capability in the first stage is not always the cheaper or better route.
 
 ## Router, gateway and cache (Huyen)
 
 Huyen (*AI Engineering*, O'Reilly, chapter 10) puts a small, fast intent classifier in front of the models as the router, and adjusts the context when a query is sent to a model with a smaller context limit. A model gateway sits in front of the models for a unified interface, access control, cost limits and fallback. Caches come after: exact caching serves only identical requests, semantic caching serves similar ones, and the chapter advises weighing efficiency, cost and performance risk first and never caching user-specific or time-sensitive queries.
 
 Limits: no measurements; tool gateways are left out because the chapter calls them uncommon.
+
+## Production instance: ML screening before LLM agents
+
+A compliance-screening system for roughly 2 billion daily transactions reports three tiers:
+fuzzy matching, vector embeddings and traditional ML first, with LLM agents following fixed
+procedures only on the potential matches; it reports 96% accuracy with 100% recall and automated
+decisions on over 60% of cases, the rest escalated to humans (self-reported by the vendor, ZenML
+case-study summary; evaluation set not described).
+
 
 ## See Also
 - [[Confidence-Gated Escalation]] — extends (how the gate's threshold is set and checked)
@@ -111,3 +137,8 @@ Limits: no measurements; tool gateways are left out because the chapter calls th
 - [[Intelligence per Watt]] — related (routing arm of its energy-saving simulation)
 - [[LLM-Blender PairRanker and GenFuser]] — alternative-to (runs every model, so it adds cost)
 - [[Verbalized Probability Calibration and CalibratedMath]] — related
+- [[Learned Comment Ranker with a Behavioural Label]] — related (small learned scorer filtering LLM output)
+- [[ZenML LLMOps Database]] — related (source of the production accounts of small tuned and multi-model stacks)
+- [[Self-Improvement Flywheel]] — related (flywheel that produced small routing models)
+- [[Central AI Gateway and Use-Case Governance]] — related (gateway-level routing, fallback and cost control at a bank)
+- [[Fallback Chain With a Silently Dead Model]] — related (right-sizing claim and availability fallback)

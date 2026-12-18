@@ -2,7 +2,7 @@
 title: User Feedback Loops
 tags: [eval, production-and-failures, llm, infra]
 summary: Explicit ratings or implicit usage signals from deployed users — the only eval source that catches "technically correct but unhelpful", slow and sparse and biased, whose real payoff is converting thumbs-down cases into permanent golden-set entries.
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
   - data/raw/claude-docs/ai-project-template/skills/project-discovery/reference/eval-approaches.md
   - data/raw/claude-docs/akira/docs/research/2026-09-20-dis345-favourite-holdout-judgments.md
@@ -21,6 +21,7 @@ sources:
   - data/raw/papers/2026-11-07-building-applications-with-ai-agents-ch10-monitoring-production.md
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch10-ai-engineering-architecture-user-feedback.md
   - data/raw/papers/2026-11-06-lakshmanan-hapke-genai-design-patterns-ch10-composable-agentic-workflows.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # User Feedback Loops
@@ -134,7 +135,18 @@ Limits: the chapter admits it does not know which gives more reliable feedback, 
 
 Their composable-workflow chapter treats agent mode as copilot mode where the user accepts every recommendation, so one workflow serves both. Feedback is collected through the interface: both the generated draft and the person's edited version are stored, and a changed decision (for example a different writer assigned) is logged. If people have to leave the application to complete the task, the agent never sees the context it would need to learn from. They add that organic feedback alone is not enough (volume, detail hidden by last-step edits, automation fatigue, wrong labels) and pair it with a data program, tie steps to delayed business outcomes, and sample logs at scale. No numbers are given.
 
+## When user actions are not ground truth: an expense-approval agent (ZenML survey)
+
+The [[ZenML LLMOps Database]] summary post reports one finance-automation company that does both halves of step 4 and also refuses the shortcut (all self-reported, relayed secondhand):
+
+- **Every user-reported failure becomes a regression test**, and evaluation started with quick, simple evals and widened as the product matured ("crawl, walk, run").
+- **User decisions are not used as labels.** Finance teams sometimes approve an expense that breaks policy, out of convenience or because of a relationship, so treating approvals as correct would bias the agent toward leniency. The company built golden datasets labelled by its own team using only the information available in the system, which removes affinity bias. This is the downstream-outcome and implicit-signal weakness in the table above, handled by an independent label and not by calibration.
+- **Shadow mode comes before live action.** The agent predicts what it would do on real transactions and a separate judge compares the prediction with the human's action; live actions are switched on once shadow accuracy reaches a set threshold (see [[Model Rollout: Shadow, Canary and A/B]]).
+
+A second domain-specific signal needs no users: an incident-response tool replays past incidents, whose true root cause is known, to its agent and checks whether it finds that cause using only what responders knew at that moment, so it cannot "fix" something that was not yet possible. It works only because the domain has recorded ground truth.
+
 ## See Also
+- [[ZenML LLMOps Database]] — related (source of the production feedback and shadow-mode accounts)
 - [[Eval Ladder]] — related (part of; rung 4)
 - [[Golden Set Mechanics]] — related (feeds; thumbs-down cases become golden entries)
 - [[Copilot Learning Loop]] — related (usage signal as training feedback)
@@ -142,3 +154,5 @@ Their composable-workflow chapter treats agent mode as copilot mode where the us
 - [[Online Eval Sampling]] — extends (negative feedback as one of four production sampling rules)
 - [[Outcome Signal Ladder]] — extends (which proxy counts as the outcome before attendance is loggable)
 - [[Observability and Runtime Patterns]] — related (the monitoring side that feeds the same evaluation set)
+- [[Learned Comment Ranker with a Behavioural Label]] — related (implicit resolution signal used as a classifier label)
+- [[Self-Improvement Flywheel]] — related (production data-flywheel instances)

@@ -2,9 +2,10 @@
 title: Bounding Agents Rather Than Trusting Them
 tags: [infra, agents, concept]
 summary: "A design stance — constrain what the agent can do instead of trusting it to behave, via four bounds (type/IO schemas, explicit state, escalation as an outcome, termination conditions), plus the reason guardrails alone are not reliability: nothing tells you which one fires."
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
   - own-prose
+  - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
 ---
 
 # Bounding Agents Rather Than Trusting Them
@@ -54,6 +55,8 @@ its competence. Making it a legitimate terminal state means the agent can be *ri
 stop. This is Layer 5 in
 [[Safeguards Architecture — Five Protection Layers]] and the fallback-versus-escalation
 distinction in [[Agent Management Layer]].
+
+A production instance: Monzo's support agent hands any conversation to a human specialist when an input or output guardrail trips, and was first run with a human reviewing every message before release (self-reported). See [[Confidence-Gated Escalation]].
 
 ### 4. Termination conditions
 
@@ -112,3 +115,5 @@ where tightening buys reliability and where it only buys latency.
 - [[Harness Engineering]] — extends (encoded constraints beat documented ones, applied at runtime)
 - [[Loop Termination Design]] — related (the fourth bound)
 - [[Execution Boundaries and Guardrails]] — related (bounding what the agent may touch, not just what it may do)
+- [[Session Tainting]] — instance-of (a bound enforced in code)
+- [[Process-Following with Markdown Playbooks]] — extends (a process-following agent with human handoff)

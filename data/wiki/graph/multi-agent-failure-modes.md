@@ -2,8 +2,9 @@
 title: Multi-Agent Failure Modes at Scale
 tags: [graph, agents, eval, reference]
 summary: "A single loop fails by not converging; a graph fails mechanically (cycles, deadlocks, races, unbounded fan-out, mis-routing) and through control failures between loops — and swarm-scale faults like correlated errors and Byzantine workers are caught only by independent checks and anchors."
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-another-419-case-stud-e3edc1dc.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--07-failure-modes-at-scale.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--02-graph-primitives.md
 ---
@@ -60,6 +61,16 @@ These appear only once work is parallel or spread across agents.
   perspective**: review the output against the source, not against the upstream artifact.
 - **Runaway loops** cost three ways: tokens, comprehension debt, and cognitive surrender. Only
   the first shows up on the bill.
+  One production instance: a market-research multi-agent system reportedly ran an undetected
+  conversation loop between two agents for 11 days and incurred about $47,000 in a month, with no
+  real-time cost monitoring, circuit breaker or conversation tracing in place (self-reported by
+  the vendor, ZenML case-study summary). A data-analyst agent team reported infinite loops and
+  hallucinated SQL and answered with hard and soft limits on unexpected input plus deterministic
+  pre-validation of the question and the SQL (self-reported, ZenML case-study summary).
+- **Handoff failures.** A clinical-trial protocol-deviation checker built from specialised
+  agents reported inter-agent handover failures and agents forgetting contextual rules; the fixes
+  it describes are structured memory snapshots passed between agents and explicit handoff
+  signals (self-reported, ZenML case-study summary; no before/after figure given).
 
 ### MAST taxonomy
 

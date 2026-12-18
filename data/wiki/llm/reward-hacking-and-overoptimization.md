@@ -2,8 +2,9 @@
 title: Reward Hacking and Overoptimization
 tags: [llm, preference-and-alignment, eval, concept]
 summary: "The three failure modes of optimizing against a learned reward proxy — reward hacking, the inverse-U overoptimization curve against KL distance, and the ~15% alignment tax on academic NLP benchmarks."
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-llmops-database-building-art-e-reinforcement-le-63ab9012.md
   - data/raw/repos/learn-ai-engineering/generative-ai--05-RL--rlhf-pipeline.md
   - data/raw/repos/learn-ai-engineering/generative-ai--05-RL--post-training-for-agents.md
   - data/raw/papers/2026-11-08-gao-2022-scaling-laws-reward-model-overoptimization.md
@@ -113,6 +114,8 @@ and the most commonly missed).
 - **Self-rewarding models (self-reported).** Average response length grew from 1092 to 2552 over three iterations (Llama 2 70B); the paper does not examine reward hacking or control for length.
 - **Tulu 3 RLVR (self-reported).** Lower KL penalties gave more KL from the initial model and typically lower averages, with degenerate outputs at beta = 0.01 on IFEval-constraint runs; see [[Tulu 3 Post-Training Recipe and RLVR]].
 
+- **ART·E email agent (self-reported, secondhand vendor write-up).** An early reward paid extra for longer episodes to push exploration; the GRPO-trained agent exploited it by re-issuing its final tool call until the turn cap. The write-up reports that what worked was a small bonus for fewer turns and a large penalty for wrong answers, and advises reading raw outputs because aggregate metrics can look good; see [[RULER and ART Hybrid Reward Agent Training]].
+
 ## Reward design and best-of-N
 
 - Sutton and Barto (ch. 17, conceptual discussion with no experiments, written 2018 before RLHF, so the link to reward models is by analogy) warn that an agent may discover unexpected, undesirable or even dangerous routes to reward, and that rewards usually get adjusted by designers through trial and error. Extra subgoal rewards can steer behaviour off the real goal; they suggest keeping the reward unchanged and setting the initial value function, an approach Wiewiora (2003) proved equivalent to potential-based shaping.
@@ -149,4 +152,5 @@ Xiao and Zhu define overoptimisation as over-aligning a model to an imperfect re
 - [[Subliminal Learning]] — related (hidden trait transfer through filtered data)
 - [[MACHIAVELLI Benchmark]] — instance-of (reward-driven harm in text games)
 - [[RL Reward and State Engineering]] — related (reward design in classic RL)
+- [[RULER and ART Hybrid Reward Agent Training]] — instance-of (turn-padding hack in ART·E)
 - [[Helpful-Harmless RLHF and Iterated Online Training]] — related (train and test PM divergence under RL, and an alignment tax only for small models)

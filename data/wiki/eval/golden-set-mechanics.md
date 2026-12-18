@@ -2,13 +2,16 @@
 title: Golden Set Mechanics
 tags: [eval, datasets-and-contamination, llm, reference]
 summary: The shape of a golden case (input/expected/metadata), sizing by purpose (20–50 at spec time, 100–1000 for CI), sourcing priority, and the anti-staleness practices that keep a set measuring.
-updated: 2026-11-19
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/claude-docs/guacamayo/docs/research/2026-08-02_eval-driven-development.md
   - data/raw/claude-docs/guacamayo/skills/workflow-plan/references/golden-set-authoring.md
   - data/raw/claude-docs/guacamayo/skills/workflow-plan/SKILL.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--03-eval-datasets.md
   - data/raw/papers/2026-11-07-building-applications-with-ai-agents-ch09-validation-measurement.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Golden Set Mechanics
@@ -130,6 +133,18 @@ Sizing and its uncertainty are on [[Eval Error Bars and Sample Size]]; leak defe
 
 Albada (*Building Applications with AI Agents*, O'Reilly 2025, chapter 9) defines each evaluation example as an input state, a conversation history and an expected final state, so that scoring can be automated. The set is a living specification: grow it with every new tool or workflow. For model-generated examples the chapter names three targeted techniques (adversarial prompting, counterfactual editing and distributional interpolation) and says humans should review them before they are added. For novel domains it pairs engineers with subject-matter experts to build custom benchmarks, tagging each case with its failure type. Albada recommends automated offline evals at every merge or model update, with the history retained, so a regression shows against it.
 
+## Production base rate (ZenML case studies)
+
+ZenML's July 2025 write-up of 287 LLMOps case studies says that every successful deployment it analysed keeps golden datasets, curated with human review, for the domains where errors matter most, and describes the pattern as LLM judges for velocity tied back to ground truth that humans validated or aligned (self-reported by the vendor; no count of deployments given). A financial-research case in the same set describes "dynamic golden datasets" with human oversight (self-reported). This is a qualitative claim, not a measured one. See [[LLM-as-Judge Evaluation]] for calibrating the judge against such a set.
+
+## Label the set independently of the users (ZenML 1,200-case survey)
+
+The later ZenML summary of 1,200 case studies ([[ZenML LLMOps Database]]) adds one account on sourcing. An expense-approval agent's team found that users' own decisions are a biased label (approvals given for convenience or relationship reasons), so its golden datasets are reviewed by the team and decided only from information inside the system; every user-reported failure also becomes a regression case (self-reported; the post gives no set size). See [[User Feedback Loops]] for the whole account. Another team built its set by replaying past incidents with known causes, which gives labels with no annotator at all but only in a domain that records them.
+
+## A 100-conversation set as a starting point (Monzo)
+
+Monzo's customer-operations agent began with a golden set of 100 conversations that subject experts had approved as good resolutions. Monzo says this is too small to represent every conversation but still gave useful feedback, because replaying them message by message measured the agent against a human benchmark repeatably; offline evaluation was later widened to many daily conversations, and experts also ran novel scenarios (self-reported). Its later layered stack was component evals (like unit tests for prompts and guardrails), answer-generation evals (semantic similarity and LLM judges), and end-to-end evals on anonymised real conversations, because a change that improves one component can shift failures elsewhere. A QA failure or low satisfaction score traced to a knowledge gap had its article fixed within hours. See [[Process-Following with Markdown Playbooks]] for the later stage.
+
 ## Limits
 
 The chapter has no experiments or measured results, and the chapter concedes that automated tests can only be as good as their sets and metrics, and may miss rare edge cases.
@@ -150,3 +165,5 @@ The chapter has no experiments or measured results, and the chapter concedes tha
 - [[Eval Non-Determinism]] — related (a golden row is scored over k trials, not one)
 - [[Answer Criteria with Named Wrong Answers]] — extends (named wrong answers as adversarial case seeds)
 - [[Trajectory Over Outcome]] — related (tool-call recall and precision over the expected calls in such rows)
+- [[ZenML LLMOps Database]] — related (source of the independent-labelling and regression-case account)
+- [[LLM-as-Judge Evaluation]] — related (judge anchored to the human golden set)

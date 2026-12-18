@@ -2,7 +2,7 @@
 title: Lethal Triad
 tags: [llm, agents, infra, concept]
 summary: "Private data plus untrusted content plus an external communication channel makes prompt injection an exfiltration path — persistent memory is a fourth amplifier — and the reliable defence is to cut a leg deterministically in the sandbox, not to filter the injection."
-updated: 2026-11-09
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--04-execution-boundaries.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--03-tool-design.md
@@ -72,3 +72,4 @@ The chapter lists scoped roles and permissions, a policy-enforcement layer that 
 - [[Adversarial Pop-up Attack on Computer-Use Agents]] — related (injection through the screen)
 - [[Muses-Bench Multi-User Agent Benchmark]] — related
 - [[Stochastic-Deterministic Boundary Runtime Patterns]] — related
+- [[Session Tainting]] — extends (runtime per-session variant of cutting a leg)

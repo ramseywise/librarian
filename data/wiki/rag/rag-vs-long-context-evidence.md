@@ -2,8 +2,9 @@
 title: "RAG vs Long Context: Evaluation Evidence"
 tags: [rag, llm, comparison]
 summary: "Two 2024 evaluations disagree in emphasis: one finds long context ahead of RAG on filtered QA but RAG winning on about 10% of questions, the other finds RAG accuracy peaking then falling as more passages are retrieved, driven by hard negatives."
-updated: 2026-11-09
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/papers/2026-11-06-li-2024-long-context-vs-rag-llms.md
   - data/raw/papers/2026-11-06-jin-2024-long-context-llms-meet-rag.md
   - data/raw/papers/2026-11-07-building-applications-with-ai-agents-ch06-knowledge-memory.md
@@ -34,6 +35,10 @@ They test different variables (long context against retrieval, versus the size o
 ## An assertion without data
 
 Chapter 6 of Building Applications with AI Agents (Albada) says long-context models have not made retrieval obsolete: on fact-seeking and enterprise queries RAG can beat pure long-context models, and production systems pair long windows with selective retrieval. The extraction records this as community consensus asserted without data, for mid-2025 models, and the chapter has no experiments. It sits in tension with Li et al. above, where long context was ahead on filtered QA; neither claim settles the other, and this one is not evidence.
+
+## A production report: full document over RAG (ZenML)
+
+ZenML's July 2025 write-up of 287 LLMOps case studies summarises Thomson Reuters' legal assistant (self-reported): after evaluating long-context models across multiple LLMs, it found that supplying the whole document often beat RAG when the analysis was deep and the texts long, and settled on a hybrid approach. The blurb gives no numbers, models or document lengths. It points the same way as Li et al. above for deep single-document analysis and is consistent with the hybrid advice in the section above. A coding-tool vendor in the same set (Windsurf, self-reported) describes optimising context selection rather than expanding the window. See [[Long-Context Prompting]].
 
 ## Limits
 

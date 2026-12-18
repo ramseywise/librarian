@@ -2,8 +2,10 @@
 title: LLM System Bottleneck Table
 tags: [infra, llm, reference]
 summary: The five recurring bottlenecks in a production LLM system — token overload, queue congestion, vector index bloat, model cold start, rate-limited APIs — each with its cause and the mitigation that follows from the cause.
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-nebius-com-customer-stories-revolut-278695fd.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-another-419-case-stud-e3edc1dc.md
   - data/raw/repos/learn-ai-engineering/interviewing--guides--9-system-design--interview-guide.md
   - data/raw/repos/sisyphus/interviewing--guides--9-system-design--interview-guide.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--case-interview.md
@@ -11,6 +13,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/interviewing--guides--system-design.md
   - data/raw/repos/learn-ai-engineering/interviewing--rounds--system-design-round--study-guide.md
   - data/raw/repos/sisyphus/interviewing--rounds--system-design-round--study-guide.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # LLM System Bottleneck Table
@@ -64,7 +67,22 @@ agent loops, sessions and tracing:
 Like index bloat, the last one degrades correctness before latency: structured answers stay
 confident and become wrong.
 
+A reported denial-of-wallet incident: a multi-agent system looped for 11 days and cost about
+$47,000 in a month because nothing monitored spend or traced the conversation (self-reported by
+the vendor via a ZenML case-study summary). See [[Multi-Agent Failure Modes at Scale]].
+
+## Production instances (ZenML survey)
+
+The [[ZenML LLMOps Database]] summary post gives company accounts for three rows. Every figure is self-reported by the company and relayed secondhand.
+
+- **Denial-of-wallet.** A multi-agent market-research system looped between two agents for 11 days; weekly cost went from $127 to $47,000 over four weeks, and the fix was six weeks of queues, circuit breakers, cost controls and monitoring. A dealership agent instead stops at the P95 conversation cost or about 20 turns and hands off to a human. See [[Loop Termination Design]].
+- **Token overload.** An e-commerce assistant team reports that tool outputs use 100x more tokens than user messages, so pruning tool output was the margin lever; a voice-agent vendor targets sub-400 ms responses and so keeps context minimal. Neither entry gives a baseline for the ratio.
+- **Cost through the cache, not the model.** A medical-records processor separated static records (cached) from the dynamic question and reports 86% lower cost and 3x faster responses, with no model change. The setup was a large static document queried repeatedly; the saving would not carry to prompts that change every call.
+
+- **Quota instability on a hosted open model.** A vendor customer story reports one hosted open model showing quota instability under load and dedicated endpoints stabilising it (self-reported by vendor and customer, no load figures); see [[LLM Inference Economics]].
+
 ## See Also
+- [[ZenML LLMOps Database]] — related (source of the three production accounts)
 - [[LLM Inference Economics]] — prerequisite-for
 - [[Why Context Is Finite]] — prerequisite-for (the mechanism under token overload)
 - [[Safeguards Architecture — Five Protection Layers]] — alternative-to (failure prevention vs failure capacity)

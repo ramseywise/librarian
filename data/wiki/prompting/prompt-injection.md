@@ -2,7 +2,7 @@
 title: Prompt Injection
 tags: [prompting, llm, agents, concept]
 summary: Manipulating model behaviour via adversarial input, exploiting the fact that LLMs process instructions and data in the same channel — mitigated by separation, least privilege, and HITL, never fully solved.
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/interviewing--notes--prompt-injection.md
   - data/raw/repos/learn-ai-engineering/interviewing--guides--7-security-safety--prompt-injection.md
@@ -253,3 +253,4 @@ Limits of this section:
 - [[Adversarial Examples (Intriguing Properties of Neural Networks)]] — related (adversarial inputs to models, by analogy)
 - [[Knowledge Conflicts Taxonomy]] — related (context-memory conflict as a related failure)
 - [[NIST Adversarial ML Taxonomy]] — related (classifies direct and indirect prompt injection)
+- [[Session Tainting]] — related (deterministic defence: block external communication once a session is tainted)

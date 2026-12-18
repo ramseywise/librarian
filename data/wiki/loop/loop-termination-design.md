@@ -2,7 +2,7 @@
 title: Loop Termination Design
 tags: [llm, agents, infra, pattern]
 summary: "Stop rules are layered and independent — success verifier, iteration cap, budget cap, stall detector, escalation path — and the cap is the backstop, never the primary exit."
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop--loop-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop--README.md
@@ -11,6 +11,7 @@ sources:
   - data/raw/repos/galactus/.claude--docs--plans--2026-08-14-orchestrator-design.md
   - data/raw/claude-docs/galactus/docs/plans/2026-08-14-pipeline-orchestration.md
   - data/raw/repos/galactus/.claude--docs--plans--2026-08-14-pipeline-orchestration.md
+  - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
 
 # Loop Termination Design
@@ -106,7 +107,18 @@ The bound's **value** should not be copied across loop types: a re-dispatch is c
 re-plan is a whole session; the design used 2 for review→plan with the second exhaustion
 producing "needs human re-scope."
 
+## Production instances: cost and turn breakers, and a runaway loop (ZenML survey)
+
+The ZenML LLMOps Database summary post (see [[ZenML LLMOps Database]]) collects three company accounts of the exits above. All are the companies' own reports, relayed secondhand.
+
+- **A dealership customer-service agent** runs with two breakers from day one: it stops when a conversation reaches the P95 cost threshold, and when it passes about 20 back-and-forth turns. Either one hands the conversation to a human at the dealership. The thresholds were set from the P95 and P99 of what normal conversations cost and how long they run, which is the budget-cap and iteration-cap rows with a data-derived value (self-reported).
+- **A delivery platform's agent system** calls the same control "budgeting the loop": strict step and time limits so that agentic plans do not thrash (self-reported).
+- **A multi-agent market-research system** shows what the missing exit costs. Agent A asked Agent B for help and B asked A for clarification, a recursion neither could break. It ran undetected for 11 days; weekly cost went from $127 to $47,000 over four weeks. Six weeks of rebuilding followed, adding queues, breakers, spend limits and monitoring (self-reported). No iteration cap, budget cap or stall detector fired, because none existed.
+
+The cost breaker in the first account is a stall-free exit: it fires on spend alone, which the table above lists as unable to tell productive from thrashing spend. The turn cap covers that gap in conversation, where a long exchange is itself the signal.
+
 ## See Also
+- [[ZenML LLMOps Database]] — related (source of the three production accounts)
 - [[Recursive Self-Improvement]] <!-- auto-linked -->
 - [[Loop Engineering]] — extends
 - [[Loop Autonomy Ladder]] — extends

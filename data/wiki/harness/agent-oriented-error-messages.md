@@ -2,8 +2,9 @@
 title: Agent-Oriented Error Messages
 tags: [llm, agents, infra, pattern]
 summary: "Write every check's failure message for the agent — WHAT failed, WHY the rule exists, HOW to fix it — and promote review comments you keep repeating into such checks, so each category of mistake stops needing a human."
-updated: 2026-10-30
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--05-verification-loops.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--references.md
 ---
@@ -36,6 +37,10 @@ Pair it with the principle for architecture checks: **enforce invariants, don't
 micromanage implementation** — require "data is parsed at the boundary", not which parsing
 library to use ([[Execution Boundaries and Guardrails]]).
 
+## A production instance (ZenML)
+
+ZenML's July 2025 write-up of 287 LLMOps case studies lists fewsats, which changed its HTTP SDK to expose the full error details from API responses instead of bare status codes (self-reported). Its domain-management agents could then self-correct and resolve API errors, which the company says removed "doom loops". No before-and-after rate is given. See [[Tool Design as Harness Surface]].
+
 ## Promote Review Feedback Into Checks
 
 Human review is the most expensive verifier, and it repeats itself. The ratchet from
@@ -58,3 +63,4 @@ enforce it continuously."
 - [[Agent Retry Taxonomy]] — prerequisite-for (an actionable error is what makes a retry a re-plan)
 - [[Harness Engineering]] — instance-of (the ratchet applied to review)
 - [[Play2Prompt]] — related (tool instructions as an optimisation target)
+- [[Tool Design as Harness Surface]] — related (tool output exposes error detail)

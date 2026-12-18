@@ -2,7 +2,7 @@
 title: Context Failure Modes
 tags: [context, llm, agents, concept]
 summary: Five distinct context failures — rot, poisoning, distraction, clash, injection — with separate mechanisms and fixes, routinely misdiagnosed as each other or as "the model isn't smart enough".
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--11-failure-modes.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context--notes--07-context-failure-modes.md
@@ -146,3 +146,4 @@ from a prompt problem.
 - [[Lost in Conversation (Sharded Multi-Turn Simulation)]] — instance-of (multi-turn degradation measured by simulation)
 - [[ATF Analysis-to-Filtration Prompting]] — related (a prompt that filters irrelevant context before reasoning)
 - [[Lost in the Middle]] — instance-of (position sensitivity)
+- [[Reversible Compaction]] — related (mitigates rot without losing information)

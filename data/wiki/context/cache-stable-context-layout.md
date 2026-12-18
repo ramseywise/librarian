@@ -2,11 +2,13 @@
 title: Cache-Stable Context Layout
 tags: [context, context-management, infra, pattern]
 summary: "Once prompt caching carries real money, byte-stability of the prefix becomes an architectural constraint — the usual cache breakers (timestamps, per-request config, reordered tools, sliding windows, per-request few-shot) and the three design moves that keep the key stable (cache-boundary ordering, byte-aligned sub-agents, frozen tool-result replacements)."
-updated: 2026-10-30
+updated: 2026-12-18
 sources:
+  - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-another-419-case-stud-e3edc1dc.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--02-context-anatomy.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--05-compression-compaction.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--04-retrieval.md
+  - data/raw/web/2026-12-18-www-zenml-io-llmops-database-context-engineering-for-product-6b3599e7.md
 ---
 
 # Cache-Stable Context Layout
@@ -62,6 +64,8 @@ Claude Code illustrates three design moves driven by cache-key consistency:
 
 **Design this in from the start; retrofitting cache consistency is expensive.**
 
+Manus (self-reported, ZenML summary of a webinar) reports the same constraint at the tool layer: tool definitions lead the context, so dynamic loading resets the cache; it keeps the function list fixed and expands via sandbox tools ([[Layered Action Space]]). It also says it uses frontier APIs over self-hosted open models mainly for their distributed KV caching, and that sharing full context with a sub-agent forfeits cache reuse when the system prompts differ.
+
 ## Where Skill Content Lands
 
 Progressive disclosure of skills (see [[Context Anatomy]]) poses the same trade-off:
@@ -74,6 +78,12 @@ Progressive disclosure of skills (see [[Context Anatomy]]) poses the same trade-
 
 Write the skill description as a **routing rule, not a feature summary**: "Use when … / Do
 not use when …", with negative examples. Explicit exclusions are what make routing precise.
+A production instance of the static-prefix move: a health-screening company that sent whole
+medical records repeatedly for several analysis questions cached the record as a static prefix on
+Amazon Bedrock and varied only the question; it reports 86% lower inference cost and 66% faster
+processing (self-reported, ZenML case-study summary; model, record size and question count not
+given).
+
 
 ## See Also
 - [[Prefix Caching]] — extends
@@ -82,3 +92,5 @@ not use when …", with negative examples. Explicit exclusions are what make rou
 - [[Agent Status Bar]] — prerequisite-for (where per-request state goes instead)
 - [[Reasoning State Pass-Back]] — extends (the other way message formatting changes behaviour)
 - [[Measuring Fixed Context Overhead]] — extends
+- [[Layered Action Space]] — instance-of (fixed tool list to keep the prefix stable)
+- [[Tool Masking]] — related (mask edits change the tool block)

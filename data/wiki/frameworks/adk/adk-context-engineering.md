@@ -2,7 +2,7 @@
 title: ADK Context Engineering
 tags: [frameworks, adk, context-management, pattern]
 summary: How the ADK samples repo manages context — SKILL.md pattern, three skill-loading strategies, static vs dynamic instruction, and history compaction.
-updated: 2026-11-10
+updated: 2026-12-18
 sources:
   - data/raw/claude-docs/playground/docs/archived/adk-samples-patterns-analysis.md
   - data/raw/claude-docs/playground/docs/archived/rag-agent-template-research.md
@@ -268,3 +268,4 @@ The skill `description` field is the only thing Claude reads when deciding wheth
 - [[LangGraph Advanced Patterns]]
 - [[MCP Protocol]]
 - [[A2UI Protocol]] — related (the protocol the a2ui skill benchmark measured)
+- [[Tool Masking]] — related (per-agent tool surface narrowing)
