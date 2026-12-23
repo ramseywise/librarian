@@ -11,7 +11,7 @@ import time
 from collections.abc import AsyncIterator
 from typing import Literal, Self
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy.exc import SQLAlchemyError
@@ -20,7 +20,7 @@ from librarian import experiments, feedback
 from librarian.agent import run_agent_stream
 from librarian.api import prom
 from librarian.api.routers.release import served_release
-from librarian.api.security import SignedIn, chat_limiter
+from librarian.api.security import SignedIn, chat_limiter, compute_rate_limit
 from librarian.config import get_release, get_settings
 from librarian.courses import catalog as courses
 from librarian.db import get_engine
@@ -194,7 +194,7 @@ class CitationCheckRequest(BaseModel):
     citations: list[CitedPage] = Field(max_length=_MAX_CITATIONS)
 
 
-@router.post("/api/chat/citations/check")
+@router.post("/api/chat/citations/check", dependencies=[Depends(compute_rate_limit("citations"))])
 async def check_citations(req: CitationCheckRequest, user: SignedIn) -> dict[str, list[dict]]:
     """Per citation: `current`, `changed` (with `now` when the page was renamed) or `missing`.
 

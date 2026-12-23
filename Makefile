@@ -294,6 +294,10 @@ smoke-labs:  ## Run a practice folder's labs headless: make smoke-labs FOLDER=<c
 	@test -n "$(FOLDER)" || { echo "usage: make smoke-labs FOLDER=<course>/<module>/practice"; exit 1; }
 	uv run librarian courses check smoke-labs $(FOLDER)
 
+.PHONY: lab-image
+lab-image:  ## Build the image LIBRARIAN_LAB_RUNNER=container runs labs in
+	docker build -t librarian-lab-runner:latest docker/lab-runner
+
 # --- reading pipeline (scripts/papers/; PDFs live in PAPERS_PDF_DIR) ---
 .PHONY: papers papers-status ledger-check ledger-report extract-check extract-status extract-report papers-figures papers-route papers-install papers-nightly-install papers-nightly-uninstall
 

@@ -39,12 +39,36 @@ def test_init_schema_migrates_v1_db_to_v2(v1_db_path: Path) -> None:
     codemap_db.init_schema(con)
 
     version = con.execute("SELECT val FROM meta WHERE key = 'schema_version'").fetchone()
-    assert version[0] == "2"
+    assert version[0] == codemap_db.SCHEMA_VERSION
 
     columns = {row[1] for row in con.execute("PRAGMA table_info(edges)").fetchall()}
     assert "src_symbol_id" in columns
     assert "dst_symbol_id" in columns
 
+    con.close()
+
+
+@pytest.mark.unit
+def test_v2_db_gains_nullable_commit_columns_and_keeps_its_rows(v1_db_path: Path) -> None:
+    """The v3 migration is expand-only: a v2 `repos` row survives, its new columns are NULL."""
+    con = duckdb.connect(str(v1_db_path))
+    con.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, val TEXT)")
+    con.execute(
+        "CREATE TABLE repos (repo_id TEXT PRIMARY KEY, root_path TEXT NOT NULL, "
+        "language TEXT, last_indexed_at TEXT)"
+    )
+    con.execute("INSERT INTO repos VALUES ('r', '/x', 'python', '2026-01-01')")
+    con.execute("INSERT INTO meta VALUES ('schema_version', '2')")
+
+    codemap_db.init_schema(con)
+
+    assert con.execute(
+        "SELECT repo_id, last_indexed_at, indexed_commit, indexed_dirty FROM repos"
+    ).fetchall() == [("r", "2026-01-01", None, None)]
+    assert con.execute("SELECT val FROM meta WHERE key = 'schema_version'").fetchone() == (
+        codemap_db.SCHEMA_VERSION,
+    )
+    codemap_db.init_schema(con)  # idempotent
     con.close()
 
 
@@ -57,7 +81,7 @@ def test_init_schema_is_idempotent_on_already_migrated_db(v1_db_path: Path) -> N
     codemap_db.init_schema(con)
 
     version = con.execute("SELECT val FROM meta WHERE key = 'schema_version'").fetchone()
-    assert version[0] == "2"
+    assert version[0] == codemap_db.SCHEMA_VERSION
 
     con.close()
 

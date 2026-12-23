@@ -170,6 +170,29 @@ def test_a_failed_spend_write_is_counted(
     assert _sample(_scrape(client), "librarian_chat_spend_write_failures_total") == before + 1
 
 
+def test_index_metrics_count_lifecycle_events_and_name_the_current_build(
+    client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from librarian.api import prom
+    from librarian.retrieval import corpus
+
+    monkeypatch.setattr(corpus, "INDEX_DIR", tmp_path / "none")
+    before = _scrape(client)
+    assert "librarian_index_build_info" not in before  # no build: no series, not a wrong one
+
+    index_dir = tmp_path / "index"
+    index_dir.mkdir()
+    (index_dir / "0123456789ab.duckdb").write_bytes(b"")
+    (index_dir / "current").symlink_to("0123456789ab.duckdb")
+    monkeypatch.setattr(corpus, "INDEX_DIR", index_dir)
+    prom.note_index_event("swapped")
+    text = _scrape(client)
+    assert 'librarian_index_build_info{build="0123456789ab"} 1.0' in text
+    assert _sample(text, "librarian_index_build_age_seconds") >= 0.0
+    swapped = 'librarian_index_events_total{event="swapped"}'
+    assert _sample(text, swapped) == (_sample(before, swapped) if swapped in before else 0.0) + 1
+
+
 def test_prepare_sets_up_an_empty_directory_only_for_several_workers(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

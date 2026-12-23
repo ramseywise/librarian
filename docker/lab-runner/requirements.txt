@@ -1,0 +1,13 @@
+# What a lab can import inside the container (the wheels are downloaded at image build).
+# The set the labs' inline `# /// script` blocks ask for most; torch and the other large or
+# rarely used packages are left out on purpose: add a line and rebuild to run those labs.
+numpy
+pandas
+matplotlib
+scikit-learn
+scipy
+pyarrow
+statsmodels
+pillow
+lightgbm
+pytest

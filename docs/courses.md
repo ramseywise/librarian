@@ -88,7 +88,16 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   the mirror) into a temp dir, writes the editor's edits into the copy, runs the argv without a shell in
   its own process group with an allowlisted environment (provider keys only for `runs_offline: false`),
   kills it after `LAB_RUN_TIMEOUT_S` (300), streams the output and returns the figures the run
-  wrote. It is no sandbox; a container backend implements the same `LabRunner` interface later. The
+  wrote. It is no sandbox. `LIBRARIAN_LAB_RUNNER=container` swaps in `ContainerRunner`
+  (`src/librarian/courses/lab_container.py`, same `LabRunner` interface, same events): each run gets a
+  throwaway container from `LIBRARIAN_LAB_IMAGE` (build it with `make lab-image`; `docker/lab-runner/`)
+  running as uid 10001 with a read-only root, all capabilities dropped, `--network=none`, limits on
+  memory, CPU, processes and time, a size-bounded tmpfs workspace, and an environment that holds no
+  host variable at all. Packages come from wheels baked into the image, so a lab that needs one the
+  image lacks fails at import. A lab with `runs_offline: false` is refused while the network is `none`:
+  no provider key is ever passed in, and the proxy that would hold one is not built. It shares the
+  host kernel, so it limits a careless lab and is not a boundary for hostile code without a hardened
+  runtime; the route stays behind `LIBRARIAN_DEV_RUN_LABS=1` and public mode off either way. The
   chat gets the open lab as `lab` on `POST /api/chat`: the server builds a brief (purpose, notes, the
   edit as a diff, the output tail) and sends it as an uncached system block framed as data.
 - Private and tombstoned wiki pages are never linked from lessons.
@@ -118,6 +127,7 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
 ## Not verified
 
 - The lab runner. `docs/status.md` records one hand run on 2026-11-10 on the development Mac, with the real `uv`, and
-  no green continuous-integration run. It is not a sandbox, has not been run in a container, and has not been run
-  with more than one worker.
+  no green continuous-integration run. `LocalRunner` is not a sandbox. The container runner was run by hand once, on
+  2026-12-23 on the same Mac (the status page lists what was probed); it has not been run on Linux or on a server.
+  Neither has been run with more than one worker.
 - The lab brief sent to the chat (the "lab" field on `POST /api/chat`) was tested with a fake client, not a real model.

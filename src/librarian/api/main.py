@@ -38,6 +38,7 @@ from librarian.api.routers.tools import router as tools_router
 from librarian.api.routers.voice import router as voice_router
 from librarian.api.routers.wiki_health import router as wiki_health_router
 from librarian.api.security import (
+    BodyLimitMiddleware,
     RequestLogMiddleware,
     SecurityHeadersMiddleware,
     build_csp,
@@ -50,7 +51,7 @@ from librarian.courses.catalog import warm_catalog
 from librarian.courses.curriculum import write_snapshot
 from librarian.log_config import configure_logging, get_logger
 from librarian.observability import setup as setup_observability
-from librarian.ops.logs import prune_agent_log
+from librarian.ops.logs import prune_agent_log, prune_retrieval_log
 from librarian.retrieval import corpus
 
 # At import, not in a main(): uvicorn imports this module as an ASGI app and never
@@ -155,6 +156,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     # builds one in a thread, and /readyz says "building" meanwhile). No request writes to it.
     handle = retrieval.IndexHandle(autobuild=get_settings().index_autobuild)
     retrieval.set_handle(handle)
+    handle.on_event = prom.note_index_event
     handle.start()
     _install_reload_signal(handle)
     jobs: list[Callable[[], None]] = []
@@ -173,7 +175,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         watcher = _start_watcher()
     poller = _start_task(poll_releases()) if get_settings().release_url else None
     log_pruner = (
-        _start_task(prune_agent_log_daily()) if get_settings().agent_log_retention_days else None
+        _start_task(prune_agent_log_daily())
+        if get_settings().agent_log_retention_days or get_settings().retrieval_log_retention_days
+        else None
     )
     if jobs:
         _in_background(lambda: _run_in_order(jobs))
@@ -188,15 +192,21 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 async def prune_agent_log_daily() -> None:
-    """Drop agent-log lines past the retention window now, then once a day. Never raises.
+    """Drop agent-log and retrieval-log lines past their retention windows now, then once a
+    day. Never raises.
 
     Runs in the API process because that is the one that owns the log's volume (the compose
     `backup` service does not mount it). Each worker runs it; a lock makes the others skip.
     """
     while True:
-        days = get_settings().agent_log_retention_days
+        settings = get_settings()
         try:
-            await asyncio.to_thread(prune_agent_log, corpus.LOGS_DIR, days)
+            await asyncio.to_thread(
+                prune_agent_log, corpus.LOGS_DIR, settings.agent_log_retention_days
+            )
+            await asyncio.to_thread(
+                prune_retrieval_log, corpus.LOGS_DIR, settings.retrieval_log_retention_days
+            )
         except asyncio.CancelledError:
             raise
         except Exception as e:  # retention must never take the API down
@@ -273,6 +283,7 @@ app.add_middleware(
     SecurityHeadersMiddleware,
     csp=build_csp(inline_script_hashes(get_settings().web_dir / "index.html")),
 )
+app.add_middleware(BodyLimitMiddleware)
 app.add_middleware(RequestLogMiddleware)
 app.add_middleware(prom.MetricsMiddleware)
 app.add_middleware(ReleaseHeaderMiddleware)

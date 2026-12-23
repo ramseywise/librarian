@@ -199,4 +199,34 @@ describe("Atlas", () => {
     );
     expect(within(sector).getByRole("link", { name: "Open this sector" })).toHaveAttribute("href", "#/map/wiki/eval");
   });
+
+  it("keeps the promise in the canvas label: a Browse as a list control with every sector as links", () => {
+    const { canvas } = setup();
+    expect(canvas.getAttribute("aria-label")).toContain('"Browse as a list"');
+    const summary = screen.getByText("Browse as a list");
+    expect(summary.tagName).toBe("SUMMARY");
+    const details = summary.closest("details")!;
+    expect(within(details).getByText("rag").closest("summary")).toHaveTextContent("rag 6");
+    expect(within(details).getByText("eval").closest("summary")).toHaveTextContent("eval 3");
+  });
+
+  it("lists only the matching pages in the list when a filter is on", () => {
+    setup({ matches: new Set(["eval-0"]) });
+    const details = screen.getByText("Browse as a list").closest("details")!;
+    expect(within(details).getByText("eval").closest("summary")).toHaveTextContent("eval 1");
+    expect(within(details).getByText("rag").closest("summary")).toHaveTextContent("rag 0");
+  });
+
+  it("names its zoom and line controls as groups", () => {
+    setup();
+    expect(screen.getByRole("group", { name: "Zoom the atlas" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Lines to show from the selected page" })).toBeInTheDocument();
+  });
+
+  it("announces the selection in a polite live region", () => {
+    const { canvas } = setup();
+    fireEvent.keyDown(canvas, { key: "ArrowRight" });
+    const live = document.querySelector('.sr-only[aria-live="polite"]')!;
+    expect(live.textContent).toMatch(/links$|pages$/);
+  });
 });

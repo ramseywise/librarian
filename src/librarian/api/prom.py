@@ -46,6 +46,7 @@ from librarian.api.security import token_matches
 from librarian.config import get_release, get_settings
 from librarian.db import get_engine
 from librarian.log_config import get_logger
+from librarian.retrieval import artifact, corpus
 
 log = get_logger(__name__)
 
@@ -85,6 +86,14 @@ CHAT_STREAMS = Counter(
 SPEND_WRITE_FAILURES = Counter(
     "librarian_chat_spend_write_failures",
     "Model calls whose cost could not be added to the day's spend row: the cap undercounts.",
+)
+
+INDEX_EVENTS = Counter(
+    "librarian_index_events",
+    "Search index lifecycle, summed over workers: `loaded` (a first build opened), `swapped` "
+    "(a newer build replaced it), `load_failed` (a build could not be opened; the old one "
+    "keeps serving) and `build_failed` (a dev-mode build failed).",
+    ["event"],
 )
 
 # Routes that make up the search SLO. The tool route is one template for every MCP tool, so it
@@ -170,6 +179,12 @@ def note_spend_write_failed() -> None:
         SPEND_WRITE_FAILURES.inc()
 
 
+def note_index_event(event: str) -> None:
+    """`IndexHandle.on_event`: count one lifecycle event."""
+    if enabled():
+        INDEX_EVENTS.labels(event).inc()
+
+
 class _LiveCollector(Collector):
     """Gauges read at scrape time from state every worker shares."""
 
@@ -191,8 +206,38 @@ class _LiveCollector(Collector):
         info.add_metric([get_release(), content_release.current_name() or ""], 1.0)
         yield info
 
+        yield from self._index()
         yield from self._spend(settings)
         yield from self._disk(settings)
+
+    @staticmethod
+    def _index() -> Iterable[Metric]:
+        """The build `current` names on disk: shared by every worker, so no per-process state.
+
+        A worker follows a repointed `current` within a few seconds of its next query, so this
+        is the build being served or about to be. No series when there is no build.
+        """
+        try:
+            path = artifact.resolve_current(corpus.INDEX_DIR)
+            if path is None:
+                return
+            age = max(0.0, time.time() - path.stat().st_mtime)
+        except Exception as e:  # a probe must not break the scrape
+            log.warning("metrics.index_failed", error=str(e))
+            return
+        info = GaugeMetricFamily(
+            "librarian_index_build_info",
+            "Always 1; the label is the id of the index build `current` names.",
+            labels=["build"],
+        )
+        info.add_metric([path.stem], 1.0)
+        yield info
+        age_g = GaugeMetricFamily(
+            "librarian_index_build_age_seconds",
+            "Seconds since the index build `current` names was written.",
+        )
+        age_g.add_metric([], age)
+        yield age_g
 
     @staticmethod
     def _spend(settings: Any) -> Iterable[Metric]:  # noqa: ANN401 - Settings

@@ -7,6 +7,7 @@ The module-level locations are read at call time by every other retrieval module
 from __future__ import annotations
 
 import json
+import os
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -83,7 +84,13 @@ def is_under_private(path: Path | str, private_dir: Path) -> bool:
     except (OSError, RuntimeError):
         return True  # unresolvable path — refuse rather than risk serving it
     root = private_dir.resolve()
-    return resolved == root or root in resolved.parents
+    if resolved == root or root in resolved.parents:
+        return True
+    # A case-insensitive filesystem (macOS, Windows) opens PRIVATE/x.md as private/x.md while
+    # resolve() keeps the spelling it was given. Compare case-folded as well: on a case-sensitive
+    # filesystem that also refuses a sibling named Private/, which is the safe side of the guess.
+    folded, folded_root = str(resolved).casefold(), str(root).casefold()
+    return folded == folded_root or folded.startswith(folded_root + os.sep)
 
 
 def courses_private_dir() -> Path:

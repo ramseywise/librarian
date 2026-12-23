@@ -48,6 +48,22 @@ and `librarian ops prune-logs [--days N] [--dry-run]` does it on demand (on the 
 date, and never touches `data/raw/`, `data/wiki/` or the other logs. The compose `backup` service does not mount that volume,
 so `ops schedule` does not prune it. The product metrics read this file, so a window longer than the retention shows less history.
 
+Retrieval log retention (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 0 = keep): `logs/retrieval.jsonl` and its one
+rotated generation (`retrieval.jsonl.1`) hold every search query, with no user id. They are always bounded by size (two files
+of 5 MB). Set the variable to also drop lines by age: the same daily task prunes both files, and
+`librarian ops prune-logs [--retrieval-days N]` does it on demand. The default keeps everything because `/compact-wiki`, the
+gap list and the weekly signals read this history as evidence; set a window before serving `/mcp` to strangers.
+
+Provider keys and labs: the local runner passes no provider key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`,
+`GEMINI_API_KEY`) to a lab unless `LIBRARIAN_LAB_FORWARD_KEYS=1`, and then only to labs marked `runs_offline: false`. With it
+off, an online lab still runs and its output starts with a note naming the keys withheld. The container runner never passes one.
+
+Lab runner (`LIBRARIAN_LAB_RUNNER`, default `local`): `container` runs each lab in a throwaway Docker container built by
+`make lab-image`. Its limits are `LIBRARIAN_LAB_IMAGE`, `LIBRARIAN_LAB_NETWORK` (default `none`), `LIBRARIAN_LAB_MEMORY_MB`
+(2048), `LIBRARIAN_LAB_CPUS` (1.0), `LIBRARIAN_LAB_PIDS` (256), `LIBRARIAN_LAB_WORKSPACE_MB` (256) and `LIBRARIAN_LAB_TMP_MB`
+(1024). The API process needs `docker` on its PATH and the right to use it. What it does and does not isolate:
+[docs/courses.md](courses.md).
+
 `POST /admin/reload` signature: the request format is unchanged
 (`X-Librarian-Timestamp`, `X-Librarian-Signature` over `<timestamp>.<body>`), but each signature is accepted once. A repeat
 gets 401 "Signature already used."; a retry needs a new timestamp. The used signatures are rows in `accounts.rate_limits`
@@ -73,8 +89,39 @@ claude mcp add --transport http librarian https://librarian.example.com/mcp --he
 ```
 
 A request body may be at most 64 KB. `get_domain_briefing` returns an outline of at most 40,000 characters here; the local
-stdio server returns the full pages. Queries are written to `logs/retrieval.jsonl`, which has no retention limit yet:
-settle that before choosing `public`.
+stdio server returns the full pages. Queries are written to `logs/retrieval.jsonl`, which is bounded by size but
+kept without an age limit unless `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` is set: set it before choosing `public`.
+
+Every other API route has a ceiling of 16 MiB on its request body (413 above it). The compute routes, course search,
+lab runs, slide builds, citation checks and voice sessions are limited per user (`LIBRARIAN_COMPUTE_RATE_LIMIT`; lab runs,
+slide builds and voice sessions take the lower `LIBRARIAN_UMAP_RATE_LIMIT`). Study writes (flashcard, quiz and drill
+results, progress, learning events, intake answers, placement) and voice signalling take `LIBRARIAN_WRITE_RATE_LIMIT`
+(default 300 per user per window, counted per group of routes; 0 turns it off).
+
+The code-map query API (`make codemap-api`) serves loopback callers with no setup. For any other bind address set
+`CODEMAP_API_TOKEN` (clients send it as a bearer token); without one the process refuses to start. `codemap` skips a repo
+whose HEAD and tree are unchanged since the last index; `--force` re-walks it. `list_repos` shows the indexed commit.
+
+`librarian index info [FILE] [--digest]` prints the manifest of the current index build as JSON: build id, schema
+version, embedding model and dimension, build time, the release that built it, size and row counts. `/metrics` carries
+`librarian_index_events_total{event}` (`loaded`, `swapped`, `load_failed`, `build_failed`), `librarian_index_build_info{build}`
+and `librarian_index_build_age_seconds`. `librarian ingest fields` and `librarian ingest provenance <page>` report what the
+ingest manifest records; `librarian wiki relink-eval` measures the relinker on held-out links and writes nothing.
+
+### What is logged, and what bounds it
+
+| Stream | Where | Bound |
+|---|---|---|
+| `logs/agent.jsonl` (query text, user id, model, cost) | file | `LIBRARIAN_AGENT_LOG_RETENTION_DAYS`, default 90; pruned at start and daily |
+| `logs/retrieval.jsonl` (every search query, `/mcp` callers included) | file | 5 MB and one rotated generation; by age only if `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` is set (default 0 keeps all) |
+| structlog events (`http.request`: method, path, status, user id) | stderr | none in the app; `docker-compose.yml` sets no log rotation |
+| `audit` table | database | none |
+| `feedback` table | database | `LIBRARIAN_FEEDBACK_RETENTION_DAYS`, default 180 |
+| `rate_limits`, `sessions` | database | pruned as they are used |
+| `login_tokens` | database | single use with an expiry; used rows are not deleted |
+| `attempts`, `progress`, `intakes`, `placements`, `api_keys`, `chat_usage` | database | none (study history; one usage row per user per day) |
+| `data/telemetry/*.jsonl` | file | one row per run; no bound |
+| Voice | no log files | transcripts stay out of logs (`voice/log_policy.py`) |
 
 ## Not verified
 

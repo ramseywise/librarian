@@ -18,6 +18,12 @@ updates:
       # reopening it. Drop this once numba supports numpy 2.5.
       - dependency-name: "numpy"
         versions: [">=2.5"]
+      # torch is transitive (not in pyproject.toml), so the only torch pin Dependabot
+      # can see is docker/requirements-torch-cpu.txt, which it rewrites to the PyPI
+      # version and hashes (dropping +cpu) without moving uv.lock. The Dockerfile's
+      # lock-vs-pin check then fails the image build (da00797e). That file is bumped
+      # by hand, after torch moves in uv.lock.
+      - dependency-name: "torch"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

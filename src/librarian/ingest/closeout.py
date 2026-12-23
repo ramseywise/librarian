@@ -123,8 +123,10 @@ def main(argv: list[str] | None = None) -> int:
     pages = sorted({p for r in reports for p in r.pages})
     if args.pages_out:
         args.pages_out.write_text("".join(f"{p}\n" for p in pages))
+    run_id = ""
     if args.mark:
         with ManifestSession() as ms:
+            run_id = ms.run_id
             for r in reports:
                 if r.pages or r.private_pages:
                     ms.mark(REPO_ROOT / r.source, r.pages + r.private_pages)
@@ -133,7 +135,8 @@ def main(argv: list[str] | None = None) -> int:
     flagged = sum(r.inconsistent for r in reports)
     print(
         f"{len(reports)} source(s), {len(pages)} public page(s), {len(unmapped)} with no pages, "
-        f"{flagged} with internal inconsistencies" + (", marked" if args.mark else ""),
+        f"{flagged} with internal inconsistencies"
+        + (f", marked (run {run_id})" if args.mark else ""),
         file=sys.stderr,
     )
     return 1 if unmapped else 0

@@ -202,6 +202,42 @@ class Settings(BaseSettings):
     # editor sends, as this user, so a deployment leaves it off and public mode refuses it anyway.
     dev_run_labs: bool = Field(default=False, validation_alias=_env("LIBRARIAN_DEV_RUN_LABS"))
     lab_run_timeout_s: int = Field(default=300, ge=5, validation_alias=_env("LAB_RUN_TIMEOUT_S"))
+    # Off: the local runner gives no lab a provider key (ANTHROPIC_API_KEY and the like), so a lab
+    # that calls a model fails at its own client. On: labs marked `runs_offline: false` get them.
+    # A lab is code the editor sends, so turn this on only for labs you would hand your key to.
+    lab_forward_provider_keys: bool = Field(
+        default=False, validation_alias=_env("LIBRARIAN_LAB_FORWARD_KEYS")
+    )
+    # Which backend runs a lab. `local` runs it as this user (no sandbox). `container` runs it
+    # with `docker` in a disposable container: no network, no key or other variable of this
+    # environment, a read-only image, memory-backed scratch space and the limits below. The
+    # image is built from docker/lab-runner/ (`make lab-image`). Neither is offered in public mode.
+    lab_runner: Literal["local", "container"] = Field(
+        default="local", validation_alias=_env("LIBRARIAN_LAB_RUNNER")
+    )
+    lab_container_image: str = Field(
+        default="librarian-lab-runner:latest", validation_alias=_env("LIBRARIAN_LAB_IMAGE")
+    )
+    # A docker network name. `none` is no network at all; name another (one that reaches only
+    # an egress proxy, say) to let labs marked `runs_offline: false` run.
+    lab_container_network: str = Field(
+        default="none", validation_alias=_env("LIBRARIAN_LAB_NETWORK")
+    )
+    lab_container_memory_mb: int = Field(
+        default=2048, ge=64, validation_alias=_env("LIBRARIAN_LAB_MEMORY_MB")
+    )
+    lab_container_cpus: float = Field(
+        default=1.0, gt=0, validation_alias=_env("LIBRARIAN_LAB_CPUS")
+    )
+    lab_container_pids: int = Field(default=256, ge=8, validation_alias=_env("LIBRARIAN_LAB_PIDS"))
+    # Scratch space, held in memory and so counted against the memory limit: the copy of the lab
+    # and what it writes, and /tmp (where uv builds the script's environment).
+    lab_container_workspace_mb: int = Field(
+        default=256, ge=8, validation_alias=_env("LIBRARIAN_LAB_WORKSPACE_MB")
+    )
+    lab_container_tmp_mb: int = Field(
+        default=1024, ge=8, validation_alias=_env("LIBRARIAN_LAB_TMP_MB")
+    )
     # Dev only (`make api` turns it on): watch data/wiki, push graph updates over /ws and rebuild
     # the course catalog after an edit. Per process, so a deployment leaves it off.
     dev_watch: bool = Field(default=False, validation_alias=_env("LIBRARIAN_DEV_WATCH"))
@@ -264,6 +300,13 @@ class Settings(BaseSettings):
     agent_log_retention_days: int = Field(
         default=90, ge=0, validation_alias=_env("LIBRARIAN_AGENT_LOG_RETENTION_DAYS")
     )
+    # Retrieval log (logs/retrieval.jsonl and its one rotated generation: every search query,
+    # strangers' included on a public /mcp). Lines older than this many days are dropped by the
+    # same daily task and command. 0 keeps all, bounded only by size (two files of 5 MB): the
+    # default, because /compact-wiki and the gap list read this history as evidence.
+    retrieval_log_retention_days: int = Field(
+        default=0, ge=0, validation_alias=_env("LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS")
+    )
     # Compute routes (/api/tools, /api/graph, /api/layout/umap): requests per user per window,
     # counted across workers (accounts.rate_limits). The UMAP fit is the dearest, so it has its own
     # lower limit. 0 turns a limit off.
@@ -274,6 +317,10 @@ class Settings(BaseSettings):
         default=60, validation_alias=_env("LIBRARIAN_COMPUTE_RATE_WINDOW_S")
     )
     umap_rate_limit: int = Field(default=6, validation_alias=_env("LIBRARIAN_UMAP_RATE_LIMIT"))
+    # Study writes (flashcard, quiz and drill results, progress, learning events, intake answers)
+    # and voice signalling: requests per user per compute window, per group of routes. Far above
+    # what a person studying sends; it stops a loop filling the attempts store. 0 turns it off.
+    write_rate_limit: int = Field(default=300, validation_alias=_env("LIBRARIAN_WRITE_RATE_LIMIT"))
     # Off: /api/tools answers 404, so a deployment can refuse remote MCP clients outright.
     tools_enabled: bool = Field(default=True, validation_alias=_env("LIBRARIAN_TOOLS_ENABLED"))
     # Who may use the hosted MCP server at /mcp (librarian.api.hosted_mcp): nobody, callers with an

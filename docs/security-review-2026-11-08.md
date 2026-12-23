@@ -97,3 +97,32 @@ S14 and S15 were added on 2026-11-17.
   produces the inventory, nobody scans it yet), no review of the React app beyond its Markdown components, no review of
   Caddy's TLS settings, container capabilities, host hardening, Postgres roles, or the bucket and CI permission model.
 - S5, S10 and the replay half of S8 are fixed in the working tree, and so are S14 and S15, none of them committed; bad-signature throttling (S8) is not done. The review has one author; a second reader would find different things.
+
+## Reconciliation, 2026-12-23
+
+Read against the code on branch `refactor/audit-2026-12`. Same limits as the review: one author's tooling, no dynamic
+testing, nothing run on a host.
+
+- The "not yet committed" notes above are out of date for S5, S8 (replay), S10, S14 and S15: those are on `main`.
+- S1 and S4: `_public_page_exists` moved to `agent/grounding.py` (`public_page_exists`) when `agent/loop.py` was
+  split. The tests named above still cover it.
+- S5 widened: course search, lab runs, slide builds, citation checks and voice session start now carry the same per-user
+  limit, and every request body is capped at 16 MiB. A test walks the live route table, so a new route without auth
+  fails CI. The study-write POSTs and the voice offer routes take a higher per-user limit
+  (`LIBRARIAN_WRITE_RATE_LIMIT`, default 300 per window).
+- S10 widened: `logs/retrieval.jsonl` can be pruned by age (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 0 keeps
+  all). `docs/operations.md` lists every stream and its bound. Open: `audit` rows, used `login_tokens` and container
+  stderr have none.
+- New, fixed here: on a case-insensitive filesystem (macOS, Windows) `read_page("PRIVATE/<page>.md")` passed the
+  private-path guard, because it compared resolved paths case-sensitively (`retrieval/corpus.py`, `is_under_private`).
+  Medium on a laptop; Linux hosts were not affected. The guard now compares case-folded paths as well.
+- New, fixed here: a citation of an id that only loosely matched a page counted as grounded; grounding now records the
+  page a read resolved to. A tool argument is logged up to 500 characters, not whole.
+- New, fixed here: the code-map API had no authentication when bound off loopback.
+- New, fixed here: lab code no longer needs the host: `LIBRARIAN_LAB_RUNNER=container` runs it in a container with no
+  host secret. The local runner passes no provider key to any lab unless `LIBRARIAN_LAB_FORWARD_KEYS=1`, and then
+  only to labs marked online.
+- Dependency scan, run for the first time (`pip-audit`, `npm audit`): docutils and transformers were upgraded past
+  their advisories and `npm audit fix` cleared the three high findings in the web app's runtime tree. Open: pillow
+  13.0.0 (CVE-2026-137940, no fixed version listed) and one moderate finding in a lint-only dependency. CI has no scan
+  step yet.

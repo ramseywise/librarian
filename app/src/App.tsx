@@ -14,40 +14,9 @@ import { UserMenu } from "./components/account/UserMenu";
 import { useAuthConfig, useMe } from "./hooks/useAuth";
 import type { SelectedNode } from "./types";
 import { tagFacet } from "./utils/curriculum";
-
-/** Below this width the chat panel overlays the main area instead of sitting beside it.
- *  Keep in sync with the 1099px media queries in theme/ui.css. */
-const NARROW_QUERY = "(max-width: 1099px)";
-const isNarrow = () =>
-  typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(NARROW_QUERY).matches;
-
-function useNarrow(): boolean {
-  const [narrow, setNarrow] = useState(isNarrow);
-  useEffect(() => {
-    const mq = typeof window.matchMedia === "function" ? window.matchMedia(NARROW_QUERY) : null;
-    const onChange = () => setNarrow(isNarrow());
-    mq?.addEventListener?.("change", onChange);
-    return () => mq?.removeEventListener?.("change", onChange);
-  }, []);
-  return narrow;
-}
-
-const NAV_HIDDEN_KEY = "librarian:nav-hidden";
-// Storage can be blocked (private window); the sidebar then just starts open.
-function readFlag(key: string): boolean {
-  try {
-    return localStorage.getItem(key) === "1";
-  } catch {
-    return false;
-  }
-}
-function writeFlag(key: string, on: boolean) {
-  try {
-    localStorage.setItem(key, on ? "1" : "0");
-  } catch {
-    // Not remembered.
-  }
-}
+import { isNarrow, useNarrow } from "./hooks/useNarrow";
+import { useNavDrawer } from "./hooks/useNavDrawer";
+import { useChatPanelFocus } from "./hooks/useChatPanelFocus";
 
 /** The chat sits beside whatever is open, so the page decides whether it may offer a mic. */
 function pageAllowsDictation(page: CoursePage | null): boolean {
@@ -72,18 +41,6 @@ export default function App() {
   // The slot the selected page (or the atlas's sector or spike) is read in.
   const [readingDock, setReadingDock] = useState<HTMLElement | null>(null);
   const [readingOpen, setReadingOpen] = useState(true);
-  // Narrow screens: the navigation is a drawer behind the Menu button. Wide ones: a sidebar the
-  // same button slides away, which is remembered.
-  const [navOpen, setNavOpen] = useState(false);
-  const [navHidden, setNavHidden] = useState(() => readFlag(NAV_HIDDEN_KEY));
-  const toggleNav = () => {
-    if (isNarrow()) return setNavOpen((o) => !o);
-    setNavHidden((h) => {
-      writeFlag(NAV_HIDDEN_KEY, !h);
-      return !h;
-    });
-  };
-  const navToggleRef = useRef<HTMLButtonElement>(null);
   // Picking a page opens the Reading section, so the click always shows something.
   const selectedId = selectedNode?.id ?? null;
   useEffect(() => {
@@ -93,6 +50,7 @@ export default function App() {
   const [focusPage, setFocusPage] = useState<string | null>(null);
   const lastQueryRef = useRef("");
   const [route, navigate] = useHashRoute();
+  const { navOpen, setNavOpen, navHidden, toggleNav, navToggleRef } = useNavDrawer(route, mainRef);
   useSlashSearch();
   const authConfig = useAuthConfig();
   const me = useMe();
@@ -181,67 +139,9 @@ export default function App() {
     [handleSend]
   );
 
-  // On narrow screens the chat is a non-modal sheet over the right of the page (no
-  // backdrop; the page beside it stays usable), so it takes focus but does not trap it.
-  // Escape acts on whatever holds focus, so one press closes one thing:
-  // - capture phase: focus inside the chat → close the chat and stop the event, so a
-  //   popup elsewhere (graph menu) that happens to be open is left alone;
-  // - bubble phase on window (after every document listener, whatever their mount
-  //   order): close the chat unless an inner popup (navigation drawer, graph menu) already
-  //   handled the key with preventDefault().
-  // Beside the graph (wide screens) the chat is a persistent column; Escape leaves it.
   const chatPanelRef = useRef<HTMLElement>(null);
-
-  // Picking a page from the navigation drawer closes it.
-  useEffect(() => setNavOpen(false), [route]);
-  useEffect(() => {
-    if (!navOpen) return;
-    document.querySelector<HTMLElement>("#app-sidenav a[href]")?.focus();
-    // The drawer is modal (backdrop): keep Tab and screen readers out of the page behind it. Widening
-    // past the drawer breakpoint turns it back into a sidebar, so close it then.
-    const main = mainRef.current;
-    if (main) main.inert = true;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      setNavOpen(false);
-      navToggleRef.current?.focus();
-    };
-    document.addEventListener("keydown", onKey);
-    const wide = window.matchMedia?.("(min-width: 1100px)");
-    const onWide = () => wide?.matches && setNavOpen(false);
-    wide?.addEventListener("change", onWide);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      if (main) main.inert = false;
-      wide?.removeEventListener("change", onWide);
-    };
-  }, [navOpen]);
-  useEffect(() => {
-    if (!chatOpen) return;
-    if (isNarrow()) chatPanelRef.current?.querySelector<HTMLElement>("textarea, input")?.focus();
-    const close = () => {
-      setChatOpen(false);
-      chatToggleRef.current?.focus();
-    };
-    const onCapture = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || !isNarrow()) return;
-      if (!chatPanelRef.current?.contains(document.activeElement)) return;
-      e.preventDefault();
-      e.stopPropagation();
-      close();
-    };
-    const onBubble = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented || !isNarrow()) return;
-      close();
-    };
-    window.addEventListener("keydown", onCapture, true);
-    window.addEventListener("keydown", onBubble);
-    return () => {
-      window.removeEventListener("keydown", onCapture, true);
-      window.removeEventListener("keydown", onBubble);
-    };
-  }, [chatOpen]);
+  const closeChat = useCallback(() => setChatOpen(false), []);
+  useChatPanelFocus(chatOpen, chatPanelRef, chatToggleRef, closeChat);
 
   return (
     <div className="app">

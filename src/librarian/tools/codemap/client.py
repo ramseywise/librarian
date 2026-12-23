@@ -12,6 +12,7 @@ running (make codemap-api); `CODEMAP_API_URL` says where, read on each call.
 
 from __future__ import annotations
 
+import os
 from typing import Any
 from urllib.parse import quote
 
@@ -30,8 +31,14 @@ def _base() -> str:
     return get_settings().codemap_api_url
 
 
+def _headers() -> dict[str, str]:
+    """The bearer token for a Codemap API that requires one (CODEMAP_API_TOKEN), read on each call."""
+    token = os.environ.get("CODEMAP_API_TOKEN", "")
+    return {"Authorization": f"Bearer {token}"} if token else {}
+
+
 def _fetch(path: str, params: dict[str, Any] | None, timeout: float) -> httpx.Response:
-    with httpx.Client(timeout=timeout, transport=transport) as client:
+    with httpx.Client(timeout=timeout, transport=transport, headers=_headers()) as client:
         return client.get(f"{_base()}{path}", params=params)
 
 
@@ -158,6 +165,18 @@ def semantic_find_symbol(query: str, repo: str, limit: int) -> str:
     return f"Found {len(results)} semantically similar symbol(s):\n\n" + "\n\n---\n\n".join(lines)
 
 
+def _commit_note(repo: dict[str, Any]) -> str:
+    """` at <commit>` with `+dirty` and a STALE marker, or nothing for an index that predates
+    recorded commits. `.get` throughout: an older Codemap API sends none of these keys."""
+    commit = repo.get("indexed_commit")
+    if not commit:
+        return ""
+    note = f" at {commit[:10]}" + ("+dirty" if repo.get("indexed_dirty") else "")
+    if repo.get("stale"):
+        note += " (STALE: the checkout has moved since; run make codemap-reindex)"
+    return note
+
+
 def list_repos() -> str:
     results = _get("/api/repos")
     if results is None:
@@ -170,7 +189,7 @@ def list_repos() -> str:
 
     lines = [
         f"- **{r['repo_id']}** (`{r['root_path']}`) · {r['language']} "
-        f"· last indexed {r['last_indexed_at']}"
+        f"· last indexed {r['last_indexed_at']}{_commit_note(r)}"
         for r in results
     ]
     return f"{len(results)} indexed repo(s):\n\n" + "\n".join(lines)
