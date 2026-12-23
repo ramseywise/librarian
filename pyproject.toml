@@ -6,8 +6,8 @@ requires-python = ">=3.12"
 # The code. data/wiki and data/courses are CC BY 4.0 (LICENSE-CONTENT).
 license = "MIT"
 dependencies = [
-    "anthropic>=2.20.0",
-    "fastmcp>=4.2.9",
+    "anthropic>=2.23.0",
+    "fastmcp>=4.2.10",
     "duckdb>=2.0.1",
     "pdfplumber>=0.11.11",
     "pydantic>=2.14.4",
@@ -22,7 +22,7 @@ dependencies = [
     "alembic>=1.20.1",
     "psycopg[binary]>=3.3.10",
     # Login: the OAuth code flow with Google and GitHub (librarian.accounts.oauth).
-    "authlib>=1.9.11",
+    "authlib>=1.9.12",
     "zstandard>=0.26.0",
 ]
 
@@ -39,18 +39,18 @@ voice = [
     # between minors, and this is verified against 1.15.0 only.
     # No `anthropic` extra here on purpose: pipecat-ai[anthropic] caps anthropic<2, which
     # conflicts with this repo's anthropic>=2. librarian.voice calls Claude with the repo's SDK.
-    "pipecat-ai[webrtc,whisper,kokoro]==1.18.0",
-    "fastapi>=0.168.0",
+    "pipecat-ai[webrtc,whisper,kokoro]==1.19.0",
+    "fastapi>=0.168.3",
     "uvicorn>=0.56.0",
 ]
 api = [
-    "fastapi>=0.168.0",
+    "fastapi>=0.168.3",
     "uvicorn[standard]>=0.58.0",
     "sentence-transformers>=6.3.0",
     "watchfiles>=1.3.0",
     "websockets>=17.4",
     # GET /metrics (src/librarian/api/prom.py); multiprocess mode with --workers N.
-    "prometheus-client>=0.23.1",
+    "prometheus-client>=0.27.0",
     # Ceiling, not a preference: umap-learn -> numba caps at numpy<2.5 (numba 0.66.0,
     # the latest, still does). Nothing here needs 2.5 — scikit-learn asks >=1.24.1 and
     # sentence-transformers >=1.20 — so the >=2.5.1 that arrived via a Dependabot group
@@ -63,18 +63,18 @@ api = [
     "ollama>=0.6.5",
     # /api/layout/umap (src/librarian/api/umap_layout.py). Was only in `viz`, so an
     # `--extra api` install served 503 and the graph fell back to the dagre layout.
-    "umap-learn>=0.6.0",
+    "umap-learn>=0.6.1",
     "numba>=0.68.1",
     "llvmlite>=0.50.0",
 ]
 # Unattended jobs: `librarian jobs run <name>` drives the skills through the Agent SDK.
 jobs = [
-    "claude-agent-sdk>=0.2.193",
+    "claude-agent-sdk>=0.2.200",
 ]
 codemap = [
     "tree-sitter>=0.27.0",
     "tree-sitter-python>=0.23.0",
-    "fastapi>=0.168.0",
+    "fastapi>=0.168.3",
     "uvicorn[standard]>=0.58.0",
 ]
 presenter = [
@@ -86,12 +86,12 @@ presenter = [
     "replicate>=1.0.0",
     # viz_classifier.py reads viz_prompt_library.yaml. Was importable only by
     # accident, via a transitive PyYAML — nothing here had declared it.
-    "pyyaml>=6.0.4",
+    "pyyaml>=6.0.5",
 ]
 # Traces (OTLP, e.g. Langfuse Cloud) and Sentry; both inert until their env vars are set
 # (src/librarian/observability.py).
 observability = [
-    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
     "opentelemetry-instrumentation-fastapi>=0.66b2",
     "opentelemetry-sdk>=1.45.2",
     "sentry-sdk[fastapi]>=3.1.0",
@@ -116,24 +116,24 @@ package = true
 # must therefore be listed here, not only under [project.optional-dependencies].
 [dependency-groups]
 dev = [
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-watch>=4.2.0",
     "httpx>=0.29.0",
-    "playwright>=1.66.0",
+    "playwright>=1.66.1",
     "tree-sitter-python>=0.25.0",
     "tree-sitter>=0.27.0",
     # tests/api import fastapi.testclient. Also in the
     # `api` extra, but extras are not installed by `uv sync --group dev`.
-    "fastapi>=0.168.0",
+    "fastapi>=0.168.3",
     # tests/api/test_metrics_endpoint.py; also in the `api` extra (CI installs no extras).
-    "prometheus-client>=0.23.1",
+    "prometheus-client>=0.27.0",
     # librarian/wiki/graph.py (tests/core/test_wiki_graph.py, and /wiki-graph via bare `uv run`).
     # Also in the `api` extra; same reason as fastapi above.
     "networkx>=3.7",
     "scikit-learn>=1.10.0",
-    "import-linter>=2.17",
+    "import-linter>=2.18",
     "pyright>=1.1.380",
     # tests/api/test_observability.py; also in the `observability` extra (CI installs no extras).
     "opentelemetry-sdk>=1.45.2",
