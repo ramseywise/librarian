@@ -128,7 +128,10 @@ def test_the_only_routes_outside_fastapi_are_the_ones_this_file_knows() -> None:
             seen.add(("Mount", r.path))
         else:
             assert type(r).__name__ == "_IncludedRouter", f"unknown route kind {type(r).__name__}"
-    assert seen == {("Route", "/mcp"), ("Route", "/metrics"), ("Mount", "")}
+    # The UI is mounted only when the bundle has been built (main.py), which the CI test job
+    # does not do; so the mount is allowed, not required.
+    assert seen - {("Mount", "")} == {("Route", "/mcp"), ("Route", "/metrics")}
+    assert (("Mount", "") in seen) == main_module._web_dir.is_dir()
 
 
 def test_there_is_exactly_one_websocket_route_and_it_is_the_one_tested_here() -> None:
