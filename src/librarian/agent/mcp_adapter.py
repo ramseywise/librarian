@@ -6,45 +6,41 @@ so both give a tool the same name, description and schema.
 
 from __future__ import annotations
 
-import inspect
+import asyncio
 from collections.abc import Callable, Mapping
-from typing import Annotated, Any
+from typing import Any
 
 from fastmcp import FastMCP
-from pydantic import Field
+from fastmcp.tools import Tool as FastMCPTool
+from fastmcp.tools import ToolResult as FastMCPToolResult
+from pydantic import PrivateAttr
 
 from librarian.agent.tools import Tool
 
+Runner = Callable[[Mapping[str, Any]], str]
 
-def register(server: FastMCP, tool: Tool, run: Callable[[Mapping[str, Any]], str]) -> None:
-    """Add `tool` to `server`; a call goes to `run` with the arguments.
 
-    FastMCP builds the schema from a function signature, so each tool gets a thin adapter
-    whose signature is rebuilt from the tool's parameter model: one definition, same schema.
+class _RegistryTool(FastMCPTool):
+    """A FastMCP tool that serves the registry's own schema and hands the raw arguments on.
+
+    FastMCP would otherwise rebuild the schema from a function signature and validate against
+    that first: the numeric bounds were lost on the way, and a bad argument was refused in
+    FastMCP's words instead of the registry's. Here the registry is the one validator, so every
+    surface (stdio, hosted, `/api/tools`, remote, chat) refuses the same call with the same text.
     """
 
-    def adapter(**kwargs: Any) -> str:  # noqa: ANN401
-        return run(kwargs)
+    _runner: Runner = PrivateAttr()
 
-    fields = {
-        name: Annotated[f.annotation, Field(description=f.description)]
-        for name, f in tool.params.model_fields.items()
-    }
-    required = {name for name, f in tool.params.model_fields.items() if f.is_required()}
-    defaults = {name: f.default for name, f in tool.params.model_fields.items()}
-    adapter.__signature__ = inspect.Signature(  # type: ignore[attr-defined]
-        [
-            inspect.Parameter(
-                name,
-                inspect.Parameter.POSITIONAL_OR_KEYWORD,
-                default=inspect.Parameter.empty if name in required else defaults[name],
-                annotation=ann,
-            )
-            for name, ann in fields.items()
-        ],
-        return_annotation=str,
+    async def run(self, arguments: dict[str, Any]) -> FastMCPToolResult:
+        # Registry tools are synchronous (file and DuckDB reads): keep them off the event loop.
+        text = await asyncio.to_thread(self._runner, arguments)
+        return self.convert_result(text)
+
+
+def register(server: FastMCP, tool: Tool, run: Runner) -> None:
+    """Add `tool` to `server`; a call goes to `run` with the arguments as the client sent them."""
+    served = _RegistryTool(
+        name=tool.name, description=tool.description, parameters=tool.input_schema
     )
-    adapter.__annotations__ = fields | {"return": str}
-    adapter.__name__ = tool.name
-    adapter.__doc__ = tool.description
-    server.tool(name=tool.name, description=tool.description)(adapter)
+    served._runner = run
+    server.add_tool(served)

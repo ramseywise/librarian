@@ -19,6 +19,7 @@ import argparse
 import contextlib
 import fcntl
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -27,6 +28,7 @@ from pathlib import Path
 
 import duckdb
 
+from librarian.config import get_release
 from librarian.log_config import get_logger
 from librarian.retrieval import corpus, embeddings, index
 
@@ -38,8 +40,8 @@ KEEP_BUILDS = 3
 _BUILD_FILE_RE = re.compile(r"^[0-9a-f]{12}\.duckdb$")
 # What `_build_into` writes before the rename, and DuckDB's write-ahead log beside it.
 _PARTIAL_BUILD_RE = re.compile(r"\.duckdb\.\d+\.tmp(\.wal)?$")
-# Meta rows that depend on when the build ran, not on what it contains.
-_VOLATILE_META = ("built_at",)
+# Meta rows that depend on when the build ran and what code ran it, not on what it contains.
+_VOLATILE_META = ("built_at", "builder_release")
 
 
 def corpus_id() -> str:
@@ -104,6 +106,9 @@ def _stamp(con: duckdb.DuckDBPyConnection, build_id: str) -> None:
     """Record what built the file, so a reader can refuse one made with another model."""
     index._write_embedding_meta(con)  # embedding_model and embedding_dim, as the index records them
     con.execute("INSERT OR REPLACE INTO meta VALUES ('corpus_id', ?)", [build_id])
+    # Which code built it (`$LIBRARIAN_RELEASE`, else the git short sha). Provenance only: the
+    # same corpus built by two releases is the same index, so the digest leaves this out.
+    con.execute("INSERT OR REPLACE INTO meta VALUES ('builder_release', ?)", [get_release()])
 
 
 def build_artifact(
@@ -193,6 +198,65 @@ def canonical_digest(path: Path) -> str:
         return h.hexdigest()
     finally:
         con.close()
+
+
+_COUNTS = {
+    "pages": "SELECT count(*) FROM pages",
+    "pages_embedded": "SELECT count(*) FROM pages WHERE embedding IS NOT NULL",
+    "lessons": "SELECT count(*) FROM course_pages",
+    "lessons_embedded": "SELECT count(*) FROM course_pages WHERE embedding IS NOT NULL",
+    "sections": "SELECT count(*) FROM sections",
+    "course_sections": "SELECT count(*) FROM course_sections",
+    "edges": "SELECT count(*) FROM edges",
+}
+
+
+def manifest(path: Path, *, digest: bool = False) -> dict[str, object]:
+    """What an index file is and where it came from: its meta rows, row counts and size.
+
+    Counts are read from the tables, not stamped at build, so they cannot disagree with the
+    contents. A file built before a meta key existed reports None for it. `digest` adds
+    `canonical_digest`, which reads every row.
+    """
+    con = duckdb.connect(str(path), read_only=True)
+    try:
+        meta = dict(con.execute("SELECT key, val FROM meta").fetchall())
+        counts = {}
+        for name, sql in _COUNTS.items():
+            row = con.execute(sql).fetchone()
+            counts[name] = row[0] if row else 0
+    finally:
+        con.close()
+    built_at = meta.get("built_at")
+    dim = meta.get("embedding_dim")
+    out: dict[str, object] = {
+        "file": path.name,
+        "build_id": meta.get("corpus_id"),
+        "schema_version": meta.get("schema_version"),
+        "embedding_model": meta.get("embedding_model") or None,
+        "embedding_dim": int(dim) if dim else None,
+        "built_at": float(built_at) if built_at else None,
+        "builder_release": meta.get("builder_release"),
+        "size_bytes": path.stat().st_size,
+        "counts": counts,
+    }
+    if digest:
+        out["digest"] = canonical_digest(path)
+    return out
+
+
+def info_main(argv: list[str] | None = None) -> int:
+    """`librarian index info [FILE] [--digest]`: the manifest of a build, as JSON."""
+    ap = argparse.ArgumentParser(prog="librarian index info", description=info_main.__doc__)
+    ap.add_argument("file", nargs="?", type=Path, help="an index file (default: the current build)")
+    ap.add_argument("--digest", action="store_true", help="also hash the contents (reads all rows)")
+    args = ap.parse_args(argv)
+    path = args.file or resolve_current(corpus.INDEX_DIR)
+    if path is None or not path.is_file():
+        print("No index build found. Run `librarian index build`.")
+        return 1
+    print(json.dumps(manifest(path, digest=args.digest), indent=2))
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

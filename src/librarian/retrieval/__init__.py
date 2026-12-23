@@ -36,7 +36,14 @@ from librarian.retrieval.index import (
     open_index,
     set_handle,
 )
-from librarian.retrieval.pages import domain_briefing, list_domain, list_pages, read_page
+from librarian.retrieval.pages import (
+    PageRead,
+    domain_briefing,
+    list_domain,
+    list_pages,
+    lookup_page,
+    read_page,
+)
 from librarian.retrieval.ranking import best_sections, disabled, search_rows
 
 __all__ = [
@@ -44,6 +51,7 @@ __all__ = [
     "IndexBusyError",
     "IndexHandle",
     "IndexNotReadyError",
+    "PageRead",
     "best_section_block",
     "best_sections",
     "degraded_notice",
@@ -55,6 +63,7 @@ __all__ = [
     "index_is_built",
     "list_domain",
     "list_pages",
+    "lookup_page",
     "open_index",
     "read_page",
     "rebuild_index",

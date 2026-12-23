@@ -22,6 +22,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 import frontmatter
 
@@ -35,6 +36,10 @@ from librarian.wiki.common import (
     page_tags,
     resolve_link,
 )
+
+if TYPE_CHECKING:
+    import numpy as np
+    from numpy.typing import NDArray
 
 REPO_ROOT = get_settings().root
 WIKI_DIR = get_settings().wiki_dir
@@ -142,6 +147,51 @@ def compute_adjusted_score(
     return score
 
 
+def rank_candidates(
+    stem: str,
+    pages: dict[str, PageInfo],
+    sim: NDArray[np.floating[Any]],
+    id_to_idx: dict[str, int],
+    domain_tags: set[str],
+    suggest_threshold: float,
+    k: int = 5,
+) -> list[tuple[str, float]]:
+    """The top-`k` unlinked pages for `stem` as (stem, adjusted score), best first.
+
+    The one ranker: `relink` thresholds its output into tiers and `relink_eval` measures it.
+    `sim` is a cosine matrix indexed through `id_to_idx`; a pair linked either way is skipped
+    and a pair whose raw cosine is more than 0.15 under `suggest_threshold` is never scored.
+    """
+    info = pages[stem]
+    idx = id_to_idx[stem]
+    already_linked = info.outgoing_links | info.incoming_links
+    candidates: list[tuple[str, float]] = []
+    for other_stem, other_idx in id_to_idx.items():
+        if other_stem == stem or other_stem not in pages or other_stem in already_linked:
+            continue
+        base = float(sim[idx, other_idx])
+        if base < suggest_threshold - 0.15:
+            continue
+        candidates.append(
+            (other_stem, compute_adjusted_score(base, info, pages[other_stem], domain_tags))
+        )
+    candidates.sort(key=lambda x: -x[1])
+    return candidates[:k]
+
+
+def load_similarity() -> tuple[NDArray[np.floating[Any]], dict[str, int]]:
+    """Cosine matrix over every embedded page and the stem -> row index map; empty under 2 pages."""
+    import numpy as np
+
+    from librarian.retrieval.embeddings import compute_embeddings
+
+    page_ids, vecs = compute_embeddings()
+    if len(page_ids) < 2:
+        return np.zeros((0, 0), dtype=np.float32), {}
+    unit = vecs / np.maximum(np.linalg.norm(vecs, axis=1, keepdims=True), 1e-12)
+    return unit @ unit.T, {pid: i for i, pid in enumerate(page_ids)}
+
+
 def relink(
     pages: dict[str, PageInfo],
     auto_threshold: float = 0.65,
@@ -169,24 +219,7 @@ def relink(
     for stem in scope:
         if stem not in pages or stem not in id_to_idx:
             continue
-        info = pages[stem]
-        idx = id_to_idx[stem]
-        already_linked = info.outgoing_links | info.incoming_links
-
-        candidates: list[tuple[str, float]] = []
-        for other_stem, other_idx in id_to_idx.items():
-            if other_stem == stem or other_stem not in pages:
-                continue
-            if other_stem in already_linked:
-                continue
-            base = float(sim[idx, other_idx])
-            if base < suggest_threshold - 0.15:
-                continue
-            adjusted = compute_adjusted_score(base, info, pages[other_stem], domain_tags)
-            candidates.append((other_stem, adjusted))
-
-        candidates.sort(key=lambda x: -x[1])
-        top_5 = candidates[:5]
+        top_5 = rank_candidates(stem, pages, sim, id_to_idx, domain_tags, suggest_threshold)
 
         for target_stem, score in top_5:
             if score >= auto_threshold:

@@ -102,3 +102,47 @@ describe("ChatPanel rating row", () => {
     expect(screen.queryByRole("button", { name: "Good answer" })).toBeNull();
   });
 });
+
+describe("ChatPanel accessibility contract", () => {
+  it("labels the input and the send button, and says it is waiting while streaming", () => {
+    const { rerender } = render(<ChatPanel {...base} messages={[]} streaming={false} />);
+    expect(screen.getByRole("textbox", { name: "Ask the librarian" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    rerender(<ChatPanel {...base} messages={[]} streaming onStop={() => {}} />);
+    expect(screen.getByRole("textbox", { name: "Ask the librarian" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Stop generating" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
+    rerender(<ChatPanel {...base} messages={[]} streaming />);
+    expect(screen.getByRole("button", { name: "Waiting for reply" })).toBeDisabled();
+  });
+
+  it("keeps the streamed answer inside the polite log and hides the decorative cursor", () => {
+    render(<ChatPanel {...base} messages={[reply({ content: "partial", streaming: true })]} streaming />);
+    const log = screen.getByRole("log", { name: "Conversation" });
+    expect(log).toHaveAttribute("aria-live", "polite");
+    expect(log).toHaveTextContent("partial");
+    expect(log.querySelector(".chat-cursor")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("announces an error note as an alert but a user-requested stop quietly", () => {
+    render(
+      <ChatPanel
+        {...base}
+        streaming={false}
+        messages={[
+          reply({ id: "e", content: "x", note: "Something broke", error: true }),
+          reply({ id: "s", content: "y", note: "Stopped", stopped: true }),
+        ]}
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Something broke");
+    expect(screen.queryByRole("alert", { name: /Stopped/ })).toBeNull();
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+  });
+
+  it("labels the minimise toggle's state and the clear button", () => {
+    render(<ChatPanel {...base} messages={[reply({ content: "x" })]} streaming={false} onClear={() => {}} />);
+    expect(screen.getByRole("button", { name: /Ask the Librarian/ })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Clear conversation" })).toBeEnabled();
+  });
+});

@@ -7,29 +7,72 @@ consumer needs to open the DB file directly.
 Run: uv run uvicorn librarian.tools.codemap.api:app --port 8100
      (or: make codemap-api)
 
-For non-localhost hosting, set CODEMAP_API_HOST/CODEMAP_API_PORT and run:
+For non-localhost hosting, set CODEMAP_API_HOST/CODEMAP_API_PORT and CODEMAP_API_TOKEN and run:
      uv run python -m librarian.tools.codemap.api
+
+Access: with CODEMAP_API_TOKEN set, every route needs `Authorization: Bearer <token>` (the MCP
+client sends it from the same variable). With no token only a loopback peer is served, whatever
+the bind address, and `python -m` refuses a non-loopback host without one.
 """
 
 from __future__ import annotations
 
+import hmac
 import os
 import time
+from pathlib import Path
+from typing import Annotated
 
 import duckdb
 import structlog
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 
 from librarian.config import get_settings
 
 load_dotenv(get_settings().dotenv_file)
 
 from librarian.tools.codemap import db, symbol_embeddings  # noqa: E402
+from librarian.tools.codemap.manifest import git_state  # noqa: E402
 
 log = structlog.get_logger()
 
-app = FastAPI(title="Codemap Query API")
+TOKEN_ENV = "CODEMAP_API_TOKEN"
+
+
+def _is_loopback(host: str) -> bool:
+    return host in {"localhost", "::1"} or host.startswith("127.")
+
+
+def require_access(request: Request) -> None:
+    """App-wide dependency. A configured token is required on every route (constant-time compare).
+    With none, only a loopback peer gets in, so a server bound to 0.0.0.0 by `make codemap-api`
+    never answers the network unauthenticated. Read on each call, like the other settings."""
+    expected = os.environ.get(TOKEN_ENV, "")
+    if expected:
+        scheme, _, supplied = request.headers.get("authorization", "").partition(" ")
+        if scheme.lower() == "bearer" and hmac.compare_digest(
+            supplied.strip().encode(), expected.encode()
+        ):
+            return
+        raise HTTPException(
+            status_code=401,
+            detail="Missing or invalid token.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    peer = request.client.host if request.client else ""
+    if not _is_loopback(peer):
+        raise HTTPException(
+            status_code=401,
+            detail=f"Set {TOKEN_ENV} to serve non-loopback callers.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
+app = FastAPI(title="Codemap Query API", dependencies=[Depends(require_access)])
+
+_MAX_LIMIT = 200
+Limit = Annotated[int, Query(ge=1, le=_MAX_LIMIT)]
 
 
 _OPEN_ATTEMPTS = 3
@@ -64,18 +107,36 @@ def list_repos() -> list[dict]:
     con = _con()
     try:
         rows = con.execute(
-            "SELECT repo_id, root_path, language, last_indexed_at FROM repos ORDER BY repo_id"
+            "SELECT repo_id, root_path, language, last_indexed_at, indexed_commit, indexed_dirty "
+            "FROM repos ORDER BY repo_id"
         ).fetchall()
     finally:
         con.close()
     return [
-        {"repo_id": r[0], "root_path": r[1], "language": r[2], "last_indexed_at": r[3]}
+        {
+            "repo_id": r[0],
+            "root_path": r[1],
+            "language": r[2],
+            "last_indexed_at": r[3],
+            "indexed_commit": r[4],
+            "indexed_dirty": r[5],
+            "stale": _stale(r[1], r[4], r[5]),
+        }
         for r in rows
     ]
 
 
+def _stale(root_path: str, indexed_commit: str | None, indexed_dirty: bool | None) -> bool | None:
+    """Has the checkout moved since it was indexed? None when that cannot be told: the repo
+    was indexed before commits were recorded, or its path is not a git checkout on this host."""
+    head, dirty = git_state(Path(root_path))
+    if head is None or indexed_commit is None:
+        return None
+    return head != indexed_commit or bool(dirty) or bool(indexed_dirty)
+
+
 @app.get("/api/symbols/find")
-def find_symbol(name: str, repo: str = "", limit: int = 20) -> list[dict]:
+def find_symbol(name: str, repo: str = "", limit: Limit = 20) -> list[dict]:
     con = _con()
     try:
         sql = """
@@ -219,7 +280,9 @@ def find_callers(symbol_name: str, repo: str = "") -> list[dict]:
 
 
 @app.get("/api/symbols/semantic_search")
-def semantic_search_symbols(query: str, repo: str = "", limit: int = 10) -> list[dict]:
+def semantic_search_symbols(
+    query: Annotated[str, Query(max_length=500)], repo: str = "", limit: Limit = 10
+) -> list[dict]:
     if not symbol_embeddings.HAS_EMBEDDINGS:
         raise HTTPException(
             status_code=501,
@@ -236,7 +299,7 @@ def semantic_search_symbols(query: str, repo: str = "", limit: int = 10) -> list
 
 
 @app.get("/api/repo_map")
-def repo_map(repo: str, limit: int = 50) -> list[dict]:
+def repo_map(repo: str, limit: Limit = 50) -> list[dict]:
     """Files ranked by inbound reference weight, each with its top symbols."""
     con = _con()
     try:
@@ -276,6 +339,9 @@ def _run() -> None:
 
     host = os.environ.get("CODEMAP_API_HOST", "127.0.0.1")
     port = int(os.environ.get("CODEMAP_API_PORT", "8100"))
+    if not os.environ.get(TOKEN_ENV) and not _is_loopback(host):
+        log.error("codemap.api.refused_bind", host=host, hint=f"set {TOKEN_ENV}")
+        raise SystemExit(1)
     uvicorn.run(app, host=host, port=port)
 
 

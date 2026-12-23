@@ -15,7 +15,7 @@ from librarian.config import get_settings
 
 REPO_ROOT = get_settings().root
 DB_PATH = get_settings().code_index_path
-SCHEMA_VERSION = "2"
+SCHEMA_VERSION = "3"
 
 _SCHEMA_STATEMENTS = [
     "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, val TEXT)",
@@ -24,7 +24,9 @@ _SCHEMA_STATEMENTS = [
         repo_id         TEXT PRIMARY KEY,
         root_path       TEXT NOT NULL,
         language        TEXT,
-        last_indexed_at TEXT
+        last_indexed_at TEXT,
+        indexed_commit  TEXT,
+        indexed_dirty   BOOLEAN
     )
     """,
     """
@@ -79,6 +81,12 @@ _MIGRATIONS: dict[str, list[str]] = {
     "1": [
         "ALTER TABLE edges ADD COLUMN src_symbol_id TEXT",
         "ALTER TABLE edges ADD COLUMN dst_symbol_id TEXT",
+    ],
+    # Expand-only: nullable columns, none dropped or renamed. NULL means "indexed before commits
+    # were recorded" (or not a git checkout).
+    "2": [
+        "ALTER TABLE repos ADD COLUMN indexed_commit TEXT",
+        "ALTER TABLE repos ADD COLUMN indexed_dirty BOOLEAN",
     ],
 }
 

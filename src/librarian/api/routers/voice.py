@@ -16,10 +16,10 @@ import os
 from urllib.parse import urlsplit
 
 import httpx
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from librarian.api.security import SignedIn
+from librarian.api.security import SignedIn, compute_rate_limit
 from librarian.log_config import get_logger
 
 log = get_logger(__name__)
@@ -79,28 +79,37 @@ async def _forward(
     return JSONResponse(payload, status_code=response.status_code)
 
 
+async def _json_body(request: Request) -> object:
+    """The request's JSON, or a 400 (not a 500) when it is not JSON."""
+    try:
+        return await request.json()
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail="body must be JSON") from e
+
+
 @router.get("/status")
 async def status(request: Request) -> JSONResponse:
     _check_request(request)
     return await _forward("GET", "/status", timeout=STATUS_TIMEOUT_S)
 
 
-@router.post("/session")
+# Opens a billed voice session: the lower per-user limit.
+@router.post("/session", dependencies=[Depends(compute_rate_limit("voice", umap=True))])
 async def open_session(request: Request, user: SignedIn) -> JSONResponse:
     _check_request(request)
-    return await _forward("POST", "/session", await request.json(), user_id=user.id)
+    return await _forward("POST", "/session", await _json_body(request), user_id=user.id)
 
 
 @router.post("/session/{session_id}/offer")
 async def offer(session_id: str, request: Request) -> JSONResponse:
     _check_request(request)
-    return await _forward("POST", f"/session/{session_id}/offer", await request.json())
+    return await _forward("POST", f"/session/{session_id}/offer", await _json_body(request))
 
 
 @router.patch("/session/{session_id}/offer")
 async def ice(session_id: str, request: Request) -> JSONResponse:
     _check_request(request)
-    return await _forward("PATCH", f"/session/{session_id}/offer", await request.json())
+    return await _forward("PATCH", f"/session/{session_id}/offer", await _json_body(request))
 
 
 @router.delete("/session/{session_id}")

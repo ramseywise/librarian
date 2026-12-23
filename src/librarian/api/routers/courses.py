@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import json
 from collections.abc import AsyncIterator
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from librarian.api.security import SignedIn
+from librarian.api.security import SignedIn, compute_rate_limit
 from librarian.config import get_settings
 from librarian.courses import catalog as lib
 from librarian.courses import lab_runner, labs, progress, slides, sources, study
@@ -62,7 +62,9 @@ class LabRun(BaseModel):
     files: dict[str, str] = Field(default_factory=dict, max_length=labs.MAX_EDITABLE_FILES)
 
 
-@router.post("/lab-runs")
+# Runs spawn a subprocess or container: the lower (UMAP) per-user limit, on top of the runner's
+# global concurrency cap of 2.
+@router.post("/lab-runs", dependencies=[Depends(compute_rate_limit("lab-runs", umap=True))])
 async def run_lab(body: LabRun, _: SignedIn) -> StreamingResponse:
     """Run a lab (its entry script, or its check) with the editor's files, as server-sent events.
 
@@ -99,8 +101,10 @@ async def run_lab(body: LabRun, _: SignedIn) -> StreamingResponse:
     )
 
 
-@router.get("/search")
-def search(q: str, limit: int = Query(30, ge=1, le=50)) -> list[dict[str, Any]]:
+@router.get("/search", dependencies=[Depends(compute_rate_limit("course-search"))])
+def search(
+    q: Annotated[str, Query(max_length=200)], limit: int = Query(30, ge=1, le=50)
+) -> list[dict[str, Any]]:
     return lib.search_lessons(q, limit)
 
 
@@ -251,7 +255,10 @@ def slide_deck(deck_id: str) -> dict[str, Any]:
     return found
 
 
-@router.post("/slides/{deck_id:path}/build")
+@router.post(
+    "/slides/{deck_id:path}/build",
+    dependencies=[Depends(compute_rate_limit("slide-build", umap=True))],
+)
 def slide_deck_build(deck_id: str) -> dict[str, Any]:
     """Start a background build if the deck is missing or stale, and answer as the GET does.
 

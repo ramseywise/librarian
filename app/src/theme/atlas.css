@@ -99,6 +99,20 @@
 .atlas-tip-summary { font-size: var(--fs-md); color: var(--text-dim); line-height: 1.35; }
 .atlas-tip-meta { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--space-2); }
 
+/* ---- Browse as a list: the canvas's keyboard and screen-reader alternative -------- */
+.atlas-browse { position: absolute; top: var(--space-5); left: var(--space-5); z-index: var(--z-panel); max-width: min(320px, calc(100% - var(--space-9))); }
+.atlas-browse > summary { display: inline-block; cursor: pointer; background: var(--surface-raised); }
+.atlas-browse-body {
+  margin-top: var(--space-2);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+.atlas.is-moving .atlas-browse { opacity: 0; pointer-events: none; }
+
 .atlas-list { font-size: var(--fs-md); color: var(--text-soft); }
 .atlas-list-sector summary { cursor: pointer; padding: 3px 0; }
 .atlas-list-sector ul { list-style: none; margin: 0 0 var(--space-3); padding: 0 0 0 var(--space-5); }

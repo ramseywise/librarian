@@ -1,7 +1,14 @@
 """Ingest manifest — tracks what's been compiled into the wiki.
 
 Each line in raw/manifest.jsonl is one ingested file:
-  {"path": "raw/web/foo.md", "hash": "sha256:...", "ingested_at": "2026-04-24", "wiki_pages": [...]}
+  {"path": "raw/web/foo.md", "hash": "sha256:...", "ingested_at": "2026-04-24", "wiki_pages": [...],
+   "run_id": "20260424T101500Z-1a2b3c"}
+
+`hash` is the content hash of the raw file as it was when compiled, `wiki_pages` the pages it
+produced and `run_id` the ingest run that wrote the entry (every file marked in one
+`ManifestSession` shares it). `run_id` is optional: entries written before it existed lack it and
+load unchanged. Together they answer "which version of this raw file produced this page, in which
+run"; `provenance()` reads that back for one page.
 
 Use check() before ingesting to skip unchanged files.
 Use mark() after ingesting to record the result.
@@ -23,8 +30,9 @@ import hashlib
 import json
 import os
 import tempfile
+import uuid
 from collections.abc import Iterator
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from librarian.config import get_settings
@@ -81,6 +89,16 @@ def _lock() -> Iterator[None]:
             fcntl.flock(fh, fcntl.LOCK_UN)
 
 
+def new_run_id() -> str:
+    """A sortable id for one ingest run: UTC timestamp plus a random suffix."""
+    return f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:6]}"
+
+
+def ingested_on(entry: dict) -> str:
+    """The date an entry was compiled; ten old entries spell the key `ingested`."""
+    return str(entry.get("ingested_at") or entry.get("ingested") or "unknown date")
+
+
 def file_hash(path: Path) -> str:
     h = hashlib.sha256(path.read_bytes()).hexdigest()
     return f"sha256:{h[:16]}"
@@ -100,12 +118,12 @@ def check(path: str | Path) -> tuple[bool, str]:
     if rel not in entries:
         return True, "not yet ingested"
     if entries[rel]["hash"] != current_hash:
-        return True, f"changed since {entries[rel]['ingested_at']}"
-    return False, f"already ingested on {entries[rel]['ingested_at']} (unchanged)"
+        return True, f"changed since {ingested_on(entries[rel])}"
+    return False, f"already ingested on {ingested_on(entries[rel])} (unchanged)"
 
 
-def mark(path: str | Path, wiki_pages: list[str]) -> None:
-    """Record a completed ingest for path.
+def mark(path: str | Path, wiki_pages: list[str], run_id: str | None = None) -> None:
+    """Record a completed ingest for path, under `run_id` (a fresh one when not given).
 
     Note: calls _load() on each invocation. For batch operations prefer ManifestSession.
     """
@@ -118,6 +136,7 @@ def mark(path: str | Path, wiki_pages: list[str]) -> None:
             "hash": file_hash(p),
             "ingested_at": date.today().isoformat(),
             "wiki_pages": wiki_pages,
+            "run_id": run_id or new_run_id(),
         }
         _save(entries)
 
@@ -140,6 +159,7 @@ class ManifestSession:
     def __init__(self) -> None:
         self._entries: dict[str, dict] = {}
         self._dirty = False
+        self.run_id = new_run_id()
         self._stack = contextlib.ExitStack()
 
     def __enter__(self) -> ManifestSession:
@@ -164,8 +184,8 @@ class ManifestSession:
         if rel not in self._entries:
             return True, "not yet ingested"
         if self._entries[rel]["hash"] != current_hash:
-            return True, f"changed since {self._entries[rel]['ingested_at']}"
-        return False, f"already ingested on {self._entries[rel]['ingested_at']} (unchanged)"
+            return True, f"changed since {ingested_on(self._entries[rel])}"
+        return False, f"already ingested on {ingested_on(self._entries[rel])} (unchanged)"
 
     def mark(self, path: str | Path, wiki_pages: list[str]) -> None:
         """Record a completed ingest for path."""
@@ -176,6 +196,7 @@ class ManifestSession:
             "hash": file_hash(p),
             "ingested_at": date.today().isoformat(),
             "wiki_pages": wiki_pages,
+            "run_id": self.run_id,
         }
         self._dirty = True
 
@@ -222,6 +243,37 @@ def pending(patterns: list[str]) -> list[tuple[str, str]]:
     return out
 
 
+def provenance(page: str | Path) -> list[dict]:
+    """Manifest entries (path, hash, date, run) of every raw file recorded as producing `page`.
+
+    `page` is repo-relative (`data/wiki/rag/x.md`). Entries written before `run_id` existed
+    report `run_id` as None.
+    """
+    want = str(page)
+    return [
+        {
+            "path": e["path"],
+            "hash": e.get("hash"),
+            "ingested_at": ingested_on(e),
+            "run_id": e.get("run_id"),
+        }
+        for e in _load().values()
+        if want in e.get("wiki_pages", [])
+    ]
+
+
+def field_coverage() -> dict[str, int]:
+    """Read-only: how many manifest entries have each provenance field (nothing is rewritten)."""
+    entries = _load().values()
+    return {
+        "entries": len(entries),
+        "hash": sum(bool(e.get("hash")) for e in entries),
+        "wiki_pages": sum("wiki_pages" in e for e in entries),
+        "wiki_pages_non_empty": sum(bool(e.get("wiki_pages")) for e in entries),
+        "run_id": sum(bool(e.get("run_id")) for e in entries),
+    }
+
+
 def summary() -> dict:
     entries = _load()
     gaps = coverage_gaps()
@@ -244,6 +296,9 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("files", nargs="+", type=Path)
     mk.add_argument("--pages", nargs="*", default=[], help="data/wiki/... paths they produced")
     commands.add_parser("status", help="counts and the first pending raw files")
+    commands.add_parser("fields", help="how many entries carry hash, wiki_pages and run_id")
+    pv = commands.add_parser("provenance", help="raw files and runs recorded for a wiki page")
+    pv.add_argument("page", help="repo-relative page path, e.g. data/wiki/rag/x.md")
     pd = commands.add_parser("pending", help="new or changed files among the given paths or globs")
     pd.add_argument("paths", nargs="+", help="files, directories or globs (quote globs)")
     pd.add_argument("--count", action="store_true", help="print only the number")
@@ -256,8 +311,17 @@ def main(argv: list[str] | None = None) -> int:
         with ManifestSession() as ms:
             for f in args.files:
                 ms.mark(f, list(args.pages))
-        print(f"mark: {len(args.files)} file(s) recorded")
+        print(f"mark: {len(args.files)} file(s) recorded (run {ms.run_id})")
         return 0
+    if args.command == "fields":
+        for key, count in field_coverage().items():
+            print(f"{key}\t{count}")
+        return 0
+    if args.command == "provenance":
+        rows = provenance(args.page)
+        for row in rows:
+            print(f"{row['path']}\t{row['hash']}\t{row['ingested_at']}\t{row['run_id'] or '-'}")
+        return 0 if rows else 1
     if args.command == "pending":
         found = pending(args.paths)
         if args.count:

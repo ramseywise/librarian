@@ -508,3 +508,73 @@ def test_the_mcp_server_answers_while_the_index_builds(
     assert installed[0]._builder is not None
     installed[0]._builder.join(20)
     assert installed[0].state == "ready"
+
+
+# ---------------------------------------------------------------------------
+# Provenance: what a build is, and the handle's lifecycle events
+# ---------------------------------------------------------------------------
+
+
+def test_manifest_says_what_a_build_is_and_who_built_it(
+    wiki: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(artifact, "get_release", lambda: "rel-one")
+    path = artifact.build_artifact()
+    m = artifact.manifest(path, digest=True)
+    assert m["build_id"] == path.stem == artifact.corpus_id()
+    assert m["schema_version"] == index.SCHEMA_VERSION
+    assert m["embedding_model"] == embeddings.MODEL_NAME and m["embedding_dim"] == 8
+    assert m["builder_release"] == "rel-one"
+    assert isinstance(m["built_at"], float) and m["size_bytes"] == path.stat().st_size
+    counts = m["counts"]
+    assert isinstance(counts, dict)
+    assert counts["pages"] == counts["pages_embedded"] == 2 and counts["lessons"] == 0
+    assert m["digest"] == artifact.canonical_digest(path)
+
+    assert artifact.info_main([]) == 0
+    assert f'"build_id": "{path.stem}"' in capsys.readouterr().out
+
+
+def test_the_builder_release_is_provenance_not_content(
+    wiki: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(artifact, "get_release", lambda: "rel-one")
+    one = artifact.build_artifact(tmp_path / "a" / "one.duckdb")
+    monkeypatch.setattr(artifact, "get_release", lambda: "rel-two")
+    two = artifact.build_artifact(tmp_path / "b" / "two.duckdb")
+    assert artifact.manifest(two)["builder_release"] == "rel-two"
+    assert artifact.canonical_digest(one) == artifact.canonical_digest(two)
+
+
+def test_info_without_a_build_says_so(wiki: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert artifact.info_main([]) == 1
+    assert "No index build found" in capsys.readouterr().out
+
+
+def test_handle_reports_loads_swaps_and_failures(wiki: Path) -> None:
+    events: list[str] = []
+    handle = IndexHandle(autobuild=False)
+    handle.on_event = events.append
+    artifact.build_artifact()
+    assert handle.load() and events == ["loaded"]
+    assert not handle.load() and events == ["loaded"]  # same build: nothing happened
+
+    _write(wiki, "gamma", "Gamma talks about queues.")
+    artifact.build_artifact()
+    assert handle.load() and events == ["loaded", "swapped"]
+
+    bad = corpus.INDEX_DIR / "000000000000.duckdb"
+    bad.write_bytes(b"not a database")
+    artifact.repoint(corpus.INDEX_DIR, bad)
+    assert not handle.load() and events[-1] == "load_failed"
+    assert handle.state == "ready"  # the build already loaded keeps serving
+
+
+def test_a_failing_event_hook_does_not_break_a_load(wiki: Path) -> None:
+    def boom(_event: str) -> None:
+        raise RuntimeError("metrics down")
+
+    handle = IndexHandle(autobuild=False)
+    handle.on_event = boom
+    artifact.build_artifact()
+    assert handle.load() and handle.state == "ready"

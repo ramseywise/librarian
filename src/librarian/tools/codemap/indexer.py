@@ -22,6 +22,7 @@ import structlog
 
 from librarian.config import discover_root
 from librarian.tools.codemap import db, manifest, parser, symbol_embeddings
+from librarian.tools.codemap.manifest import git_state
 
 log = structlog.get_logger()
 
@@ -88,11 +89,39 @@ def _insert_many(con: duckdb.DuckDBPyConnection, sql: str, rows: list[list]) -> 
         con.executemany(sql, rows)
 
 
-def index_repo(con: duckdb.DuckDBPyConnection, repo: RepoConfig, dry_run: bool = False) -> dict:
-    """Index one repo. Returns counts: parsed, skipped, removed, errors."""
+def index_repo(
+    con: duckdb.DuckDBPyConnection,
+    repo: RepoConfig,
+    dry_run: bool = False,
+    force: bool = False,
+) -> dict:
+    """Index one repo. Returns counts: parsed, skipped, removed, errors.
+
+    A repo whose recorded commit equals HEAD, with a clean tree then and now, is not walked at all
+    (`up_to_date` in the counts); `force` walks it anyway (after a parser change, say). The commit
+    and dirty flag at index time are stored on the `repos` row.
+    """
     if not repo.root_path.is_dir():
         log.warning("codemap.repo_not_found", repo_id=repo.repo_id, path=str(repo.root_path))
         return {"parsed": 0, "skipped": 0, "removed": 0, "errors": 1}
+
+    commit, dirty = git_state(repo.root_path)
+    if not force and commit is not None and dirty is False:
+        row = con.execute(
+            "SELECT indexed_commit, indexed_dirty FROM repos WHERE repo_id = ?", [repo.repo_id]
+        ).fetchone()
+        if row and row[0] == commit and row[1] is False:
+            n = con.execute(
+                "SELECT count(*) FROM files WHERE repo_id = ?", [repo.repo_id]
+            ).fetchone()
+            log.info("codemap.repo_up_to_date", repo_id=repo.repo_id, commit=commit[:12])
+            return {
+                "parsed": 0,
+                "skipped": int(n[0]) if n else 0,
+                "removed": 0,
+                "errors": 0,
+                "up_to_date": True,
+            }
 
     counts = {"parsed": 0, "skipped": 0, "removed": 0, "errors": 0}
     seen_file_ids: set[str] = set()
@@ -213,9 +242,23 @@ def index_repo(con: duckdb.DuckDBPyConnection, repo: RepoConfig, dry_run: bool =
     if not dry_run:
         counts["removed"] = _prune_removed_files(con, repo.repo_id, seen_file_ids)
 
+        # A file that failed to parse leaves the repo only partly indexed: record no commit, so
+        # the next run walks it again instead of skipping on an unchanged HEAD.
+        recorded = None if counts["errors"] else commit
         con.execute(
-            "INSERT OR REPLACE INTO repos VALUES (?, ?, ?, ?)",
-            [repo.repo_id, str(repo.root_path), first_language, date.today().isoformat()],
+            """
+            INSERT OR REPLACE INTO repos
+            (repo_id, root_path, language, last_indexed_at, indexed_commit, indexed_dirty)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            [
+                repo.repo_id,
+                str(repo.root_path),
+                first_language,
+                date.today().isoformat(),
+                recorded,
+                dirty if recorded else None,
+            ],
         )
 
     return counts
@@ -346,6 +389,7 @@ def run(
     repos_file: Path | None = None,
     only_repo: str | None = None,
     dry_run: bool = False,
+    force: bool = False,
 ) -> dict:
     repos_file = repos_file or default_repos_file()
     repos = load_repos(repos_file)
@@ -361,7 +405,7 @@ def run(
     try:
         for repo in repos:
             log.info("codemap.indexing_repo", repo_id=repo.repo_id, path=str(repo.root_path))
-            totals[repo.repo_id] = index_repo(con, repo, dry_run=dry_run)
+            totals[repo.repo_id] = index_repo(con, repo, dry_run=dry_run, force=force)
 
         if not dry_run:
             _resolve_import_edges(con)

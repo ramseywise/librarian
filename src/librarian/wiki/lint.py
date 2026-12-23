@@ -27,6 +27,7 @@ import yaml
 
 from librarian.config import get_settings
 from librarian.wiki.common import WIKILINK_RE, fm, link_name, slugify
+from librarian.wiki.schema import frontmatter_problems, page_sources, tag_issues
 from librarian.wiki.stats import _STATUS_RE  # pyright: ignore[reportPrivateUsage]
 from librarian.wiki.telemetry import (
     STALE_DAYS,
@@ -37,7 +38,6 @@ from librarian.wiki.telemetry import (
 
 WIKI_DIR = get_settings().wiki_dir
 
-REQUIRED_FIELDS = ("title", "tags", "summary", "updated")
 # Domain tags that are not a directory name (CLAUDE.md, Domain Tags).
 EXTRA_DOMAIN_TAGS = frozenset({"llm", "voice", "context-management", "deep-agents"})
 MIN_SUMMARY_WORDS = 8
@@ -79,11 +79,17 @@ def lint(wiki_dir: Path, today: date) -> list[Finding]:
     out: list[Finding] = []
     for page in scored:
         meta = fm(frontmatter.loads(page.path.read_text(errors="replace"))) if page.parsed else {}
-        missing = [k for k in REQUIRED_FIELDS if not meta.get(k)]
+        report = frontmatter_problems(meta)
         if not page.parsed:
             out.append(Finding("BLOCKER", page.rel, "frontmatter does not parse"))
-        elif missing:
-            out.append(Finding("BLOCKER", page.rel, f"missing frontmatter: {', '.join(missing)}"))
+        elif report.missing:
+            out.append(
+                Finding("BLOCKER", page.rel, f"missing frontmatter: {', '.join(report.missing)}")
+            )
+        if page.parsed and report.malformed:
+            out.append(
+                Finding("WARN", page.rel, f"malformed frontmatter: {', '.join(report.malformed)}")
+            )
         if "conflict" in page.tags:
             out.append(Finding("BLOCKER", page.rel, "tagged conflict (unresolved)"))
         for match in WIKILINK_RE.finditer(_CODE_RE.sub("", page.body)):
@@ -96,13 +102,9 @@ def lint(wiki_dir: Path, today: date) -> list[Finding]:
             out.append(Finding("WARN", page.rel, "orphan (no inbound link)"))
         if page.updated is not None and page.updated < cutoff:
             out.append(Finding("WARN", page.rel, f"stale (updated {page.updated})"))
-        if page.parsed and not domains & set(page.tags):
-            out.append(Finding("WARN", page.rel, "no domain tag"))
-        if page.parsed and page.domain in listed:
-            held = sorted(listed[page.domain] & set(page.tags))
-            if len(held) != 1:
-                found = f"topics {', '.join(held)}" if held else "no topic"
-                out.append(Finding("WARN", page.rel, f"{found}: needs one from {TOPICS_FILE}"))
+        if page.parsed:
+            for issue in tag_issues(page.tags, domains=domains, topics=listed.get(page.domain)):
+                out.append(Finding(issue.severity, page.rel, issue.message))
         summary = str(meta.get("summary") or "")
         if summary and len(summary.split()) < MIN_SUMMARY_WORDS:
             out.append(
@@ -197,8 +199,33 @@ def uncovered_raw(wiki_dir: Path, raw_dir: Path) -> list[Finding]:
     ]
 
 
-def extra_findings(wiki_dir: Path, today: date, raw_dir: Path | None = None) -> list[Finding]:
-    """Checks that read files beside the page set: conflicts, placeholders, suggestions, raw."""
+def dead_sources(wiki_dir: Path, root: Path) -> list[Finding]:
+    """Public pages whose `sources:` name a local path that is not on disk (URLs are skipped).
+
+    Paths are repo-relative (`data/raw/...`) and resolved against `root`. A trailing slash names
+    a directory. Private pages are not read: this is public output.
+    """
+    out: list[Finding] = []
+    for page in _public_pages(wiki_dir):
+        if not page.scored or not page.parsed:
+            continue
+        meta = fm(frontmatter.loads(page.path.read_text(errors="replace")))
+        for entry in page_sources(meta):
+            text = entry.strip()
+            if not text or text.startswith(("http://", "https://")):
+                continue
+            if not (root / text).exists():
+                out.append(Finding("WARN", page.rel, f"source not on disk: {text}"))
+    return out
+
+
+def extra_findings(
+    wiki_dir: Path, today: date, raw_dir: Path | None = None, root: Path | None = None
+) -> list[Finding]:
+    """Checks that read files beside the page set: conflicts, placeholders, suggestions, raw.
+
+    With `root`, also every page `sources:` entry that does not exist under it.
+    """
     out = [
         Finding("BLOCKER", "_conflicts.md", f"open conflict: {title}")
         for title in open_conflicts(wiki_dir)
@@ -216,6 +243,8 @@ def extra_findings(wiki_dir: Path, today: date, raw_dir: Path | None = None) -> 
         )
     if raw_dir is not None and raw_dir.is_dir():
         out += uncovered_raw(wiki_dir, raw_dir)
+    if root is not None:
+        out += dead_sources(wiki_dir, root)
     return out
 
 
@@ -282,7 +311,12 @@ def main(argv: list[str] | None = None) -> int:
             for change in fix_page(page.path, args.wiki_dir, today, domains):
                 print(f"[FIXED] {page.rel} — {change}")
     findings = lint(args.wiki_dir, today)
-    findings += extra_findings(args.wiki_dir, today, args.raw_dir if args.raw_coverage else None)
+    findings += extra_findings(
+        args.wiki_dir,
+        today,
+        args.raw_dir if args.raw_coverage else None,
+        get_settings().root,
+    )
     order = {"BLOCKER": 0, "WARN": 1, "NOTE": 2}
     findings.sort(key=lambda f: (order[f.severity], f.page, f.message))
     if args.quick:

@@ -13,7 +13,16 @@ params, schema, implementation) that both the chat agent and the MCP server buil
 is the Anthropic-based chat agent (#96) tool loop, streamed via SSE (`POST /api/chat/stream`) to the React graph UI's chat panel. No
 write-back route or tool exists; the UI is read-only over the wiki. The same registry is served to MCP clients twice: over
 stdio (`src/librarian/mcp/server.py`, `librarian mcp`) and over HTTP at `/mcp` (`src/librarian/api/hosted_mcp.py`), both through
-`src/librarian/agent/mcp_adapter.py`.
+`src/librarian/agent/mcp_adapter.py`. `loop.py` holds the orchestration only; its parts sit beside it: `prompt.py` (system
+prompt, frames, tool specs), `history.py` (bounds), `tool_execution.py` (one call: permission, execution, failure),
+`grounding.py` (citations and the evidence behind them), `events.py` (the stream's shapes), `telemetry.py` (the answer log,
+token accounting) and `providers.py` (which client). A call returns a typed `ToolResult` (`tools.py`: status, content,
+error code, retryable); `Tool.run` is its text, which the MCP surfaces return. The chat loop refuses a tool that is not
+read-only (`tool_execution.permitted`).
+
+**Frontend modules split out of the large components:** `app/src/components/graph/` (WikiGraph's selectors, layout steps
+and hooks), `app/src/components/atlas/` (`atlasView.ts`, `atlasCursor.ts`, `atlasMorph.ts`, `AtlasLabels.tsx`, `hooks/`)
+and `app/src/hooks/chat/` (`sseTransport.ts`, `chatReducer.ts` with the stream's state machine, `types.ts`).
 
 **Feature notes:** the map filter panel, the atlas and glossary, the skill verbs, the retrieval eval
 gate and the code index (`src/librarian/tools/codemap/`, MCP `find_symbol`/`repo_map`) are described in the wiki page
@@ -34,7 +43,7 @@ commits). See `.claude/skills/README.md`.
   setting; `LIBRARIAN_ROOT` or a `pyproject.toml` above the package locates the repo), `log_config.py`,
   `cli.py`, `accounts/` (users, API keys; the API's `current_user` resolves them),
   `wiki/` (parser, health, telemetry, graph, rename, relinker, common), `retrieval/`
-  (index, ranking, search/read API, embeddings), `courses/` (catalog, curriculum, leitner, glossary) and `ingest/`
+  (index, search/read API, embeddings; ranking is `ranking.py` for the order of steps over `candidates.py`, `blend.py`, `section_signal.py` and `expansion.py`), `courses/` (catalog, curriculum, leitner, glossary) and `ingest/`
   (scrapers, ingest gate, manifest, raw lint).
 - Also inside the `librarian` package, in three layers (enforced by import-linter, `make lint-imports`):
   entry points `api/` (FastAPI, `librarian api`; routers in `api/routers/`, logic in the core) and `mcp/`

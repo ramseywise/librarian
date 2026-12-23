@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
 
@@ -40,6 +41,9 @@ STALE_CHECK_INTERVAL_S = 5.0
 CURRENT_CHECK_INTERVAL_S = 5.0
 
 State = Literal["ready", "building", "missing", "error"]
+# What `on_event` is told: a first build opened, a newer one swapped in, a build that could not
+# be opened, and a dev-mode build that failed.
+Event = Literal["loaded", "swapped", "load_failed", "build_failed"]
 
 
 class IndexNotReadyError(RuntimeError):
@@ -70,6 +74,16 @@ class IndexHandle:
         self._fp: int | None = None
         self._last_check = 0.0
         self._last_current_check = time.monotonic()
+        # The owning process counts lifecycle events here (the API: Prometheus counters).
+        self.on_event: Callable[[Event], None] | None = None
+
+    def _note(self, event: Event) -> None:
+        if self.on_event is None:
+            return
+        try:
+            self.on_event(event)
+        except Exception as exc:  # counting must never break a load
+            log.warning("index_event_hook_failed", error=str(exc))
 
     # -- state -------------------------------------------------------------------------
 
@@ -135,9 +149,12 @@ class IndexHandle:
             except Exception as exc:
                 self._error = str(exc)
                 log.error("index_load_failed", path=str(path), error=str(exc))
+                self._note("load_failed")
                 return False
+            first = self._con is None
             self._con, self._path, self._error = con, path, None
             log.info("index_loaded", build=path.stem)
+            self._note("loaded" if first else "swapped")
             return True
 
     def reload(self) -> dict[str, object]:
@@ -191,6 +208,7 @@ class IndexHandle:
             self.load()
         except Exception as exc:
             log.exception("index_build_failed", error=str(exc))
+            self._note("build_failed")
             if self._con is None:
                 self._error = f"build failed: {exc}"
         finally:

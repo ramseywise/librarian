@@ -10,7 +10,7 @@ import pytest
 
 from librarian.config import get_settings
 from librarian.ops import cli
-from librarian.ops.logs import prune_agent_log
+from librarian.ops.logs import prune_agent_log, prune_retrieval_log
 
 NOW = datetime(2026, 11, 17, 12, 0, tzinfo=UTC)
 
@@ -115,3 +115,89 @@ def test_the_api_task_prunes_the_redirected_logs_dir_then_sleeps(
     with pytest.raises(asyncio.CancelledError):
         asyncio.run(api_main.prune_agent_log_daily())
     assert path.read_text() == ""
+
+
+# ── the retrieval log (every search query; strangers' on a hosted /mcp) ───────────────────────
+
+
+def test_the_retrieval_prune_covers_the_live_file_and_the_rotated_one(tmp_path: Path) -> None:
+    live = tmp_path / "retrieval.jsonl"
+    rotated = tmp_path / "retrieval.jsonl.1"
+    live.write_text(_line(40) + _line(2))
+    rotated.write_text(_line(300) + _line(100) + _line(20))
+    agent = _log(tmp_path, _line(500))
+    res = prune_retrieval_log(tmp_path, 30, now=NOW)
+    assert (res.removed, res.kept, res.skipped) == (3, 2, False)
+    assert live.read_text() == _line(2) and rotated.read_text() == _line(20)
+    assert agent.read_text() == _line(500)  # the agent log has its own window
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_the_retrieval_prune_is_off_by_default_and_honours_dry_run(tmp_path: Path) -> None:
+    live = tmp_path / "retrieval.jsonl"
+    live.write_text(_line(400) + "not json\n")
+    assert get_settings().retrieval_log_retention_days == 0
+    assert prune_retrieval_log(tmp_path, 0, now=NOW).removed == 0
+    res = prune_retrieval_log(tmp_path, 30, now=NOW, dry_run=True)
+    assert (res.removed, res.unreadable) == (1, 1)
+    assert live.read_text() == _line(400) + "not json\n"
+    assert prune_retrieval_log(tmp_path / "absent", 30, now=NOW).removed == 0
+
+
+def test_a_held_retrieval_lock_skips_the_run(tmp_path: Path) -> None:
+    import fcntl
+
+    live = tmp_path / "retrieval.jsonl"
+    live.write_text(_line(400))
+    with (tmp_path / ".retrieval.jsonl.prune.lock").open("a") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        res = prune_retrieval_log(tmp_path, 30, now=NOW)
+    assert res.skipped and live.read_text() == _line(400)
+
+
+def test_the_cli_prunes_the_retrieval_log_only_when_a_window_is_given(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("LIBRARIAN_LOGS_DIR", str(tmp_path))
+    monkeypatch.delenv("LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS", raising=False)
+    get_settings.cache_clear()
+    real = datetime.now(UTC)
+    live = tmp_path / "retrieval.jsonl"
+    live.write_text(
+        "".join(json.dumps({"ts": (real - timedelta(days=d)).isoformat()}) + "\n" for d in (60, 1))
+    )
+    assert cli.main(["prune-logs"]) == 0
+    assert "retrieval-log" not in capsys.readouterr().out
+    assert len(live.read_text().splitlines()) == 2
+    assert cli.main(["prune-logs", "--retrieval-days", "30"]) == 0
+    assert "removed 1 retrieval-log lines" in capsys.readouterr().out
+    assert len(live.read_text().splitlines()) == 1
+    from librarian.config import known_env_names
+
+    assert "LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS" in known_env_names()
+    get_settings.cache_clear()
+
+
+def test_the_api_task_prunes_the_retrieval_log_when_its_window_is_set(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import asyncio
+
+    from librarian.api import main as api_main
+    from librarian.retrieval import corpus
+
+    real = datetime.now(UTC)
+    live = tmp_path / "retrieval.jsonl"
+    live.write_text(json.dumps({"ts": (real - timedelta(days=400)).isoformat()}) + "\n")
+    monkeypatch.setattr(corpus, "LOGS_DIR", tmp_path)
+    monkeypatch.setenv("LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS", "30")
+    get_settings.cache_clear()
+
+    async def stop(_s: float) -> None:
+        raise asyncio.CancelledError
+
+    monkeypatch.setattr(api_main.asyncio, "sleep", stop)
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(api_main.prune_agent_log_daily())
+    assert live.read_text() == ""
+    get_settings.cache_clear()

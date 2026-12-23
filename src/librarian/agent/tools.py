@@ -26,7 +26,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
@@ -46,9 +46,45 @@ MCP: Final = "mcp"
 MAX_BRIEFING_CHARS = 40_000
 
 
-# Start of the text `Tool.run` returns for arguments that fail validation; the chat loop keys
-# its `is_error` tool_result on it.
+# Start of the text a call returns for arguments that fail validation. It is wording only: code
+# reads `ToolResult.error_code`, never this prefix.
 INVALID_ARGS_PREFIX = "Invalid arguments"
+
+# Why a call did not produce a result. `ToolResult.error_code` is one of these or "".
+INVALID_ARGUMENTS: Final = "invalid_arguments"
+UNKNOWN_TOOL: Final = "unknown_tool"
+NOT_PERMITTED: Final = "not_permitted"
+TOOL_FAILED: Final = "tool_failed"
+
+
+@dataclass(frozen=True)
+class ToolResult:
+    """What one tool call produced. `content` is the text the caller is shown either way; on an
+    error `error_code` says which kind, and `retryable` whether the same call could succeed
+    with different arguments or on a second attempt."""
+
+    status: Literal["ok", "error"]
+    content: str
+    error_code: str = ""
+    retryable: bool = False
+    # The call ran and there was nothing to show: a page that does not exist, an ambiguous id.
+    # Not an error (the model is told in `content` and carries on), but not evidence either.
+    miss: bool = False
+    # For read_page: the id of the page the name resolved to, which is what a citation must
+    # name. The model may have typed a title, a path or a slug that only matched loosely.
+    ref: str = ""
+
+    @property
+    def is_error(self) -> bool:
+        return self.status == "error"
+
+    @classmethod
+    def ok(cls, content: str, *, miss: bool = False, ref: str = "") -> ToolResult:
+        return cls("ok", content, miss=miss, ref=ref)
+
+    @classmethod
+    def error(cls, code: str, content: str, *, retryable: bool = False) -> ToolResult:
+        return cls("error", content, code, retryable)
 
 
 @dataclass(frozen=True)
@@ -69,7 +105,8 @@ class Tool:
     name: str
     description: str
     params: type[BaseModel]
-    fn: Callable[[Any, ToolContext], str]
+    # Text, or a `ToolResult` when the implementation has more to say than text (a miss).
+    fn: Callable[[Any, ToolContext], str | ToolResult]
     surfaces: frozenset[str]
     read_only: bool = True
     # In `librarian mcp` remote mode a tool is answered by the deployed API (`/api/tools`). The
@@ -91,14 +128,36 @@ class Tool:
             "input_schema": self.input_schema,
         }
 
-    def run(self, args: Mapping[str, Any], ctx: ToolContext | None = None) -> str:
-        """Validate `args` and call the implementation; bad arguments come back as text."""
+    def call(self, args: Mapping[str, Any], ctx: ToolContext | None = None) -> ToolResult:
+        """Validate `args` and call the implementation. Bad arguments are an error result
+        naming the fields; an exception in the implementation is the caller's to handle."""
+        params = self._parse(args)
+        if isinstance(params, ToolResult):
+            return params
+        out = self.fn(params, ctx or ToolContext())
+        return out if isinstance(out, ToolResult) else ToolResult.ok(out)
+
+    def _parse(self, args: Mapping[str, Any]) -> BaseModel | ToolResult:
         try:
-            params = self.params.model_validate(dict(args))
+            return self.params.model_validate(dict(args))
         except ValidationError as exc:
             fields = ", ".join(str(e["loc"][0]) for e in exc.errors() if e["loc"])
-            return f"{INVALID_ARGS_PREFIX} for {self.name}: {fields}."
-        return self.fn(params, ctx or ToolContext())
+            return ToolResult.error(
+                INVALID_ARGUMENTS,
+                f"{INVALID_ARGS_PREFIX} for {self.name}: {fields}.",
+                retryable=True,
+            )
+
+    def refusal(self, args: Mapping[str, Any]) -> str | None:
+        """The bad-arguments text for `args`, or None when they are valid. For a caller that
+        forwards the call elsewhere (remote mode) and must refuse what a query string would
+        blur: a list where a string belongs arrives at the API as a plain string."""
+        parsed = self._parse(args)
+        return parsed.content if isinstance(parsed, ToolResult) else None
+
+    def run(self, args: Mapping[str, Any], ctx: ToolContext | None = None) -> str:
+        """`call`, as text only: what the MCP surfaces return, where bad arguments read as text."""
+        return self.call(args, ctx).content
 
 
 def _clean(schema: dict[str, Any]) -> dict[str, Any]:
@@ -179,10 +238,16 @@ def chat_search_lessons(query: str) -> str:
     return warning + "\n\n---\n\n".join(parts)
 
 
-def chat_read_page(page_id: str) -> str:
+def chat_read_result(page_id: str) -> ToolResult:
+    """The page, or a miss the grounding check will not count as a page read."""
     # Private pages are unreachable by ID and by title alike — the server core
     # applies the same predicate on every lookup path.
-    return retrieval.read_page(page_id)
+    page = retrieval.lookup_page(page_id)
+    return ToolResult.ok(page.text, miss=not page.found, ref=page.path.stem if page.path else "")
+
+
+def chat_read_page(page_id: str) -> str:
+    return chat_read_result(page_id).content
 
 
 def mcp_read_page(path_or_title: str) -> str:
@@ -441,7 +506,7 @@ TOOLS: Final[tuple[Tool, ...]] = (
             "Append `#<heading>` to read one section only."
         ),
         params=_ChatRead,
-        fn=lambda p, _ctx: chat_read_page(p.page_id),
+        fn=lambda p, _ctx: chat_read_result(p.page_id),
         surfaces=_ONLY_CHAT,
         log_arg="page_id",
     ),

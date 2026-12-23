@@ -25,6 +25,7 @@ import frontmatter
 from librarian.log_config import get_logger
 from librarian.wiki.common import TYPED_LINK_RE, fm
 from librarian.wiki.pages import Page, PageLinks, _link_index, _public_pages
+from librarian.wiki.schema import TYPE_TAGS
 
 log = get_logger(__name__)
 
@@ -72,7 +73,7 @@ _STOPWORDS = frozenset(
     ]
 )
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
-_TYPE_TAGS = ("project", "pattern", "decision", "concept", "comparison", "reference")
+_TYPE_TAGS = TYPE_TAGS
 
 
 def _tokens(text: str) -> frozenset[str]:

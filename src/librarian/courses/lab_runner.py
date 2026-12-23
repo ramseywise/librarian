@@ -15,8 +15,10 @@ folder, cloned (copy-on-write on APFS and reflink filesystems) from the course r
 The edits are written into the copy, never into either tree, and the copy is deleted afterwards.
 The command is an argv (no shell) with a cleaned environment, in its own process group so a
 timeout or a closed stream kills everything it started. It is no sandbox: the API only exposes it
-when `dev_run_labs` is on and public mode is off. A container backend implements the same
-interface.
+when `dev_run_labs` is on and public mode is off.
+
+`ContainerRunner` (`courses.lab_container`, chosen with LIBRARIAN_LAB_RUNNER=container) implements
+the same interface inside a disposable container with no network and none of this environment.
 """
 
 from __future__ import annotations
@@ -32,7 +34,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, Protocol
@@ -138,6 +140,100 @@ def validate(request: RunRequest) -> None:
         raise LabRunError(f"not files of this lab: {', '.join(sorted(stray))}")
 
 
+@dataclass(frozen=True)
+class Staged:
+    """One run's copy of a lab: `tree` mirrors the course layout, `cwd` is where the command runs."""
+
+    tree: Path
+    tmp: Path
+    practice: Path
+    cwd: Path
+
+
+def stage(
+    work: Path,
+    request: RunRequest,
+    cwd_rel: str,
+    sources_root: Path | None = None,
+    courses_dir: Path = COURSES_DIR,
+) -> Staged:
+    """Clone the lab's practice folder into `work` and write the editor's files over the copy."""
+    lab = request.lab
+    src = source_practice_dir(lab, sources_root) or courses_dir / lab.practice_dir
+    # The course and module folders are kept so a lab's `Path(__file__).parents[2] / ...`
+    # (the shared chart helper writes there) lands inside this run, not beside it.
+    tree, tmp = work / "tree", work / "tmp"
+    practice = tree / lab.practice_dir
+    practice.parent.mkdir(parents=True)
+    tmp.mkdir()
+    _clone(src, practice)
+    for rel, text in request.files.items():
+        (practice / rel).parent.mkdir(parents=True, exist_ok=True)
+        (practice / rel).write_text(text)
+    cwd = (practice / cwd_rel).resolve()
+    if not cwd.is_relative_to(practice.resolve()) or not cwd.is_dir():
+        raise LabRunError(f"no folder {cwd_rel} in this lab")
+    return Staged(tree, tmp, practice, cwd)
+
+
+@dataclass
+class Outcome:
+    """What `stream_output` found out besides the text: set by the time it is exhausted."""
+
+    timed_out: bool = False
+    truncated: bool = False
+
+
+async def stream_output(
+    proc: asyncio.subprocess.Process,
+    deadline: float,
+    outcome: Outcome,
+    kill: Callable[[], object],
+) -> AsyncIterator[Event]:
+    """Yield the process's stdout and stderr as output events until both close or `deadline`
+    (a `time.monotonic()` value) passes, when `kill` is called. Stops sending at
+    MAX_OUTPUT_BYTES but keeps draining. Waits up to 5 s for the exit code afterwards."""
+    queue: asyncio.Queue[tuple[str, str] | None] = asyncio.Queue()
+
+    async def pump(stream: asyncio.StreamReader, name: str) -> None:
+        decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        while chunk := await stream.read(4096):
+            await queue.put((name, decoder.decode(chunk)))
+        if tail := decoder.decode(b"", final=True):
+            await queue.put((name, tail))
+        await queue.put(None)
+
+    assert proc.stdout is not None and proc.stderr is not None
+    pumps = [
+        asyncio.create_task(pump(proc.stdout, "stdout")),
+        asyncio.create_task(pump(proc.stderr, "stderr")),
+    ]
+    sent, open_streams = 0, 2
+    try:
+        while open_streams:
+            try:
+                item = await asyncio.wait_for(queue.get(), max(0.0, deadline - time.monotonic()))
+            except TimeoutError:
+                outcome.timed_out = True
+                kill()
+                break
+            if item is None:
+                open_streams -= 1
+                continue
+            stream, text = item
+            if sent >= MAX_OUTPUT_BYTES:
+                outcome.truncated = True
+                continue
+            text = text[: MAX_OUTPUT_BYTES - sent]
+            sent += len(text)
+            yield {"type": "output", "stream": stream, "text": text}
+        with contextlib.suppress(TimeoutError):
+            await asyncio.wait_for(proc.wait(), 5)
+    finally:
+        for task in pumps:
+            task.cancel()
+
+
 @dataclass
 class LocalRunner:
     """Runs labs on this machine; see the module docstring for what that does and does not keep out."""
@@ -170,21 +266,14 @@ class LocalRunner:
         self, work: Path, request: RunRequest, argv: tuple[str, ...], cwd_rel: str
     ) -> AsyncIterator[Event]:
         lab = request.lab
-        src = source_practice_dir(lab, self.sources_root) or self.courses_dir / lab.practice_dir
-        # The course and module folders are kept so a lab's `Path(__file__).parents[2] / ...`
-        # (the shared chart helper writes there) lands inside this run, not beside it.
-        tree, tmp = work / "tree", work / "tmp"
-        practice = tree / lab.practice_dir
-        practice.parent.mkdir(parents=True)
-        tmp.mkdir()
-        await asyncio.to_thread(_clone, src, practice)
-        for rel, text in request.files.items():
-            (practice / rel).parent.mkdir(parents=True, exist_ok=True)
-            (practice / rel).write_text(text)
-        cwd = (practice / cwd_rel).resolve()
-        if not cwd.is_relative_to(practice.resolve()) or not cwd.is_dir():
-            yield {"type": "error", "message": f"no folder {cwd_rel} in this lab"}
+        try:
+            staged = await asyncio.to_thread(
+                stage, work, request, cwd_rel, self.sources_root, self.courses_dir
+            )
+        except LabRunError as e:
+            yield {"type": "error", "message": str(e)}
             return
+        tree, tmp, cwd = staged.tree, staged.tmp, staged.cwd
         before = await asyncio.to_thread(_images, tree)
 
         display = " ".join(("uv", *argv[1:]))
@@ -203,49 +292,14 @@ class LocalRunner:
             stderr=asyncio.subprocess.PIPE,
             start_new_session=True,
         )
-        queue: asyncio.Queue[tuple[str, str] | None] = asyncio.Queue()
-
-        async def pump(stream: asyncio.StreamReader, name: str) -> None:
-            decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
-            while chunk := await stream.read(4096):
-                await queue.put((name, decoder.decode(chunk)))
-            if tail := decoder.decode(b"", final=True):
-                await queue.put((name, tail))
-            await queue.put(None)
-
-        assert proc.stdout is not None and proc.stderr is not None
-        pumps = [
-            asyncio.create_task(pump(proc.stdout, "stdout")),
-            asyncio.create_task(pump(proc.stderr, "stderr")),
-        ]
-        sent, truncated, timed_out, open_streams = 0, False, False, 2
-        deadline = started + self.timeout_s
+        outcome = Outcome()
         try:
-            while open_streams:
-                try:
-                    item = await asyncio.wait_for(
-                        queue.get(), max(0.0, deadline - time.monotonic())
-                    )
-                except TimeoutError:
-                    timed_out = True
-                    _kill(proc)
-                    break
-                if item is None:
-                    open_streams -= 1
-                    continue
-                stream, text = item
-                if sent >= MAX_OUTPUT_BYTES:
-                    truncated = True
-                    continue
-                text = text[: MAX_OUTPUT_BYTES - sent]
-                sent += len(text)
-                yield {"type": "output", "stream": stream, "text": text}
-            with contextlib.suppress(TimeoutError):
-                await asyncio.wait_for(proc.wait(), 5)
+            deadline = started + self.timeout_s
+            async for event in stream_output(proc, deadline, outcome, lambda: _kill(proc)):
+                yield event
         finally:
             _kill(proc)  # a closed stream or a timeout: the whole process group goes
-            for task in pumps:
-                task.cancel()
+        timed_out, truncated = outcome.timed_out, outcome.truncated
         seconds = round(time.monotonic() - started, 2)
 
         after = await asyncio.to_thread(_images, tree)
@@ -291,8 +345,14 @@ _runner: LabRunner | None = None
 
 
 def get_runner() -> LabRunner:
-    """The process's runner: local today, the place a container backend is chosen later."""
+    """The process's runner: local unless LIBRARIAN_LAB_RUNNER=container."""
     global _runner
     if _runner is None:
-        _runner = LocalRunner(timeout_s=get_settings().lab_run_timeout_s)
+        settings = get_settings()
+        if settings.lab_runner == "container":
+            from librarian.courses.lab_container import ContainerRunner
+
+            _runner = ContainerRunner.from_settings(settings)
+        else:
+            _runner = LocalRunner(timeout_s=settings.lab_run_timeout_s)
     return _runner

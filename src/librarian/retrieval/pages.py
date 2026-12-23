@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import glob
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 from librarian.retrieval import corpus, index, sections
 from librarian.wiki.common import parse_frontmatter, slugify, text_aliases
@@ -39,7 +41,23 @@ def _pages_formerly_named(slug: str) -> list[Path]:
     ]
 
 
-def _read_lesson(ref: str, not_found: str) -> str:
+@dataclass(frozen=True)
+class PageRead:
+    """What a page lookup produced. `text` is what the caller is shown either way: the page (or
+    one section of it), or the sentence saying why there is none. Code reads `status`, never the
+    wording. A private page is `not_found`, the same as one that does not exist."""
+
+    status: Literal["found", "not_found", "ambiguous", "no_section"]
+    text: str
+    # The wiki page the name resolved to. None for a miss and for a lesson.
+    path: Path | None = None
+
+    @property
+    def found(self) -> bool:
+        return self.status == "found"
+
+
+def _read_lesson(ref: str, not_found: PageRead) -> PageRead:
     """Serve a `course/<relative path>` ref (`.md` optional) from inside the course root only.
 
     Only COURSES_DIR counts here, so `course/../wiki/...` fails even for a public wiki page.
@@ -57,10 +75,15 @@ def _read_lesson(ref: str, not_found: str) -> str:
         corpus.log_retrieval("read_page", path=ref, found=False, course=True)
         return not_found
     corpus.log_retrieval("read_page", path=str(target), found=True, course=True)
-    return target.read_text(encoding="utf-8", errors="replace")
+    return PageRead("found", target.read_text(encoding="utf-8", errors="replace"))
 
 
 def read_page(path_or_title: str) -> str:
+    """`lookup_page`, as text only: what the MCP tool returns, where a miss reads as a sentence."""
+    return lookup_page(path_or_title).text
+
+
+def lookup_page(path_or_title: str) -> PageRead:
     """Resolve a page by path, wiki-relative path, slug, or title and return its text.
 
     `<page>#<heading>` returns only the section holding that heading (a heading's text or a
@@ -69,23 +92,22 @@ def read_page(path_or_title: str) -> str:
     base, sep, heading = path_or_title.partition("#")
     if not sep or not base.strip() or not heading.strip():
         return _read_whole(path_or_title)
-    text = _read_whole(base.strip())
-    if text.startswith(_READ_ERRORS):
-        return text
+    whole = _read_whole(base.strip())
+    if not whole.found:
+        return whole
+    text = whole.text
     section = sections.find_section(text, heading)
     title = parse_frontmatter(text).get("title", base.strip())
     if section is None:
         names = [s.heading_path for s in sections.split_sections(text) if s.heading_path]
         listing = "\n".join(f"  - {n}" for n in names) or "  (the page has no headed sections)"
-        return f"No section {heading.strip()!r} in {title!r}. Its sections:\n{listing}"
-    return f"# {title}\n\n{section.text}"
+        return PageRead(
+            "no_section", f"No section {heading.strip()!r} in {title!r}. Its sections:\n{listing}"
+        )
+    return PageRead("found", f"# {title}\n\n{section.text}", whole.path)
 
 
-# What `_read_whole` returns instead of a page; a `#heading` read passes these through.
-_READ_ERRORS = ("Page not found: ", "Multiple pages match ")
-
-
-def _read_whole(path_or_title: str) -> str:
+def _read_whole(path_or_title: str) -> PageRead:
     """Resolve a page by path, wiki-relative path, slug, or title and return its text.
 
     The single page-read core — the read_page MCP tool and the chat agent both
@@ -96,7 +118,9 @@ def _read_whole(path_or_title: str) -> str:
     """
     # Private pages are indistinguishable from missing ones — a distinct "denied"
     # message would itself confirm the page exists.
-    not_found = f"Page not found: {path_or_title!r}. Run search_wiki to find the right path."
+    not_found = PageRead(
+        "not_found", f"Page not found: {path_or_title!r}. Run search_wiki to find the right path."
+    )
 
     if corpus.is_course_domain(path_or_title):
         return _read_lesson(path_or_title, not_found)
@@ -118,7 +142,7 @@ def _read_whole(path_or_title: str) -> str:
             corpus.log_retrieval("read_page", path=str(candidate), found=False, private=True)
             return not_found
         corpus.log_retrieval("read_page", path=str(candidate), found=True)
-        return candidate.read_text(encoding="utf-8")
+        return PageRead("found", candidate.read_text(encoding="utf-8"), candidate)
 
     wiki_candidate = wiki_dir / path_or_title
     if wiki_candidate.is_file():
@@ -131,7 +155,7 @@ def _read_whole(path_or_title: str) -> str:
             corpus.log_retrieval("read_page", path=str(wiki_candidate), found=False, private=True)
             return not_found
         corpus.log_retrieval("read_page", path=str(wiki_candidate), found=True)
-        return wiki_candidate.read_text(encoding="utf-8")
+        return PageRead("found", wiki_candidate.read_text(encoding="utf-8"), wiki_candidate)
 
     slug = slugify(path_or_title)
     # An empty slug (a title of only punctuation) would make the pattern `**.md`, which rglob rejects.
@@ -148,7 +172,7 @@ def _read_whole(path_or_title: str) -> str:
 
     if len(matches) == 1:
         corpus.log_retrieval("read_page", path=str(matches[0]), found=True)
-        return matches[0].read_text(encoding="utf-8")
+        return PageRead("found", matches[0].read_text(encoding="utf-8"), matches[0])
 
     corpus.log_retrieval(
         "read_page", path=path_or_title, found=False, ambiguous=True, n_matches=len(matches)
@@ -156,7 +180,9 @@ def _read_whole(path_or_title: str) -> str:
     # Relative to the wiki: read_page accepts that form, and a remote caller has no use for (and no
     # business seeing) where the files sit on the server.
     paths = "\n".join(f"  - {m.relative_to(wiki_dir)}" for m in matches[:10])
-    return f"Multiple pages match {path_or_title!r}. Be more specific:\n{paths}"
+    return PageRead(
+        "ambiguous", f"Multiple pages match {path_or_title!r}. Be more specific:\n{paths}"
+    )
 
 
 def _unknown_domain(domain: str) -> str:

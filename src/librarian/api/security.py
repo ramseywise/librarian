@@ -29,6 +29,7 @@ from fastapi import Depends, HTTPException, WebSocketException
 from sqlalchemy import Engine, Select, func, select
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.requests import HTTPConnection, Request
+from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from librarian import accounts
@@ -531,6 +532,65 @@ class SecurityHeadersMiddleware:
             await send(message)
 
         await self.app(scope, receive, send_wrapper)
+
+
+MAX_REQUEST_BYTES = 16 * 1024 * 1024
+"""Ceiling on any one request body (`BodyLimitMiddleware`). The largest legitimate body is a chat
+turn or a lab run (about 1 MB); `/mcp` keeps its own 64 KiB cap."""
+
+
+class _BodyTooLargeError(Exception):
+    """Raised inside the receive wrapper once the body passes the ceiling."""
+
+
+class BodyLimitMiddleware:
+    """413 for a request body over `MAX_REQUEST_BYTES`, before any route reads it.
+
+    Checks `Content-Length` up front, and counts the bytes of a chunked body as they arrive, so a
+    caller cannot hold the worker's memory by omitting the header.
+    """
+
+    def __init__(self, app: ASGIApp, max_bytes: int = MAX_REQUEST_BYTES) -> None:
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        declared = next((v for k, v in scope["headers"] if k == b"content-length"), None)
+        if declared is not None and declared.isdigit() and int(declared) > self.max_bytes:
+            await self._reject(scope, receive, send)
+            return
+        seen = 0
+        started = False
+
+        async def counting_receive() -> Message:
+            nonlocal seen
+            message = await receive()
+            if message["type"] == "http.request":
+                seen += len(message.get("body", b""))
+                if seen > self.max_bytes:
+                    raise _BodyTooLargeError
+            return message
+
+        async def tracking_send(message: Message) -> None:
+            nonlocal started
+            if message["type"] == "http.response.start":
+                started = True
+            await send(message)
+
+        try:
+            await self.app(scope, counting_receive, tracking_send)
+        except _BodyTooLargeError:
+            if started:
+                raise
+            await self._reject(scope, receive, send)
+
+    async def _reject(self, scope: Scope, receive: Receive, send: Send) -> None:
+        log.warning("http.body_too_large", method=scope["method"], path=scope["path"])
+        response = JSONResponse({"detail": "request body too large"}, status_code=413)
+        await response(scope, receive, send)
 
 
 class RequestLogMiddleware:

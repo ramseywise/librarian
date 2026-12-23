@@ -57,7 +57,7 @@ def _register(tool: Tool) -> None:
     def run(args: Mapping[str, Any]) -> str:
         settings = get_settings()
         if settings.remote_api_key and tool.remote_proxy:
-            return remote.call(settings, tool.name, args)
+            return tool.refusal(args) or remote.call(settings, tool.name, args)
         try:
             return tool.run(args, ToolContext(surface=MCP))
         except retrieval.IndexNotReadyError as exc:

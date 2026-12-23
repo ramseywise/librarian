@@ -8,10 +8,13 @@ dependencies are installed and no network is touched.
 
 from __future__ import annotations
 
+import io
 import json
 import sys
+import tarfile
 from collections.abc import Iterator
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi import FastAPI
@@ -19,9 +22,11 @@ from fastapi.testclient import TestClient
 
 from librarian.api.routers import courses as courses_routes
 from librarian.api.security import require_user
+from librarian.config import get_settings
 from librarian.courses import catalog as courses
 from librarian.courses import importer as ic
-from librarian.courses import lab_runner, labs
+from librarian.courses import lab_container, lab_runner, labs
+from librarian.courses.lab_container import ContainerRunner, read_images
 from librarian.courses.lab_runner import LabRunError, LocalRunner, RunRequest
 
 MOD = "data-science/01-classical-ml"
@@ -325,7 +330,7 @@ def _runner(tree: Path, tmp_path: Path, timeout_s: float = 30) -> LocalRunner:
     return LocalRunner(timeout_s=timeout_s, sources_root=tmp_path / "no-sources", courses_dir=tree)
 
 
-async def _events(runner: LocalRunner, request: RunRequest) -> list[dict]:
+async def _events(runner: lab_runner.LabRunner, request: RunRequest) -> list[dict]:
     return [e async for e in runner.run(request)]
 
 
@@ -411,10 +416,13 @@ def test_validate_refuses_missing_commands_and_stray_files(tree: Path) -> None:
 
 
 @pytest.fixture()
-def client(tree: Path) -> Iterator[TestClient]:
+def client(tree: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     app = FastAPI()
     app.include_router(courses_routes.router)
-    app.dependency_overrides[require_user] = lambda: object()
+    app.dependency_overrides[require_user] = lambda: SimpleNamespace(id="lab-user")
+    # These tests are about the runner, not the per-user limit (tests/api/test_route_limits.py).
+    monkeypatch.setenv("LIBRARIAN_UMAP_RATE_LIMIT", "0")
+    get_settings.cache_clear()
     with TestClient(app) as c:
         yield c
 
@@ -489,3 +497,235 @@ def test_run_route_caps_file_count_and_total_request_size(
     finally:
         monkeypatch.undo()
         get_settings.cache_clear()
+
+
+# ---- the container runner ----
+#
+# Against a fake `docker` that records what it was asked to do. It never starts a container:
+# it logs each call's arguments, prints a line for the lab's command and hands back a tar of
+# figures. What a real container enforces (no network, a read-only filesystem, the limits) is
+# not tested here: `docs/status.md` records the hand run against real Docker.
+
+SHIM = """#!{python}
+import io, json, os, sys, tarfile, time
+args = sys.argv[1:]
+with open({log!r}, "a") as f:
+    f.write(json.dumps({{"args": args, "env": sorted(os.environ)}}) + "\\n")
+mode = open({mode!r}).read().strip() if os.path.exists({mode!r}) else ""
+if args[0] == "run":
+    if mode == "no-image":
+        sys.stderr.write("Unable to find image\\ndocker: no such image\\n")
+        sys.exit(125)
+    print("container-id")
+elif args[0] == "exec" and "uv" in args:
+    print("ran in", next(a for a in args if a.startswith("--workdir=")), flush=True)
+    sys.stderr.write("to stderr\\n")
+    if mode == "slow":
+        time.sleep(30)
+    sys.exit(3)
+elif args[0] == "exec" and "tar -cf" in args[-1]:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tar:
+        for name, size in (("./data-science/sources/images/fig.png", 3), ("./data-science/x.txt", 1)):
+            info = tarfile.TarInfo(name); info.size = size
+            tar.addfile(info, io.BytesIO(b"png"[:size]))
+    sys.stdout.buffer.write(buf.getvalue())
+"""
+
+
+@pytest.fixture()
+def docker_log(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    log, shim = tmp_path / "docker.log", tmp_path / "bin" / "docker"
+    shim.parent.mkdir(parents=True, exist_ok=True)
+    shim.write_text(SHIM.format(python=sys.executable, log=str(log), mode=str(tmp_path / "mode")))
+    shim.chmod(0o755)
+    monkeypatch.setattr(
+        lab_container.shutil, "which", lambda name: str(shim) if name == "docker" else None
+    )
+    return log
+
+
+def _calls(log: Path) -> list[list[str]]:
+    return [json.loads(line)["args"] for line in log.read_text().splitlines()]
+
+
+def _container(tree: Path, tmp_path: Path, **kwargs: object) -> ContainerRunner:
+    return ContainerRunner(
+        image="lab:test", sources_root=tmp_path / "no-sources", courses_dir=tree, **kwargs
+    )
+
+
+@pytest.mark.unit
+def test_the_container_is_created_with_every_restriction(tmp_path: Path) -> None:
+    args = ContainerRunner(image="lab:test", timeout_s=30, memory_mb=512, pids=64).create_args(
+        "lab-1", tmp_path
+    )
+    for flag in (
+        "--rm",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--pull=never",
+        "--user=10001:10001",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--pids-limit=64",
+        "--cpus=1.0",
+        f"--volume={tmp_path}:/src:ro",
+    ):
+        assert flag in args
+    # The only mounts: the read-only source and two sized, memory-backed scratch directories.
+    mounts = [a for a in args if a.startswith(("--volume", "--tmpfs", "--mount", "-v"))]
+    assert len(mounts) == 3 and sum("size=" in m for m in mounts) == 2
+    assert not any(a.startswith(("--env", "-e", "--privileged")) for a in args)
+    assert args[-3:] == ["lab:test", "sleep", "150"]  # outlives the run, not the afternoon
+
+
+@pytest.mark.unit
+async def test_a_run_streams_output_figures_and_exit_then_removes_the_container(
+    tree: Path,
+    tmp_path: Path,
+    docker_log: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-never-forwarded")
+    lab = _lab(f"{MOD}/practice/importance_noise.py")
+    events = await _events(
+        _container(tree, tmp_path), RunRequest(lab, files={"importance_noise.py": "print(1)\n"})
+    )
+    assert events[0] == {"type": "start", "command": "uv run importance_noise.py"}
+    out = "".join(str(e["text"]) for e in events if e.get("stream") == "stdout")
+    assert f"--workdir=/work/{MOD}/practice" in out
+    assert any(e.get("stream") == "stderr" for e in events)
+    images = [e for e in events if e["type"] == "image"]
+    assert [(i["path"], i["mime"], i["data"]) for i in images] == [
+        ("sources/images/fig.png", "image/png", "cG5n")
+    ]
+    assert events[-1]["type"] == "done" and events[-1]["exit"] == 3
+
+    calls = _calls(docker_log)
+    assert [c[0] for c in calls] == ["run", "exec", "exec", "exec", "rm"]
+    name = next(a for a in calls[0] if a.startswith("--name=")).removeprefix("--name=")
+    assert calls[-1] == ["rm", "--force", name]
+    # No argument of any call carries a value from this environment, and the lab's command
+    # gets only the fixed variables.
+    assert "sk-never-forwarded" not in docker_log.read_text()
+    passed = {a.split("=")[1] for a in calls[2] if a.startswith("--env=")}
+    assert passed == set(lab_container.CONTAINER_ENV)
+    # The source tree on the host holds the edit and is gone afterwards; the lab is untouched.
+    staged = next(a for a in calls[0] if a.startswith("--volume=")).split(":")[0]
+    assert not Path(staged.removeprefix("--volume=")).exists()
+    assert (tree / MOD / "practice" / "importance_noise.py").read_text() != "print(1)\n"
+
+
+@pytest.mark.unit
+async def test_a_lab_that_calls_a_provider_is_refused_without_a_network(
+    tree: Path,
+    tmp_path: Path,
+    docker_log: Path,
+) -> None:
+    lab = _lab(f"{MOD}/practice/credit-default-lab")
+    assert lab.runs_offline is False
+    events = await _events(_container(tree, tmp_path), RunRequest(lab, "check"))
+    assert [e["type"] for e in events] == ["error"] and "network" in str(events[0]["message"])
+    assert not docker_log.exists()
+
+    await _events(_container(tree, tmp_path, network="egress-only"), RunRequest(lab, "check"))
+    assert "--network=egress-only" in _calls(docker_log)[0]
+
+
+@pytest.mark.unit
+async def test_a_container_that_does_not_start_is_an_error_and_is_still_removed(
+    tree: Path,
+    tmp_path: Path,
+    docker_log: Path,
+) -> None:
+    (tmp_path / "mode").write_text("no-image")
+    lab = _lab(f"{MOD}/practice/importance_noise.py")
+    events = await _events(_container(tree, tmp_path), RunRequest(lab))
+    assert [e["type"] for e in events] == ["error"]
+    assert "no such image" in str(events[0]["message"])
+    assert [c[0] for c in _calls(docker_log)] == ["run", "rm"]
+
+
+@pytest.mark.unit
+async def test_a_run_past_the_time_limit_is_stopped_and_removed(
+    tree: Path,
+    tmp_path: Path,
+    docker_log: Path,
+) -> None:
+    (tmp_path / "mode").write_text("slow")
+    lab = _lab(f"{MOD}/practice/importance_noise.py")
+    events = await _events(_container(tree, tmp_path, timeout_s=1), RunRequest(lab))
+    done = events[-1]
+    assert done["timedOut"] is True and done["exit"] != 0 and done["seconds"] < 10
+    assert not [e for e in events if e["type"] == "image"]
+    assert _calls(docker_log)[-1][0] == "rm"
+
+
+@pytest.mark.unit
+async def test_without_docker_nothing_runs(
+    tree: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(lab_container.shutil, "which", lambda name: None)
+    lab = _lab(f"{MOD}/practice/importance_noise.py")
+    events = await _events(_container(tree, tmp_path), RunRequest(lab))
+    assert [e["type"] for e in events] == ["error"] and "docker" in str(events[0]["message"])
+
+
+def _tar(members: list[tuple[str, bytes]]) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tar:
+        for name, data in members:
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+    return buf.getvalue()
+
+
+@pytest.mark.unit
+def test_read_images_takes_only_small_images_inside_the_tree(
+    tree: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    lab = _lab(f"{MOD}/practice/importance_noise.py")
+    monkeypatch.setattr(lab_container, "MAX_IMAGE_BYTES", 4)
+    monkeypatch.setattr(lab_container, "MAX_IMAGES", 2)
+    data = _tar(
+        [
+            ("./data-science/a.png", b"png"),
+            ("./data-science/big.png", b"too big"),
+            ("./data-science/notes.txt", b"x"),
+            ("./data-science/.venv/lib/logo.png", b"png"),
+            ("../../etc/escape.png", b"png"),
+            ("./other/b.SVG", b"svg"),
+            ("./other/c.png", b"png"),
+        ]
+    )
+    assert [(e["path"], e["mime"]) for e in read_images(data, lab)] == [
+        ("a.png", "image/png"),
+        ("other/b.SVG", "image/svg+xml"),
+    ]
+    assert read_images(b"not a tar", lab) == []
+    assert read_images(data[:700], lab) == [] or len(read_images(data[:700], lab)) <= 2
+
+
+@pytest.mark.unit
+def test_the_setting_chooses_the_runner(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(lab_runner, "_runner", None)
+    assert isinstance(lab_runner.get_runner(), lab_runner.LocalRunner)
+
+    monkeypatch.setattr(lab_runner, "_runner", None)
+    monkeypatch.setenv("LIBRARIAN_LAB_RUNNER", "container")
+    monkeypatch.setenv("LIBRARIAN_LAB_IMAGE", "lab:mine")
+    get_settings.cache_clear()
+    try:
+        runner = lab_runner.get_runner()
+        assert isinstance(runner, ContainerRunner) and runner.image == "lab:mine"
+        assert runner.network == "none"
+    finally:
+        get_settings.cache_clear()
+        monkeypatch.setattr(lab_runner, "_runner", None)

@@ -6,11 +6,13 @@ arguments to that module's `main(argv)`, so `librarian wiki stats` and
 torch, fastapi) load only for the verbs that need them.
 
     librarian wiki stats|snapshot|check|gaps|log|ask   wiki health telemetry
-    librarian wiki graph|rename|relink                 link graph, safe rename, link suggestions
+    librarian wiki graph|rename|relink|relink-eval       link graph, safe rename, link suggestions
     librarian wiki lint|verify|index-add|see-also      lint findings, orphan/index check, index insert,
                                                        append backlinks for new pages
     librarian wiki sync-check|compact-signals|week     taxonomy drift, compaction evidence, weekly trend
-    librarian ingest mark|status|pending                manifest: record compiled files, show pending
+    librarian ingest mark|status|pending|fields|provenance
+                                                       manifest: record compiled files, show pending,
+                                                       field coverage, raw files and runs behind a page
     librarian jobs run <name>|list                     unattended jobs through the Agent SDK
     librarian ingest triage|lint-raw|overlap|precheck|closeout
                                                        gate a raw source, validate raw filenames,
@@ -76,6 +78,9 @@ GROUPS: dict[str, dict[str, Verb]] = {
         "graph": Verb("librarian.wiki.graph:main", help="hubs, bridges and clusters"),
         "rename": Verb("librarian.wiki.rename:main", help="rename a page and rewrite links"),
         "relink": Verb("librarian.wiki.relinker:main", help="suggest semantic links"),
+        "relink-eval": Verb(
+            "librarian.wiki.relink_eval:main", help="recall of held-out typed links (offline)"
+        ),
         "lint": Verb(
             "librarian.wiki.lint:main", help="dead links, frontmatter, orphans, stale (ranked)"
         ),
@@ -106,6 +111,12 @@ GROUPS: dict[str, dict[str, Verb]] = {
         ),
         "pending": Verb(
             "librarian.ingest.manifest:main", ("pending",), "new or changed files among paths/globs"
+        ),
+        "fields": Verb(
+            "librarian.ingest.manifest:main", ("fields",), "manifest entries by provenance field"
+        ),
+        "provenance": Verb(
+            "librarian.ingest.manifest:main", ("provenance",), "raw files and runs behind a page"
         ),
         "lint-raw": Verb("librarian.ingest.lint_raw:main", help="validate data/raw/ filenames"),
         "overlap": Verb(
@@ -138,6 +149,10 @@ GROUPS: dict[str, dict[str, Verb]] = {
     },
     "index": {
         "build": Verb("librarian.retrieval.artifact:main", help="build a search index artifact"),
+        "info": Verb(
+            "librarian.retrieval.artifact:info_main",
+            help="what a build is: id, schema, embedding model, builder release, row counts",
+        ),
     },
     "release": {
         v: Verb("librarian.release.cli:main", (v,), h)
