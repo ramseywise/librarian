@@ -54,6 +54,10 @@ of 5 MB). Set the variable to also drop lines by age: the same daily task prunes
 `librarian ops prune-logs [--retrieval-days N]` does it on demand. The default keeps everything because `/compact-wiki`, the
 gap list and the weekly signals read this history as evidence; set a window before serving `/mcp` to strangers.
 
+Provider keys and labs: the local runner passes no provider key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`,
+`GEMINI_API_KEY`) to a lab unless `LIBRARIAN_LAB_FORWARD_KEYS=1`, and then only to labs marked `runs_offline: false`. With it
+off, an online lab still runs and its output starts with a note naming the keys withheld. The container runner never passes one.
+
 Lab runner (`LIBRARIAN_LAB_RUNNER`, default `local`): `container` runs each lab in a throwaway Docker container built by
 `make lab-image`. Its limits are `LIBRARIAN_LAB_IMAGE`, `LIBRARIAN_LAB_NETWORK` (default `none`), `LIBRARIAN_LAB_MEMORY_MB`
 (2048), `LIBRARIAN_LAB_CPUS` (1.0), `LIBRARIAN_LAB_PIDS` (256), `LIBRARIAN_LAB_WORKSPACE_MB` (256) and `LIBRARIAN_LAB_TMP_MB`
@@ -90,7 +94,9 @@ kept without an age limit unless `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` is set
 
 Every other API route has a ceiling of 16 MiB on its request body (413 above it). The compute routes, course search,
 lab runs, slide builds, citation checks and voice sessions are limited per user (`LIBRARIAN_COMPUTE_RATE_LIMIT`; lab runs,
-slide builds and voice sessions take the lower `LIBRARIAN_UMAP_RATE_LIMIT`).
+slide builds and voice sessions take the lower `LIBRARIAN_UMAP_RATE_LIMIT`). Study writes (flashcard, quiz and drill
+results, progress, learning events, intake answers, placement) and voice signalling take `LIBRARIAN_WRITE_RATE_LIMIT`
+(default 300 per user per window, counted per group of routes; 0 turns it off).
 
 The code-map query API (`make codemap-api`) serves loopback callers with no setup. For any other bind address set
 `CODEMAP_API_TOKEN` (clients send it as a bearer token); without one the process refuses to start. `codemap` skips a repo

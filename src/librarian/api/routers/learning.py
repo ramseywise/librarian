@@ -13,9 +13,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 
-from librarian.api.security import SignedIn
+from librarian.api.security import SignedIn, write_rate_limit
 from librarian.courses import catalog as courses
 from librarian.courses import learning
 
@@ -23,7 +23,7 @@ router = APIRouter(prefix="/api/learning")
 
 
 # Sync routes (threadpool): the first call builds the catalog.
-@router.post("/events")
+@router.post("/events", dependencies=[Depends(write_rate_limit("learning"))])
 def post_event(user: SignedIn, body: learning.EventIn) -> dict[str, Any]:
     try:
         return learning.record_event(user.id, body)
@@ -31,7 +31,7 @@ def post_event(user: SignedIn, body: learning.EventIn) -> dict[str, Any]:
         raise HTTPException(status_code=503, detail=str(e)) from e
 
 
-@router.post("/reconcile")
+@router.post("/reconcile", dependencies=[Depends(write_rate_limit("learning"))])
 def post_reconcile(user: SignedIn, body: learning.ReconcileIn) -> dict[str, list[str]]:
     try:
         return learning.reconcile(user.id, body)

@@ -13,7 +13,8 @@ editor changed. The runner yields events as plain dicts, which the API streams a
 folder, cloned (copy-on-write on APFS and reflink filesystems) from the course repo next to this one
 (`settings.course_sources_dir`, where the datasets live) or from the mirror when that is missing.
 The edits are written into the copy, never into either tree, and the copy is deleted afterwards.
-The command is an argv (no shell) with a cleaned environment, in its own process group so a
+The command is an argv (no shell) with a cleaned environment (no provider key unless
+LIBRARIAN_LAB_FORWARD_KEYS is on, and then only for an online lab), in its own process group so a
 timeout or a closed stream kills everything it started. It is no sandbox: the API only exposes it
 when `dev_run_labs` is on and public mode is off.
 
@@ -58,7 +59,8 @@ IMAGE_MIME = {
     ".jpeg": "image/jpeg",
 }
 CONCURRENT_RUNS = 2
-# What a lab's process sees of this environment; provider keys only for labs that call one.
+# What a lab's process sees of this environment. Provider keys are never among it unless
+# LIBRARIAN_LAB_FORWARD_KEYS is on, and then only for labs that call a provider.
 ENV_KEEP = ("PATH", "HOME", "LANG", "LC_ALL", "LC_CTYPE", "USER", "LOGNAME", "SHELL")
 ENV_KEEP_PREFIXES = ("UV_",)
 PROVIDER_KEYS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY")
@@ -117,9 +119,16 @@ def _images(root: Path) -> dict[Path, int]:
     return out
 
 
+def _withheld_keys(lab: Lab) -> list[str]:
+    """Provider keys this process holds that an online lab will not be given."""
+    if lab.runs_offline or get_settings().lab_forward_provider_keys:
+        return []
+    return [k for k in PROVIDER_KEYS if k in os.environ]
+
+
 def _env(lab: Lab, tmp: Path) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if k in ENV_KEEP or k.startswith(ENV_KEEP_PREFIXES)}
-    if not lab.runs_offline:
+    if not lab.runs_offline and get_settings().lab_forward_provider_keys:
         env.update({k: os.environ[k] for k in PROVIDER_KEYS if k in os.environ})
     env.update({"MPLBACKEND": "Agg", "PYTHONUNBUFFERED": "1", "TMPDIR": str(tmp), "NO_COLOR": "1"})
     return env
@@ -281,6 +290,14 @@ class LocalRunner:
             "type": "start",
             "command": display if cwd_rel == "." else f"cd {cwd_rel} && {display}",
         }
+        if withheld := _withheld_keys(lab):
+            yield {
+                "type": "output",
+                "stream": "stderr",
+                "text": "note: this lab calls a model provider, and provider keys are not passed "
+                f"to labs ({', '.join(withheld)} withheld). Set LIBRARIAN_LAB_FORWARD_KEYS=1 on "
+                "the API to pass them.\n",
+            }
         log.info("lab_runner.start", lab=lab.id, mode=request.mode, edited=len(request.files))
         started = time.monotonic()
         proc = await asyncio.create_subprocess_exec(

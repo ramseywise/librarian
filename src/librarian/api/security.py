@@ -424,10 +424,19 @@ def compute_rate_limit(group: str, *, umap: bool = False) -> Callable[..., None]
     fails open when the database cannot be reached: the routes are read-only and the lookup that
     names the caller needs the same database anyway. `umap` takes the lower UMAP limit.
     """
+    return _user_rate_limit(group, "umap_rate_limit" if umap else "compute_rate_limit")
 
+
+def write_rate_limit(group: str) -> Callable[..., None]:
+    """Like `compute_rate_limit`, for routes that write a row per call (study results, learning
+    events, intake answers) or relay voice signalling: the higher `write_rate_limit`, per user."""
+    return _user_rate_limit(group, "write_rate_limit")
+
+
+def _user_rate_limit(group: str, setting: str) -> Callable[..., None]:
     def check(user: Annotated[User, Depends(require_user)]) -> None:
         settings = get_settings()
-        limit = settings.umap_rate_limit if umap else settings.compute_rate_limit
+        limit: int = getattr(settings, setting)
         window = settings.compute_rate_window_s
         if limit <= 0:
             return

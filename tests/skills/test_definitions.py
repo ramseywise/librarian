@@ -19,11 +19,6 @@ CLAUDE = Path(__file__).parents[2] / ".claude"
 SKILL_DIRS = sorted(d for d in (CLAUDE / "skills").iterdir() if d.is_dir() and d.name[0] != "_")
 AGENT_FILES = sorted((CLAUDE / "agents").glob("*.md"))
 
-# Agent files that predate the `model:` rule. Which tier each needs is a judgement call, so they
-# are reported rather than guessed. The test fails if this set is out of date in either
-# direction: a new omission, or one fixed and still listed.
-KNOWN_MISSING_MODEL = {"audience-editor", "curriculum-steward", "drill-reviewer"}
-
 _AGENT_REFS = (
     re.compile(r"`([a-z][a-z0-9-]+)`\s+(?:sub)?agents?\b"),
     re.compile(r"subagent_type\W{1,4}([a-z][a-z0-9-]+)"),
@@ -74,9 +69,7 @@ def test_agents_set_a_model() -> None:
         for f in AGENT_FILES
         if not (isinstance(m := _frontmatter(f).get("model"), str) and m.strip())
     }
-    assert missing == KNOWN_MISSING_MODEL, (
-        f"agents without model: {sorted(missing)}; known and reported: {sorted(KNOWN_MISSING_MODEL)}"
-    )
+    assert not missing, f"agents without model: {sorted(missing)}"
 
 
 @pytest.mark.parametrize("skill_dir", SKILL_DIRS, ids=lambda d: d.name)

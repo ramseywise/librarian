@@ -19,7 +19,7 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from librarian.api.security import SignedIn, compute_rate_limit
+from librarian.api.security import SignedIn, compute_rate_limit, write_rate_limit
 from librarian.log_config import get_logger
 
 log = get_logger(__name__)
@@ -100,13 +100,18 @@ async def open_session(request: Request, user: SignedIn) -> JSONResponse:
     return await _forward("POST", "/session", await _json_body(request), user_id=user.id)
 
 
-@router.post("/session/{session_id}/offer")
+# Signalling for an open session (one offer, then a trickle of ICE candidates): the write limit.
+@router.post(
+    "/session/{session_id}/offer", dependencies=[Depends(write_rate_limit("voice-signal"))]
+)
 async def offer(session_id: str, request: Request) -> JSONResponse:
     _check_request(request)
     return await _forward("POST", f"/session/{session_id}/offer", await _json_body(request))
 
 
-@router.patch("/session/{session_id}/offer")
+@router.patch(
+    "/session/{session_id}/offer", dependencies=[Depends(write_rate_limit("voice-signal"))]
+)
 async def ice(session_id: str, request: Request) -> JSONResponse:
     _check_request(request)
     return await _forward("PATCH", f"/session/{session_id}/offer", await _json_body(request))

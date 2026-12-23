@@ -108,7 +108,8 @@ testing, nothing run on a host.
   split. The tests named above still cover it.
 - S5 widened: course search, lab runs, slide builds, citation checks and voice session start now carry the same per-user
   limit, and every request body is capped at 16 MiB. A test walks the live route table, so a new route without auth
-  fails CI. Open: the study-write POSTs and the voice offer routes have no per-user limit.
+  fails CI. The study-write POSTs and the voice offer routes take a higher per-user limit
+  (`LIBRARIAN_WRITE_RATE_LIMIT`, default 300 per window).
 - S10 widened: `logs/retrieval.jsonl` can be pruned by age (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 0 keeps
   all). `docs/operations.md` lists every stream and its bound. Open: `audit` rows, used `login_tokens` and container
   stderr have none.
@@ -119,7 +120,8 @@ testing, nothing run on a host.
   page a read resolved to. A tool argument is logged up to 500 characters, not whole.
 - New, fixed here: the code-map API had no authentication when bound off loopback.
 - New, fixed here: lab code no longer needs the host: `LIBRARIAN_LAB_RUNNER=container` runs it in a container with no
-  host secret. Open: the default local runner still passes provider keys to online labs.
+  host secret. The local runner passes no provider key to any lab unless `LIBRARIAN_LAB_FORWARD_KEYS=1`, and then
+  only to labs marked online.
 - Dependency scan, run for the first time (`pip-audit`, `npm audit`): docutils and transformers were upgraded past
   their advisories and `npm audit fix` cleared the three high findings in the web app's runtime tree. Open: pillow
   13.0.0 (CVE-2026-137940, no fixed version listed) and one moderate finding in a lint-only dependency. CI has no scan

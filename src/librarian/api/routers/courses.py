@@ -13,7 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from librarian.api.security import SignedIn, compute_rate_limit
+from librarian.api.security import SignedIn, compute_rate_limit, write_rate_limit
 from librarian.config import get_settings
 from librarian.courses import catalog as lib
 from librarian.courses import lab_runner, labs, progress, slides, sources, study
@@ -142,7 +142,7 @@ class CardResult(BaseModel):
     result: Literal["knew", "missed"]
 
 
-@router.post("/flashcard-results")
+@router.post("/flashcard-results", dependencies=[Depends(write_rate_limit("study"))])
 def flashcard_result(user: SignedIn, body: CardResult) -> dict[str, bool]:
     """A failed write returns logged=false rather than an error: it must not interrupt studying."""
     logged = lib.log_flashcard_result(user, body.deck, body.card, body.result)
@@ -167,7 +167,7 @@ class QuizAnswer(BaseModel):
     assisted: bool = False
 
 
-@router.post("/quiz-results")
+@router.post("/quiz-results", dependencies=[Depends(write_rate_limit("study"))])
 def quiz_result(user: SignedIn, body: QuizAnswer) -> dict[str, Any]:
     """Grade one answer on the server. A failed write returns logged=false, never an error."""
     try:
@@ -187,7 +187,7 @@ class QuizReveal(BaseModel):
     what: Literal["hint", "solution"]
 
 
-@router.post("/quiz-reveal")
+@router.post("/quiz-reveal", dependencies=[Depends(write_rate_limit("study"))])
 def quiz_reveal(user: SignedIn, body: QuizReveal) -> dict[str, Any]:
     """A worked problem's hint or solution. It stores a miss, as the learner gave up on the question."""
     try:
@@ -204,7 +204,7 @@ class DrillResult(BaseModel):
     result: Literal["pass", "fail", "revealed"]
 
 
-@router.post("/drill-results")
+@router.post("/drill-results", dependencies=[Depends(write_rate_limit("study"))])
 def drill_result(user: SignedIn, body: DrillResult) -> dict[str, bool]:
     logged = study.record_drill(user, body.drill, body.result)
     if logged is None:
@@ -235,7 +235,7 @@ class ProgressMark(BaseModel):
     state: Literal["opened", "done"]
 
 
-@router.post("/progress")
+@router.post("/progress", dependencies=[Depends(write_rate_limit("study"))])
 def mark_progress(user: SignedIn, body: ProgressMark) -> dict[str, bool]:
     """Mark a lesson opened or done. Done stays done. A failed write returns logged=false."""
     if not progress.known(body.lesson):

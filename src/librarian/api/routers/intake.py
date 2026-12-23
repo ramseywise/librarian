@@ -14,13 +14,13 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from librarian.accounts import User
 from librarian.agent.loop import _get_client
 from librarian.agent.support import _usage_of
-from librarian.api.security import SignedIn, chat_limiter
+from librarian.api.security import SignedIn, chat_limiter, write_rate_limit
 from librarian.config import Settings, get_settings
 from librarian.courses import intake
 from librarian.log_config import get_logger
@@ -93,7 +93,7 @@ def get_intake(user: SignedIn) -> dict[str, Any]:
     return intake.state(user.id)
 
 
-@router.post("/api/intake/profile")
+@router.post("/api/intake/profile", dependencies=[Depends(write_rate_limit("intake"))])
 async def post_profile(body: Profile, user: SignedIn) -> dict[str, Any]:
     settings = get_settings()
     raw = body.model_dump()
@@ -110,7 +110,7 @@ async def post_profile(body: Profile, user: SignedIn) -> dict[str, Any]:
     return await asyncio.to_thread(intake.state, user.id)
 
 
-@router.post("/api/intake/answers")
+@router.post("/api/intake/answers", dependencies=[Depends(write_rate_limit("intake"))])
 def post_answers(body: Answers, user: SignedIn) -> dict[str, Any]:
     try:
         intake.answer(user.id, [a.model_dump() for a in body.answers])
@@ -126,7 +126,7 @@ def get_placement(user: SignedIn) -> dict[str, Any]:
     return {"placements": intake.placements(user.id), "review": intake.review(user.id)}
 
 
-@router.put("/api/placement/{subject}")
+@router.put("/api/placement/{subject}", dependencies=[Depends(write_rate_limit("intake"))])
 def put_placement(subject: str, body: Tier, user: SignedIn) -> dict[str, Any]:
     try:
         intake.set_tier(user.id, subject, body.tier)

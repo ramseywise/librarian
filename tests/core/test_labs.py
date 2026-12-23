@@ -391,14 +391,28 @@ async def test_runner_kills_on_timeout(tree: Path, tmp_path: Path, fake_uv: Path
 
 
 @pytest.mark.unit
-async def test_runner_env_holds_provider_keys_only_for_online_labs(
+async def test_runner_env_holds_no_provider_key_unless_forwarding_is_on(
     tree: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    for key in lab_runner.PROVIDER_KEYS:
+        monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
     monkeypatch.setenv("LIBRARIAN_SECRET", "nope")
-    offline = lab_runner._env(_lab(f"{MOD}/practice/importance_noise.py"), Path("/t"))
-    online = lab_runner._env(_lab(f"{MOD}/practice/credit-default-lab"), Path("/t"))
+    monkeypatch.delenv("LIBRARIAN_LAB_FORWARD_KEYS", raising=False)
+    get_settings.cache_clear()
+    online_lab = _lab(f"{MOD}/practice/credit-default-lab")
+    offline_lab = _lab(f"{MOD}/practice/importance_noise.py")
+    assert "ANTHROPIC_API_KEY" not in lab_runner._env(online_lab, Path("/t"))  # the default
+    assert lab_runner._withheld_keys(online_lab) == ["ANTHROPIC_API_KEY"]
+    assert lab_runner._withheld_keys(offline_lab) == []
+
+    monkeypatch.setenv("LIBRARIAN_LAB_FORWARD_KEYS", "1")
+    get_settings.cache_clear()
+    offline = lab_runner._env(offline_lab, Path("/t"))
+    online = lab_runner._env(online_lab, Path("/t"))
+    get_settings.cache_clear()
     assert "ANTHROPIC_API_KEY" not in offline and online["ANTHROPIC_API_KEY"] == "sk-test"
+    assert lab_runner._withheld_keys(online_lab) == []
     assert "LIBRARIAN_SECRET" not in offline and "LIBRARIAN_SECRET" not in online
     assert offline["MPLBACKEND"] == "Agg" and offline["TMPDIR"] == "/t"
 

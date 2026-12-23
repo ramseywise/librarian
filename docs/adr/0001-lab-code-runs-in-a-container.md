@@ -5,7 +5,7 @@ Date: 2026-12-23. Status: accepted, built, not run on a host.
 ## Context
 
 A lab run executes Python that the learner can edit. The local runner starts it with `uv` as the API's own user, with
-the API's environment, and passes provider keys to labs marked online.
+a cleaned copy of the API's environment. Until this change it also passed provider keys to labs marked online.
 
 ## Decision
 
@@ -17,5 +17,5 @@ in public mode.
 ## Cost
 
 A lab's dependencies must be in the image (`make lab-image`). The API needs access to a Docker daemon, which is itself
-a privilege; on a shared host that argues for a separate runner service. Online labs in the local runner still receive
-provider keys.
+a privilege; on a shared host that argues for a separate runner service. The local runner now withholds provider keys by default too;
+`LIBRARIAN_LAB_FORWARD_KEYS=1` passes them to online labs for someone who accepts that on their own machine.

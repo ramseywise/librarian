@@ -202,6 +202,12 @@ class Settings(BaseSettings):
     # editor sends, as this user, so a deployment leaves it off and public mode refuses it anyway.
     dev_run_labs: bool = Field(default=False, validation_alias=_env("LIBRARIAN_DEV_RUN_LABS"))
     lab_run_timeout_s: int = Field(default=300, ge=5, validation_alias=_env("LAB_RUN_TIMEOUT_S"))
+    # Off: the local runner gives no lab a provider key (ANTHROPIC_API_KEY and the like), so a lab
+    # that calls a model fails at its own client. On: labs marked `runs_offline: false` get them.
+    # A lab is code the editor sends, so turn this on only for labs you would hand your key to.
+    lab_forward_provider_keys: bool = Field(
+        default=False, validation_alias=_env("LIBRARIAN_LAB_FORWARD_KEYS")
+    )
     # Which backend runs a lab. `local` runs it as this user (no sandbox). `container` runs it
     # with `docker` in a disposable container: no network, no key or other variable of this
     # environment, a read-only image, memory-backed scratch space and the limits below. The
@@ -311,6 +317,10 @@ class Settings(BaseSettings):
         default=60, validation_alias=_env("LIBRARIAN_COMPUTE_RATE_WINDOW_S")
     )
     umap_rate_limit: int = Field(default=6, validation_alias=_env("LIBRARIAN_UMAP_RATE_LIMIT"))
+    # Study writes (flashcard, quiz and drill results, progress, learning events, intake answers)
+    # and voice signalling: requests per user per compute window, per group of routes. Far above
+    # what a person studying sends; it stops a loop filling the attempts store. 0 turns it off.
+    write_rate_limit: int = Field(default=300, validation_alias=_env("LIBRARIAN_WRITE_RATE_LIMIT"))
     # Off: /api/tools answers 404, so a deployment can refuse remote MCP clients outright.
     tools_enabled: bool = Field(default=True, validation_alias=_env("LIBRARIAN_TOOLS_ENABLED"))
     # Who may use the hosted MCP server at /mcp (librarian.api.hosted_mcp): nobody, callers with an

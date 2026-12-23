@@ -21,6 +21,7 @@ def _fresh(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setenv("LIBRARIAN_API_TOKEN", "")
     monkeypatch.setenv("LIBRARIAN_COMPUTE_RATE_LIMIT", "2")
     monkeypatch.setenv("LIBRARIAN_UMAP_RATE_LIMIT", "1")
+    monkeypatch.setenv("LIBRARIAN_WRITE_RATE_LIMIT", "2")
     get_settings.cache_clear()
     yield
     monkeypatch.undo()
@@ -86,6 +87,50 @@ def test_voice_session_is_limited_and_bad_json_is_a_400(
         client.post("/api/voice/session/s1/offer", content=b"\xff", headers=headers).status_code
         == 400
     )
+
+
+@pytest.mark.parametrize(
+    ("method", "path"),
+    [
+        ("POST", "/api/courses/flashcard-results"),
+        ("POST", "/api/courses/quiz-results"),
+        ("POST", "/api/courses/quiz-reveal"),
+        ("POST", "/api/courses/drill-results"),
+        ("POST", "/api/courses/progress"),
+        ("POST", "/api/learning/events"),
+        ("POST", "/api/learning/reconcile"),
+        ("POST", "/api/intake/profile"),
+        ("POST", "/api/intake/answers"),
+        ("PUT", "/api/placement/python"),
+    ],
+)
+def test_study_writes_are_limited_per_user(client: TestClient, method: str, path: str) -> None:
+    # The limit is checked before the body, so an empty body (a 422) still counts as a call.
+    codes = [client.request(method, path, json={}).status_code for _ in range(3)]
+    assert codes[-1] == 429 and 429 not in codes[:2]
+
+
+def test_study_write_groups_do_not_share_a_budget(client: TestClient) -> None:
+    for _ in range(3):
+        client.post("/api/courses/progress", json={})
+    assert client.post("/api/courses/progress", json={}).status_code == 429
+    assert client.post("/api/learning/events", json={}).status_code != 429
+
+
+def test_voice_signalling_is_limited(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    from fastapi.responses import JSONResponse
+
+    async def fake_forward(*_a: object, **_k: object) -> JSONResponse:
+        return JSONResponse({"ok": True})
+
+    monkeypatch.setattr(voice_router, "_forward", fake_forward)
+    headers = {"host": "localhost"}
+    offer = client.post("/api/voice/session/s1/offer", json={}, headers=headers)
+    ice = client.patch("/api/voice/session/s1/offer", json={}, headers=headers)
+    assert (offer.status_code, ice.status_code) == (200, 200)  # one budget for both
+    assert client.patch("/api/voice/session/s1/offer", json={}, headers=headers).status_code == 429
+    # Ending a session is never refused.
+    assert client.delete("/api/voice/session/s1", headers=headers).status_code == 200
 
 
 def test_a_body_over_the_ceiling_is_a_413() -> None:
