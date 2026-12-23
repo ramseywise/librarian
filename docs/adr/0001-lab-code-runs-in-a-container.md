@@ -1,6 +1,6 @@
 # 0001: Lab code can run in a container that holds no host secret
 
-Date: 2026-12-23. Status: accepted, built, not run on a host.
+Date: 2026-12-23. Status: accepted, built, run by hand on the dev Mac (2026-12-23, Docker 29.7.2; see `docs/status.md`), never on Linux or a server.
 
 ## Context
 
