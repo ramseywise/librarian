@@ -162,3 +162,16 @@ def test_private_lessons_and_decks_are_refused(body: dict) -> None:
     with pytest.raises(Refusal) as err:
         resolve_session(SessionRequest(**body), _private_catalog(), VoiceConfig())
     assert err.value.status in {404, 422}
+
+
+def test_the_browser_blocks_dictation_in_the_same_courses_as_the_server() -> None:
+    """The app's `LOCAL_ONLY_COURSES` (D10, the mic) and this one (the voice session) agree."""
+    import re
+    from pathlib import Path
+
+    from librarian.voice.policy import LOCAL_ONLY_COURSES
+
+    ts = (Path(__file__).parents[2] / "app/src/voice/policy.ts").read_text(encoding="utf-8")
+    m = re.search(r"LOCAL_ONLY_COURSES = new Set\(\[([^\]]*)\]\)", ts)
+    assert m, "LOCAL_ONLY_COURSES not found in app/src/voice/policy.ts"
+    assert set(re.findall(r"[\"']([^\"']+)[\"']", m.group(1))) == set(LOCAL_ONLY_COURSES)

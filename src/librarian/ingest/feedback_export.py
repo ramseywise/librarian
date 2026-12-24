@@ -65,6 +65,15 @@ def _private_target(kind: str, target: str, names: re.Pattern[str] | None) -> bo
     return bool(names and names.search(target))
 
 
+_HEADING_BREAKERS = str.maketrans("", "", "`“”")
+
+
+def _one_line(target: str) -> str:
+    """A target as heading text: one line, no backticks or quotes, so a reader-written target
+    cannot open a heading, a code span or instructions of its own in the raw source."""
+    return " ".join(target.translate(_HEADING_BREAKERS).split())
+
+
 def _quote(note: str) -> str:
     return "\n".join(f"> {line}" if line.strip() else ">" for line in note.splitlines())
 
@@ -113,7 +122,8 @@ def render(
         for target, items in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
             notes, bad = _notes(items, names)
             dropped += bad
-            heading = f"`{target}`" if kind != "unanswered" else f"“{target}”"
+            one = _one_line(target)
+            heading = f"`{one}`" if kind != "unanswered" else f"“{one}”"
             out.extend([f"### {heading}", "", f"- {noun}: {len(items)}"])
             if notes:
                 out.extend(["- Notes:", ""])

@@ -13,11 +13,15 @@ name: Promote
 #
 # This workflow does not deploy and has no host credentials. It also cannot see which image
 # staging runs (/metrics is closed at the proxy), so step 1 is on the operator; the tag below
-# is checked only to exist in the registry.
+# is checked only to exist in the registry. ci.yml's docker job pushes a sha- tag only after
+# every blocking check on that main commit passed, so an existing tag means a green commit.
 #
 # Settings: repository variable STAGING_URL (https://staging.librarian.example.com, no trailing
 # slash) and, in the `staging` environment, the secret STAGING_API_TOKEN (the staging stack's
-# LIBRARIAN_API_TOKEN). Optionally a `production` environment with required reviewers.
+# LIBRARIAN_API_TOKEN). The `production` environment must have required reviewers (Settings >
+# Environments > production > Required reviewers): GitHub creates an environment named in a job
+# with no protection, so without reviewers this job, and content-release.yml's publish, run
+# unapproved. tests/release/test_workflow_gates.py pins that both jobs name it.
 on:
   workflow_dispatch:
     inputs:

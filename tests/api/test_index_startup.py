@@ -251,3 +251,68 @@ def test_search_reports_embeddings_unavailable(wiki: Path, monkeypatch: pytest.M
     monkeypatch.setattr(embeddings, "LOAD_ERROR", "OSError: no network")
     _, degraded = ranking.search_rows("alpha", limit=3, tool="test")
     assert "embeddings_unavailable" in degraded
+
+
+# -- degradation the search used to hide (P7) -----------------------------------------
+
+
+def test_a_rerank_that_raises_reports_embeddings_unavailable(
+    wiki: Path, fake_model: _FakeModel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from librarian.retrieval import blend, ranking
+
+    monkeypatch.setattr(embeddings, "LOAD_ERROR", "")
+    index.rebuild_index()
+
+    def broken(a: list[float], b: list[float]) -> float:
+        raise ValueError("zip() argument 2 is shorter than argument 1")
+
+    monkeypatch.setattr(blend, "cosine", broken)
+    rows, degraded = ranking.search_rows("text", limit=3, tool="test")
+    assert len(rows) == 2  # still served, text-ordered
+    assert "embeddings_unavailable" in degraded
+
+
+def test_a_load_that_fails_then_succeeds_clears_the_reason(
+    fake_model: _FakeModel, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(embeddings, "LOAD_ERROR", "")
+    attempts: list[int] = []
+
+    def flaky() -> _FakeModel:
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise OSError("no network")
+        return fake_model
+
+    monkeypatch.setattr(embeddings, "get_model", flaky)
+    embeddings.warmup()
+    assert embeddings.embeddings_unavailable()
+    embeddings.encode(["again"])
+    assert embeddings.LOAD_ERROR == ""
+    assert not embeddings.embeddings_unavailable()
+
+
+def test_an_index_built_without_embeddings_is_degraded_where_the_extra_is_installed(
+    wiki: Path, monkeypatch: pytest.MonkeyPatch, fake_model: _FakeModel
+) -> None:
+    from librarian.retrieval import ranking
+
+    monkeypatch.setattr(embeddings, "LOAD_ERROR", "")
+    monkeypatch.setattr(embeddings, "HAS_EMBEDDINGS", False)
+    index.rebuild_index()  # built offline: embedding_model = ''
+    con = index.connect()
+    try:
+        assert ranking.degradation_reasons(con, has_fts=True, check_stale=False) == []
+        monkeypatch.setattr(embeddings, "HAS_EMBEDDINGS", True)
+        assert ranking.degradation_reasons(con, has_fts=True, check_stale=False) == [
+            "embeddings_unavailable"
+        ]
+    finally:
+        con.close()
+    index.open_index().close()  # library mode fills the vectors and records the model
+    con = index.connect()
+    try:
+        assert ranking.degradation_reasons(con, has_fts=True, check_stale=False) == []
+    finally:
+        con.close()

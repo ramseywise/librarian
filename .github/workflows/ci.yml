@@ -69,8 +69,9 @@ jobs:
       # Lint gates from day one — the single RUF059 error was fixed 2026-07-19
       # (src/librarian/tools/codemap/indexer.py), so `ruff check src tests` is clean.
       # The e2e tests need a live server on :5173 and live in tests/e2e/, so they
-      # are ignored; the rest of tests stay blocking.
-      test-command: "uv run pytest tests/ --ignore=tests/e2e -q"
+      # are ignored; the rest of tests stay blocking. The papers pipeline's own tests live beside
+      # it in scripts/papers/ and run here too, so its fixes have a gate.
+      test-command: "uv run pytest tests/ scripts/papers/test_papers_tools.py --ignore=tests/e2e -q"
 
   versions:
     # The image and CI must run the same Python and Node: scripts/check_versions.py compares the
@@ -167,6 +168,10 @@ jobs:
     # tag. The token and `packages: write` are scoped to this job.
     # On a PR it adds nothing e2e-container's build does not (same Dockerfile, same cache scope),
     # so it runs only on push to main, where it pushes.
+    # Only after every blocking check passed, so no red commit gets a tag a host or `promote` can
+    # pick up. On push to main `changes` marks everything changed, so none of these is skipped.
+    # lab-container is left out: it is continue-on-error until it has been seen green.
+    needs: [ci, versions, architecture, postgres, frontend, e2e-container]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:

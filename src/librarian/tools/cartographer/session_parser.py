@@ -268,6 +268,102 @@ def _sequence_tokens(name: str, tool_input: object) -> list[str]:
     return [f"Bash:{n}" for n in names if n] or ["Bash"]
 
 
+_SKILL_EXPANSION = "Base directory for this skill"
+_TAGGED_BLOCK = re.compile(r"<[^>]+>.*?</[^>]+>", re.DOTALL)
+_SLASH_COMMAND = re.compile(r"<command-name>/([\w:.-]+)</command-name>")
+
+SKILL_ORIGIN_USER = "user"
+SKILL_ORIGIN_MODEL = "model"
+
+
+def _names_skill(prompt: str, skill: str) -> bool:
+    """True when a prompt names the skill as a slash command (`/name` or `/plugin:name`)."""
+    short = re.escape(skill.rsplit(":", 1)[-1])
+    return bool(re.search(rf"(?:^|\s)/(?:[\w-]+:)?{short}(?![\w-])", prompt))
+
+
+def _skill_runs(records: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
+    """Count the skills a session actually ran: {name: {"user": n, "model": n}}.
+
+    A run is one of two things in a transcript:
+      - a `Skill` tool call that did not come back as an error. It is user-started
+        when the prompt it answers names the skill as `/name`, model-started otherwise.
+      - a typed slash command (`<command-name>/name</command-name>`) followed by the
+        skill's expanded prompt. Always user-started. The expansion is what tells a
+        skill from a built-in command: `/model` and `/compact` have none.
+
+    `skill_invocations` (below, in parse_session) is not this: it matches any `/word`
+    in a prompt, so it counts file paths and skills merely mentioned.
+
+    Text inside tagged blocks (pasted content, reminders) and compaction summaries is
+    not the user's prompt, so a skill named only there counts as model-started.
+    """
+    failed: set[str] = set()
+    for record in records:
+        content = record.get("message", {}).get("content")
+        if record.get("type") != "user" or not isinstance(content, list):
+            continue
+        for block in content:
+            if (
+                isinstance(block, dict)
+                and block.get("type") == "tool_result"
+                and block.get("is_error")
+                and block.get("tool_use_id")
+            ):
+                failed.add(block["tool_use_id"])
+
+    runs: dict[str, dict[str, int]] = {}
+
+    def add(name: str, origin: str) -> None:
+        counts = runs.setdefault(name, {SKILL_ORIGIN_USER: 0, SKILL_ORIGIN_MODEL: 0})
+        counts[origin] += 1
+
+    typed: str | None = None  # a slash command still waiting for its expansion
+    prompt = ""  # the human turn being answered
+    seen: set[str] = set()
+    for record in records:
+        rtype = record.get("type")
+        content = record.get("message", {}).get("content")
+        if rtype == "user":
+            if not _is_human_turn(record):
+                continue
+            txt = _text(content)
+            if record.get("invokedSkill") or txt.lstrip().startswith(_SKILL_EXPANSION):
+                # A Skill tool call's expansion names the call it belongs to; that
+                # run is counted from the tool call itself.
+                if typed and not record.get("sourceToolUseID"):
+                    add(typed, SKILL_ORIGIN_USER)
+                typed = None
+                continue
+            command = _SLASH_COMMAND.search(txt)
+            if command:
+                typed = command.group(1)
+                continue
+            if record.get("isMeta") or record.get("isCompactSummary"):
+                continue
+            stripped = _TAGGED_BLOCK.sub("", txt).strip()
+            if stripped:
+                prompt = stripped
+                typed = None
+        elif rtype == "assistant" and isinstance(content, list):
+            for block in content:
+                if not (
+                    isinstance(block, dict)
+                    and block.get("type") == "tool_use"
+                    and block.get("name") == "Skill"
+                ):
+                    continue
+                call_id = block.get("id")
+                name = block.get("input", {}).get("skill")
+                if not name or call_id in seen or call_id in failed:
+                    continue
+                if call_id:
+                    seen.add(call_id)
+                origin = SKILL_ORIGIN_USER if _names_skill(prompt, name) else SKILL_ORIGIN_MODEL
+                add(name, origin)
+    return runs
+
+
 def parse_session(path: Path) -> dict[str, Any] | None:
     """Parse a single JSONL session file into a stats dict."""
     lines = path.read_text(errors="replace").splitlines()
@@ -686,6 +782,8 @@ def parse_session(path: Path) -> dict[str, Any] | None:
         # CE / PE signals
         "bash_antipatterns": bash_antipatterns,
         "skill_invocations": skill_invocations,
+        # What actually ran, with who started it -- see _skill_runs.
+        "skill_runs": _skill_runs(records),
         "output_tokens_per_msg": output_tokens_per_msg,
         "read_edit_ratio": read_edit_ratio,
         "hook_blocks": hook_blocks,

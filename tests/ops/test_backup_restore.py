@@ -154,6 +154,26 @@ def test_restore_rejects_a_dump_that_fails_its_checksum(
         run_restore(settings, m.base, identity=key, url=_empty_target(tmp_path))
 
 
+@pytest.mark.parametrize("dump_object", ["../x.dump", "/abs/x.dump", "a/b.dump", "other.dump"])
+def test_restore_refuses_a_manifest_whose_dump_object_is_a_path(
+    settings: Settings,
+    db_url: str,
+    bucket: Path,
+    tmp_path: Path,
+    calls: list[list[str]],
+    dump_object: str,
+) -> None:
+    m = run_backup(settings, now=NOW, url=db_url)
+    mf = bucket / f"{m.base}.manifest.json"
+    data = json.loads(mf.read_text())
+    data["dump_object"] = dump_object
+    mf.write_text(json.dumps(data))
+    key = tmp_path / "key.txt"
+    key.write_text("k")
+    with pytest.raises(OpsError, match="dump_object"):
+        run_restore(settings, m.base, identity=key, url=_empty_target(tmp_path))
+
+
 def test_restore_refuses_a_backup_newer_than_the_code(
     settings: Settings, db_url: str, bucket: Path, tmp_path: Path, calls: list[list[str]]
 ) -> None:

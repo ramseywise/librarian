@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for citegraph's reading lists, the figure-yield report and the nightly run's limit check."""
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -10,6 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import citegraph
+import extract
 import figures
 import potw
 
@@ -135,6 +137,96 @@ class NightlyLimit(unittest.TestCase):
                 ["bash", "-n", str(LIB.parent / name)], capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 0, result.stderr)
+
+
+def run_phase(phase, helper_exit):
+    """Run one phase function of papers-nightly.sh with its helpers stubbed to exit `helper_exit`."""
+    text = (LIB.parent / "papers-nightly.sh").read_text()
+    start, end = text.index("helper_failed() {"), text.index("ingestion() {")
+    stubs = (
+        f"python3() {{ return {helper_exit}; }}\n"
+        "uv() { return 1; }\n"
+        "stop_now() { return 1; }\n"
+        "session() { echo SESSION; }\n"
+        "LIBRARIAN=/nonexistent\n"
+    )
+    return subprocess.run(
+        ["bash", "-c", stubs + text[start:end] + f"\n{phase}"],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+
+
+class NightlyHelperFailure(unittest.TestCase):
+    def test_a_failed_helper_is_logged_not_read_as_nothing_ready(self):
+        for phase in ("chapters", "papers 1", "extractions", "wiki"):
+            with self.subTest(phase=phase):
+                out = run_phase(phase, 1).stdout
+                self.assertIn("helper failed (exit 1)", out)
+                self.assertNotIn("nothing ready", out)
+                self.assertNotIn("nothing left", out)
+                self.assertNotIn("nothing pending", out)
+                self.assertNotIn("SESSION", out)
+
+
+def session_argv(env=None):
+    """The argv papers-nightly.sh's session() passes to `claude`, one argument per line."""
+    text = (LIB.parent / "papers-nightly.sh").read_text()
+    start, end = text.index("WIKI_DENY=("), text.index("stop_now() {")
+    stubs = (
+        "claude() { printf '%s\\n' \"$@\"; }\n"
+        "limit_hit() { return 1; }\n"
+        "REPO=/tmp PROMPT_TAIL=tail\n"
+    )
+    result = subprocess.run(
+        ["bash", "-c", stubs + text[start:end] + "\nsession LABEL prompt /tmp"],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        env={"PATH": os.environ["PATH"], **(env or {})},
+    )
+    return result.stdout.splitlines()
+
+
+def flag_value(argv, flag):
+    return argv[argv.index(flag) + 1] if flag in argv else None
+
+
+class NightlySessionBounds(unittest.TestCase):
+    def test_every_session_is_bounded_in_turns_and_dollars(self):
+        argv = session_argv()
+        self.assertEqual(flag_value(argv, "--max-turns"), "150")
+        self.assertEqual(flag_value(argv, "--max-budget-usd"), "10")
+        # Before --disallowedTools, which takes every argument after it as a tool pattern.
+        self.assertLess(argv.index("--max-budget-usd"), argv.index("--disallowedTools"))
+
+    def test_each_bound_has_its_own_override(self):
+        argv = session_argv({"NIGHTLY_MAX_TURNS": "40", "NIGHTLY_MAX_BUDGET_USD": "2.5"})
+        self.assertEqual(flag_value(argv, "--max-turns"), "40")
+        self.assertEqual(flag_value(argv, "--max-budget-usd"), "2.5")
+
+
+class LinkFetch(unittest.TestCase):
+    def test_a_fetch_that_fails_leaves_the_row_queued(self):
+        with (
+            mock.patch.object(potw, "http_get", side_effect=TimeoutError("timed out")),
+            self.assertRaises(TimeoutError),
+        ):
+            potw.fetch_link_pdf({"key": "k", "url": "https://example.org/report", "pillar": "x"})
+
+    def test_a_page_that_is_not_a_pdf_is_link_only(self):
+        with mock.patch.object(potw, "http_get", return_value=b"<html>"):
+            self.assertIsNone(
+                potw.fetch_link_pdf({"key": "k", "url": "https://example.org/page", "pillar": "x"})
+            )
+
+
+class ExtractionLoad(unittest.TestCase):
+    def test_a_corrupt_extraction_reads_as_missing(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(extract, "EXTRACTIONS", Path(d)):
+            extract.path_for("k").write_text("{not json")
+            self.assertIsNone(extract.load("k"))
 
 
 if __name__ == "__main__":

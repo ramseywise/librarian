@@ -134,7 +134,18 @@ NULLABLE_COLUMNS: dict[str, type] = {
     # (re-parse retained JSONL to backfill). Empty array [] for sessions with no
     # tool calls. Serialised by _to_fact_from_jsonl when tool_sequence is [].
     "tool_sequence": str,
+    # Skill runs per session (#230). JSON object {skill: {"user": n, "model": n}}:
+    # how often each skill ran and who started it -- see parser._skill_runs for
+    # what counts as a run. "{}" means the transcript was read and no skill ran;
+    # NULL means the transcript was gone before this column existed, so the
+    # count is unknown, not zero. Complete from SKILL_RUNS_SINCE.
+    "skill_runs": str,
 }
+
+# First date from which every jsonl-era row carries `skill_runs`. Earlier rows are
+# NULL wherever the transcript had already rotated out when the column was added
+# (2026-12-24), so a count over a window that starts before this date undercounts.
+SKILL_RUNS_SINCE = "2026-11-25"
 
 # `attributionAgent` (the subagent-type name) is emitted only by CLI 2.1.201+.
 # Transcripts from older builds carry no name, so their spend is real but
@@ -525,6 +536,7 @@ def _to_fact_from_jsonl(session: dict[str, Any], source_path: str) -> dict[str, 
             if session.get("tool_sequence") is not None
             else None
         ),
+        "skill_runs": json.dumps(session.get("skill_runs", {}), sort_keys=True),
     }
     row["is_meta"] = _classify_meta({**row, "edited_paths": session.get("edited_paths", [])})
     return row

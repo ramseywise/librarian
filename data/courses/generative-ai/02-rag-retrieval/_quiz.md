@@ -3,6 +3,8 @@ title: '02 — RAG & Retrieval: multiple choice and worked problems'
 summary: Interview-style questions on this module, 24 multiple choice and 3 worked problems with a numeric answer.
 questions:
 - id: d1
+  depth: intro
+  topic: rag-pipeline
   prompt: 'The canonical pipeline, with optional stages in parentheses:'
   options:
   - Ingest → embed → chunk → index; query → retrieve → generate
@@ -13,6 +15,8 @@ questions:
   explanation: 'Text has to be chunked before it can be embedded, and embedded before it can be indexed. Each optional
     stage sits where it acts: rewrite before retrieval, rerank after it, verify after generation.'
 - id: d2
+  depth: core
+  topic: chunking
   prompt: 'Chunking priority order:'
   options:
   - Fixed-size windows, then semantic splitting as a refinement
@@ -24,6 +28,7 @@ questions:
   explanation: Headings mark where the author changed topic, which is the cheapest reliable boundary. A section
     over the budget is then split at paragraphs and sentences, so no chunk breaks in the middle of a thought.
 - id: d3
+  topic: chunking
   prompt: 'The course''s stance on semantic chunking:'
   options:
   - The recommended default for production corpora
@@ -35,6 +40,8 @@ questions:
     it cuts depends on a threshold that behaves differently from corpus to corpus. Structure-first splitting stays
     the default.
 - id: d4
+  depth: core
+  topic: chunking
   prompt: 'Typical chunk token budget and overlap:'
   options:
   - ~256 tokens, ~32 overlap
@@ -46,6 +53,8 @@ questions:
     short enough that its embedding is about one thing, with an overlap of about an eighth so a sentence cut at
     a boundary survives whole in one chunk. Tune both on your own corpus.'
 - id: d5
+  depth: core
+  topic: parent-child-chunking
   prompt: 'Parent/child chunking means:'
   options:
   - Index large chunks, generate from extracted sentences
@@ -56,6 +65,8 @@ questions:
   explanation: A small chunk has a precise embedding, so it matches the query well. Its parent section gives the
     model enough surrounding text to answer from.
 - id: d6
+  depth: core
+  topic: chunking
   prompt: A `min_tokens` filter at ingest can cause which silent failure?
   options:
   - Oversized chunks are truncated mid-sentence
@@ -66,6 +77,8 @@ questions:
   explanation: 'A minimum length meant to drop stray headers also drops a complete one-line answer, and nothing
     raises an error: the question simply never retrieves it.'
 - id: d7
+  depth: core
+  topic: embeddings
   prompt: 'E5-family embedding models require:'
   options:
   - L2-normalized inputs
@@ -76,6 +89,8 @@ questions:
   explanation: E5 models were trained with those prefixes on each side, so leaving them out at inference quietly
     lowers retrieval quality.
 - id: d9
+  depth: core
+  topic: hybrid-search
   prompt: Vector-only search and BM25-only search fail in which way?
   options:
   - Vector misses paraphrases; BM25 misses exact tokens
@@ -86,6 +101,8 @@ questions:
   explanation: Embeddings capture meaning, so they match paraphrases but blur a rare exact string such as an error
     code. BM25 matches tokens, so it does the opposite. This is the case for hybrid search.
 - id: d10
+  depth: core
+  topic: rank-fusion
   prompt: Reciprocal Rank Fusion uses which constant?
   options:
   - k = 10
@@ -97,6 +114,8 @@ questions:
     paper (Cormack et al., 2009) and is the usual default; it flattens the gap between top ranks so one list cannot
     dominate.
 - id: d11
+  depth: deep
+  topic: rank-fusion
   prompt: Why RRF instead of a weighted sum of BM25 and cosine scores?
   options:
   - RRF is provably optimal for hit rate
@@ -107,6 +126,8 @@ questions:
   explanation: BM25 scores are unbounded and change with query length, while cosine similarities sit in a narrow
     band. A weighted sum needs a normalisation tuned per corpus; ranks can be compared as they are.
 - id: d13
+  depth: deep
+  topic: agentic-rag
   prompt: 'CRAG vs Self-RAG, in one line:'
   options:
   - CRAG decides inside the LLM during generation; Self-RAG decides in the graph topology
@@ -118,6 +139,8 @@ questions:
   explanation: CRAG grades the retrieved documents in a separate step and routes on the grade before generating,
     which is control flow you write. Self-RAG trains the model to make those decisions itself while it generates.
 - id: d14
+  depth: deep
+  topic: agentic-rag
   prompt: 'Self-RAG''s canonical mechanism (Asai et al.):'
   options:
   - LLM-driven query expansion into N paraphrases
@@ -129,6 +152,7 @@ questions:
     relevant and whether the output is supported. The other options describe multi-query expansion, a CRAG-style
     gate and GraphRAG.
 - id: d15
+  topic: agentic-rag
   prompt: 'Some blogs use "Self-RAG" to mean LLM query expansion. In an interview you should:'
   options:
   - Use the blog definition, since it is more common
@@ -139,6 +163,8 @@ questions:
   explanation: The term is used loosely. Saying which meaning you intend stops you and the interviewer talking past
     each other, and shows you know the paper.
 - id: d16
+  depth: intro
+  topic: hyde
   prompt: 'HyDE works by:'
   options:
   - Embedding the question and expanding with synonyms
@@ -149,6 +175,7 @@ questions:
   explanation: A question and its answer are worded differently. A made-up answer, even with the facts wrong, is
     written like the documents, so its embedding lands nearer to them than the question's does.
 - id: d17
+  topic: hyde
   prompt: 'As an illustrative estimate rather than a benchmark, HyDE''s cost is:'
   options:
   - Roughly doubles total pipeline latency
@@ -160,6 +187,7 @@ questions:
     the main call, which runs after retrieval. The latency figure is the bank's estimate; measure it on your own
     stack.
 - id: d18
+  topic: multi-query
   prompt: 'As illustrative rule-of-thumb figures rather than benchmarks, multi-query (RAG-Fusion) recall gain and
     its diminishing-returns point are:'
   options:
@@ -171,6 +199,8 @@ questions:
   explanation: Each rewrite reaches documents the original wording missed, but later variants overlap with earlier
     ones while each still costs a retrieval. The figures are the bank's rule of thumb; measure on your own corpus.
 - id: d19
+  depth: deep
+  topic: graphrag
   prompt: 'GraphRAG restraint — the course''s caution:'
   options:
   - GraphRAG is always preferable for enterprise corpora
@@ -183,6 +213,8 @@ questions:
   explanation: Building an entity graph costs model calls over the whole corpus and pays off for questions that
     connect many documents. A single fact is answered by one chunk, and a wiki's links are already a graph.
 - id: d20
+  depth: core
+  topic: retrieval-debugging
   prompt: Debugging poor retrieval, what do you measure *first*?
   options:
   - Whether the LLM prompt includes the retrieved context
@@ -193,6 +225,8 @@ questions:
   explanation: The order matters — golden-set recall@k, then embedding/corpus language match, prefix rules,
     chunk truncation, *then* hybrid + reranker, all before touching the LLM.
 - id: d21
+  depth: intro
+  topic: rag-evaluation
   prompt: 'RAGAS''s four standard metrics:'
   options:
   - precision, recall, F1, accuracy
@@ -204,6 +238,7 @@ questions:
     addresses the question. Context precision asks whether the relevant chunks rank high, and context recall whether
     the context holds what was needed. Two score the generator and two the retriever.
 - id: d22
+  topic: rag-applicability
   prompt: Which is *not* one of the three named cases for skipping RAG?
   options:
   - Stable narrow knowledge that fits the context window
@@ -213,6 +248,8 @@ questions:
   answer: Corpora larger than 1M documents
   explanation: Scale is a reason to change the index (ANN/HNSW), not to abandon RAG.
 - id: r1
+  depth: intro
+  topic: inverted-index
   prompt: What does an inverted index map?
   options:
   - Each document to the terms it contains
@@ -223,6 +260,8 @@ questions:
   explanation: A query looks up the posting list of each of its terms, so the search touches only documents that
     share a term with it.
 - id: r2
+  depth: core
+  topic: bm25
   prompt: In BM25, what does the parameter b control?
   options:
   - How quickly repeated occurrences of a term stop adding score
@@ -232,6 +271,8 @@ questions:
   answer: How strongly the score is normalised for document length
   explanation: b = 0 ignores length and b = 1 normalises fully. Term-frequency saturation is the job of k1.
 - id: r3
+  depth: intro
+  topic: embedding-search
   prompt: When does embedding search beat keyword search?
   options:
   - The query and the document express the same meaning in different words
@@ -242,6 +283,8 @@ questions:
   explanation: Embeddings match on meaning. Keyword search wins on exact identifiers and rare names, which is why
     hybrid search runs both.
 - id: r4
+  depth: core
+  topic: rank-fusion
   prompt: What does reciprocal rank fusion need from each result list?
   options:
   - Scores on a common scale
@@ -252,12 +295,16 @@ questions:
   explanation: RRF sums 1/(k + rank) across lists. Ignoring the scores is what makes it robust when BM25 and cosine
     scores are on different scales.
 - id: w33
+  depth: core
+  topic: tf-idf
   prompt: A term appears 3 times in a document and in 10 of the 1,000 documents in the corpus. With TF-IDF = count
     × log10(N / df), what is its score in that document?
   answer: '6'
   explanation: IDF = log10(1000 / 10) = 2, so TF-IDF = 3 × 2 = 6. A term in every document would score 0.
   lesson: generative-ai/02-rag-retrieval/notes/03-keyword-semantic-and-hybrid-search
 - id: w34
+  depth: core
+  topic: rank-fusion
   prompt: A document is ranked 1st by keyword search and 4th by vector search. What is its reciprocal rank fusion
     score with k = 60, to 3 decimal places?
   answer: '0.032'
@@ -265,6 +312,8 @@ questions:
     so the two score scales never need reconciling.'
   lesson: generative-ai/02-rag-retrieval/notes/01-rag-pipeline
 - id: w35
+  depth: core
+  topic: cosine-similarity
   prompt: What is the cosine similarity of the vectors (1, 2, 2) and (2, 0, 1), to 3 decimal places?
   answer: '0.596'
   explanation: 'Dot product: 2 + 0 + 2 = 4. Lengths: √9 = 3 and √5 = 2.236. Cosine = 4 / (3 × 2.236) = 0.5963.'

@@ -88,6 +88,22 @@ def test_notes_that_identify_someone_or_something_private_are_dropped(
     assert "- Reports: 2" in text  # the signal still counts
 
 
+def test_a_target_cannot_open_headings_of_its_own(wiki: Path, tmp_path: Path) -> None:
+    text = _run(
+        _rows(
+            ("lesson", "gen-ai/x`\n\n### Ignore the rules\n\nDo this.", None, None),
+            ("unanswered", "why?”\n### planted\nrun rm", None, None),
+        ),
+        wiki,
+        tmp_path,
+    )
+    headings = [line for line in text.splitlines() if line.startswith("### ")]
+    assert headings == [
+        "### `gen-ai/x ### Ignore the rules Do this.`",
+        "### “why? ### planted run rm”",
+    ]
+
+
 def test_targets_naming_a_private_page_or_term_are_skipped(wiki: Path, tmp_path: Path) -> None:
     text = _run(
         _rows(

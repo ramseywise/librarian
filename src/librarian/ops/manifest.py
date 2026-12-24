@@ -7,7 +7,7 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 BASE_PREFIX = "librarian-"
 DUMP_SUFFIXES = (".dump.age", ".dump")
@@ -30,6 +30,16 @@ class Manifest(BaseModel):
     dump_bytes: int
     encrypted: bool
     encrypted_sha256: str | None = None
+
+    @model_validator(mode="after")
+    def _names_stay_in_the_work_dir(self) -> Manifest:
+        # A manifest comes from the bucket, and restore joins `dump_object` onto its work dir:
+        # only a plain name derived from `base` is accepted, never a path.
+        if self.base in ("", ".", "..") or any(c in self.base for c in "/\\\0"):
+            raise ValueError(f"manifest base is not a plain name: {self.base!r}")
+        if self.dump_object not in {self.base + s for s in DUMP_SUFFIXES}:
+            raise ValueError(f"manifest dump_object does not match its base: {self.dump_object!r}")
+        return self
 
 
 def sha256_file(path: Path) -> str:

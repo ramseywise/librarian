@@ -26,6 +26,8 @@
 # Steps 1 and 3 cost no usage, so they run even after a limit or STOP_HOUR ended the passes above.
 # Step 2 edits librarian's data/wiki/ and stages each batch there; it never commits either.
 # INGEST=0 skips all three. PAPERS=0 EXTRACT=0 STOP_HOUR=24 runs the ingestion alone.
+# Every session is bounded at NIGHTLY_MAX_TURNS turns (default 150) and NIGHTLY_MAX_BUDGET_USD dollars
+# (default 10).
 
 set -uo pipefail
 
@@ -64,6 +66,16 @@ PROMPT_TAIL="This is an unattended overnight run: nobody is available to answer 
 # per session: the next session starts from the manifest, with a fresh context.
 WIKI_TAIL="This is an unattended overnight run in Bulk Mode: nobody is available to answer questions or to give the go-ahead between batches, so make the sensible call and record it in your final report. Compile ONE batch of ten pending paper extractions, grouped by topic as the skill says, and no more. Run the batch's checks and reviewers and fix what they find, then close it out with \`ingest closeout --mark\`, stage the batch with git add, and end the session with the report instead of waiting: the next session takes the next batch. A source you cannot compile cleanly stays unmarked and goes under Not ingested. A usage limit can end this run at any moment, so mark a source only once its pages pass \`wiki verify\`. Never write under data/raw/ or a private/ directory. Do not commit or push."
 WIKI_DENY=("Write(data/raw/**)" "Edit(data/raw/**)" "Write(**/private/**)" "Edit(**/private/**)")
+# Denied in every session, /papers, /chapter and /extract included: no pass writes raw sources or a
+# private tree, and none needs sudo or a recursive delete.
+SESSION_DENY=("Bash(git commit:*)" "Bash(git push:*)" "Bash(gh pr:*)" "Bash(sudo:*)" "Bash(rm -rf:*)" "${WIKI_DENY[@]}")
+# Each unattended session is bounded: at most NIGHTLY_MAX_TURNS agent turns and NIGHTLY_MAX_BUDGET_USD
+# dollars of model use, whichever comes first. The CLI ends the session at either bound; the next
+# session starts from the ledger as after a usage limit. (--max-turns is accepted by the CLI but not
+# listed in `claude --help`; --max-budget-usd is listed, print mode only.)
+NIGHTLY_MAX_TURNS="${NIGHTLY_MAX_TURNS:-150}"
+NIGHTLY_MAX_BUDGET_USD="${NIGHTLY_MAX_BUDGET_USD:-10}"
+SESSION_BOUNDS=(--max-turns "$NIGHTLY_MAX_TURNS" --max-budget-usd "$NIGHTLY_MAX_BUDGET_USD")
 
 LIMIT_HIT=0
 # session LABEL PROMPT [DIR TAIL DENY...]: one headless claude session, in DIR when given (default: this
@@ -75,7 +87,8 @@ session() {
 
 $closing" \
         --permission-mode auto \
-        --disallowedTools "Bash(git commit:*)" "Bash(git push:*)" "Bash(gh pr:*)" "$@" 2>&1)"
+        "${SESSION_BOUNDS[@]}" \
+        --disallowedTools "${SESSION_DENY[@]}" "$@" 2>&1)"
     status=$?
     echo "$out" | tail -40
     echo "$(date '+%F %T') $label exit $status"
@@ -94,12 +107,18 @@ stop_now() {
     return 1
 }
 
+# A helper that exits non-zero printed nothing to count: log that, so it never reads as "nothing ready".
+helper_failed() {
+    echo "$(date '+%F %T') $1: helper failed (exit $2); stopping this phase"
+}
+
 # One chapter per session (the /chapter skill's rule). A chapter a session leaves unfinished is
 # passed over for the rest of the run: what's left needs a person.
 chapters() {
     local skip=() pick book chapter key
     while ! stop_now; do
-        pick="$(python3 scripts/papers/potw.py ready --next-chapter --exclude ${skip[@]+"${skip[@]}"})"
+        pick="$(python3 scripts/papers/potw.py ready --next-chapter --exclude ${skip[@]+"${skip[@]}"})" \
+            || { helper_failed /chapter $?; return; }
         [ -n "$pick" ] || { echo "$(date '+%F %T') /chapter: nothing ready"; return; }
         read -r book chapter key <<< "$pick"
         echo "$(date '+%F %T') /chapter $book $chapter"
@@ -109,14 +128,18 @@ chapters() {
 }
 
 papers() {
-    local tier="$1" home n left
-    for home in $(python3 scripts/papers/potw.py ready --tier "$tier"); do
+    local tier="$1" homes home n left
+    homes="$(python3 scripts/papers/potw.py ready --tier "$tier")" \
+        || { helper_failed "/papers tier:$tier" $?; return; }
+    for home in $homes; do
         while ! stop_now; do
-            n="$(python3 scripts/papers/potw.py ready --tier "$tier" --count "$home")"
+            n="$(python3 scripts/papers/potw.py ready --tier "$tier" --count "$home")" \
+                || { helper_failed "/papers $home" $?; return; }
             [ "$n" -gt 0 ] || break
             echo "$(date '+%F %T') /papers $home tier:$tier ($n ready)"
             session "/papers $home tier:$tier" "/papers $home tier:$tier"
-            left="$(python3 scripts/papers/potw.py ready --tier "$tier" --count "$home")"
+            left="$(python3 scripts/papers/potw.py ready --tier "$tier" --count "$home")" \
+                || { helper_failed "/papers $home" $?; return; }
             echo "$(date '+%F %T') /papers $home tier:$tier: $left still ready"
             [ "$left" -lt "$n" ] || break  # no progress: what's left needs a person
         done
@@ -131,11 +154,13 @@ extractions() {
     for scope in core all; do
         flag=""; [ "$scope" = "all" ] && flag="--all"
         while ! stop_now; do
-            n="$(python3 scripts/papers/extract.py next --count $flag)"
+            n="$(python3 scripts/papers/extract.py next --count $flag)" \
+                || { helper_failed "/extract $scope" $?; return; }
             [ "$n" -gt 0 ] || { echo "$(date '+%F %T') /extract $scope: nothing left"; break; }
             echo "$(date '+%F %T') /extract $scope ($n left)"
             session "/extract $scope" "/extract ${flag:+all }12"
-            left="$(python3 scripts/papers/extract.py next --count $flag)"
+            left="$(python3 scripts/papers/extract.py next --count $flag)" \
+                || { helper_failed "/extract $scope" $?; return; }
             [ "$left" -lt "$n" ] || return  # no progress: what's left needs a person
         done
         [ "$n" -gt 0 ] && return  # stopped inside the core: don't start on the rest
@@ -153,18 +178,18 @@ librarian() {
 
 # Paper extractions in librarian's data/raw/papers/ that no wiki page has been compiled from yet.
 wiki_pending() {
-    (cd "$LIBRARIAN" && uv run librarian ingest pending --count 'data/raw/papers/*.md' 2>/dev/null) || echo 0
+    (cd "$LIBRARIAN" && uv run librarian ingest pending --count 'data/raw/papers/*.md' 2>/dev/null)
 }
 
 # Compile pending extractions into the wiki, a batch per session, until the count stops falling.
 wiki() {
     local n left
     while ! stop_now; do
-        n="$(wiki_pending)"
+        n="$(wiki_pending)" || { helper_failed "/ingest papers" $?; return; }
         [ "$n" -gt 0 ] || { echo "$(date '+%F %T') /ingest papers: nothing pending"; return; }
         echo "$(date '+%F %T') /ingest papers ($n pending)"
-        session "/ingest papers" "/ingest data/raw/papers/" "$LIBRARIAN" "$WIKI_TAIL" "${WIKI_DENY[@]}"
-        left="$(wiki_pending)"
+        session "/ingest papers" "/ingest data/raw/papers/" "$LIBRARIAN" "$WIKI_TAIL"
+        left="$(wiki_pending)" || { helper_failed "/ingest papers" $?; return; }
         echo "$(date '+%F %T') /ingest papers: $left still pending"
         [ "$left" -lt "$n" ] || return  # no progress: what's left needs a person
     done

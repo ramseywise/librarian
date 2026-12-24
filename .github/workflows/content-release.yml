@@ -37,6 +37,15 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # A content tag or a manual run on another branch must not publish to production.
+      - name: The commit is on main
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "$GITHUB_SHA is not on main: content releases publish from main only" >&2
+            exit 1
+          }
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
@@ -92,6 +101,9 @@ jobs:
 
   publish:
     needs: package
+    # The production bucket: same environment as promote.yml, so its required reviewers (when
+    # configured in the repository settings) gate a content release too.
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

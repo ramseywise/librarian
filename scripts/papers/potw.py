@@ -1132,7 +1132,10 @@ def cmd_scan(args):
 
 
 def fetch_link_pdf(r):
-    """Save the row's URL into its home's sources/ if it serves a PDF; return the repo path or None."""
+    """Save the row's URL into its home's sources/ if it serves a PDF; return the repo path or None.
+
+    A fetch that fails (timeout, 5xx, no network) raises: only a response that is not a PDF
+    makes the row `link-only`, which `ready` never picks up again."""
     url = r.get("oa_pdf_url") or r.get("url") or ""
     url = re.sub(r"openreview\.net/forum\?id=", "openreview.net/pdf?id=", url)
     url = re.sub(r"(github\.com/[^/]+/[^/]+)/blob/", r"\1/raw/", url)
@@ -1142,7 +1145,7 @@ def fetch_link_pdf(r):
         data = http_get(url, timeout=120)
     except Exception as exc:
         log(f"download: {r['key']} link failed: {exc}")
-        return None
+        raise
     if not data.startswith(b"%PDF"):
         return None
     sources = REPO / sources_rel(r["pillar"])
@@ -1198,7 +1201,10 @@ def cmd_download(args):
             log(f"download: {r['key']} already at {r['local_pdf']}")
             continue
         if not r["arxiv"]:  # no arXiv id: the link itself may be a PDF (a lab's report, OpenReview)
-            path = fetch_link_pdf(r)
+            try:
+                path = fetch_link_pdf(r)
+            except Exception:  # leave queued; next run retries
+                continue
             if path:
                 r.update(
                     status="downloaded",

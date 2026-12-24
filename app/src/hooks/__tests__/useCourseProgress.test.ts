@@ -61,6 +61,23 @@ describe("useCourseProgress", () => {
     expect(localStorage.getItem(PROGRESS_KEY)).toBeNull();
   });
 
+  it.each([
+    ["the request fails", () => Promise.reject(new TypeError("offline"))],
+    ["the server answers 401", () => Promise.resolve(new Response("{}", { status: 401 }))],
+    ["the server did not log it", () => Promise.resolve(new Response(JSON.stringify({ logged: false })))],
+  ])("keeps the browser's progress when %s", async (_why, answer) => {
+    const kept = JSON.stringify({ done: ["x/y/z", "x/y/w"], last: {} });
+    localStorage.setItem(PROGRESS_KEY, kept);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) =>
+        init?.method === "POST" ? answer() : new Response(JSON.stringify({ lessons: {} })),
+      ),
+    );
+    await act(() => loadProgress());
+    expect(localStorage.getItem(PROGRESS_KEY)).toBe(kept);
+  });
+
   it("keeps changes in memory when the server cannot be reached", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
     const { result } = renderHook(() => useCourseProgress());

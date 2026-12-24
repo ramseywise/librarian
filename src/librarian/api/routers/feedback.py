@@ -32,7 +32,8 @@ router = APIRouter()
 class NewFeedback(BaseModel):
     # `unanswered` rows are written by the chat route, never by the client.
     kind: Literal["answer", "page", "lesson"]
-    target: str = Field(min_length=1, max_length=feedback.MAX_TARGET)
+    # One line: a target ends up as a heading in the feedback raw source `/ingest` reads.
+    target: str = Field(min_length=1, max_length=feedback.MAX_TARGET, pattern=r"^[^\r\n]*$")
     rating: Literal[1, -1] | None = None
     body: str | None = Field(default=None, max_length=feedback.MAX_BODY * 2)
 

@@ -3,6 +3,11 @@ output "instance_id" {
   value       = aws_instance.host.id
 }
 
+output "data_volume_id" {
+  description = "EBS volume that holds /srv (repository, .env, Docker data). It survives instance replacement and has prevent_destroy."
+  value       = aws_ebs_volume.data.id
+}
+
 output "public_ip" {
   description = "Elastic IP of the host."
   value       = aws_eip.host.public_ip

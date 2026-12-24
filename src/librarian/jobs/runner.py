@@ -112,7 +112,8 @@ ALWAYS_DENIED = [
     "Bash(git merge:*)",
     "Bash(gh pr:*)",
     *(f"Bash({command}:*)" for command in SHELL_BYPASSES),
-    *(f"Read({path})" for path in NO_READ_PATHS),
+    # Grep and Glob read files too; denied by name so no reliance on Read rules covering them.
+    *(f"{tool}({path})" for path in NO_READ_PATHS for tool in ("Read", "Grep", "Glob")),
     *(f"{tool}({path})" for path in NO_WRITE_PATHS for tool in ("Write", "Edit")),
     "WebFetch",
     "WebSearch",

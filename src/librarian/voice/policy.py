@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 Mode = Literal["flashcard", "approach", "interview"]
 
-# Keep in step with LOCAL_ONLY_COURSES in app/frontend/src/voice/policy.ts.
+# Keep in step with LOCAL_ONLY_COURSES in app/src/voice/policy.ts (tests/voice/test_voice_policy.py).
 LOCAL_ONLY_COURSES = frozenset({"interviewing"})
 HOSTED_PROVIDER = "openai"
 LOCAL_PROVIDER = "local"

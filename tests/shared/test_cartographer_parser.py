@@ -1009,3 +1009,162 @@ def test_tool_sequence_migration_idempotency(tmp_path: Path) -> None:
     cols_after_second = {row[1] for row in conn2.execute("PRAGMA table_info(sessions)")}
     conn2.close()
     assert cols_after_second == cols_after_first, "second _connect changed the schema"
+
+
+# ---------------------------------------------------------------------------
+# Skill runs (#230)
+# ---------------------------------------------------------------------------
+
+
+def _skill_call(ts: str, skill: str, call_id: str) -> dict[str, Any]:
+    return _assistant_with_tools(
+        ts, [{"type": "tool_use", "id": call_id, "name": "Skill", "input": {"skill": skill}}]
+    )
+
+
+def _skill_runs_of(tmp_path: Path, records: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
+    path = tmp_path / "proj" / "sess.jsonl"
+    _write_jsonl(path, records)
+    session = parse_session(path)
+    assert session is not None
+    return session["skill_runs"]
+
+
+@pytest.mark.unit
+def test_a_skill_the_model_chose_is_model_started(tmp_path: Path) -> None:
+    runs = _skill_runs_of(
+        tmp_path,
+        [
+            _user("2026-12-01T10:00:00Z", text="make the chart side by side"),
+            _skill_call("2026-12-01T10:00:05Z", "dataviz", "t1"),
+            _skill_call("2026-12-01T10:05:00Z", "dataviz", "t2"),
+        ],
+    )
+    assert runs == {"dataviz": {"user": 0, "model": 2}}
+
+
+@pytest.mark.unit
+def test_a_skill_the_prompt_names_is_user_started(tmp_path: Path) -> None:
+    runs = _skill_runs_of(
+        tmp_path,
+        [
+            _user("2026-12-01T10:00:00Z", text="please add /group-report for all groups"),
+            _skill_call("2026-12-01T10:00:05Z", "group-report", "t1"),
+            _user("2026-12-01T10:10:00Z", text="/docx the summary"),
+            _skill_call("2026-12-01T10:10:05Z", "anthropic-skills:docx", "t2"),
+        ],
+    )
+    assert runs == {
+        "group-report": {"user": 1, "model": 0},
+        "anthropic-skills:docx": {"user": 1, "model": 0},
+    }
+
+
+@pytest.mark.unit
+def test_a_typed_slash_command_counts_only_when_a_skill_expands(tmp_path: Path) -> None:
+    runs = _skill_runs_of(
+        tmp_path,
+        [
+            _user("2026-12-01T10:00:00Z", text="<command-name>/meta-retro</command-name>"),
+            _user(
+                "2026-12-01T10:00:01Z",
+                text="Base directory for this skill: /x/.claude/skills/meta-retro\n\n# Retro",
+                isMeta=True,
+            ),
+            _assistant("2026-12-01T10:00:05Z"),
+            # A built-in: no skill expansion follows, so it is not a run.
+            _user("2026-12-01T10:05:00Z", text="<command-name>/model</command-name>"),
+            _user(
+                "2026-12-01T10:05:01Z",
+                text="<local-command-stdout>Set model to fable</local-command-stdout>",
+            ),
+            _user("2026-12-01T10:06:00Z", text="carry on"),
+            _assistant("2026-12-01T10:06:05Z"),
+        ],
+    )
+    assert runs == {"meta-retro": {"user": 1, "model": 0}}
+
+
+@pytest.mark.unit
+def test_a_skill_call_and_its_expansion_are_one_run(tmp_path: Path) -> None:
+    expansion = _user(
+        "2026-12-01T10:00:06Z",
+        text="Base directory for this skill: /x/.claude/skills/next\n\n# Next",
+        isMeta=True,
+    )
+    expansion["sourceToolUseID"] = "t1"
+    expansion["invokedSkill"] = {"name": "next"}
+    runs = _skill_runs_of(
+        tmp_path,
+        [
+            _user("2026-12-01T10:00:00Z", text="what is next from the backlog"),
+            _skill_call("2026-12-01T10:00:05Z", "next", "t1"),
+            expansion,
+            # The same call seen twice in a transcript is still one run.
+            _skill_call("2026-12-01T10:00:07Z", "next", "t1"),
+        ],
+    )
+    assert runs == {"next": {"user": 0, "model": 1}}
+
+
+@pytest.mark.unit
+def test_a_failed_skill_call_is_not_a_run(tmp_path: Path) -> None:
+    error = {
+        "type": "user",
+        "timestamp": "2026-12-01T10:00:06Z",
+        "message": {
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": "t1",
+                    "is_error": True,
+                    "content": "<tool_use_error>Unknown skill: nope</tool_use_error>",
+                }
+            ]
+        },
+    }
+    runs = _skill_runs_of(
+        tmp_path,
+        [
+            _user("2026-12-01T10:00:00Z", text="go"),
+            _skill_call("2026-12-01T10:00:05Z", "nope", "t1"),
+            error,
+        ],
+    )
+    assert runs == {}
+
+
+@pytest.mark.unit
+def test_a_skill_named_only_in_a_summary_or_a_paste_is_model_started(tmp_path: Path) -> None:
+    runs = _skill_runs_of(
+        tmp_path,
+        [
+            _user(
+                "2026-12-01T10:00:00Z",
+                text="This session is being continued. Earlier the user ran /check-work.",
+                isCompactSummary=True,
+            ),
+            _skill_call("2026-12-01T10:00:05Z", "check-work", "t1"),
+            _user(
+                "2026-12-01T10:10:00Z",
+                text='<pasted_content id="a1">Run /run-evals on wave 2</pasted_content id="a1">',
+            ),
+            _skill_call("2026-12-01T10:10:05Z", "run-evals", "t2"),
+        ],
+    )
+    assert runs == {
+        "check-work": {"user": 0, "model": 1},
+        "run-evals": {"user": 0, "model": 1},
+    }
+
+
+@pytest.mark.unit
+def test_a_path_in_a_prompt_is_not_a_skill_run(tmp_path: Path) -> None:
+    runs = _skill_runs_of(
+        tmp_path,
+        [
+            _user("2026-12-01T10:00:00Z", text="look in /private/tmp and /api for the log"),
+            _assistant("2026-12-01T10:00:05Z"),
+        ],
+    )
+    assert runs == {}
