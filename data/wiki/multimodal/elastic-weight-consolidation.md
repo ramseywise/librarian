@@ -1,8 +1,8 @@
 ---
 title: Elastic Weight Consolidation
-tags: [multimodal, method]
+tags: [multimodal, concept]
 summary: "Elastic weight consolidation adds a quadratic penalty weighted by the diagonal Fisher information, anchoring parameters that mattered for an old task so a fixed-capacity network learns tasks in sequence."
-updated: 2026-11-10
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-kirkpatrick-2017-overcoming-catastrophic-forgetting-neural-networks.md
 ---

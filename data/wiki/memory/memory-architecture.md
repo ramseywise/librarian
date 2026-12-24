@@ -1,8 +1,8 @@
 ---
 title: Memory Architecture
-tags: [memory, langgraph, adk, pattern, concept]
+tags: [memory, langgraph, adk, concept]
 summary: Three-tier cognitive memory model (semantic/episodic/procedural), SQLite implementation pattern, context window management strategies, and self-improving reflection pattern for assistant agents.
-updated: 2026-11-09
+updated: 2026-12-24
 sources:
   - data/raw/claude-docs/playground/docs/research/agentic-ai/memory-architecture.md
 ---

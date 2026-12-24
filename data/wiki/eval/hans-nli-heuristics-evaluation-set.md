@@ -1,8 +1,8 @@
 ---
 title: HANS NLI Heuristics Evaluation Set
-tags: [eval, datasets-and-contamination, benchmark]
+tags: [eval, datasets-and-contamination, reference]
 summary: "HANS is a template-built NLI test set in which three syntactic heuristics (lexical overlap, subsequence, constituent) give the wrong answer; MNLI-trained models, BERT included, score below 10% on most non-entailed cases (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-mccoy-2019-right-wrong-reasons.md
 ---

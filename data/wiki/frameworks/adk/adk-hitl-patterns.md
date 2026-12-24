@@ -1,8 +1,8 @@
 ---
 title: HITL and Interrupt Patterns
-tags: [frameworks, adk, langgraph, pattern, concept]
+tags: [frameworks, adk, langgraph, pattern]
 summary: Six HITL patterns for LangGraph agents — static breakpoints, dynamic interrupt(), clarification loop (budget-bounded), scheduler confirmation gate, tool approval for irreversible actions, and time-travel/replay/fork.
-updated: 2026-11-10
+updated: 2026-12-24
 sources:
   - data/raw/articles/2026-07-19-ai-agents-in-langgraph.md
   - data/raw/claude-docs/playground/docs/research/agentic-ai/hitl-and-interrupts.md

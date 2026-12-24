@@ -1,8 +1,8 @@
 ---
 title: IFEval Verifiable Instruction Following
-tags: [eval, graders-and-metrics, benchmark]
+tags: [eval, graders-and-metrics, reference]
 summary: "IFEval scores instruction following without a human or LLM judge: 541 prompts carry 25 kinds of verifiable instruction, each checked by a deterministic program, reported as strict and loose accuracy at prompt and instruction level."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-zhou-2023-instruction-following-evaluation-large-language.md
 ---

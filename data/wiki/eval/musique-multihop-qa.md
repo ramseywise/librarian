@@ -1,8 +1,8 @@
 ---
 title: MuSiQue Multihop QA
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: "MuSiQue composes filtered single-hop questions into 2-4 hop questions so that no sub-question can be answered without the previous answer; a Longformer-Large model scores 42.3 answer F1 on it against 72.9 on equal-size HotpotQA and 2WikiMultihopQA training sets (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-trivedi-2022-musique.md
 ---

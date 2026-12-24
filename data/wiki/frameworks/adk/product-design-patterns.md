@@ -1,8 +1,8 @@
 ---
 title: Product Design Patterns
-tags: [frameworks, adk, langgraph, concept, pattern]
+tags: [frameworks, adk, langgraph, pattern]
 summary: Product design patterns for embedded assistant agents — three interaction levels, structured output as UI contract, page context awareness, escalation triggers, and tool count budget for routing quality.
-updated: 2026-11-10
+updated: 2026-12-24
 sources:
   - data/raw/claude-docs/playground/docs/research/agentic-ai/va-product-patterns.md
 ---

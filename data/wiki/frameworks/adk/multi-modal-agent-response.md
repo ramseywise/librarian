@@ -1,8 +1,8 @@
 ---
 title: Multi-Modal Agent Response
-tags: [frameworks, adk, mcp, pattern, concept]
+tags: [frameworks, adk, mcp, pattern]
 summary: Agent response pattern where output can include text, data visualizations, interactive UI components, and full task surfaces — moving beyond chat to structured elicitation and guided execution.
-updated: 2026-11-10
+updated: 2026-12-24
 sources:
   - data/raw/notion/2026-04-09-copilot-why-what-how.md
   - data/raw/claude-docs/playground/docs/plans/va-agent-systems.md

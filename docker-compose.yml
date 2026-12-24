@@ -12,11 +12,20 @@
 # project name (own volumes), LIBRARIAN_ENV_FILE (.env.staging) and the host ports. docs/ops/staging.md.
 # Image: LIBRARIAN_IMAGE (default librarian:local, built here). A host sets a registry tag and runs
 # `./librarian upgrade <tag>`, which pulls and never builds (`up --no-build`).
+# Container logs: Docker's json-file driver, rotated, so stdout/stderr (structlog JSON) cannot fill
+# the host disk. At most 5 files of 10 MB per container; `docker compose logs` reads all of them.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
 services:
   # One-shot: creates the two private mountpoints on the host. Docker cannot create a tmpfs
   # mountpoint inside the read-only ./data mount below, and a clean clone has neither directory.
   prepare:
     image: ${LIBRARIAN_IMAGE:-librarian:local}
+    logging: *default-logging
     build:
       context: .
       dockerfile: Dockerfile
@@ -31,6 +40,7 @@ services:
   # TLS and HSTS (docker/Caddyfile). LIBRARIAN_DOMAIN unset = localhost with Caddy's internal CA.
   caddy:
     image: caddy:2.10.2-alpine
+    logging: *default-logging
     depends_on:
       librarian:
         condition: service_healthy
@@ -52,6 +62,7 @@ services:
   # Same mounts as the API, private masks included, so the index never holds a private page.
   indexer:
     image: ${LIBRARIAN_IMAGE:-librarian:local}
+    logging: *default-logging
     depends_on:
       prepare:
         condition: service_completed_successfully
@@ -66,6 +77,7 @@ services:
 
   librarian:
     image: ${LIBRARIAN_IMAGE:-librarian:local}
+    logging: *default-logging
     build:
       context: .
       dockerfile: Dockerfile
@@ -122,6 +134,7 @@ services:
   # `./librarian backup|restore|upgrade` run one-off commands in this service.
   backup:
     image: ${LIBRARIAN_IMAGE:-librarian:local}
+    logging: *default-logging
     profiles: ["backup"]
     depends_on:
       postgres:
@@ -137,6 +150,7 @@ services:
   # User state. Not published on the host: only the librarian service reaches it.
   postgres:
     image: postgres:17
+    logging: *default-logging
     environment:
       POSTGRES_USER: librarian
       POSTGRES_DB: librarian
@@ -157,6 +171,7 @@ services:
   # Neither publishes a host port beyond loopback.
   prometheus:
     image: prom/prometheus:v3.16.0
+    logging: *default-logging
     profiles: ["observability"]
     depends_on:
       - librarian
@@ -181,6 +196,7 @@ services:
 
   blackbox:
     image: prom/blackbox-exporter:v0.29.1
+    logging: *default-logging
     profiles: ["observability"]
     command: ["--config.file=/etc/blackbox/blackbox.yml"]
     volumes:
@@ -189,6 +205,7 @@ services:
 
   grafana:
     image: grafana/grafana:13.2.5
+    logging: *default-logging
     profiles: ["observability"]
     depends_on:
       - prometheus

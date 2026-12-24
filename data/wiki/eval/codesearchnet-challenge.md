@@ -1,8 +1,8 @@
 ---
 title: CodeSearchNet Challenge
-tags: [eval, code, benchmark]
+tags: [eval, code, reference]
 summary: "CodeSearchNet pairs a corpus of about 6 million functions in six languages with 99 natural-language queries carrying about 4k expert relevance labels; in the baselines, a bag-of-words encoder led on the human-labelled challenge while self-attention led on the docstring proxy task (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-husain-2019-codesearchnet-challenge.md
   - data/raw/papers/2026-11-06-zhang-2023-unifying-perspectives-nlp-software-engineering.md

@@ -1,8 +1,8 @@
 ---
 title: NLI Annotation Artifacts and Hard/Easy Splits
-tags: [eval, datasets-and-contamination, benchmark]
+tags: [eval, datasets-and-contamination, reference]
 summary: "A classifier that sees only the hypothesis predicts SNLI labels at 67.0% and MultiNLI at 53.9% matched (self-reported); splitting the test sets by whether it is right gives Hard and Easy subsets on which NLI models drop sharply."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-gururangan-2018-annotation-artifacts-natural-language-inference.md
 ---

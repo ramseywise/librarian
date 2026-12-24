@@ -110,8 +110,8 @@ testing, nothing run on a host.
   limit, and every request body is capped at 16 MiB. A test walks the live route table, so a new route without auth
   fails CI. The study-write POSTs and the voice offer routes take a higher per-user limit
   (`LIBRARIAN_WRITE_RATE_LIMIT`, default 300 per window).
-- S10 widened: `logs/retrieval.jsonl` can be pruned by age (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 0 keeps
-  all). `docs/operations.md` lists every stream and its bound. Open: `audit` rows, used `login_tokens` and container
+- S10 widened: `logs/retrieval.jsonl` can be pruned by age (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 90
+  since 2026-12-24, was 0). `docs/operations.md` lists every stream and its bound. Open: `audit` rows, used `login_tokens` and container
   stderr have none.
 - New, fixed here: on a case-insensitive filesystem (macOS, Windows) `read_page("PRIVATE/<page>.md")` passed the
   private-path guard, because it compared resolved paths case-sensitively (`retrieval/corpus.py`, `is_under_private`).
@@ -125,4 +125,5 @@ testing, nothing run on a host.
 - Dependency scan, run for the first time (`pip-audit`, `npm audit`): docutils and transformers were upgraded past
   their advisories and `npm audit fix` cleared the three high findings in the web app's runtime tree. Open: pillow
   13.0.0 (CVE-2026-137940, no fixed version listed) and one moderate finding in a lint-only dependency. CI has no scan
-  step yet.
+  step yet. (2026-12-24: a non-blocking `audit` job was added to `ci.yml`; the pillow advisory is ignored there by id,
+  still with no fixed version.)

@@ -203,19 +203,34 @@ def dead_sources(wiki_dir: Path, root: Path) -> list[Finding]:
     """Public pages whose `sources:` name a local path that is not on disk (URLs are skipped).
 
     Paths are repo-relative (`data/raw/...`) and resolved against `root`. A trailing slash names
-    a directory. Private pages are not read: this is public output.
+    a directory. Private pages are not read: this is public output. A page with a missing source
+    and none left (no URL, no path that exists) also gets a BLOCKER: nothing it says can be
+    re-read, which is what a deleted source leaves behind (`librarian ingest stale`). Without a
+    raw tree under `root` (a clone: the raw tree is not in git) nothing can be judged, so
+    nothing is reported.
     """
+    if not (root / "data" / "raw").is_dir():
+        return []
     out: list[Finding] = []
     for page in _public_pages(wiki_dir):
         if not page.scored or not page.parsed:
             continue
         meta = fm(frontmatter.loads(page.path.read_text(errors="replace")))
+        dead: list[str] = []
+        live = 0
         for entry in page_sources(meta):
             text = entry.strip()
-            if not text or text.startswith(("http://", "https://")):
+            if not text:
                 continue
-            if not (root / text).exists():
-                out.append(Finding("WARN", page.rel, f"source not on disk: {text}"))
+            if text.startswith(("http://", "https://")) or (root / text).exists():
+                live += 1
+            else:
+                dead.append(text)
+        out += [Finding("WARN", page.rel, f"source not on disk: {text}") for text in dead]
+        if dead and not live:
+            out.append(
+                Finding("BLOCKER", page.rel, "unsupported: no `sources:` entry is left on disk")
+            )
     return out
 
 

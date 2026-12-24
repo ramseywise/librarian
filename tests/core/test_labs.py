@@ -8,10 +8,15 @@ dependencies are installed and no network is touched.
 
 from __future__ import annotations
 
+import asyncio
 import io
 import json
+import os
+import signal
+import subprocess
 import sys
 import tarfile
+import time
 from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
@@ -513,12 +518,92 @@ def test_run_route_caps_file_count_and_total_request_size(
         get_settings.cache_clear()
 
 
+# ---- the API dies mid-run ----
+
+LONG_LAB = """import os, time
+print("pid", os.getpid(), flush=True)
+time.sleep(300)
+"""
+
+DYING_API = """import asyncio, sys
+from pathlib import Path
+from librarian.courses import labs
+from librarian.courses.lab_runner import LocalRunner, RunRequest
+
+courses = Path({courses!r})
+labs.COURSES_DIR = courses
+lab = labs.get({lab!r})
+runner = LocalRunner(timeout_s=300, sources_root=courses / "no-sources", courses_dir=courses)
+
+async def main():
+    async for event in runner.run(RunRequest(lab)):
+        if event.get("stream") == "stdout":
+            print(event["text"], end="", flush=True)
+
+asyncio.run(main())
+"""
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+async def test_a_lab_dies_with_a_killed_api_and_the_next_run_sweeps_its_copy(
+    tree: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`kill -9` of the process that started a lab: the guard kills the lab, a later run the copy."""
+    lab_id = f"{MOD}/practice/importance_noise.py"
+    (tree / lab_id).write_text(LONG_LAB)
+    stage_root = tmp_path / "stage"
+    stage_root.mkdir()
+    api = subprocess.Popen(
+        [sys.executable, "-c", DYING_API.format(courses=str(tree), lab=lab_id)],
+        stdout=subprocess.PIPE,
+        text=True,
+        env={**os.environ, "TMPDIR": str(stage_root)},
+    )
+    try:
+        assert api.stdout is not None
+        line = next(ln for ln in iter(api.stdout.readline, "") if ln.startswith("pid "))
+        lab_pid = int(line.split()[1])
+        assert _alive(lab_pid)
+        api.send_signal(signal.SIGKILL)
+        api.wait(timeout=10)
+        deadline = time.monotonic() + 10
+        while _alive(lab_pid):
+            assert time.monotonic() < deadline, "the lab outlived the process that started it"
+            await asyncio.sleep(0.1)
+    finally:
+        api.kill()
+    left = list(stage_root.glob("lab-run-*"))
+    assert len(left) == 1, "the killed process leaves its staged copy"
+    os.utime(left[0], (0, 0))  # old enough for the sweep, without waiting out the time limit
+    monkeypatch.setattr(lab_runner.tempfile, "tempdir", str(stage_root))
+    (tree / lab_id).write_text(SCRIPT)
+    events = await _events(_runner(tree, tmp_path), RunRequest(_lab(lab_id)))
+    assert events[-1]["type"] == "done" and events[-1]["exit"] == 0
+    assert not list(stage_root.glob("lab-run-*"))
+
+
+@pytest.mark.unit
+async def test_a_lab_killed_by_a_signal_reports_that_signal(tree: Path, tmp_path: Path) -> None:
+    lab_id = f"{MOD}/practice/importance_noise.py"
+    (tree / lab_id).write_text("import os, signal\nos.kill(os.getpid(), signal.SIGTERM)\n")
+    events = await _events(_runner(tree, tmp_path), RunRequest(_lab(lab_id)))
+    assert events[-1]["type"] == "done" and events[-1]["timedOut"] is False
+    assert events[-1]["exit"] != 0
+
+
 # ---- the container runner ----
 #
 # Against a fake `docker` that records what it was asked to do. It never starts a container:
 # it logs each call's arguments, prints a line for the lab's command and hands back a tar of
 # figures. What a real container enforces (no network, a read-only filesystem, the limits) is
-# not tested here: `docs/status.md` records the hand run against real Docker.
+# not tested here: `tests/core/test_lab_container_docker.py` does that against real Docker.
 
 SHIM = """#!{python}
 import io, json, os, sys, tarfile, time
@@ -676,6 +761,39 @@ async def test_a_run_past_the_time_limit_is_stopped_and_removed(
     assert done["timedOut"] is True and done["exit"] != 0 and done["seconds"] < 10
     assert not [e for e in events if e["type"] == "image"]
     assert _calls(docker_log)[-1][0] == "rm"
+
+
+@pytest.mark.unit
+def test_the_sweep_removes_only_old_staged_copies_of_its_own_runner(tmp_path: Path) -> None:
+    old, young, local = (
+        tmp_path / "lab-box-old",
+        tmp_path / "lab-box-young",
+        tmp_path / "lab-run-old",
+    )
+    for path in (old, young, local):
+        (path / "tree").mkdir(parents=True)
+    past = time.time() - 1000
+    os.utime(old, (past, past))
+    os.utime(local, (past, past))  # the local runner's: not this sweep's to remove
+    assert lab_runner.sweep_staged(lab_container.STAGE_PREFIX, 500, tmp_path) == 1
+    assert not old.exists() and young.exists() and local.exists()
+    assert lab_runner.sweep_staged(lab_container.STAGE_PREFIX, 500, tmp_path) == 0
+    assert lab_runner.sweep_staged(lab_runner.STAGE_PREFIX, 500, tmp_path) == 1
+    assert not local.exists() and young.exists()
+
+
+@pytest.mark.unit
+async def test_a_run_sweeps_a_copy_a_killed_process_left(
+    tree: Path, tmp_path: Path, docker_log: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stage_root = tmp_path / "stage"
+    leaked = stage_root / "lab-box-leaked"
+    leaked.mkdir(parents=True)
+    os.utime(leaked, (0, 0))
+    monkeypatch.setattr(lab_container.tempfile, "tempdir", str(stage_root))
+    lab = _lab(f"{MOD}/practice/importance_noise.py")
+    await _events(_container(tree, tmp_path), RunRequest(lab))
+    assert not leaked.exists() and not list(stage_root.iterdir())
 
 
 @pytest.mark.unit

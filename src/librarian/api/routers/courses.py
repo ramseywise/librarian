@@ -17,6 +17,7 @@ from librarian.api.security import SignedIn, compute_rate_limit, write_rate_limi
 from librarian.config import get_settings
 from librarian.courses import catalog as lib
 from librarian.courses import lab_runner, labs, progress, slides, sources, study
+from librarian.courses.attempts import ANSWER_MAX_CHARS
 
 router = APIRouter(prefix="/api/courses")
 
@@ -202,14 +203,25 @@ def quiz_reveal(user: SignedIn, body: QuizReveal) -> dict[str, Any]:
 class DrillResult(BaseModel):
     drill: str
     result: Literal["pass", "fail", "revealed"]
+    # What the learner typed. Optional; stored for its owner only (`GET /drill-answers/...`).
+    answer: str | None = Field(default=None, max_length=ANSWER_MAX_CHARS)
 
 
 @router.post("/drill-results", dependencies=[Depends(write_rate_limit("study"))])
 def drill_result(user: SignedIn, body: DrillResult) -> dict[str, bool]:
-    logged = study.record_drill(user, body.drill, body.result)
+    logged = study.record_drill(user, body.drill, body.result, body.answer)
     if logged is None:
         raise HTTPException(status_code=404, detail="no such drill")
     return {"logged": logged}
+
+
+@router.get("/drill-answers/{drill:path}")
+def drill_answers(user: SignedIn, drill: str) -> dict[str, Any]:
+    """What the caller typed on their own past runs of one drill, newest first. Never another user's."""
+    found = study.drill_answers(user, drill)
+    if found is None:
+        raise HTTPException(status_code=404, detail="no such drill")
+    return {"drill": drill, "answers": found}
 
 
 @router.get("/study")

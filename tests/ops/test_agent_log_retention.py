@@ -133,10 +133,10 @@ def test_the_retrieval_prune_covers_the_live_file_and_the_rotated_one(tmp_path: 
     assert not list(tmp_path.glob("*.tmp"))
 
 
-def test_the_retrieval_prune_is_off_by_default_and_honours_dry_run(tmp_path: Path) -> None:
+def test_the_retrieval_prune_defaults_to_90_days_and_honours_dry_run(tmp_path: Path) -> None:
     live = tmp_path / "retrieval.jsonl"
     live.write_text(_line(400) + "not json\n")
-    assert get_settings().retrieval_log_retention_days == 0
+    assert get_settings().retrieval_log_retention_days == 90
     assert prune_retrieval_log(tmp_path, 0, now=NOW).removed == 0
     res = prune_retrieval_log(tmp_path, 30, now=NOW, dry_run=True)
     assert (res.removed, res.unreadable) == (1, 1)
@@ -155,7 +155,7 @@ def test_a_held_retrieval_lock_skips_the_run(tmp_path: Path) -> None:
     assert res.skipped and live.read_text() == _line(400)
 
 
-def test_the_cli_prunes_the_retrieval_log_only_when_a_window_is_given(
+def test_the_cli_prunes_the_retrieval_log_by_the_default_window_or_the_one_given(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setenv("LIBRARIAN_LOGS_DIR", str(tmp_path))
@@ -167,8 +167,10 @@ def test_the_cli_prunes_the_retrieval_log_only_when_a_window_is_given(
         "".join(json.dumps({"ts": (real - timedelta(days=d)).isoformat()}) + "\n" for d in (60, 1))
     )
     assert cli.main(["prune-logs"]) == 0
-    assert "retrieval-log" not in capsys.readouterr().out
+    assert "removed 0 retrieval-log lines older than 90 days" in capsys.readouterr().out
     assert len(live.read_text().splitlines()) == 2
+    assert cli.main(["prune-logs", "--retrieval-days", "0"]) == 0
+    assert "retrieval-log" not in capsys.readouterr().out
     assert cli.main(["prune-logs", "--retrieval-days", "30"]) == 0
     assert "removed 1 retrieval-log lines" in capsys.readouterr().out
     assert len(live.read_text().splitlines()) == 1

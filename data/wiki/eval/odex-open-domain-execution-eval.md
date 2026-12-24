@@ -1,8 +1,8 @@
 ---
 title: ODEX Open-Domain Execution-Based Code Evaluation
-tags: [eval, code, benchmark]
+tags: [eval, code, reference]
 summary: "ODEX has 945 natural-language-to-Python problems over 79 libraries with 1,707 human-written tests in four languages; Codex pass@1 is much lower on library-using (open-domain) problems, and one random test overstates pass@1 when a problem has three or more tests (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-wang-2023-execution-based-evaluation-open-domain.md
   - data/raw/papers/2026-11-08-fan-2023-large-language-models-software-engineering.md

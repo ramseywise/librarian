@@ -1,8 +1,8 @@
 ---
 title: EvalPlus and HumanEval+
-tags: [eval, code, benchmark, conflict]
+tags: [eval, code, reference, conflict]
 summary: "EvalPlus grows HumanEval's tests about 80x by mutating ChatGPT-written seed inputs and checking against re-implemented ground truths; across 26 LLMs pass@k falls by up to 19.3-28.9% and 18 of 164 original reference solutions turn out defective (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-liu-2023-your-code-generated-chatgpt-really.md
   - data/raw/papers/2026-11-08-fan-2023-large-language-models-software-engineering.md

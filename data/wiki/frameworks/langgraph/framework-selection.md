@@ -1,8 +1,8 @@
 ---
 title: Framework Selection — LangChain vs LangGraph vs Deep Agents
-tags: [frameworks, langgraph, deep-agents, concept, comparison]
+tags: [frameworks, langgraph, deep-agents, comparison]
 summary: Decision guide for choosing between LangChain, LangGraph, and Deep Agents — layered frameworks where higher layers add planning, memory, and middleware on top of lower ones.
-updated: 2026-11-10
+updated: 2026-12-24
 sources:
   - data/raw/articles/2026-07-19-autogen-agentic-design-patterns.md
   - data/raw/articles/2026-07-19-agentic-ai-frameworks-exploration.md

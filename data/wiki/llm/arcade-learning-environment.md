@@ -1,8 +1,8 @@
 ---
 title: Arcade Learning Environment
-tags: [llm, reinforcement-learning, benchmark]
+tags: [llm, reinforcement-learning, reference]
 summary: "The Arcade Learning Environment wraps the Atari 2600 emulator as an RL environment with a train/test split over games; its 2013 paper benchmarks five linear Sarsa(lambda) agents and two search agents on 55 games, and search won most games (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-bellemare-2013-arcade-learning-environment.md
 ---

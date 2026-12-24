@@ -183,8 +183,8 @@ def level_progress(user: User) -> dict[str, dict[str, dict[str, int]]]:
 # ── drills ─────────────────────────────────────────────────────────────────
 
 
-def record_drill(user: User, lesson_id: str, result: str) -> bool | None:
-    """Store one drill run done in the app. None when `lesson_id` is not a drill."""
+def record_drill(user: User, lesson_id: str, result: str, answer: str | None = None) -> bool | None:
+    """Store one drill run done in the app, with what was typed if given. None when `lesson_id` is not a drill."""
     rec = catalog.catalog().lessons.get(lesson_id)
     if rec is None or rec.kind != "drill":
         return None
@@ -195,7 +195,19 @@ def record_drill(user: User, lesson_id: str, result: str) -> bool | None:
         lesson_id,
         result,
         payload={"track": rec.drill.get("track"), "difficulty": rec.drill.get("difficulty")},
+        answer=answer,
     )
+
+
+def drill_answers(user: User, lesson_id: str) -> list[dict[str, str]] | None:
+    """What `user` typed on past runs of one drill, newest first. None when `lesson_id` is not a drill."""
+    rec = catalog.catalog().lessons.get(lesson_id)
+    if rec is None or rec.kind != "drill":
+        return None
+    return [
+        {"ts": a.ts.isoformat(), "result": a.result, "answer": a.answer}
+        for a in attempts.answers(user.id, lesson_id)
+    ]
 
 
 def next_drill(user: User) -> dict[str, Any] | None:

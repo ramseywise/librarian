@@ -16,6 +16,12 @@ leaves the file where it is.
 
 Writes never raise: a store that cannot be written must not interrupt studying, so `record`
 reports False and the route says `logged: false`.
+
+An attempt may carry what the learner typed (`answer`, drills only today). It is the most personal
+column here: `answers` reads it for its owner and nothing else selects it, so it reaches no
+search index, MCP tool, export or log line. Only the newest `LIBRARIAN_DRILL_ANSWERS_KEPT` texts
+per user and item are kept; an older attempt keeps its row and result and loses the text.
+Deleting the account deletes the rows (`ON DELETE CASCADE` on `user_id`).
 """
 
 from __future__ import annotations
@@ -28,7 +34,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import Connection, Engine, Row, select
+from sqlalchemy import Connection, Engine, Row, select, update
 from sqlalchemy.exc import SQLAlchemyError
 
 from librarian import accounts
@@ -55,6 +61,9 @@ RESULTS: dict[str, tuple[str, ...]] = {
     "concept_grade": ("pass", "fail"),
 }
 GOOD = {"knew", "correct", "pass"}
+# Ceiling on one stored answer, enforced at the API boundary (a long worked solution fits; a
+# pasted file does not).
+ANSWER_MAX_CHARS = 20_000
 
 
 @dataclass(frozen=True)
@@ -85,13 +94,20 @@ def record(
     *,
     payload: dict[str, Any] | None = None,
     ts: str | None = None,
+    answer: str | None = None,
 ) -> bool:
-    """Store one graded event. False when the store cannot be written; ValueError on a bad kind/result."""
+    """Store one graded event. False when the store cannot be written; ValueError on a bad kind/result.
+
+    `answer` is what the learner typed, kept as typed; blank is stored as no answer.
+    """
     if result not in RESULTS.get(kind, ()):
         raise ValueError(f"{result!r} is not a result of kind {kind!r}")
     when = parse_ts(ts) if ts else datetime.now(UTC)
     if when is None:
         raise ValueError(f"unreadable timestamp {ts!r}")
+    typed = answer if answer and answer.strip() else None
+    if typed is not None and len(typed) > ANSWER_MAX_CHARS:
+        raise ValueError(f"answer is longer than {ANSWER_MAX_CHARS} characters")
     try:
         engine = get_engine()
         _import_legacy(engine)
@@ -106,11 +122,51 @@ def record(
                 scope=scope,
                 result=result,
                 payload=json.dumps(payload, ensure_ascii=False) if payload else None,
+                answer=typed,
             )
+            if typed is not None:
+                _trim_answers(conn, user_id, kind, item, get_settings().drill_answers_kept)
     except (SQLAlchemyError, OSError) as e:
         log.warning("attempts.write_failed", error=str(e))
         return False
     return True
+
+
+def _trim_answers(conn: Connection, user_id: str, kind: str, item: str, keep: int) -> None:
+    """Blank the answer text of all but `user_id`'s newest `keep` answered attempts at `item`."""
+    t = tables.attempts
+    mine = (t.c.user_id == user_id, t.c.kind == kind, t.c.item == item, t.c.answer.is_not(None))
+    old = conn.execute(
+        select(t.c.id).where(*mine).order_by(t.c.ts.desc(), t.c.id.desc()).offset(keep)
+    ).scalars()
+    if ids := list(old):
+        conn.execute(update(t).where(t.c.id.in_(ids)).values(answer=None))
+
+
+@dataclass(frozen=True)
+class Answer:
+    ts: datetime
+    result: str
+    answer: str
+
+
+def answers(user_id: str, item: str, kind: str = "drill") -> list[Answer]:
+    """What `user_id` typed at `item`, newest first. Only ever `user_id`'s own rows."""
+    t = tables.attempts
+    stmt = (
+        select(t.c.ts, t.c.result, t.c.answer)
+        .where(t.c.user_id == user_id, t.c.kind == kind, t.c.item == item, t.c.answer.is_not(None))
+        .order_by(t.c.ts.desc(), t.c.id.desc())
+    )
+    try:
+        with get_engine().connect() as conn:
+            rows = conn.execute(stmt).all()
+    except (SQLAlchemyError, OSError) as e:
+        log.warning("attempts.read_failed", error=str(e))
+        return []
+    return [
+        Answer(r.ts if r.ts.tzinfo else r.ts.replace(tzinfo=UTC), r.result, r.answer) for r in rows
+    ]
 
 
 def _parse(row: Row[Any, Any, Any, Any, Any, Any]) -> Attempt:

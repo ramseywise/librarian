@@ -15,7 +15,9 @@ folder, cloned (copy-on-write on APFS and reflink filesystems) from the course r
 The edits are written into the copy, never into either tree, and the copy is deleted afterwards.
 The command is an argv (no shell) with a cleaned environment (no provider key unless
 LIBRARIAN_LAB_FORWARD_KEYS is on, and then only for an online lab), in its own process group so a
-timeout or a closed stream kills everything it started. It is no sandbox: the API only exposes it
+timeout or a closed stream kills everything it started. The command runs under `lab_guard.py`,
+which kills that group if this process dies first (`kill -9` included), so a lab never outlives
+the API. The copy it leaves in that case is swept by a later run (`sweep_staged`). It is no sandbox: the API only exposes it
 when `dev_run_labs` is on and public mode is off.
 
 `ContainerRunner` (`courses.lab_container`, chosen with LIBRARIAN_LAB_RUNNER=container) implements
@@ -59,6 +61,11 @@ IMAGE_MIME = {
     ".jpeg": "image/jpeg",
 }
 CONCURRENT_RUNS = 2
+# Staged copies on the host. The container runner has its own prefix; neither sweeps the other's.
+STAGE_PREFIX = "lab-run-"
+# A staged copy is swept once it is this much older than its run can be.
+SWEEP_SLACK_S = 60
+GUARD = Path(__file__).with_name("lab_guard.py")
 # What a lab's process sees of this environment. Provider keys are never among it unless
 # LIBRARIAN_LAB_FORWARD_KEYS is on, and then only for labs that call a provider.
 ENV_KEEP = ("PATH", "HOME", "LANG", "LC_ALL", "LC_CTYPE", "USER", "LOGNAME", "SHELL")
@@ -185,6 +192,27 @@ def stage(
     return Staged(tree, tmp, practice, cwd)
 
 
+def sweep_staged(prefix: str, max_age_s: float, root: Path | None = None) -> int:
+    """Remove staged copies older than `max_age_s` that a killed process left; how many went.
+
+    Age is the directory's own modification time, set when the copy was staged. A copy younger
+    than the limit may belong to a live run of this or another worker and is left alone.
+    """
+    root = root or Path(tempfile.gettempdir())
+    cutoff, removed = time.time() - max_age_s, 0
+    for path in root.glob(f"{prefix}*"):
+        try:
+            stale = path.is_dir() and not path.is_symlink() and path.stat().st_mtime < cutoff
+        except OSError:
+            continue
+        if stale:
+            shutil.rmtree(path, ignore_errors=True)
+            removed += 1
+    if removed:
+        log.warning("lab_runner.swept_staged", prefix=prefix, removed=removed)
+    return removed
+
+
 @dataclass
 class Outcome:
     """What `stream_output` found out besides the text: set by the time it is exhausted."""
@@ -262,7 +290,9 @@ class LocalRunner:
             yield {"type": "error", "message": "uv is not on PATH, so no lab can run here."}
             return
         async with self._slots:
-            work = Path(tempfile.mkdtemp(prefix="lab-"))
+            # What a killed process left behind: its lab died with it (lab_guard), the copy did not.
+            await asyncio.to_thread(sweep_staged, STAGE_PREFIX, self.timeout_s + SWEEP_SLACK_S)
+            work = Path(tempfile.mkdtemp(prefix=STAGE_PREFIX))
             try:
                 async for event in self._run_in(
                     work, request, (uv, *command.argv[1:]), command.cwd
@@ -300,11 +330,16 @@ class LocalRunner:
             }
         log.info("lab_runner.start", lab=lab.id, mode=request.mode, edited=len(request.files))
         started = time.monotonic()
+        # stdin is a pipe nobody writes to: it closes when this process dies, which is how the
+        # guard learns of it. The lab itself gets no stdin.
         proc = await asyncio.create_subprocess_exec(
+            sys.executable,
+            "-I",
+            str(GUARD),
             *argv,
             cwd=cwd,
             env=_env(lab, tmp),
-            stdin=asyncio.subprocess.DEVNULL,
+            stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
             start_new_session=True,

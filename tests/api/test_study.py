@@ -182,6 +182,37 @@ def test_drill_runs_are_stored_and_shown_in_practice(client: TestClient) -> None
     assert row["attempts"]["count"] == 1 and row["attempts"]["score"] == "fail"
 
 
+def test_a_typed_drill_answer_is_stored_and_read_back_by_its_owner(client: TestClient) -> None:
+    lesson = f"{MOD}/d-easy"
+    post = client.post
+    assert client.get(f"/api/courses/drill-answers/{lesson}").json() == {
+        "drill": lesson,
+        "answers": [],
+    }
+    typed = "SELECT 1;\n  -- mine"
+    assert post(
+        "/api/courses/drill-results", json={"drill": lesson, "result": "fail", "answer": typed}
+    ).json() == {"logged": True}
+    post("/api/courses/drill-results", json={"drill": lesson, "result": "pass"})  # no answer
+    got = client.get(f"/api/courses/drill-answers/{lesson}").json()["answers"]
+    assert [(a["result"], a["answer"]) for a in got] == [("fail", typed)]
+    assert got[0]["ts"].endswith("+00:00")
+    # Over the ceiling is a 422 and stores nothing; a lesson that is not a drill is a 404.
+    too_long = "x" * (attempts.ANSWER_MAX_CHARS + 1)
+    assert (
+        post(
+            "/api/courses/drill-results",
+            json={"drill": lesson, "result": "pass", "answer": too_long},
+        ).status_code
+        == 422
+    )
+    assert len(client.get(f"/api/courses/drill-answers/{lesson}").json()["answers"]) == 1
+    assert client.get(f"/api/courses/drill-answers/{MOD}/intro").status_code == 404
+    # The answer text is in no other study read.
+    for path in ("/api/courses/practice", "/api/courses/study", "/api/courses/study-progress"):
+        assert "-- mine" not in client.get(path).text
+
+
 def test_imported_drill_log_and_app_runs_merge(
     client: TestClient, tmp_path: Path, owner: User
 ) -> None:

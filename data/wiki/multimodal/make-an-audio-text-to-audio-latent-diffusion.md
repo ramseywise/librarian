@@ -1,8 +1,8 @@
 ---
 title: Make-An-Audio Text-to-Audio Latent Diffusion
-tags: [multimodal, speech-and-audio, method]
+tags: [multimodal, speech-and-audio, concept]
 summary: "Make-An-Audio generates audio with a spectrogram latent diffusion model conditioned on CLAP text embeddings, using distill-then-reprogram pseudo prompts to exploit audio without captions."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-huang-2023-make-audio.md
 ---

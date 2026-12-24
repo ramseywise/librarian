@@ -140,9 +140,10 @@ last-audit: 2026-07-20
   src/librarian/tools/codemap/, src/librarian/api/hosted_mcp.py
 - contract: Wiki + codemap tools exposed to other agents are an external
   interface; signature changes and additions are drift needing justification.
-- budget: 12 tools; additions need justification in the PR
+- budget: 14 tools (raised from 12 on 2026-12-24, issue #220, rather than
+  break clients by dropping two); additions need justification in the PR
 - current: 14 on the local stdio server — 7 wiki and course + 7 codemap — which
-  is over the budget of 12; raise the budget or drop two (human decision). The
+  is at the budget. The
   hosted /mcp endpoint offers 5, all read-only wiki tools (2026-12-17)
 
 ### Backend agent graph

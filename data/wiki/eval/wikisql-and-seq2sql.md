@@ -1,8 +1,8 @@
 ---
 title: WikiSQL and Seq2SQL
-tags: [eval, code, benchmark]
+tags: [eval, code, reference]
 summary: "WikiSQL is 80,654 hand-annotated question, SQL and table examples over 24,241 tables; Seq2SQL, which trains the WHERE clause with REINFORCE on an execution reward, reached 59.4% execution accuracy on the test split, 2.3 points above its no-RL variant (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-zhong-2017-seq2sql.md
 ---

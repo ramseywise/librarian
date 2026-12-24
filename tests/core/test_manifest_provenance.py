@@ -79,6 +79,31 @@ def test_old_entries_load_without_run_id_and_are_not_rewritten(mf: Path) -> None
     assert (mf / "manifest.jsonl").read_text() == before
 
 
+def test_migrate_keys_renames_the_old_date_key_and_invents_no_run_id(
+    mf: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    current = {"path": "data/raw/a.md", "hash": "sha256:1", "ingested_at": "2026-01-01"}
+    old = {"path": "data/raw/c.md", "hash": "sha256:0", "ingested": "2026-02-02", "wiki_pages": []}
+    (mf / "manifest.jsonl").write_text(json.dumps(current) + "\n" + json.dumps(old) + "\n")
+    before = (mf / "manifest.jsonl").read_text()
+
+    assert m.main(["migrate-keys", "--dry-run"]) == 0
+    assert "would rename `ingested` to `ingested_at` in 1 entries" in capsys.readouterr().out
+    assert (mf / "manifest.jsonl").read_text() == before
+
+    assert m.migrate_keys() == ["data/raw/c.md"]
+    rows = m._load()
+    assert rows["data/raw/a.md"] == current
+    assert list(rows["data/raw/c.md"].items()) == [
+        ("path", "data/raw/c.md"),
+        ("hash", "sha256:0"),
+        ("ingested_at", "2026-02-02"),
+        ("wiki_pages", []),
+    ]
+    assert m.field_coverage()["run_id"] == 0
+    assert m.migrate_keys() == []  # idempotent
+
+
 def test_cli_provenance_and_fields(mf: Path, capsys: pytest.CaptureFixture[str]) -> None:
     a = _raw(mf, "a.md")
     m.mark(a, ["data/wiki/rag/p.md"], run_id="run-9")

@@ -1,4 +1,4 @@
-"""`librarian ops backup|restore|upgrade|schedule|list|prune-logs`.
+"""`librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db`.
 
 Exit codes: 0 ok, 1 failed (a failed backup also emails the owner), 2 usage, 3 `upgrade --no-take`
 found no fresh backup. The `./librarian` wrapper turns these into the compose steps.
@@ -63,7 +63,12 @@ def _parser() -> argparse.ArgumentParser:
         "--retrieval-days",
         type=int,
         default=None,
-        help="default LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS (0: keep all)",
+        help="default LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS (90; 0 keeps all)",
+    )
+    p.add_argument("--dry-run", action="store_true", help="count what would go; change nothing")
+
+    p = sub.add_parser(
+        "prune-db", help="delete audit rows past their window and expired sign-in tokens"
     )
     p.add_argument("--dry-run", action="store_true", help="count what would go; change nothing")
 
@@ -133,6 +138,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                     f"{verb} {res.removed} retrieval-log lines older than {r_days} days; "
                     f"kept {res.kept}"
                 )
+            return 0
+        if args.verb == "prune-db":
+            verb = "would remove" if args.dry_run else "removed"
+            for table, rows in schedule.prune_db(settings, dry_run=args.dry_run).items():
+                print(f"{verb} {rows} rows from {table}")
             return 0
         names = [n for n in open_storage(settings).names() if n.endswith(".manifest.json")]
         print("\n".join(names))

@@ -175,6 +175,7 @@ def test_schedule_pings_the_dead_man_monitor_only_after_a_backup_that_succeeded(
     monkeypatch.setattr(mailer, "transport", httpx.MockTransport(handler))
     monkeypatch.setattr(schedule, "prune", lambda *_a: 0)
     monkeypatch.setattr(schedule, "get_engine", lambda: None)
+    monkeypatch.setattr(schedule, "prune_db", lambda _s: {})
     monkeypatch.setenv("LIBRARIAN_BACKUP_PING_URL", "https://hc.example/ping/abc")
 
     def run(backup) -> None:  # noqa: ANN001
@@ -346,5 +347,6 @@ def test_ops_group_is_registered() -> None:
         "schedule",
         "list",
         "prune-logs",
+        "prune-db",
     }
     assert all(v.target == "librarian.ops.cli:main" for v in cli.GROUPS["ops"].values())

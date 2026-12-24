@@ -1,8 +1,8 @@
 ---
 title: SNLI and MultiNLI Crowdsourced NLI Corpora
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: SNLI (570,152 pairs written against image captions) and MultiNLI (433k pairs over ten genres, with matched and mismatched test sets) are the two crowdsourced entailment/neutral/contradiction corpora; both papers report 2015-2018 baselines.
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-bowman-2015-large-annotated-corpus-learning-natural.md
   - data/raw/papers/2026-11-08-williams-2018-broad-coverage-challenge-corpus-sentence.md

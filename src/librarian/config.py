@@ -295,6 +295,16 @@ class Settings(BaseSettings):
     feedback_retention_days: int = Field(
         default=180, ge=1, validation_alias=_env("LIBRARIAN_FEEDBACK_RETENTION_DAYS")
     )
+    # Audit trail (`audit` table: sign-ins, key and account changes): rows older than this many
+    # days are deleted daily by the backup service and by `librarian ops prune-db`. 0 keeps all.
+    audit_retention_days: int = Field(
+        default=365, ge=0, validation_alias=_env("LIBRARIAN_AUDIT_RETENTION_DAYS")
+    )
+    # Typed drill answers (`attempts.answer`): how many of a user's newest answers to one drill
+    # keep their text. Older attempts keep their row and result.
+    drill_answers_kept: int = Field(
+        default=20, ge=1, validation_alias=_env("LIBRARIAN_DRILL_ANSWERS_KEPT")
+    )
     # Agent log (logs/agent.jsonl: query text and user ids): lines older than this many days are
     # dropped, daily by the API process and on demand by `librarian ops prune-logs`. 0 keeps all.
     agent_log_retention_days: int = Field(
@@ -302,10 +312,11 @@ class Settings(BaseSettings):
     )
     # Retrieval log (logs/retrieval.jsonl and its one rotated generation: every search query,
     # strangers' included on a public /mcp). Lines older than this many days are dropped by the
-    # same daily task and command. 0 keeps all, bounded only by size (two files of 5 MB): the
-    # default, because /compact-wiki and the gap list read this history as evidence.
+    # same daily task and command. 0 keeps all, bounded only by size (two files of 5 MB).
+    # /compact-wiki and the gap list read this history as evidence, so they see at most this
+    # window (default decided in issue #219).
     retrieval_log_retention_days: int = Field(
-        default=0, ge=0, validation_alias=_env("LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS")
+        default=90, ge=0, validation_alias=_env("LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS")
     )
     # Compute routes (/api/tools, /api/graph, /api/layout/umap): requests per user per window,
     # counted across workers (accounts.rate_limits). The UMAP fit is the dearest, so it has its own
