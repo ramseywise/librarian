@@ -1,6 +1,6 @@
 ---
 title: 'Applied analyses: multiple choice and worked problems'
-summary: Interview-style questions on this module, 3 multiple choice and 4 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 4 multiple choice and 4 worked problems with a numeric answer.
 questions:
 - id: o5
   depth: intro
@@ -74,6 +74,22 @@ questions:
   answer: '4.5'
   explanation: 'Multiply the factors: 1.10 × 0.95 × 1.00 = 1.045, a rise of 4.5%. Adding the percentages would give
     5%, which is close only because the changes are small.'
+- id: x4
+  depth: deep
+  topic: censoring
+  prompt: Kaplan-Meier assumes independent censoring. Suppose the subscribers closest to cancelling are also the
+    most likely to drop out of the data before they cancel. What happens to the estimated survival curve?
+  options:
+  - It overstates survival, and the data alone cannot reveal that
+  - It understates survival, because censored subscribers are counted as cancelled
+  - It is unaffected, because a censored subscriber leaves the risk set
+  - It stays unbiased and only its confidence band widens
+  answer: It overstates survival, and the data alone cannot reveal that
+  explanation: Kaplan-Meier treats those still at risk as representative of the ones who were censored. If the censored
+    were about to leave, the people left in the risk set are healthier than the people removed, each day's hazard
+    is too low and the curve sits too high. Nothing in the observed durations distinguishes this from independent
+    censoring, so the case is argued from how the data were collected.
+  lesson: data-analytics/06-applied-analyses/notes/07-survival-and-event-history
 ---
 
 Seeded once from `technical-questions/mcq-bank.md` and, for the worked problems (`w1` on), `technical-questions/stats-ml-problems.md`; edit this file directly. Studied at `#/quiz/interviewing/rounds`.

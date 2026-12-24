@@ -1,6 +1,6 @@
 ---
 title: '03 — Experimentation and Causality: multiple choice and worked problems'
-summary: Interview-style questions on this module, 6 multiple choice and 4 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 8 multiple choice and 4 worked problems with a numeric answer.
 questions:
 - id: m6
   depth: core
@@ -111,4 +111,38 @@ questions:
   explanation: 'Conversions: 100 + 60 = 160 of 4,000 users, which is 4%. The overall rate is a weighted mean, so
     a shift in mix towards B lowers it even when neither segment changes, the mechanism behind Simpson''s paradox.'
   lesson: data-analytics/03-experimentation-and-causality/notes/04-correlation-and-causation
+- id: x1
+  depth: deep
+  topic: cuped
+  prompt: CUPED replaces each user's outcome Y with Y − θ(X − X̄), where X is a covariate measured before assignment.
+    Why does the adjustment leave the expected difference between arms unchanged?
+  options:
+  - Because X is strongly correlated with Y, so the adjustment is large for every user
+  - Because randomisation gives X the same expected mean in both arms, so the subtracted term cancels in the difference
+  - Because θ is estimated separately in each arm, which removes the treatment effect from the adjustment
+  - Because the adjusted outcome has the same variance in both arms
+  answer: Because randomisation gives X the same expected mean in both arms, so the subtracted term cancels in the
+    difference
+  explanation: X was measured before assignment, so the treatment cannot move it and randomisation balances it in
+    expectation. The term θ(X − X̄) therefore has the same expected value in each arm and drops out of the difference.
+    The correlation between X and Y decides how much variance is removed (a share ρ²), not whether the estimate
+    stays unbiased.
+  lesson: data-analytics/03-experimentation-and-causality/notes/03-experimentation-at-scale
+- id: x2
+  depth: deep
+  topic: bad-controls
+  prompt: You estimate the effect of a loyalty club on spend from observational data. Sessions after joining are
+    raised by the club and are also a proxy for engagement, an unmeasured confounder. What decides whether controlling
+    for those sessions moves the estimate towards the truth or away from it?
+  options:
+  - How strongly sessions correlate with club membership
+  - Whether sessions are balanced between members and non-members after matching
+  - Whether sessions themselves cause spend, which the observed data cannot show
+  - 'The sample size: with enough customers the proxy always helps'
+  answer: Whether sessions themselves cause spend, which the observed data cannot show
+  explanation: If sessions do not cause spend, the control only stands in for engagement and removes some confounding.
+    If the club works through sessions, the same control blocks the path the effect travels along and can erase
+    a real effect. Both worlds produce a column that moves with the club and with spend, so the choice rests on
+    an assumption about that arrow. A proxy measured before treatment gives the benefit without the risk.
+  lesson: data-analytics/03-experimentation-and-causality/notes/05-matching-and-weighting
 ---

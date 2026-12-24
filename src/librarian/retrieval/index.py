@@ -568,6 +568,15 @@ def _sample_dim(con: duckdb.DuckDBPyConnection) -> int | None:
     return None
 
 
+def built_without_embeddings(con: duckdb.DuckDBPyConnection) -> bool:
+    """True when the index holds pages but no build recorded an embedding model for them."""
+    if _get_meta(con, "embedding_model"):
+        return False
+    return any(
+        con.execute(f"SELECT 1 FROM {t} LIMIT 1").fetchone() for t in ("pages", "course_pages")
+    )
+
+
 def _write_embedding_meta(con: duckdb.DuckDBPyConnection) -> None:
     """Record the model and vector length the stored embeddings came from ('' when none)."""
     dim = _sample_dim(con)

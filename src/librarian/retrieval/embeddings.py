@@ -99,9 +99,20 @@ def embeddings_ready() -> bool:
 
 
 def encode(texts: list[str]) -> np.ndarray:
-    """Unit-length vectors for `texts`, one row each (the only call site of `model.encode`)."""
+    """Unit-length vectors for `texts`, one row each (the only call site of `model.encode`).
+
+    A failure is recorded in `LOAD_ERROR` and raised; a success clears it, so one transient
+    failure does not mark every later search degraded or stop re-embedding until a restart.
+    """
+    global LOAD_ERROR
     with _encode_lock:
-        return get_model().encode(texts, normalize_embeddings=True)
+        try:
+            vecs = get_model().encode(texts, normalize_embeddings=True)
+        except Exception as exc:
+            record_load_error(exc)
+            raise
+    LOAD_ERROR = ""
+    return vecs
 
 
 def warmup() -> None:

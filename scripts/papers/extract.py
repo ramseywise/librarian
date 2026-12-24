@@ -146,8 +146,16 @@ def path_for(key):
 
 
 def load(key):
+    """The row's extraction, or None when there is none. A corrupt file reads as none, so the row
+    is extracted again instead of one bad file ending the backfill."""
     p = path_for(key)
-    return json.loads(p.read_text()) if p.is_file() else None
+    if not p.is_file():
+        return None
+    try:
+        return json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        print(f"extract: {p.name} is not valid JSON ({e}); treating it as missing", file=sys.stderr)
+        return None
 
 
 def all_extractions():

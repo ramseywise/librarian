@@ -5,8 +5,8 @@ import { AppNav } from "./components/AppNav";
 import { ChatPanel } from "./components/ChatPanel";
 import { pageTitle, useDocumentTitle } from "./components/courses/useDocumentTitle";
 import { useChatStream, type ChatContext, type LabChatContext, type StudyChatContext } from "./hooks/useChatStream";
-import { parseRoute, type CoursePage } from "./routes";
-import { dictationAllowed } from "./voice/policy";
+import { parseRoute } from "./routes";
+import { pageAllowsDictation } from "./voice/policy";
 import { useHashRoute } from "./hooks/useHashRoute";
 import { useSlashSearch } from "./hooks/useSlashSearch";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -17,13 +17,6 @@ import { tagFacet } from "./utils/curriculum";
 import { isNarrow, useNarrow } from "./hooks/useNarrow";
 import { useNavDrawer } from "./hooks/useNavDrawer";
 import { useChatPanelFocus } from "./hooks/useChatPanelFocus";
-
-/** The chat sits beside whatever is open, so the page decides whether it may offer a mic. */
-function pageAllowsDictation(page: CoursePage | null): boolean {
-  if (page?.page === "courses") return dictationAllowed(page.path);
-  if (page?.page === "flashcards" || page?.page === "slides") return dictationAllowed(page.deckId);
-  return true;
-}
 
 export default function App() {
   const [highlightedPages, setHighlightedPages] = useState<Set<string>>(new Set());

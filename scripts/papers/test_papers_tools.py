@@ -10,6 +10,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import citegraph
+import extract
 import figures
 import potw
 
@@ -135,6 +136,59 @@ class NightlyLimit(unittest.TestCase):
                 ["bash", "-n", str(LIB.parent / name)], capture_output=True, text=True
             )
             self.assertEqual(result.returncode, 0, result.stderr)
+
+
+def run_phase(phase, helper_exit):
+    """Run one phase function of papers-nightly.sh with its helpers stubbed to exit `helper_exit`."""
+    text = (LIB.parent / "papers-nightly.sh").read_text()
+    start, end = text.index("helper_failed() {"), text.index("ingestion() {")
+    stubs = (
+        f"python3() {{ return {helper_exit}; }}\n"
+        "uv() { return 1; }\n"
+        "stop_now() { return 1; }\n"
+        "session() { echo SESSION; }\n"
+        "LIBRARIAN=/nonexistent\n"
+    )
+    return subprocess.run(
+        ["bash", "-c", stubs + text[start:end] + f"\n{phase}"],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+
+
+class NightlyHelperFailure(unittest.TestCase):
+    def test_a_failed_helper_is_logged_not_read_as_nothing_ready(self):
+        for phase in ("chapters", "papers 1", "extractions", "wiki"):
+            with self.subTest(phase=phase):
+                out = run_phase(phase, 1).stdout
+                self.assertIn("helper failed (exit 1)", out)
+                self.assertNotIn("nothing ready", out)
+                self.assertNotIn("nothing left", out)
+                self.assertNotIn("nothing pending", out)
+                self.assertNotIn("SESSION", out)
+
+
+class LinkFetch(unittest.TestCase):
+    def test_a_fetch_that_fails_leaves_the_row_queued(self):
+        with (
+            mock.patch.object(potw, "http_get", side_effect=TimeoutError("timed out")),
+            self.assertRaises(TimeoutError),
+        ):
+            potw.fetch_link_pdf({"key": "k", "url": "https://example.org/report", "pillar": "x"})
+
+    def test_a_page_that_is_not_a_pdf_is_link_only(self):
+        with mock.patch.object(potw, "http_get", return_value=b"<html>"):
+            self.assertIsNone(
+                potw.fetch_link_pdf({"key": "k", "url": "https://example.org/page", "pillar": "x"})
+            )
+
+
+class ExtractionLoad(unittest.TestCase):
+    def test_a_corrupt_extraction_reads_as_missing(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(extract, "EXTRACTIONS", Path(d)):
+            extract.path_for("k").write_text("{not json")
+            self.assertIsNone(extract.load("k"))
 
 
 if __name__ == "__main__":

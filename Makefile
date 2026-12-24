@@ -153,7 +153,7 @@ wiki-graph:
 	uv run librarian wiki graph
 
 test:
-	uv run pytest tests/ --ignore=tests/e2e -v
+	uv run pytest tests/ scripts/papers/test_papers_tools.py --ignore=tests/e2e -v
 
 test-watch:
 	uv run ptw tests/ --ignore=tests/e2e -- -v

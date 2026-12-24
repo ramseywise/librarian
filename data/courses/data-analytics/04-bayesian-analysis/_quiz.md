@@ -1,6 +1,6 @@
 ---
 title: '04 — Bayesian Analysis: multiple choice and worked problems'
-summary: Interview-style questions on this module, 4 multiple choice and 1 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 5 multiple choice and 1 worked problems with a numeric answer.
 questions:
 - id: o1
   depth: core
@@ -61,4 +61,22 @@ questions:
     the second, giving Beta(14, 10). Its mean is 14 / 24 = 0.5833. The data alone give 12 / 20 = 0.6, and the prior
     pulls that towards 0.5.'
   lesson: data-analytics/04-bayesian-analysis/notes/01-bayesian-inference
+- id: x5
+  depth: deep
+  topic: partial-pooling
+  prompt: 'A multilevel model gives a market with n users the weight τ² / (τ² + σ²/n) on its own mean and the rest
+    on the overall mean (τ: spread of true market means; σ: spread of users within a market). The market''s own
+    mean is unbiased. Why does the pooled estimate still have lower expected squared error for a small market?'
+  options:
+  - The overall mean is the true value for every market
+  - Shrinking removes the bias that small samples put in a mean
+  - It accepts a small bias towards the overall mean in exchange for a larger cut in variance, since σ²/n is large
+    next to τ²
+  - Small markets have a smaller within-market spread σ
+  answer: It accepts a small bias towards the overall mean in exchange for a larger cut in variance, since σ²/n
+    is large next to τ²
+  explanation: For a small market the noise in its own mean, σ²/n, is large compared with how far markets truly
+    differ, τ². Pulling the estimate towards the overall mean biases it a little and removes much of that noise,
+    so squared error falls. For a large market σ²/n is small, the weight is close to 1 and the estimate barely moves.
+  lesson: data-analytics/04-bayesian-analysis/notes/07-multilevel-models-and-partial-pooling
 ---

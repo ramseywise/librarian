@@ -91,6 +91,40 @@ async def test_metrics_over_grounded_ungrounded_abstaining_and_invented_answers(
 
 
 @pytest.mark.unit
+async def test_errored_runs_are_counted_and_excluded_not_scored_as_abstentions(
+    wiki: Path, fake_anthropic: type
+) -> None:
+    client = fake_anthropic()
+    client.raise_on_stream = RuntimeError("529 overloaded")
+    qs = [GroundingQuestion("a", "one?", ["chunking"]), GroundingQuestion("u", "none?", [])]
+    report = await run_grounding_eval(qs, client=client, model="claude-sonnet-5-5")
+    assert all(r.errored for r in report.results)
+    s = report.summary()
+    assert s["n_errored"] == 2 and s["n"] == 0
+    assert s["abstention"] is None and s["all_citations_read"] is None  # not 1.0
+    assert "Errored (excluded)  : 2" in str(report)
+    failure = rge.errored_failure(s)
+    assert failure is not None and "2 of 2" in failure
+
+
+@pytest.mark.unit
+async def test_a_question_that_raises_is_errored_and_the_run_goes_on(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    from librarian.agent import loop as agent
+
+    async def boom(*a: object, **k: object):  # noqa: ANN202
+        raise RuntimeError("judge 429")
+        yield {}
+
+    monkeypatch.setattr(agent, "run_agent_stream", boom)
+    qs = [GroundingQuestion("a", "one?", ["chunking"])]
+    report = await run_grounding_eval(qs, client=fake_anthropic(), model="m")
+    assert report.results[0].errored
+    assert rge.errored_failure({"n": 19, "n_errored": 1}) is None  # under the share
+
+
+@pytest.mark.unit
 def test_summary_of_a_run_with_no_citations_has_no_rates() -> None:
     s = rge.GroundingReport([]).summary()
     assert s["all_citations_read"] is None and s["abstention"] is None

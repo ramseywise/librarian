@@ -1,6 +1,6 @@
 ---
 title: '02 — Probability and Statistics: multiple choice and worked problems'
-summary: Interview-style questions on this module, 22 multiple choice and 16 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 23 multiple choice and 16 worked problems with a numeric answer.
 questions:
 - id: l1
   depth: core
@@ -390,4 +390,20 @@ questions:
   answer: '1.49'
   explanation: A coefficient is a change in log-odds, so the odds multiply by e^0.4 = 1.4918.
   lesson: data-analytics/02-probability-and-statistics/notes/06b-logistic-regression-and-poisson-glms
+- id: x3
+  depth: deep
+  topic: winners-curse
+  prompt: A low-powered test of a real but small effect comes out significant. Why is the estimated effect likely
+    to be larger than the true one?
+  options:
+  - Low power raises the type I error rate above the chosen alpha
+  - Small samples bias the sample mean upwards
+  - The standard error is underestimated when power is low
+  - Only estimates far from zero clear the threshold, so the significant ones are a selection of the overestimates
+  answer: Only estimates far from zero clear the threshold, so the significant ones are a selection of the overestimates
+  explanation: The estimator is unbiased over all runs, but with low power the threshold sits well above the true
+    effect, so only runs where noise pushed the estimate up reach significance. Conditioning on significance keeps
+    those. It is the winner's curse, and the reason a replication often shows a smaller effect with nothing else
+    having gone wrong.
+  lesson: data-analytics/02-probability-and-statistics/notes/05-hypothesis-testing
 ---

@@ -111,12 +111,19 @@ def degradation_reasons(
     write error) — which is exactly the case worth surfacing, because results
     are then served from content that no longer matches disk. `check_stale=False` skips that
     probe for a caller that has just refreshed the index: one freshness pass per request.
-    `embeddings_unavailable` means the model failed to load, so ranking is text only.
+    `embeddings_unavailable` means ranking is text only although this process has the
+    embeddings extra: the model failed to load or encode, or the index was built without
+    vectors (every row NULL).
     """
     reasons: list[str] = []
     if not has_fts:
         reasons.append("no_fts")
-    if embeddings.LOAD_ERROR:
+    try:
+        unembedded = embeddings.HAS_EMBEDDINGS and index.built_without_embeddings(con)
+    except Exception as e:  # never let a health probe break retrieval
+        log.warning("degradation_probe_failed", error=str(e))
+        unembedded = False
+    if embeddings.LOAD_ERROR or unembedded:
         reasons.append("embeddings_unavailable")
     try:
         if check_stale and (index.stale_pages(con) or index.has_deleted_pages(con)):
@@ -230,6 +237,9 @@ def _search_rows(
         return [], degraded
 
     ranked = rerank(query, rows, limit, section_sims)
+    if embeddings.LOAD_ERROR and "embeddings_unavailable" not in degraded:
+        degraded.append("embeddings_unavailable")  # the rerank itself failed: text order only
+        log.warning("retrieval_degraded", tool=tool, reasons=degraded)
     expansion_edges: list[tuple[str, str, str]] = []
     if expand:
         ranked, expansion_edges = _expand_rows(ranked, limit)

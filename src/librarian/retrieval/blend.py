@@ -74,6 +74,8 @@ def rerank(
             scored.sort(key=lambda t: (t[0], -t[1]), reverse=True)
             return [(*row[:6], score) for score, _, row in scored[:limit]]
         except Exception as e:
+            # Recorded so the search reports `embeddings_unavailable`: these rows are text-ordered.
+            embeddings.record_load_error(e)
             log.warning("hybrid_rerank_failed", error=str(e))
 
     return [(*row[:6], text_score(i)) for i, row in enumerate(rows[:limit])]

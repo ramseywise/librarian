@@ -21,6 +21,11 @@ Metrics:
                          (`grounding.support`, the G2 check: deterministic, plus the judge
                          when `LIBRARIAN_CLAIM_JUDGE` is on; n/a when the event carries none)
 
+Errored runs (the loop hit an API error or a timeout, or the question raised) are counted as
+`errored` and left out of every rate: the loop turns a failure into an empty-citation answer,
+which would otherwise score as a clean abstention. More than `MAX_ERRORED_SHARE` of the
+questions errored fails the run, report-only or not.
+
 REPORT-ONLY: `THRESHOLDS` holds no floor until a baseline has been measured, and with no floor
 set the run prints its numbers and exits 0. `golden_grounding.json` carries `"reviewed": false`
 until a human has checked the questions.
@@ -39,11 +44,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from evals.run_chat_eval import CEILING, TYPICAL, _cost
+from librarian.agent import events
 from librarian.config import get_settings
 from librarian.pricing import TokenUsage
 
 if TYPE_CHECKING:
     import anthropic
+
+# Notices `run_agent_stream` appends when the turn failed rather than answered.
+_FAILURE_NOTICES = frozenset({events.FAILED, events.TIMED_OUT})
 
 EVALS_DIR = Path(__file__).parent
 DEFAULT_DATASET = EVALS_DIR / "golden_grounding.json"
@@ -60,6 +69,8 @@ THRESHOLDS: dict[str, float | None] = {
 }
 # Metrics where lower is better: the threshold is a ceiling.
 _LOWER_IS_BETTER = frozenset({"ungrounded_citations"})
+# Above this share of errored questions the numbers describe an outage, not the agent.
+MAX_ERRORED_SHARE = 0.1
 
 
 @dataclass
@@ -95,6 +106,7 @@ class GroundingResult:
     support_found: int | None
     support_judged: bool
     cost: float | None
+    errored: bool = False  # API error, timeout or exception: excluded from every rate
 
 
 async def run_question(
@@ -109,11 +121,17 @@ async def run_question(
         usage = usage + u
 
     grounding: dict[str, Any] = {"pages_read": [], "cited": [], "ungrounded": []}
-    async for event in agent.run_agent_stream(
-        q.question, client=client, model=model, source="eval", on_usage=on_usage
-    ):
-        if event["type"] == "grounding":
-            grounding = event
+    errored = False
+    try:
+        async for event in agent.run_agent_stream(
+            q.question, client=client, model=model, source="eval", on_usage=on_usage
+        ):
+            if event["type"] == "grounding":
+                grounding = event
+            elif event["type"] == "token" and event["content"] in _FAILURE_NOTICES:
+                errored = True
+    except Exception:  # one broken question must not end the run with nothing written
+        errored = True
     cited = list(grounding["cited"])
     expected = {p.lower() for p in q.expected_pages}
     support = grounding.get("support")
@@ -128,6 +146,7 @@ async def run_question(
         support_found=support["supported"] if support else None,
         support_judged=bool(support and support.get("judge")),
         cost=_cost(model, usage),
+        errored=errored,
     )
 
 
@@ -140,14 +159,15 @@ class GroundingReport:
     results: list[GroundingResult]
 
     def summary(self) -> dict[str, Any]:
-        r = self.results
+        r = [x for x in self.results if not x.errored]
         citing = [x for x in r if x.cited]
         answerable = [x for x in r if x.answerable]
         unanswerable = [x for x in r if not x.answerable]
         checked = [x for x in r if x.support_checked is not None]
-        costs = [x.cost for x in r if x.cost is not None]
+        costs = [x.cost for x in self.results if x.cost is not None]
         return {
             "n": len(r),
+            "n_errored": len(self.results) - len(r),
             "n_answerable": len(answerable),
             "n_unanswerable": len(unanswerable),
             "n_citing": len(citing),
@@ -179,6 +199,7 @@ class GroundingReport:
             [
                 f"Questions           : {s['n']} ({s['n_answerable']} answerable, "
                 f"{s['n_unanswerable']} unanswerable)",
+                f"Errored (excluded)  : {s['n_errored']}",
                 f"All citations read  : {f(s['all_citations_read'])}  (n={s['n_citing']} citing)",
                 f"Ungrounded citations: {f(s['ungrounded_citations'])}  "
                 f"(of {s['n_citations']} citations; lower is better)",
@@ -251,6 +272,14 @@ def gate_failures(
     return out
 
 
+def errored_failure(summary: dict[str, Any], max_share: float = MAX_ERRORED_SHARE) -> str | None:
+    """A failure line when more than `max_share` of the questions errored, else None."""
+    errored, total = summary["n_errored"], summary["n"] + summary["n_errored"]
+    if total and errored / total > max_share:
+        return f"{errored} of {total} questions errored (more than {max_share:.0%})."
+    return None
+
+
 def report_only(thresholds: dict[str, float | None] | None = None) -> bool:
     """True while no threshold is set: the run reports and cannot fail."""
     return all(v is None for v in (THRESHOLDS if thresholds is None else thresholds).values())
@@ -309,6 +338,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nBaseline saved -> {path}")
     if not reviewed:
         print("WARN: golden_grounding.json is not human-reviewed: read the numbers as indicative.")
+    errored = errored_failure(report.summary())
+    if errored:
+        print(f"FAIL: {errored}")
+        return 1
     if report_only():
         print("REPORT-ONLY: no threshold is set (they come from a measured baseline).")
         return 0
