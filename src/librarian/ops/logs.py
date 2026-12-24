@@ -3,7 +3,7 @@
 `logs/agent.jsonl` holds each answer's query text and user id (personal data), so it is not kept
 forever. `logs/retrieval.jsonl` and the one rotated generation beside it hold every search
 query, which on a hosted `/mcp` includes strangers' queries; `retrieval.corpus` bounds them by
-size, and LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS, when set, bounds them by age here.
+size, and LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS (default 90) bounds them by age here.
 Only those files under the logs directory are touched: never `data/raw/`, never `data/wiki/`.
 
 A prune rewrites the file through a temporary sibling and an atomic rename. It takes a lock

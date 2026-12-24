@@ -312,10 +312,11 @@ class Settings(BaseSettings):
     )
     # Retrieval log (logs/retrieval.jsonl and its one rotated generation: every search query,
     # strangers' included on a public /mcp). Lines older than this many days are dropped by the
-    # same daily task and command. 0 keeps all, bounded only by size (two files of 5 MB): the
-    # default, because /compact-wiki and the gap list read this history as evidence.
+    # same daily task and command. 0 keeps all, bounded only by size (two files of 5 MB).
+    # /compact-wiki and the gap list read this history as evidence, so they see at most this
+    # window (default decided in issue #219).
     retrieval_log_retention_days: int = Field(
-        default=0, ge=0, validation_alias=_env("LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS")
+        default=90, ge=0, validation_alias=_env("LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS")
     )
     # Compute routes (/api/tools, /api/graph, /api/layout/umap): requests per user per window,
     # counted across workers (accounts.rate_limits). The UMAP fit is the dearest, so it has its own

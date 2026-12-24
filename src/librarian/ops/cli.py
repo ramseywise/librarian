@@ -63,7 +63,7 @@ def _parser() -> argparse.ArgumentParser:
         "--retrieval-days",
         type=int,
         default=None,
-        help="default LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS (0: keep all)",
+        help="default LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS (90; 0 keeps all)",
     )
     p.add_argument("--dry-run", action="store_true", help="count what would go; change nothing")
 

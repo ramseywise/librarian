@@ -110,8 +110,8 @@ testing, nothing run on a host.
   limit, and every request body is capped at 16 MiB. A test walks the live route table, so a new route without auth
   fails CI. The study-write POSTs and the voice offer routes take a higher per-user limit
   (`LIBRARIAN_WRITE_RATE_LIMIT`, default 300 per window).
-- S10 widened: `logs/retrieval.jsonl` can be pruned by age (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 0 keeps
-  all). `docs/operations.md` lists every stream and its bound. Open: `audit` rows, used `login_tokens` and container
+- S10 widened: `logs/retrieval.jsonl` can be pruned by age (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 90
+  since 2026-12-24, was 0). `docs/operations.md` lists every stream and its bound. Open: `audit` rows, used `login_tokens` and container
   stderr have none.
 - New, fixed here: on a case-insensitive filesystem (macOS, Windows) `read_page("PRIVATE/<page>.md")` passed the
   private-path guard, because it compared resolved paths case-sensitively (`retrieval/corpus.py`, `is_under_private`).

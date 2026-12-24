@@ -60,11 +60,11 @@ and `librarian ops prune-logs [--days N] [--dry-run]` does it on demand (on the 
 date, and never touches `data/raw/`, `data/wiki/` or the other logs. The compose `backup` service does not mount that volume,
 so `ops schedule` does not prune it. The product metrics read this file, so a window longer than the retention shows less history.
 
-Retrieval log retention (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 0 = keep): `logs/retrieval.jsonl` and its one
+Retrieval log retention (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`, default 90; 0 keeps everything): `logs/retrieval.jsonl` and its one
 rotated generation (`retrieval.jsonl.1`) hold every search query, with no user id. They are always bounded by size (two files
-of 5 MB). Set the variable to also drop lines by age: the same daily task prunes both files, and
-`librarian ops prune-logs [--retrieval-days N]` does it on demand. The default keeps everything because `/compact-wiki`, the
-gap list and the weekly signals read this history as evidence; set a window before serving `/mcp` to strangers.
+of 5 MB). Lines older than the window are also dropped: the same daily task prunes both files, and
+`librarian ops prune-logs [--retrieval-days N]` does it on demand. `/compact-wiki`, the gap list and the weekly signals
+read this history as evidence, so they see at most the last 90 days unless the window is raised.
 
 Provider keys and labs: the local runner passes no provider key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`,
 `GEMINI_API_KEY`) to a lab unless `LIBRARIAN_LAB_FORWARD_KEYS=1`, and then only to labs marked `runs_offline: false`. With it
@@ -101,8 +101,8 @@ claude mcp add --transport http librarian https://librarian.example.com/mcp --he
 ```
 
 A request body may be at most 64 KB. `get_domain_briefing` returns an outline of at most 40,000 characters here; the local
-stdio server returns the full pages. Queries are written to `logs/retrieval.jsonl`, which is bounded by size but
-kept without an age limit unless `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` is set: set it before choosing `public`.
+stdio server returns the full pages. Queries are written to `logs/retrieval.jsonl`, which is bounded by size and
+kept for `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` (default 90): do not set it to 0 when choosing `public`.
 
 Every other API route has a ceiling of 16 MiB on its request body (413 above it). The compute routes, course search,
 lab runs, slide builds, citation checks and voice sessions are limited per user (`LIBRARIAN_COMPUTE_RATE_LIMIT`; lab runs,
@@ -126,7 +126,7 @@ ingest manifest records; `librarian ingest stale` lists sources deleted or chang
 | Stream | Where | Bound |
 |---|---|---|
 | `logs/agent.jsonl` (query text, user id, model, cost) | file | `LIBRARIAN_AGENT_LOG_RETENTION_DAYS`, default 90; pruned at start and daily |
-| `logs/retrieval.jsonl` (every search query, `/mcp` callers included) | file | 5 MB and one rotated generation; by age only if `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` is set (default 0 keeps all) |
+| `logs/retrieval.jsonl` (every search query, `/mcp` callers included) | file | 5 MB and one rotated generation; by age, `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` (default 90; 0 keeps all) |
 | structlog events (`http.request`: method, path, status, user id) | stderr | none in the app; under compose, 10 MB × 5 files per container (`x-logging` in `docker-compose.yml`) |
 | `audit` table | database | `LIBRARIAN_AUDIT_RETENTION_DAYS`, default 365; pruned daily by `ops schedule` |
 | `feedback` table | database | `LIBRARIAN_FEEDBACK_RETENTION_DAYS`, default 180 |

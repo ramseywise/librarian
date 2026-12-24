@@ -43,9 +43,9 @@ ADMIN_TOKEN = "bootstrap-token-for-tests"
 JSON_HEADERS = {"Accept": "application/json, text/event-stream"}
 
 # --- the tool budget ---------------------------------------------------------------------------
-# docs/SANYI.md, "MCP tool surface": budget 12, current 14 on the stdio server (7 wiki and course +
-# 7 codemap), which is over budget and awaits a human decision; the hosted /mcp offers 5. This pins
-# today's reality so a 15th tool fails here and has to be justified in the PR (and SANYI updated).
+# docs/SANYI.md, "MCP tool surface": budget 14 (raised from 12, issue #220), current 14 on the
+# stdio server (7 wiki and course + 7 codemap); the hosted /mcp offers 5. A 15th tool fails here
+# and has to be justified in the PR (and SANYI updated).
 MCP_TOOL_COUNT: Final = 14
 HOSTED_TOOL_COUNT: Final = 5
 CHAT_TOOL_COUNT: Final = 6  # SANYI "Backend agent graph": 6 tools, all read-only
