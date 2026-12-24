@@ -36,6 +36,7 @@ import time
 from collections import Counter
 from collections.abc import Callable
 from contextvars import ContextVar
+from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -405,8 +406,10 @@ def _load(
             if not recs and not readings_count and not mmeta.get("references"):
                 continue
             module_title = str(mmeta.get("title") or module_name)
+            # Cards and questions from a private/ overlay carry `private`, so study_brief can refuse
+            # them whatever their lesson is (a lesson-less private card has no private lesson to check).
             cards = [
-                c
+                c | {"private": True} if is_under_private(d, private_root) else c
                 for d in mod_dirs
                 for c in _load_cards(d / "_flashcards.md", {r.id: r for r in recs})
             ]
@@ -414,7 +417,9 @@ def _load(
                 card["id"] = str(i)
             decks |= _build_decks(course_name, module_name, module_title, cards, recs)
             questions = [
-                q for d in mod_dirs for q in quiz.load(d / quiz.QUIZ_FILE, {r.id for r in recs})
+                replace(q, private=True) if is_under_private(d, private_root) else q
+                for d in mod_dirs
+                for q in quiz.load(d / quiz.QUIZ_FILE, {r.id for r in recs})
             ]
             quizzes |= _build_quizzes(course_name, module_name, module_title, questions, recs)
             problems = sum(q.worked for q in questions)

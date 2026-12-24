@@ -60,7 +60,7 @@ commits). See `.claude/skills/README.md`.
   `data/courses/` only, and interviewing is always local speech. The core must not import `librarian.voice`.
 - `app/` — the React/Vite frontend only (`app/src/`, built to `app/dist/`, served by the API). The single
   `Dockerfile` at the repo root builds it and the API into one image.
-- Cartographer (`src/librarian/tools/cartographer/`: the session parser, the `data/sessions.db` session table and its daily sync, weekly sweep) runs as `uv run cartographer`. What is derived from the store (findings, verdicts, git and PR facts, the dashboard) lives in guacamayo.
+- Cartographer (`src/librarian/tools/cartographer/`: the session parser, the `data/sessions.db` session table and its daily sync, weekly sweep) runs as `uv run cartographer`. What is derived from the store (findings, verdicts, git and PR facts, the dashboard) lives in guacamayo. The `skill_runs` column holds each session's skill runs as JSON `{skill: {"user": n, "model": n}}` (who started the run); it is complete from 2026-11-25 (`SKILL_RUNS_SINCE` in `factstore.py`) and NULL, meaning unknown, on older rows whose transcript had rotated out.
 
 ## Not verified
 

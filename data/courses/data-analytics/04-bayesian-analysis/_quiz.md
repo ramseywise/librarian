@@ -3,6 +3,8 @@ title: '04 — Bayesian Analysis: multiple choice and worked problems'
 summary: Interview-style questions on this module, 4 multiple choice and 1 worked problems with a numeric answer.
 questions:
 - id: o1
+  depth: core
+  topic: beta-binomial
   prompt: You start with a uniform Beta(1, 1) prior on a success rate and observe 3 successes in 3 trials. What
     is the posterior mean?
   options:
@@ -14,6 +16,8 @@ questions:
   explanation: The posterior is Beta(1 + 3, 1 + 0) = Beta(4, 1), with mean 4/5 = 0.8. The maximum likelihood estimate
     is 1.0, and the prior pulls it back.
 - id: o2
+  depth: intro
+  topic: credible-interval
   prompt: What does a 95% credible interval state?
   options:
   - 95% of intervals built this way over repeated samples would cover the parameter
@@ -24,6 +28,8 @@ questions:
   explanation: A credible interval is a probability statement about the parameter. The first option is the confidence
     interval, a statement about the procedure.
 - id: o3
+  depth: core
+  topic: map-estimation
   prompt: With a flat prior, the MAP estimate equals which other estimate?
   options:
   - The maximum likelihood estimate
@@ -34,6 +40,8 @@ questions:
   explanation: MAP maximises likelihood × prior. A flat prior is a constant, so the maximum is where the likelihood
     peaks.
 - id: o4
+  depth: deep
+  topic: prior-influence
   prompt: As the sample grows, what happens to the influence of the prior on the posterior?
   options:
   - It grows, because the prior is counted once per observation
@@ -44,6 +52,8 @@ questions:
   explanation: The likelihood multiplies in once per observation and the prior once in total, so with enough data
     two reasonable priors give nearly the same posterior.
 - id: w23
+  depth: core
+  topic: beta-binomial
   prompt: Your prior on a conversion rate is Beta(2, 2). You then see 12 conversions and 8 non-conversions. What
     is the posterior mean, to 3 decimal places?
   answer: '0.583'

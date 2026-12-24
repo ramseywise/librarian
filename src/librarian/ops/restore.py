@@ -16,6 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
 
+from pydantic import ValidationError
 from sqlalchemy import create_engine, text
 
 from librarian.config import Settings
@@ -175,7 +176,10 @@ def open_target(url: str) -> Target:
 def fetch_manifest(storage: Storage, work: Path, base: str) -> Manifest:
     dest = work / f"{base}{MANIFEST_SUFFIX}"
     storage.get(f"{base}{MANIFEST_SUFFIX}", dest)
-    return Manifest.model_validate_json(dest.read_text(encoding="utf-8"))
+    try:
+        return Manifest.model_validate_json(dest.read_text(encoding="utf-8"))
+    except ValidationError as exc:
+        raise OpsError(f"manifest {base}{MANIFEST_SUFFIX} is not valid: {exc}") from exc
 
 
 def resolve_base(storage: Storage, wanted: str) -> str:

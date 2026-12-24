@@ -1,7 +1,9 @@
 # Environment
 .env
-.env.local
-.env.staging
+# Every stack's env file (`./librarian --stack <name>` reads .env.<name>); only templates are tracked.
+.env.*
+!.env.example
+!.env.*.example
 
 # Python
 __pycache__/

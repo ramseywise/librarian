@@ -32,14 +32,13 @@ import yaml
 
 from librarian.config import get_settings
 from librarian.courses import depth
-from librarian.courses.checks.common import split_front
+from librarian.courses.checks.common import is_private, split_front
 from librarian.courses.review.depth_score import headings_of, read_predictions
 from librarian.log_config import get_logger
 
 log = get_logger(__name__)
 
 RUBRIC = Path(".claude/skills/pillar/references/depth-rubric.md")
-PRIVATE = "private"
 MAX_TOKENS = 1500
 DEFAULT = "core"
 WORKERS = 4
@@ -162,6 +161,17 @@ def note_paths(args: argparse.Namespace) -> list[str]:
     return list(dict.fromkeys(paths))
 
 
+def refuse_path(root: Path, path: str) -> bool:
+    """Whether a note must not go to the API: private (resolved and case-folded, so `Private/`
+    and a symlink into private/ are caught), outside `root`, or not a file."""
+    note = root / path
+    try:
+        inside = note.resolve().is_relative_to(root.resolve())
+    except (OSError, RuntimeError):
+        return True
+    return is_private(note, root) or not inside or not note.is_file()
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="librarian courses review depth-classify",
@@ -178,7 +188,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     paths = note_paths(args)
     if not paths:
         parser.error("give note paths or --gold")
-    refused = [p for p in paths if PRIVATE in Path(p).parts or not (root / p).is_file()]
+    refused = [p for p in paths if refuse_path(root, p)]
     if refused:
         print("depth-classify: private or missing: " + ", ".join(refused), file=sys.stderr)
         return 2

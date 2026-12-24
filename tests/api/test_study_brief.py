@@ -27,6 +27,7 @@ CARDS = (
     "- {front: Module card, back: No lesson.}\n"
     "---\n"
 )
+LESSONLESS_Q = "- {id: q2, prompt: 'Secret?', options: [a, b], answer: a}\n"
 
 ASKED: list[tuple[str, list[str], str]] = []  # best_sections calls, per test
 
@@ -51,7 +52,8 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     priv = root / "private" / "prog" / "01-clean"
     _write(priv / "_module.md", "---\ntitle: Client\n---\n")
     _write(priv / "client.md", "---\ntitle: Client Notes\nsummary: Secret.\n---\n\nSecret body.\n")
-    _write(priv / "_quiz.md", QUIZ.replace("prog/01-clean/smells", "private/prog/01-clean/client"))
+    private_quiz = QUIZ.replace("prog/01-clean/smells", "private/prog/01-clean/client")
+    _write(priv / "_quiz.md", private_quiz.removesuffix("---\n") + LESSONLESS_Q + "---\n")
     _write(
         priv / "_flashcards.md",
         CARDS.replace("prog/01-clean/smells", "private/prog/01-clean/client"),
@@ -117,6 +119,23 @@ def test_lesson_brief(tree: Path) -> None:
 )
 def test_private_and_unknown_items_have_no_brief(tree: Path, kwargs: dict) -> None:
     assert courses.study_brief(**kwargs) is None
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        # The private overlay merges into the public module, so its items carry the public ids:
+        # card 2 has a private lesson, card 3 none at all; the private q2 has no lesson.
+        {"deck": "prog/01-clean", "card": "2"},
+        {"deck": "prog/01-clean", "card": "3"},
+        {"quiz_id": "prog/01-clean", "question": "q2", "revealed": True},
+    ],
+)
+def test_private_items_merged_under_the_public_id_have_no_brief(tree: Path, kwargs: dict) -> None:
+    cat = courses.catalog()
+    assert len(cat.decks["prog/01-clean"]["cards"]) == 4  # the private cards are really there
+    assert courses.study_brief(**kwargs) is None
+    assert ASKED == []
 
 
 def test_private_lesson_text_is_never_searched_for_the_brief(tree: Path) -> None:

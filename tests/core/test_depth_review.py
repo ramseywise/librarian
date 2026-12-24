@@ -151,6 +151,27 @@ def test_private_notes_are_refused_before_any_call(
     assert not (tmp_path / "run.jsonl").exists()
 
 
+def test_a_differently_cased_or_symlinked_private_note_is_refused(tmp_path: Path) -> None:
+    note = tmp_path / "private" / "x" / "notes" / "01.md"
+    note.parent.mkdir(parents=True)
+    note.write_text(NOTE)
+    (tmp_path / "pub").mkdir()
+    (tmp_path / "pub" / "link.md").symlink_to(note)
+    outside = tmp_path.parent / f"{tmp_path.name}-outside.md"
+    outside.write_text(NOTE)
+    public = tmp_path / "pub" / "01.md"
+    public.write_text(NOTE)
+    assert dc.refuse_path(tmp_path, "pub/link.md")
+    assert dc.refuse_path(tmp_path, f"../{outside.name}")
+    assert dc.refuse_path(tmp_path, "pub/missing.md")
+    assert not dc.refuse_path(tmp_path, "pub/01.md")
+    # Private/ opens private/ on a case-insensitive filesystem (macOS); refused either way.
+    assert (
+        dc.refuse_path(tmp_path, "Private/x/notes/01.md")
+        or not (tmp_path / "Private/x/notes/01.md").is_file()
+    )
+
+
 def _gold(path: str, depth: str, sections: dict[str, str]) -> dict[str, Any]:
     return {"path": path, "depth": depth, "depth_sections": sections}
 

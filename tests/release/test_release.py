@@ -260,8 +260,14 @@ def test_a_replayed_signature_is_refused(api: TestClient, env: dict[str, Path]) 
     again = api.post("/admin/reload", content=b"{}", headers=headers)
     assert again.status_code == 401
     assert again.json() == {"detail": "Signature already used."}
-    # A new timestamp is a new signature, so a legitimate retry still works.
-    fresh = _signed(b"{}", age_s=1)
+    # A new timestamp is a new signature, so a legitimate retry still works. The
+    # timestamp is taken from the first one, not the clock: `now - 1` read a second
+    # later is the first timestamp again, and so the same signature.
+    ts = str(int(headers["X-Librarian-Timestamp"]) - 1)
+    fresh = {
+        "X-Librarian-Timestamp": ts,
+        "X-Librarian-Signature": release_routes.sign(SECRET, ts, b"{}"),
+    }
     assert api.post("/admin/reload", content=b"{}", headers=fresh).status_code == 200
 
 

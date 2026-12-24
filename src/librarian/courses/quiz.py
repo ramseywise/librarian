@@ -60,6 +60,7 @@ class Question:
     depth: str = ""  # librarian.courses.depth; "" until the question is tagged
     subject: str = ""  # the course it tests, when not the one its file is in
     topic: str = ""
+    private: bool = False  # loaded from data/courses/private/: local only, never sent to a model
 
     @property
     def worked(self) -> bool:

@@ -3,6 +3,8 @@ title: 'Applied analyses: multiple choice and worked problems'
 summary: Interview-style questions on this module, 3 multiple choice and 4 worked problems with a numeric answer.
 questions:
 - id: o5
+  depth: intro
+  topic: markov-chains
   prompt: What does the Markov property say?
   options:
   - Every state is visited equally often in the long run
@@ -13,6 +15,8 @@ questions:
   explanation: Given the present, the future is independent of the past. That is what lets one transition matrix
     describe the whole process.
 - id: o6
+  depth: intro
+  topic: markov-chains
   prompt: In a transition matrix where entry (i, j) is the probability of moving from state i to state j, what must
     hold?
   options:
@@ -24,6 +28,8 @@ questions:
   explanation: From state i the chain must go somewhere, so row i is a probability distribution. Columns need not
     sum to 1.
 - id: o7
+  depth: intro
+  topic: markov-chains
   prompt: What is an absorbing state?
   options:
   - A state the chain can never reach
@@ -34,6 +40,8 @@ questions:
   explanation: Its row in the transition matrix has a 1 on the diagonal. Churned or converted are typical absorbing
     states.
 - id: w24
+  depth: core
+  topic: markov-chains
   prompt: A user is active or lapsed each month. An active user stays active with probability 0.9, and a lapsed
     user returns with probability 0.5. A user is active now. What is the probability they are active two months
     from now?
@@ -42,6 +50,8 @@ questions:
     = 0.05. Total 0.86, which is the active-to-active entry of the transition matrix squared.'
   lesson: data-analytics/06-applied-analyses/notes/08-states-and-sequences
 - id: w25
+  depth: core
+  topic: random-walk
   prompt: A walker on the points 0 to 6 starts at 3 and moves one step left or right with equal chance. The walk
     stops at 0 or 6. How many steps do you expect?
   answer: '9'
@@ -49,12 +59,16 @@ questions:
     The solution is t(k) = k(6 − k), so t(3) = 3 × 3 = 9.
   lesson: data-analytics/06-applied-analyses/notes/08-states-and-sequences
 - id: w36
+  depth: core
+  topic: forecast-metrics
   prompt: A forecast has a mean absolute error of 8 on the test period. The seasonal naive forecast has an in-sample
     mean absolute error of 10. What is the MASE?
   answer: '0.8'
   explanation: MASE = model MAE / naive in-sample MAE = 8 / 10 = 0.8. Below 1 means the model beats the naive forecast.
   lesson: data-analytics/06-applied-analyses/notes/01-forecasting
 - id: w38
+  depth: core
+  topic: metric-decomposition
   prompt: Revenue is users × conversion rate × average order value. Users rise 10%, the conversion rate falls 5%
     and order value is flat. By what percentage does revenue change, to 1 decimal place?
   answer: '4.5'

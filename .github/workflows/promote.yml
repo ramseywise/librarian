@@ -13,7 +13,8 @@ name: Promote
 #
 # This workflow does not deploy and has no host credentials. It also cannot see which image
 # staging runs (/metrics is closed at the proxy), so step 1 is on the operator; the tag below
-# is checked only to exist in the registry.
+# is checked only to exist in the registry. ci.yml's docker job pushes a sha- tag only after
+# every blocking check on that main commit passed, so an existing tag means a green commit.
 #
 # Settings: repository variable STAGING_URL (https://staging.librarian.example.com, no trailing
 # slash) and, in the `staging` environment, the secret STAGING_API_TOKEN (the staging stack's

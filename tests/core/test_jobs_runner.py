@@ -103,9 +103,12 @@ def test_feeds_ingest_writes_the_wiki_only() -> None:
 
 
 @pytest.mark.parametrize("path", ["data/wiki/private/a.md", "data/courses/private/b/c.md", ".env"])
+@pytest.mark.parametrize("tool", ["Read", "Grep", "Glob"])
 @pytest.mark.parametrize("name", sorted(JOBS))
-def test_no_job_reads_private_or_secrets(name: str, path: str) -> None:
-    assert not _permitted(name, "Read", path)
+def test_no_job_reads_private_or_secrets(name: str, tool: str, path: str) -> None:
+    assert not _permitted(name, tool, path)
+    opts = build_options(JOBS[name], Path("/repo"))
+    assert any(_matches(r, tool, path) for r in opts["disallowed_tools"])
 
 
 def test_jobs_still_read_raw_sources() -> None:

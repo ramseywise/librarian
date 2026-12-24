@@ -83,4 +83,6 @@ repos:
         name: .env not staged
         language: fail
         entry: ".env file must not be committed"
-        files: ^\.env$
+        # .env and every stack's .env.<name> (.env.local, .env.staging, .env.prod...); templates are fine.
+        files: ^\.env(\.[a-z0-9]+)?$
+        exclude: \.example$

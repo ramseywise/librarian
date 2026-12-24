@@ -167,6 +167,10 @@ jobs:
     # tag. The token and `packages: write` are scoped to this job.
     # On a PR it adds nothing e2e-container's build does not (same Dockerfile, same cache scope),
     # so it runs only on push to main, where it pushes.
+    # Only after every blocking check passed, so no red commit gets a tag a host or `promote` can
+    # pick up. On push to main `changes` marks everything changed, so none of these is skipped.
+    # lab-container is left out: it is continue-on-error until it has been seen green.
+    needs: [ci, versions, architecture, postgres, frontend, e2e-container]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:

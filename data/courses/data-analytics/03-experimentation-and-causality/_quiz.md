@@ -3,6 +3,8 @@ title: '03 — Experimentation and Causality: multiple choice and worked problem
 summary: Interview-style questions on this module, 6 multiple choice and 4 worked problems with a numeric answer.
 questions:
 - id: m6
+  depth: core
+  topic: ab-test-power
   prompt: 'You halve the minimum detectable effect of an A/B test. The required sample size:'
   options:
   - Doubles
@@ -12,6 +14,8 @@ questions:
   answer: Quadruples
   explanation: Sample size is proportional to 1/δ², so half the effect needs four times the users.
 - id: m7
+  depth: core
+  topic: multiple-testing
   prompt: You test 20 independent metrics at α = 0.05 and the change has no real effect on any of them. How
     many do you expect to come out significant?
   options:
@@ -23,6 +27,8 @@ questions:
   explanation: Each test has a 5% false positive chance, so 20 × 0.05 = 1 expected. The chance of at least
     one is 1 − 0.95²⁰, about 64%.
 - id: m8
+  depth: core
+  topic: peeking
   prompt: 'A team checks its A/B test daily and stops the first time p < 0.05. The main consequence is:'
   options:
   - Lower power and nothing else
@@ -33,6 +39,8 @@ questions:
   explanation: Every look is another chance to cross the threshold. With 20 looks the false positive rate is
     roughly 25%.
 - id: m9
+  depth: core
+  topic: sample-ratio-mismatch
   prompt: A 50/50 test logs 50,000 users in control and 52,000 in treatment, and a chi-square test on the split
     gives p < 0.001. What should you do?
   options:
@@ -44,6 +52,8 @@ questions:
   explanation: A sample ratio mismatch means the arms differ in some way other than the treatment. No reweighting
     repairs that.
 - id: m16
+  depth: core
+  topic: unit-of-analysis
   prompt: Users are randomised, but the analysis treats every page view as an independent observation. What
     is the effect?
   options:
@@ -55,6 +65,8 @@ questions:
   explanation: Page views from one user are correlated, so the effective sample is smaller than the row count.
     Analyse by user or correct the variance.
 - id: s8
+  depth: intro
+  topic: simpsons-paradox
   prompt: What is Simpson's paradox?
   options:
   - A significant result that does not replicate
@@ -65,6 +77,8 @@ questions:
   explanation: It arises when the segments differ in size between the groups compared, so the mix drives the aggregate.
     Compare within segments.
 - id: w13
+  depth: core
+  topic: multiple-testing
   prompt: You run 20 independent tests at a significance level of 0.05 and every null hypothesis is true. What is
     the probability of at least one false positive, to 3 decimal places?
   answer: '0.642'
@@ -72,6 +86,8 @@ questions:
     at 0.05 / 20 = 0.0025.
   lesson: data-analytics/03-experimentation-and-causality/notes/03-experimentation-at-scale
 - id: w14
+  depth: core
+  topic: ab-test-z-test
   prompt: Control converts 200 of 2,000 users and treatment 250 of 2,000. What is the z statistic of the two-proportion
     test with a pooled standard error, to 2 decimal places?
   answer: '2.50'
@@ -79,12 +95,16 @@ questions:
     + 1/2000)) = 0.00999. z = 0.025 / 0.00999 = 2.50, significant at 5%.'
   lesson: data-analytics/03-experimentation-and-causality/notes/01-ab-testing
 - id: w15
+  depth: core
+  topic: ab-test-power
   prompt: The baseline conversion is 20% and you want to detect an absolute lift of 2 points at 5% significance
     and 80% power. Using the rule of thumb n = 16 p(1 − p) / δ², how many users does each arm need?
   answer: '6400'
   explanation: n = 16 × 0.2 × 0.8 / 0.02² = 2.56 / 0.0004 = 6,400 per arm, so 12,800 in total.
   lesson: data-analytics/03-experimentation-and-causality/notes/01-ab-testing
 - id: w37
+  depth: core
+  topic: simpsons-paradox
   prompt: Segment A has 1,000 users converting at 10% and segment B has 3,000 users converting at 2%. What is the
     overall conversion rate, as a percentage?
   answer: '4'

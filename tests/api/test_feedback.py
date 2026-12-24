@@ -82,6 +82,8 @@ def test_validation(client: TestClient) -> None:
     assert _post(client, a, kind="page", target="x", rating=1).status_code == 422
     assert _post(client, a, kind="page", target="x", body="y" * 2001).status_code == 422
     assert _post(client, a, kind="page", target="").status_code == 422
+    assert _post(client, a, kind="page", target="x\n### y").status_code == 422
+    assert _post(client, a, kind="lesson", target="x\r\ny").status_code == 422
 
 
 def test_rating_an_answer_again_replaces_the_first_rating(client: TestClient) -> None:

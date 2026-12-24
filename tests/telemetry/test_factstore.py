@@ -864,3 +864,65 @@ def test_a_new_session_gets_null_in_the_foreign_column(tmp_path: Path) -> None:
     rows = {r["session_id"]: r for r in read_all(store)}
     assert rows["s1"]["source_hash"] == "abc123"
     assert rows["s2"]["source_hash"] is None
+
+
+# ---------------------------------------------------------------------------
+# Skill runs (#230)
+# ---------------------------------------------------------------------------
+
+
+def test_skill_runs_are_stored_per_session_and_can_be_counted_in_sql(tmp_path: Path) -> None:
+    from tests.shared.test_cartographer_parser import _assistant_with_tools, _user, _write_jsonl
+
+    def call(ts: str, skill: str, call_id: str) -> dict[str, Any]:
+        block = {"type": "tool_use", "id": call_id, "name": "Skill", "input": {"skill": skill}}
+        return _assistant_with_tools(ts, [block])
+
+    _write_jsonl(
+        tmp_path / "proj" / "sess-1.jsonl",
+        [
+            _user("2026-12-01T10:00:00Z", text="/ingest the new source"),
+            call("2026-12-01T10:00:05Z", "ingest", "t1"),
+            _user("2026-12-01T10:10:00Z", text="now chart it"),
+            call("2026-12-01T10:10:05Z", "dataviz", "t2"),
+        ],
+    )
+    _write_jsonl(
+        tmp_path / "proj" / "sess-2.jsonl",
+        [
+            _user("2026-12-02T10:00:00Z", text="chart"),
+            call("2026-12-02T10:00:05Z", "dataviz", "t3"),
+        ],
+    )
+    _write_jsonl(tmp_path / "proj" / "sess-3.jsonl", [_user("2026-12-03T10:00:00Z")])
+
+    store = tmp_path / "s.db"
+    upsert(from_jsonl(tmp_path), store)
+
+    stored = {r["session_id"]: json.loads(r["skill_runs"]) for r in read_all(store)}
+    assert stored == {
+        "sess-1": {"dataviz": {"user": 0, "model": 1}, "ingest": {"user": 1, "model": 0}},
+        "sess-2": {"dataviz": {"user": 0, "model": 1}},
+        # Read and empty, which is not the same as unknown (NULL).
+        "sess-3": {},
+    }
+    conn = sqlite3.connect(store)
+    try:
+        totals = conn.execute(
+            "SELECT j.key, SUM(json_extract(j.value, '$.user')), "
+            "SUM(json_extract(j.value, '$.model')) "
+            "FROM sessions, json_each(sessions.skill_runs) AS j GROUP BY j.key ORDER BY j.key"
+        ).fetchall()
+    finally:
+        conn.close()
+    assert totals == [("dataviz", 0, 2), ("ingest", 1, 0)]
+
+
+def test_skill_runs_are_unknown_not_empty_for_the_notes_era(tmp_path: Path) -> None:
+    notes = _write_notes(
+        tmp_path,
+        **{"2026-05-01T1000": "input=1,000 output=200 cache_read=5,000 cache_write=100"},
+    )
+    rows = [validate_row(r) for r in from_notes(notes)]
+    assert rows
+    assert rows[0]["skill_runs"] is None

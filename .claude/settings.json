@@ -57,7 +57,31 @@
       "Bash(uv run lint-imports:*)",
       "Bash(uv run cartographer:*)",
       "Bash(uv run codemap:*)",
-      "Bash(make:*)"
+      "Bash(make test:*)",
+      "Bash(make lint:*)",
+      "Bash(make lint-imports:*)",
+      "Bash(make typecheck:*)",
+      "Bash(make help:*)",
+      "Bash(make wiki-check:*)",
+      "Bash(make wiki-stats:*)",
+      "Bash(make wiki-gaps:*)",
+      "Bash(make deck-check:*)",
+      "Bash(make deck-graph-check:*)",
+      "Bash(make chapter-check:*)",
+      "Bash(make chapter-check-all:*)",
+      "Bash(make skills-check:*)",
+      "Bash(make link-check:*)",
+      "Bash(make crosswalk-check:*)",
+      "Bash(make manifest-check:*)",
+      "Bash(make drill-check:*)"
+    ],
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(sudo:*)",
+      "Bash(rm -rf:*)"
     ]
   }
 }

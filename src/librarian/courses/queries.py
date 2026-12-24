@@ -246,7 +246,7 @@ def study_brief(
         item = next(
             (c for c in cat.decks.get(deck or "", {}).get("cards", []) if c["id"] == card), None
         )
-        if item is None or (deck or "").startswith("private/"):
+        if item is None or item.get("private"):
             return None
         rec = _public_lesson(cat, item["lesson"])
         if item["lesson"] and rec is None:
@@ -256,7 +256,7 @@ def study_brief(
     elif quiz_id is not None or question is not None:
         qz = cat.quizzes.get(quiz_id or "")
         q = next((x for x in qz["questions"] if x.id == question), None) if qz else None
-        if q is None or (quiz_id or "").startswith("private/"):
+        if q is None or q.private:
             return None
         rec = _public_lesson(cat, q.lesson)
         if q.lesson and rec is None:

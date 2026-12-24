@@ -64,6 +64,9 @@ PROMPT_TAIL="This is an unattended overnight run: nobody is available to answer 
 # per session: the next session starts from the manifest, with a fresh context.
 WIKI_TAIL="This is an unattended overnight run in Bulk Mode: nobody is available to answer questions or to give the go-ahead between batches, so make the sensible call and record it in your final report. Compile ONE batch of ten pending paper extractions, grouped by topic as the skill says, and no more. Run the batch's checks and reviewers and fix what they find, then close it out with \`ingest closeout --mark\`, stage the batch with git add, and end the session with the report instead of waiting: the next session takes the next batch. A source you cannot compile cleanly stays unmarked and goes under Not ingested. A usage limit can end this run at any moment, so mark a source only once its pages pass \`wiki verify\`. Never write under data/raw/ or a private/ directory. Do not commit or push."
 WIKI_DENY=("Write(data/raw/**)" "Edit(data/raw/**)" "Write(**/private/**)" "Edit(**/private/**)")
+# Denied in every session, /papers, /chapter and /extract included: no pass writes raw sources or a
+# private tree, and none needs sudo or a recursive delete.
+SESSION_DENY=("Bash(git commit:*)" "Bash(git push:*)" "Bash(gh pr:*)" "Bash(sudo:*)" "Bash(rm -rf:*)" "${WIKI_DENY[@]}")
 
 LIMIT_HIT=0
 # session LABEL PROMPT [DIR TAIL DENY...]: one headless claude session, in DIR when given (default: this
@@ -75,7 +78,7 @@ session() {
 
 $closing" \
         --permission-mode auto \
-        --disallowedTools "Bash(git commit:*)" "Bash(git push:*)" "Bash(gh pr:*)" "$@" 2>&1)"
+        --disallowedTools "${SESSION_DENY[@]}" "$@" 2>&1)"
     status=$?
     echo "$out" | tail -40
     echo "$(date '+%F %T') $label exit $status"
@@ -163,7 +166,7 @@ wiki() {
         n="$(wiki_pending)"
         [ "$n" -gt 0 ] || { echo "$(date '+%F %T') /ingest papers: nothing pending"; return; }
         echo "$(date '+%F %T') /ingest papers ($n pending)"
-        session "/ingest papers" "/ingest data/raw/papers/" "$LIBRARIAN" "$WIKI_TAIL" "${WIKI_DENY[@]}"
+        session "/ingest papers" "/ingest data/raw/papers/" "$LIBRARIAN" "$WIKI_TAIL"
         left="$(wiki_pending)"
         echo "$(date '+%F %T') /ingest papers: $left still pending"
         [ "$left" -lt "$n" ] || return  # no progress: what's left needs a person
