@@ -87,7 +87,7 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   mode is off. `LocalRunner` clones the lab's practice folder from `COURSE_SOURCES_DIR` (falling back to
   the mirror) into a temp dir, writes the editor's edits into the copy, runs the argv without a shell in
   its own process group with an allowlisted environment (provider keys only for `runs_offline: false`),
-  kills it after `LAB_RUN_TIMEOUT_S` (300), streams the output and returns the figures the run
+  kills it after `LAB_RUN_TIMEOUT_S` (300) or when the API process itself dies (`lab_guard.py`), streams the output and returns the figures the run
   wrote. It is no sandbox. `LIBRARIAN_LAB_RUNNER=container` swaps in `ContainerRunner`
   (`src/librarian/courses/lab_container.py`, same `LabRunner` interface, same events): each run gets a
   throwaway container from `LIBRARIAN_LAB_IMAGE` (build it with `make lab-image`; `docker/lab-runner/`)

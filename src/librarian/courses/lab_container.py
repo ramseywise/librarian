@@ -22,6 +22,12 @@ whatever lets `uv run` resolve a lab's dependencies without a network (docker/la
 one with a local wheel directory). A lab that needs a package the image lacks fails with uv's
 own message. Labs marked `runs_offline: false` are refused while there is no network.
 
+A run removes its container and its staged copy when it ends. If this process is killed first
+(`kill -9`, the host's memory killer), the container still exits by its own `sleep`, but nothing
+is left to delete the staged copy on the host. So every run begins by sweeping staged copies old
+enough that their container must be gone (`lab_runner.sweep_staged`): a leaked copy lasts until the next
+run after that age, not forever.
+
 What this is not: a second kernel. A container shares the host's kernel, so this keeps an honest
 mistake or a curious learner inside the box; it is not a boundary to run hostile code behind
 without a hardened runtime (gVisor, Kata, a microVM) underneath.
@@ -51,12 +57,14 @@ from librarian.courses.lab_runner import (
     IMAGE_MIME,
     MAX_IMAGE_BYTES,
     MAX_IMAGES,
+    SWEEP_SLACK_S,
     Event,
     LabRunError,
     Outcome,
     RunRequest,
     stage,
     stream_output,
+    sweep_staged,
     validate,
 )
 from librarian.log_config import get_logger
@@ -73,6 +81,8 @@ STAMP = f"{TMP}/.lab-start"
 # How long the container's own `sleep` outlasts the run's time limit.
 LIFETIME_MARGIN_S = 120
 DOCKER_STEP_TIMEOUT_S = 60
+# Staged copies on the host: their own prefix, so the sweep never touches the local runner's.
+STAGE_PREFIX = "lab-box-"
 # Most bytes of tar read back: the image caps, plus room for the headers.
 HARVEST_MAX_BYTES = MAX_IMAGES * MAX_IMAGE_BYTES + 1_000_000
 # What the lab's process sees, on top of the image's own variables.
@@ -220,7 +230,11 @@ class ContainerRunner:
             }
             return
         async with self._slots:
-            work = Path(tempfile.mkdtemp(prefix="lab-"))
+            # What a killed process left behind: older than any container it could still have.
+            await asyncio.to_thread(
+                sweep_staged, STAGE_PREFIX, self.timeout_s + LIFETIME_MARGIN_S + SWEEP_SLACK_S
+            )
+            work = Path(tempfile.mkdtemp(prefix=STAGE_PREFIX))
             name = f"librarian-lab-{uuid.uuid4().hex[:12]}"
             try:
                 async for event in self._run_in(docker, name, work, request):

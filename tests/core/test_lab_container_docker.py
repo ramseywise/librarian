@@ -296,7 +296,8 @@ def test_a_container_outlives_a_killed_api_only_by_its_own_lifetime(tmp_path: Pa
 
     The margin is shortened from 120 s to 3 s here, so this checks the mechanism, not how long
     a container lingers in production (the time limit plus LIFETIME_MARGIN_S). The staged copy
-    on the host is not cleaned up by anything in that case; this test removes it itself.
+    on the host is left too; the next run sweeps it once it is older than its container could
+    be, which this test brings about by ageing the directory instead of waiting.
     """
     _lab(tmp_path, SLEEP)
     timeout, margin = 5, 3
@@ -319,6 +320,15 @@ def test_a_container_outlives_a_killed_api_only_by_its_own_lifetime(tmp_path: Pa
         while _containers() & mine:
             assert time.monotonic() - started < timeout + margin + 30, "the container lingered"
             time.sleep(0.5)
+        left = _staged_dirs() - dirs
+        assert len(left) == 1, "the killed process should have left its staged copy"
+        for path in left:
+            os.utime(path, (0, 0))
+        events = asyncio.run(
+            _events(_runner(tmp_path), RunRequest(_lab(tmp_path, "print('next')\n")))
+        )
+        assert _done(events)["exit"] == 0
+        assert not _staged_dirs() - dirs, "the next run should sweep the leaked copy"
     finally:
         api.kill()
         for name in _containers() - before:
