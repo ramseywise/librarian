@@ -518,7 +518,7 @@ def test_run_route_caps_file_count_and_total_request_size(
 # Against a fake `docker` that records what it was asked to do. It never starts a container:
 # it logs each call's arguments, prints a line for the lab's command and hands back a tar of
 # figures. What a real container enforces (no network, a read-only filesystem, the limits) is
-# not tested here: `docs/status.md` records the hand run against real Docker.
+# not tested here: `tests/core/test_lab_container_docker.py` does that against real Docker.
 
 SHIM = """#!{python}
 import io, json, os, sys, tarfile, time

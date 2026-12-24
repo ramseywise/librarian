@@ -13,6 +13,9 @@ import pytest
 def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line("markers", "e2e: end-to-end tests requiring live servers")
     config.addinivalue_line("markers", "unit: fast unit tests, no servers needed")
+    config.addinivalue_line(
+        "markers", "docker: needs a Docker daemon and the lab image; skipped without them"
+    )
     # TestClient-as-context-manager runs the app lifespan; don't build the real course
     # catalog or load the embedding model there.
     os.environ.setdefault("LIBRARIAN_SKIP_WARMUP", "1")

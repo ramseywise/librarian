@@ -24,6 +24,7 @@ jobs:
       app: ${{ steps.diff.outputs.app }}
       image: ${{ steps.diff.outputs.image }}
       infra: ${{ steps.diff.outputs.infra }}
+      lab: ${{ steps.diff.outputs.lab }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
@@ -36,7 +37,7 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then
-            for k in python app image infra; do echo "$k=true" >> "$GITHUB_OUTPUT"; done
+            for k in python app image infra lab; do echo "$k=true" >> "$GITHUB_OUTPUT"; done
             exit 0
           fi
           files="$(git diff --name-only "$BASE...$HEAD")"
@@ -49,6 +50,7 @@ jobs:
             echo "app=$(hit "$wf|^app/")"
             echo "image=$(hit "$wf|^src/|^app/|^tests/e2e/|^pyproject\.toml$|^uv\.lock$|^Dockerfile$|^\.dockerignore$|^docker/")"
             echo "infra=$(hit "$wf|^infra/")"
+            echo "lab=$(hit "$wf|^docker/lab-runner/|^src/librarian/courses/lab_(container|runner)\.py$|^tests/core/test_lab_container_docker\.py$")"
           } >> "$GITHUB_OUTPUT"
 
   ci:
@@ -197,6 +199,28 @@ jobs:
             ${{ steps.img.outputs.name }}:main
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  lab-container:
+    # The container lab runner against a real Docker daemon on Linux (issue #223): the limits,
+    # removal on cancellation, isolation between runs. The main suite skips these tests because
+    # it has no lab image. Not blocking yet: the tests have passed on Docker Desktop (macOS)
+    # only, so drop continue-on-error once this job has been seen green here.
+    needs: changes
+    if: needs.changes.outputs.lab == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t librarian-lab-runner:latest docker/lab-runner
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --group dev
+      - run: docker version --format 'server {{.Server.Version}}'
+      - run: uv run pytest tests/core/test_lab_container_docker.py -v
+        env:
+          LIBRARIAN_REQUIRE_DOCKER_TESTS: "1"
 
   e2e-container:
     # The built image, from outside: 401 without the token, 200 with it, the UI at /, and two
