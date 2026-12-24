@@ -30,8 +30,9 @@ export function dictationAllowed(id: string): boolean {
  * Whether the chat beside `page` may offer a mic. Default deny: a page is allowed only when it
  * shows no course content (the graph is `null`) or every id it carries resolves to a course that
  * allows dictation. Study, practice and concept pages mix items from any course, the
- * interviewing one included, so they are off. A new page variant fails to compile until it is
- * listed here.
+ * interviewing one included, so they are off. Intake shows no course content, so it is on.
+ * Both choices were confirmed as intended by the owner on 2026-12-24 and are pinned by
+ * __tests__/policy.test.ts. A new page variant fails to compile until it is listed here.
  */
 export function pageAllowsDictation(page: CoursePage | null): boolean {
   if (page === null) return true;

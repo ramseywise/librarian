@@ -58,6 +58,11 @@ commits). See `.claude/skills/README.md`.
   `drill_prompt`, `tools`, `grades`) import without pipecat; only `pipeline.py` needs it. Grades are written per
   user through `librarian.courses.learning.record_event` (kind `voice_grade`); drill prompts come from public
   `data/courses/` only, and interviewing is always local speech. The core must not import `librarian.voice`.
+  In the browser, the chat mic is default-deny per page (`pageAllowsDictation` in `app/src/voice/policy.ts`): it
+  is off beside study, practice and concept pages, which mix items from every course including interviewing, and
+  off on any page whose course is local-only. It is on for the graph, intake and other pages with no course
+  content. `app/src/voice/__tests__/policy.test.ts` pins every page variant, and `tests/voice/test_voice_policy.py`
+  checks that the local-only course list matches the server's.
 - `app/` — the React/Vite frontend only (`app/src/`, built to `app/dist/`, served by the API). The single
   `Dockerfile` at the repo root builds it and the API into one image.
 - Cartographer (`src/librarian/tools/cartographer/`: the session parser, the `data/sessions.db` session table and its daily sync, weekly sweep) runs as `uv run cartographer`. What is derived from the store (findings, verdicts, git and PR facts, the dashboard) lives in guacamayo. The `skill_runs` column holds each session's skill runs as JSON `{skill: {"user": n, "model": n}}` (who started the run); it is complete from 2026-11-25 (`SKILL_RUNS_SINCE` in `factstore.py`) and NULL, meaning unknown, on older rows whose transcript had rotated out.

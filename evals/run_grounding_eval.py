@@ -26,6 +26,11 @@ Errored runs (the loop hit an API error or a timeout, or the question raised) ar
 which would otherwise score as a clean abstention. More than `MAX_ERRORED_SHARE` of the
 questions errored fails the run, report-only or not.
 
+Refused runs (the model declined: the loop's REFUSED notice) are a category of their own: counted
+as `refused`, printed beside the errored count and left out of every rate too, since a refusal
+also ends with no citation and would otherwise read as an abstention. They are not errors and
+never fail the run; the errored share is errored / all questions, refusals included.
+
 REPORT-ONLY: `THRESHOLDS` holds no floor until a baseline has been measured, and with no floor
 set the run prints its numbers and exits 0. `golden_grounding.json` carries `"reviewed": false`
 until a human has checked the questions.
@@ -53,6 +58,8 @@ if TYPE_CHECKING:
 
 # Notices `run_agent_stream` appends when the turn failed rather than answered.
 _FAILURE_NOTICES = frozenset({events.FAILED, events.TIMED_OUT})
+# The notice it appends when the model declined to answer.
+_REFUSAL_NOTICE = events.REFUSED
 
 EVALS_DIR = Path(__file__).parent
 DEFAULT_DATASET = EVALS_DIR / "golden_grounding.json"
@@ -107,6 +114,7 @@ class GroundingResult:
     support_judged: bool
     cost: float | None
     errored: bool = False  # API error, timeout or exception: excluded from every rate
+    refused: bool = False  # the model declined (and did not error): excluded, not an error
 
 
 async def run_question(
@@ -121,7 +129,7 @@ async def run_question(
         usage = usage + u
 
     grounding: dict[str, Any] = {"pages_read": [], "cited": [], "ungrounded": []}
-    errored = False
+    errored = refused = False
     try:
         async for event in agent.run_agent_stream(
             q.question, client=client, model=model, source="eval", on_usage=on_usage
@@ -130,6 +138,8 @@ async def run_question(
                 grounding = event
             elif event["type"] == "token" and event["content"] in _FAILURE_NOTICES:
                 errored = True
+            elif event["type"] == "token" and event["content"] == _REFUSAL_NOTICE:
+                refused = True
     except Exception:  # one broken question must not end the run with nothing written
         errored = True
     cited = list(grounding["cited"])
@@ -147,6 +157,7 @@ async def run_question(
         support_judged=bool(support and support.get("judge")),
         cost=_cost(model, usage),
         errored=errored,
+        refused=refused and not errored,
     )
 
 
@@ -159,7 +170,7 @@ class GroundingReport:
     results: list[GroundingResult]
 
     def summary(self) -> dict[str, Any]:
-        r = [x for x in self.results if not x.errored]
+        r = [x for x in self.results if not (x.errored or x.refused)]
         citing = [x for x in r if x.cited]
         answerable = [x for x in r if x.answerable]
         unanswerable = [x for x in r if not x.answerable]
@@ -167,7 +178,8 @@ class GroundingReport:
         costs = [x.cost for x in self.results if x.cost is not None]
         return {
             "n": len(r),
-            "n_errored": len(self.results) - len(r),
+            "n_errored": sum(x.errored for x in self.results),
+            "n_refused": sum(x.refused for x in self.results),
             "n_answerable": len(answerable),
             "n_unanswerable": len(unanswerable),
             "n_citing": len(citing),
@@ -200,6 +212,7 @@ class GroundingReport:
                 f"Questions           : {s['n']} ({s['n_answerable']} answerable, "
                 f"{s['n_unanswerable']} unanswerable)",
                 f"Errored (excluded)  : {s['n_errored']}",
+                f"Refused (excluded)  : {s['n_refused']}",
                 f"All citations read  : {f(s['all_citations_read'])}  (n={s['n_citing']} citing)",
                 f"Ungrounded citations: {f(s['ungrounded_citations'])}  "
                 f"(of {s['n_citations']} citations; lower is better)",
@@ -273,8 +286,12 @@ def gate_failures(
 
 
 def errored_failure(summary: dict[str, Any], max_share: float = MAX_ERRORED_SHARE) -> str | None:
-    """A failure line when more than `max_share` of the questions errored, else None."""
-    errored, total = summary["n_errored"], summary["n"] + summary["n_errored"]
+    """A failure line when more than `max_share` of the questions errored, else None.
+
+    Reads errored runs only. Refusals count in the total but never toward the share.
+    """
+    errored = summary["n_errored"]
+    total = summary["n"] + errored + summary.get("n_refused", 0)
     if total and errored / total > max_share:
         return f"{errored} of {total} questions errored (more than {max_share:.0%})."
     return None

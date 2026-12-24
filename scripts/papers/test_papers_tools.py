@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for citegraph's reading lists, the figure-yield report and the nightly run's limit check."""
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -167,6 +168,43 @@ class NightlyHelperFailure(unittest.TestCase):
                 self.assertNotIn("nothing left", out)
                 self.assertNotIn("nothing pending", out)
                 self.assertNotIn("SESSION", out)
+
+
+def session_argv(env=None):
+    """The argv papers-nightly.sh's session() passes to `claude`, one argument per line."""
+    text = (LIB.parent / "papers-nightly.sh").read_text()
+    start, end = text.index("WIKI_DENY=("), text.index("stop_now() {")
+    stubs = (
+        "claude() { printf '%s\\n' \"$@\"; }\n"
+        "limit_hit() { return 1; }\n"
+        "REPO=/tmp PROMPT_TAIL=tail\n"
+    )
+    result = subprocess.run(
+        ["bash", "-c", stubs + text[start:end] + "\nsession LABEL prompt /tmp"],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        env={"PATH": os.environ["PATH"], **(env or {})},
+    )
+    return result.stdout.splitlines()
+
+
+def flag_value(argv, flag):
+    return argv[argv.index(flag) + 1] if flag in argv else None
+
+
+class NightlySessionBounds(unittest.TestCase):
+    def test_every_session_is_bounded_in_turns_and_dollars(self):
+        argv = session_argv()
+        self.assertEqual(flag_value(argv, "--max-turns"), "150")
+        self.assertEqual(flag_value(argv, "--max-budget-usd"), "10")
+        # Before --disallowedTools, which takes every argument after it as a tool pattern.
+        self.assertLess(argv.index("--max-budget-usd"), argv.index("--disallowedTools"))
+
+    def test_each_bound_has_its_own_override(self):
+        argv = session_argv({"NIGHTLY_MAX_TURNS": "40", "NIGHTLY_MAX_BUDGET_USD": "2.5"})
+        self.assertEqual(flag_value(argv, "--max-turns"), "40")
+        self.assertEqual(flag_value(argv, "--max-budget-usd"), "2.5")
 
 
 class LinkFetch(unittest.TestCase):

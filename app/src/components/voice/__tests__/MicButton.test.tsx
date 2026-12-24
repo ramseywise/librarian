@@ -22,6 +22,7 @@ const wait = (ms: number) => vi.spyOn(performance, "now").mockReturnValue(perfor
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -56,8 +57,13 @@ describe("MicButton", () => {
   });
 
   it("a quick tap latches until the next press", () => {
+    // The tap is measured with performance.now() against MicButton's 300 ms limit. On the real
+    // clock a loaded test run can take longer than that between these two events and read the
+    // tap as a hold, so the clock is fake and moves only when told to: here 299 ms, inside the limit.
+    vi.useFakeTimers({ toFake: ["performance"] });
     setup();
     fireEvent.pointerDown(button(), { button: 0 });
+    vi.advanceTimersByTime(299);
     fireEvent.pointerUp(button());
     expect(FakeRecognition.last.stopped).toBe(false);
     expect(button()).toHaveAccessibleName(/press to finish/);

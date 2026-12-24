@@ -43,3 +43,12 @@ def test_a_content_release_publishes_from_main_behind_an_environment() -> None:
     assert jobs["publish"].get("environment")
     runs = " ".join(str(s.get("run", "")) for s in jobs["checks"]["steps"])
     assert 'git merge-base --is-ancestor "$GITHUB_SHA" origin/main' in runs
+
+
+def test_both_production_jobs_wait_on_the_production_environment() -> None:
+    # Its required reviewers are a repository setting; this pins only that both jobs that write
+    # to production (the GHCR `production` tag, the release bucket) ask for that environment.
+    promote = yaml.safe_load((WORKFLOWS / "promote.yml").read_text())["jobs"]["promote"]
+    publish = yaml.safe_load((WORKFLOWS / "content-release.yml").read_text())["jobs"]["publish"]
+    assert promote.get("environment") == "production"
+    assert publish.get("environment") == "production"

@@ -124,6 +124,58 @@ async def test_a_question_that_raises_is_errored_and_the_run_goes_on(
     assert rge.errored_failure({"n": 19, "n_errored": 1}) is None  # under the share
 
 
+def _scripted_stream(outcomes: dict[str, str]):  # noqa: ANN202
+    """A run_agent_stream stand-in: each question ends in `ok`, `refused` or `failed`."""
+    from librarian.agent import events
+
+    async def stream(question: str, **_: object):  # noqa: ANN202
+        outcome = outcomes[question]
+        if outcome == "refused":
+            yield events.token(events.REFUSED)
+        elif outcome == "failed":
+            yield events.token(events.FAILED)
+        else:
+            yield events.token("An answer.")
+        yield {"type": "grounding", "pages_read": [], "cited": [], "ungrounded": []}
+
+    return stream
+
+
+async def _run(monkeypatch: pytest.MonkeyPatch, fake_anthropic: type, outcomes: list[str]):  # noqa: ANN202
+    from librarian.agent import loop as agent
+
+    questions = {f"q{i}?": outcome for i, outcome in enumerate(outcomes)}
+    monkeypatch.setattr(agent, "run_agent_stream", _scripted_stream(questions))
+    qs = [GroundingQuestion(q.rstrip("?"), q, []) for q in questions]
+    return await run_grounding_eval(qs, client=fake_anthropic(), model="m")
+
+
+@pytest.mark.unit
+async def test_refusals_above_the_share_with_no_errors_do_not_fail_the_run(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    report = await _run(monkeypatch, fake_anthropic, ["refused"] * 3 + ["ok"] * 7)
+    assert [r.refused for r in report.results] == [True] * 3 + [False] * 7
+    assert not any(r.errored for r in report.results)
+    s = report.summary()
+    assert (s["n_refused"], s["n_errored"], s["n"]) == (3, 0, 7)
+    # A refusal is not an abstention: the 7 answers abstained, the 3 refusals are not scored.
+    assert s["abstention"] == 1.0 and s["n_unanswerable"] == 7
+    assert rge.errored_failure(s) is None  # 30% refused, 0% errored
+    assert "Refused (excluded)  : 3" in str(report)
+
+
+@pytest.mark.unit
+async def test_errors_above_the_share_fail_the_run_and_refusals_are_not_errors(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    report = await _run(monkeypatch, fake_anthropic, ["failed"] * 2 + ["refused"] * 3 + ["ok"] * 5)
+    s = report.summary()
+    assert (s["n_errored"], s["n_refused"], s["n"]) == (2, 3, 5)
+    failure = rge.errored_failure(s)
+    assert failure is not None and "2 of 10" in failure
+
+
 @pytest.mark.unit
 def test_summary_of_a_run_with_no_citations_has_no_rates() -> None:
     s = rge.GroundingReport([]).summary()

@@ -1,9 +1,11 @@
-# One librarian host: EC2 instance, encrypted gp3 volume, security group (80 and 443 only),
-# Elastic IP, and an IAM role so a shell comes from SSM Session Manager instead of SSH.
-# Nothing here deploys the app or holds a secret; see user_data.sh and README.md.
+# One librarian host: EC2 instance, a separate encrypted gp3 data volume that outlives it,
+# security group (80 and 443 only), Elastic IP, and an IAM role so a shell comes from SSM
+# Session Manager instead of SSH.
+# Nothing here deploys the app or holds a secret; see user_data.sh.tftpl and README.md.
 
 locals {
-  name = "librarian-${var.environment}"
+  name      = "librarian-${var.environment}"
+  subnet_id = sort(data.aws_subnets.default.ids)[0]
 }
 
 # The default VPC keeps this configuration to one host. If the account has no default VPC,
@@ -21,6 +23,11 @@ data "aws_subnets" "default" {
     name   = "default-for-az"
     values = ["true"]
   }
+}
+
+# The data volume must be in the instance's availability zone.
+data "aws_subnet" "host" {
+  id = local.subnet_id
 }
 
 # Ubuntu 24.04 LTS from Canonical's public SSM parameter. The AMI is looked up at plan time,
@@ -92,12 +99,15 @@ resource "aws_iam_instance_profile" "host" {
 resource "aws_instance" "host" {
   ami                    = nonsensitive(data.aws_ssm_parameter.ubuntu.value)
   instance_type          = var.instance_type
-  subnet_id              = sort(data.aws_subnets.default.ids)[0]
+  subnet_id              = local.subnet_id
   vpc_security_group_ids = [aws_security_group.host.id]
   iam_instance_profile   = aws_iam_instance_profile.host.name
 
-  # Plain script, no secret, no deploy. A change replaces the instance, so keep it small.
-  user_data                   = file("${path.module}/user_data.sh")
+  # Plain script, no secret, no deploy. A change replaces the instance. That is safe because
+  # nothing that must survive is on the instance's own disk: see aws_ebs_volume.data.
+  user_data = templatefile("${path.module}/user_data.sh.tftpl", {
+    data_volume_id = aws_ebs_volume.data.id
+  })
   user_data_replace_on_change = true
 
   # IMDSv2 only. A hop limit of 1 keeps containers from reaching the metadata service.
@@ -107,6 +117,7 @@ resource "aws_instance" "host" {
     http_put_response_hop_limit = 1
   }
 
+  # The OS only. It is deleted with the instance; the data is on aws_ebs_volume.data.
   root_block_device {
     volume_type           = "gp3"
     volume_size           = var.volume_size_gb
@@ -119,7 +130,8 @@ resource "aws_instance" "host" {
   }
 
   lifecycle {
-    # A new Ubuntu image must not replace a host that holds the database volume.
+    # A new Ubuntu image should not replace the host on every plan; replace it on purpose
+    # with `terraform apply -replace=aws_instance.host`.
     ignore_changes = [ami]
 
     precondition {
@@ -127,6 +139,38 @@ resource "aws_instance" "host" {
       error_message = "instance_type ${var.instance_type} does not match architecture ${var.architecture} (arm64 types have a g after the generation, such as t4g or m7g)."
     }
   }
+}
+
+# Everything that must survive replacing the instance: /srv on the host, which holds the
+# repository checkout with .env, data/ and content/, and Docker's data root with the named
+# volumes (Postgres, search index, Caddy certificates, Prometheus, Grafana).
+# user_data.sh.tftpl formats it only if it has no filesystem, and mounts it at /srv.
+resource "aws_ebs_volume" "data" {
+  availability_zone = data.aws_subnet.host.availability_zone
+  type              = "gp3"
+  size              = var.data_volume_size_gb
+  encrypted         = true
+
+  tags = {
+    Name = "${local.name}-data"
+  }
+
+  lifecycle {
+    # Terraform refuses any plan that would delete this volume, including `terraform destroy`
+    # and a change that forces a new one (a different availability zone). Remove this line
+    # on purpose, after a verified backup, to delete it.
+    prevent_destroy = true
+  }
+}
+
+resource "aws_volume_attachment" "data" {
+  device_name = "/dev/sdf"
+  volume_id   = aws_ebs_volume.data.id
+  instance_id = aws_instance.host.id
+
+  # When the instance is replaced, stop it before the volume is detached, so the filesystem
+  # and Postgres shut down cleanly instead of being pulled from under a running host.
+  stop_instance_before_detaching = true
 }
 
 resource "aws_eip" "host" {

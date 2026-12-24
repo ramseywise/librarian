@@ -18,7 +18,10 @@ name: Promote
 #
 # Settings: repository variable STAGING_URL (https://staging.librarian.example.com, no trailing
 # slash) and, in the `staging` environment, the secret STAGING_API_TOKEN (the staging stack's
-# LIBRARIAN_API_TOKEN). Optionally a `production` environment with required reviewers.
+# LIBRARIAN_API_TOKEN). The `production` environment must have required reviewers (Settings >
+# Environments > production > Required reviewers): GitHub creates an environment named in a job
+# with no protection, so without reviewers this job, and content-release.yml's publish, run
+# unapproved. tests/release/test_workflow_gates.py pins that both jobs name it.
 on:
   workflow_dispatch:
     inputs:
