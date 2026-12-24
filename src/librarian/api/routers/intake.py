@@ -5,6 +5,7 @@ POST /api/intake/profile      open a sitting with a profile (409 once it has ans
 POST /api/intake/answers      answer the waiting block; returns the next state
 GET  /api/placement           the caller's tier per subject, and the last sitting's questions
 PUT  /api/placement/{subject} choose a tier for one subject
+GET  /api/syllabus            the caller's syllabus, built from their tiers on every read
 
 Nothing sent before a sitting is complete carries a key or an explanation.
 """
@@ -22,7 +23,7 @@ from librarian.agent.loop import _get_client
 from librarian.agent.support import _usage_of
 from librarian.api.security import SignedIn, chat_limiter, write_rate_limit
 from librarian.config import Settings, get_settings
-from librarian.courses import intake
+from librarian.courses import catalog, intake, path, progress
 from librarian.log_config import get_logger
 
 log = get_logger(__name__)
@@ -135,3 +136,13 @@ def put_placement(subject: str, body: Tier, user: SignedIn) -> dict[str, Any]:
     except intake.IntakeError as e:
         raise HTTPException(status_code=422, detail=str(e)) from e
     return {"placements": intake.placements(user.id)}
+
+
+@router.get("/api/syllabus")
+def get_syllabus(user: SignedIn) -> dict[str, Any]:
+    """Computed, never stored: `subjects` is empty until the caller has a placement."""
+    done = {lid for lid, (state, _) in progress.lessons(user.id).items() if state == "done"}
+    built = path.build(
+        catalog.catalog(), intake.placements(user.id), intake.interests(user.id), done
+    )
+    return {"intake": intake.status(user.id), **built}

@@ -23,8 +23,17 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   tests, when not the one its file is in) and `topic`; none is sent to the client. `librarian courses
   check chapters` and `check quiz` fail illegal values, and `check curriculum` reports, as information,
   a module with tagged lessons and nothing at one depth (`no_unit_at_depth`). Depth is not a level:
-  "level" means the three study formats below. Lesson depth is not read yet (the syllabus will:
-  `.claude/docs/plans/2026-11-17-intake-placement-syllabus.md`).
+  "level" means the three study formats below.
+- **Personalised syllabus:** `src/librarian/courses/path.py` builds it from a learner's tier per
+  subject, on every read and never stored (`GET /api/syllabus`; not `courses/syllabus.py`, which
+  writes the repo-wide syllabus document). A unit is a lesson in a module's Notes section. A note at
+  the learner's tier or below is `assigned`, one above is `offered`, and one with no `tier` is
+  `untiered` and never guessed. A module with nothing assigned shows its lowest-tier note as
+  `nearest` and is listed in `gaps` (`nothing_at_tier`, `untiered` or `empty`). The tier also sets
+  which section depths start open (foundations: `intro`; practitioner: `intro`, `core`; specialist:
+  `core`, `deep`) and the practice mix; modules the learner's free text named come first. Private
+  courses, modules and lessons are left out. Not built: `requires` (adding back background a learner
+  lacks, bridging across subjects), folding sections by depth in the lesson view, and lab depth.
 - **Intake and placement:** `src/librarian/courses/placement.py` holds the rule and
   `src/librarian/courses/intake.py` the store (`intakes`, `intake_responses`, `placements`; migration
   `0009_intake`). A learner gives a profile, then per chosen subject answers two blocks of
@@ -38,7 +47,10 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   `POST /api/intake/answers`, `GET /api/placement`, `PUT /api/placement/{subject}`; `/api/me` carries
   `intake` (`none` | `in_progress` | `done`). The two free-text answers are stored with the profile,
   never logged, and removed with the account; one model call maps them to public modules and falls back
-  to "not interpreted" when it cannot run. There is no page for any of this yet.
+  to "not interpreted" when it cannot run. Pages: `#/intake`
+  (`app/src/components/intake/IntakeView.tsx`: profile, blocks, then the suggested tier per subject
+  with the self-rating beside it, a tier switch and the reviewed questions) and `#/syllabus`
+  (`SyllabusView.tsx`, "My syllabus" in the side navigation).
 - The course README in the source repo also sets what the course page shows, read by
   `course_outline` in `src/librarian/courses/importer.py`: the numbered list under `## Course outcomes`
   becomes `outcomes` in `_course.md`; module links under `## Core…` and `## Advanced…` headings set each

@@ -37,6 +37,11 @@ const PrivacyView = lazy(() =>
   import("./components/account/PrivacyView").then((m) => ({ default: m.PrivacyView }))
 );
 
+const IntakeView = lazy(() => import("./components/intake/IntakeView").then((m) => ({ default: m.IntakeView })));
+const SyllabusView = lazy(() =>
+  import("./components/intake/SyllabusView").then((m) => ({ default: m.SyllabusView }))
+);
+
 interface Props {
   /** The page to draw, from `parseRoute`. */
   page: CoursePage;
@@ -77,6 +82,10 @@ export function CourseLayer({
         return <PrivacyView />;
       case "study":
         return <StudyHome />;
+      case "intake":
+        return <IntakeView navigate={navigate} />;
+      case "syllabus":
+        return <SyllabusView />;
       case "slides":
         return <SlidesView deckId={page.deckId} onAsk={askAbout} />;
       case "quiz":

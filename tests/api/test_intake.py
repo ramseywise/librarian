@@ -372,3 +372,30 @@ def test_a_reply_that_cannot_be_read_is_no_interests() -> None:
         "restatement": "",
         "interpreted": True,
     }
+
+
+def test_the_syllabus_follows_the_placement_and_belongs_to_its_learner(client: TestClient) -> None:
+    me, other = _member("syl@example.com"), _member("syl2@example.com")
+    before = client.get("/api/syllabus", headers=me).json()
+    assert (before["intake"], before["subjects"]) == ("none", [])
+
+    _sit(client, me, 4, 4)
+    for name, tier in (("01-first", "tier: foundations\n"), ("02-second", "")):
+        note = f"---\ntitle: {name}\nsection: Notes\norder: 1\n{tier}---\n\nBody.\n"
+        _write(courses.COURSES_DIR / "ds" / "01-one" / "notes" / f"{name}.md", note)
+    courses._load.cache_clear()
+    body = client.get("/api/syllabus", headers=me).json()
+    assert body["intake"] == "done"
+    [subject] = body["subjects"]
+    assert (subject["subject"], subject["tier"]) == ("ds", _placed(client, me)["ds"]["chosen"])
+    assert [m["id"] for m in subject["modules"]] == ["01-one", "02-two"]
+    # A note with no tier is offered as untiered, never assigned by a guess; a module's own
+    # readme is not a unit.
+    units = {u["title"]: u["status"] for m in subject["modules"] for u in m["units"]}
+    assert units == {"01-first": "assigned", "02-second": "untiered"}
+    assert [(g["module"], g["reason"]) for g in body["gaps"]] == [("02-two", "empty")]
+
+    client.put("/api/placement/ds", json={"tier": "foundations"}, headers=me)
+    assert client.get("/api/syllabus", headers=me).json()["subjects"][0]["tier"] == "foundations"
+    assert client.get("/api/syllabus", headers=other).json()["subjects"] == []
+    assert client.get("/api/syllabus").status_code == 401

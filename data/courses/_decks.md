@@ -173,7 +173,7 @@ flowchart LR
 | [ai-engineering/04-loop-engineering](ai-engineering/04-loop-engineering/readme.md) | 0 of 12 | 11 | yes |
 | [ai-engineering/05-graph-engineering](ai-engineering/05-graph-engineering/readme.md) | 0 of 19 | 18 | yes |
 | [ai-engineering/07-inference-engineering](ai-engineering/07-inference-engineering/readme.md) | 0 of 12 | 11 | yes |
-| [ai-engineering/08-multimodal-engineering](ai-engineering/08-multimodal-engineering/readme.md) | 0 of 10 | 9 | yes |
+| [ai-engineering/08-multimodal-engineering](ai-engineering/08-multimodal-engineering/readme.md) | 0 of 11 | 10 | yes |
 | [ai-engineering/09-safety-and-security](ai-engineering/09-safety-and-security/readme.md) | 0 of 8 | 7 | yes |
 | [generative-ai/01-llm-fundamentals](generative-ai/01-llm-fundamentals/readme.md) | 0 of 20 | 19 | yes |
 | [generative-ai/02-rag-retrieval](generative-ai/02-rag-retrieval/readme.md) | 0 of 21 | 20 | yes |
@@ -193,7 +193,7 @@ flowchart LR
 | [data-science/01-classical-ml](data-science/01-classical-ml/readme.md) | 2 of 19 | 18 | yes |
 | [data-science/02-deep-learning](data-science/02-deep-learning/readme.md) | 0 of 11 | 10 | yes |
 | [data-science/03-nlp](data-science/03-nlp/readme.md) | 0 of 9 | 8 | yes |
-| [data-science/05-time-series-and-recommenders](data-science/05-time-series-and-recommenders/readme.md) | 0 of 6 | 5 | yes |
+| [data-science/05-time-series-and-recommenders](data-science/05-time-series-and-recommenders/readme.md) | 0 of 7 | 6 | yes |
 | [data-engineering/01-storage-and-compute-foundations](data-engineering/01-storage-and-compute-foundations/readme.md) | 0 of 11 | 10 | yes |
 | [data-engineering/02-ingest-and-modelling](data-engineering/02-ingest-and-modelling/readme.md) | 0 of 6 | 5 | yes |
 | [data-engineering/03-transform-and-orchestrate](data-engineering/03-transform-and-orchestrate/readme.md) | 0 of 6 | 5 | yes |

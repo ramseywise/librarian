@@ -503,6 +503,13 @@ def placements(user_id: str) -> list[dict[str, Any]]:
     ]
 
 
+def interests(user_id: str) -> dict[str, Any]:
+    """The interests stored with `user_id`'s last completed sitting; `NO_INTERESTS` without one."""
+    with get_engine().connect() as conn:
+        sitting = _latest(conn, user_id, completed=True)
+    return (sitting.interests if sitting else None) or NO_INTERESTS
+
+
 def set_tier(user_id: str, subject: str, tier: str) -> None:
     """Put `user_id` on `tier` in `subject`. Choosing the suggested tier, or the neighbour of a
     borderline result, keeps the placement's source; anything else is stored as an override."""

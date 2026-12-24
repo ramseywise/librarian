@@ -74,8 +74,7 @@ def _fake_session(sid: str, start: str) -> dict[str, Any]:
 class FactsRun:
     """Runs `_run_facts` fully inside a temp dir, and remembers where it pointed it.
 
-    Everything that reaches outside — git scan, dashboard render, ledger verdicts — is
-    switched off by flag, so a call exercises exactly the derive → parse → upsert path.
+    A call exercises exactly the derive → parse → upsert path, which is all `--facts` does.
     """
 
     def __init__(self, root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -97,14 +96,8 @@ class FactsRun:
                 str(self.projects),
                 "--notes-dir",
                 str(self.notes),
-                "--findings",
-                str(self.root / "findings.jsonl"),
                 "--since",
                 "2000-01-01",
-                "--no-dashboard",
-                "--no-inject",
-                "--no-git",
-                "--no-verdicts",
             ],
         )
         cli._run_facts()

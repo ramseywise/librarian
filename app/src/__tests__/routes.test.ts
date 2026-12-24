@@ -12,6 +12,8 @@ describe("parseRoute", () => {
     expect(parseRoute("/admin")).toEqual({ page: "admin" });
     expect(parseRoute("/privacy")).toEqual({ page: "privacy" });
     expect(parseRoute("/study")).toEqual({ page: "study" });
+    expect(parseRoute("/intake")).toEqual({ page: "intake" });
+    expect(parseRoute("/syllabus")).toEqual({ page: "syllabus" });
     expect(parseRoute("/practice")).toEqual({ page: "practice" });
   });
 

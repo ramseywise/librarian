@@ -7,6 +7,8 @@ export type CoursePage =
   | { page: "admin" }
   | { page: "privacy" }
   | { page: "study" }
+  | { page: "intake" }
+  | { page: "syllabus" }
   | { page: "slides"; deckId: string }
   | { page: "quiz"; quizId: string }
   | { page: "lab"; labId: string }
@@ -23,6 +25,8 @@ export function parseRoute(route: string): CoursePage | null {
   if (route === "/admin") return { page: "admin" };
   if (route === "/privacy") return { page: "privacy" };
   if (route === "/study") return { page: "study" };
+  if (route === "/intake") return { page: "intake" };
+  if (route === "/syllabus") return { page: "syllabus" };
   if (route.startsWith("/slides/")) return { page: "slides", deckId: after(route, "/slides/") };
   if (route.startsWith("/quiz/")) return { page: "quiz", quizId: after(route, "/quiz/") };
   if (route.startsWith("/labs/") && route.length > "/labs/".length) return { page: "lab", labId: after(route, "/labs/") };

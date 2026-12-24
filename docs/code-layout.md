@@ -60,7 +60,7 @@ commits). See `.claude/skills/README.md`.
   `data/courses/` only, and interviewing is always local speech. The core must not import `librarian.voice`.
 - `app/` — the React/Vite frontend only (`app/src/`, built to `app/dist/`, served by the API). The single
   `Dockerfile` at the repo root builds it and the API into one image.
-- Cartographer (`src/librarian/tools/cartographer/`: session facts, dashboard, weekly sweep) runs as `uv run cartographer`.
+- Cartographer (`src/librarian/tools/cartographer/`: the session parser, the `data/sessions.db` session table and its daily sync, weekly sweep) runs as `uv run cartographer`. What is derived from the store (findings, verdicts, git and PR facts, the dashboard) lives in guacamayo.
 
 ## Not verified
 

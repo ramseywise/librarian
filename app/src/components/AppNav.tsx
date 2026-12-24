@@ -6,17 +6,18 @@ import type { Course, CourseModule } from "./courses/types";
 /** Courses that are practice rather than a subject pillar: listed at the bottom under Practice, not under Courses. */
 const PRACTICE_COURSES = ["interviewing"];
 
-type Section = "graph" | "courses" | "study" | "labs" | null;
+type Section = "graph" | "courses" | "syllabus" | "study" | "labs" | null;
 
 function sectionOf(route: string): Section {
   if (route === "/" || route === "") return "graph";
   if (/^\/(courses|slides)(\/|$)/.test(route)) return "courses";
+  if (/^\/(syllabus|intake)(\/|$)/.test(route)) return "syllabus";
   if (/^\/(study|quiz|flashcards)(\/|$)/.test(route)) return "study";
   if (/^\/(labs|practice)(\/|$)/.test(route)) return "labs";
   return null;
 }
 
-/** The one navigation for the whole app, in this order: Graph, Courses with its pillars under it, Study, Labs,
+/** The one navigation for the whole app, in this order: Graph, Courses with its pillars under it, My syllabus, Study, Labs,
  * and Practice (the interview rounds) at the bottom. Each pillar (course) is a grey label: pillar, then module,
  * then submodule. A pillar is collapsed until
  * it is the one being read or is opened by hand (its label opens it and its page; its chevron opens or closes it
@@ -116,6 +117,7 @@ export function AppNav({ route, open, hidden = false, id }: { route: string; ope
       {top("graph", "#/", "Graph", true)}
       {top("courses", "#/courses", "Courses", route === "/courses", inPractice)}
       {courses?.filter((c) => !isPractice(c)).map(pillar)}
+      {top("syllabus", "#/syllabus", "My syllabus", route === "/syllabus")}
       {top("study", "#/study", "Study", route === "/study")}
       {top("labs", "#/labs", "Labs", route === "/labs")}
       {courses?.some(isPractice) ? (

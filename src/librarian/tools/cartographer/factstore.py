@@ -1,4 +1,7 @@
-"""Append-only fact table: one immutable row per Claude Code session.
+"""The session fact table: one row per Claude Code session, and the path that writes it.
+
+librarian owns this store's `sessions` table and the sync that fills it. Everything
+derived from it (findings, verdicts, git and PR facts, the dashboard) lives in guacamayo.
 
 Two adapters feed it — `from_jsonl()` for the July-forward telemetry era and
 `from_notes()` for the Apr-Jun session-note archive — so trend charts are
@@ -11,7 +14,6 @@ never USD: the weights are model-blind, so a `_usd` suffix would be a lie.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import sqlite3
@@ -139,7 +141,7 @@ NULLABLE_COLUMNS: dict[str, type] = {
 # unattributable -- bucketed under UNATTRIBUTED_AGENT rather than dropped, so the
 # panel's per-agent shares never silently understate total subagent cost.
 SUBAGENT_ATTRIBUTION_CLI = "2.1.201"
-# Approximate calendar date of the CLI 2.1.201 rollout — used by dashboard.py to
+# Approximate calendar date of the CLI 2.1.201 rollout — used by guacamayo's dashboard to
 # compute a recent-window unattributed share that excludes the permanent pre-2.1.201
 # historical backlog.  Pre-2.1.201 transcripts structurally cannot carry attribution
 # regardless of agent naming, so measuring the GUA-45 acceptance criterion (<30%
@@ -405,15 +407,24 @@ def _add_missing_columns(conn: sqlite3.Connection) -> None:
 def upsert(rows: list[dict[str, Any]], store: Path) -> int:
     """Idempotent on session_id. Returns rows written.
 
-    Re-running an adapter over the same corpus replaces rows in place rather than
+    Re-running an adapter over the same corpus updates rows in place rather than
     appending duplicates, so `--facts` is safe to schedule.
+
+    The statement names its columns and updates only those on conflict. guacamayo
+    owns everything derived from this store and may add columns of its own to
+    `sessions`; `INSERT OR REPLACE` deletes the old row first, which would blank
+    every column this module does not know about.
     """
     validated = [validate_row(r) for r in rows]
     if not validated:
         return 0
     names = list(ALL_COLUMNS)
     placeholders = ", ".join("?" for _ in names)
-    sql = f"INSERT OR REPLACE INTO sessions ({', '.join(names)}) VALUES ({placeholders})"
+    updates = ", ".join(f"{n} = excluded.{n}" for n in names if n != "session_id")
+    sql = (
+        f"INSERT INTO sessions ({', '.join(names)}) VALUES ({placeholders}) "
+        f"ON CONFLICT(session_id) DO UPDATE SET {updates}"
+    )
     conn = _connect(store)
     try:
         conn.executemany(sql, [tuple(r[n] for n in names) for r in validated])
@@ -441,359 +452,6 @@ def read_all(store: Path) -> list[dict[str, Any]]:
             rec[col] = bool(rec[col])
         out.append(rec)
     return out
-
-
-# ---------------------------------------------------------------------------
-# Review findings (LIB-50)
-# ---------------------------------------------------------------------------
-#
-# An additive projection of guacamayo/.claude/docs/review-findings.jsonl onto a
-# queryable SQLite table. The JSONL write path is CANONICAL and is owned by the
-# review orchestrators (/code-review, /workflow-review); the dashboard's
-# parse_findings() reads it directly. This table is a read-side projection for
-# structured queries (count by repo, category, severity) — it does NOT replace
-# either path.
-#
-# Schema design decision (LIB-50): the table is a METRICS PROJECTION, not the
-# full canonical finding. The nested fields defined in finding-schema.md
-# (claim.observation, claim.failure_scenario, claim.impact,
-# recommendation.action, recommendation.description, recommendation.tradeoffs)
-# are the narrative substance of a finding and are NOT stored here. Reasons:
-#
-#   1. The 7 existing JSONL rows predate any convention to emit those fields;
-#      they would all land as NULL — a wide table of nulls with no backfill path.
-#   2. Populating them requires orchestrator changes outside this issue's scope.
-#   3. The JSONL already carries the full narrative; storing it here would be a
-#      second copy with no query benefit (free-text fields are not filterable).
-#
-# The flat JSONL fields map to the nested finding-schema.md structure as follows:
-#
-#   JSONL flat key       <- finding-schema.md nested path
-#   ─────────────────────────────────────────────────────
-#   id                   <- id
-#   source               <- source
-#   date                 <- date (emission date, not location date)
-#   session_id           <- (flat, optional FK to sessions.session_id)
-#   repo                 <- (flat, not in schema; added by orchestrator)
-#   issue                <- (flat, e.g. "GUA-45"; not in schema; orchestrator)
-#   file                 <- location.file
-#   lines                <- location.lines
-#   symbols              <- location.symbols  (JSON array → TEXT)
-#   title                <- claim.title
-#   category             <- (flat; reporter-native taxonomy tag)
-#   merge_impact         <- severity.merge_impact
-#   evidence_state       <- evidence.state
-#   review_type          <- (flat; "workflow-review" | "code-review" etc.)
-#
-# Omitted nested fields (not in JSONL, not in this table):
-#   claim.observation, claim.failure_scenario, claim.impact
-#   recommendation.action, recommendation.description, recommendation.tradeoffs
-#   severity.source_native, evidence.basis, communication.comment_type
-#
-# These live in the JSONL. Query this table for metrics; read the JSONL for narrative.
-
-FINDING_COLUMNS: dict[str, type] = {
-    "finding_uid": str,  # sha1(id|date|repo|file|title) — see _finding_uid()
-    "id": str,  # e.g. "AK-001" — per-run label, NOT unique across runs
-    "source": str,  # "akira-scan" | "sanyi" | "workflow-review" | ...
-    "date": str,  # YYYY-MM-DD emission date
-    "session_id": str,  # nullable FK → sessions.session_id (NULL for pre-GUA-63 rows)
-    "repo": str,  # target repo name, e.g. "librarian"
-    "issue": str,  # associated issue, e.g. "GUA-45" (empty string when absent)
-    "file": str,  # location.file — path relative to repo root
-    "lines": str,  # location.lines — "42" or "42-48" (text, not parsed)
-    "symbols": str,  # location.symbols — JSON array, e.g. '["fn_name"]'
-    "title": str,  # claim.title — one-line summary
-    "category": str,  # reporter-native category tag, e.g. "resource-leak"
-    "merge_impact": str,  # "blocker" | "important" | "question" | "suggestion" | "nit"
-    "evidence_state": str,  # "verified" | "supported" | "hypothesis" | "question"
-    "review_type": str,  # "workflow-review" | "code-review" | ...
-}
-
-_FINDING_SQL_TYPES = {str: "TEXT"}
-
-
-def _finding_uid(row: dict[str, Any]) -> str:
-    """Stable identity for a finding across review runs.
-
-    `id` alone is NOT unique: reporters restart their counters every run, so
-    "CR-001" names a different finding in each review. Keying the table on `id`
-    made every run's findings overwrite the previous run's — 125 JSONL rows
-    collapsed to 44 in the DB, silently, since GUA-63. The composite below was
-    verified distinct across all 125 production rows.
-
-    `date` and `repo` separate runs; `file` and `title` separate two findings
-    that share an id within one run's reporter output.
-    """
-    parts = [str(row.get(k) or "") for k in ("id", "date", "repo", "file", "title")]
-    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
-
-
-def _connect_findings(store: Path) -> sqlite3.Connection:
-    """Open (or create) the store and ensure the findings table exists."""
-    store.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(store)
-    cols = ", ".join(f"{name} {_FINDING_SQL_TYPES[typ]}" for name, typ in FINDING_COLUMNS.items())
-    _migrate_findings_pk(conn)
-    conn.execute(f"CREATE TABLE IF NOT EXISTS findings ({cols}, PRIMARY KEY (finding_uid))")
-    _add_missing_finding_columns(conn)
-    return conn
-
-
-def _migrate_findings_pk(conn: sqlite3.Connection) -> None:
-    """Rebuild a legacy findings table keyed on `id` onto `finding_uid`.
-
-    `CREATE TABLE IF NOT EXISTS` cannot change a primary key, and ALTER TABLE
-    cannot add one, so an existing table has to be rebuilt. Rows already in the
-    old table are carried over with their uid computed — that recovers nothing
-    the old key destroyed (those writes are gone), but it keeps the surviving
-    rows and lets the next JSONL upsert restore the full history.
-    """
-    existing = {row[1] for row in conn.execute("PRAGMA table_info(findings)")}
-    if not existing or "finding_uid" in existing:
-        return  # no table yet, or already migrated
-
-    conn.row_factory = sqlite3.Row
-    carried = [dict(r) for r in conn.execute("SELECT * FROM findings")]
-    conn.row_factory = None
-
-    conn.execute("ALTER TABLE findings RENAME TO findings_old")
-    cols = ", ".join(f"{name} {_FINDING_SQL_TYPES[typ]}" for name, typ in FINDING_COLUMNS.items())
-    conn.execute(f"CREATE TABLE findings ({cols}, PRIMARY KEY (finding_uid))")
-
-    if carried:
-        names = list(FINDING_COLUMNS)
-        placeholders = ", ".join("?" for _ in names)
-        for row in carried:
-            row["finding_uid"] = _finding_uid(row)
-        conn.executemany(
-            f"INSERT OR REPLACE INTO findings ({', '.join(names)}) VALUES ({placeholders})",
-            [tuple(row.get(n) for n in names) for row in carried],
-        )
-
-    conn.execute("DROP TABLE findings_old")
-    conn.commit()
-    log.info("factstore.findings_pk_migrated", carried_rows=len(carried))
-
-
-def _add_missing_finding_columns(conn: sqlite3.Connection) -> None:
-    """Widen an existing findings table when FINDING_COLUMNS grows."""
-    existing = {row[1] for row in conn.execute("PRAGMA table_info(findings)")}
-    for name, typ in FINDING_COLUMNS.items():
-        if name not in existing:
-            conn.execute(f"ALTER TABLE findings ADD COLUMN {name} {_FINDING_SQL_TYPES[typ]}")
-            log.info("factstore.finding_column_added", column=name)
-    conn.commit()
-
-
-def upsert_findings(rows: list[dict[str, Any]], store: Path) -> int:
-    """Idempotent on finding_uid. Returns rows written.
-
-    Re-running over the same JSONL replaces rows in place rather than
-    appending duplicates, so this is safe to schedule alongside --facts.
-
-    Keyed on finding_uid, not id: see _finding_uid() for why id collapses runs.
-    """
-    if not rows:
-        return 0
-    names = list(FINDING_COLUMNS)
-    rows = [r if r.get("finding_uid") else {**r, "finding_uid": _finding_uid(r)} for r in rows]
-    placeholders = ", ".join("?" for _ in names)
-    sql = f"INSERT OR REPLACE INTO findings ({', '.join(names)}) VALUES ({placeholders})"
-    values = []
-    for row in rows:
-        values.append(tuple(row.get(n) for n in names))
-    conn = _connect_findings(store)
-    try:
-        conn.executemany(sql, values)
-        conn.commit()
-    finally:
-        conn.close()
-    log.info("factstore.upsert_findings", rows=len(values), store=str(store))
-    return len(values)
-
-
-def read_findings(store: Path) -> list[dict[str, Any]]:
-    """Read every findings row back as a list of dicts, ordered by date and id.
-
-    Rows without a finding_uid are skipped. SQLite allows NULL in a text primary key, so
-    until 2026-12-17 this module, which did not know the column guacamayo had added,
-    added a new copy of every finding on each run instead of replacing it.
-    """
-    if not store.exists():
-        return []
-    conn = _connect_findings(store)
-    try:
-        conn.row_factory = sqlite3.Row
-        rows = conn.execute(
-            "SELECT * FROM findings WHERE finding_uid IS NOT NULL ORDER BY date, id"
-        ).fetchall()
-    finally:
-        conn.close()
-    return [dict(row) for row in rows]
-
-
-def from_findings_jsonl(path: Path) -> list[dict[str, Any]]:
-    """Read review-findings JSONL and return a list of finding dicts for upsert.
-
-    Maps the flat JSONL fields to FINDING_COLUMNS. Fields absent from a row
-    default to None (session_id, lines, symbols) or empty string (issue).
-
-    Nested-to-flat mapping — JSONL is already flat; this adapter documents the
-    correspondence to finding-schema.md's nested structure:
-      JSONL key       <- schema path
-      file            <- location.file
-      lines           <- location.lines
-      symbols         <- location.symbols (JSON array serialised as text)
-      title           <- claim.title
-      merge_impact    <- severity.merge_impact
-      evidence_state  <- evidence.state
-
-    Narrative fields (claim.observation, claim.failure_scenario, claim.impact,
-    recommendation.*) are absent from the JSONL and therefore absent from this
-    table. This table is a metrics projection; the JSONL is the source of truth
-    for finding content.
-
-    Malformed lines are skipped with a warning, matching parse_findings() in
-    dashboard.py (which owns the dashboard read path and is not touched here).
-    """
-    rows: list[dict[str, Any]] = []
-    if not path.exists():
-        return rows
-    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            raw = json.loads(line)
-        except json.JSONDecodeError:
-            log.warning("factstore.findings_parse_error", line=i, path=str(path))
-            continue
-        symbols = raw.get("symbols")
-        row: dict[str, Any] = {
-            "id": raw.get("id", ""),
-            "source": raw.get("source", ""),
-            "date": raw.get("date", ""),
-            "session_id": raw.get("session_id"),  # nullable — pre-GUA-63 rows have none
-            "repo": raw.get("repo", ""),
-            "issue": raw.get("issue") or "",
-            "file": raw.get("file", ""),
-            "lines": raw.get("lines") or "",
-            "symbols": json.dumps(symbols) if isinstance(symbols, list) else (symbols or "[]"),
-            "title": raw.get("title", ""),
-            "category": raw.get("category", ""),
-            "merge_impact": raw.get("merge_impact", ""),
-            "evidence_state": raw.get("evidence_state", ""),
-            "review_type": raw.get("review_type", ""),
-        }
-        row["finding_uid"] = _finding_uid(row)
-        rows.append(row)
-    log.info("factstore.from_findings_jsonl", rows=len(rows), path=str(path))
-    return rows
-
-
-# ---------------------------------------------------------------------------
-# Experiment verdicts (LIB-58)
-# ---------------------------------------------------------------------------
-#
-# Append-only, unlike `sessions` (which is keyed and replaced on re-upsert):
-# every insights run that scores an experiment appends a new row, so verdict
-# *history* is queryable (LIB-58 acceptance criterion "verdict history queryable
-# and rendered as a per-experiment trajectory"). There is no natural single-row
-# identity to upsert against -- (experiment, date) is the ledger row's identity,
-# but the verdict for that same row can legitimately change across runs as more
-# session data accumulates, and overwriting would destroy the trajectory this
-# table exists to capture.
-
-EXPERIMENT_VERDICT_COLUMNS: dict[str, type] = {
-    "experiment": str,  # ledger "Change" cell -- the experiment name
-    "date": str,  # ledger hypothesis date (YYYY-MM-DD), NOT the run date
-    "metric": str,  # raw typed-metric string, e.g. "ratio:foo above 80%"
-    "verdict": str,  # confirmed | trending | inconclusive | failed
-    "evidence": str,  # one-line human-readable justification
-}
-
-_VERDICT_SQL_TYPES = {str: "TEXT"}
-
-
-def _connect_verdicts(store: Path) -> sqlite3.Connection:
-    store.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(store)
-    cols = ", ".join(
-        f"{name} {_VERDICT_SQL_TYPES[typ]}" for name, typ in EXPERIMENT_VERDICT_COLUMNS.items()
-    )
-    conn.execute(
-        f"CREATE TABLE IF NOT EXISTS experiment_verdicts "
-        f"({cols}, run_at TEXT NOT NULL, "
-        f"PRIMARY KEY (experiment, date, run_at))"
-    )
-    _add_missing_verdict_columns(conn)
-    return conn
-
-
-def _add_missing_verdict_columns(conn: sqlite3.Connection) -> None:
-    """Widen an existing experiment_verdicts table when its columns grow.
-
-    Same rationale as `_add_missing_columns` for `sessions`: CREATE TABLE IF NOT
-    EXISTS is a no-op on an existing store, so a new column would silently never
-    appear otherwise.
-    """
-    existing = {row[1] for row in conn.execute("PRAGMA table_info(experiment_verdicts)")}
-    for name, typ in EXPERIMENT_VERDICT_COLUMNS.items():
-        if name not in existing:
-            conn.execute(
-                f"ALTER TABLE experiment_verdicts ADD COLUMN {name} {_VERDICT_SQL_TYPES[typ]}"
-            )
-            log.info("factstore.verdict_column_added", column=name)
-    conn.commit()
-
-
-def append_verdicts(rows: list[dict[str, Any]], store: Path, run_at: str) -> int:
-    """Append one verdict row per experiment for this insights run.
-
-    Unlike `upsert`, this never replaces prior rows -- `run_at` (an ISO timestamp
-    supplied by the caller, not read from the clock here, so tests are
-    deterministic) plus (experiment, date) forms the primary key, so re-running
-    insights on the same day at a different time still records a distinct
-    observation rather than clobbering the last one.
-    """
-    if not rows:
-        return 0
-    names = list(EXPERIMENT_VERDICT_COLUMNS)
-    values = []
-    for row in rows:
-        missing = [n for n in names if not row.get(n)]
-        if missing:
-            raise SchemaError(f"experiment verdict row missing: {', '.join(missing)}")
-        values.append((*(str(row[n]) for n in names), run_at))
-    placeholders = ", ".join("?" for _ in names) + ", ?"
-    sql = (
-        f"INSERT OR REPLACE INTO experiment_verdicts ({', '.join(names)}, run_at) "
-        f"VALUES ({placeholders})"
-    )
-    conn = _connect_verdicts(store)
-    try:
-        conn.executemany(sql, values)
-        conn.commit()
-    finally:
-        conn.close()
-    log.info("factstore.append_verdicts", rows=len(values), store=str(store))
-    return len(values)
-
-
-def read_verdicts(store: Path) -> list[dict[str, Any]]:
-    """Read every verdict row back, oldest first -- the trajectory order."""
-    if not store.exists():
-        return []
-    conn = _connect_verdicts(store)
-    try:
-        conn.row_factory = sqlite3.Row
-        rows = conn.execute(
-            "SELECT * FROM experiment_verdicts ORDER BY experiment, date, run_at"
-        ).fetchall()
-    finally:
-        conn.close()
-    return [dict(row) for row in rows]
 
 
 # ---------------------------------------------------------------------------
