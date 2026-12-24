@@ -25,7 +25,7 @@ torch, fastapi) load only for the verbs that need them.
     librarian courses review findings|signals|score-eval|depth-classify|depth-score
     librarian courses syllabus [--out FILE]           every module's objectives and notes, with wiki pages
     librarian db upgrade|check|import-attempts|import-drill-log   user-state database (DATABASE_URL)
-    librarian ops backup|restore|upgrade|schedule|list|prune-logs  encrypted backups, fenced restore, upgrade gate
+    librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db  encrypted backups, fenced restore, upgrade gate
     librarian eval compare --experiment NAME           per-variant answer metrics from telemetry and ratings
     librarian metrics product|check-release            product numbers; exit 1 if a release hurt grounding or ratings
     librarian pricing check                            print the price table; exit 1 when its review is over 35 days old
@@ -118,6 +118,15 @@ GROUPS: dict[str, dict[str, Verb]] = {
         "provenance": Verb(
             "librarian.ingest.manifest:main", ("provenance",), "raw files and runs behind a page"
         ),
+        "migrate-keys": Verb(
+            "librarian.ingest.manifest:main",
+            ("migrate-keys",),
+            "rename the manifest's old `ingested` key",
+        ),
+        "stale": Verb(
+            "librarian.ingest.stale:main",
+            help="deleted or changed sources and the pages citing them",
+        ),
         "lint-raw": Verb("librarian.ingest.lint_raw:main", help="validate data/raw/ filenames"),
         "overlap": Verb(
             "librarian.ingest.overlap:main", help="wording a page copies from its raw sources"
@@ -177,6 +186,7 @@ GROUPS: dict[str, dict[str, Verb]] = {
             "schedule": "daily backup loop (the compose backup service)",
             "list": "the backups in the bucket",
             "prune-logs": "drop agent-log lines past LIBRARIAN_AGENT_LOG_RETENTION_DAYS",
+            "prune-db": "delete audit rows past their window and expired sign-in tokens",
         }.items()
     },
     "feedback": {

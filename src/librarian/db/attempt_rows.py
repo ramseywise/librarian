@@ -42,6 +42,7 @@ def add_attempt(
     scope: str,
     result: str,
     payload: str | None,
+    answer: str | None = None,
 ) -> int:
     """Insert one event; the same event twice adds nothing. Returns rows added (0 or 1)."""
     stmt = (
@@ -54,6 +55,7 @@ def add_attempt(
             scope=scope,
             result=result,
             payload=payload,
+            answer=answer,
             event_key=tables.event_key(user_id, ts.isoformat(), kind, item, result),
         )
         .on_conflict_do_nothing(index_elements=["event_key"])

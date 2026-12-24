@@ -1,8 +1,8 @@
 ---
 title: ADK JS TypeScript Patterns
-tags: [frameworks, adk, llm, pattern, reference]
+tags: [frameworks, adk, llm, reference]
 summary: Google ADK TypeScript SDK (@google/adk 0.5.0) — LlmAgent, FunctionTool, structured Zod output, streaming NDJSON, and pitfall patterns for Next.js agent integration.
-updated: 2026-11-10
+updated: 2026-12-24
 sources:
   - data/raw/claude-docs/playground/docs/tooling/adk-js.md
 ---

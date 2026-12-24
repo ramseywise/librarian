@@ -265,6 +265,34 @@ jobs:
           path: sbom/*.cdx.json
           if-no-files-found: error
 
+  audit:
+    # Known vulnerabilities in what the lockfiles pin: Python from uv.lock (every extra, the dev
+    # group included), the app's runtime dependencies from app/package-lock.json.
+    # Not blocking yet: `continue-on-error` keeps a new advisory from failing a PR that did not
+    # cause it. Read the job's log; make it blocking once it has stayed quiet for a while.
+    needs: changes
+    if: needs.changes.outputs.python == 'true' || needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: pip-audit (uv.lock)
+        # Ignored: CVE-2026-137940 in pillow 13.0.0, the newest release; no fixed version exists
+        # (checked 2026-12-24). Upgrade pillow and delete the --ignore-vuln when one ships.
+        run: |
+          uv export --frozen --all-extras --no-emit-project --format requirements-txt -o /tmp/req.txt
+          uvx pip-audit@2.10.1 -r /tmp/req.txt --disable-pip --require-hashes \
+            --ignore-vuln CVE-2026-137940
+      - name: npm audit (runtime dependencies)
+        # Runs even when pip-audit found something, so one log shows both.
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: npm audit --omit=dev
+
   infra:
     # Terraform in infra/: formatting and validity only. No AWS credentials here, no plan, no apply;
     # `init -backend=false` skips the S3 backend, and downloads only the public AWS provider.

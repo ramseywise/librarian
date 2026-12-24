@@ -1,8 +1,8 @@
 ---
 title: SuperGLUE and CoLA Language Understanding Benchmarks
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: SuperGLUE is a GLUE successor of eight harder tasks with human baselines, scored by an equal-weight average; CoLA is the single-sentence acceptability task (10k+ linguistics-literature sentences, scored by MCC) that GLUE includes.
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-wang-2019-superglue.md
   - data/raw/papers/2026-11-08-warstadt-2019-neural-network-acceptability-judgments.md

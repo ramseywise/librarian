@@ -1,8 +1,8 @@
 ---
 title: CodeXGLUE Code Understanding and Generation Benchmark
-tags: [eval, code, benchmark]
+tags: [eval, code, reference]
 summary: "CodeXGLUE bundles 10 code tasks over 14 datasets with CodeBERT, CodeGPT and encoder-decoder baselines and an evaluation platform; its metrics are overlap-based, not execution-based, and its baselines are about 125M-parameter models (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-lu-2021-codexglue.md
 ---

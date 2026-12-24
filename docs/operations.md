@@ -21,9 +21,9 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 ## CLI
 
 - CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|compact-signals|week`,
-  `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|bookmarks`,
+  `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|bookmarks`,
   `librarian courses check|review`, `librarian feedback export|prune`, `librarian users add|list|invite|invites|promote`, `librarian keys create|list|revoke`,
-  `librarian db upgrade|check|import-attempts|import-drill-log`, `librarian ops backup|restore|upgrade|schedule|list|prune-logs`,
+  `librarian db upgrade|check|import-attempts|import-drill-log`, `librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db`,
   `librarian release build|pull|pin|unpin|list`, `librarian mcp [--rebuild]`, `librarian api`. Each is a thin dispatcher to the
   module's `main(argv)`, and `python -m librarian.<module>` works too.
 
@@ -39,7 +39,19 @@ NOTION_API_KEY=          # Required for Notion ingestion
 LINEAR_API_KEY=          # Required for Linear ingestion
 DROPBOX_PDF_PATH=        # Path to local Dropbox PDF directory
 LIBRARIAN_AGENT_LOG_RETENTION_DAYS=90  # logs/agent.jsonl lines older than this are dropped; 0 keeps all
+LIBRARIAN_AUDIT_RETENTION_DAYS=365     # audit rows older than this are deleted daily; 0 keeps all
+LIBRARIAN_DRILL_ANSWERS_KEPT=20        # typed drill answers kept per user per drill; older attempts lose the text
 ```
+
+Database retention: the daily `ops schedule` task (the compose `backup` service), after the backup and the feedback prune,
+deletes `audit` rows older than `LIBRARIAN_AUDIT_RETENTION_DAYS` (default 365; 0 keeps all) and `login_tokens` rows whose
+link expired more than a day ago (the day keeps the hourly send limit's window intact). `librarian ops prune-db [--dry-run]`
+does both on demand and prints one count per table (on the compose host:
+`docker compose exec backup librarian ops prune-db --dry-run`). Rows are deleted, never a column or a table.
+
+Container logs: every service in `docker-compose.yml` uses the `json-file` driver capped at 10 MB a file and 5 files, so
+one container holds at most 50 MB of stderr. Docker applies it when a container is created: recreate the services
+(`docker compose up -d --force-recreate`) after pulling this change.
 
 Agent log retention (`LIBRARIAN_AGENT_LOG_RETENTION_DAYS`, default 90): `logs/agent.jsonl`
 holds each answer's query text and user id. Each API worker prunes it at start and then daily (a lock lets one do the work),
@@ -106,7 +118,8 @@ whose HEAD and tree are unchanged since the last index; `--force` re-walks it. `
 version, embedding model and dimension, build time, the release that built it, size and row counts. `/metrics` carries
 `librarian_index_events_total{event}` (`loaded`, `swapped`, `load_failed`, `build_failed`), `librarian_index_build_info{build}`
 and `librarian_index_build_age_seconds`. `librarian ingest fields` and `librarian ingest provenance <page>` report what the
-ingest manifest records; `librarian wiki relink-eval` measures the relinker on held-out links and writes nothing.
+ingest manifest records; `librarian ingest stale` lists sources deleted or changed since they were compiled
+([docs/wiki-health.md](wiki-health.md)); `librarian wiki relink-eval` measures the relinker on held-out links and writes nothing.
 
 ### What is logged, and what bounds it
 
@@ -114,11 +127,12 @@ ingest manifest records; `librarian wiki relink-eval` measures the relinker on h
 |---|---|---|
 | `logs/agent.jsonl` (query text, user id, model, cost) | file | `LIBRARIAN_AGENT_LOG_RETENTION_DAYS`, default 90; pruned at start and daily |
 | `logs/retrieval.jsonl` (every search query, `/mcp` callers included) | file | 5 MB and one rotated generation; by age only if `LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS` is set (default 0 keeps all) |
-| structlog events (`http.request`: method, path, status, user id) | stderr | none in the app; `docker-compose.yml` sets no log rotation |
-| `audit` table | database | none |
+| structlog events (`http.request`: method, path, status, user id) | stderr | none in the app; under compose, 10 MB × 5 files per container (`x-logging` in `docker-compose.yml`) |
+| `audit` table | database | `LIBRARIAN_AUDIT_RETENTION_DAYS`, default 365; pruned daily by `ops schedule` |
 | `feedback` table | database | `LIBRARIAN_FEEDBACK_RETENTION_DAYS`, default 180 |
 | `rate_limits`, `sessions` | database | pruned as they are used |
-| `login_tokens` | database | single use with an expiry; used rows are not deleted |
+| `login_tokens` | database | single use with an expiry; deleted daily once a day past expiry |
+| `attempts.answer` (what a learner typed on a drill) | database | the newest `LIBRARIAN_DRILL_ANSWERS_KEPT` (default 20) per user per drill keep their text; 20,000 characters each |
 | `attempts`, `progress`, `intakes`, `placements`, `api_keys`, `chat_usage` | database | none (study history; one usage row per user per day) |
 | `data/telemetry/*.jsonl` | file | one row per run; no bound |
 | Voice | no log files | transcripts stay out of logs (`voice/log_policy.py`) |

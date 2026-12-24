@@ -41,6 +41,9 @@ attempts = Table(
     Column("scope", Text, nullable=False),
     Column("result", String(16), nullable=False),
     Column("payload", Text, nullable=True),
+    # What the learner typed (drills). Personal: read only through the owner's own routes, never
+    # indexed, never logged. Trimmed to the last few per user and item (`courses.attempts`).
+    Column("answer", Text, nullable=True),
     # sha256 of user, ts, kind, item, result: the same event recorded twice is one row.
     Column("event_key", String(64), nullable=False, unique=True),
     Index("attempts_kind_item", "kind", "item"),

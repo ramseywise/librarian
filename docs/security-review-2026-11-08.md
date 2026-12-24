@@ -125,4 +125,5 @@ testing, nothing run on a host.
 - Dependency scan, run for the first time (`pip-audit`, `npm audit`): docutils and transformers were upgraded past
   their advisories and `npm audit fix` cleared the three high findings in the web app's runtime tree. Open: pillow
   13.0.0 (CVE-2026-137940, no fixed version listed) and one moderate finding in a lint-only dependency. CI has no scan
-  step yet.
+  step yet. (2026-12-24: a non-blocking `audit` job was added to `ci.yml`; the pillow advisory is ignored there by id,
+  still with no fixed version.)

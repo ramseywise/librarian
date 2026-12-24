@@ -1,8 +1,8 @@
 ---
 title: SpecAugment Spectrogram Augmentation
-tags: [multimodal, speech-and-audio, method]
+tags: [multimodal, speech-and-audio, concept]
 summary: "SpecAugment applies time warping, frequency masking and time masking to the log mel spectrogram during training, turning ASR overfitting into underfitting."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-park-2019-specaugment.md
 ---

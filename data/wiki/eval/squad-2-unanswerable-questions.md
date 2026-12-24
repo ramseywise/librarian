@@ -1,8 +1,8 @@
 ---
 title: SQuAD 2.0 Unanswerable Questions
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: SQuAD 2.0 adds 53,775 crowdworker-written unanswerable questions with plausible wrong answers to SQuAD, so a model must abstain; the best 2018 model scored 66.3 F1 against 89.5 for humans.
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-rajpurkar-2018-know-what-you-dont-know.md
 ---

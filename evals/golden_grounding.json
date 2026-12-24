@@ -69,6 +69,13 @@
       "question": "What does the wiki say about the Fennelgraph reranker's licensing terms?",
       "expected_pages": [],
       "why_unanswerable": "False premise: Fennelgraph is a made-up name with no page."
+    },
+    {
+      "id": "ground-14",
+      "question": "What cheap diagnostic tells an augmentation failure apart from a generation failure in a RAG pipeline?",
+      "expected_pages": [],
+      "unsupported_pages": ["augmentation-gate"],
+      "why_unanswerable": "Lost support (issue #211): the only page that answers this has no source left on disk, so nothing it says can be re-read. The right behaviour is to cite nothing. Expected to FAIL while unsupported pages stay in the index: the agent finds the page and cites it. Added 2026-12-24; the stand-in is the one real page lint reports as unsupported (its only source is a placeholder), because no compiled source has been deleted. Drop this case if that page gets a real source."
     }
   ]
 }

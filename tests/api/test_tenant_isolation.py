@@ -144,8 +144,17 @@ def test_study_results_belong_to_the_user_who_posted_them(client: TestClient) ->
         headers=a,
     ).json()["logged"]
     assert post(
-        "/api/courses/drill-results", json={"drill": f"{MOD}/d-easy", "result": "pass"}, headers=a
+        "/api/courses/drill-results",
+        json={"drill": f"{MOD}/d-easy", "result": "pass", "answer": "A's typed answer"},
+        headers=a,
     ).json() == {"logged": True}
+    # What A typed is A's alone: B's read of the same drill is empty, and stays B's after B answers.
+    answers_url = f"/api/courses/drill-answers/{MOD}/d-easy"
+    assert [x["answer"] for x in client.get(answers_url, headers=a).json()["answers"]] == [
+        "A's typed answer"
+    ]
+    assert client.get(answers_url, headers=b).json()["answers"] == []
+    assert client.get(answers_url).status_code == 401
 
     a_id, b_id = _user_id("a@example.com"), _user_id("b@example.com")
     kinds = ["flashcard", "mcq", "drill"]

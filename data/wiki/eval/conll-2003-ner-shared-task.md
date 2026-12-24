@@ -1,8 +1,8 @@
 ---
 title: CoNLL-2003 NER Shared Task
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: The CoNLL-2003 shared task released English (Reuters) and German (Frankfurter Rundschau) news annotated with PER, ORG, LOC and MISC entities in IOB format, scored by exact-match F1; sixteen systems took part and the best reached 88.76 F1 on English and 72.41 on German (self-reported).
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-sang-2003-introduction-conll-2003-shared-task.md
 ---

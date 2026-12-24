@@ -1,8 +1,8 @@
 ---
 title: PAWS Word-Swapping Paraphrase Adversaries
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: PAWS builds paraphrase pairs with high word overlap but different word order by LM-constrained word swapping and back translation, then has five humans label them; BERT drops to 33.5% on PAWS-QQP when trained on QQP alone and recovers to 85.0% with PAWS training (self-reported).
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-zhang-2019-paws.md
 ---

@@ -1,8 +1,8 @@
 ---
 title: WEBQUESTIONS and Semantic Parsing on Freebase
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: "Berant et al. train a Freebase semantic parser from question-answer pairs alone, using an alignment lexicon and a bridging operation, and release WEBQUESTIONS (5,810 examples); the full system scored 31.4% on its test set (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-berant-2013-semantic-parsing-freebase-question-answer.md
 ---

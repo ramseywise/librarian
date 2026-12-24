@@ -1,11 +1,14 @@
-"""The audit log: one row per security-relevant event. Never raises: a failed write is logged."""
+"""The audit log: one row per security-relevant event. Never raises: a failed write is logged.
+
+Rows older than `LIBRARIAN_AUDIT_RETENTION_DAYS` are deleted by `prune` (daily, `ops schedule`)."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import Engine, select
+from sqlalchemy import Engine, func, select
+from sqlalchemy import delete as sql_delete
 from sqlalchemy.exc import SQLAlchemyError
 
 from librarian.db import tables
@@ -67,3 +70,17 @@ def recent(engine: Engine, limit: int = 100) -> list[Event]:
     with engine.connect() as conn:
         rows = conn.execute(stmt).all()
     return [Event(r.ts, r.user_id, r.email, r.action, r.target) for r in rows]
+
+
+def prune(engine: Engine, days: int, *, now: datetime | None = None, dry_run: bool = False) -> int:
+    """Delete events older than `days` days; returns how many (or would be, with `dry_run`). 0 days keeps all."""
+    if days <= 0:
+        return 0
+    a = tables.audit
+    old = a.c.ts < (now or datetime.now(UTC)) - timedelta(days=days)
+    with engine.begin() as conn:
+        if dry_run:
+            return int(conn.execute(select(func.count()).select_from(a).where(old)).scalar() or 0)
+        rows = conn.execute(sql_delete(a).where(old)).rowcount
+    log.info("audit.pruned", rows=rows, days=days)
+    return rows

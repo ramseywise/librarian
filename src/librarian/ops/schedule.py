@@ -1,6 +1,7 @@
 """`ops schedule`: the loop the compose `backup` service runs, one backup a day at a fixed UTC time.
 
-The same slot prunes feedback rows past `LIBRARIAN_FEEDBACK_RETENTION_DAYS` (privacy retention)."""
+The same slot prunes feedback rows past `LIBRARIAN_FEEDBACK_RETENTION_DAYS`, audit rows past
+`LIBRARIAN_AUDIT_RETENTION_DAYS` and sign-in tokens that expired over a day ago (`prune_db`)."""
 
 from __future__ import annotations
 
@@ -8,6 +9,7 @@ import time
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 
+from librarian.accounts import audit_log, login_tokens
 from librarian.config import Settings
 from librarian.db import get_engine
 from librarian.feedback import prune
@@ -24,6 +26,15 @@ def next_run(now: datetime, at: str) -> datetime:
     hour, minute = (int(p) for p in at.split(":"))
     candidate = now.astimezone(UTC).replace(hour=hour, minute=minute, second=0, microsecond=0)
     return candidate if candidate > now else candidate + timedelta(days=1)
+
+
+def prune_db(settings: Settings, *, dry_run: bool = False) -> dict[str, int]:
+    """Delete audit rows past their window and long-expired sign-in tokens; rows removed per table."""
+    engine = get_engine()
+    return {
+        "audit": audit_log.prune(engine, settings.audit_retention_days, dry_run=dry_run),
+        "login_tokens": login_tokens.prune(engine, dry_run=dry_run),
+    }
 
 
 def loop(
@@ -48,5 +59,6 @@ def loop(
             "feedback-prune",
             lambda: prune(get_engine(), settings.feedback_retention_days),
         )
+        run_with_alert(settings, "db-prune", lambda: prune_db(settings))
         if once:
             return

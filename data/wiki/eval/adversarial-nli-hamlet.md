@@ -1,8 +1,8 @@
 ---
 title: Adversarial NLI and HAMLET Collection
-tags: [eval, language-tasks, benchmark]
+tags: [eval, language-tasks, reference]
 summary: ANLI is built in three rounds where annotators write hypotheses to fool the current best model, other humans verify, and a stronger model is trained for the next round (HAMLET); RoBERTa trained on SNLI, MNLI, FEVER and ANLI scores 53.7% on the full test set (self-reported).
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-nie-2020-adversarial-nli.md
 ---

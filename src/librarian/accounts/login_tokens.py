@@ -1,6 +1,8 @@
 """Email sign-in links: a random token, stored as its sha256, single use, 15 minutes.
 
 Used up by one conditional UPDATE, so two clicks racing on two workers sign in at most once.
+A row is useless once it expires; `prune` deletes those a day later (the send limit still counts
+the last hour's rows, so nothing it reads is ever deleted).
 """
 
 from __future__ import annotations
@@ -10,11 +12,17 @@ import secrets
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import Engine, func, select, update
+from sqlalchemy import delete as sql_delete
 
 from librarian.accounts.users import normalize_email
 from librarian.db import tables
+from librarian.log_config import get_logger
+
+log = get_logger(__name__)
 
 TTL = timedelta(minutes=15)
+# How long an expired row stays before `prune` deletes it: well past the one-hour send-limit window.
+PRUNE_GRACE = timedelta(days=1)
 
 
 def _hash(token: str) -> str:
@@ -55,3 +63,15 @@ def issued_since(engine: Engine, email: str, since: datetime) -> int:
     stmt = select(func.count()).where(t.c.email == normalize_email(email), t.c.created_at >= since)
     with engine.connect() as conn:
         return int(conn.execute(stmt).scalar() or 0)
+
+
+def prune(engine: Engine, *, now: datetime | None = None, dry_run: bool = False) -> int:
+    """Delete tokens that expired more than `PRUNE_GRACE` ago, used or not; returns how many."""
+    t = tables.login_tokens
+    old = t.c.expires_at < (now or datetime.now(UTC)) - PRUNE_GRACE
+    with engine.begin() as conn:
+        if dry_run:
+            return int(conn.execute(select(func.count()).select_from(t).where(old)).scalar() or 0)
+        rows = conn.execute(sql_delete(t).where(old)).rowcount
+    log.info("login_tokens.pruned", rows=rows)
+    return rows

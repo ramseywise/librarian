@@ -1,8 +1,8 @@
 ---
 title: MT-Bench and Chatbot Arena Judge Agreement
-tags: [eval, judges, benchmark]
+tags: [eval, judges, reference]
 summary: "Zheng et al. build MT-Bench (80 two-turn questions) and use Chatbot Arena votes to test whether strong LLMs can stand in for human raters: GPT-4 pairwise reaches 85% agreement with expert humans on non-tie votes, with position, verbosity and self-enhancement biases measured (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-zheng-2023-judging-llm-as-judge-mt.md
 ---

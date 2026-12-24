@@ -1,8 +1,8 @@
 ---
 title: MBPP and MathQA-Python
-tags: [eval, code, benchmark]
+tags: [eval, code, reference]
 summary: "Austin et al. release MBPP (974 crowd-sourced short Python problems with three asserts each) and MathQA-Python (23,914 problems), and show that few-shot sampling, fine-tuning and prompt choices move solve rates for models from 244M to 137B parameters (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-austin-2021-program-synthesis-large-language-models.md
   - data/raw/papers/2026-11-07-nijkamp-2022-codegen.md

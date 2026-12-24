@@ -146,3 +146,30 @@ def test_golden_file_is_public_only_and_has_unanswerable_questions() -> None:
             matches = list(corpus.WIKI_DIR.rglob(f"{page_id}.md"))
             assert len(matches) == 1, page_id
             assert not corpus.is_private(matches[0]), q.id
+
+
+@pytest.mark.unit
+def test_lost_support_cases_name_a_public_page_that_is_still_unsupported() -> None:
+    """#211: a question whose only page lost its source expects no citation.
+
+    The case is only true while lint still reports the page as unsupported, so this fails
+    (on a machine with the raw tree) the day the page gets a real source and the case must go.
+    """
+    from librarian.wiki.lint import dead_sources
+
+    raw = json.loads(rge.DEFAULT_DATASET.read_text(encoding="utf-8"))
+    cases = [q for q in raw["questions"] if q.get("unsupported_pages")]
+    assert cases, "the lost-support case is gone"
+    root = corpus.WIKI_DIR.parent.parent
+    unsupported = {
+        Path(f.page).stem for f in dead_sources(corpus.WIKI_DIR, root) if f.severity == "BLOCKER"
+    }
+    has_raw = (root / "data" / "raw").is_dir()
+    for q in cases:
+        assert q["expected_pages"] == [] and q["why_unanswerable"]
+        for page_id in q["unsupported_pages"]:
+            matches = list(corpus.WIKI_DIR.rglob(f"{page_id}.md"))
+            assert len(matches) == 1, page_id
+            assert not corpus.is_private(matches[0]), q["id"]
+            if has_raw:
+                assert page_id in unsupported, f"{page_id} has a source again: drop {q['id']}"

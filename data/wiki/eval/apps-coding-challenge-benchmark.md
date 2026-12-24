@@ -1,8 +1,8 @@
 ---
 title: APPS Coding Challenge Benchmark
-tags: [eval, code, benchmark]
+tags: [eval, code, reference]
 summary: "APPS has 10,000 Python problems from introductory to competition level with 131,777 test cases; fine-tuned GPT-Neo 2.7B reached about 1.12% strict accuracy overall and the few-shot GPT-3 solved 3 of 5,000 test problems (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-hendrycks-2021-measuring-coding-challenge-competence-apps.md
 ---

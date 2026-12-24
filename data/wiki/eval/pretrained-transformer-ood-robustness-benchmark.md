@@ -1,8 +1,8 @@
 ---
 title: Pretrained Transformer OOD Robustness Benchmark
-tags: [eval, datasets-and-contamination, benchmark]
+tags: [eval, datasets-and-contamination, reference]
 summary: "Hendrycks et al. build seven NLP train/test pairs with natural distribution shifts and report that pretrained Transformers have smaller in-distribution to OOD gaps than bag-of-words, ConvNet and LSTM models, while larger or distilled models do not follow the vision pattern (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-08-hendrycks-2020-pretrained-transformers-improve-out-distribution.md
 ---

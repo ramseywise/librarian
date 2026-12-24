@@ -1,8 +1,8 @@
 ---
 title: CCNet Web Crawl Corpus Pipeline
-tags: [data-science, method]
+tags: [data-science, concept]
 summary: "CCNet deduplicates Common Crawl paragraphs before language identification, then buckets each language's documents by perplexity under a Wikipedia language model."
-updated: 2026-11-10
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-wenzek-2019-ccnet.md
 ---

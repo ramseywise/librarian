@@ -295,6 +295,16 @@ class Settings(BaseSettings):
     feedback_retention_days: int = Field(
         default=180, ge=1, validation_alias=_env("LIBRARIAN_FEEDBACK_RETENTION_DAYS")
     )
+    # Audit trail (`audit` table: sign-ins, key and account changes): rows older than this many
+    # days are deleted daily by the backup service and by `librarian ops prune-db`. 0 keeps all.
+    audit_retention_days: int = Field(
+        default=365, ge=0, validation_alias=_env("LIBRARIAN_AUDIT_RETENTION_DAYS")
+    )
+    # Typed drill answers (`attempts.answer`): how many of a user's newest answers to one drill
+    # keep their text. Older attempts keep their row and result.
+    drill_answers_kept: int = Field(
+        default=20, ge=1, validation_alias=_env("LIBRARIAN_DRILL_ANSWERS_KEPT")
+    )
     # Agent log (logs/agent.jsonl: query text and user ids): lines older than this many days are
     # dropped, daily by the API process and on demand by `librarian ops prune-logs`. 0 keeps all.
     agent_log_retention_days: int = Field(

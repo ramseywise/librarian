@@ -1,8 +1,8 @@
 ---
 title: SoundStream Neural Audio Codec
-tags: [multimodal, speech-and-audio, method]
+tags: [multimodal, speech-and-audio, concept]
 summary: "SoundStream is an end-to-end trained codec built from a causal convolutional encoder, a residual vector quantizer with quantizer dropout, and an adversarially trained decoder."
-updated: 2026-11-19
+updated: 2026-12-24
 sources:
   - data/raw/papers/2026-11-07-zeghidour-2021-soundstream.md
 ---

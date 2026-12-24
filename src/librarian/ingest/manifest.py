@@ -7,7 +7,9 @@ Each line in raw/manifest.jsonl is one ingested file:
 `hash` is the content hash of the raw file as it was when compiled, `wiki_pages` the pages it
 produced and `run_id` the ingest run that wrote the entry (every file marked in one
 `ManifestSession` shares it). `run_id` is optional: entries written before it existed lack it and
-load unchanged. Together they answer "which version of this raw file produced this page, in which
+load unchanged (it is never invented afterwards: the run that compiled them is not known, so
+`provenance` prints `-`). Ten early entries spelled the date key `ingested`; `migrate_keys`
+renames it and changes nothing else. Together they answer "which version of this raw file produced this page, in which
 run"; `provenance()` reads that back for one page.
 
 Use check() before ingesting to skip unchanged files.
@@ -95,8 +97,29 @@ def new_run_id() -> str:
 
 
 def ingested_on(entry: dict) -> str:
-    """The date an entry was compiled; ten old entries spell the key `ingested`."""
+    """The date an entry was compiled; the old key `ingested` is still read (see `migrate_keys`)."""
     return str(entry.get("ingested_at") or entry.get("ingested") or "unknown date")
+
+
+def migrate_keys(*, dry_run: bool = False) -> list[str]:
+    """Rename the old `ingested` key to `ingested_at`; returns the paths of the entries changed.
+
+    Only the key is renamed, in place: hash, pages and date keep their values and their order,
+    and no `run_id` is added. An entry that has both keys keeps its `ingested_at`. Idempotent.
+    """
+    with _lock():
+        entries = _load()
+        old = [rel for rel, e in entries.items() if "ingested" in e]
+        if old and not dry_run:
+            for rel in old:
+                e = entries[rel]
+                entries[rel] = {
+                    ("ingested_at" if k == "ingested" else k): v
+                    for k, v in e.items()
+                    if not (k == "ingested" and e.get("ingested_at"))
+                }
+            _save(entries)
+    return old
 
 
 def file_hash(path: Path) -> str:
@@ -302,6 +325,8 @@ def main(argv: list[str] | None = None) -> int:
     pd = commands.add_parser("pending", help="new or changed files among the given paths or globs")
     pd.add_argument("paths", nargs="+", help="files, directories or globs (quote globs)")
     pd.add_argument("--count", action="store_true", help="print only the number")
+    mg = commands.add_parser("migrate-keys", help="rename the old `ingested` key to `ingested_at`")
+    mg.add_argument("--dry-run", action="store_true", help="list the entries; change nothing")
     args = parser.parse_args(argv)
     if args.command == "mark":
         missing = [str(f) for f in args.files if not f.is_file()]
@@ -312,6 +337,13 @@ def main(argv: list[str] | None = None) -> int:
             for f in args.files:
                 ms.mark(f, list(args.pages))
         print(f"mark: {len(args.files)} file(s) recorded (run {ms.run_id})")
+        return 0
+    if args.command == "migrate-keys":
+        changed = migrate_keys(dry_run=args.dry_run)
+        for rel in changed:
+            print(rel)
+        verb = "would rename" if args.dry_run else "renamed"
+        print(f"migrate-keys: {verb} `ingested` to `ingested_at` in {len(changed)} entries")
         return 0
     if args.command == "fields":
         for key, count in field_coverage().items():

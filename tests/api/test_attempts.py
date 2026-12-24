@@ -126,3 +126,59 @@ def test_the_legacy_log_is_the_owners(owner: User) -> None:
     _legacy(json.dumps({"ts": TS, "deck": "c/m", "front": "A", "result": "knew"}))
     assert attempts.attempts(other.id) == []
     assert len(attempts.attempts(owner.id)) == 1
+
+
+# ── typed answers ───────────────────────────────────────────────────────────
+
+
+def _ts(day: int) -> str:
+    return f"2026-02-{day:02d}T00:00:00+00:00"
+
+
+def test_an_answer_is_stored_as_typed_and_read_back_newest_first(owner: User) -> None:
+    code = "def f(x):\n    return x  \n"
+    assert attempts.record(owner.id, "drill", "c/m/d", "c/m/d", "fail", ts=_ts(1), answer=code)
+    assert attempts.record(owner.id, "drill", "c/m/d", "c/m/d", "pass", ts=_ts(2), answer="v2")
+    attempts.record(owner.id, "drill", "c/m/d", "c/m/d", "pass", ts=_ts(3))  # nothing typed
+    attempts.record(owner.id, "drill", "c/m/d", "c/m/d", "revealed", ts=_ts(4), answer="  \n")
+    attempts.record(owner.id, "drill", "c/m/other", "c/m/other", "pass", ts=_ts(5), answer="x")
+    got = attempts.answers(owner.id, "c/m/d")
+    assert [(a.result, a.answer) for a in got] == [("pass", "v2"), ("fail", code)]
+    assert got[0].ts.tzinfo is not None
+    # The score history is whole: every run is a row, answered or not.
+    assert len(attempts.attempts(owner.id, ["drill"])) == 5
+
+
+def test_only_the_newest_answers_keep_their_text(
+    owner: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("LIBRARIAN_DRILL_ANSWERS_KEPT", "2")
+    from librarian.config import get_settings
+
+    get_settings.cache_clear()
+    for day in (1, 2, 3, 4):
+        attempts.record(owner.id, "drill", "c/m/d", "c/m/d", "fail", ts=_ts(day), answer=f"a{day}")
+    attempts.record(owner.id, "drill", "c/m/e", "c/m/e", "fail", ts=_ts(1), answer="other drill")
+    assert [a.answer for a in attempts.answers(owner.id, "c/m/d")] == ["a4", "a3"]
+    assert [a.answer for a in attempts.answers(owner.id, "c/m/e")] == ["other drill"]
+    assert len(attempts.attempts(owner.id, ["drill"])) == 5  # rows and results stay
+
+
+def test_an_answer_over_the_ceiling_is_refused(owner: User) -> None:
+    with pytest.raises(ValueError, match="longer than"):
+        attempts.record(
+            owner.id, "drill", "d", "d", "pass", answer="x" * (attempts.ANSWER_MAX_CHARS + 1)
+        )
+    assert attempts.attempts(owner.id) == []
+
+
+def test_answers_are_not_part_of_the_general_read_and_go_with_the_account(owner: User) -> None:
+    from librarian.db import tables
+
+    attempts.record(owner.id, "drill", "d", "d", "pass", ts=TS, answer="secret text")
+    (row,) = attempts.attempts(owner.id, ["drill"])
+    assert "secret text" not in repr(row)
+    # Deleting the user row deletes the attempts, answers included (enforced by Postgres; SQLite
+    # does not enforce foreign keys here, and no route deletes an account yet).
+    (fk,) = tables.attempts.c.user_id.foreign_keys
+    assert fk.column is tables.users.c.id and fk.ondelete == "CASCADE"
