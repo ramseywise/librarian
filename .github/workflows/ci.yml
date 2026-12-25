@@ -254,14 +254,18 @@ jobs:
       - run: uv sync --group dev
       - run: uv run playwright install --with-deps chromium
       # Embedding the whole corpus takes most of this job, so the index is kept between runs and only
-      # changed pages are embedded. A change to the retrieval code starts from nothing. A pull
-      # request restores main's cache, so the push to main is what keeps it warm.
+      # changed pages are embedded. A change to the code that builds the index starts from nothing
+      # (16 min on 2026-12-25); the modules that only rank at query time are left out of the key,
+      # because the index they read is the same file. A new module counts until it is listed here.
+      # A pull request restores main's cache, so the push to main is what keeps it warm.
+      - id: index-code
+        run: echo "hash=${{ hashFiles('src/librarian/retrieval/**', '!src/librarian/retrieval/blend.py', '!src/librarian/retrieval/candidates.py', '!src/librarian/retrieval/cross_encoder.py', '!src/librarian/retrieval/expansion.py', '!src/librarian/retrieval/query_cache.py', '!src/librarian/retrieval/ranking.py', '!src/librarian/retrieval/section_signal.py') }}" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: var/e2e-index
-          key: e2e-index-${{ hashFiles('src/librarian/retrieval/**') }}-${{ hashFiles('data/wiki/**', 'data/courses/**') }}
+          key: e2e-index-${{ steps.index-code.outputs.hash }}-${{ hashFiles('data/wiki/**', 'data/courses/**') }}
           restore-keys: |
-            e2e-index-${{ hashFiles('src/librarian/retrieval/**') }}-
+            e2e-index-${{ steps.index-code.outputs.hash }}-
       - run: tests/e2e/run_container.sh
         env:
           SKIP_BUILD: "1"

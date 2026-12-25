@@ -5,6 +5,7 @@ summary: 'Take the ticket from the last chapter and add a sentence: The refund f
 order: 4
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - self-attention-mechanism
 origin: synthesis

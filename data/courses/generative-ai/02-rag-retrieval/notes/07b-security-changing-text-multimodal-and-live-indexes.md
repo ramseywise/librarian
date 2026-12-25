@@ -5,6 +5,7 @@ summary: Tallybook's bot leaked a runbook because nobody checked who could retri
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 20

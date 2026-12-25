@@ -1,7 +1,9 @@
 """Ranked retrieval over the index: BM25 candidates, semantic rerank, typed-edge expansion.
 
 Shared by the MCP tool, the chat agent and the eval harness. Search blends BM25 and cosine
-similarity equally; backlinks are deliberately not a ranking signal. Ranking changes must clear
+similarity equally, then a cross-encoder reorders those candidates (`cross_encoder`, mean of
+the two scaled scores; `LIBRARIAN_RERANKER=none` stops after the blend); backlinks are
+deliberately not a ranking signal. Ranking changes must clear
 `make eval-gate` on all six arms (see CLAUDE.md, "Eval gate").
 
 This module is the search core and the one place the experiment switch is read. The stages
@@ -12,6 +14,7 @@ edges). Their names are re-exported here, where callers and tests have always fo
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 
@@ -19,7 +22,16 @@ import duckdb
 
 from librarian.log_config import get_logger
 from librarian.observability import experiment, timed
-from librarian.retrieval import blend, candidates, corpus, embeddings, expansion, index
+from librarian.retrieval import (
+    blend,
+    candidates,
+    corpus,
+    cross_encoder,
+    embeddings,
+    expansion,
+    index,
+    query_cache,
+)
 from librarian.retrieval import section_signal as _sections
 from librarian.retrieval.blend import SEMANTIC_WEIGHT, TEXT_WEIGHT, best_sections
 from librarian.retrieval.blend import cosine as _cosine
@@ -47,6 +59,7 @@ __all__ = [
     "degradation_reasons",
     "disabled",
     "domain_filter",
+    "prime_cache",
     "rerank",
     "search_rows",
     "serving_version",
@@ -67,7 +80,12 @@ def serving_version() -> dict[str, object]:
     return {
         "index_build": handle.build_id if handle is not None else None,
         "embedding_model": embeddings.MODEL_NAME if embeddings.HAS_EMBEDDINGS else None,
-        "ranking": {"text": TEXT_WEIGHT, "semantic": SEMANTIC_WEIGHT, "experiment": experiment()},
+        "ranking": {
+            "text": TEXT_WEIGHT,
+            "semantic": SEMANTIC_WEIGHT,
+            "reranker": cross_encoder.mode(experiment()) if embeddings.HAS_EMBEDDINGS else "",
+            "experiment": experiment(),
+        },
     }
 
 
@@ -143,10 +161,72 @@ def search_rows(
     with timed(
         "search", **{"search.query_length": len(query), "search.limit": limit, "search.tool": tool}
     ) as sp:
+        key = query_cache.scope(domain, limit, expand, experiment())
+        if (
+            key is not None
+            and query_cache.cache.prime_wanted
+            and query_cache.cache.primed_build != key[0]
+            and threading.current_thread().name != "prime-query-cache"
+            and query_cache.cache.claim_priming(key[0])
+        ):
+            # A build this process has not primed yet: prime it, off this request.
+            threading.Thread(target=prime_cache, name="prime-query-cache", daemon=True).start()
+        hit = query_cache.cache.get(key, query) if key is not None else None
+        sp.set_attribute("search.cache", hit.kind if hit else "")
+        if hit is not None:
+            # Still one telemetry line per search, so repeat rates stay measurable.
+            corpus.log_retrieval(
+                tool,
+                query=query,
+                domain=domain,
+                n_results=len(hit.rows),
+                top_paths=[r[0] for r in hit.rows[:5]],
+                degraded=[],
+                cache=hit.kind,
+                cache_similarity=round(hit.similarity, 3),
+                **serving_version(),
+            )
+            sp.set_attribute("search.result_count", len(hit.rows))
+            sp.set_attribute("search.degraded", "")
+            return hit.rows, []
         rows, degraded = _search_rows(query, domain, limit, tool, expand)
+        if key is not None and rows and not degraded and query_cache.current(key):
+            query_cache.cache.put(key, query, rows)
         sp.set_attribute("search.result_count", len(rows))
         sp.set_attribute("search.degraded", ",".join(degraded))
         return rows, degraded
+
+
+# The (domain, limit) pairs the tools search with: the chat agent's wiki and lesson searches,
+# then the MCP `search_wiki` default and its lessons section. A core query is primed under each.
+PRIMED_SCOPES = (("", 8), (corpus.COURSE_DOMAIN, 6), ("", 10), (corpus.COURSE_DOMAIN, 3))
+
+
+def prime_cache() -> int:
+    """Search each core query under every tool scope and pin the results. Never raises.
+
+    Returns the number of entries stored: 0 without a loaded build, with the cache off, or
+    with no core-queries file. Logged in `logs/retrieval.jsonl` under the tool `cache_prime`.
+    """
+    stored = 0
+    try:
+        for domain, limit in PRIMED_SCOPES:
+            key = query_cache.scope(domain, limit, False, experiment())
+            # Claim the build before `prime_wanted` lets a search start a second priming.
+            if key is not None:
+                query_cache.cache.claim_priming(key[0])
+            query_cache.cache.prime_wanted = True
+            if key is None:
+                return 0
+            for query in query_cache.core_queries():
+                rows, degraded = _search_rows(query, domain, limit, "cache_prime", False)
+                if rows and not degraded and query_cache.current(key):
+                    query_cache.cache.put(key, query, rows, pinned=True)
+                    stored += 1
+    except Exception as e:  # priming is an optimisation
+        log.warning("query_cache_prime_failed", error=str(e), error_type=type(e).__name__)
+    log.info("query_cache_primed", entries=stored)
+    return stored
 
 
 def _search_rows(
@@ -236,7 +316,15 @@ def _search_rows(
         )
         return [], degraded
 
-    ranked = rerank(query, rows, limit, section_sims)
+    ce_mode = cross_encoder.mode(experiment()) if embeddings.HAS_EMBEDDINGS else ""
+    # The cross-encoder reorders every candidate, so the blend must not cut the list first.
+    ranked = rerank(query, rows, len(rows) if ce_mode else limit, section_sims)
+    if ce_mode:
+        failures: list[str] = []
+        ranked = cross_encoder.reorder(query, ranked, limit, ce_mode, failures)
+        if failures or cross_encoder.LOAD_ERROR:
+            degraded.append("reranker_unavailable")  # first-stage order only
+            log.warning("retrieval_degraded", tool=tool, reasons=degraded)
     if embeddings.LOAD_ERROR and "embeddings_unavailable" not in degraded:
         degraded.append("embeddings_unavailable")  # the rerank itself failed: text order only
         log.warning("retrieval_degraded", tool=tool, reasons=degraded)

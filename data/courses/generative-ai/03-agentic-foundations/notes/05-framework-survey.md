@@ -5,6 +5,7 @@ summary: The restock agent from 01 fits on a screen of plain Python.
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - adv-11/AgenticAIFrameworks (AutoGen, CrewAI, LangGraph, LangMem, Google ADK, OpenAI Agents SDK, smolagents, Letta, MCP, A2A, MLflow examples) — https://github.com/adv-11/AgenticAIFrameworks

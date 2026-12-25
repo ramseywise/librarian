@@ -5,6 +5,7 @@ summary: Most pretraining text starts as Common Crawl, a scrape of billions of w
 order: 11
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/1911.02116

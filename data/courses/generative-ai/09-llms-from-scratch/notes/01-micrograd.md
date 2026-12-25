@@ -5,6 +5,7 @@ summary: Every network you have trained so far ended with loss.backward(), and s
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - ../practice/nn-zero-to-hero/micrograd/

@@ -5,6 +5,7 @@ summary: ContinualSkillBench tests the skill-file version directly (arXiv:2608.0
 order: 9
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - Guan et al. 2026, ContinualSkillBench — https://arxiv.org/abs/2608.03874

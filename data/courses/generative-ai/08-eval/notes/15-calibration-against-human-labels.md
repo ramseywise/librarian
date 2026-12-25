@@ -5,6 +5,7 @@ summary: In this course's case study, an off-the-shelf judge scored the answers 
 order: 20
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2306.05685

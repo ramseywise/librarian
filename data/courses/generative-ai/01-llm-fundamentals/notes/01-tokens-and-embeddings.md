@@ -5,6 +5,7 @@ summary: 'A support ticket arrives: Refund order #A1B2, please.'
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2005.14165

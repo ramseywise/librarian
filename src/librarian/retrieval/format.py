@@ -22,6 +22,8 @@ _DEGRADED_NOTES = {
     "omit or misquote recent edits",
     "embeddings_unavailable": "the embedding model failed to load, so ranking uses text "
     "matching only",
+    "reranker_unavailable": "the reranking model failed to load, so results are in "
+    "first-stage order and the top results are less reliable",
 }
 
 

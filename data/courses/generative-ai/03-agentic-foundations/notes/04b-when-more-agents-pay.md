@@ -5,6 +5,7 @@ summary: Self-consistency samples several reasoning chains at nonzero temperatur
 order: 12
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - Mirzaei 2026, Sample More, Reflect Less — https://arxiv.org/abs/2607.28576

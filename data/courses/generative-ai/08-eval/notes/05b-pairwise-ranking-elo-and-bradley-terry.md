@@ -5,6 +5,7 @@ summary: 'This note continues 05: once you have a pairwise judge (or human voter
 order: 8
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2504.20879

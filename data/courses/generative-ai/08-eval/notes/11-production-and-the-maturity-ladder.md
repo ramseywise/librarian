@@ -5,6 +5,7 @@ summary: Offline evals only cover the failures you already thought of, and a sys
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2306.13651

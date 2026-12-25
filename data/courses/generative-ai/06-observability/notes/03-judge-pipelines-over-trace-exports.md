@@ -5,6 +5,7 @@ summary: By the end of chapter 2, Acme Books had a release gate that passed the 
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/gustavobrieva1/langfuse-evaluation (README.md, src/orchestrator.py, src/etl/, src/evaluators/, AB_TEST_GUIDE.md); upstream README says "Internal use only", so only the generic design is condensed here

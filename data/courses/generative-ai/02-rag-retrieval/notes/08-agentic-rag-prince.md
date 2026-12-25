@@ -5,6 +5,7 @@ summary: A Tallybook customer asks the support bot, "how many invoices are overd
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - text-to-sql-retrieval
 origin: curated

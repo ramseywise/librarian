@@ -5,6 +5,7 @@ summary: Someone on your team proposes a model for the ticket assistant and says
 order: 6
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2005.14165

@@ -5,6 +5,7 @@ summary: The evidence is thin. There is one systematic study of components on on
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - 'Wang et al. 2025, Efficient Agents: Building Effective Agents While Reducing Cost — https://arxiv.org/abs/2508.02694'

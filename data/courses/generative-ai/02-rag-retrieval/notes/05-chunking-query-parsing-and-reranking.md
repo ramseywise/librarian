@@ -5,6 +5,7 @@ summary: A Tallybook customer asks how long a refund takes.
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - rag-knowledge-preparation
 origin: synthesis

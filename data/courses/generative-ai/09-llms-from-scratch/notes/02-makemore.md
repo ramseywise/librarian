@@ -5,6 +5,7 @@ summary: Give a program 32,033 names and ask it for more.
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - ../practice/nn-zero-to-hero/makemore/

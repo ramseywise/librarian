@@ -5,6 +5,7 @@ summary: On Monday the restock agent learns that a supplier's delivery time has 
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - 'DeepLearning.AI, LLMs as Operating Systems: Agent Memory (Charles Packer, Sarah Wooders), Labs 1–6 and slides — https://www.deeplearning.ai/short-courses/llms-as-operating-systems-agent-memory/ ; snapshot upstream https://github.com/frankwwu/LLMs-as-Operating-Systems--Agent-Memory'

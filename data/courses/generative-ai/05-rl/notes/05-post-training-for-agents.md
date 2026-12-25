@@ -5,6 +5,7 @@ summary: The Q-learning agent in the treasure-hunt lab needs about 10,000 games,
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md (Apache-2.0)

@@ -5,6 +5,7 @@ summary: Ask the research agent from note 02 the same question on a new thread a
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/YunghuiHsu/Long-Term-Agentic-Memory-With-LangGraph (Lesson 2–5 notebooks, prompts.py)

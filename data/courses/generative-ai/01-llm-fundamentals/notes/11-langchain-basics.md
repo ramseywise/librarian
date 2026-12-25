@@ -5,6 +5,7 @@ summary: By now the ticket assistant has a prompt template, a parser, a retry an
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Oshin & Campos, Learning LangChain (O'Reilly, 2025), ch. 1, 8, 11

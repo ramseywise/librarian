@@ -5,6 +5,7 @@ summary: Inside the research agent's model node there is usually more than one m
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 4

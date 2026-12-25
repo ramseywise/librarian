@@ -132,7 +132,8 @@
     transform: translateX(-100%); visibility: hidden; transition: transform var(--dur-base) ease, visibility var(--dur-base);
     box-shadow: var(--shadow-overlay);
   }
-  .app-sidenav.is-open { transform: none; visibility: visible; }
+  /* Opening shows the drawer at once (no visibility transition), so it can take focus straight away. */
+  .app-sidenav.is-open { transform: none; visibility: visible; transition: transform var(--dur-base) ease; }
   .app-sidenav-backdrop { display: block; position: absolute; inset: 0; z-index: calc(var(--z-drawer) - 1); background: rgba(0, 0, 0, 0.5); }
 }
 .app-main { flex: 1; overflow: hidden; position: relative; min-width: 0; }

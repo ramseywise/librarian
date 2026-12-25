@@ -5,6 +5,7 @@ summary: Tallybook's support lead asks the bot, "which plan changes caused the m
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 4, 5

@@ -27,6 +27,7 @@ Usage:
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Mapping
 from typing import Any
 
@@ -104,6 +105,8 @@ def main(argv: list[str] | None = None) -> int:
     retrieval.set_handle(handle)
     if handle.state not in ("ready", "building"):
         log.error("mcp_index_unavailable", **handle.status(), hint="run: librarian index build")
+    # Core questions into the query cache, behind the server for the same reason as the build.
+    threading.Thread(target=retrieval.prime_cache, name="prime-query-cache", daemon=True).start()
 
     log.info(
         "starting_mcp_server",

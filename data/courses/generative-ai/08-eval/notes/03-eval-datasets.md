@@ -5,6 +5,7 @@ summary: A golden set of 300 questions scores grounding at 0.40, the generation 
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - golden-set-mechanics
 origin: synthesis

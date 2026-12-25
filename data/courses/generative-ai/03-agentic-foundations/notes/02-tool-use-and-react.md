@@ -5,6 +5,7 @@ summary: The restock agent from 01 can only recommend an order until it can see 
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6

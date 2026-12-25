@@ -5,6 +5,7 @@ summary: An eval that someone has to remember to run stops being run, and one th
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents

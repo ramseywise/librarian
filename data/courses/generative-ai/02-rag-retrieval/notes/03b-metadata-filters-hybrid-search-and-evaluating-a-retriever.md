@@ -5,6 +5,7 @@ summary: Keyword search and semantic search each fail where the other is strong,
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - reciprocal-rank-fusion
 - bm25-and-the-lexical-gap

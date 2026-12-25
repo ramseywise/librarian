@@ -5,6 +5,7 @@ summary: 'Legal reads the ticket assistant''s design and asks one question: do c
 order: 19
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/mlabonne/llm-course

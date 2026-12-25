@@ -5,6 +5,7 @@ summary: 'Two research lines dominate: Search-R1 (arXiv:2503.09516 (Jin et al., 
 order: 15
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2503.09516

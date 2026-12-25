@@ -5,6 +5,7 @@ summary: A single restock agent both proposes an order and judges it, and a judg
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - DeepLearning.AI, AI Agentic Design Patterns with AutoGen (Chi Wang, Qingyun Wu), L1–L6 — https://www.deeplearning.ai/short-courses/ai-agentic-design-patterns-with-autogen/ ; snapshot upstream https://github.com/ksm26/AI-Agentic-Design-Patterns-with-AutoGen

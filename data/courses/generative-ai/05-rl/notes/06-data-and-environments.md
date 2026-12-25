@@ -5,6 +5,7 @@ summary: Suppose you have fixed the reward and the algorithm, and the model stil
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Bojie Li, "AI Agents in Depth" (2026), ch. 8, https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md

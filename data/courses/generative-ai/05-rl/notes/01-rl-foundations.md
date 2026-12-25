@@ -5,6 +5,7 @@ summary: The treasure-hunt lab from 00 needs about 10,000 games to win a puzzle 
 order: 3
 kind: reading
 section: Notes
+tier: specialist
 origin: curated
 sources:
 - https://arxiv.org/abs/1502.05477 (Schulman et al., TRPO, ICML 2015)

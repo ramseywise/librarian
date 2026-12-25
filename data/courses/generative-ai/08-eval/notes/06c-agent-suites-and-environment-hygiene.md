@@ -5,6 +5,7 @@ summary: 'Notes 06 and 06b graded runs: end state, path, components, repeated tr
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2508.09124

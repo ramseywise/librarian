@@ -88,6 +88,10 @@ def _run_in_order(jobs: list[Callable[[], None]]) -> None:
         job()
 
 
+def _prime_query_cache() -> None:
+    retrieval.prime_cache()
+
+
 def _warm_course_data() -> None:
     warm_catalog()
     write_snapshot()
@@ -161,6 +165,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     _install_reload_signal(handle)
     jobs: list[Callable[[], None]] = []
     try:
+        from librarian.retrieval import cross_encoder
         from librarian.retrieval.embeddings import warmup
     except ImportError as e:
         log.warning("startup_jobs_skipped", reason="api extra not installed", error=str(e))
@@ -168,6 +173,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         # Warmup in background so server accepts connections immediately
         if not skip_warmup:
             jobs.append(warmup)
+            jobs.append(cross_encoder.warmup)
+            # Last: it searches, so it wants both models loaded and the index ready.
+            jobs.append(_prime_query_cache)
     # The model first: every search waits until it is loaded.
     if not skip_warmup:
         jobs.append(_warm_course_data)

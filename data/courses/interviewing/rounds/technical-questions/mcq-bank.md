@@ -307,7 +307,7 @@ A11-B · A12-B · A13-B · A14-B · A15-B · A16-B · A17-C · A18-B · A19-C ·
 
 ### B1
 
-The course calls one thing "the #1 practical sin" in applied ML. It is:
+A model is trained with information that will not exist at prediction time. This is called:
 
 A. Overfitting the validation set
 B. Data leakage
@@ -334,12 +334,12 @@ D. R², because it handles skew
 
 ### B4
 
-The interview move the course says to make first when discussing any model result:
+A classifier reaches 95% accuracy. What do you need to know before calling that good?
 
-A. Report the cross-validated standard deviation
-B. Name the naive baseline (majority class / mean predictor)
-C. State the model family and its hyperparameters
-D. Show the confusion matrix
+A. How long training took
+B. What a naive baseline scores, such as always predicting the majority class
+C. The model family and its hyperparameters
+D. The number of features
 
 ### B5
 
@@ -381,13 +381,13 @@ D. Covariate applies to classification, concept to regression
 
 ### B9
 
-Model is excellent offline, poor in production. The course gives an ordered checklist.
-What do you check *first*?
+A model is excellent offline and poor in production from its first day, before the data has
+had time to change. Which cause fits best?
 
 A. Drift
 B. Leakage
-C. Feedback loops
-D. Whether the eval metric matches the business metric
+C. A feedback loop
+D. A seasonal change in user behaviour
 
 ### B10
 
@@ -466,8 +466,8 @@ B11-B · B12-B · B13-B · B14-B · B15-B · B16-B
 - **B3**: Precision and recall ignore true negatives, so PR-AUC shows how well the rare
   class is found. ROC-AUC divides false positives by the huge number of negatives and
   keeps looking good, and accuracy rewards predicting the majority class.
-- **B4**: A score means nothing until you know what a trivial predictor gets: 95%
-  accuracy is no achievement when 95% of the rows are one class.
+- **B4**: A score means nothing until you know what a trivial predictor gets: 95% accuracy
+  is no achievement when 95% of the rows are one class.
 - **B5**: The L1 penalty has a corner at zero, so it pushes some weights exactly to zero
   and removes those features. L2 penalises squared weights, which shrinks all of them
   smoothly and almost never to zero.
@@ -479,8 +479,10 @@ B11-B · B12-B · B13-B · B14-B · B15-B · B16-B
 - **B8**: In covariate drift the inputs change while the rule from input to target
   holds, for example a new mix of customers. In concept drift the rule itself changes,
   so the same input now means a different outcome.
-- **B9**: The order is load-bearing: leakage → train/serve skew → drift → survivorship →
-  feedback loops → metric mismatch. Leakage is both most common and cheapest to check.
+- **B9**: Drift, feedback loops and seasonality need time to build up. Leakage is there from
+  the start: the offline score used information the live model never gets. It is also common
+  and cheap to check, which is why it is usually checked first, before train/serve skew,
+  drift, survivorship, feedback loops and metric mismatch.
 - **B10**: RMSE squares each error before averaging, so one large miss counts far more
   than several small ones. MAE counts each error in proportion to its size.
 - **B11**: MAPE divides each error by the actual value, so an actual near zero gives an
@@ -822,12 +824,12 @@ D. Sentence-level always, merged upward to fill the budget
 
 ### D3
 
-The course's stance on semantic chunking:
+Why is semantic chunking usually not the default chunking strategy?
 
-A. The recommended default for production corpora
-B. Expensive at ingest and inconsistent — not the default
-C. Required whenever documents lack headings
-D. Equivalent to recursive splitting but faster
+A. It only works on documents that have headings
+B. It costs an embedding per sentence at ingest and has not beaten fixed-size chunks on real long documents
+C. It gives the same cuts as recursive splitting
+D. It needs a fine-tuned embedding model
 
 ### D4
 
@@ -930,22 +932,22 @@ D. Reranking with a cross-encoder on hypothetical pairs
 
 ### D17
 
-As an illustrative estimate rather than a benchmark, HyDE's cost is:
+What does HyDE add to the cost of a retrieval pipeline?
 
-A. Roughly doubles total pipeline latency
-B. One extra small-model call, ~100–200ms
-C. Negligible — it reuses the main generation call
-D. One extra embedding call only
+A. Nothing: it reuses the main generation call
+B. At least one extra short generation call before the search
+C. One extra embedding call only
+D. A second full pass over the index
 
 ### D18
 
-As illustrative rule-of-thumb figures rather than benchmarks, multi-query (RAG-Fusion)
-recall gain and its diminishing-returns point are:
+Multi-query retrieval (RAG-Fusion) searches with several rewrites of the question. Why do
+the gains shrink as more rewrites are added?
 
-A. +5%, past 2 variants
-B. +10–15%, past 3 variants
-C. +20–25%, past 5 variants
-D. +30%, past 10 variants
+A. The embedding model gets less accurate with each query
+B. Rank fusion can only merge three result lists
+C. Later rewrites mostly find documents the earlier ones already found, while each still costs a retrieval
+D. Each rewrite has to be longer than the one before
 
 ### D19
 
@@ -976,15 +978,15 @@ D. hit rate, coverage, calibration, naturalness
 
 ### D22
 
-Which is *not* one of the three named cases for skipping RAG?
+Which of these is a reason to change the index, not a reason to skip RAG?
 
-A. Stable narrow knowledge that fits the context window
-B. Latency-critical paths
-C. Poor-quality corpora
-D. Corpora larger than 1M documents
+A. Stable, narrow knowledge that fits in the context window
+B. A latency-critical path
+C. A poor-quality corpus
+D. A corpus of more than a million documents
 
 **Answers D**: D1-B · D2-B · D3-B · D4-B · D5-B · D6-B · D7-B · D9-B · D10-B ·
-D11-B · D13-B · D14-B · D15-B · D16-B · D17-B · D18-B · D19-B · D20-B ·
+D11-B · D13-B · D14-B · D15-B · D16-B · D17-B · D18-C · D19-B · D20-B ·
 D21-B · D22-D
 
 **Rationale notes**
@@ -995,9 +997,11 @@ D21-B · D22-D
 - **D2**: Headings mark where the author changed topic, which is the cheapest reliable
   boundary. A section over the budget is then split at paragraphs and sentences, so no
   chunk breaks in the middle of a thought.
-- **D3**: Semantic chunking embeds every sentence to find topic shifts, which adds cost
-  at ingest, and where it cuts depends on a threshold that behaves differently from
-  corpus to corpus. Structure-first splitting stays the default.
+- **D3**: Semantic chunking embeds every sentence to find topic shifts. In Qu et al. (2024,
+  stella-1.5B embedder) fixed-size chunks retrieved the right document best on the real
+  long-document sets (HotpotQA F1@5 90.59 against 87.37 for breakpoint chunking). Semantic
+  chunking won clearly only on synthetic documents stitched from unrelated short ones, and
+  changing the embedder moved results more.
 - **D4**: This is the bank's starting point, not a law: a chunk long enough to hold one
   complete idea and short enough that its embedding is about one thing, with an overlap
   of about an eighth so a sentence cut at a boundary survives whole in one chunk. Tune
@@ -1028,12 +1032,13 @@ D21-B · D22-D
 - **D16**: A question and its answer are worded differently. A made-up answer, even with
   the facts wrong, is written like the documents, so its embedding lands nearer to them
   than the question's does.
-- **D17**: The hypothetical answer is one short generation by a small model before the
-  search. It cannot reuse the main call, which runs after retrieval. The latency figure
-  is the bank's estimate; measure it on your own stack.
-- **D18**: Each rewrite reaches documents the original wording missed, but later
-  variants overlap with earlier ones while each still costs a retrieval. The figures are
-  the bank's rule of thumb; measure on your own corpus.
+- **D17**: The hypothetical answer is a short generation, usually by a small model, before
+  the search; one call at the least, more if several samples are averaged. It cannot reuse
+  the main call, which runs after retrieval. How much latency that adds depends on the model
+  and the stack; measure it on your own.
+- **D18**: Each rewrite reaches documents the original wording missed, but later variants
+  overlap with earlier ones while each still costs a retrieval. Where the gain stops paying
+  depends on the corpus; measure it on your own.
 - **D19**: Building an entity graph costs model calls over the whole corpus and pays off
   for questions that connect many documents. A single fact is answered by one chunk, and
   a wiki's links are already a graph.
@@ -1060,12 +1065,12 @@ D. Workflows run locally; agents run as services
 
 ### E2
 
-The course says the interview answer that "is always open here" is:
+A task's steps are known in advance. Which design is the better default, and why?
 
-A. "Use an agent — it generalizes better"
-B. Naming the workflow/agent distinction and defending the cheaper option
-C. "It depends on the model"
-D. Choosing whichever the interviewer's company ships
+A. An agent, because it generalises better
+B. A workflow, because it is cheaper, faster and easier to debug
+C. An agent, because any task that calls tools needs one
+D. Either, because only the model matters
 
 ### E3
 
@@ -1114,23 +1119,22 @@ D. Require confirmation before destructive actions
 
 ### E8
 
-The course's concrete poka-yoke example:
+An agent's file tool accepts relative paths, and the model makes mistakes once it has moved
+out of the root directory. Which change removes that class of error by construction?
 
-A. Enum-typed arguments instead of free-form strings
-B. Requiring absolute paths so relative-path errors cannot occur
-C. A dry-run flag on every write tool
-D. Rate limiting per tool
+A. A dry-run flag on every write tool
+B. Requiring absolute paths
+C. Rate limiting per tool
+D. A longer tool description
 
 ### E9
 
-Task length is a design threshold. By the rule of thumb in the context-engineering note
-on compression and compaction, beyond roughly what duration does crash recovery become
-mandatory?
+Why does crash recovery (checkpoint and resume) matter more as an agent's task gets longer?
 
-A. ~5 minutes
-B. ~30 minutes
-C. ~2 hours
-D. ~1 day
+A. A long task cannot be resumed once it has stopped
+B. A crash becomes more likely and throws away more work
+C. The context window resets on a timer
+D. Model providers require checkpoints for long sessions
 
 ### E10
 
@@ -1143,12 +1147,12 @@ D. Session, user, org, global
 
 ### E11
 
-For agent memory, the course's stated bias:
+For agent memory, why favour precision over recall?
 
-A. Recall over precision — better to surface too much than miss something
-B. Precision over recall — a wrong memory is worse than a missing one
-C. Recency over relevance
-D. Completeness over compactness
+A. Recall cannot be measured for a memory store, so precision is the only thing left to optimise
+B. A wrong memory is acted on with confidence and is hard to trace; a missing one only costs a second look
+C. Precise memories take fewer tokens, so more of them fit in the context window at once
+D. Retrieval ranks precise memories higher, so they are the ones that get used anyway
 
 ### E12
 
@@ -1198,12 +1202,12 @@ D. Fine-tuning beating prompting for tool use
 
 ### E17
 
-Multi-agent reinforcement learning (MARL) in production LLM stacks is:
+In industry talk about LLM systems, "multi-agent" usually means:
 
-A. The standard coordination approach
-B. Not used — a common interview trap when someone conflates "multi-agent" with MARL
-C. Used only for evaluator–optimizer loops
-D. Used by orchestrator–workers under the hood
+A. Multi-agent reinforcement learning (MARL)
+B. Orchestration patterns such as orchestrator-workers
+C. Several models voting on every token
+D. One agent per user
 
 ### E18
 
@@ -1240,8 +1244,8 @@ E11-B · E12-B · E13-B · E14-B · E15-B · E16-B · E17-B · E18-B · E19-B ·
 - **E1**: From Anthropic's "Building effective agents": in a workflow your code decides
   the steps, and in an agent the model does. The number of calls and whether state is
   kept are not the distinction.
-- **E2**: A task whose steps are known is cheaper, faster and easier to debug as a
-  workflow. An agent earns its cost only when the steps cannot be known in advance.
+- **E2**: A task whose steps are known is cheaper, faster and easier to debug as a workflow.
+  An agent earns its cost only when the steps cannot be known in advance.
 - **E3**: The five are prompt chaining, routing, parallelization, orchestrator–workers
   and evaluator–optimizer. Retrieval is something you add to the model as a building
   block, not a workflow pattern.
@@ -1259,14 +1263,14 @@ E11-B · E12-B · E13-B · E14-B · E15-B · E16-B · E17-B · E18-B · E19-B ·
 - **E8**: From Anthropic's "Building effective agents": the model made mistakes with
   relative paths once it had moved out of the root directory, so the tool was changed to
   require absolute paths and the mistakes stopped.
-- **E9**: The longer a run, the more work a crash throws away and the more likely one
-  is. Half an hour is the course's rule of thumb for where checkpoint-and-resume stops
-  being optional.
+- **E9**: The longer a run, the more work a crash throws away and the more likely one is.
+  Past some length checkpoint-and-resume stops being optional; where that point lies depends
+  on what a lost run costs.
 - **E10**: Working memory is the current context, episodic is what happened in earlier
   sessions, semantic is facts, and procedural is how to do things, such as skills and
   instructions.
-- **E11**: A missing memory makes the agent ask or look again. A wrong one is acted on
-  with confidence and is hard to trace, so store less and check it.
+- **E11**: A missing memory makes the agent ask or look again. A wrong one is acted on with
+  confidence and is hard to trace, so store less and check it.
 - **E12**: A subagent's searching and tool output stay in its own context, and the
   parent receives only the result, which keeps the parent's window small. Speed and cost
   are side benefits.
@@ -1280,8 +1284,9 @@ E11-B · E12-B · E13-B · E14-B · E15-B · E16-B · E17-B · E18-B · E19-B ·
 - **E16**: It is cited as a production agent system, not as a research result: the
   system first searches, then answers questions over what it found, then acts. It is not
   evidence about reinforcement learning, memory stores or fine-tuning.
-- **E17**: "Multi-agent" in industry means orchestration patterns, not MARL. If an
-  interviewer uses the term loosely, disambiguate rather than play along.
+- **E17**: "Multi-agent" in industry means orchestration patterns, not multi-agent
+  reinforcement learning. If an interviewer uses the term loosely, say which meaning you
+  intend.
 - **E18**: A second call can only improve a draft if it can say what is wrong with it,
   which takes clear criteria. The other options describe parallelization, routing and
   prompt chaining.
@@ -1362,7 +1367,7 @@ D. Days
 
 ### F8
 
-In the rank-ordered cost levers, which is #1?
+Which of these cost levers cuts spend without changing any output?
 
 A. Model routing
 B. Prefix caching
@@ -1380,12 +1385,12 @@ D. Output-length discipline
 
 ### F10
 
-The course insists cost be reported as:
+Why is cost per successful task a better unit than cost per API call?
 
-A. Cost per API call
-B. Cost per successful task
-C. Cost per thousand tokens
-D. Cost per user session
+A. API calls are billed differently by region
+B. A failed call still costs money, and one task may take several calls
+C. Cost per call cannot be measured
+D. Successful tasks use fewer tokens
 
 ### F11
 
@@ -1426,13 +1431,13 @@ D. The current task statement
 
 ### F15
 
-According to the harness-engineering note on tool design, skill/tool descriptions that
-stay resident should be sized at roughly:
+An agent has many skills. To keep the context small, what should stay resident for each
+skill before it is used?
 
-A. ~10 tokens
-B. ~45 tokens
-C. ~100 tokens
-D. As long as needed for clarity
+A. A name and a line on what it does and when to use it
+B. The full procedure
+C. Its last three outputs
+D. Nothing at all
 
 ### F16
 
@@ -1467,9 +1472,10 @@ F11-B · F12-B · F13-C · F14-B · F15-A · F16-B
 - **F7**: Anthropic's default is five minutes, refreshed each time the prefix is read,
   with a one-hour option at a higher write price. Caching therefore pays for requests
   that arrive close together, not ones hours apart.
-- **F8**: The full order is prefix caching → model routing → streaming → semantic cache
-  → compaction/offloading → output-length discipline → batch/offline. Lead with #1
-  because it is lossless and large.
+- **F8**: Prefix caching reuses the processed prompt prefix, so the model returns what it
+  would have returned anyway. Routing sends some requests to a weaker model, a semantic
+  cache can return an answer to a similar but different question, and compaction drops
+  context. That is why prefix caching is the first lever to pull.
 - **F9**: Streaming changes neither the tokens nor the total time. It shows the first
   token sooner, so the wait feels shorter. The other three reduce what you actually pay.
 - **F10**: A call that fails still costs money, and one task may take several calls.
@@ -1483,9 +1489,9 @@ F11-B · F12-B · F13-C · F14-B · F15-A · F16-B
   Lose one and the agent redoes or contradicts earlier work.
 - **F14**: Tool outputs are the bulkiest content and the easiest to get back: the file
   can be read again and the search run again.
-- **F15**: A name plus a line on what it does and when to use it is all that has to stay
-  in the context; the full procedure loads when the task calls for it. About ten tokens
-  is the course's figure for that resident line.
+- **F15**: A name plus a line on what it does and when to use it is all that has to stay in
+  the context; the full procedure loads when the task calls for it. With nothing resident
+  the model cannot know the skill exists.
 - **F16**: Descriptions are sent with every request whether or not the tool is used, so
   fifty tools cost fifty descriptions on each call. Shorter is not always more accurate:
   the description still has to say when to use the tool.
@@ -1559,12 +1565,12 @@ D. They differ only in how often they run
 
 ### G8
 
-The graduation rule says:
+What happens to a capability eval once the agent passes it reliably?
 
-A. Capability evals become regression evals once they pass reliably
-B. Regression evals are retired after three green runs
-C. Tier 2 evals graduate to Tier 3 at release
-D. LLM-judge graders graduate to code graders
+A. It becomes a regression eval
+B. It is retired
+C. It is replaced by an LLM-judge grader
+D. It moves to a release-only suite
 
 ### G9
 
@@ -1596,12 +1602,12 @@ D. Carry forward memory to test continuity
 
 ### G12
 
-When the eval and the agent both look broken, the course says:
+An eval and the agent it measures both look broken. Which do you fix first, and why?
 
-A. Fix the agent first — the eval is a measurement, not a product
-B. Fix the eval system before the agent
-C. Fix both in the same change
-D. Escalate to human review
+A. The agent, because the eval is a measurement and not a product
+B. The eval, because tuning the agent against a broken measurement optimises toward noise
+C. Both in one change, because they depend on each other
+D. Neither, because human review should decide
 
 ### G13
 
@@ -1615,12 +1621,13 @@ D. 100%
 
 ### G14
 
-After a model or prompt change, the course recommends:
+Why step up the review of production traces for a short period after a model or prompt
+change?
 
-A. Rolling back if any metric drops
-B. A 48-hour full trace review
-C. Doubling the sampling rate for a week
-D. Freezing evals until metrics stabilize
+A. Sampling is switched off after a deploy
+B. The change can shift behaviour in ways the offline evals do not cover
+C. Caches need time to warm up
+D. Offline evals cannot be rerun on the new version
 
 ### G16
 
@@ -1680,12 +1687,13 @@ G11-B · G12-B · G13-B · G14-B · G16-B · G17-B · G18-B
   show where the system actually breaks.
 - **G11**: Files, state or cache left over from one trial can help or break the next.
   The trials would no longer be independent, and the pass rate would mean nothing.
-- **G12**: If you tune the agent against a broken eval you optimize toward noise. Fix
-  the measurement first, always.
+- **G12**: If you tune the agent against a broken eval you optimise toward noise. Fix the
+  measurement first.
 - **G13**: This is the course's range: enough traces to catch drift and rare failures
   without paying to judge every request. A critical flow can be sampled more heavily.
-- **G14**: A change can shift behaviour in ways the offline evals do not cover, so the
-  course reviews every trace for the first two days and then goes back to sampling.
+- **G14**: A change can shift behaviour in ways the offline evals do not cover, so review is
+  elevated or full for roughly the first 48 hours, and the usual sampling resumes after
+  that.
 - **G16**: The number is the point of the section — most of the work is not the agent.
 - **G17**: Langfuse can run on your own infrastructure, so traces holding user data
   never leave it. The comparison is as the bank cites it; check what each product offers
@@ -1708,12 +1716,13 @@ D. Direct is deliberate; indirect is accidental
 
 ### H2
 
-The course's framing of the core problem:
+An agent reads untrusted content and can take dangerous actions. Which defence still holds
+when an injection gets past every filter?
 
-A. Detection quality — better classifiers close the gap
-B. Source → sink: "you contain it, you don't detect it"
-C. Model alignment — a well-aligned model resists injection
-D. Input sanitization — escaping untrusted content is sufficient
+A. Detection: better classifiers close the gap
+B. Containment: cut the path from the untrusted source to the dangerous sink
+C. Model alignment: a well-aligned model resists injection
+D. Input sanitisation: escaping untrusted content is sufficient
 
 ### H3
 
@@ -1746,30 +1755,32 @@ D. Runs a smaller model to limit damage
 
 ### H6
 
-In the bank's illustrative 9-step defence stack, input guardrails sit at position:
+In a layered defence for an LLM application, which layer runs first on a request?
 
-A. 1st
-B. 4th
-C. 8th
-D. 9th
+A. Input guardrails
+B. Output validation
+C. Tool permission checks
+D. Monitors over production traces
 
 ### H7
 
-In the bank's illustrative 9-step defence stack, output validation sits at:
+In a layered defence for an LLM application, which layer is the last that can still block a
+response before the user sees it?
 
-A. 2nd
-B. 5th
-C. 8th
-D. 9th
+A. Input guardrails
+B. Tool permission checks
+C. Output validation
+D. Monitors over production traces
 
 ### H8
 
-In the bank's illustrative 9-step defence stack, continuous trace grading sits at:
+Which layer of a defence stack blocks nothing, and catches failures only after the response
+has gone?
 
-A. 1st
-B. 3rd
-C. 6th
-D. 9th
+A. Input guardrails
+B. Tool permission checks
+C. Output validation
+D. Monitors over production traces
 
 ### H9
 
@@ -1791,18 +1802,18 @@ D. Blocking payment flows in an agentic commerce system
 
 ### H11
 
-The three boundaries the course says to establish before shipping any agent:
+Before an agent ships, three things should be settled: who can trigger it, where it can act,
+and what it did. Which control answers "where it can act"?
 
-A. Model, data, and network
-B. Who can trigger it, where it can act, what it did
-C. Input, output, and audit
-D. Identity, authorization, and encryption
+A. Authentication of callers
+B. Scoped permissions and a sandbox
+C. An audit record of its actions
+D. Rate limits per caller
 
 ### H12
 
-The course names three boundaries to establish before shipping any agent: who can
-trigger it, where it can act, and what it did. Which requirement does "what it did" map
-to?
+An agent needs three boundaries settled before it ships: who can trigger it, where it can
+act, and what it did. Which requirement does "what it did" map to?
 
 A. Rate limiting
 B. Audit logging / traceability
@@ -1872,9 +1883,9 @@ H11-B · H12-B · H13-B · H14-B · H15-B · H16-B · H17-B · H18-B
 - **H1**: In a direct injection the user types the attack. In an indirect one it is
   hidden in a web page, email, document or tool result that the agent reads, so the user
   may be the victim.
-- **H2**: This is the section's thesis. Injection is not a spam-filtering problem. Trace
-  the untrusted *source* to the dangerous *sink* and cut the path — capability
-  restriction, dual-LLM, human approval on the sink.
+- **H2**: Injection is not a spam-filtering problem: a detector that is right most of the
+  time still lets some attacks through. Trace the untrusted source to the dangerous sink and
+  cut the path, with capability restriction, a dual-LLM split or human approval on the sink.
 - **H3**: The course's framing is that injection is contained, not detected, so an
   answer that only detects is the one called wrong. Trace the untrusted *source* to the
   dangerous *sink* and cut the path: capability restriction, dual-LLM, human approval on
@@ -1884,20 +1895,21 @@ H11-B · H12-B · H13-B · H14-B · H15-B · H16-B · H17-B · H18-B
   around as a variable the privileged model never reads.
 - **H5**: The quarantined model is assumed to be compromised by whatever it reads, so it
   gets no tools. Injected text then cannot reach anything that can act.
-- **H6**: Input guardrails screen a request before anything else spends effort on it or
-  is exposed to it, so they come first in the bank's stack.
-- **H7**: Output validation checks the response just before it leaves, after the model
-  and the tools have run. Only the after-the-fact review follows it.
-- **H8**: Grading traces happens after the response has gone. It does not block
-  anything; it catches what the earlier layers missed, so it comes last.
+- **H6**: Input guardrails screen a request before anything else spends effort on it or is
+  exposed to it, so they come first.
+- **H7**: Output validation checks the response just before it leaves, after the model and
+  the tools have run. Monitoring over traces comes later still, but it reviews what has
+  already been sent and blocks nothing.
+- **H8**: Monitors read traces after the response has gone. They do not block anything; they
+  catch what the earlier layers missed.
 - **H9**: A poisoned memory entry is written to a store and loaded again in later
   sessions, so the attack outlives the conversation. Poisoned context lasts only as long
   as that context window.
 - **H10**: An attacker triggers a large number of expensive model calls. The service
   stays up and the bill grows. Budgets, rate limits and caps on loop iterations are the
   defences.
-- **H11**: Who can trigger it is authentication and authorisation of callers, where it
-  can act is scoped permissions and sandboxing, and what it did is the audit record.
+- **H11**: Who can trigger it is authentication and authorisation of callers, where it can
+  act is scoped permissions and sandboxing, and what it did is the audit record.
 - **H12**: You can only investigate or undo what was recorded. Rate limiting, scopes and
   authentication answer the other two questions.
 - **H13**: The ladder runs from cheapest and least disruptive to most. A retry handles a
@@ -2107,12 +2119,12 @@ D. However long the interviewer allows
 
 ### J2
 
-Step 1 is Clarify & scope. The course's rule:
+In a system-design round, why not start designing straight from the prompt?
 
-A. Restate the prompt, then design
-B. Never design against the raw prompt
-C. Ask at most one clarifying question to save time
-D. Start with the data model
+A. Restating the prompt uses up time that is scored
+B. The prompt is vague on purpose, so designing at once means guessing the users, the scale and the constraints
+C. The interviewer wants the data model first
+D. Clarifying questions are only allowed at the start
 
 ### J3
 
@@ -2152,12 +2164,13 @@ D. State the trade-off, then move on
 
 ### J7
 
-Step 4 asks you to:
+You have presented a design in a system-design round. What should you do about its weak
+points?
 
-A. Optimize the design for scale
-B. Name your design's weaknesses before the interviewer does
-C. Estimate cost
-D. Draw the sequence diagram
+A. Leave them for the interviewer to find
+B. Name them yourself, with a mitigation, before the interviewer does
+C. Redesign until none are left
+D. Move on to the cost estimate
 
 ### J8
 
@@ -2170,19 +2183,19 @@ D. Abandon the whole design and restart
 
 ### J9
 
-You hit a genuine knowledge gap mid-round. The course's tactic:
+You hit a genuine knowledge gap mid-round. What is the better move?
 
 A. Reason from first principles without flagging it
-B. Say "my understanding there is superficial", then redirect
+B. Say that your understanding there is superficial, then redirect
 C. Ask to skip that component
 D. Guess confidently and correct later if challenged
 
 ### J10
 
-Which is *not* one of the six trade-off axes?
+Which of these is a trade-off inside a model, not between parts of a system?
 
-A. Latency ↔ accuracy
-B. Cost ↔ quality
+A. Read ↔ write throughput
+B. Storage ↔ caching
 C. Consistency ↔ availability
 D. Recall ↔ precision
 
@@ -2197,12 +2210,13 @@ D. Output validation
 
 ### J12
 
-Which is *not* one of the five named sidecars?
+Which of these belongs to a classical ML pipeline and not beside an LLM application's
+request path?
 
-A. Caches (prefix + semantic)
-B. State store (session/checkpointer)
-C. Feature store
-D. HITL queue
+A. Caches (prefix and semantic)
+B. A state store (session or checkpointer)
+C. A feature store
+D. A human-in-the-loop queue
 
 ### J13
 
@@ -2239,8 +2253,8 @@ J11-B · J12-C · J13-B · J14-B · J15-B
 
 - **J1**: Five steps at about eight minutes each come to 40 minutes, which leaves the
   rest of the slot for introductions and your own questions.
-- **J2**: The prompt is vague on purpose. Designing straight away means guessing the
-  users, the scale and the constraints, and the interviewer is scoring whether you ask.
+- **J2**: The prompt is vague on purpose. Designing straight away means guessing the users,
+  the scale and the constraints, and the interviewer is scoring whether you ask.
 - **J3**: What it has to do, how big it has to be, and what limits it, such as latency,
   budget, compliance and team.
 - **J4**: The answer decides what you optimise for in the rest of the round. Throughput
@@ -2250,21 +2264,21 @@ J11-B · J12-C · J13-B · J14-B · J15-B
   accuracy. Written down, you can point at them when you justify a choice.
 - **J6**: It shows you saw the alternatives, lets the interviewer steer, and ties your
   pick to a stated priority.
-- **J7**: Every design has weak points. Naming them with a mitigation shows you know
-  them; waiting for the interviewer makes it look as though you missed them.
+- **J7**: Every design has weak points. Naming them with a mitigation shows you know them;
+  waiting for the interviewer makes it look as though you missed them.
 - **J8**: The interviewer is often changing a constraint to see whether you can update.
   Revise the part it affects and say what changed and why; do not restart.
 - **J9**: An honest flag costs little, and a bluff falls to one follow-up question. Then
   move to the part you do know.
-- **J10**: Precision/recall is a *model* trade-off, not a system non-functional. The six
-  axes are latency↔accuracy, cost↔quality, consistency↔availability,
-  full-automation↔safety, read↔write throughput, storage↔caching.
+- **J10**: Precision and recall trade against each other at a model's decision threshold.
+  The others are system trade-offs, along with latency ↔ accuracy, cost ↔ quality and full
+  automation ↔ safety.
 - **J11**: The gateway is the front door, so it settles who is calling and how much they
   may use before any model work starts. The other options belong to orchestration,
   retrieval and output validation.
-- **J12**: The five are caches, the state store, tracing and observability, the eval
-  pipeline and the human-in-the-loop queue. A feature store belongs to the ML spine, not
-  this reference architecture.
+- **J12**: Caches, the state store, tracing and observability, the eval pipeline and the
+  human-in-the-loop queue sit beside an LLM application. A feature store serves features to
+  trained models in an ML pipeline.
 - **J13**: Cold start is the time taken to load a model before it can serve its first
   request, so the fix is to keep instances loaded. The other options are the mitigations
   for rate limits, queue backlog and index growth.
@@ -2391,12 +2405,12 @@ D. Shipping behind a feature flag and measuring
 
 ### K12
 
-Nonprofit/mission-driven constraints the course names — which is *not* one?
+Which statement about building for a nonprofit or mission-driven organisation is false?
 
-A. Grant-cycle budgets make opex unpredictable, so API bills need caps
-B. Volunteer/rotating maintainers favor boring tech and managed services
-C. Success ≠ revenue; funders need reportable impact numbers from day one
-D. Compliance burden is lower, so PII handling can be lighter-weight
+A. Grant-cycle budgets make running costs unpredictable, so API bills need caps
+B. Volunteer and rotating maintainers favour boring technology and managed services
+C. Success is not revenue, so funders need reportable impact numbers from day one
+D. The compliance burden is lower, so personal data can be handled more lightly
 
 **Answers K**: K1-B · K2-B · K3-B · K4-B · K5-B · K6-B · K7-B · K8-C · K9-B · K10-B ·
 K11-B · K12-D
@@ -2430,9 +2444,9 @@ K11-B · K12-D
 - **K11**: The 92% says nothing until you know how many errors that is at your volume,
   what each one costs, whether the 8% are harmless or catastrophic, and what the product
   does when it is wrong.
-- **K12**: The opposite is true — beneficiary PII (immigration status, health, benefits)
-  is higher-stakes, and consent/minimization is about trust with vulnerable populations,
-  not a compliance checkbox.
+- **K12**: The opposite is true: data about beneficiaries (immigration status, health,
+  benefits) is higher-stakes, and consent and minimisation are about trust with vulnerable
+  people, not a compliance checkbox.
 
 ---
 

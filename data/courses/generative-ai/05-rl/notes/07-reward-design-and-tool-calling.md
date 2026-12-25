@@ -5,6 +5,7 @@ summary: A support agent solves a ticket on turn nine.
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 16–17'

@@ -5,6 +5,7 @@ summary: The restock agent has one tool that spends money.
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Valliappa Lakshmanan & Hannes Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 9

@@ -5,6 +5,7 @@ summary: 'Tallybook''s ablation left two items it could not run: DPO, because th
 order: 20
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://arxiv.org/abs/2305.18290

@@ -5,6 +5,7 @@ summary: In early 2025 a lab showed a model learning to reason by being told onl
 order: 16
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2305.20050 (Lightman et al., Let's Verify Step by Step, NeurIPS 2023)

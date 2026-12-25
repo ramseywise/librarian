@@ -15,19 +15,20 @@ questions:
   explanation: In a direct injection the user types the attack. In an indirect one it is hidden in a web page, email,
     document or tool result that the agent reads, so the user may be the victim.
 - id: h2
-  topic: prompt-injection
-  prompt: 'The course''s framing of the core problem:'
-  options:
-  - Detection quality — better classifiers close the gap
-  - 'Source → sink: "you contain it, you don''t detect it"'
-  - Model alignment — a well-aligned model resists injection
-  - Input sanitization — escaping untrusted content is sufficient
-  answer: 'Source → sink: "you contain it, you don''t detect it"'
-  explanation: This is the section's thesis. Injection is not a spam-filtering problem. Trace the untrusted
-    *source* to the dangerous *sink* and cut the path — capability restriction, dual-LLM, human approval
-    on the sink.
-- id: h3
   depth: core
+  topic: prompt-injection
+  prompt: An agent reads untrusted content and can take dangerous actions. Which defence still holds when an injection
+    gets past every filter?
+  options:
+  - 'Detection: better classifiers close the gap'
+  - 'Containment: cut the path from the untrusted source to the dangerous sink'
+  - 'Model alignment: a well-aligned model resists injection'
+  - 'Input sanitisation: escaping untrusted content is sufficient'
+  answer: 'Containment: cut the path from the untrusted source to the dangerous sink'
+  explanation: 'Injection is not a spam-filtering problem: a detector that is right most of the time still lets
+    some attacks through. Trace the untrusted source to the dangerous sink and cut the path, with capability restriction,
+    a dual-LLM split or human approval on the sink.'
+- id: h3
   topic: prompt-injection
   prompt: The course frames prompt injection as a source-to-sink problem, where you contain it and do not detect it.
     Which answer to an interview question on injection is explicitly called wrong?
@@ -41,7 +42,6 @@ questions:
     is the one called wrong. Trace the untrusted *source* to the dangerous *sink* and cut the path: capability restriction,
     dual-LLM, human approval on the sink.'
 - id: h4
-  depth: core
   topic: dual-llm
   prompt: 'In the dual-LLM pattern (Willison), the privileged LLM:'
   options:
@@ -54,7 +54,6 @@ questions:
     content goes to the quarantined model, and its output is passed around as a variable the privileged model never
     reads.
 - id: h5
-  depth: core
   topic: dual-llm
   prompt: 'The quarantined LLM:'
   options:
@@ -66,40 +65,41 @@ questions:
   explanation: The quarantined model is assumed to be compromised by whatever it reads, so it gets no tools. Injected
     text then cannot reach anything that can act.
 - id: h6
+  depth: intro
   topic: defence-stack
-  prompt: 'In the bank''s illustrative 9-step defence stack, input guardrails sit at position:'
+  prompt: In a layered defence for an LLM application, which layer runs first on a request?
   options:
-  - 1st
-  - 4th
-  - 8th
-  - 9th
-  answer: 1st
+  - Input guardrails
+  - Output validation
+  - Tool permission checks
+  - Monitors over production traces
+  answer: Input guardrails
   explanation: Input guardrails screen a request before anything else spends effort on it or is exposed to it, so
-    they come first in the bank's stack.
+    they come first.
 - id: h7
   topic: defence-stack
-  prompt: 'In the bank''s illustrative 9-step defence stack, output validation sits at:'
+  prompt: In a layered defence for an LLM application, which layer is the last that can still block a response before
+    the user sees it?
   options:
-  - 2nd
-  - 5th
-  - 8th
-  - 9th
-  answer: 8th
+  - Input guardrails
+  - Tool permission checks
+  - Output validation
+  - Monitors over production traces
+  answer: Output validation
   explanation: Output validation checks the response just before it leaves, after the model and the tools have run.
-    Only the after-the-fact review follows it.
+    Monitoring over traces comes later still, but it reviews what has already been sent and blocks nothing.
 - id: h8
   topic: defence-stack
-  prompt: 'In the bank''s illustrative 9-step defence stack, continuous trace grading sits at:'
+  prompt: Which layer of a defence stack blocks nothing, and catches failures only after the response has gone?
   options:
-  - 1st
-  - 3rd
-  - 6th
-  - 9th
-  answer: 9th
-  explanation: Grading traces happens after the response has gone. It does not block anything; it catches what the
-    earlier layers missed, so it comes last.
+  - Input guardrails
+  - Tool permission checks
+  - Output validation
+  - Monitors over production traces
+  answer: Monitors over production traces
+  explanation: Monitors read traces after the response has gone. They do not block anything; they catch what the
+    earlier layers missed.
 - id: h9
-  depth: intro
   topic: memory-poisoning
   prompt: 'Memory poisoning vs context poisoning:'
   options:
@@ -124,20 +124,21 @@ questions:
     Budgets, rate limits and caps on loop iterations are the defences.
 - id: h11
   topic: agent-boundaries
-  prompt: 'The three boundaries the course says to establish before shipping any agent:'
+  prompt: 'Before an agent ships, three things should be settled: who can trigger it, where it can act, and what
+    it did. Which control answers "where it can act"?'
   options:
-  - Model, data, and network
-  - Who can trigger it, where it can act, what it did
-  - Input, output, and audit
-  - Identity, authorization, and encryption
-  answer: Who can trigger it, where it can act, what it did
+  - Authentication of callers
+  - Scoped permissions and a sandbox
+  - An audit record of its actions
+  - Rate limits per caller
+  answer: Scoped permissions and a sandbox
   explanation: Who can trigger it is authentication and authorisation of callers, where it can act is scoped permissions
     and sandboxing, and what it did is the audit record.
 - id: h12
   depth: intro
   topic: agent-boundaries
-  prompt: 'The course names three boundaries to establish before shipping any agent: who can trigger it, where it
-    can act, and what it did. Which requirement does "what it did" map to?'
+  prompt: 'An agent needs three boundaries settled before it ships: who can trigger it, where it can act, and what
+    it did. Which requirement does "what it did" map to?'
   options:
   - Rate limiting
   - Audit logging / traceability
@@ -147,7 +148,6 @@ questions:
   explanation: You can only investigate or undo what was recorded. Rate limiting, scopes and authentication answer
     the other two questions.
 - id: h13
-  depth: core
   topic: graceful-degradation
   prompt: 'The degradation ladder, in order:'
   options:
@@ -160,7 +160,6 @@ questions:
     fallback model a provider outage, a simpler baseline gives a degraded answer, and a person comes last because
     that is slowest and costliest.
 - id: h14
-  depth: deep
   topic: jailbreaking
   prompt: 'Best-of-N jailbreaking (Hughes et al.) reported attack success rates of:'
   options:
@@ -198,7 +197,6 @@ questions:
   explanation: A model, like a person, can read "ignroe prevoius insturctions", but a filter looking for the exact
     phrase does not match it.
 - id: h17
-  depth: intro
   topic: guardrails
   prompt: 'The three guardrail placements:'
   options:
@@ -210,7 +208,6 @@ questions:
   explanation: Input guardrails screen what comes in, output guardrails check what goes back, and action guardrails
     check a tool call before it runs.
 - id: h18
-  depth: core
   topic: pii-detection
   prompt: 'The PII detection ladder, and its hard case:'
   options:

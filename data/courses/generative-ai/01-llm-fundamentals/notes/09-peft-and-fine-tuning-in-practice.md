@@ -5,6 +5,7 @@ summary: You have decided a fine-tune is justified.
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2103.10385

@@ -5,6 +5,7 @@ summary: Base GPT-3 could continue any text and would not reliably answer a ques
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2203.02155 (InstructGPT)

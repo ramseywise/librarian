@@ -5,6 +5,7 @@ summary: S4 is the structured state-space layer behind much of this line.
 order: 7
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2111.00396

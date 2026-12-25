@@ -5,6 +5,7 @@ summary: If the reward is the product, whoever writes the reward decides what th
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2307.04657 (BeaverTails)

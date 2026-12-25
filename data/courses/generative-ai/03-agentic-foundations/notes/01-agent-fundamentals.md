@@ -5,6 +5,7 @@ summary: An inventory manager checks three products every Monday and decides wha
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - Bojie Li, AI Agents in Depth (2026), ch. 1 — https://github.com/bojieli/ai-agent-book

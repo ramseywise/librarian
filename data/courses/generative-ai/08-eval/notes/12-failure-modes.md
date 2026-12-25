@@ -5,6 +5,7 @@ summary: A score drops, the team spends two days rewriting the prompt, and the c
 order: 17
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6

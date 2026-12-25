@@ -5,6 +5,7 @@ summary: The restock agent now has tools, memory, a reviewer and a framework.
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - skill-md-pattern
 origin: curated

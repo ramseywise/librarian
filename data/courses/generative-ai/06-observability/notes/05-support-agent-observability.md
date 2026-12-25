@@ -5,6 +5,7 @@ summary: Every query in the last four chapters worked because the turn had recor
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - ./01-tracing-with-langfuse.md

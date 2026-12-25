@@ -5,6 +5,7 @@ summary: 'Chapter 01 ended with embeddings: each token is a vector with no sense
 order: 3
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/1706.03762

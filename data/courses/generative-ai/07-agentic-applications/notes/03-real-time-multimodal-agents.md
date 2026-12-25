@@ -5,6 +5,7 @@ summary: Static image and document understanding is a solved part of normal agen
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md (Bojie Li, AI Agents in Depth, 2026, ch. 6; Apache-2.0)

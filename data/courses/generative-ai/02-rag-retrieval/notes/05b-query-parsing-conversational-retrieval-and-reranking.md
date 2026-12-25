@@ -5,6 +5,7 @@ summary: A Tallybook customer asks "how long will it take?" two turns into a cha
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - rag-reranking
 origin: synthesis

@@ -5,6 +5,7 @@ summary: Tallybook's 18 help articles search instantly with a NumPy dot product.
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2402.09906

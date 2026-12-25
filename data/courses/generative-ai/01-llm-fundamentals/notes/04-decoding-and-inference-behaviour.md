@@ -5,6 +5,7 @@ summary: Run the ticket assistant twice on the same ticket and it may reply in d
 order: 8
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2501.09223

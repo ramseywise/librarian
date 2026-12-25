@@ -5,6 +5,7 @@ summary: Training costs a GPU cluster and weeks. Sampling costs an API call.
 order: 17
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/1909.13231 (Sun et al., Test-Time Training with Self-Supervision, ICML 2020)

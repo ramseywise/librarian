@@ -85,26 +85,47 @@ LIVE_FLOOR_TOLERANCE = 0.05
 # checkout of tracked files only (no data/wiki/private/, no gitignored lessons), which is what CI has.
 # floor = measured - LIVE_FLOOR_TOLERANCE, rounded down to 0.01. Old-set measurements on the same
 # checkout: sem 1.0/0.863, nofts 0.92/0.738, uniform 0.917/0.767, course 0.922/0.839.
+#
+# Re-measured 2026-12-25 on the same kind of checkout after the cross-encoder blend became the
+# default ranking (`LIBRARIAN_RERANKER=cross-encoder-blend`): evals/baselines/live-<arm>-2026-12-25T*.json.
+# A floor only moves up: it is the higher of the old floor and the new measurement minus the
+# tolerance. That raises nofts, uniform and course; sem, graph and multihop keep their 2026-11-08
+# floors, which now sit 0.03 to 0.05 under the measurement. The ranking without the model
+# (`LIBRARIAN_RERANKER=none`: nofts 0.696/0.519, uniform 0.977/0.818, course 0.964/0.825) fails
+# the nofts floors and the uniform and course MRR floors, so losing the reranker fails the gate.
+#
+# Same day, the reranker was cut to the first 20 candidates of 30 (`LIBRARIAN_RERANKER_CANDIDATES`)
+# for search time. Measured on the working tree with 20: sem 0.991/0.884, nofts 0.765/0.645,
+# uniform 0.989/0.888, course 0.971/0.866, graph 0.983/0.883, multihop 0.979/0.943. The floors
+# stay where the 30-candidate baselines put them; nofts is the tight one (0.035 over on both).
+# With 15 nofts scores 0.713/0.617 and with 10 0.696/0.603, both under its hit-rate floor.
 LIVE_ARM_FLOORS: dict[str, dict[str, float]] = {
     # evals/baselines/live-sem-2026-11-08T12-42-36Z.json — hit 0.993, MRR 0.903. The 50 old entries
     # are hub-biased (89% of answers in the top decile of pages by backlinks); the 90 added are a
     # domain-stratified random sample, so this set judges ranking better than the old one but
     # `uniform` stays the check on it. A ranking change must clear every arm.
+    # 2026-12-25: hit 0.983, MRR 0.888 (115 positives). Floor unchanged.
     "sem": {"hit_rate": 0.94, "mrr": 0.85},
     # evals/baselines/live-nofts-2026-11-08T12-44-02Z.json — hit 0.700, MRR 0.553. Much lower than
     # the old 0.92/0.738 on the 50-entry set: the substring fallback copes badly with the sampled
     # questions, which are phrased as a user would, not in the page's words.
-    "nofts": {"hit_rate": 0.65, "mrr": 0.50},
+    # 2026-12-25: hit 0.783, MRR 0.667. The reranker reads the page text, which the substring
+    # fallback's first stage does not use. Floor was 0.65/0.50.
+    "nofts": {"hit_rate": 0.73, "mrr": 0.61},
     # evals/baselines/live-uniform-2026-11-08T12-45-11Z.json — hit 0.957, MRR 0.820
-    "uniform": {"hit_rate": 0.90, "mrr": 0.77},
+    # 2026-12-25: hit 0.989, MRR 0.895. Floor was 0.90/0.77.
+    "uniform": {"hit_rate": 0.93, "mrr": 0.84},
     # evals/baselines/live-course-2026-11-08T12-46-20Z.json — hit 0.964, MRR 0.860
-    "course": {"hit_rate": 0.91, "mrr": 0.81},
+    # 2026-12-25: hit 0.971, MRR 0.884. Floor was 0.91/0.81.
+    "course": {"hit_rate": 0.92, "mrr": 0.83},
     # evals/baselines/live-graph-2026-11-08T12-47-31Z.json — hit 0.993, MRR 0.903: sem plus one-hop
     # typed expansion on the same set. Equal to `sem` today (expansion appends below the ranked
     # rows), so this arm catches a change that makes expansion displace ranked results.
+    # 2026-12-25: hit 0.974, MRR 0.887, one query under `sem` on hit rate. Floor unchanged.
     "graph": {"hit_rate": 0.94, "mrr": 0.85},
     # evals/baselines/live-multihop-2026-11-08T12-48-05Z.json — hit 0.983, MRR 0.950: graph
     # expansion on 60 two-page questions (24 hand-picked, 36 from a seeded sample of linked pairs).
+    # 2026-12-25: hit 0.979, MRR 0.933 (47 positives). Floor unchanged.
     "multihop": {"hit_rate": 0.93, "mrr": 0.90},
 }
 
@@ -127,7 +148,15 @@ ARM_DATASETS: dict[str, str] = {
 # lessons 0.47-0.58) overlap the weakest positives (p5 0.61-0.63, min 0.52-0.59), so a floor on
 # the rejection rate would gate noise. Ceilings sit at about the 90th percentile of the off-topic
 # set. Lessons are scored on their own scale. Measured 2026-11-08: rejected 0.9 (sem, uniform), 1.0 (nofts, course) of 10.
-NEGATIVE_SCORE_CEILING: dict[str, float] = {"sem": 0.62, "course": 0.58}
+#
+# Re-measured 2026-12-25 for the cross-encoder blend, whose score is the mean of the first-stage
+# score and the model's relevance and so sits lower: an off-topic query now tops out at 0.13-0.33
+# (one sem outlier at 0.53; lessons 0.16-0.28). Under the old ceilings (0.62, 0.58) every negative
+# was rejected whatever the ranking did, which measured nothing. Still reported, not gated: the
+# weakest positives overlap (p5 0.32-0.33, min 0.18-0.29; nofts p5 0.25). Rejected at these
+# ceilings: 0.9 (sem, uniform, course), 1.0 (nofts) of 10. They hold for the default ranking
+# only; with `LIBRARIAN_RERANKER=none` the scores are on the old scale.
+NEGATIVE_SCORE_CEILING: dict[str, float] = {"sem": 0.31, "course": 0.25}
 
 # Lessons are a separate corpus, reached only through this search domain.
 ARM_DOMAINS: dict[str, str] = {"course": "course"}
@@ -201,7 +230,7 @@ def run(
     mean_overlap, mean_sim, ans_results = answer_grader.grade_batch(positives, candidate_answers)
     n_neg, neg_rate = (
         retrieval_grader.grade_negatives(
-            entries, retrieved_lists, NEGATIVE_SCORE_CEILING.get(arm, 0.62)
+            entries, retrieved_lists, NEGATIVE_SCORE_CEILING.get(arm, NEGATIVE_SCORE_CEILING["sem"])
         )
         if live
         else (sum(e.negative for e in entries), None)

@@ -5,6 +5,7 @@ summary: The ticket assistant now has a base model, which continues text and ans
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://doi.org/10.1023/a:1007379606734

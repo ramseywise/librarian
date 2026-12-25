@@ -5,6 +5,7 @@ summary: The agent from note 01 runs once, forgets everything, shows nothing unt
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/ksm26/AI-Agents-in-LangGraph (Lesson_3_Student.ipynb, Lesson_4_Student.ipynb, README.md for L5–L6)

@@ -5,6 +5,7 @@ summary: An agent is a router plus skills plus a final answer.
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6

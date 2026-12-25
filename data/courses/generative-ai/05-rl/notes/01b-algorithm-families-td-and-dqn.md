@@ -5,6 +5,7 @@ summary: A model learned once can go stale. When a shortcut opened after 3,000 s
 order: 4
 kind: reading
 section: Notes
+tier: specialist
 origin: curated
 sources:
 - https://arxiv.org/abs/1506.02438 (Schulman et al., GAE, ICLR 2016)

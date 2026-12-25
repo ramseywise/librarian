@@ -5,6 +5,7 @@ summary: Tallybook's team has spent eleven chapters learning how to chunk, embed
 order: 21
 kind: reading
 section: Notes
+tier: specialist
 origin: curated
 sources:
 - https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html

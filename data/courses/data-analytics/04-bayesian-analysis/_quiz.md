@@ -16,7 +16,6 @@ questions:
   explanation: The posterior is Beta(1 + 3, 1 + 0) = Beta(4, 1), with mean 4/5 = 0.8. The maximum likelihood estimate
     is 1.0, and the prior pulls it back.
 - id: o2
-  depth: intro
   topic: credible-interval
   prompt: What does a 95% credible interval state?
   options:
@@ -40,7 +39,6 @@ questions:
   explanation: MAP maximises likelihood × prior. A flat prior is a constant, so the maximum is where the likelihood
     peaks.
 - id: o4
-  depth: deep
   topic: prior-influence
   prompt: As the sample grows, what happens to the influence of the prior on the posterior?
   options:

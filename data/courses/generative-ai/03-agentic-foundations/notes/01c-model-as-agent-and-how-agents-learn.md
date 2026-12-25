@@ -5,6 +5,7 @@ summary: 'Freeform tool calling (type: "custom") lets the model send raw text, s
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Bojie Li, AI Agents in Depth (2026), ch. 1 — https://github.com/bojieli/ai-agent-book

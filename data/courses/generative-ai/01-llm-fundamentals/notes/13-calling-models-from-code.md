@@ -5,6 +5,7 @@ summary: The ticket assistant has been a stand-in so far.
 order: 18
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - generative-ai/01-llm-fundamentals/practice/01-typescript-sdk/
