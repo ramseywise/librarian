@@ -5,6 +5,7 @@ summary: Most AI products that disappoint their sponsors were scoped by asking w
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Chip Huyen, AI Engineering (O'Reilly, 2025), ch. 1 and ch. 4

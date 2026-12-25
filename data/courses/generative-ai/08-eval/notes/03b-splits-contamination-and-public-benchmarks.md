@@ -5,6 +5,7 @@ summary: Once the rows exist, they have to stay honest, and 03 built them.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2312.07910

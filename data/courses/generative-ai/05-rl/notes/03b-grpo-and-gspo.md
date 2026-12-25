@@ -5,6 +5,7 @@ summary: 'The DeepSeekMath result: GRPO on top of the 7B instruct model, using o
 order: 8
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2503.14476

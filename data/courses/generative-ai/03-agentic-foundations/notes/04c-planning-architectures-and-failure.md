@@ -5,6 +5,7 @@ summary: She notes that this propose-and-judge pair can sometimes replace a full
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6

@@ -5,6 +5,7 @@ summary: 'A bandit is the one-state case of the problem in 01: no transitions, o
 order: 5
 kind: reading
 section: Notes
+tier: specialist
 origin: curated
 sources:
 - Lattimore & Szepesvári, "Bandit Algorithms" (Cambridge University Press, 2020), ch. 1, 4, 6–13, 15–38

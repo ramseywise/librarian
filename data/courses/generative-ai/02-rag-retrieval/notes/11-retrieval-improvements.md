@@ -5,6 +5,7 @@ summary: 'Tallybook''s support bot still gets refund questions wrong, and everyo
 order: 19
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - crag-retry-logic
 origin: curated

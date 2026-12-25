@@ -5,6 +5,7 @@ summary: A coding agent is the application where the loop from the earlier notes
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2405.15793 (Yang et al., SWE-agent, NeurIPS 2024)

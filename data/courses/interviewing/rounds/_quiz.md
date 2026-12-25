@@ -120,7 +120,6 @@ questions:
     in O(n), so the sort dominates the total.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a9
-  depth: core
   subject: programming
   topic: binary-trees
   prompt: Which traversal of a binary search tree yields values in sorted order?
@@ -178,7 +177,6 @@ questions:
     alone gives O(log n).
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a13
-  depth: core
   subject: programming
   topic: dynamic-programming
   prompt: Which pair of conditions signals a dynamic-programming problem?
@@ -193,7 +191,6 @@ questions:
     property signals a greedy algorithm.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a14
-  depth: deep
   subject: programming
   topic: dynamic-programming
   prompt: 'Top-down memoization vs bottom-up tabulation:'
@@ -208,7 +205,6 @@ questions:
     of the table.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a15
-  depth: core
   subject: programming
   topic: sql-aggregation
   prompt: '`WHERE` and `HAVING` differ how?'
@@ -280,7 +276,6 @@ questions:
     never yields it, so CPU-bound threads run one at a time and `multiprocessing` is the fix.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a20
-  depth: core
   subject: programming
   topic: python-gil
   prompt: 'Multithreading in Python is the right tool for:'
@@ -297,9 +292,10 @@ questions:
     CPU gain.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b1
+  depth: intro
   subject: data-science
   topic: data-leakage
-  prompt: 'The course calls one thing "the #1 practical sin" in applied ML. It is:'
+  prompt: 'A model is trained with information that will not exist at prediction time. This is called:'
   options:
   - Overfitting the validation set
   - Data leakage
@@ -340,20 +336,20 @@ questions:
     the majority class.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b4
+  depth: core
   subject: data-science
   topic: baselines
-  prompt: 'The interview move the course says to make first when discussing any model result:'
+  prompt: A classifier reaches 95% accuracy. What do you need to know before calling that good?
   options:
-  - Report the cross-validated standard deviation
-  - Name the naive baseline (majority class / mean predictor)
-  - State the model family and its hyperparameters
-  - Show the confusion matrix
-  answer: Name the naive baseline (majority class / mean predictor)
+  - How long training took
+  - What a naive baseline scores, such as always predicting the majority class
+  - The model family and its hyperparameters
+  - The number of features
+  answer: What a naive baseline scores, such as always predicting the majority class
   explanation: 'A score means nothing until you know what a trivial predictor gets: 95% accuracy is no achievement
     when 95% of the rows are one class.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b5
-  depth: core
   subject: data-science
   topic: regularization
   prompt: 'L1 vs L2 regularization:'
@@ -410,18 +406,20 @@ questions:
     mix of customers. In concept drift the rule itself changes, so the same input now means a different outcome.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b9
+  depth: core
   subject: data-science
   topic: ml-debugging
-  prompt: Model is excellent offline, poor in production. The course gives an ordered checklist. What
-    do you check *first*?
+  prompt: A model is excellent offline and poor in production from its first day, before the data has had time to
+    change. Which cause fits best?
   options:
   - Drift
   - Leakage
-  - Feedback loops
-  - Whether the eval metric matches the business metric
+  - A feedback loop
+  - A seasonal change in user behaviour
   answer: Leakage
-  explanation: 'The order is load-bearing: leakage → train/serve skew → drift → survivorship → feedback
-    loops → metric mismatch. Leakage is both most common and cheapest to check.'
+  explanation: 'Drift, feedback loops and seasonality need time to build up. Leakage is there from the start: the
+    offline score used information the live model never gets. It is also common and cheap to check, which is why
+    it is usually checked first, before train/serve skew, drift, survivorship, feedback loops and metric mismatch.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b10
   depth: core
@@ -466,7 +464,6 @@ questions:
     perfectly and still be miscalibrated, so a ranking metric does not show it.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b13
-  depth: core
   subject: data-science
   topic: calibration
   prompt: Which tools assess calibration?
@@ -496,7 +493,6 @@ questions:
     data-preparation glue. The other options are modelling problems, not system debt.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b15
-  depth: deep
   subject: data-science
   topic: bayes-error
   prompt: 'From Ng''s "Structuring ML Projects", human-level performance is used as:'
@@ -511,7 +507,6 @@ questions:
     is avoidable. A model can beat human level, so it is not a ceiling.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b16
-  depth: deep
   subject: data-science
   topic: k-means
   prompt: Choosing K in k-means, the honest senior answer adds what to elbow/silhouette?
@@ -525,7 +520,6 @@ questions:
     the operations team can run four campaigns, seven segments are no use to them.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c1
-  depth: core
   subject: generative-ai
   topic: attention
   prompt: 'Scaled dot-product attention is:'
@@ -554,7 +548,6 @@ questions:
     putting all the weight on one token, where gradients vanish; dividing by √d keeps the spread roughly constant.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c3
-  depth: core
   subject: generative-ai
   topic: attention
   prompt: 'Self-attention compares every token with every earlier one. That quadratic cost most directly
@@ -599,7 +592,6 @@ questions:
     encoders such as BERT, and cross-attention describes encoder–decoder models.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c6
-  depth: deep
   subject: generative-ai
   topic: kv-cache
   prompt: 'The KV cache is described as the mechanism underneath:'
@@ -613,7 +605,6 @@ questions:
     for the next token. Prompt caching keeps that stored state for a shared prefix from one request to the next.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c7
-  depth: deep
   subject: generative-ai
   topic: llm-nondeterminism
   prompt: 'Even at temperature 0, production output isn''t fully deterministic. Named causes:'
@@ -628,7 +619,6 @@ questions:
     two near-tied tokens. Seeds, top-p and top-k do not apply at temperature 0.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c8
-  depth: deep
   subject: generative-ai
   topic: llm-inference
   prompt: 'Prefill vs decode:'
@@ -672,7 +662,6 @@ questions:
     more memory, not less.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c11
-  depth: intro
   subject: generative-ai
   topic: rlhf
   prompt: 'RLHF''s characteristic failure mode:'
@@ -686,7 +675,6 @@ questions:
     which is not always what people wanted, for example answers that sound agreeable or confident.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c12
-  depth: deep
   subject: generative-ai
   topic: dpo-vs-rlhf
   prompt: DPO differs from RLHF how?
@@ -700,7 +688,6 @@ questions:
     no RL loop — "the common industry default now."
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c13
-  depth: deep
   subject: generative-ai
   topic: dpo-vs-rlhf
   prompt: DPO skips the reward model and optimises preference pairs directly, where RLHF trains a reward model and
@@ -730,7 +717,6 @@ questions:
     at inference time.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c15
-  depth: core
   subject: generative-ai
   topic: adaptation-ladder
   prompt: Where does the adaptation ladder place LoRA?
@@ -786,7 +772,6 @@ questions:
     and few-shot examples in the prompt, and test cases in the evals that check the behaviour holds.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c19
-  depth: deep
   subject: generative-ai
   topic: long-context
   prompt: '"Lost in the middle" describes:'
@@ -801,7 +786,6 @@ questions:
     or retrieval.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c20
-  depth: core
   subject: generative-ai
   topic: long-context
   prompt: 'The course''s stated mitigation for long-context degradation:'
@@ -847,7 +831,6 @@ questions:
     RAG or fine-tuning.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c23
-  depth: core
   subject: generative-ai
   topic: few-shot-prompting
   prompt: 'For most tasks, the recommended number of few-shot examples is:'
@@ -877,20 +860,20 @@ questions:
     an agent the model does. The number of calls and whether state is kept are not the distinction.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e2
+  depth: core
   subject: generative-ai
   topic: agents-vs-workflows
-  prompt: 'The course says the interview answer that "is always open here" is:'
+  prompt: A task's steps are known in advance. Which design is the better default, and why?
   options:
-  - '"Use an agent — it generalizes better"'
-  - Naming the workflow/agent distinction and defending the cheaper option
-  - '"It depends on the model"'
-  - Choosing whichever the interviewer's company ships
-  answer: Naming the workflow/agent distinction and defending the cheaper option
+  - An agent, because it generalises better
+  - A workflow, because it is cheaper, faster and easier to debug
+  - An agent, because any task that calls tools needs one
+  - Either, because only the model matters
+  answer: A workflow, because it is cheaper, faster and easier to debug
   explanation: A task whose steps are known is cheaper, faster and easier to debug as a workflow. An agent earns
     its cost only when the steps cannot be known in advance.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e3
-  depth: intro
   subject: generative-ai
   topic: workflow-patterns
   prompt: Which is *not* one of the five workflow patterns?
@@ -904,7 +887,6 @@ questions:
     Retrieval is something you add to the model as a building block, not a workflow pattern.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e4
-  depth: intro
   subject: generative-ai
   topic: workflow-patterns
   prompt: Parallelization splits into which two variations?
@@ -932,7 +914,6 @@ questions:
     at run time, for example which files a code change has to touch.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e6
-  depth: intro
   subject: generative-ai
   topic: agent-harness
   prompt: '"Agent = Model + Harness" — the harness contributes:'
@@ -961,31 +942,32 @@ questions:
     way round. For a tool that means changing the arguments so the error cannot be expressed, not catching it afterwards.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e8
+  depth: core
   subject: generative-ai
   topic: tool-design
-  prompt: 'The course''s concrete poka-yoke example:'
+  prompt: An agent's file tool accepts relative paths, and the model makes mistakes once it has moved out of the
+    root directory. Which change removes that class of error by construction?
   options:
-  - Enum-typed arguments instead of free-form strings
-  - Requiring absolute paths so relative-path errors cannot occur
   - A dry-run flag on every write tool
+  - Requiring absolute paths
   - Rate limiting per tool
-  answer: Requiring absolute paths so relative-path errors cannot occur
+  - A longer tool description
+  answer: Requiring absolute paths
   explanation: 'From Anthropic''s "Building effective agents": the model made mistakes with relative paths once
     it had moved out of the root directory, so the tool was changed to require absolute paths and the mistakes stopped.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e9
   subject: generative-ai
   topic: long-running-agents
-  prompt: Task length is a design threshold. By the rule of thumb in the context-engineering note on compression and
-    compaction, beyond roughly what duration does crash recovery become mandatory?
+  prompt: Why does crash recovery (checkpoint and resume) matter more as an agent's task gets longer?
   options:
-  - ~5 minutes
-  - ~30 minutes
-  - ~2 hours
-  - ~1 day
-  answer: ~30 minutes
-  explanation: The longer a run, the more work a crash throws away and the more likely one is. Half an hour is the
-    course's rule of thumb for where checkpoint-and-resume stops being optional.
+  - A long task cannot be resumed once it has stopped
+  - A crash becomes more likely and throws away more work
+  - The context window resets on a timer
+  - Model providers require checkpoints for long sessions
+  answer: A crash becomes more likely and throws away more work
+  explanation: The longer a run, the more work a crash throws away and the more likely one is. Past some length
+    checkpoint-and-resume stops being optional; where that point lies depends on what a lost run costs.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e10
   depth: intro
@@ -1002,15 +984,16 @@ questions:
     facts, and procedural is how to do things, such as skills and instructions.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e11
+  depth: deep
   subject: generative-ai
   topic: agent-memory
-  prompt: 'For agent memory, the course''s stated bias:'
+  prompt: For agent memory, why favour precision over recall?
   options:
-  - Recall over precision — better to surface too much than miss something
-  - Precision over recall — a wrong memory is worse than a missing one
-  - Recency over relevance
-  - Completeness over compactness
-  answer: Precision over recall — a wrong memory is worse than a missing one
+  - Recall cannot be measured for a memory store, so precision is the only thing left to optimise
+  - A wrong memory is acted on with confidence and is hard to trace; a missing one only costs a second look
+  - Precise memories take fewer tokens, so more of them fit in the context window at once
+  - Retrieval ranks precise memories higher, so they are the ones that get used anyway
+  answer: A wrong memory is acted on with confidence and is hard to trace; a missing one only costs a second look
   explanation: A missing memory makes the agent ask or look again. A wrong one is acted on with confidence and is
     hard to trace, so store less and check it.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1072,32 +1055,19 @@ questions:
   explanation: Users need it to work every time, not at least once in k tries. pass^k falls as k grows and shows
     the unreliability that pass@k hides.
   lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: e16
-  subject: generative-ai
-  topic: agent-case-studies
-  prompt: 'PRINCE (Bayer with Thoughtworks; Kulkarni, martinfowler.com, 2026) is cited as evidence for:'
-  options:
-  - Multi-agent reinforcement learning in production
-  - A real-world agent architecture pattern — Search → Ask → Do
-  - Graph-based memory outperforming vector memory
-  - Fine-tuning beating prompting for tool use
-  answer: A real-world agent architecture pattern — Search → Ask → Do
-  explanation: 'It is cited as a production agent system, not as a research result: the system first searches, then
-    answers questions over what it found, then acts. It is not evidence about reinforcement learning, memory stores
-    or fine-tuning.'
-  lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e17
+  depth: intro
   subject: generative-ai
   topic: multi-agent-systems
-  prompt: 'Multi-agent reinforcement learning (MARL) in production LLM stacks is:'
+  prompt: 'In industry talk about LLM systems, "multi-agent" usually means:'
   options:
-  - The standard coordination approach
-  - Not used — a common interview trap when someone conflates "multi-agent" with MARL
-  - Used only for evaluator–optimizer loops
-  - Used by orchestrator–workers under the hood
-  answer: Not used — a common interview trap when someone conflates "multi-agent" with MARL
-  explanation: '"Multi-agent" in industry means orchestration patterns, not MARL. If an interviewer uses
-    the term loosely, disambiguate rather than play along.'
+  - Multi-agent reinforcement learning (MARL)
+  - Orchestration patterns such as orchestrator-workers
+  - Several models voting on every token
+  - One agent per user
+  answer: Orchestration patterns such as orchestrator-workers
+  explanation: '"Multi-agent" in industry means orchestration patterns, not multi-agent reinforcement learning.
+    If an interviewer uses the term loosely, say which meaning you intend.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e18
   depth: core
@@ -1129,7 +1099,6 @@ questions:
     the backend's shape instead of the task's.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e20
-  depth: deep
   subject: generative-ai
   topic: agent-evaluation
   prompt: 'Grading agents on trajectory as well as outcome matters because:'
@@ -1200,7 +1169,6 @@ questions:
     is too noisy to tell you.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f5
-  depth: intro
   subject: ai-engineering
   topic: semantic-caching
   prompt: 'Prefix caching and semantic caching are:'
@@ -1244,20 +1212,21 @@ questions:
     at a higher write price. Caching therefore pays for requests that arrive close together, not ones hours apart.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f8
+  depth: core
   subject: ai-engineering
   topic: cost-levers
-  prompt: 'In the rank-ordered cost levers, which is #1?'
+  prompt: Which of these cost levers cuts spend without changing any output?
   options:
   - Model routing
   - Prefix caching
   - Semantic caching
   - Compaction and offloading
   answer: Prefix caching
-  explanation: 'The full order is prefix caching → model routing → streaming → semantic cache → compaction/offloading
-    → output-length discipline → batch/offline. Lead with #1 because it is lossless and large.'
+  explanation: Prefix caching reuses the processed prompt prefix, so the model returns what it would have returned
+    anyway. Routing sends some requests to a weaker model, a semantic cache can return an answer to a similar but
+    different question, and compaction drops context. That is why prefix caching is the first lever to pull.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f9
-  depth: intro
   subject: ai-engineering
   topic: cost-levers
   prompt: Which lever reduces *perceived* rather than actual cost?
@@ -1271,15 +1240,16 @@ questions:
     wait feels shorter. The other three reduce what you actually pay.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f10
+  depth: core
   subject: ai-engineering
   topic: cost-metrics
-  prompt: 'The course insists cost be reported as:'
+  prompt: Why is cost per successful task a better unit than cost per API call?
   options:
-  - Cost per API call
-  - Cost per successful task
-  - Cost per thousand tokens
-  - Cost per user session
-  answer: Cost per successful task
+  - API calls are billed differently by region
+  - A failed call still costs money, and one task may take several calls
+  - Cost per call cannot be measured
+  - Successful tasks use fewer tokens
+  answer: A failed call still costs money, and one task may take several calls
   explanation: A call that fails still costs money, and one task may take several calls. Dividing total spend by
     the tasks that succeeded counts both.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1343,18 +1313,19 @@ questions:
     the search run again.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f15
+  depth: core
   subject: ai-engineering
   topic: tool-descriptions
-  prompt: 'According to the harness-engineering note on tool design, skill/tool descriptions that stay resident
-    should be sized at roughly:'
+  prompt: An agent has many skills. To keep the context small, what should stay resident for each skill before it
+    is used?
   options:
-  - ~10 tokens
-  - ~45 tokens
-  - ~100 tokens
-  - As long as needed for clarity
-  answer: ~10 tokens
+  - A name and a line on what it does and when to use it
+  - The full procedure
+  - Its last three outputs
+  - Nothing at all
+  answer: A name and a line on what it does and when to use it
   explanation: A name plus a line on what it does and when to use it is all that has to stay in the context; the
-    full procedure loads when the task calls for it. About ten tokens is the course's figure for that resident line.
+    full procedure loads when the task calls for it. With nothing resident the model cannot know the skill exists.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f16
   depth: core
@@ -1372,7 +1343,6 @@ questions:
     the tool.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g1
-  depth: intro
   subject: generative-ai
   topic: eval-basics
   prompt: 'The three components of an eval:'
@@ -1386,7 +1356,6 @@ questions:
     vary), and a grader is the logic that scores an attempt.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g2
-  depth: core
   subject: generative-ai
   topic: graders
   prompt: 'The grader ladder, cheapest first:'
@@ -1400,7 +1369,6 @@ questions:
     A model judge handles what needs judgement, and people cost the most, so they are used to calibrate the judge.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g3
-  depth: intro
   subject: generative-ai
   topic: eval-tiers
   prompt: 'Tier 1 (unit) evals are characterized by:'
@@ -1414,7 +1382,6 @@ questions:
     call they are fast and free, so they can run on every commit.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g4
-  depth: intro
   subject: generative-ai
   topic: eval-tiers
   prompt: 'Tier 2 evals are:'
@@ -1428,7 +1395,6 @@ questions:
     what order and with what arguments.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g5
-  depth: core
   subject: generative-ai
   topic: eval-tiers
   prompt: 'Tier 3 (end-to-end) evals should run:'
@@ -1457,7 +1423,6 @@ questions:
     number.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g7
-  depth: intro
   subject: generative-ai
   topic: eval-types
   prompt: 'Capability evals vs regression evals:'
@@ -1473,28 +1438,15 @@ questions:
 - id: g8
   subject: generative-ai
   topic: eval-types
-  prompt: 'The graduation rule says:'
+  prompt: What happens to a capability eval once the agent passes it reliably?
   options:
-  - Capability evals become regression evals once they pass reliably
-  - Regression evals are retired after three green runs
-  - Tier 2 evals graduate to Tier 3 at release
-  - LLM-judge graders graduate to code graders
-  answer: Capability evals become regression evals once they pass reliably
+  - It becomes a regression eval
+  - It is retired
+  - It is replaced by an LLM-judge grader
+  - It moves to a release-only suite
+  answer: It becomes a regression eval
   explanation: Once a capability passes consistently it is no longer a target to reach but behaviour to protect,
     so it moves into the regression suite.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: g9
-  subject: generative-ai
-  topic: eval-sets
-  prompt: How many examples to start an eval set with?
-  options:
-  - 5–10 synthetic cases
-  - 20–50 real failures
-  - 200–500 stratified samples
-  - As many as the corpus allows
-  answer: 20–50 real failures
-  explanation: 'This is the course''s starting size: enough cases to show a pattern and few enough to read every
-    one. Starting small beats waiting for a large set.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g10
   depth: core
@@ -1525,69 +1477,31 @@ questions:
     be independent, and the pass rate would mean nothing.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g12
+  depth: core
   subject: generative-ai
   topic: eval-practice
-  prompt: 'When the eval and the agent both look broken, the course says:'
+  prompt: An eval and the agent it measures both look broken. Which do you fix first, and why?
   options:
-  - Fix the agent first — the eval is a measurement, not a product
-  - Fix the eval system before the agent
-  - Fix both in the same change
-  - Escalate to human review
-  answer: Fix the eval system before the agent
-  explanation: If you tune the agent against a broken eval you optimize toward noise. Fix the measurement
-    first, always.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: g13
-  subject: generative-ai
-  topic: production-evals
-  prompt: According to the eval pillar's note on production and the maturity ladder, what share of production traces
-    should be scored?
-  options:
-  - 1–2%
-  - 10–20%
-  - 50%
-  - 100%
-  answer: 10–20%
-  explanation: 'This is the course''s range: enough traces to catch drift and rare failures without paying to judge
-    every request. A critical flow can be sampled more heavily.'
+  - The agent, because the eval is a measurement and not a product
+  - The eval, because tuning the agent against a broken measurement optimises toward noise
+  - Both in one change, because they depend on each other
+  - Neither, because human review should decide
+  answer: The eval, because tuning the agent against a broken measurement optimises toward noise
+  explanation: If you tune the agent against a broken eval you optimise toward noise. Fix the measurement first.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g14
+  depth: core
   subject: generative-ai
   topic: production-evals
-  prompt: 'After a model or prompt change, the course recommends:'
+  prompt: Why step up the review of production traces for a short period after a model or prompt change?
   options:
-  - Rolling back if any metric drops
-  - A 48-hour full trace review
-  - Doubling the sampling rate for a week
-  - Freezing evals until metrics stabilize
-  answer: A 48-hour full trace review
-  explanation: A change can shift behaviour in ways the offline evals do not cover, so the course reviews every
-    trace for the first two days and then goes back to sampling.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: g16
-  subject: generative-ai
-  topic: deployment-effort
-  prompt: 'As an illustrative rule of thumb rather than a measured figure, the split of deployment effort is:'
-  options:
-  - Agent ~80%, management layer ~20%
-  - Agent ~40%, management layer ~60%
-  - Agent ~60%, management layer ~40%
-  - Evenly split
-  answer: Agent ~40%, management layer ~60%
-  explanation: The number is the point of the section — most of the work is not the agent.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: g17
-  subject: generative-ai
-  topic: observability-tools
-  prompt: 'Langfuse''s differentiator versus LangSmith, as cited:'
-  options:
-  - Better LLM-judge templates
-  - Self-hostable, which matters for GDPR/data-residency constraints
-  - Native support for trajectory evals
-  - Lower per-trace pricing
-  answer: Self-hostable, which matters for GDPR/data-residency constraints
-  explanation: Langfuse can run on your own infrastructure, so traces holding user data never leave it. The comparison
-    is as the bank cites it; check what each product offers now.
+  - Sampling is switched off after a deploy
+  - The change can shift behaviour in ways the offline evals do not cover
+  - Caches need time to warm up
+  - Offline evals cannot be rerun on the new version
+  answer: The change can shift behaviour in ways the offline evals do not cover
+  explanation: A change can shift behaviour in ways the offline evals do not cover, so review is elevated or full
+    for roughly the first 48 hours, and the usual sampling resumes after that.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g18
   depth: core
@@ -1604,7 +1518,6 @@ questions:
     Either one alone misses failures the other catches.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i1
-  depth: intro
   subject: data-engineering
   topic: idempotency
   prompt: 'The course names one word "interviewers listen for" in orchestration. It is:'
@@ -1618,7 +1531,6 @@ questions:
     and backfills safe.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i2
-  depth: core
   subject: data-engineering
   topic: idempotency
   prompt: 'Its three named mechanisms:'
@@ -1632,7 +1544,6 @@ questions:
     and a dedup key drops a repeated event. Each makes a second run harmless.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i3
-  depth: intro
   subject: data-engineering
   topic: mlops-maturity
   prompt: 'The MLOps maturity ladder, in order:'
@@ -1646,7 +1557,6 @@ questions:
     a pipeline automates it, CI/CD gates what ships, and monitoring closes the loop.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i4
-  depth: intro
   subject: data-engineering
   topic: rollout-strategies
   prompt: 'The rollout ladder:'
@@ -1688,7 +1598,6 @@ questions:
     that accepts unevaluated models is a filing cabinet, not a gate.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i7
-  depth: intro
   subject: data-engineering
   topic: ml-monitoring
   prompt: 'The four monitoring layers:'
@@ -1702,7 +1611,6 @@ questions:
     changed, and, once labels arrive, was the model right. Labels come late, so the first three are the early warnings.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i8
-  depth: core
   subject: data-engineering
   topic: ml-monitoring
   prompt: 'Alert thresholds should be tied to:'
@@ -1716,7 +1624,6 @@ questions:
     every alert a consequence.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i9
-  depth: core
   subject: data-engineering
   topic: data-debugging
   prompt: 'Debugging "the dashboard number is wrong", the ordered lineage walk is:'
@@ -1730,7 +1637,6 @@ questions:
     means comparing row counts across a join, and definition drift means reading the logic and asking people.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i10
-  depth: core
   subject: data-engineering
   topic: data-debugging
   prompt: When debugging "the dashboard number is wrong", the lineage walk checks source freshness, then ingest
@@ -1759,7 +1665,6 @@ questions:
     serving, and several teams rebuilding the same features. Data volume or streaming alone does not call for one.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i12
-  depth: core
   subject: data-engineering
   topic: feature-store
   prompt: A feature store is justified by online/offline consistency (train/serve skew) and feature reuse across
@@ -1774,7 +1679,6 @@ questions:
     feature without another system to run.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i13
-  depth: core
   subject: data-engineering
   topic: batch-vs-streaming
   prompt: 'Batch vs streaming — the course''s default:'
@@ -1801,47 +1705,20 @@ questions:
   explanation: The AIE-with-MLOps-roots advantage is showing that the new stack is the old stack renamed
     — but vector search is retrieval infrastructure, not analytics.
   lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: j1
-  subject: programming
-  topic: interview-format
-  prompt: 'The time budget for the round:'
-  options:
-  - 30–40 min, ~10 min/step
-  - 45–55 min, ≈8 min/step across 5 steps
-  - 60 min, ~15 min/step
-  - However long the interviewer allows
-  answer: 45–55 min, ≈8 min/step across 5 steps
-  explanation: Five steps at about eight minutes each come to 40 minutes, which leaves the rest of the slot for
-    introductions and your own questions.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j2
   subject: programming
   topic: interview-technique
-  prompt: 'Step 1 is Clarify & scope. The course''s rule:'
+  prompt: In a system-design round, why not start designing straight from the prompt?
   options:
-  - Restate the prompt, then design
-  - Never design against the raw prompt
-  - Ask at most one clarifying question to save time
-  - Start with the data model
-  answer: Never design against the raw prompt
+  - Restating the prompt uses up time that is scored
+  - The prompt is vague on purpose, so designing at once means guessing the users, the scale and the constraints
+  - The interviewer wants the data model first
+  - Clarifying questions are only allowed at the start
+  answer: The prompt is vague on purpose, so designing at once means guessing the users, the scale and the constraints
   explanation: The prompt is vague on purpose. Designing straight away means guessing the users, the scale and the
     constraints, and the interviewer is scoring whether you ask.
   lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: j3
-  subject: programming
-  topic: interview-technique
-  prompt: 'The three clarification targets:'
-  options:
-  - Users, data, and model choice
-  - Requirements, scale, constraints
-  - Latency, cost, accuracy
-  - Functional, non-functional, operational
-  answer: Requirements, scale, constraints
-  explanation: What it has to do, how big it has to be, and what limits it, such as latency, budget, compliance
-    and team.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j4
-  depth: core
   subject: programming
   topic: interview-technique
   prompt: 'The strongest opening question is closest to:'
@@ -1855,7 +1732,6 @@ questions:
     are details, and RAG against fine-tuning is a solution offered before the problem is known.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j5
-  depth: core
   subject: programming
   topic: non-functional-requirements
   prompt: Why write the non-functional requirements down explicitly?
@@ -1869,7 +1745,6 @@ questions:
     down, you can point at them when you justify a choice.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j6
-  depth: core
   subject: programming
   topic: interview-technique
   prompt: 'The trade-off narration formula:'
@@ -1884,13 +1759,13 @@ questions:
 - id: j7
   subject: programming
   topic: interview-format
-  prompt: 'Step 4 asks you to:'
+  prompt: You have presented a design in a system-design round. What should you do about its weak points?
   options:
-  - Optimize the design for scale
-  - Name your design's weaknesses before the interviewer does
-  - Estimate cost
-  - Draw the sequence diagram
-  answer: Name your design's weaknesses before the interviewer does
+  - Leave them for the interviewer to find
+  - Name them yourself, with a mitigation, before the interviewer does
+  - Redesign until none are left
+  - Move on to the cost estimate
+  answer: Name them yourself, with a mitigation, before the interviewer does
   explanation: Every design has weak points. Naming them with a mitigation shows you know them; waiting for the
     interviewer makes it look as though you missed them.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1911,29 +1786,29 @@ questions:
 - id: j9
   subject: programming
   topic: interview-technique
-  prompt: 'You hit a genuine knowledge gap mid-round. The course''s tactic:'
+  prompt: You hit a genuine knowledge gap mid-round. What is the better move?
   options:
   - Reason from first principles without flagging it
-  - Say "my understanding there is superficial", then redirect
+  - Say that your understanding there is superficial, then redirect
   - Ask to skip that component
   - Guess confidently and correct later if challenged
-  answer: Say "my understanding there is superficial", then redirect
+  answer: Say that your understanding there is superficial, then redirect
   explanation: An honest flag costs little, and a bluff falls to one follow-up question. Then move to the part you
     do know.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j10
+  depth: core
   subject: programming
   topic: trade-off-axes
-  prompt: Which is *not* one of the six trade-off axes?
+  prompt: Which of these is a trade-off inside a model, not between parts of a system?
   options:
-  - Latency ↔ accuracy
-  - Cost ↔ quality
+  - Read ↔ write throughput
+  - Storage ↔ caching
   - Consistency ↔ availability
   - Recall ↔ precision
   answer: Recall ↔ precision
-  explanation: Precision/recall is a *model* trade-off, not a system non-functional. The six axes are
-    latency↔accuracy, cost↔quality, consistency↔availability, full-automation↔safety, read↔write throughput,
-    storage↔caching.
+  explanation: Precision and recall trade against each other at a model's decision threshold. The others are system
+    trade-offs, along with latency ↔ accuracy, cost ↔ quality and full automation ↔ safety.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j11
   depth: intro
@@ -1950,17 +1825,18 @@ questions:
     model work starts. The other options belong to orchestration, retrieval and output validation.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j12
+  depth: core
   subject: programming
   topic: reference-architecture
-  prompt: Which is *not* one of the five named sidecars?
+  prompt: Which of these belongs to a classical ML pipeline and not beside an LLM application's request path?
   options:
-  - Caches (prefix + semantic)
-  - State store (session/checkpointer)
-  - Feature store
-  - HITL queue
-  answer: Feature store
-  explanation: The five are caches, the state store, tracing and observability, the eval pipeline and the human-in-the-loop
-    queue. A feature store belongs to the ML spine, not this reference architecture.
+  - Caches (prefix and semantic)
+  - A state store (session or checkpointer)
+  - A feature store
+  - A human-in-the-loop queue
+  answer: A feature store
+  explanation: Caches, the state store, tracing and observability, the eval pipeline and the human-in-the-loop queue
+    sit beside an LLM application. A feature store serves features to trained models in an ML pipeline.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j13
   depth: core
@@ -1977,7 +1853,6 @@ questions:
     to keep instances loaded. The other options are the mitigations for rate limits, queue backlog and index growth.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j14
-  depth: core
   subject: programming
   topic: interview-technique
   prompt: 'The course says "never stop at the design." Closing well means:'
@@ -1991,7 +1866,6 @@ questions:
     separates a design from a drawing.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j15
-  depth: core
   subject: programming
   topic: circuit-breaker
   prompt: Which pattern exists specifically to prevent *cascading* failures in a distributed system?
@@ -2013,7 +1887,6 @@ questions:
     probe for recovery.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k1
-  depth: core
   topic: product-framing
   prompt: 'The framing habit — every design answer opens with:'
   options:
@@ -2039,7 +1912,6 @@ questions:
     or an improvement with no target and nothing protected.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k3
-  depth: core
   topic: cost-estimation
   prompt: 'The napkin token-cost formula:'
   options:
@@ -2052,7 +1924,6 @@ questions:
     None of the others is a cost of tokens.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k4
-  depth: deep
   topic: model-selection
   prompt: '"Mistral 7B gives 90% of the accuracy — why still pick it over GPT-4?" The intended answer:'
   options:
@@ -2065,7 +1936,6 @@ questions:
     slogan.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k5
-  depth: deep
   topic: model-selection
   prompt: The intended answer to "Mistral 7B gives 90% of the accuracy, so why still pick it over GPT-4?" is that
     the last 10% costs 20× and the use case's error tolerance does not need it. When should you reverse that
@@ -2121,7 +1991,6 @@ questions:
     and *veto* on guardrails.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k9
-  depth: core
   topic: failure-ux
   prompt: 'Failure UX on low confidence — the triad:'
   options:
@@ -2134,7 +2003,6 @@ questions:
     check, and hand over to a person.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k10
-  depth: core
   topic: prioritization
   prompt: 'The prioritization formula:'
   options:
@@ -2148,7 +2016,6 @@ questions:
     reach is RICE.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k11
-  depth: core
   topic: ship-decision
   prompt: '"The model is 92% accurate — ship it?" The structured answer requires:'
   options:
@@ -2163,16 +2030,17 @@ questions:
     whether the 8% are harmless or catastrophic, and what the product does when it is wrong.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k12
+  depth: core
   topic: nonprofit-constraints
-  prompt: Nonprofit/mission-driven constraints the course names — which is *not* one?
+  prompt: Which statement about building for a nonprofit or mission-driven organisation is false?
   options:
-  - Grant-cycle budgets make opex unpredictable, so API bills need caps
-  - Volunteer/rotating maintainers favor boring tech and managed services
-  - Success ≠ revenue; funders need reportable impact numbers from day one
-  - Compliance burden is lower, so PII handling can be lighter-weight
-  answer: Compliance burden is lower, so PII handling can be lighter-weight
-  explanation: The opposite is true — beneficiary PII (immigration status, health, benefits) is higher-stakes,
-    and consent/minimization is about trust with vulnerable populations, not a compliance checkbox.
+  - Grant-cycle budgets make running costs unpredictable, so API bills need caps
+  - Volunteer and rotating maintainers favour boring technology and managed services
+  - Success is not revenue, so funders need reportable impact numbers from day one
+  - The compliance burden is lower, so personal data can be handled more lightly
+  answer: The compliance burden is lower, so personal data can be handled more lightly
+  explanation: 'The opposite is true: data about beneficiaries (immigration status, health, benefits) is higher-stakes,
+    and consent and minimisation are about trust with vulnerable people, not a compliance checkbox.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: m10
   depth: core

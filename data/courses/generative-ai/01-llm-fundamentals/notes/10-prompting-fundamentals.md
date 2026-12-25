@@ -5,6 +5,7 @@ summary: 'The ticket assistant is due to go live on Monday, and its prompt is on
 order: 15
 kind: reading
 section: Notes
+tier: foundations
 origin: book-condensed
 sources:
 - https://arxiv.org/abs/2109.01247

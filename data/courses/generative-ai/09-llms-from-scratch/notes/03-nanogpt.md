@@ -5,6 +5,7 @@ summary: The last chapter's best model looks back eight characters through a fix
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - ../practice/nn-zero-to-hero/nanogpt/

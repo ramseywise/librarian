@@ -5,6 +5,7 @@ summary: The stuck run in note 01 ended with one line, GraphRecursionError, and 
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://docs.langchain.com/langsmith/observability

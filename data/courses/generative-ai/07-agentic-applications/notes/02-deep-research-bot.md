@@ -5,6 +5,7 @@ summary: 'The search agent in the last note could never surprise you, and that w
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/morganmcg1/deep-research-bot (Weights & Biases, "Building Agents from Scratch" workshop, 2025; Apache-2.0)

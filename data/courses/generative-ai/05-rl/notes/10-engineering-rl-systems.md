@@ -5,6 +5,7 @@ summary: Most RL projects don't fail because someone picked the wrong algorithm.
 order: 18
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020)'

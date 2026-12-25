@@ -5,6 +5,7 @@ summary: Picture a text adventure with hidden rules.
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: web-authored
 sources:
 - 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020), ch. 1'

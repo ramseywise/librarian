@@ -5,6 +5,7 @@ summary: A support assistant for an invoicing product gets the question "can I g
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - rag-architecture-selection
 origin: curated

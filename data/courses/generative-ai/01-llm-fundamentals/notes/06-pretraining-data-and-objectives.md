@@ -5,6 +5,7 @@ summary: A team asks whether they should train their own support model on five y
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/1905.02450

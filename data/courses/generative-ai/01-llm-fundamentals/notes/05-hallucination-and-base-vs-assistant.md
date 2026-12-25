@@ -5,6 +5,7 @@ summary: Our ticket assistant tells a customer that refunds take fourteen days.
 order: 9
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - https://doi.org/10.18653/v1/p17-1099

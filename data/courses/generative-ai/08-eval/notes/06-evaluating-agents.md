@@ -5,6 +5,7 @@ summary: An agent tells a customer "I've issued your refund", the answer-quality
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Xiao & Zhu, Foundations of Large Language Models (2025), ch. 6

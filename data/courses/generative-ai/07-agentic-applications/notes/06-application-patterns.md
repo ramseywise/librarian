@@ -5,6 +5,7 @@ summary: A coding agent that passes every test still fails if the developer cann
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Mayo Oshin & Nuno Campos, Learning LangChain (O'Reilly, 2025), ch. 11

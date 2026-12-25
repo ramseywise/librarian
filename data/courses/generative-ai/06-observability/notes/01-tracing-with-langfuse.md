@@ -5,6 +5,7 @@ summary: On a Monday in October a customer of Acme Books writes in to say the su
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://langfuse.com/docs/observability/sdk/overview

@@ -5,6 +5,7 @@ summary: On a Tuesday, Tallybook's support bot tells a customer about the manual
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2403.14403

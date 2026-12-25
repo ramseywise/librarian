@@ -5,6 +5,7 @@ summary: A prompt change ships because three test questions looked better, and a
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2307.03109

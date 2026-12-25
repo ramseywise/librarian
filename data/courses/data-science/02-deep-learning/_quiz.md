@@ -38,7 +38,6 @@ questions:
   explanation: A product of many factors below 0.25 shrinks towards zero, so early layers barely learn. ReLU has
     a derivative of 1 on its active side.
 - id: q4
-  depth: core
   topic: dropout
   prompt: How does dropout behave at inference time?
   options:

@@ -5,6 +5,7 @@ summary: SFT writes stable mappings and protocols into weights.
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md (Apache-2.0)

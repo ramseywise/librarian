@@ -5,6 +5,7 @@ summary: 'A judge is the tool for qualities no code check can express, and it is
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - llm-as-judge-evaluation
 origin: synthesis

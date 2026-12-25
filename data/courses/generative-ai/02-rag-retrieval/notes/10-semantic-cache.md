@@ -5,6 +5,7 @@ summary: 'Tallybook''s support bot answers "how do I get a refund on my annual p
 order: 18
 kind: reading
 section: Notes
+tier: specialist
 wiki:
 - semantic-cache
 origin: curated

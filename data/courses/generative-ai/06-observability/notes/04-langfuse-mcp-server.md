@@ -5,6 +5,7 @@ summary: The judge pipeline of chapter 3 runs weekly and answers questions someo
 order: 5
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://github.com/Log-LogN/langfuse-mcp-python (README.md, src/langfuse_mcp_python/server.py, core/base_tool.py, integrations/langfuse_client.py, tools/); MIT, © 2026 LogLogN, v1.0.0

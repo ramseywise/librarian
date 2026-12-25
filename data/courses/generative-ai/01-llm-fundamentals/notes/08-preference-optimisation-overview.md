@@ -5,6 +5,7 @@ summary: Two replies to the same ticket are both accurate and both in the right 
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2501.09223

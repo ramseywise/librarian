@@ -5,6 +5,7 @@ summary: How much should the memory agent curate? A controlled comparison of fil
 order: 10
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2607.26637

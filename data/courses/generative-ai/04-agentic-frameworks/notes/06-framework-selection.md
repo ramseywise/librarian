@@ -5,6 +5,7 @@ summary: 'You now have the same research agent three times: a hand-written loop,
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://docs.langchain.com/oss/python/langgraph/overview

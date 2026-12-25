@@ -5,6 +5,7 @@ summary: A nightly eval says grounding fell, and the team can't say which reques
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - agent-trace-anatomy
 origin: synthesis

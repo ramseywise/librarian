@@ -5,6 +5,7 @@ summary: Tallybook has 18 help articles and a Postgres database.
 order: 17
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://github.com/pgvector/pgvector

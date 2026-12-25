@@ -24,7 +24,7 @@ from __future__ import annotations
 import inspect
 import re
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Final, Literal
 
@@ -35,6 +35,8 @@ from librarian.config import get_settings
 from librarian.courses import catalog as course_catalog
 from librarian.courses import curriculum, learning, learning_text
 from librarian.db import get_engine
+from librarian.ingest import injection
+from librarian.log_config import get_logger
 from librarian.retrieval import corpus
 from librarian.tools.codemap import client as codemap
 from librarian.wiki.common import parse_frontmatter
@@ -42,6 +44,8 @@ from librarian.wiki.parser import parse_wiki
 
 CHAT: Final = "chat"
 MCP: Final = "mcp"
+
+log = get_logger(__name__)
 
 MAX_BRIEFING_CHARS = 40_000
 
@@ -135,7 +139,8 @@ class Tool:
         if isinstance(params, ToolResult):
             return params
         out = self.fn(params, ctx or ToolContext())
-        return out if isinstance(out, ToolResult) else ToolResult.ok(out)
+        result = out if isinstance(out, ToolResult) else ToolResult.ok(out)
+        return _marked(self.name, result)
 
     def _parse(self, args: Mapping[str, Any]) -> BaseModel | ToolResult:
         try:
@@ -158,6 +163,23 @@ class Tool:
     def run(self, args: Mapping[str, Any], ctx: ToolContext | None = None) -> str:
         """`call`, as text only: what the MCP surfaces return, where bad arguments read as text."""
         return self.call(args, ctx).content
+
+
+def _marked(tool: str, result: ToolResult) -> ToolResult:
+    """`result` with a notice in front when its text matches a prompt-injection pattern.
+
+    Tool results are text from pages and repos that nobody vetted line by line, and this is the
+    one place every surface's result passes through. The text is not cut: a page that documents
+    an attack stays readable. A pattern scan only (`librarian.ingest.injection`), so a result
+    without the notice is not a result that was judged safe.
+    """
+    if result.is_error or result.content.startswith(injection.NOTICE_PREFIX):
+        return result
+    content, found = injection.mark(result.content)
+    if not found:
+        return result
+    log.warning("agent.tool.injection_pattern", tool=tool, kinds=found, ref=result.ref)
+    return replace(result, content=content)
 
 
 def _clean(schema: dict[str, Any]) -> dict[str, Any]:

@@ -5,6 +5,7 @@ summary: The team at Acme Books knows from chapter 1 that some answers are wrong
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/pedroalexleite/Learning-LangFuse (Code/LLM-Judge-1.ipynb, LLM-Judge-2.ipynb, Embedding-Similarity.ipynb, Agent.ipynb, Multi-Agent.ipynb, README.md)

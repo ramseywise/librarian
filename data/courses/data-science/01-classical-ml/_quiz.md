@@ -112,7 +112,6 @@ questions:
   explanation: Shuffled splits let the model train on the future and overstate performance. Validate forward
     in time.
 - id: n11
-  depth: intro
   topic: decision-trees
   prompt: Which is a real weakness of a single decision tree?
   options:
@@ -208,7 +207,6 @@ questions:
   explanation: A mixture model gives each point a probability for each component and fits a covariance per component.
     k-means is the special case of hard assignments and equal spherical clusters.
 - id: p5
-  depth: deep
   topic: em-algorithm
   prompt: In the EM algorithm for a mixture model, what does the E step compute?
   options:
@@ -220,7 +218,6 @@ questions:
   explanation: The E step computes responsibilities. The M step then re-estimates the parameters, weighting each
     point by them. Each round cannot lower the likelihood.
 - id: p6
-  depth: core
   topic: silhouette-score
   prompt: A point has a silhouette score close to 1. What does that mean?
   options:
@@ -232,7 +229,6 @@ questions:
   explanation: The silhouette compares the mean distance to the point's own cluster with that to the nearest other
     one. Near 0 is a border point, and negative suggests a wrong assignment.
 - id: s1
-  depth: deep
   topic: kernel-trick
   prompt: What does the kernel trick let a support vector machine do?
   options:

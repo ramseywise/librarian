@@ -5,6 +5,7 @@ summary: A RAG assistant gets a bad score, the team rewrites the prompt for a we
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2311.05232

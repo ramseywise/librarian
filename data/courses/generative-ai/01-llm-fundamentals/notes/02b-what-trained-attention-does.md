@@ -5,6 +5,7 @@ summary: The weights are easy to plot, and the plots are easy to over-read.
 order: 5
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2309.16588

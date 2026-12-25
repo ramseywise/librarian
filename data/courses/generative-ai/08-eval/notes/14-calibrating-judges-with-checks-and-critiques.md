@@ -5,6 +5,7 @@ summary: Note 15's calibration tells you how often a judge is wrong.
 order: 19
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2602.07996

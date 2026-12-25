@@ -5,6 +5,7 @@ summary: An LLM judge costing thousands of calls a night reports that an answer 
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2405.14782

@@ -1,6 +1,6 @@
 ---
 title: '02 — RAG & Retrieval: multiple choice and worked problems'
-summary: Interview-style questions on this module, 24 multiple choice and 3 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 23 multiple choice and 3 worked problems with a numeric answer.
 questions:
 - id: d1
   depth: intro
@@ -28,19 +28,20 @@ questions:
   explanation: Headings mark where the author changed topic, which is the cheapest reliable boundary. A section
     over the budget is then split at paragraphs and sentences, so no chunk breaks in the middle of a thought.
 - id: d3
+  depth: deep
   topic: chunking
-  prompt: 'The course''s stance on semantic chunking:'
+  prompt: Why is semantic chunking usually not the default chunking strategy?
   options:
-  - The recommended default for production corpora
-  - Expensive at ingest and inconsistent — not the default
-  - Required whenever documents lack headings
-  - Equivalent to recursive splitting but faster
-  answer: Expensive at ingest and inconsistent — not the default
-  explanation: Semantic chunking embeds every sentence to find topic shifts, which adds cost at ingest, and where
-    it cuts depends on a threshold that behaves differently from corpus to corpus. Structure-first splitting stays
-    the default.
+  - It only works on documents that have headings
+  - It costs an embedding per sentence at ingest and has not beaten fixed-size chunks on real long documents
+  - It gives the same cuts as recursive splitting
+  - It needs a fine-tuned embedding model
+  answer: It costs an embedding per sentence at ingest and has not beaten fixed-size chunks on real long documents
+  explanation: 'Semantic chunking embeds every sentence to find topic shifts. In Qu et al. (2024, stella-1.5B embedder)
+    fixed-size chunks retrieved the right document best on the real long-document sets (HotpotQA F1@5 90.59 against
+    87.37 for breakpoint chunking). Semantic chunking won clearly only on synthetic documents stitched from unrelated
+    short ones, and changing the embedder moved results more.'
 - id: d4
-  depth: core
   topic: chunking
   prompt: 'Typical chunk token budget and overlap:'
   options:
@@ -53,7 +54,6 @@ questions:
     short enough that its embedding is about one thing, with an overlap of about an eighth so a sentence cut at
     a boundary survives whole in one chunk. Tune both on your own corpus.'
 - id: d5
-  depth: core
   topic: parent-child-chunking
   prompt: 'Parent/child chunking means:'
   options:
@@ -77,7 +77,6 @@ questions:
   explanation: 'A minimum length meant to drop stray headers also drops a complete one-line answer, and nothing
     raises an error: the question simply never retrieves it.'
 - id: d7
-  depth: core
   topic: embeddings
   prompt: 'E5-family embedding models require:'
   options:
@@ -89,7 +88,6 @@ questions:
   explanation: E5 models were trained with those prefixes on each side, so leaving them out at inference quietly
     lowers retrieval quality.
 - id: d9
-  depth: core
   topic: hybrid-search
   prompt: Vector-only search and BM25-only search fail in which way?
   options:
@@ -101,7 +99,6 @@ questions:
   explanation: Embeddings capture meaning, so they match paraphrases but blur a rare exact string such as an error
     code. BM25 matches tokens, so it does the opposite. This is the case for hybrid search.
 - id: d10
-  depth: core
   topic: rank-fusion
   prompt: Reciprocal Rank Fusion uses which constant?
   options:
@@ -126,7 +123,6 @@ questions:
   explanation: BM25 scores are unbounded and change with query length, while cosine similarities sit in a narrow
     band. A weighted sum needs a normalisation tuned per corpus; ranks can be compared as they are.
 - id: d13
-  depth: deep
   topic: agentic-rag
   prompt: 'CRAG vs Self-RAG, in one line:'
   options:
@@ -139,7 +135,6 @@ questions:
   explanation: CRAG grades the retrieved documents in a separate step and routes on the grade before generating,
     which is control flow you write. Self-RAG trains the model to make those decisions itself while it generates.
 - id: d14
-  depth: deep
   topic: agentic-rag
   prompt: 'Self-RAG''s canonical mechanism (Asai et al.):'
   options:
@@ -151,17 +146,6 @@ questions:
   explanation: The model is fine-tuned to emit special tokens that say whether to retrieve, whether a passage is
     relevant and whether the output is supported. The other options describe multi-query expansion, a CRAG-style
     gate and GraphRAG.
-- id: d15
-  topic: agentic-rag
-  prompt: 'Some blogs use "Self-RAG" to mean LLM query expansion. In an interview you should:'
-  options:
-  - Use the blog definition, since it is more common
-  - Surface the ambiguity and name the canonical version — that itself scores
-  - Avoid the term entirely
-  - Correct the interviewer firmly and move on
-  answer: Surface the ambiguity and name the canonical version — that itself scores
-  explanation: The term is used loosely. Saying which meaning you intend stops you and the interviewer talking past
-    each other, and shows you know the paper.
 - id: d16
   depth: intro
   topic: hyde
@@ -175,31 +159,33 @@ questions:
   explanation: A question and its answer are worded differently. A made-up answer, even with the facts wrong, is
     written like the documents, so its embedding lands nearer to them than the question's does.
 - id: d17
+  depth: core
   topic: hyde
-  prompt: 'As an illustrative estimate rather than a benchmark, HyDE''s cost is:'
+  prompt: What does HyDE add to the cost of a retrieval pipeline?
   options:
-  - Roughly doubles total pipeline latency
-  - One extra small-model call, ~100–200ms
-  - Negligible — it reuses the main generation call
+  - 'Nothing: it reuses the main generation call'
+  - At least one extra short generation call before the search
   - One extra embedding call only
-  answer: One extra small-model call, ~100–200ms
-  explanation: The hypothetical answer is one short generation by a small model before the search. It cannot reuse
-    the main call, which runs after retrieval. The latency figure is the bank's estimate; measure it on your own
-    stack.
+  - A second full pass over the index
+  answer: At least one extra short generation call before the search
+  explanation: The hypothetical answer is a short generation, usually by a small model, before the search; one call
+    at the least, more if several samples are averaged. It cannot reuse the main call, which runs after retrieval.
+    How much latency that adds depends on the model and the stack; measure it on your own.
 - id: d18
-  topic: multi-query
-  prompt: 'As illustrative rule-of-thumb figures rather than benchmarks, multi-query (RAG-Fusion) recall gain and
-    its diminishing-returns point are:'
-  options:
-  - +5%, past 2 variants
-  - +10–15%, past 3 variants
-  - +20–25%, past 5 variants
-  - +30%, past 10 variants
-  answer: +10–15%, past 3 variants
-  explanation: Each rewrite reaches documents the original wording missed, but later variants overlap with earlier
-    ones while each still costs a retrieval. The figures are the bank's rule of thumb; measure on your own corpus.
-- id: d19
   depth: deep
+  topic: multi-query
+  prompt: Multi-query retrieval (RAG-Fusion) searches with several rewrites of the question. Why do the gains shrink
+    as more rewrites are added?
+  options:
+  - The embedding model gets less accurate with each query
+  - Rank fusion can only merge three result lists
+  - Later rewrites mostly find documents the earlier ones already found, while each still costs a retrieval
+  - Each rewrite has to be longer than the one before
+  answer: Later rewrites mostly find documents the earlier ones already found, while each still costs a retrieval
+  explanation: Each rewrite reaches documents the original wording missed, but later variants overlap with earlier
+    ones while each still costs a retrieval. Where the gain stops paying depends on the corpus; measure it on your
+    own.
+- id: d19
   topic: graphrag
   prompt: 'GraphRAG restraint — the course''s caution:'
   options:
@@ -238,14 +224,15 @@ questions:
     addresses the question. Context precision asks whether the relevant chunks rank high, and context recall whether
     the context holds what was needed. Two score the generator and two the retriever.
 - id: d22
+  depth: core
   topic: rag-applicability
-  prompt: Which is *not* one of the three named cases for skipping RAG?
+  prompt: Which of these is a reason to change the index, not a reason to skip RAG?
   options:
-  - Stable narrow knowledge that fits the context window
-  - Latency-critical paths
-  - Poor-quality corpora
-  - Corpora larger than 1M documents
-  answer: Corpora larger than 1M documents
+  - Stable, narrow knowledge that fits in the context window
+  - A latency-critical path
+  - A poor-quality corpus
+  - A corpus of more than a million documents
+  answer: A corpus of more than a million documents
   explanation: Scale is a reason to change the index (ANN/HNSW), not to abandon RAG.
 - id: r1
   depth: intro
@@ -283,7 +270,6 @@ questions:
   explanation: Embeddings match on meaning. Keyword search wins on exact identifiers and rare names, which is why
     hybrid search runs both.
 - id: r4
-  depth: core
   topic: rank-fusion
   prompt: What does reciprocal rank fusion need from each result list?
   options:

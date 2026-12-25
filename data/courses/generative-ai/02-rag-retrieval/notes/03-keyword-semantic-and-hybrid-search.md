@@ -5,6 +5,7 @@ summary: A Tallybook customer pastes X-Tally-Signature into the help widget, and
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 1, 2, 6, 7, 11, 12, 18

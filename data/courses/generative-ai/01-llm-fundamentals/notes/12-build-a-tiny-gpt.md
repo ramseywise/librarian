@@ -5,6 +5,7 @@ summary: You have read about tokens, attention and sampling, and you could proba
 order: 17
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://karpathy.ai/zero-to-hero.html

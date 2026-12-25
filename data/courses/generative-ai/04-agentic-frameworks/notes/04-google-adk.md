@@ -5,6 +5,7 @@ summary: Google's Agent Development Kit answers the same question as LangGraph w
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://adk.dev/

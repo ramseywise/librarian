@@ -5,6 +5,7 @@ summary: 'Everything in the course so far is training-free: an off-the-shelf emb
 order: 5
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2012.04584

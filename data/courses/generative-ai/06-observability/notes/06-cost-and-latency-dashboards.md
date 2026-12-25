@@ -5,6 +5,7 @@ summary: On 14 October the support agent's bill more than tripled, and nothing b
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://platform.claude.com/docs/en/about-claude/pricing

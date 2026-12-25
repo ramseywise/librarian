@@ -5,6 +5,7 @@ summary: Tallybook's retriever now returns the refund page, and the bot still te
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2310.05736

@@ -5,6 +5,7 @@ summary: DPO needs matched pairs, a reference model and a loss that keeps pushin
 order: 21
 kind: reading
 section: Notes
+tier: specialist
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2306.17492 (PRO, Song et al., AAAI 2024)

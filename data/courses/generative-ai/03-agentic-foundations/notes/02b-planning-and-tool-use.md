@@ -5,6 +5,7 @@ summary: The papers here are recent and mostly preprints, each tested on one or 
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - 'Zeng et al. 2025, Routine: A Structural Planning Framework for LLM Agent System in Enterprise — https://arxiv.org/abs/2507.14447'

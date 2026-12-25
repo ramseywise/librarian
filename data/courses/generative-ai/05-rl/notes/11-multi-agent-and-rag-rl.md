@@ -5,6 +5,7 @@ summary: 'Two support agents learn side by side: one triages, the other resolves
 order: 19
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2108.00573 (MuSiQue, Trivedi et al., TACL 2022)

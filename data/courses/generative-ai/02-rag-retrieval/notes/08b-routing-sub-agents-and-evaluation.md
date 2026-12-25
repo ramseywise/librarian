@@ -5,6 +5,7 @@ summary: A Tallybook customer writes, "my client says the bill never arrived." I
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://martinfowler.com/articles/reliable-llm-bayer.html

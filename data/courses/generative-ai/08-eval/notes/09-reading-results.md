@@ -5,6 +5,7 @@ summary: Version B scores 80% on 50 tasks, Version A scored 72%, and the team sh
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2410.01792

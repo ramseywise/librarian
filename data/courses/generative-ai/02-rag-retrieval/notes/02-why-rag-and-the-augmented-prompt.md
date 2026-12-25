@@ -5,6 +5,7 @@ summary: Ask a chat model for Tallybook's refund window and it will give you one
 order: 4
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2211.08411

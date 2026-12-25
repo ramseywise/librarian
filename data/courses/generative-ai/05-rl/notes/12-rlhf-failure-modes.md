@@ -5,6 +5,7 @@ summary: The pipeline in 02 ends with a policy maximizing a reward model, and th
 order: 20
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - 'Sutton & Barto, "Reinforcement Learning: An Introduction" (2nd ed., MIT Press, 2018), ch. 16–17'

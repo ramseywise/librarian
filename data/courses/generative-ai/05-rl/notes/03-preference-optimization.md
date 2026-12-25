@@ -5,6 +5,7 @@ summary: The three-stage pipeline in 02 holds four models in memory and stakes e
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2503.14476

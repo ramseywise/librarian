@@ -5,6 +5,7 @@ summary: The Model Context Protocol moves the tool list out of the client proces
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - 'Lakshmanan & Hapke, Generative AI Design Patterns (O''Reilly 2025), ch 7: P21 Tool Calling, P22 Code Execution'

@@ -5,6 +5,7 @@ summary: An agent framework is a set of decisions someone else made about a loop
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/ksm26/AI-Agents-in-LangGraph (Lesson_1_Student.ipynb, Lesson_2_Student.ipynb)

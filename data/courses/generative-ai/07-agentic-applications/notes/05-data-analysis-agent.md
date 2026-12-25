@@ -5,6 +5,7 @@ summary: Ask a data agent which day customers tip the most, and it may run a cor
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2408.14717 (Biswal et al., Text2SQL is Not Enough, 2024)

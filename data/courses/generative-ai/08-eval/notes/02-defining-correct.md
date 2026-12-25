@@ -5,6 +5,7 @@ summary: A team builds a grader for "helpfulness", the score sits at 0.8 for mon
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2308.05374

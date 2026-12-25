@@ -5,6 +5,7 @@ summary: Tallybook's retriever returns the refund page, the prompt says "answer 
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2202.03629
