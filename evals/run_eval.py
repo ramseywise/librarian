@@ -93,6 +93,12 @@ LIVE_FLOOR_TOLERANCE = 0.05
 # floors, which now sit 0.03 to 0.05 under the measurement. The ranking without the model
 # (`LIBRARIAN_RERANKER=none`: nofts 0.696/0.519, uniform 0.977/0.818, course 0.964/0.825) fails
 # the nofts floors and the uniform and course MRR floors, so losing the reranker fails the gate.
+#
+# Same day, the reranker was cut to the first 20 candidates of 30 (`LIBRARIAN_RERANKER_CANDIDATES`)
+# for search time. Measured on the working tree with 20: sem 0.991/0.884, nofts 0.765/0.645,
+# uniform 0.989/0.888, course 0.971/0.866, graph 0.983/0.883, multihop 0.979/0.943. The floors
+# stay where the 30-candidate baselines put them; nofts is the tight one (0.035 over on both).
+# With 15 nofts scores 0.713/0.617 and with 10 0.696/0.603, both under its hit-rate floor.
 LIVE_ARM_FLOORS: dict[str, dict[str, float]] = {
     # evals/baselines/live-sem-2026-11-08T12-42-36Z.json — hit 0.993, MRR 0.903. The 50 old entries
     # are hub-biased (89% of answers in the top decile of pages by backlinks); the 90 added are a

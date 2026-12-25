@@ -476,9 +476,11 @@ class Settings(BaseSettings):
         validation_alias=_env("LIBRARIAN_CROSS_ENCODER_MODEL"),
     )
     # How many first-stage candidates the reranker reads (never fewer than the result limit).
-    # Its cost is linear in this number; 0 = every candidate the first stage returns.
+    # Its cost is linear in this number; 0 = every candidate the first stage returns (three
+    # times the limit). 20 is the smallest of 10, 15 and 20 that cleared all six eval-gate
+    # arms on 2026-12-25: 10 and 15 fail the `nofts` hit-rate floor.
     reranker_candidates: int = Field(
-        default=0, validation_alias=_env("LIBRARIAN_RERANKER_CANDIDATES")
+        default=20, validation_alias=_env("LIBRARIAN_RERANKER_CANDIDATES")
     )
     # Search results kept for repeated or reworded queries (retrieval/query_cache.py); 0 = off.
     query_cache_size: int = Field(default=64, validation_alias=_env("LIBRARIAN_QUERY_CACHE_SIZE"))

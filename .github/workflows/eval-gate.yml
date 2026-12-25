@@ -2,7 +2,12 @@ name: Eval gate
 
 # Retrieval ranking against the six gated arms (sem, nofts, uniform, course, graph, multihop).
 # Nightly, and on pull requests that touch the retrieval code or the evals (not every PR: it needs
-# the embedding model and builds the whole index, ~10 min cold).
+# the embedding model and builds the whole index, ~10 min cold). A draft pull request is skipped:
+# mark it ready for review (or run the workflow by hand) when the ranking is worth judging.
+#
+# One job per arm. In one job the six arms took 38 min on 2026-12-25 (the cross-encoder scores
+# every query on a runner's CPU); side by side the run lasts as long as its slowest arm.
+# The arm list is the one in the Makefile's `eval-gate`; keep the two the same.
 #
 # CI has no data/wiki/private/ or other gitignored files. The floors in evals/run_eval.py were
 # measured on a checkout of tracked files only, so a failure here is a real ranking change.
@@ -10,6 +15,7 @@ on:
   schedule:
     - cron: "17 3 * * *"
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "src/librarian/retrieval/**"
       - "evals/**"
@@ -23,8 +29,14 @@ concurrency:
 
 jobs:
   eval-gate:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    strategy:
+      # Every arm reports, so one failure does not hide the others.
+      fail-fast: false
+      matrix:
+        arm: [sem, nofts, uniform, course, graph, multihop]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -48,4 +60,4 @@ jobs:
           key: eval-index-${{ hashFiles('data/wiki/**', 'data/courses/**', 'src/librarian/retrieval/**') }}
           restore-keys: |
             eval-index-
-      - run: make eval-gate
+      - run: uv run python -m evals.run_eval --live --arm ${{ matrix.arm }} --verbose
