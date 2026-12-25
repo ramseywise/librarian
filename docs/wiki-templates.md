@@ -38,7 +38,9 @@ Retired YYYY-MM-DD. See [[Successor Page]] — supersedes.
 
 Tombstones are excluded from the search index (MCP server skips `tombstone`-tagged
 pages at build time) but remain readable via `read_page`. They are exempt from orphan
-rules. Only `/compact-wiki` creates tombstones.
+rules. Only `/compact-wiki` creates tombstones, with one exception: a page whose only source was withdrawn is
+retired with the body `Retired YYYY-MM-DD. Source withdrawn.` and no successor
+([source-lifecycle.md](source-lifecycle.md)).
 
 ## Conflict Entry (`data/wiki/_conflicts.md`)
 

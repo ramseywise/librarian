@@ -106,7 +106,7 @@ Content...
 
 ### Tombstones
 
-Compaction never deletes a page: it keeps the filename, adds `tombstone` to tags and reduces the body to one line `[[Successor]] — supersedes`. Excluded from the search index, readable via `read_page`, exempt from orphan rules; only `/compact-wiki` creates them. Template: [docs/wiki-templates.md](docs/wiki-templates.md).
+Compaction never deletes a page: it keeps the filename, adds `tombstone` to tags and reduces the body to one line `[[Successor]] — supersedes`. Excluded from the search index, readable via `read_page`, exempt from orphan rules; only `/compact-wiki` creates them, and withdrawing a source (a sole-source page is retired with no successor: [docs/source-lifecycle.md](docs/source-lifecycle.md)). Template: [docs/wiki-templates.md](docs/wiki-templates.md).
 
 ## Wikilinks and Typed Relationships
 

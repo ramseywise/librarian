@@ -76,18 +76,20 @@ private pages. `ingest stale` exits 1 while a deleted or withdrawn source is sti
 4. Rebuild: `make index-rebuild` locally, and a new content release for a host.
 5. `uv run librarian ingest trace <source> --check` until it exits 0.
 
-What step 2 does to a page is the open owner decision below. Until it is settled, the tombstone in step 2 is a
-person's edit, which CLAUDE.md otherwise reserves to `/compact-wiki`.
+Steps 2 to 4 are done by hand. `withdraw` does not do them, and until they are done the source is still served.
 
-## Open: what a withdrawn source does to what is served
+## Decision: a withdrawn source is hidden
 
-Three options, none implemented in the serving path:
+Decided by the owner on 2026-12-25. A page that rests on a withdrawn source alone is retired as a tombstone. The index
+build, the embedder and the lesson loader already skip tombstones, so no retrieval code changes; the tombstone itself
+stays readable through `read_page` and carries only its one line. A page with other sources keeps them and loses the
+claims that rested on the withdrawn one, by the reading in step 2.
 
-- **Hidden.** Sole-source pages become tombstones. The index build, the embedder and the lesson loader already skip
-  tombstones, so no retrieval code changes. Multi-source pages still need the reading in step 2.
-- **Marked.** The page stays served with a notice. The content is still returned by search and MCP.
-- **Claim removed.** Only the sentences resting on the source go. Needs a per-claim judgement that nothing here can
-  check, because a page does not record which claim came from which source.
+This makes withdrawal the second thing, after `/compact-wiki`, that creates a tombstone. Such a tombstone has no
+successor, so its body is `Retired YYYY-MM-DD. Source withdrawn.` and not a `supersedes` link.
+
+Not chosen: **marked** (the page stays served with a notice, so search and MCP still return the content) and **claim
+removed** as the only action (a page does not record which claim came from which source, so nothing can check it).
 
 ## Findings from the inventory
 

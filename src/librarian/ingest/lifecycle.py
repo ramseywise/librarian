@@ -13,8 +13,8 @@ pages are named, pages under `private/` only counted. It reads; it writes nothin
 
 `withdraw` records `withdrawn_at` and `withdrawn_reason` on the manifest entry. The raw file
 stays (the raw tree is append-only); from then on `ingest pending` and the ingest check skip it
-and `ingest stale` reports it while a live page cites it. Nothing in the wiki is written: what a
-citing page becomes is a person's call (docs/source-lifecycle.md).
+and `ingest stale` reports it while a live page cites it. Nothing in the wiki is written: retiring a
+sole-source page and rewriting the others is done by hand (docs/source-lifecycle.md).
 
 `trace --check` exits 1 while the source is still served: a live page cites it, or a citing
 page is still in an index, the embeddings cache or the release, or a lesson links one. A store
