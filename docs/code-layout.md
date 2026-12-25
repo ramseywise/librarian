@@ -43,7 +43,7 @@ commits). See `.claude/skills/README.md`.
   setting; `LIBRARIAN_ROOT` or a `pyproject.toml` above the package locates the repo), `log_config.py`,
   `cli.py`, `accounts/` (users, API keys; the API's `current_user` resolves them),
   `wiki/` (parser, health, telemetry, graph, rename, relinker, common), `retrieval/`
-  (index, search/read API, embeddings; ranking is `ranking.py` for the order of steps over `candidates.py`, `blend.py`, `section_signal.py`, `cross_encoder.py` (opt-in experiments) and `expansion.py`, with `query_cache.py` in front of it for repeated queries), `courses/` (catalog, curriculum, leitner, glossary) and `ingest/`
+  (index, search/read API, embeddings; ranking is `ranking.py` for the order of steps over `candidates.py`, `blend.py`, `section_signal.py`, `cross_encoder.py` (the default second stage) and `expansion.py`, with `query_cache.py` in front of it for repeated queries), `courses/` (catalog, curriculum, leitner, glossary) and `ingest/`
   (scrapers, ingest gate, manifest, raw lint).
 - Also inside the `librarian` package, in three layers (enforced by import-linter, `make lint-imports`):
   entry points `api/` (FastAPI, `librarian api`; routers in `api/routers/`, logic in the core) and `mcp/`
