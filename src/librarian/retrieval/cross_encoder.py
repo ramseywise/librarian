@@ -40,6 +40,9 @@ MODEL_NAME = get_settings().cross_encoder_model
 # What the model reads of a page: title, summary and the start of the body. The model's own
 # limit is 512 tokens for query and passage together, so more text than this is cut anyway.
 PASSAGE_CHARS = 1200
+# How many of the first stage's candidates the model reads, best first; the rest are dropped
+# (a search never returns fewer than its limit for this). 0 = all of them.
+CANDIDATES = get_settings().reranker_candidates
 
 _FRONTMATTER_RE = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 
@@ -127,6 +130,8 @@ def reorder(query: str, ranked: list[tuple], limit: int, variant: str) -> list[t
     A failure leaves the blended order in place and is logged: the experiment must never cost
     a search its results.
     """
+    if CANDIDATES > 0:
+        ranked = ranked[: max(limit, CANDIDATES)]
     if len(ranked) < 2:
         return ranked[:limit]
     try:

@@ -475,6 +475,11 @@ class Settings(BaseSettings):
         default="cross-encoder/ms-marco-MiniLM-L-6-v2",
         validation_alias=_env("LIBRARIAN_CROSS_ENCODER_MODEL"),
     )
+    # How many first-stage candidates the reranker reads (never fewer than the result limit).
+    # Its cost is linear in this number; 0 = every candidate the first stage returns.
+    reranker_candidates: int = Field(
+        default=0, validation_alias=_env("LIBRARIAN_RERANKER_CANDIDATES")
+    )
     # Search results kept for repeated or reworded queries (retrieval/query_cache.py); 0 = off.
     query_cache_size: int = Field(default=64, validation_alias=_env("LIBRARIAN_QUERY_CACHE_SIZE"))
     # Cosine a reworded query needs against a cached one, on top of equal content words.
