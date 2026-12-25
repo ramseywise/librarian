@@ -179,17 +179,16 @@ export function useGraphNavigation({
   );
 
   // Esc goes back one level. Not while typing; a popover handles its own Esc first.
-  const backTo = parentOf(mapView);
-  const escapeState = useRef({ backTo, onMap: parsedView !== null });
-  useEffect(() => {
-    escapeState.current = { backTo, onMap: parsedView !== null };
-  });
+  // The level comes from the address bar at the time of the press, not from the last render: a big
+  // sector blocks the page while it lays out, and a press in that gap used to go "back" to the
+  // level already in the URL, which swallowed the key and changed nothing.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      const { backTo: to, onMap } = escapeState.current;
+      const here = parseMapRoute(window.location.hash.replace(/^#/, "") || "/");
+      const to = here && parentOf(here);
       const target = e.target as HTMLElement | null;
-      if (!to || !onMap || target?.matches?.("input, textarea")) return;
+      if (!to || target?.matches?.("input, textarea")) return;
       e.preventDefault();
       navigate(mapPath(to));
     };

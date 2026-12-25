@@ -19,7 +19,16 @@ import duckdb
 
 from librarian.log_config import get_logger
 from librarian.observability import experiment, timed
-from librarian.retrieval import blend, candidates, corpus, embeddings, expansion, index
+from librarian.retrieval import (
+    blend,
+    candidates,
+    corpus,
+    cross_encoder,
+    embeddings,
+    expansion,
+    index,
+    query_cache,
+)
 from librarian.retrieval import section_signal as _sections
 from librarian.retrieval.blend import SEMANTIC_WEIGHT, TEXT_WEIGHT, best_sections
 from librarian.retrieval.blend import cosine as _cosine
@@ -143,7 +152,28 @@ def search_rows(
     with timed(
         "search", **{"search.query_length": len(query), "search.limit": limit, "search.tool": tool}
     ) as sp:
+        key = query_cache.scope(domain, limit, expand, experiment())
+        hit = query_cache.cache.get(key, query) if key is not None else None
+        sp.set_attribute("search.cache", hit.kind if hit else "")
+        if hit is not None:
+            # Still one telemetry line per search, so repeat rates stay measurable.
+            corpus.log_retrieval(
+                tool,
+                query=query,
+                domain=domain,
+                n_results=len(hit.rows),
+                top_paths=[r[0] for r in hit.rows[:5]],
+                degraded=[],
+                cache=hit.kind,
+                cache_similarity=round(hit.similarity, 3),
+                **serving_version(),
+            )
+            sp.set_attribute("search.result_count", len(hit.rows))
+            sp.set_attribute("search.degraded", "")
+            return hit.rows, []
         rows, degraded = _search_rows(query, domain, limit, tool, expand)
+        if key is not None and rows and not degraded:
+            query_cache.cache.put(key, query, rows)
         sp.set_attribute("search.result_count", len(rows))
         sp.set_attribute("search.degraded", ",".join(degraded))
         return rows, degraded
@@ -236,7 +266,11 @@ def _search_rows(
         )
         return [], degraded
 
-    ranked = rerank(query, rows, limit, section_sims)
+    ce_mode = cross_encoder.mode(experiment()) if embeddings.HAS_EMBEDDINGS else ""
+    # The cross-encoder reorders every candidate, so the blend must not cut the list first.
+    ranked = rerank(query, rows, len(rows) if ce_mode else limit, section_sims)
+    if ce_mode:
+        ranked = cross_encoder.reorder(query, ranked, limit, ce_mode)
     if embeddings.LOAD_ERROR and "embeddings_unavailable" not in degraded:
         degraded.append("embeddings_unavailable")  # the rerank itself failed: text order only
         log.warning("retrieval_degraded", tool=tool, reasons=degraded)

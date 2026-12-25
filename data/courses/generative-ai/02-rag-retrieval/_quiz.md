@@ -1,6 +1,6 @@
 ---
 title: '02 — RAG & Retrieval: multiple choice and worked problems'
-summary: Interview-style questions on this module, 23 multiple choice and 3 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 25 multiple choice and 3 worked problems with a numeric answer.
 questions:
 - id: d1
   depth: intro
@@ -28,7 +28,6 @@ questions:
   explanation: Headings mark where the author changed topic, which is the cheapest reliable boundary. A section
     over the budget is then split at paragraphs and sentences, so no chunk breaks in the middle of a thought.
 - id: d3
-  depth: deep
   topic: chunking
   prompt: Why is semantic chunking usually not the default chunking strategy?
   options:
@@ -111,7 +110,6 @@ questions:
     paper (Cormack et al., 2009) and is the usual default; it flattens the gap between top ranks so one list cannot
     dominate.
 - id: d11
-  depth: deep
   topic: rank-fusion
   prompt: Why RRF instead of a weighted sum of BM25 and cosine scores?
   options:
@@ -304,4 +302,38 @@ questions:
   answer: '0.596'
   explanation: 'Dot product: 2 + 0 + 2 = 4. Lengths: √9 = 3 and √5 = 2.236. Cosine = 4 / (3 × 2.236) = 0.5963.'
   lesson: generative-ai/02-rag-retrieval/notes/03-keyword-semantic-and-hybrid-search
+- id: x7
+  depth: deep
+  topic: reranking
+  prompt: A cross-encoder judges query–document relevance better than a bi-encoder. Why is it still used only to rerank
+    the top 20–50 candidates and not to search the whole corpus?
+  options:
+  - Its scores cannot be compared across documents
+  - It stores one vector per token, so the index grows too large
+  - It reads the query and the document together, so no document vector can be computed ahead of time and every pair
+    costs a forward pass at query time
+  - It can only score documents shorter than the query
+  answer: It reads the query and the document together, so no document vector can be computed ahead of time and every pair
+    costs a forward pass at query time
+  explanation: A bi-encoder embeds documents once, at ingest, and a query is one embedding plus a nearest-neighbour
+    search. A cross-encoder has nothing to precompute, so its cost grows with the number of documents scored. Running
+    it on a short candidate list keeps most of its quality at a bounded cost. One vector per token is ColBERT's cost,
+    not the cross-encoder's.
+  lesson: generative-ai/02-rag-retrieval/notes/05b-query-parsing-conversational-retrieval-and-reranking
+- id: x8
+  depth: deep
+  topic: ann-search
+  prompt: Raising `ef` at query time makes an HNSW search slower and its recall higher. What is the mechanism?
+  options:
+  - '`ef` adds layers to the graph, so the search starts from further away'
+  - '`ef` is the number of links each node gets when the index is built'
+  - '`ef` is how many candidates the search keeps while it walks the bottom layer: a wider beam is less likely to
+    stop at a local optimum, and it computes more distances'
+  - '`ef` re-embeds the query at a higher precision'
+  answer: '`ef` is how many candidates the search keeps while it walks the bottom layer: a wider beam is less likely
+    to stop at a local optimum, and it computes more distances'
+  explanation: A graph walk misses the true nearest neighbours when it stops at a local optimum. Keeping more
+    candidates gives it more ways around one, and each candidate kept costs distance computations. `ef` therefore
+    buys recall with latency, and the right value is one you measure on your own vectors.
+  lesson: generative-ai/02-rag-retrieval/notes/04-vector-databases-and-ann
 ---

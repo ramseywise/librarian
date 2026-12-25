@@ -148,7 +148,6 @@ questions:
   explanation: You can only investigate or undo what was recorded. Rate limiting, scopes and authentication answer
     the other two questions.
 - id: h13
-  depth: core
   topic: graceful-degradation
   prompt: 'The degradation ladder, in order:'
   options:
@@ -161,7 +160,6 @@ questions:
     fallback model a provider outage, a simpler baseline gives a degraded answer, and a person comes last because
     that is slowest and costliest.
 - id: h14
-  depth: deep
   topic: jailbreaking
   prompt: 'Best-of-N jailbreaking (Hughes et al.) reported attack success rates of:'
   options:

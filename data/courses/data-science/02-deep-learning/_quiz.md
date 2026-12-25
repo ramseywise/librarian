@@ -1,6 +1,6 @@
 ---
 title: '02 — Deep learning: multiple choice and worked problems'
-summary: Interview-style questions on this module, 7 multiple choice and 5 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 8 multiple choice and 5 worked problems with a numeric answer.
 questions:
 - id: q1
   depth: intro
@@ -61,7 +61,6 @@ questions:
   explanation: Stable input distributions let you use higher learning rates. At inference it uses running averages
     from training, not the batch's statistics.
 - id: q6
-  depth: deep
   topic: skip-connections
   prompt: Why do skip connections make very deep networks trainable?
   options:
@@ -126,4 +125,21 @@ questions:
   explanation: The loss is −ln(probability of the true class) = −ln(0.25) = 1.3863. A probability of 1 would give
     a loss of 0.
   lesson: data-science/02-deep-learning/notes/01-neural-networks-fundamentals
+- id: x6
+  depth: deep
+  topic: weight-decay
+  prompt: With plain SGD, adding an L2 penalty to the loss and shrinking the weights directly at each step do the same
+    thing. Why do they stop being the same inside Adam?
+  options:
+  - Adam leaves out any term that is added to the loss
+  - Adam divides the penalty's gradient by its per-weight scale √s along with the rest of the gradient, so the shrink
+    is no longer proportional to the weight
+  - Momentum cancels the penalty after the first step
+  - Under Adam an L2 penalty reaches the biases but not the weights
+  answer: Adam divides the penalty's gradient by its per-weight scale √s along with the rest of the gradient, so the shrink
+    is no longer proportional to the weight
+  explanation: Adam rescales every gradient component by √s, and a penalty added to the loss is rescaled with it. AdamW
+    applies the decay outside the gradient, after the Adam step, so each weight shrinks in proportion to its size
+    again. A decay value that suits one does not carry over to the other; retune it when you switch.
+  lesson: data-science/02-deep-learning/notes/02-optimisation-and-regularisation
 ---

@@ -534,7 +534,6 @@ questions:
     √d, not d.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c2
-  depth: deep
   subject: generative-ai
   topic: attention
   prompt: Why divide by √d?
@@ -1584,7 +1583,6 @@ questions:
     inputs, with no risk to users. Routing a small share of live traffic is a canary.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i6
-  depth: core
   subject: data-engineering
   topic: training-pipeline
   prompt: 'The training pipeline DAG, in order:'
@@ -1770,7 +1768,6 @@ questions:
     interviewer makes it look as though you missed them.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j8
-  depth: core
   subject: programming
   topic: interview-technique
   prompt: 'The interviewer says your trade-off was wrong. The scored behavior is:'

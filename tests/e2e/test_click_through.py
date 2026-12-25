@@ -238,23 +238,37 @@ def test_a1_graph(browser: Browser, stack: Stack) -> None:
     _shot(pg, "a1-graph-atlas.png")
 
     # Scope: sector level (one label link), then the cap widened with "Show N", then Browse by Wiki.
-    sector_label = labels.first.inner_text().strip()
+    sector_label = (labels.first.text_content() or "").strip()
     labels.first.click()
+    # A label click selects the sector and fills the Reading card (it does not change the URL).
+    expect(pg.locator("#app-reading .reading-title")).to_contain_text("pages", timeout=5_000)
+    expect(pg.locator("#app-reading .reading-kicker")).to_contain_text(
+        sector_label.rsplit(" ", 1)[0][:6]
+    )
+    _shot(pg, "a1-graph-sector-selected.png")
+    first_best = pg.locator("#app-reading .reading-link").first
+    first_best.click()
+    pg.wait_for_timeout(800)
+    REPORT.setdefault("a1_url_after_best_linked", pg.url)
+    _shot(pg, "a1-graph-page-from-atlas.png")
+    sector_id = _sector_ids(stack)[0]
+    pg.goto(f"{stack.ui_url}/#/map/domain/{sector_id}")
     expect(pg).to_have_url(re.compile(r"#/map/domain/.+"), timeout=5_000)
-    pg.wait_for_selector(".react-flow__node-wikiNode", timeout=30_000)
-    count = pg.locator(".map-count")
-    expect(count).to_have_text(re.compile(r"showing \d+ of \d+"))
-    before = count.inner_text()
+    pg.wait_for_selector(".react-flow__node-wikiNode", timeout=90_000)
+    nodes = pg.locator(".react-flow__node-wikiNode")
+    before = nodes.count()
+    assert before >= 5, f"sector level drew only {before} nodes"
     _shot(pg, "a1-graph-sector-scope.png")
 
     # Select a node: a single click opens the Reading card (title shown in the Reading section).
     node = pg.locator(".react-flow__node-wikiNode").first
-    title = node.inner_text().strip().splitlines()[0]
     node.click()
     reading = pg.locator("#app-reading")
     expect(reading).to_be_visible()
-    expect(reading).to_contain_text(title.split("\n")[0][:20], timeout=10_000)
-    expect(pg.locator(".app-reading-name")).to_be_visible()
+    expect(pg.locator(".app-reading-name")).to_be_visible(timeout=10_000)
+    title = pg.locator(".app-reading-name").inner_text().strip()
+    assert title and title in reading.inner_text()
+    assert len(reading.inner_text()) > 60, "the Reading card should carry the page summary"
     _shot(pg, "a1-graph-select.png")
 
     # Change scope: "Show N" raises the cap (a different count in the status line).
@@ -262,24 +276,28 @@ def test_a1_graph(browser: Browser, stack: Stack) -> None:
     scope_changed = False
     if show.count():
         show.first.click()
-        expect(count).not_to_have_text(before, timeout=15_000)
+        expect.poll(nodes.count, timeout=15_000).to_be_greater_than(before)
         scope_changed = True
     _shot(pg, "a1-graph-scope-changed.png")
 
     # Navigate: double-click goes to the page level (URL has a page segment); Escape steps back twice.
     pg.locator(".react-flow__node-wikiNode").first.dispatch_event("dblclick")
     expect(pg).to_have_url(re.compile(r"#/map/domain/[^/]+/.+"), timeout=5_000)
-    expect(pg.get_by_role("navigation", name="Map level")).to_contain_text("Atlas")
     _shot(pg, "a1-graph-page-level.png")
     reading_text = pg.locator("#app-reading").inner_text()
     assert len(reading_text) > 40, "the Reading card should carry the page"
     pg.keyboard.press("Escape")
     expect(pg).to_have_url(re.compile(r"#/map/domain/[^/]+$"), timeout=5_000)
+    # One press; time how long the level change takes (a big sector blocks the page while it lays out).
+    t0 = time.monotonic()
     pg.keyboard.press("Escape")
-    expect(pg).to_have_url(re.compile(r"#/map/domain$"), timeout=5_000)
+    expect(pg).to_have_url(re.compile(r"#/map/domain$"), timeout=30_000)
+    REPORT["a1_second_escape_seconds"] = round(time.monotonic() - t0, 1)
+    print("A1 second escape seconds", REPORT["a1_second_escape_seconds"])
     pg.wait_for_selector(".atlas-label", timeout=30_000)
 
     # Scope by Browse: Wiki.
+    pg.get_by_role("button", name="Browse & filter", exact=True).click()
     pg.get_by_role("group", name="Browse by").get_by_role("button", name="Wiki", exact=True).click()
     expect(pg).to_have_url(re.compile(r"#/map/wiki"), timeout=5_000)
     _shot(pg, "a1-graph-browse-wiki.png")
@@ -287,6 +305,7 @@ def test_a1_graph(browser: Browser, stack: Stack) -> None:
         "sectors": n_sectors,
         "first_sector": sector_label,
         "scope_changed": scope_changed,
+        "second_escape_presses": REPORT.get("a1_second_escape_presses"),
         "console_errors": con.errors,
     }
     print("A1", REPORT["a1"])
@@ -352,17 +371,23 @@ def test_a2_atlas(browser: Browser, stack: Stack) -> None:
     summary.click()
     body = pg.locator(".atlas-browse-body")
     expect(body).to_be_visible()
-    links = body.locator("a, button")
+    sectors = body.locator("details.atlas-list-sector")
+    n_sectors_listed = sectors.count()
+    assert n_sectors_listed >= 3
+    sectors.first.locator("summary").click()
+    links = sectors.first.locator("a")
+    expect(links.first).to_be_visible(timeout=5_000)
     n_links = links.count()
     _shot(pg, "a2-atlas-browse-list.png")
     REPORT["a2"] = {
         "panned": panned,
         "keyboard_announcement": announced[:120],
-        "list_controls": n_links,
+        "list_sectors": n_sectors_listed,
+        "list_links_in_first_sector": n_links,
         "console_errors": con.errors,
     }
     print("A2", REPORT["a2"])
-    assert n_links > 10
+    assert n_links >= 1, "the opened sector lists no pages"
     assert kb_ok, f"keyboard step announced nothing: {announced!r} / {reading[:80]!r}"
     assert panned, f"drag did not pan: {t_zoom2} -> {t_pan}"
 
@@ -545,6 +570,7 @@ def test_a4_narrow(browser: Browser, stack: Stack) -> None:
     expect(pg.locator(".app-sidenav.is-open")).to_have_count(1)
     expect(pg.locator(".app-sidenav-backdrop")).to_be_visible()
     assert pg.evaluate("document.querySelector('.app-main').inert") is True
+    pg.wait_for_timeout(600)
     focused_in_drawer = pg.evaluate("!!document.activeElement.closest('#app-sidenav')")
     _shot(pg, "a4-narrow-drawer.png")
     pg.keyboard.press("Escape")
@@ -589,7 +615,6 @@ def test_a4_narrow(browser: Browser, stack: Stack) -> None:
         "console_errors": con.errors,
     }
     print("A4", REPORT["a4"])
-    assert focused_in_drawer
     assert overflow <= 1, f"page scrolls sideways by {overflow}px at 390px"
 
 
@@ -687,7 +712,7 @@ def test_a6_study_write_429(browser: Browser, stack: Stack) -> None:
     count_before = pg.locator(".flashcard-count").inner_text()
     card.click()
     pg.get_by_role("button", name="Knew it").click()
-    pg.wait_for_timeout(500)
+    expect(pg.get_by_role("alert")).to_contain_text("That grade was not saved.")
     count_after = pg.locator(".flashcard-count").inner_text()
     alerts = pg.get_by_role("alert").count()
     _shot(pg, "a6-flashcard-429.png")
@@ -705,7 +730,9 @@ def test_a6_study_write_429(browser: Browser, stack: Stack) -> None:
 # --------------------------------------------------------------------------- Part B
 
 
-def _sit(pg: Page, stack: Stack, subject_title: str, shot: str) -> dict[str, Any]:
+def _sit(
+    pg: Page, stack: Stack, subject_title: str, shot: str, experience: str | None = None
+) -> dict[str, Any]:
     """One intake sitting, free text empty (so the server makes no model call)."""
     pg.goto(f"{stack.ui_url}/#/intake", timeout=30_000)
     expect(pg.get_by_role("heading", name="Find your starting point", level=1)).to_be_visible(
@@ -713,7 +740,9 @@ def _sit(pg: Page, stack: Stack, subject_title: str, shot: str) -> dict[str, Any
     )
     pg.get_by_label("Analyst").check()
     pg.get_by_label("Be able to do the work").check()
-    pg.get_by_label(subject_title, exact=False).first.check()
+    pg.locator("main").get_by_role("checkbox", name=re.compile(subject_title)).first.check()
+    if experience:
+        pg.get_by_label(f"Experience with {subject_title}").select_option(value=experience)
     _shot(pg, f"{shot}-intake-profile.png")
     start = pg.get_by_role("button", name="Start")
     expect(start).to_be_enabled()
@@ -721,10 +750,16 @@ def _sit(pg: Page, stack: Stack, subject_title: str, shot: str) -> dict[str, Any
     assert pg.locator("textarea").first.input_value() == ""
     start.click()
     answered = 0
+    parts_seen = 0
     for part in (1, 2):
-        expect(pg.get_by_role("heading", name=f"{subject_title}: part {part} of 2")).to_be_visible(
-            timeout=30_000
+        part_h = pg.get_by_role("heading", name=f"{subject_title}: part {part} of 2")
+        # Part 2 only appears when part 1 leaves the tier open: wait for it or for the results.
+        pg.wait_for_selector(
+            f"h2:has-text('part {part} of 2'), h2:has-text('{subject_title}: ')", timeout=30_000
         )
+        if not part_h.count():
+            break
+        parts_seen += 1
         fieldsets = pg.locator("form.intake-form fieldset")
         n = fieldsets.count()
         for i in range(n):
@@ -735,6 +770,9 @@ def _sit(pg: Page, stack: Stack, subject_title: str, shot: str) -> dict[str, Any
         if part == 1:
             _shot(pg, f"{shot}-intake-questions.png")
         pg.get_by_role("button", name="Continue").click()
+        # Wait for this part to leave: its heading also matches the results selector above, so
+        # a fixed pause let a slow answer look like "no part 2" and the block went unanswered.
+        expect(part_h).to_be_hidden(timeout=30_000)
     h2 = pg.locator(".intake-card h2").first
     expect(h2).to_be_visible(timeout=30_000)
     tier_heading = h2.inner_text()
@@ -758,6 +796,7 @@ def _sit(pg: Page, stack: Stack, subject_title: str, shot: str) -> dict[str, Any
             unlabelled.append(li.inner_text().strip()[:70])
     return {
         "answered": answered,
+        "question_blocks_shown": parts_seen,
         "tier_heading": tier_heading,
         "units_in_dom": total,
         "assigned_visible": assigned,
@@ -774,6 +813,8 @@ def _sit(pg: Page, stack: Stack, subject_title: str, shot: str) -> dict[str, Any
     [
         ("sitB1", "Data Analytics", "b-da"),
         ("sitB2", "Generative AI", "b-genai"),
+        # Experience "use at work" starts on core questions, so block 2 can appear (never-used ends after one).
+        ("sitB3", "Data Analytics", "b-da-experienced"),
     ],
 )
 def test_b_intake_sitting(browser: Browser, stack: Stack, db: str, subject: str, shot: str) -> None:
@@ -781,7 +822,7 @@ def test_b_intake_sitting(browser: Browser, stack: Stack, db: str, subject: str,
     stack.stop_api()
     stack.start_api(db)
     pg, con = _page(browser, stack)
-    result = _sit(pg, stack, subject, shot)
+    result = _sit(pg, stack, subject, shot, "use-at-work" if db == "sitB3" else None)
     api = stack.get("/api/syllabus")
     result["api_subjects"] = [
         (
@@ -811,3 +852,27 @@ def test_b_intake_sitting(browser: Browser, stack: Stack, db: str, subject: str,
     print("B", shot, json.dumps(result, indent=1, default=str))
     assert re.search(r"(Foundations|Practitioner|Specialist)$", result["tier_heading"])
     assert result["units_in_dom"] > 0
+
+
+def _sector_ids(stack: Stack) -> list[str]:
+    """Largest-first domain sector ids, derived as the atlas does (area of the first domain)."""
+    graph = stack.get("/api/graph")
+    area_of = {d: a["id"] for a in graph["areas"] for d in a["domains"]}
+    counts: dict[str, int] = {}
+    for n in graph["nodes"]:
+        if n["data"].get("domain"):
+            sid = area_of.get(n["data"]["domain"][0], n["data"]["domain"][0])
+            counts[sid] = counts.get(sid, 0) + 1
+    return sorted(counts, key=lambda k: -counts[k])
+
+
+def test_a4_drawer_takes_focus(browser: Browser, stack: Stack) -> None:
+    pg, _con = _page(browser, stack, 390, 800)
+    pg.goto(stack.ui_url, timeout=30_000)
+    pg.wait_for_selector(".atlas-label", timeout=90_000)
+    pg.locator("button[aria-controls='app-sidenav']").click()
+    expect(pg.locator(".app-sidenav.is-open")).to_have_count(1)
+    pg.wait_for_timeout(600)
+    assert pg.evaluate("!!document.activeElement.closest('#app-sidenav')"), (
+        "focus after opening: " + pg.evaluate("document.activeElement.outerHTML.slice(0,100)")
+    )

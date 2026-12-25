@@ -107,6 +107,7 @@ export function FlashcardsView({
   const [pos, setPos] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [inDepth, setInDepth] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   useDocumentTitle(pageTitle(deck?.id === deckId ? deck.title : "Loading…", "Flashcards"));
 
   useEffect(() => {
@@ -153,11 +154,17 @@ export function FlashcardsView({
   };
   const grade = (result: "knew" | "missed") => {
     if (!card) return;
+    setSaveFailed(false);
+    // A refused save (429, 500) resolves with !ok, so it has to be checked: the card still moves
+    // on, and the learner is told the grade was lost.
     void apiFetch("/api/courses/flashcard-results", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ deck: deck.id, card: card.id, result }),
-    }).then(invalidateLearning, () => undefined);
+    }).then(
+      (r) => (r.ok ? invalidateLearning() : setSaveFailed(true)),
+      () => setSaveFailed(true),
+    );
     setGraded((g) => new Set(g).add(card.id));
     if (mode === "due") {
       // Graded either way means not due again today: a miss comes back tomorrow.
@@ -175,6 +182,7 @@ export function FlashcardsView({
         <h1 className="course-page-title course-page-title--overview">{deck.title}</h1>
         <VoiceDrawer key={`voice-${deck.id}`} subject={deck.id} target={{ mode: "flashcard", deck: deck.id }} />
         <StudyFilter cards={deck.cards} mode={mode} graded={graded} onChange={study} />
+        {saveFailed && <p className="slides-status" role="alert">That grade was not saved.</p>}
         {!card ? (
           <p className="flashcard-done">Nothing left to study today in this deck.</p>
         ) : (

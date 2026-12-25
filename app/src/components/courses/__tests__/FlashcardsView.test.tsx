@@ -143,6 +143,18 @@ describe("FlashcardsView", () => {
     await userEvent.click(screen.getByRole("button", { pressed: false }));
     await userEvent.click(screen.getByRole("button", { name: "Knew it" }));
     expect(screen.getByText("Second question")).toBeTruthy();
+    expect(await screen.findByRole("alert")).toHaveTextContent("not saved");
+  });
+
+  it("says the grade was not saved when the server refuses it", async () => {
+    const fetchMock = stubDeck();
+    render(<FlashcardsView deckId="c1/m1" />);
+    await screen.findByText("First question");
+    fetchMock.mockResolvedValueOnce(new Response("{}", { status: 429 }));
+    await userEvent.click(screen.getByRole("button", { pressed: false }));
+    await userEvent.click(screen.getByRole("button", { name: "Knew it" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("not saved");
+    expect(screen.getByText("Second question")).toBeTruthy();
   });
 
   it("says so when there is no deck", async () => {
