@@ -2,7 +2,7 @@
 title: Context Retrieval Strategies
 tags: [context, rag, llm, agents, concept]
 summary: The shift from pre-computed retrieval (decide relevance before inference) to just-in-time context (agent loads what it needs during inference) — with the hybrid default and the pre-retrieval pipeline ordering.
-updated: 2026-12-18
+updated: 2026-12-25
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--04-retrieval.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context--notes--03-retrieval-strategies.md
@@ -287,3 +287,4 @@ let the model resolve conflicts.
 - [[Progressive Disclosure and Skill Packs at Library Scale]] — instance-of
 - [[ParSer Parallel Chunk Reading]] — instance-of
 - [[Intent-Gated Customer Context]] — instance-of (selecting data by detected intent)
+- [[Query-Conditioned Extractive Highlights]] — instance-of (query-conditioned snippet extraction at search time)

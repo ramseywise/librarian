@@ -2,8 +2,9 @@
 title: Agentic Engineering and the New SDLC
 tags: [llm, agents, infra, concept]
 summary: "The vibe-coding-to-agentic-engineering stakes spectrum, how each SDLC phase shifts when agents do the implementation, the conductor/orchestrator role split, the 80% problem, and the TCO argument for investing in the harness."
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
+  - data/raw/youtube/2026-12-16-aiengineer-hands-on-gitar-an-ai-code-verification-agent-for-y-e3c760ff-cleaned.md
   - data/raw/repos/learn-ai-engineering/generative-ai--03-agentic-foundations--agents-google-adk.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--agents-google-adk.md
   - data/raw/papers/2026-11-06-agarwal-2026-ai-ides-or-autonomous-agents.md
@@ -148,6 +149,19 @@ a methodology preference, is the right frame for the decision.
 - **Quality side (same study):** static-analysis warnings rose 17.73% (agent-first) and 19.00% (IDE-first, not significant), and cognitive complexity rose 34.85% and 42.87%, both significant. Duplication changes were small and not significant. The authors read this as agent-induced complexity debt; that reading, and their prescriptions (complexity-aware review, routine refactoring, tests), are not tested.
 - **Developer study (Huang et al., preprint):** 13 experienced developers observed for one 45-minute session each, plus a survey of 99 respondents out of 249 replies. Nine of 13 reviewed every change; the median was 1.8 plan steps executed per prompt; eight of 13 said the agent did more than asked. In survey mentions, following a well-defined plan was judged suitable 28 to 2, writing tests 19 to 2, while generating code in one shot with no edits or checks was 5 to 23. No respondent called agents suitable for fully autonomous operation. All figures are hand-coded counts, and no agent accuracy was measured.
 
+## AI code verification in CI: one vendor workshop (Gitar, self-reported)
+
+A Sonar workshop on its Gitar product (AI Engineer talk, auto captions, low confidence) frames the review phase above as a bottleneck: agents produce changes faster than people can review them, queues grow, and incidents are said to scale with the rate of change because agents ignore conventions and architecture. Everything below is the vendor's own account (self-reported); no outcome numbers were given.
+
+- **Intent bugs, not only defects.** The demo's first pull request let ticket holders transfer tickets. Gitar's out-of-the-box review flagged that the original buyer could still cancel and refund after transferring, which invalidates the recipient's ticket; the speaker called it an issue of intent rather than an engineering defect.
+- **Context outside the agent's view.** Conventions held in a senior engineer's head or an external wiki are invisible to a reviewer agent. The product reads markdown files under a `.gitar/review` directory as steering context; the demo file stated an all-in pricing rule (the displayed price includes every mandatory fee; checkout never charges more).
+- **Rules as triggers.** A rule is a condition-to-action pair: when a pull request changes how prices are calculated or returned, post a "price display check" comment with a table of endpoints, fields and whether each is all-in. This gives a human reviewer a fixed checklist on the pull request.
+- **CI failure diagnosis and gated auto-merge.** With GitHub auto-merge allowed and a branch ruleset requiring the test workflow to pass, the third pull request failed a "ticket cannot be scanned twice" test. Gitar attributed it to a refactor that dropped a checked-in guard. Two comment-enabled settings (auto-apply of fixes, auto-merge) let it fix and merge once CI was green; an org-level dashboard setting is said to do the same per repository.
+- **Complement, not replacement.** The speaker stressed that a probabilistic AI reviewer sits beside deterministic rules-based analysis, not instead of it.
+- **Claimed further features, not demonstrated:** checking a pull request against its Jira or Linear ticket, learning conventions and false positives from reviewer feedback weighted by seniority, cross-repository and cross-PR break detection, and a security mode.
+
+The workshop shows the pattern of tests-as-gate plus a review agent with written intent; it gives no evidence on false-positive rate or fix quality.
+
 ## Limits
 
 - Agarwal et al. concede some significant pre-treatment coefficients for warnings and complexity, intent-to-treat estimates that cannot measure usage intensity, attribution errors that probably attenuate effects, a small IDE-first sample (so the IDE-first warnings result is weak), non-random assignment between the two groups, and a single 6-month horizon. They treat "agent" as a bundle of about 12 tools. Internal inconsistency: the adoption window is May to July 2025 in the Figure 1 caption but April to June in the body.
@@ -162,3 +176,4 @@ a methodology preference, is the right frame for the decision.
 - [[SKILL.md Pattern]] — instance-of (dynamic context loaded on demand)
 - [[Git Branch Triage]] — related (branch hygiene when agents leave in-flight work behind)
 - [[TypeScript any Escapes]] — related (lint rules that are correctness gates, not style)
+- [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — instance-of

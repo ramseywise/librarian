@@ -12,7 +12,7 @@ sources:
 Canonical list of all wiki pages, grouped by domain (the primary retrieval axis).
 Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 
-**2088 pages** across 17 domains.
+**2090 pages** across 17 domains.
 
 ## Programming
 
@@ -1103,6 +1103,7 @@ Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 - [[PRO-LONG Programmatic Memory]] — PRO-LONG keeps a lossless append-only log of everything an agent observes and does, and lets a coding agent read it back with grep, Python and file tools; it raised pass@1 on ARC-AGI-3 and NetHack over the same agent without a log (self-reported).
 - [[Progressive Disclosure and Skill Packs at Library Scale]] — He et al. (2026) turn long books into skill packs an agent harness reads on demand; a flat pack (one SKILL.md with a chunk index) usually beat raw text, a hierarchical pack and hybrid RAG, but gains depend on task, language and harness (self-reported).
 - [[Protocol Shells]] — Pseudo-code prompt structure (name, intent, input, process, output) from a no-code context-engineering track — the explicit four parts measurably improve consistency, but the syntax itself has no special power; a markdown prompt with the same sections performs about the same.
+- [[Query-Conditioned Extractive Highlights]] — A search API can return, per result, only verbatim snippets chosen by a model that reads the query, so an agent spends tokens on the relevant passage instead of the whole page; the query therefore has to carry detail, unlike a keyword search.
 - [[Query-Only Test-Time Training (qTTT)]] — qTTT caches the key/value states of a long prompt and then takes a few gradient steps on the query projection alone, on the model's own context, to counter score dilution in softmax attention; with Qwen3-4B it beats a FLOP-matched thinking budget on LongBench-v2 and ZeroScrolls (self-reported).
 - [[Reasoning State Pass-Back]] — The server renders API messages into one token stream through a model-specific chat template, so mislabelled roles change behaviour (a tool result sent as a user turn can reset reasoning mid-task), and current reasoning models expect their prior reasoning returned verbatim inside the tool loop — stripping it makes agents repeat ruled-out hypotheses.
 - [[ReContext Attention Evidence Replay]] — ReContext, a training-free harness, scores context tokens by attention from the last eight prompt tokens, copies the top sentences into a pool and replays them before the question; mean accuracy rose 0.24 to 0.30 across eight datasets (self-reported).
@@ -1233,6 +1234,7 @@ Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 - [[SeeAct Grounding Strategies]] — SeeAct splits a web task step into planning in text and then grounding the plan to a page element; three grounding strategies are compared, with textual choice lists beating image annotation and attribute matching, and a gap to oracle grounding that is self-reported at 13.3 points online.
 - [[Self-Improvement Flywheel]] — A four-stage loop (generate, evaluate, learn, deploy) with the R5 operational model, planner-plus-scorer, synthetic data and coevolution, from a pattern book whose cost figures are uncited.
 - [[Session Tainting]] — Once a session has touched both untrusted content and sensitive data, code blocks every external-communication tool for the rest of that session; a runtime, per-session version of cutting a leg of the lethal triad (Oso, self-reported).
+- [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — A product-signal pipeline that buffers and groups reports before any agent runs, researches whether a problem is actionable, emits a report or a pull request, and re-checks the fix after merge; described by one vendor engineer, all figures self-reported.
 - [[Skill Authoring Discipline]] — How to write a skill rather than what a skill is — the description as routing logic under a token/precision tension, negative examples as the higher-leverage half, explicit invocation where routing must be deterministic, and why skills plus network access is an exfiltration path.
 - [[Skill Verification Levels and the Biconditional Check]] — Metere's design treats a skill as untrusted code until verified, gates human approval by a fixed four-level verification enum, and checks that the world matches the approved-and-executed audit log (the biconditional); the OSS runtime reached 76.3% recall at 0.0% false positives on LLM-generated payloads in the author's own harness (self-reported).
 - [[SkillWeaver Compositional Skill Routing]] — SkillWeaver routes a multi-skill query by decomposing it, retrieving skills per sub-task and composing them; its SAD step re-decomposes with retrieved skill names as hints, lifting exact step-count accuracy from 51.0% to 67.7% on the authors' CompSkillBench (self-reported).

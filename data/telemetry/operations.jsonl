@@ -17,3 +17,4 @@
 {"date": "2026-11-19", "op": "ingest", "detail": "llm-fundamentals follow-up (C1-C3): 26 sources -> 1 new, 26 updated; 4 GenAI for Dummies chapters not ingested"}
 {"date": "2026-12-18", "op": "ingest", "detail": "data/raw/web/ -> 7 new, 36 updated, 154 links, 0 conflicts"}
 {"date": "2026-12-18", "op": "ingest", "detail": "data/raw/web/ -> 11 new, 43 updated, 189 links, 0 conflicts"}
+{"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 2 new, 8 updated, 20 links, 0 conflicts"}

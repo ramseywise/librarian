@@ -2,8 +2,9 @@
 title: Harness Orchestration
 tags: [llm, agents, infra, concept]
 summary: "Subagents are a context management technique before they are an architecture — isolate as a firewall, define the task graph before parallelizing, and treat the four multi-agent failure modes as harness bugs; label sources and synthesize before delegating."
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
+  - data/raw/youtube/2026-12-16-aiengineer-build-your-first-kiro-crew-app-arundeep-nagaraj-da-5f1b2f59-cleaned.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--07-orchestration.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--07-orchestration.md
   - data/raw/papers/2026-11-06-dibia-2024-autogen-studio.md
@@ -225,6 +226,15 @@ These are book chapters with no experiments; each point is the author's claim.
 - **Tool selection and topology (Albada ch. 5):** start with the simplest planning approach that fits. Semantic tool selection (embed the tool catalogue once, embed the query with the same model) is called the most common and recommended for most cases; hierarchical selection is slower, often more accurate, and only worth it with many similar tools. Cap chain length because errors compound; use a chain for linear tasks and a graph only to branch and consolidate, with capped depth and branching and a unit test for each router. The chapter's code listings are partly broken and its LangChain agent types have dated.
 - **Plan-execute engine (Rothman, Context Engineering for Multi-Agent Systems, ch. 4):** a Planner emits a JSON plan, an Executor runs it, and a Tracer records plan, resolved inputs and outputs. An Agent Registry's capability descriptions are the Planner's context, and `$$STEP_N_OUTPUT$$` placeholders chain outputs. The chapter shows one worked run with no evaluation or baseline; the plan is not re-planned on failure, no reflection step is built despite the name, and its "MCP" is a homegrown message envelope.
 - **Interaction design (Albada ch. 3):** expose autonomy as adjustable levels (manual, ask, agent) with stated risks, decide up front which experiences are synchronous and which asynchronous, and on failure explain, preserve progress and escalate to a human. The chapter reports no user study, and its only figures are uncited speech and reading rates.
+
+## A vendor workshop: a board interface over parallel fixer and reviewer sub-agents
+
+Source: an AWS workshop on Kiro Crew (auto-captioned, low confidence; a vendor describing its own product, so every product claim below is self-reported).
+
+- **Interface follows the work.** The speakers argue chat is not the right surface for all agent work: a list suits a laundry list of tasks, a queue suits tickets, a board suits staged work and a pipeline suits a series of steps. Kiro Crew calls such a custom surface an "app": an agent plugin (skills plus MCP servers) that also carries cron jobs, memory, calls to the harness API and a UI bundle (self-reported). They also say a long chat can lose older cards from context, while a board kept inside the harness does not (self-reported claim, not measured).
+- **Issue factory.** The speakers say the Kiro Crew repository gets about 195 issues a day (self-reported) and runs an issue-to-fix flow on it: a bug is reproduced, fixed and merged; a feature request goes through triage first. Issues move through labels, and a human is pulled in only when needed.
+- **Workshop build.** The sample app triages about 100 mocked issues for a small CLI called jot. A reproducer agent adds the real failing command and its output to each bug card, so the maintainer can agree, reject or park from evidence. Choosing "agree" starts a session in which the main agent invokes fixer and reviewer sub-agents that run in a loop until the checks are green; sub-agents work in parallel and can be queued when memory is tight. The agent never merges: the human approves a diff in a ready-to-merge lane, though the speakers say auto-merge on conditions could be added. In the demo about 12 bugs reached the fix-and-review stage.
+- **Caveat.** No evaluation of fix quality, cost or failure rate is given; it is a guided demo on mocked issues.
 
 ## See Also
 - [[Loop Detection and the Two-Retry Rule]] <!-- auto-linked -->

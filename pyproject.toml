@@ -24,11 +24,13 @@ dependencies = [
     # Login: the OAuth code flow with Google and GitHub (librarian.accounts.oauth).
     "authlib>=1.9.12",
     "zstandard>=0.26.0",
+    "youtube-transcript-api>=1.2.6",
 ]
 
 [project.scripts]
 librarian = "librarian.cli:main"
 codemap = "librarian.tools.codemap.__main__:main"
+codemap-watch = "librarian.tools.codemap.watch:main"
 presenter = "librarian.tools.presenter.__main__:main"
 cartographer = "librarian.tools.cartographer.__main__:main"
 

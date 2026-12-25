@@ -133,6 +133,8 @@ data/courses/**/slides/lectures/.preview/
 
 # Personal codemap repo list (copy src/librarian/tools/codemap/repos.txt)
 src/librarian/tools/codemap/repos.local.txt
+# Mirrors of watched GitHub repos (codemap-watch): other people's code, never committed
+.codemap_watch/
 
 # Prebuilt content mounted into the container (compose ./content); built locally, never tracked.
 /content/

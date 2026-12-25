@@ -2,7 +2,7 @@
 title: Learned Comment Ranker with a Behavioural Label
 tags: [harness, pattern]
 summary: Atlassian's code-review agent filters LLM comments with a small fine-tuned ModernBERT classifier trained on whether the PR author changed code after the comment, not on human ratings; reported to lift resolution rate from about 33% to 40-45% (self-reported).
-updated: 2026-12-18
+updated: 2026-12-25
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-llmops-database-ml-based-comment-ranker-for-llm-33fdc5ae.md
 ---
@@ -40,3 +40,4 @@ A learned post-generation filter: the LLM produces many candidate outputs, a sma
 - [[TestGen-LLM Filter Cascade]] — alternative-to (deterministic post-generation filters instead of a learned one)
 - [[Cheap-First Gating and Model Cascades]] — related (a cheap scorer gating what reaches the user or the expensive step)
 - [[User Feedback Loops]] — prerequisite-for (implicit behavioural signal used as the training label)
+- [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — related (ranks reports by predicted open/action/fix)

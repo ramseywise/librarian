@@ -89,6 +89,10 @@ deck-check:  ## Fail if a built deck no longer matches its yaml; decks not built
 codemap-reindex:
 	uv run codemap
 
+codemap-watch:  ## Pull the watched GitHub repos (watch_repos.txt), then reindex
+	uv run codemap-watch
+	uv run codemap
+
 codemap-api:
 	uv run uvicorn librarian.tools.codemap.api:app --reload --host $${CODEMAP_API_HOST:-127.0.0.1} --port $${CODEMAP_API_PORT:-8100}
 
@@ -218,6 +222,7 @@ help:
 	@echo "install-codemap  — uv sync --extra codemap"
 	@echo "install-presenter — uv sync --extra presenter"
 	@echo "codemap-reindex  — reindex repos in codemap repos.local.txt (else repos.txt) → .code_index.duckdb"
+	@echo "codemap-watch    — pull watched GitHub repos into .codemap_watch/, then reindex"
 	@echo "codemap-api      — start Codemap Query API (port 8100)"
 	@echo "setup-ollama     — pull the configured Ollama model"
 	@echo "test             — run unit tests (no servers needed)"

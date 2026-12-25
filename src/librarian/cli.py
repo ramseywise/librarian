@@ -161,6 +161,9 @@ GROUPS: dict[str, dict[str, Verb]] = {
         "repos": Verb("librarian.ingest.scrape_repos:main", help="repos in repos.txt"),
         "feeds": Verb("librarian.ingest.scrape_feeds:main", help="RSS/blog feeds"),
         "arxiv": Verb("librarian.ingest.scrape_arxiv:main", help="arXiv papers"),
+        "youtube": Verb(
+            "librarian.ingest.scrape_youtube:main", help="subscribed channels, with transcripts"
+        ),
         "bookmarks": Verb("librarian.ingest.scrape_bookmarks:main", help="saved web pages"),
         "extractions": Verb(
             "librarian.ingest.scrape_extractions:main", help="course reading extractions"

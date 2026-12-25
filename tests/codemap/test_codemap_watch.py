@@ -1,0 +1,204 @@
+"""The watched-repo mirror: watchlist parsing, star sync, pull state and the changes report.
+
+Git runs against a local repository in a temp directory; nothing here touches the network.
+"""
+
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from librarian.tools.codemap import watch
+from librarian.tools.codemap.watch import WatchedRepo
+
+
+def _git(cwd: Path, *args: str) -> str:
+    return subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        cwd=cwd,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
+@pytest.fixture
+def upstream(tmp_path: Path) -> Path:
+    """A local repository with one commit, standing in for a GitHub remote."""
+    repo = tmp_path / "upstream"
+    repo.mkdir()
+    _git(repo, "init", "--quiet", "--initial-branch=main")
+    (repo / "a.py").write_text("def a():\n    return 1\n")
+    _git(repo, "add", "a.py")
+    _git(repo, "commit", "--quiet", "-m", "first")
+    return repo
+
+
+@pytest.fixture
+def local_urls(monkeypatch: pytest.MonkeyPatch, upstream: Path) -> None:
+    """Every watched repo clones from the local upstream instead of github.com."""
+    monkeypatch.setattr(WatchedRepo, "url", property(lambda self: str(upstream)))
+
+
+def test_parse_reads_state_name_and_scope() -> None:
+    repos = watch.parse_watchlist(
+        "# comment\n\non  | Owner/Repo | agents | with a pipe\noff | a/b.c | other\n"
+    )
+    assert repos == [
+        WatchedRepo("Owner/Repo", "agents | with a pipe", True),
+        WatchedRepo("a/b.c", "other", False),
+    ]
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["on | not-a-repo | x", "maybe | a/b | x", "on | a/b", "on | a/b/c | x", "on | ../b | x"],
+)
+def test_parse_rejects_a_malformed_line(line: str) -> None:
+    with pytest.raises(ValueError, match="line 1"):
+        watch.parse_watchlist(line)
+
+
+def test_parse_rejects_a_repeated_repo_whatever_the_case() -> None:
+    with pytest.raises(ValueError, match="listed twice"):
+        watch.parse_watchlist("on | a/b | x\noff | A/B | y\n")
+
+
+def test_slug_is_a_single_lowercase_directory_name() -> None:
+    assert WatchedRepo("Future-House/paper-qa", "", True).slug == "future-house--paper-qa"
+
+
+def test_shipped_watchlist_parses() -> None:
+    repos = watch.load_watchlist()
+    assert repos, "watch_repos.txt is empty"
+    assert len({r.slug for r in repos}) == len(repos)
+    assert any(r.enabled for r in repos)
+
+
+def test_sync_stars_appends_new_ones_and_never_touches_existing_lines(tmp_path: Path) -> None:
+    path = tmp_path / "watch.txt"
+    path.write_text("off | a/b | turned off by hand\n")
+
+    added = watch.sync_stars(path, [("A/B", "still starred"), ("c/d", "new | one\nline two")])
+
+    assert added == ["c/d"]
+    repos = watch.load_watchlist(path)
+    assert repos[0] == WatchedRepo("a/b", "turned off by hand", False)
+    assert repos[1] == WatchedRepo("c/d", "new / one line two", True)
+    assert watch.sync_stars(path, [("c/d", "")]) == []
+
+
+def test_sync_stars_gives_an_empty_description_a_scope(tmp_path: Path) -> None:
+    path = tmp_path / "watch.txt"
+    watch.sync_stars(path, [("a/b", "")])
+    assert watch.load_watchlist(path) == [WatchedRepo("a/b", "starred", True)]
+
+
+def test_select_opts_in_a_named_off_repo_and_rejects_an_unknown_one() -> None:
+    repos = [WatchedRepo("a/b", "x", False), WatchedRepo("c/d", "y", True)]
+    assert watch._select(repos, None) == repos
+    assert watch._select(repos, ["A/B"]) == [WatchedRepo("a/b", "x", True)]
+    with pytest.raises(ValueError, match="not in the watchlist"):
+        watch._select(repos, ["e/f"])
+
+
+@pytest.mark.usefixtures("local_urls")
+def test_pull_changes_and_mark_audited(tmp_path: Path, upstream: Path) -> None:
+    mirror = tmp_path / "mirror"
+    repo = WatchedRepo("o/r", "scope", True)
+    off = WatchedRepo("o/off", "scope", False)
+
+    assert watch.pull_all([repo, off], mirror) == {"o/r": "new"}
+    assert (mirror / "o--r" / "a.py").is_file()
+    assert not (mirror / "o--off").exists()
+    first = watch.load_state(mirror)["o/r"]["head"]
+    assert first == _git(upstream, "rev-parse", "HEAD")
+
+    # Never audited: reported as new, with no diff to read.
+    report = watch.changes(repo, mirror, watch.load_state(mirror))
+    assert report is not None and "never audited" in report
+
+    assert watch.mark_audited([repo], mirror) == ["o/r"]
+    assert watch.changes(repo, mirror, watch.load_state(mirror)) is None
+    assert watch.mark_audited([repo], mirror) == []
+    assert watch.pull_all([repo], mirror) == {"o/r": "unchanged"}
+
+    (upstream / "b.py").write_text("def b():\n    return 2\n")
+    _git(upstream, "add", "b.py")
+    _git(upstream, "commit", "--quiet", "-m", "add b")
+
+    assert watch.pull_all([repo], mirror) == {"o/r": "moved"}
+    report = watch.changes(repo, mirror, watch.load_state(mirror))
+    assert report is not None
+    assert "1 commit(s)" in report and "add b" in report and "b.py" in report
+    # The audited mark only moves when asked.
+    assert watch.load_state(mirror)["o/r"]["audited"] == first
+
+
+@pytest.mark.usefixtures("local_urls")
+def test_pull_repairs_a_broken_checkout_and_follows_a_force_push(
+    tmp_path: Path, upstream: Path
+) -> None:
+    mirror = tmp_path / "mirror"
+    repo = WatchedRepo("o/r", "scope", True)
+    watch.pull_all([repo], mirror)
+
+    # A checkout that died half way: the file is gone from the working tree.
+    (mirror / "o--r" / "a.py").unlink()
+    assert watch.pull_all([repo], mirror) == {"o/r": "unchanged"}
+    assert (mirror / "o--r" / "a.py").is_file()
+
+    (upstream / "a.py").write_text("def a():\n    return 9\n")
+    _git(upstream, "commit", "--quiet", "--amend", "-am", "rewritten")
+    assert watch.pull_all([repo], mirror) == {"o/r": "moved"}
+    assert "return 9" in (mirror / "o--r" / "a.py").read_text()
+
+
+def test_a_failed_clone_is_reported_and_leaves_no_state(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(WatchedRepo, "url", property(lambda self: str(tmp_path / "missing")))
+    mirror = tmp_path / "mirror"
+    assert watch.pull_all([WatchedRepo("o/r", "s", True)], mirror) == {"o/r": "failed"}
+    assert watch.load_state(mirror) == {}
+
+
+@pytest.mark.usefixtures("local_urls")
+def test_mirrored_repos_lists_only_cloned_on_repos(tmp_path: Path) -> None:
+    mirror = tmp_path / "mirror"
+    path = tmp_path / "watch.txt"
+    path.write_text("on | o/r | x\non | o/notyet | y\noff | o/off | z\n")
+    watch.pull_all([WatchedRepo("o/r", "x", True)], mirror)
+
+    assert watch.mirrored_repos(path, mirror) == [("o--r", mirror / "o--r")]
+
+
+def test_unreadable_state_is_treated_as_empty(tmp_path: Path) -> None:
+    (tmp_path / watch.STATE_FILENAME).write_text("{not json")
+    assert watch.load_state(tmp_path) == {}
+
+
+def test_main_list_and_unknown_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("CODEMAP_WATCH_DIR", str(tmp_path / "mirror"))
+    path = tmp_path / "watch.txt"
+    path.write_text("on | o/r | x\noff | o/off | z\n")
+
+    assert watch.main(["--watch-file", str(path), "--list"]) == 0
+    out = capsys.readouterr().out
+    assert "on  o/r" in out and "off o/off" in out and "not pulled" in out
+
+    assert watch.main(["--watch-file", str(path), "--only", "x/y"]) == 1
+    assert "not in the watchlist" in capsys.readouterr().err

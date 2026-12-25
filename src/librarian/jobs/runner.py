@@ -156,6 +156,10 @@ JOBS: dict[str, Job] = {
         description="reindex the configured repos (no model involved)",
         commands=(("uv", "run", "codemap"),),
     ),
+    "codemap-watch": Job(
+        description="pull the watched GitHub repos, then reindex (no model involved)",
+        commands=(("uv", "run", "codemap-watch"), ("uv", "run", "codemap")),
+    ),
 }
 
 

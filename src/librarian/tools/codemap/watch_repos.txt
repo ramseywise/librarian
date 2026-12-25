@@ -1,0 +1,229 @@
+# Watched GitHub repos: mirrored by `uv run codemap-watch`, indexed by codemap, read by audits.
+# One per line:  on|off | owner/repo | scope
+# `on` = cloned into .codemap_watch/ and pulled on every run. `off` = listed, not mirrored.
+# Stars feed this file: `uv run codemap-watch --sync-stars` appends every starred repo not
+# listed here as `on`. Every star as of 2026-12-25 is listed below, so only later stars are new.
+# Try an `off` repo without editing: `uv run codemap-watch --only owner/repo`.
+
+# Agent building, harness and context engineering
+on  | walkinglabs/learn-harness-engineering | Harness engineering beginner tutorial, from 0 to 1
+on  | cobusgreyling/loop-engineering | Practical patterns, starters & CLI tools for loop engineering with AI coding agents. Desig
+on  | jasontang-ai/Context-Engineering | "Context engineering is the delicate art and science of filling the context window with ju
+on  | mksglu/context-mode | Free, local plugin that keeps tool output out of your coding agent's context window. Sandb
+on  | gsd-build/get-shit-done | A light-weight and powerful meta-prompting, context engineering and spec-driven developmen
+on  | mattpocock/skills | Skills for Real Engineers. Straight from my .agents directory.
+on  | humanlayer/humanlayer | multiplayer coding agent workspace
+on  | OneRedOak/claude-code-workflows | The best workflows and configurations I've developed, having heavily used Claude Code sinc
+on  | gmickel/flow-next | Turn a feature request into a pull request with a spec, automated cross-model review, live
+on  | FareedKhan-dev/all-agentic-architectures | 35 production-grade agentic AI architectures (Reflexion, LATS, GraphRAG, MemGPT, Voyager,
+on  | a2aproject/a2a-python | Official Python SDK for the Agent2Agent (A2A) Protocol
+on  | wassim249/fastapi-langgraph-agent-production-ready-template | A production-ready FastAPI template for building AI agent applications with LangGraph inte
+
+# RAG, memory and knowledge bases
+on  | ehl-markets/R2R | SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generation (RAG) wi
+on  | Future-House/paper-qa | High accuracy RAG for answering questions from scientific documents with citations
+on  | MemPalace/mempalace | The best-benchmarked open-source AI memory system. And it's free.
+on  | AgriciDaniel/claude-obsidian | Self-organizing AI second brain for Obsidian + Claude Code. Drop any source and Claude rea
+on  | undefined-ui/second-brain-os | Guides and resources for AI engineers: an agents course, five handbooks, a hands-on second
+on  | semantica-agi/semantica | Graph-Native Semantic Layer for Trustworthy Enterprise AI
+on  | KnowifyLab/Understand-Anything | Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph
+
+# Courses, guides and syllabi
+on  | dair-ai/Prompt-Engineering-Guide | 🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context enginee
+on  | dair-ai/AI-Papers-of-the-Week | 🔥Highlighting the top ML papers every week.
+on  | PacktPublishing/LLM-Engineers-Handbook | The LLM's practical guide: From the fundamentals to deploying advanced LLM and RAG apps to
+on  | ombharatiya/ai-system-design-guide | AI system design guide for engineers building production AI systems and evals.
+on  | alexeygrigorev/data-science-interviews | Data science interview questions and answers
+on  | dswh/ai-engineer-roadmap | A roadmap describing the required skills, learning resources and sample tools to become an
+on  | TimeCopilot/timecopilot | TimeCopilot: the Agentic Forecasting Framework. Built on LLMs and Time Series Foundation M
+
+# Relevant but large (over ~100 MB on GitHub): off until wanted
+off | alexeygrigorev/ai-engineering-field-guide | Research into AI engineering interview assignments, take-home challenges, and hiring pract
+off | bojieli/ai-agent-book | 《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码
+off | ruvnet/ruflo | 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomou
+off | panaversity/learn-agentic-ai | Learn Agentic AI using Dapr Agentic Cloud Ascent (DACA) Design Pattern and Agent-Native Cl
+off | infiniflow/ragflow | RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that gr
+off | microsoft/generative-ai-for-beginners | 21 Lessons, Get Started Building with Generative AI
+off | mrdbourke/pytorch-deep-learning | Materials for the Learn PyTorch for Deep Learning: Zero to Mastery course.
+off | e2b-dev/awesome-ai-agents | A list of AI autonomous agents
+off | DataTalksClub/llm-zoomcamp | LLM Zoomcamp - a free online course about real-life applications of LLMs. In 10 weeks you
+
+# Other stars: off
+off | dssg-nyc/nonprofit-success-ai | For Data Diplomats Project Management
+off | kitchen-engineer42/Anything2Ontology | Turn basically anything into a workspace ready for app-building.
+off | gogoymh/ontology-anything | Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-groun
+off | PacktPublishing/Building-AI-Agents-for-Finance | Building AI Agents for Finance, published by Packt
+off | dingran/quant-notes | Quantitative Interview Preparation Guide, updated version here ==>
+off | iamtodor/data-science-interview-questions-and-answers | Data science interview questions with answers. Not ideally (yet)
+off | kojino/120-Data-Science-Interview-Questions | Answers to 120 commonly asked data science interview questions.
+off | technologiestiftung/kulturkataster | Kulturkataster
+off | josephmisiti/awesome-machine-learning | A curated list of awesome Machine Learning frameworks, libraries and software.
+off | Pavankunchala/Reinforcement-learning-with-verifable-rewards-Learnings | RLVR Testing and Training
+off | Dongbumlee/ontosmith | A decision-model-based ontology & knowledge-graph builder — builds governed knowledge grap
+off | allenai/scibert | A BERT model for scientific text.
+off | AkariAsai/OpenScholar | This repository includes the official implementation of OpenScholar: Synthesizing Scientif
+off | neilsonnn/image-blaster | An image-to-world skillset for Claude.
+off | kramcat/CharacterAI | Unofficial Python API for character.ai
+off | nextlevelbuilder/ui-ux-pro-max-skill | An AI skill that provides design intelligence for building professional UI/UX across multi
+off | tifa365/awesome-berlin-data | Community list of open data sources, APIs, tools, applications, and resources for Berlin
+off | TencentCloud/TencentDB-Agent-Memory | TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, d
+off | akshayaggarwal99/jarvis-ai-assistant | Jarvis AI Assistant - Voice-powered AI assistant for Mac
+off | dileeppandey/hello-interview | Unique Conceptual Problems for Interviews.
+off | kaiwalyakoparkar/Data-Structures-And-Algorithm-Interview-Kit | Hello, this repo contains the result of my daily grind on Data structures and Algorithms..
+off | gostak-dd/condo_gpt | An intelligent assistant for querying and analyzing real estate condo data in Miami.
+off | gostak-dd/fifty-advanced-python-concepts | Fifty advanced Python concepts
+off | gostak-dd/AI-ML-Roadmap-from-scratch | Become skilled in Artificial Intelligence, Machine Learning, Generative AI, Deep Learning,
+off | glorynino/SmartMeetOS | MeetingOS is an agentic system that turns meetings into actions by transcribing conversati
+off | GengGao/hackathon-agent | Zero to Hero Hackathon Local Agent
+off | mufeedvh/code2prompt | A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt temp
+off | centre-for-humanities-computing/DaCy | DaCy: The State of the Art Danish NLP pipeline using SpaCy
+off | AKCodez/higgsfield-claude-skills | 19 Claude Code skills for Higgsfield AI — automate image generation, Seedance 2.0 video cr
+off | AkiraWinds/rag_poc | for Shine
+off | prasoon2211/DS-Notebooks | starred
+off | prasoon2211/bayesian_inference_talk | Slides and python notebook from the talk
+off | prasoon2211/SuperPrompt | SuperPrompt is an attempt to engineer prompts that might help us understand AI agents.
+off | prasoon2211/ai-chatbot-2 | starred
+off | prasoon2211/opencode | The open source coding agent.
+off | prasoon2211/vakya-web | Learn languages byt translating and listening to articles at your CEFR level
+off | ultraworkers/claw-code | An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and
+off | MohammadWasiq0786/Deeplearning.ai-RAG | Deeplearning.ai RAG
+off | ksm26/AI-Agentic-Design-Patterns-with-AutoGen | Learn to build and customize multi-agent systems using the AutoGen. The course teaches you
+off | ksm26/AI-Agents-in-LangGraph | Master the art of building and enhancing AI agents. Learn to develop flow-based applicatio
+off | dipanjanS/mastering-intelligent-agents-langgraph-workshop-dhs2025 | This repository will contain all the presentations, content, hands-on python notebooks for
+off | https-deeplearning-ai/ragchatbot-codebase | starred
+off | https-deeplearning-ai/sc-claude-code-files | starred
+off | varunneal/spotify-mcp | MCP to connect your LLM with Spotify.
+off | ballred/obsidian-claude-pkm | A complete starter kit for an Obsidian + Claude Code personal knowledge management system.
+off | PacktPublishing/Agentic-Architectural-Patterns-for-Building-Multi-Agent-Systems | Agentic Architectural Patterns for Building Multi-Agent Systems, published by Packt
+off | ofirpress/attention_with_linear_biases | Code for the ALiBi method for transformer language models (ICLR 2022)
+off | ed-donner/action | Repo to accompany Jon Krohn and Ed Donner's workshop on Agentic AI in Action at ODSC East
+off | PacktPublishing/Building-Autonomous-AI-Agents-with-LangGraph | starred
+off | getomni-ai/zerox | OCR & Document Extraction using vision models
+off | sorin-ionescu/prezto | The configuration framework for Zsh
+off | ReceiptManager/receipt-parser-legacy | A supermarket receipt parser written in Python using tesseract OCR
+off | naiveHobo/TextRank | Implementation of TextRank with the option of using pre-trained Word2Vec embeddings as the
+off | naiveHobo/InvoiceNet | Deep neural network to extract intelligent information from invoice documents.
+off | grainnemcknight/mental_health_chatbot | starred
+off | davidberenstein1957/crosslingual-coreference | A multi-lingual approach to AllenNLP CoReference Resolution along with a wrapper for spaCy
+off | johpetsc/invoices-classification | Electronic Invoices classification
+off | rising1/InvoiceClassification | starred
+off | dtemkin/receipt_classification | A simple model for processing, encoding and predicting the categories of receipt line item
+off | AlexGidiotis/Document-Classifier-LSTM | A bidirectional LSTM with attention for multiclass/multilabel text classification.
+off | lynnlangit/gcp-essentials | Sample code and notes for my GCP courses on LinkedIn Learning
+off | zamaniali1995/ml-pipeline | Our goal with this ML pipeline template is to create a user friendly utility to drasticall
+off | chammami/kaggle-competition-pipeline | This is an exemple of a full data pipeline used as a template for several ML competitions
+off | IcyAltair/mle-template | Classic MLE template with CI/CD pipelines
+off | 0xku/mlops | Template for data pipelines, ml workflows, api dev and monitoring
+off | amueller/introduction_to_ml_with_python | Notebooks and code for the book "Introduction to Machine Learning with Python"
+off | trekhleb/homemade-machine-learning | 🤖 Python examples of popular machine learning algorithms with interactive Jupyter demos an
+off | susanli2016/Machine-Learning-with-Python | Python code for common Machine Learning Algorithms
+off | enggen/Deep-Learning-Coursera | Deep Learning Specialization by Andrew Ng, deeplearning.ai.
+off | PacktPublishing/Python-Machine-Learning-Cookbook | Code files for Python-Machine-Learning-Cookbook
+off | greyhatguy007/Machine-Learning-Specialization-Coursera | Contains Solutions and Notes for the Machine Learning Specialization By Stanford Universi
+off | karpathy/char-rnn | Multi-layer Recurrent Neural Networks (LSTM, GRU, RNN) for character-level language models
+off | karpathy/ng-video-lecture | starred
+off | karpathy/minbpe | Minimal, clean code for the Byte Pair Encoding (BPE) algorithm commonly used in LLM tokeni
+off | karpathy/build-nanogpt | Video+code lecture on building nanoGPT from scratch
+off | karpathy/cryptos | Pure Python from-scratch zero-dependency implementation of Bitcoin for educational purpose
+off | karpathy/nanoGPT | The simplest, fastest repository for training/finetuning medium-sized GPTs.
+off | DataTalksClub/stock-markets-analytics-zoomcamp | Course Materials for Analytics in Stock Markets Zoomcamp
+off | DataTalksClub/mlops-zoomcamp | Free MLOps course from DataTalks.Club. Register here 👇🏼 to get notified about the next coh
+off | DataTalksClub/machine-learning-zoomcamp | Learn ML engineering for free in 4 months! Register here 👇🏼
+off | DataTalksClub/data-engineering-zoomcamp | Data Engineering Zoomcamp is a free 12-week course on building production-ready data pipel
+off | johnwmillr/SpoonacularAPI | 🥄Python wrapper for the Spoonacular API 🥄
+off | sumi14sept/RecipePuppy | The Recipe Puppy is an ingredient-based recipe search engine. The Recipe Puppy API gives d
+off | DanielaJigglypuff/VeganRecipiesV1 | I made a small python webscraping script for a particular website. If u run the code, you
+off | cameronjoejones/bbc-good-food-webscraper | webscraping recipes from BBC good food
+off | abdulfatir/twitter-sentiment-analysis | Sentiment analysis on tweets using Naive Bayes, SVM, CNN, LSTM, etc.
+off | cjhutto/vaderSentiment | VADER Sentiment Analysis. VADER (Valence Aware Dictionary and sEntiment Reasoner) is a lex
+off | barissayil/SentimentAnalysis | Sentiment analysis neural network trained by fine-tuning BERT, ALBERT, or DistilBERT on th
+off | prasoon2211/vox | Read articles with high quality text to speech right inside the browser.
+off | karpathy/LLM101n | LLM101n: Let's build a Storyteller
+off | karpathy/nn-zero-to-hero | Neural Networks: Zero to Hero
+off | karpathy/micrograd | A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-li
+off | arsho/Hackerrank_Python_Domain_Solutions | Solutions of challenges of Hackerrank Python domain
+off | Thomas-George-T/HackerRank-SQL-Challenges-Solutions | The solutions of all SQL hackerrank challenges using MySQL environment
+off | vinniepsychosis/ETL-Apple-Health | This project involves an ETL (Extract, Transform, Load) process to analyze sleep data expo
+off | fuergaosi233/apple-health-exporter | starred
+off | mganjoo/apple-health-exporter | Python module to export Apple Health dump file to a data frame for analysis
+off | Lybron/health-auto-export | This repository provides documentation for the API Export feature of Health Auto Export.
+off | muquit/applehealth2csv | applehealth2csv is a multi platform command line tool to convert Apple Watch health data t
+off | VedAstro/VedAstro | A non-profit, open source project to make Vedic Astrology easily available to all.
+off | g-battaglia/kerykeion | Python library for astrological calculations, SVG charts and structured data. Powered by i
+off | sameerkumar18/aztro | The Astrology API 💫 Get daily horoscope!
+off | karthikraman/panchangam | Computing the Indian calendar/panchangam and festivals using Swiss ephemeris
+off | nagarajanmolrao/JuttuPujariPanchanga | A simple python script which scrapes a particular day's Pachanga from "https://www.drikpan
+off | pretzelai/pretzelai | The modern replacement for Jupyter Notebooks
+off | KrauseFx/auxcord.org | Have a Sonos system, and are hosting a party? Let's gooo
+off | mbruzek/weather-scheduler | A Python program that can schedule events based on a weather forecast.
+off | PacktPublishing/Practical-Guide-to-Applied-Conformal-Prediction | Practical Guide to Applied Conformal Prediction, published by Packt
+off | MerlinSchaefer/spotify_etl | Data Pipeline project using cloud components
+off | coco-zxc/charting-sounds | Inspired by Glenn McDonald's Every Noise at Once. This project plots musical genres as a m
+off | aweitz/EveryNoise | Scrap data from "Every Noise at Once"
+off | ben-tanen/spotify-genre-map | Visualizing musical genre using Spotify and Every Noise at Once
+off | KabinAnalyzes/SpotipyV2---Git | starred
+off | lucaoh21/Spotify-Discover-2.0 | Wrapper for Spotify API that generates user-specific playlists
+off | musikalkemist/spotifyplaylistgenerator | A script to create custom Spotify playlists using the Spotify API, based on seed tracks.
+off | wekesa360/spotify-playlist_mp3-downloader | A web application built on flask. Using the Spotify API, the application accesses user's p
+off | Kaosc/spotify-musics-to-mp3 | Download spotify playlist/albums or just a spesific tracks as a mp3 file without API key r
+off | jesperhemmingsson/Spotify-EDA | An Exploratory Data Analysis of "Spotify Dataset 1921-2020, 160k+ Tracks" at Kaggle: https
+off | parulnith/10-Simple-hacks-to-speed-up-your-Data-Analysis-in-Python | Some useful Tips and Tricks to speed up the data analysis process in Python.
+off | Sonictherocketman/gzip-classifier | A gzip-based text-classification system.
+off | pavelkomarov/exportify | Export Spotify playlists using the Web API. Analyze them in the Jupyter notebook.
+off | JoeKarlsson/react-spotify-player | Realtime Spotify Player built with React.
+off | idanlo/react-spotify-api | A React component library that makes it easier to interact with the Spotify API
+off | HerrMenschenrechte/spotify-themes-dev | A web service playing songs based on themes submitted to the Spotify API
+off | watsonbox/exportify | Export/Backup Spotify playlists using the Web API
+off | kushagra06/CS224n_NLP | 🍚 Stanford CS224n: Natural Language Processing with Deep Learning
+off | 12kdh43/cs224n | CS224n Solutions
+off | anubhavtomargaya/SpotifytoYT | starred
+off | hunkim/KaggleZeroToAll | Kaggle problem solving
+off | SudalaiRajkumar/Kaggle | Codes for Kaggle Competitions
+off | corazzon/KaggleStruggle | Kaggle Struggle
+off | rguo12/awesome-causality-algorithms | An index of algorithms for learning causality with data
+off | CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers | aka "Bayesian Methods for Hackers": An introduction to Bayesian methods + probabilistic pr
+off | ishaanb92/BayesianML | Assignment code for Bayesian ML course on Coursera
+off | AmazaspShumik/sklearn-bayes | Python package for Bayesian Machine Learning with scikit-learn API
+off | krasserm/bayesian-machine-learning | Notebooks about Bayesian methods for machine learning
+off | tdunning/anomaly-detection | A simple demonstration of sub-sequence sampling as used for anomaly detection with EKG sig
+off | sahandha/eif | Extended Isolation Forest for Anomaly Detection
+off | shap/shap | A game theoretic approach to explain the output of any machine learning model.
+off | curiousily/Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras | iPython notebook and pre-trained model that shows how to build deep Autoencoder in Keras f
+off | yzhao062/pyod | A Python library for anomaly detection across tabular, time series, graph, text, image, an
+off | guipsamora/pandas_exercises | Practice your pandas skills!
+off | jdwilson4/Network-Analysis-I | The material presented here is for the 4-week summer course Network Analysis I in Summer,
+off | rahulpatraiitkgp/Applied-Social-Network-Analysis-in-Python | Course - 5; Specialization: Applied Data Science with Python; University Of Michigan
+off | aaxwaz/Fraud-detection-using-deep-learning | starred
+off | gostevehoward/absimulation | Understanding A/B testing through Monte Carlo simulation
+off | KevinLiao159/TalkingData | TalkingData AdTracking Fraud Detection Challenge on Kaggle Competition
+off | GitiHubi/deepAI | Detection of Accounting Anomalies using Deep Autoencoder Neural Networks - A lab we prepar
+off | yazanobeidi/fraud-detection | Credit Card Fraud Detection using ML: IEEE style paper + Jupyter Notebook
+off | brightmart/text_classification | all kinds of text classification models and more with deep learning
+
+# Starred, added 2026-12-25
+on  | karpathy/nanochat | The best ChatGPT that $100 can buy.
+on  | pymc-devs/pymc | Bayesian Modeling and Probabilistic Programming in Python
+on  | huggingface/agents-course | This repository contains the Hugging Face Agents Course.
+on  | anthropics/claude-cookbooks | A collection of notebooks/recipes showcasing some fun and effective ways of using Claude.
+on  | rasbt/LLMs-from-scratch | Implement a ChatGPT-like LLM in PyTorch from scratch, step by step
+on  | huggingface/deep-rl-class | This repo contains the Hugging Face Deep Reinforcement Learning Course.
+on  | vwxyzjn/cleanrl | High-quality single file implementation of Deep Reinforcement Learning algorithms with research-frie
+on  | Farama-Foundation/Gymnasium | A standard API for single-agent reinforcement learning environments, with popular reference environm
+on  | DLR-RM/stable-baselines3 | PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms.
+on  | getzep/graphiti | Build Real-Time Knowledge Graphs for AI Agents
+on  | microsoft/graphrag | A modular graph-based Retrieval-Augmented Generation (RAG) system
+on  | PrefectHQ/fastmcp | 🚀 The fast, Pythonic way to build MCP servers and clients.
+on  | mem0ai/mem0 | The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that
+on  | modelcontextprotocol/python-sdk | The official Python SDK for Model Context Protocol servers and clients
+on  | promptfoo/promptfoo | Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare p
+on  | langfuse/langfuse | 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill mana
+on  | SWE-agent/SWE-agent | SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can al
+on  | UKGovernmentBEIS/inspect_ai | Inspect: A framework for large language model evaluations
+on  | OpenHands/OpenHands | 🙌 OpenHands: AI-Driven Development
+on  | stanfordnlp/dspy | DSPy: The framework for programming—not prompting—language models
+on  | huggingface/smolagents | 🤗 smolagents: a barebones library for agents that think in code.
+on  | anthropics/claude-agent-sdk-python | starred
+on  | openai/openai-agents-python | A lightweight, powerful framework for multi-agent workflows
+on  | langchain-ai/langgraph | Build resilient agents.
+on  | google/adk-python | An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI a
+on  | pydantic/pydantic-ai | How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interfa

@@ -21,7 +21,7 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 ## CLI
 
 - CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|compact-signals|week`,
-  `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|trace|withdraw|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|bookmarks`,
+  `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|trace|withdraw|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|youtube|bookmarks`,
   `librarian courses check|review`, `librarian feedback export|prune`, `librarian users add|list|invite|invites|promote`, `librarian keys create|list|revoke`,
   `librarian db upgrade|check|import-attempts|import-drill-log`, `librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db`,
   `librarian release build|pull|pin|unpin|list`, `librarian mcp [--rebuild]`, `librarian api`. Each is a thin dispatcher to the
@@ -113,6 +113,13 @@ results, progress, learning events, intake answers, placement) and voice signall
 The code-map query API (`make codemap-api`) serves loopback callers with no setup. For any other bind address set
 `CODEMAP_API_TOKEN` (clients send it as a bearer token); without one the process refuses to start. `codemap` skips a repo
 whose HEAD and tree are unchanged since the last index; `--force` re-walks it. `list_repos` shows the indexed commit.
+
+`codemap-watch` mirrors other people's GitHub repos so they can be indexed and audited. The list is
+`src/librarian/tools/codemap/watch_repos.txt` (`on|off | owner/repo | scope`); `--sync-stars` appends new GitHub stars
+as `on` (needs `gh`). Each `on` repo is a blobless clone under `.codemap_watch/` (gitignored, `$CODEMAP_WATCH_DIR`
+overrides), fast-forwarded on every run; a default `codemap` run indexes the mirrors too, under the id `owner--repo`.
+`--changes` prints the commits and diffstat since the last audit and `--mark-audited` moves that mark to HEAD. Nothing in
+a mirror is executed. `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes.
 
 `librarian index info [FILE] [--digest]` prints the manifest of the current index build as JSON: build id, schema
 version, embedding model and dimension, build time, the release that built it, size and row counts. `/metrics` carries

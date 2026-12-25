@@ -1,0 +1,50 @@
+# YouTube channels to poll → data/raw/youtube/
+#
+#   state | key | channel_id | name | scope
+#
+# state  on = polled by `librarian scrape youtube`; off = a candidate, polled only when named
+#        with --channels KEY.
+# key    lowercase slug; goes into the filename and the `channel_key:` frontmatter.
+# id     `uv run librarian scrape youtube --resolve @handle` prints a ready line.
+# scope  which subjects or pillars the channel feeds. Free text, shown in the raw file.
+#
+# Every id below was resolved from the channel's @handle page and its feed answered with
+# entries on 2026-12-25. Candidates are proposals awaiting review: delete what you don't want.
+
+# --- AI engineering (harness, context, loop, eval) ---
+on  | aiengineer      | UCLKPca3kwwd-B59HNr-_lvA | AI Engineer            | ai-engineering: conference talks and workshops; many are vendor sessions
+on  | anthropic       | UCrDwWp7EBBv4NwvScIpBDOA | Anthropic              | ai-engineering: harness, context, eval (first-party)
+on  | langchain       | UCC-lyoTfSrcJzA1ab3APAgw | LangChain              | ai-engineering: graph, loop, harness (first-party)
+on  | googlecloudtech | UCJS9pqu9BzkAMNTmzNMNhvg | Google Cloud Tech      | frameworks/adk, data-engineering; high volume, about half Shorts
+on  | langfuse        | UC3ffLxTztPNsQs754fSLI8Q | Langfuse               | ai-engineering: eval, tracing, observability (first-party); about two thirds Shorts
+off | latentspace     | UCxBcwypKK-W3GHd_RZ9FZrQ | Latent Space           | ai-engineering: practitioner interviews; long episodes
+off | samwitteveen    | UC55ODQSvARtgSyc8ThfiepQ | Sam Witteveen          | ai-engineering, generative-ai: framework and model walkthroughs
+off | daveebbelaar    | UCn8ujwUInbJkBhffxqAPBVQ | Dave Ebbelaar          | ai-engineering: building production LLM apps in Python
+off | aijason         | UCrXSVX9a1mj8l0CMLwKgMVw | AI Jason               | ai-engineering: agent builds (runs AI Builder Club, already a Tier 2 feed)
+
+# --- Generative AI (LLM fundamentals, RAG, post-training, papers) ---
+on  | karpathy        | UCXUPKJO5MZQN11PqgIvyuvQ | Andrej Karpathy        | generative-ai/01-llm-fundamentals; rare uploads, last one 2025-02
+on  | umarjamil       | UCtAcpQcYerN8xxZJYTfWBMw | Umar Jamil             | generative-ai: papers coded from scratch
+on  | raschka         | UC_CzsS7UTjcxJ-xXp1ftxtA | Sebastian Raschka      | generative-ai: LLMs from scratch, fine-tuning
+off | trelis          | UCruC3Lkt_-StdHlPiyWbPSg | Trelis Research        | generative-ai: fine-tuning, inference; about half Shorts
+off | yannickilcher   | UCZHmQk67mSJgfCCTn7xBfew | Yannic Kilcher         | generative-ai: paper walkthroughs
+on  | stanfordonline  | UCBa5G_ESCn8Yd4vw5U-gIcg | Stanford Online        | generative-ai, data-science: full lecture courses; broad, mixed subjects
+on  | deeplearningai  | UCcIXc5mJsHVYTZR1maL5l9w | DeepLearningAI         | generative-ai, data-science: course trailers and talks; about half Shorts
+
+# --- Data science and statistics ---
+on  | statquest       | UCtYLUTtgS3k1Fg4y5tAhLbw | StatQuest with Josh Starmer | data-science, data-analytics/02-probability-and-statistics; strongest for how to teach
+off | 3blue1brown     | UCYO_jab_esuFRV4b17AJtAw | 3Blue1Brown            | maths behind data-science and generative-ai; visual, so captions lose a lot
+off | ritvikmath      | UCUcpVoi5KkJmnE3bvEhHR0Q | ritvikmath             | data-science, data-analytics: statistics and time series
+off | serrano         | UCgBncpylJ1kiVaPyP-PZauQ | Luis Serrano Academy   | data-science, generative-ai: intuition-first explanations
+on  | mcelreath       | UCNJK6_DZvcMqNSzQdEkzvzA | Richard McElreath      | data-analytics/04-bayesian-analysis: Statistical Rethinking lectures
+off | brunton         | UCm5mt-A4w61lknZ9lCsZtBw | Steve Brunton          | data-science: linear algebra, dynamical systems, ML for science
+off | jbstatistics    | UCiHi6xXLzi9FMr9B0zgoHqA | jbstatistics           | data-analytics/02-probability-and-statistics; back catalogue, last upload 2026-03
+off | verynormal      | UCPb7xe-MQ0KiJpaKBWFZtTA | Very Normal            | data-analytics: statistics; last upload 2026-03
+
+on  | tds             | UCuHZ1UYfHRqk3-5N5oc97Kw | Towards Data Science   | data-science, ai-engineering: practitioner talks and interviews
+
+# --- Data engineering and programming ---
+on  | datatalksclub   | UCDvErgK0j5ur3aLgn6U-LqQ | DataTalksClub          | data-engineering, data-science: zoomcamps and interviews
+off | seattledataguy  | UCmLGJ3VYBcfRaWbP6JLJcpA | Seattle Data Guy       | data-engineering: practice and careers
+off | arjancodes      | UCVhQ2NnY5Rskt6UjCUkJ_DA | ArjanCodes             | programming/python: software design; mostly Shorts in the feed
+off | mitocw          | UCEBb1b_L6zDS3xTUrIALZOw | MIT OpenCourseWare     | programming, data-science: full lecture courses; broad, mixed subjects
