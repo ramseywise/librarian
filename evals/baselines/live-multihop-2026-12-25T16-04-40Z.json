@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-25T16-04-40Z",
+  "mode": "live",
+  "arm": "multihop",
+  "dataset": "golden_multihop.json",
+  "golden_set_hash": "504f1c3960883a55a8735fc913a5b059a9c33baa747eb881db60d14c24ff3587",
+  "embedding_model_id": "all-MiniLM-L6-v2",
+  "edge_count": 11264,
+  "n_entries": 47,
+  "n_negatives": 0,
+  "negative_rejection_rate": null,
+  "hit_rate": 0.9787234042553191,
+  "mean_reciprocal_rank": 0.9326241134751774,
+  "mean_expected_set_recall": 0.9574468085106383,
+  "mean_token_overlap": 1.0,
+  "mean_semantic_similarity": 1.0,
+  "floors": {
+    "hit_rate": 0.6,
+    "mrr": 0.4
+  }
+}

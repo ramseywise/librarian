@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-25T16-02-24Z",
+  "mode": "live",
+  "arm": "course",
+  "dataset": "golden_courses.json",
+  "golden_set_hash": "b821af4dc78083bfed964e82d97a65b7d96580fb1807e408828d2ada5f2e1b0a",
+  "embedding_model_id": "all-MiniLM-L6-v2",
+  "edge_count": 11264,
+  "n_entries": 140,
+  "n_negatives": 10,
+  "negative_rejection_rate": 1.0,
+  "hit_rate": 0.9714285714285714,
+  "mean_reciprocal_rank": 0.8843537414965986,
+  "mean_expected_set_recall": 0.9404761904761904,
+  "mean_token_overlap": 1.0,
+  "mean_semantic_similarity": 1.0,
+  "floors": {
+    "hit_rate": 0.6,
+    "mrr": 0.4
+  }
+}

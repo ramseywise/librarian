@@ -78,7 +78,12 @@ def get_model() -> CrossEncoder:
                 from sentence_transformers import CrossEncoder
 
                 try:
-                    _model = CrossEncoder(MODEL_NAME)
+                    # The copy on disk first (the image ships one): loading by name asks the
+                    # hub for the file list, which took 69 s to give up with no network.
+                    try:
+                        _model = CrossEncoder(MODEL_NAME, local_files_only=True)
+                    except Exception:
+                        _model = CrossEncoder(MODEL_NAME)
                 except Exception as exc:
                     LOAD_ERROR = f"{type(exc).__name__}: {exc}"
                     raise

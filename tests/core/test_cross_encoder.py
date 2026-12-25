@@ -69,8 +69,8 @@ def test_a_failed_load_is_not_tried_again(monkeypatch: pytest.MonkeyPatch) -> No
     sentence_transformers = pytest.importorskip("sentence_transformers")
     loads = []
 
-    def boom(name: str) -> None:
-        loads.append(name)
+    def boom(name: str, **kwargs: object) -> None:
+        loads.append(kwargs)
         raise OSError("no route to the model hub")
 
     monkeypatch.setattr(sentence_transformers, "CrossEncoder", boom)
@@ -79,8 +79,26 @@ def test_a_failed_load_is_not_tried_again(monkeypatch: pytest.MonkeyPatch) -> No
     for _ in range(3):
         out = cross_encoder.reorder("q", RANKED, 2, cross_encoder.CROSS_ENCODER_BLEND_EXPERIMENT)
         assert [r[0] for r in out] == ["a", "b"]  # first-stage order, cut to the limit
-    assert len(loads) == 1
+    # One attempt at a load: the copy on disk, then the download.
+    assert loads == [{"local_files_only": True}, {}]
     assert "no route" in cross_encoder.LOAD_ERROR
+
+
+def test_the_copy_on_disk_is_loaded_without_asking_the_hub(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sentence_transformers = pytest.importorskip("sentence_transformers")
+    loads = []
+
+    def load(name: str, **kwargs: object) -> str:
+        loads.append(kwargs)
+        return "model"
+
+    monkeypatch.setattr(sentence_transformers, "CrossEncoder", load)
+    monkeypatch.setattr(cross_encoder, "_model", None)
+    monkeypatch.setattr(cross_encoder, "LOAD_ERROR", "")
+    assert cross_encoder.get_model() == "model"
+    assert loads == [{"local_files_only": True}]
 
 
 def test_the_model_alone_sets_the_order(monkeypatch: pytest.MonkeyPatch) -> None:
