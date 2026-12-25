@@ -112,8 +112,9 @@ def scores(query: str, passages: list[str]) -> list[float]:
     """One relevance logit per passage (higher is better). Raises if the model cannot run."""
     # The same lock as `embeddings.encode`: both models run on torch, and concurrent use is the
     # suspect in a segfault seen there on Apple silicon.
+    model = get_model()  # loaded outside the lock: a slow first load must not stall encoding
     with embeddings._encode_lock:
-        out = get_model().predict([(query, p) for p in passages])
+        out = model.predict([(query, p) for p in passages])
     return [float(s) for s in out]
 
 
@@ -124,11 +125,18 @@ def _unit(values: list[float]) -> list[float]:
     return [(v - lo) / (hi - lo) for v in values]
 
 
-def reorder(query: str, ranked: list[tuple], limit: int, variant: str) -> list[tuple]:
+def reorder(
+    query: str,
+    ranked: list[tuple],
+    limit: int,
+    variant: str,
+    failures: list[str] | None = None,
+) -> list[tuple]:
     """`ranked` (7-tuples, best first, score last) reordered under `variant`, cut to `limit`.
 
-    A failure leaves the blended order in place and is logged: the experiment must never cost
-    a search its results.
+    A failure leaves the blended order in place and is logged: the reranker must never cost
+    a search its results. The error's type is appended to `failures`, so the caller can report
+    the result as degraded and keep it out of the query cache.
     """
     if CANDIDATES > 0:
         ranked = ranked[: max(limit, CANDIDATES)]
@@ -138,6 +146,8 @@ def reorder(query: str, ranked: list[tuple], limit: int, variant: str) -> list[t
         logits = scores(query, [passage(r[1], r[3], r[4]) for r in ranked])
     except Exception as e:
         log.warning("cross_encoder_failed", error=str(e), error_type=type(e).__name__)
+        if failures is not None:
+            failures.append(type(e).__name__)
         return ranked[:limit]
     relevance = [1.0 / (1.0 + math.exp(-x)) for x in logits]
     if variant != CROSS_ENCODER_BLEND_EXPERIMENT:

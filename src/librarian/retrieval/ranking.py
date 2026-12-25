@@ -166,9 +166,10 @@ def search_rows(
             key is not None
             and query_cache.cache.prime_wanted
             and query_cache.cache.primed_build != key[0]
+            and threading.current_thread().name != "prime-query-cache"
+            and query_cache.cache.claim_priming(key[0])
         ):
             # A build this process has not primed yet: prime it, off this request.
-            query_cache.cache.primed_build = key[0]
             threading.Thread(target=prime_cache, name="prime-query-cache", daemon=True).start()
         hit = query_cache.cache.get(key, query) if key is not None else None
         sp.set_attribute("search.cache", hit.kind if hit else "")
@@ -189,7 +190,7 @@ def search_rows(
             sp.set_attribute("search.degraded", "")
             return hit.rows, []
         rows, degraded = _search_rows(query, domain, limit, tool, expand)
-        if key is not None and rows and not degraded:
+        if key is not None and rows and not degraded and query_cache.current(key):
             query_cache.cache.put(key, query, rows)
         sp.set_attribute("search.result_count", len(rows))
         sp.set_attribute("search.degraded", ",".join(degraded))
@@ -208,16 +209,18 @@ def prime_cache() -> int:
     with no core-queries file. Logged in `logs/retrieval.jsonl` under the tool `cache_prime`.
     """
     stored = 0
-    query_cache.cache.prime_wanted = True
     try:
         for domain, limit in PRIMED_SCOPES:
             key = query_cache.scope(domain, limit, False, experiment())
+            # Claim the build before `prime_wanted` lets a search start a second priming.
+            if key is not None:
+                query_cache.cache.claim_priming(key[0])
+            query_cache.cache.prime_wanted = True
             if key is None:
                 return 0
-            query_cache.cache.primed_build = key[0]
             for query in query_cache.core_queries():
                 rows, degraded = _search_rows(query, domain, limit, "cache_prime", False)
-                if rows and not degraded:
+                if rows and not degraded and query_cache.current(key):
                     query_cache.cache.put(key, query, rows, pinned=True)
                     stored += 1
     except Exception as e:  # priming is an optimisation
@@ -317,8 +320,9 @@ def _search_rows(
     # The cross-encoder reorders every candidate, so the blend must not cut the list first.
     ranked = rerank(query, rows, len(rows) if ce_mode else limit, section_sims)
     if ce_mode:
-        ranked = cross_encoder.reorder(query, ranked, limit, ce_mode)
-        if cross_encoder.LOAD_ERROR:
+        failures: list[str] = []
+        ranked = cross_encoder.reorder(query, ranked, limit, ce_mode, failures)
+        if failures or cross_encoder.LOAD_ERROR:
             degraded.append("reranker_unavailable")  # first-stage order only
             log.warning("retrieval_degraded", tool=tool, reasons=degraded)
     if embeddings.LOAD_ERROR and "embeddings_unavailable" not in degraded:

@@ -121,7 +121,7 @@ class Hit:
 class _Entry:
     scope: Scope
     normal: str
-    words: frozenset[str]
+    words: tuple[str, ...]
     vector: np.ndarray | None
     rows: list[tuple]
     pinned: bool = False
@@ -132,14 +132,15 @@ def normalise(query: str) -> str:
     return " ".join(query.lower().split()).strip(" ?!.,;:")
 
 
-def content_words(query: str) -> frozenset[str]:
-    """The query's words without question filler, plural `s` dropped."""
-    words = set()
+def content_words(query: str) -> tuple[str, ...]:
+    """The query's words without question filler, plural `s` dropped, in the order asked:
+    "migrate sql to python" and "migrate python to sql" are different questions."""
+    words = []
     for word in _WORD.findall(query.lower()):
         if word in _FILLER:
             continue
-        words.add(word[:-1] if len(word) > 3 and word.endswith("s") else word)
-    return frozenset(words)
+        words.append(word[:-1] if len(word) > 3 and word.endswith("s") else word)
+    return tuple(words)
 
 
 def scope(domain: str, limit: int, expand: bool, experiment: str) -> Scope | None:
@@ -151,6 +152,14 @@ def scope(domain: str, limit: int, expand: bool, experiment: str) -> Scope | Non
     if build is None:
         return None
     return (build, domain, limit, expand, experiment, embeddings.HAS_EMBEDDINGS)
+
+
+def current(key_scope: Scope) -> bool:
+    """Whether `key_scope` still names the loaded build. A search that began on a build since
+    replaced must not store its rows: they are stale, and `put` drops every other build's
+    entries, which would empty the live build's, primed ones included."""
+    handle = index.get_handle()
+    return handle is not None and handle.build_id == key_scope[0]
 
 
 class QueryCache:
@@ -167,6 +176,15 @@ class QueryCache:
 
     def __len__(self) -> int:
         return len(self._entries)
+
+    def claim_priming(self, build: str) -> bool:
+        """Record `build` as the one being primed. False when it already was: one priming
+        per build, however many searches arrive while it runs."""
+        with self._lock:
+            if self.primed_build == build:
+                return False
+            self.primed_build = build
+            return True
 
     def clear(self) -> None:
         with self._lock:
@@ -204,11 +222,12 @@ class QueryCache:
         """Store `rows`. A pinned entry (a core query) is never evicted for room, only by a
         new build, and does not count against the size."""
         normal = normalise(query)
-        old = self._entries.get((key_scope, normal))
-        pinned = pinned or (old is not None and old.pinned)
-        entry = _Entry(key_scope, normal, content_words(query), _vector(query), list(rows), pinned)
+        vector = _vector(query)
         size = get_settings().query_cache_size
         with self._lock:
+            old = self._entries.get((key_scope, normal))
+            pinned = pinned or (old is not None and old.pinned)
+            entry = _Entry(key_scope, normal, content_words(query), vector, list(rows), pinned)
             # Entries of an older build can never be hit again: drop them now.
             for key in [k for k in self._entries if k[0][0] != key_scope[0]]:
                 del self._entries[key]

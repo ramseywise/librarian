@@ -173,9 +173,11 @@ def _marked(tool: str, result: ToolResult) -> ToolResult:
     an attack stays readable. A pattern scan only (`librarian.ingest.injection`), so a result
     without the notice is not a result that was judged safe.
     """
-    if result.is_error or result.content.startswith(injection.NOTICE_PREFIX):
+    if result.is_error:
         return result
-    content, found = injection.mark(result.content)
+    # A notice already in front is replaced, never trusted: a second pass over a marked result
+    # gives the same text, and a page that opens with a notice of its own is still scanned.
+    content, found = injection.mark(injection.unmark(result.content))
     if not found:
         return result
     log.warning("agent.tool.injection_pattern", tool=tool, kinds=found, ref=result.ref)

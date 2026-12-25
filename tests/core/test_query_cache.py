@@ -192,6 +192,38 @@ def test_a_repeated_search_is_served_from_the_cache_and_still_logged(
     assert line["index_build"] == "build-1"
 
 
+def test_a_search_that_finishes_on_a_replaced_build_does_not_touch_the_cache(
+    served: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ranking.search_rows("reranking")  # cached under build-1
+    assert len(query_cache.cache) == 1
+    real_core = ranking._search_rows
+
+    def swap_then_answer(*args: object):  # noqa: ANN202
+        monkeypatch.setattr(index, "get_handle", lambda: SimpleNamespace(build_id="build-2"))
+        query_cache.cache.put(("build-2", "", 10, False, "", True), "primed", ROWS, pinned=True)
+        return real_core(*args)
+
+    monkeypatch.setattr(ranking, "_search_rows", swap_then_answer)
+    ranking.search_rows("chunking")  # began on build-1, finished after the swap
+    # The new build's primed entry is still there, and the stale rows were not stored.
+    assert query_cache.cache.get(("build-2", "", 10, False, "", True), "primed") is not None
+    assert query_cache.cache.get(("build-1", "", 10, False, "", True), "chunking") is None
+
+
+def test_word_order_separates_two_questions(vectors: dict) -> None:
+    assert query_cache.content_words("migrate sql to python") != query_cache.content_words(
+        "migrate python to sql"
+    )
+
+
+def test_one_priming_per_build() -> None:
+    cache = QueryCache()
+    assert cache.claim_priming("build-1") is True
+    assert cache.claim_priming("build-1") is False
+    assert cache.claim_priming("build-2") is True
+
+
 def test_degraded_and_empty_results_are_not_cached(served: SimpleNamespace) -> None:
     served.degraded = ["no_fts"]
     ranking.search_rows("chunking")

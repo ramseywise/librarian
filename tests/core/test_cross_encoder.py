@@ -177,3 +177,32 @@ def test_the_blend_reports_an_absolute_score_that_never_rises(
     out = cross_encoder.reorder("q", RANKED, 3, cross_encoder.CROSS_ENCODER_BLEND_EXPERIMENT)
     assert out[0][0] == "a"
     assert out[0][6] > 0.9
+
+
+def test_a_failure_while_scoring_is_reported_to_the_caller(monkeypatch: pytest.MonkeyPatch) -> None:
+    def boom(query: str, passages: list[str]) -> list[float]:
+        raise MemoryError("out of memory")
+
+    monkeypatch.setattr(cross_encoder, "scores", boom)
+    failures: list[str] = []
+    out = cross_encoder.reorder(
+        "q", RANKED, 2, cross_encoder.CROSS_ENCODER_BLEND_EXPERIMENT, failures
+    )
+    assert [r[0] for r in out] == ["a", "b"]
+    assert failures == ["MemoryError"]
+
+
+def test_fewer_candidates_are_read_but_never_fewer_than_the_limit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: list[int] = []
+
+    def count(query: str, passages: list[str]) -> list[float]:
+        seen.append(len(passages))
+        return [0.0] * len(passages)
+
+    monkeypatch.setattr(cross_encoder, "scores", count)
+    monkeypatch.setattr(cross_encoder, "CANDIDATES", 2)
+    assert len(cross_encoder.reorder("q", RANKED, 1, cross_encoder.CROSS_ENCODER_EXPERIMENT)) == 1
+    assert len(cross_encoder.reorder("q", RANKED, 3, cross_encoder.CROSS_ENCODER_EXPERIMENT)) == 3
+    assert seen == [2, 3]

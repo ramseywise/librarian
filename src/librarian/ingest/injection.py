@@ -141,6 +141,14 @@ NOTICE = (
 )
 
 
+_LEADING_NOTICE = re.compile(re.escape(NOTICE_PREFIX) + r"[^\]\n]*\]\n\n")
+
+
+def unmark(text: str) -> str:
+    """`text` without a notice at its very start, whoever wrote it there."""
+    return _LEADING_NOTICE.sub("", text, count=1) if text.startswith(NOTICE_PREFIX) else text
+
+
 def mark(text: str) -> tuple[str, list[str]]:
     """`text` with a notice in front when the scan hits, and the categories that hit.
 
