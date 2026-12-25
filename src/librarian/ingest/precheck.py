@@ -14,7 +14,8 @@ its `sources:`, and `page:line [check] text` is printed for:
 - `cross-page`: a sentence that links another page and makes a claim about it ("consistent
   with [[X]]"). The source rarely says what another wiki page found; check it does.
 
-`--since REV` limits findings to lines added since that revision, as for `ingest overlap`.
+`--since REV` limits findings to lines added since that revision, as for `ingest overlap`; with
+no pages named it checks every wiki page changed since that revision.
 Exit 1 when anything is reported. Run it with `ingest overlap` before the ingest reviewer.
 """
 
@@ -26,7 +27,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from librarian.ingest.overlap import _body_lines, _rel, _resolve, added_lines
+from librarian.ingest.overlap import _body_lines, _rel, _resolve, added_lines, pages_or_changed
 from librarian.ingest.sensitive import scan_text
 
 _ACR_AFTER_RE = re.compile(r"((?:[A-Za-z][\w-]*[\s-]+){1,8}?)\(([A-Z][A-Za-z0-9]*[A-Z0-9])\)")
@@ -135,9 +136,15 @@ def precheck(page: Path) -> list[Finding]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    ap.add_argument("pages", nargs="+", type=Path, help="wiki pages to check")
+    ap.add_argument(
+        "pages",
+        nargs="*",
+        type=Path,
+        help="wiki pages to check (default with --since: changed ones)",
+    )
     ap.add_argument("--since", metavar="REV", help="only lines added since this revision")
     args = ap.parse_args(argv)
+    args.pages = pages_or_changed(args.pages, args.since, ap)
     found = 0
     for page in args.pages:
         fresh = added_lines(page, args.since) if args.since else None

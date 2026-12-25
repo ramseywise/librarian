@@ -18,6 +18,7 @@ Usage:
     uv run librarian scrape youtube --list-channels
     uv run librarian scrape youtube --dry-run
     uv run librarian scrape youtube --channels aiengineer --since-days 30 --max-per-channel 5
+    uv run librarian scrape youtube --min-words 600 --max-minutes 45 --max-per-channel 3
     uv run librarian scrape youtube --resolve @statquest
 """
 
@@ -50,10 +51,23 @@ DEFAULT_SINCE_DAYS = 14
 DEFAULT_MAX_PER_CHANNEL = 5
 # Below this a "video" is a trailer, a teaser or a clip with music: nothing to compile.
 DEFAULT_MIN_WORDS = 300
+# 0 = no length cap. A channel whose scope says "max N min" uses N instead, so a podcast
+# channel can run longer than the conference talks a run is usually capped for.
+DEFAULT_MAX_MINUTES = 0
+# 0 = no limit. YouTube blocks an address after a burst of transcript requests (about 45 in
+# two hours did it on 2026-12-25), so the scheduled job spends a small budget per run.
+DEFAULT_MAX_REQUESTS = 0
+# Videos rejected for length: id, minutes, words. A later run re-judges them against its own
+# limits from this file instead of asking YouTube again, so a rejected video costs one request
+# ever, and one whose channel cap is later raised is fetched once more.
+DEFAULT_SKIP_FILE = get_settings().root / ".cache" / "youtube-skipped.tsv"
 
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
 WATCH_URL = "https://www.youtube.com/watch?v={video_id}"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; librarian-kb/1.0)", "Accept-Language": "en"}
+# From an EU address youtube.com/@handle redirects to consent.youtube.com, a page with no channel
+# id. This cookie records the "reject all" choice, so the channel page itself is served.
+CONSENT_HEADERS = {"Cookie": "SOCS=CAI"}
 
 FEED_SLEEP_S = 1.0
 # Transcript requests are the ones YouTube rate-limits; keep them well apart.
@@ -69,6 +83,7 @@ _NS = {
 _CHANNEL_ID_RE = re.compile(r"^UC[\w-]{22}$")
 _KEY_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _VIDEO_ID_LINE_RE = re.compile(r"^video_id:\s*(\S+)$", re.MULTILINE)
+_SCOPE_MAX_MINUTES_RE = re.compile(r"\bmax (\d+) min\b")
 
 
 # ---------------------------------------------------------------------------
@@ -161,16 +176,26 @@ def load_channels(path: Path = CHANNELS_FILE) -> list[Channel]:
     return parse_channels(path.read_text(encoding="utf-8"))
 
 
+def max_minutes_for(channel: Channel, default: int) -> int:
+    """The channel's own "max N min" from its scope when there is one, else `default` (0 = none)."""
+    match = _SCOPE_MAX_MINUTES_RE.search(channel.scope)
+    return int(match.group(1)) if match else default
+
+
 def resolve_handle(handle: str, client: httpx.Client) -> tuple[str, str] | None:
     """(channel_id, channel name) for an @handle, read from the channel page; None if not found."""
     handle = handle.lstrip("@")
     try:
-        resp = request_with_retry(client, "GET", f"https://www.youtube.com/@{handle}")
+        resp = request_with_retry(
+            client, "GET", f"https://www.youtube.com/@{handle}", headers=CONSENT_HEADERS
+        )
     except httpx.HTTPError as exc:
         log.warning("youtube.resolve_error", handle=handle, error=str(exc))
         return None
     match = re.search(r'"externalId":"(UC[\w-]{22})"', resp.text)
     if match is None:
+        if resp.url.host == "consent.youtube.com":
+            log.warning("youtube.resolve_consent_wall", handle=handle)
         return None
     title = re.search(r'<meta property="og:title" content="([^"]*)"', resp.text)
     return match.group(1), title.group(1) if title else handle
@@ -331,6 +356,26 @@ def known_video_ids(output_dir: Path) -> set[str]:
     return seen
 
 
+def load_skipped(path: Path | None) -> dict[str, tuple[int, int]]:
+    """{video_id: (minutes, words)} from the skip file; empty when there is none."""
+    skipped: dict[str, tuple[int, int]] = {}
+    if path is None or not path.exists():
+        return skipped
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split("\t")
+        if len(parts) == 3 and parts[1].isdigit() and parts[2].isdigit():
+            skipped[parts[0]] = (int(parts[1]), int(parts[2]))
+    return skipped
+
+
+def _record_skipped(path: Path | None, video_id: str, transcript: Transcript) -> None:
+    if path is None:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(f"{video_id}\t{transcript.minutes}\t{transcript.words}\n")
+
+
 def _quoted(value: str) -> str:
     """A one-line double-quoted YAML scalar."""
     return '"' + " ".join(value.split()).replace("\\", "\\\\").replace('"', "'") + '"'
@@ -406,12 +451,27 @@ class YouTubeScraper(ScraperBase):
         max_per_channel: int = DEFAULT_MAX_PER_CHANNEL,
         min_words: int = DEFAULT_MIN_WORDS,
         output_dir: Path = DEFAULT_OUTPUT_DIR,
+        max_minutes: int = DEFAULT_MAX_MINUTES,
+        max_requests: int = DEFAULT_MAX_REQUESTS,
+        skip_file: Path | None = None,
     ) -> None:
         self._channels = channels
         self._since_days = since_days
         self._max_per_channel = max_per_channel
         self._min_words = min_words
+        self._max_minutes = max_minutes
+        self._max_requests = max_requests
+        self._skip_file = skip_file
         self.output_dir = output_dir
+
+    def _rejected(self, channel: Channel, minutes: int, words: int) -> str | None:
+        """'too_short' or 'too_long' under this run's limits, else None."""
+        if words < self._min_words:
+            return "too_short"
+        cap = max_minutes_for(channel, self._max_minutes)
+        if cap and minutes > cap:
+            return "too_long"
+        return None
 
     def run(self, dry_run: bool = False) -> list[Path]:
         """Write one raw file per new video with captions. Returns the paths written."""
@@ -419,9 +479,18 @@ class YouTubeScraper(ScraperBase):
             videos = fetch_new_videos(self._channels, self._since_days, client)
 
         known = known_video_ids(self.output_dir)
+        skipped = load_skipped(self._skip_file)
         fetched = datetime.now(tz=UTC).strftime("%Y-%m-%d")
         written: list[Path] = []
-        counts = {"known": 0, "over_cap": 0, "no_transcript": 0, "too_short": 0}
+        counts = {
+            "known": 0,
+            "over_cap": 0,
+            "no_transcript": 0,
+            "too_short": 0,
+            "too_long": 0,
+            "skipped_before": 0,
+            "over_budget": 0,
+        }
         per_channel: dict[str, int] = {}
         blocked = False
         requests_made = 0
@@ -432,6 +501,14 @@ class YouTubeScraper(ScraperBase):
                 continue
             if per_channel.get(video.channel.key, 0) >= self._max_per_channel:
                 counts["over_cap"] += 1
+                continue
+            if video.video_id in skipped and self._rejected(
+                video.channel, *skipped[video.video_id]
+            ):
+                counts["skipped_before"] += 1
+                continue
+            if self._max_requests and requests_made >= self._max_requests and not dry_run:
+                counts["over_budget"] += 1
                 continue
             out_path = self.output_dir / filename_for(video)
             if dry_run:
@@ -454,9 +531,18 @@ class YouTubeScraper(ScraperBase):
             if transcript is None:
                 counts["no_transcript"] += 1
                 continue
-            if transcript.words < self._min_words:
-                log.info("youtube.too_short", video_id=video.video_id, words=transcript.words)
-                counts["too_short"] += 1
+            # Checked before the file is written, so a long episode does not use up the
+            # channel's per-run cap (the feed carries no duration; only the captions do).
+            reason = self._rejected(video.channel, transcript.minutes, transcript.words)
+            if reason:
+                log.info(
+                    f"youtube.{reason}",
+                    video_id=video.video_id,
+                    minutes=transcript.minutes,
+                    words=transcript.words,
+                )
+                counts[reason] += 1
+                _record_skipped(self._skip_file, video.video_id, transcript)
                 continue
 
             self.output_dir.mkdir(parents=True, exist_ok=True)
@@ -475,7 +561,10 @@ class YouTubeScraper(ScraperBase):
             f"\n{prefix}youtube: {len(videos)} in window, {len(written)} "
             f"{'to fetch' if dry_run else 'written'}, {counts['known']} already captured, "
             f"{counts['over_cap']} over the per-channel cap, "
-            f"{counts['no_transcript']} without captions, {counts['too_short']} too short"
+            f"{counts['no_transcript']} without captions, {counts['too_short']} too short, "
+            f"{counts['too_long']} too long, {counts['skipped_before']} rejected on an earlier run, "
+            f"{counts['over_budget']} left for the next run (request budget), "
+            f"{requests_made} transcript request(s)"
         )
         if blocked:
             print("youtube: stopped early, YouTube blocked transcript requests; run again later")
@@ -529,6 +618,29 @@ class YouTubeScraper(ScraperBase):
             help=f"Skip transcripts shorter than N words (default: {DEFAULT_MIN_WORDS})",
         )
         parser.add_argument(
+            "--max-minutes",
+            type=int,
+            default=DEFAULT_MAX_MINUTES,
+            metavar="N",
+            help="Skip videos longer than N minutes (default: no cap); a channel whose scope "
+            "says 'max N min' uses its own N",
+        )
+        parser.add_argument(
+            "--max-requests",
+            type=int,
+            default=DEFAULT_MAX_REQUESTS,
+            metavar="N",
+            help="Stop asking for transcripts after N requests this run (default: no limit); "
+            "the rest wait for the next run. YouTube blocks an address after a burst",
+        )
+        parser.add_argument(
+            "--skip-file",
+            type=Path,
+            default=DEFAULT_SKIP_FILE,
+            help="Videos rejected for length, re-judged without a request "
+            f"(default: {DEFAULT_SKIP_FILE.parent.name}/{DEFAULT_SKIP_FILE.name})",
+        )
+        parser.add_argument(
             "--output-dir",
             type=Path,
             default=DEFAULT_OUTPUT_DIR,
@@ -579,6 +691,9 @@ class YouTubeScraper(ScraperBase):
             max_per_channel=args.max_per_channel,
             min_words=args.min_words,
             output_dir=args.output_dir,
+            max_minutes=args.max_minutes,
+            max_requests=args.max_requests,
+            skip_file=args.skip_file,
         )
 
 

@@ -13,7 +13,8 @@
 # 2026-12-25 review: promoted latentspace, daveebbelaar, yannickilcher, brunton, arjancodes;
 # demoted googlecloudtech; added the channels marked "added 2026-12-25". Not added:
 # MLOps Community (no handle resolved: tried @MLOpsCommunity, @MLOps, @mlopscommunity) and
-# Simon Willison (no confirmed video feed).
+# Simon Willison (@simonwillison resolves to UCYqc84mh-05GwxmHmtA4zcQ, but its feed has one 2006
+# upload; rechecked 2026-12-25 after --resolve was fixed).
 # Screening drops a video longer than 45 min, except on a channel whose scope says "max N min":
 # there N is the cap (set 2026-12-25 for latentspace, goto, infoq, whose episodes run 46-85 min).
 
@@ -32,9 +33,9 @@ on  | fullstackdl     | UCVchfoB65aVtQiDITbGq2LQ | The Full Stack         | ai-e
 off | microsoftdev    | UCsMica-v34Irf9KVTh6xx-g | Microsoft Developer    | ai-engineering, infra: Azure AI, enterprise engineering; many Shorts; added 2026-12-25
 
 # --- Software engineering and architecture ---
-on  | goto            | UCs_tLP3AiwYKwdUHpltJPuA | GOTO Conferences       | programming: architecture, distributed systems, reliability; skip keynotes; max 90 min; added 2026-12-25
-on  | infoq           | UCkQX1tChV7Z7l1LFF4L9j_g | InfoQ                  | programming, infra: architecture and production case studies; many Shorts; max 90 min; added 2026-12-25
-on  | pyconus         | UCMjMBMGt0WJQLeluw6qNJuA | PyCon US               | programming/python: internals, testing, performance, packaging; added 2026-12-25
+on  | goto            | UCs_tLP3AiwYKwdUHpltJPuA | GOTO Conferences       | programming: architecture, distributed systems, reliability, system design; technical talks only, skip keynotes and soft skills; max 90 min; added 2026-12-25
+on  | infoq           | UCkQX1tChV7Z7l1LFF4L9j_g | InfoQ                  | programming, infra: architecture and production case studies, system design; technical talks only, skip soft skills and sponsored tracks; many Shorts; max 90 min; added 2026-12-25
+on  | pyconus         | UCMjMBMGt0WJQLeluw6qNJuA | PyCon US               | programming/python: internals, testing, performance, packaging; technical talks only, skip community and soft-skills talks; added 2026-12-25
 
 # --- Generative AI (LLM fundamentals, RAG, post-training, papers) ---
 on  | karpathy        | UCXUPKJO5MZQN11PqgIvyuvQ | Andrej Karpathy        | generative-ai/01-llm-fundamentals; rare uploads, last one 2025-02
@@ -63,7 +64,7 @@ on  | tds             | UCuHZ1UYfHRqk3-5N5oc97Kw | Towards Data Science   | data
 
 # --- Data engineering and programming ---
 on  | datatalksclub   | UCDvErgK0j5ur3aLgn6U-LqQ | DataTalksClub          | data-engineering, data-science: zoomcamps and interviews
-on  | pydata          | UCOjD18EJYcsBog4IozkF_7w | PyData                 | data-engineering, data-science: Python data tooling and pipelines; added 2026-12-25
+on  | pydata          | UCOjD18EJYcsBog4IozkF_7w | PyData                 | data-engineering, data-science: Python data tooling and pipelines; technical talks only; added 2026-12-25
 off | datacouncil     | UCGZdaRgswLfee5hDWCG-_0g | Data Council AI        | data-engineering: infrastructure, pipelines; feed returned no entries on 2026-12-25; added 2026-12-25
 off | seattledataguy  | UCmLGJ3VYBcfRaWbP6JLJcpA | Seattle Data Guy       | data-engineering: practice and careers
 on  | arjancodes      | UCVhQ2NnY5Rskt6UjCUkJ_DA | ArjanCodes             | programming/python: software design; mostly Shorts in the feed

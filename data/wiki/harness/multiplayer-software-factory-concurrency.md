@@ -4,6 +4,7 @@ tags: [harness, pattern]
 summary: "What breaks when a whole team's coding agents share one main branch and one backlog (merge conflicts, turf wars, a CI bottleneck), and the mechanisms people try: ownership carving, world freezing, intent-level merge checks, speculative merge queues and risk-tiered release."
 updated: 2026-12-25
 sources:
+  - data/raw/youtube/2026-12-18-latentspace-dark-factories-are-total-bullshit-atlassian-ceo-mi-f57d8d9d.md
   - data/raw/youtube/2026-12-14-aiengineer-multiplayer-software-factories-patrick-debois-tess-92cd8434.md
 ---
 
@@ -36,9 +37,14 @@ Budget caps per feature to stop runaway agents; scheduled maintenance loops (wee
 
 Claims about Tessl's own factory (turning it on made people feel out of the loop; its current work on budgets and maintenance) are self-reported.
 
+## What argues against it
+
+The "dark factory" end of the spectrum (unattended, fully autonomous production) is disputed by a second source. Atlassian's CEO, on a Latent Space interview (auto captions, low confidence), calls it an idea "everyone will learn has gone really badly" and says the unresolved question is which changes need review, and what share of changes that is, which he admits nobody knows yet. His position is that neither "everything is reviewed" nor "nothing is" holds. He prefers "living factory", since a team spends as much effort evolving the factory as running it. This agrees with the risk-tiered release above but adds no mechanism for choosing the tiers. See [[Agentic Engineering and the New SDLC]] for the rest of his account.
+
 ## See Also
 
 - [[CAID Centralized Asynchronous Isolated Delegation]] — related (a measured delegation scheme with worktree isolation)
 - [[Protocol-Driven Multi-Agent Collaboration]] — related (write sets and task ownership as protocol)
 - [[Task Decomposition Patterns]] — related (the carving axes)
 - [[Agentic Engineering and the New SDLC]] — related
+- [[Human-Agent Interaction Patterns]] — related (pairing, delegation and autonomous modalities)

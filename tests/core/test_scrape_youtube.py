@@ -23,9 +23,11 @@ from librarian.ingest.scrape_youtube import (
     format_transcript,
     known_video_ids,
     load_channels,
+    max_minutes_for,
     parse_channel_feed,
     parse_channels,
     render,
+    resolve_handle,
 )
 
 CHANNEL = Channel("demo", "UC" + "a" * 22, "Demo Channel", "ai-engineering")
@@ -292,6 +294,54 @@ def test_run_cap_counts_written_files_not_attempts(
     assert len(_scraper(tmp_path, max_per_channel=1).run()) == 1
 
 
+def _long_transcript(minutes: int) -> Transcript:
+    """One 10-word snippet a minute, so `minutes` is exact and words stay above the floor."""
+    return Transcript([Snippet(float(m * 60), "word " * 10) for m in range(minutes + 1)])
+
+
+def test_max_minutes_for_prefers_the_channels_own_cap() -> None:
+    podcast = Channel("pod", CHANNEL.channel_id, "Pod", "ai-engineering: interviews; max 90 min")
+    assert max_minutes_for(podcast, 45) == 90
+    assert max_minutes_for(CHANNEL, 45) == 45
+    assert max_minutes_for(CHANNEL, 0) == 0
+
+
+def test_run_skips_long_videos_without_spending_the_channel_cap(
+    tmp_path: Path, patched: dict[str, object], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    answers = {
+        "video-00000": _long_transcript(70),
+        "video-00001": _long_transcript(30),
+        "video-00002": _long_transcript(40),
+    }
+    monkeypatch.setattr(scrape_youtube, "fetch_transcript", lambda vid: answers[vid])
+    written = _scraper(tmp_path, max_minutes=45, max_per_channel=2).run()
+    assert [re.search(r"talk-(\d)", p.name).group(1) for p in written] == ["1", "2"]  # type: ignore[union-attr]
+
+
+def test_run_uses_the_channel_cap_over_the_run_cap(
+    tmp_path: Path, patched: dict[str, object], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    podcast = Channel("pod", CHANNEL.channel_id, "Pod", "interviews; max 90 min")
+    patched["videos"] = [
+        Video(podcast, "video-pod-001", "Episode", "https://youtu.be/x", "2099-01-02")
+    ]
+    monkeypatch.setattr(scrape_youtube, "fetch_transcript", lambda _vid: _long_transcript(70))
+    written = YouTubeScraper(channels=[podcast], output_dir=tmp_path, max_minutes=45).run()
+    assert len(written) == 1
+
+
+def test_resolve_handle_sends_the_consent_cookie() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "SOCS=CAI" not in request.headers.get("cookie", ""):
+            return httpx.Response(200, text="<html>consent wall</html>")
+        body = '{"externalId":"UC' + "a" * 22 + '"}<meta property="og:title" content="Demo">'
+        return httpx.Response(200, text=body)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        assert resolve_handle("@demo", client) == ("UC" + "a" * 22, "Demo")
+
+
 def test_run_stops_at_a_block_and_keeps_what_it_wrote(
     tmp_path: Path, patched: dict[str, object], monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -415,3 +465,43 @@ def test_naming_an_off_channel_turns_it_on(tmp_path: Path) -> None:
     args = parser.parse_args(["--channels-file", str(listing), "--channels", "nope"])
     with pytest.raises(SystemExit, match="Unknown channel key"):
         YouTubeScraper._from_args(args)
+
+
+def test_run_stops_asking_at_the_request_budget(
+    tmp_path: Path, patched: dict[str, object], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    asked: list[str] = []
+
+    def fake(video_id: str) -> Transcript:
+        asked.append(video_id)
+        return _transcript()
+
+    monkeypatch.setattr(scrape_youtube, "fetch_transcript", fake)
+    first = _scraper(tmp_path, max_requests=2).run()
+    assert len(asked) == 2 and len(first) == 2
+    second = _scraper(tmp_path, max_requests=2).run()  # the third video waited for this run
+    assert len(asked) == 3 and len(second) == 1
+
+
+def test_run_remembers_length_rejections_and_rejudges_them(
+    tmp_path: Path, patched: dict[str, object], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    asked: list[str] = []
+
+    def fake(video_id: str) -> Transcript:
+        asked.append(video_id)
+        return _long_transcript(70)
+
+    monkeypatch.setattr(scrape_youtube, "fetch_transcript", fake)
+    skip = tmp_path / "cache" / "skipped.tsv"
+    out = tmp_path / "raw"
+
+    def scraper(cap: int) -> YouTubeScraper:
+        return YouTubeScraper([CHANNEL], output_dir=out, max_minutes=cap, skip_file=skip)
+
+    assert scraper(45).run() == []
+    assert len(asked) == 3
+    assert scraper(45).run() == []
+    assert len(asked) == 3  # judged from the skip file, YouTube not asked again
+    assert len(scraper(90).run()) == 3  # a raised cap fetches them once more
+    assert len(asked) == 6

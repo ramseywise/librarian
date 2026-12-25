@@ -37,4 +37,5 @@ The source gives no independent measurement, only the vendor's own counts. Its a
 
 - [[Agentic Engineering and the New SDLC]] — related (the wider shift in the development loop)
 - [[Verification Loops]] — prerequisite-for
+- [[Code Validation as a Merge Gate]] — related (reviewer independence and risk-tiered approval)
 - [[Learned Comment Ranker with a Behavioural Label]] — related (same behavioural-label ranking idea)

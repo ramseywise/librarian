@@ -12,7 +12,8 @@ Run it before the ingest reviewer, which then only has to judge what is left.
 
 `--since REV` reports only runs that start on a line added since that git revision (a page not
 in REV counts as all added), so an ingest that appends one line to an old page is not charged
-with the page's older wording: `--since HEAD` checks just the uncommitted text.
+with the page's older wording: `--since HEAD` checks just the uncommitted text. With `--since`
+and no pages named, it checks every wiki page changed since that revision.
 """
 
 from __future__ import annotations
@@ -122,6 +123,37 @@ def added_lines(page: Path, rev: str) -> set[int] | None:
     return lines
 
 
+def changed_pages(rev: str) -> list[Path]:
+    """Wiki pages changed since `rev` (staged, unstaged or untracked), `_index.md` and the other
+    `_` files left out: what `--since REV` checks when no page is named.
+
+    Untracked files honour .gitignore, so `data/wiki/private/` is never listed.
+    """
+    names: set[str] = set()
+    for cmd in (
+        ["git", "diff", "--name-only", "--diff-filter=AMR", rev, "--", "data/wiki"],
+        ["git", "ls-files", "--others", "--exclude-standard", "--", "data/wiki"],
+    ):
+        out = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=True)
+        names.update(out.stdout.split())
+    return [
+        REPO_ROOT / n
+        for n in sorted(names)
+        if n.endswith(".md") and not Path(n).name.startswith("_")
+    ]
+
+
+def pages_or_changed(
+    pages: list[Path], since: str | None, ap: argparse.ArgumentParser
+) -> list[Path]:
+    """The pages named, else (with `--since`) the wiki pages changed since that revision."""
+    if pages:
+        return pages
+    if since is None:
+        ap.error("name the pages to check, or pass --since REV to check the pages changed since it")
+    return changed_pages(since)
+
+
 def _rel(path: Path) -> str:
     try:
         return str(path.resolve().relative_to(REPO_ROOT))
@@ -131,7 +163,12 @@ def _rel(path: Path) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    ap.add_argument("pages", nargs="+", type=Path, help="wiki pages to check")
+    ap.add_argument(
+        "pages",
+        nargs="*",
+        type=Path,
+        help="wiki pages to check (default with --since: changed ones)",
+    )
     ap.add_argument(
         "--source",
         action="append",
@@ -141,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--words", type=int, default=DEFAULT_WORDS, help="shortest run reported")
     ap.add_argument("--since", metavar="REV", help="only runs on lines added since this revision")
     args = ap.parse_args(argv)
+    args.pages = pages_or_changed(args.pages, args.since, ap)
     found = 0
     for page in args.pages:
         sources = [_resolve(str(s)) for s in args.source] if args.source else None

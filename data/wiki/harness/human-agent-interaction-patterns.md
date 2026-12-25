@@ -2,8 +2,9 @@
 title: Human-Agent Interaction Patterns
 tags: [harness, agents, pattern]
 summary: "Five patterns for who calls whom between people and agents, with escalation below a confidence threshold, plan confirmation and a credential-holding proxy; the chapter's numbers are invented illustrations."
-updated: 2026-11-19
+updated: 2026-12-25
 sources:
+  - data/raw/youtube/2026-12-18-latentspace-dark-factories-are-total-bullshit-atlassian-ceo-mi-f57d8d9d.md
   - data/raw/papers/2026-11-08-agentic-architectural-patterns-ch08-human-agent-interaction-patterns.md
   - data/raw/papers/2026-11-08-agentic-architectural-patterns-ch09-agent-level-patterns.md
   - data/raw/papers/2026-11-07-learning-langchain-ch11-building-with-llms.md
@@ -33,6 +34,17 @@ Oshin and Campos ask how to give users an LLM when palette-and-canvas interfaces
 
 They argue streaming chat may prove to be the LLM era's counterpart of the command line: a niche interface nearest to direct programming access. Ambient computing, in their view, differs from collaborative editing mainly on concurrency, since the LLM runs in the background as the user does something else. Reflection in this setting is a step where the LLM updates its long-term memory, perhaps revising its rules for spotting later events of interest. The authors identify the hard part of ambient alerts as defining "interesting" in advance so that it is useful and practical, and say LLM reasoning can stand in for hand-written rules. They close by advising a rough first build, conversations with users, and iteration.
 
+## Four modalities of working with an agent (one CEO interview, self-reported framing)
+
+From a Latent Space interview with Atlassian's CEO (auto captions, low confidence). He argues that "agent" means different things to different people, and names four modalities that show up differently in a shared, multi-person workspace (Atlassian's own "agentic multiplayer protocol" design is described this way; self-reported):
+
+- **Pairing** — you and the agent work back and forth on one thing, like pair programming.
+- **Delegation** — you send the agent into a meeting in your place and it reports back afterwards.
+- **Question and answer** — ask, get an answer, ask again.
+- **Autonomous** — the agent acts on a loop someone else set up, and that activity must still be visible to the people involved.
+
+He also pairs this with a practical rule for picking one: a small bug fix or a task you have done many times and trust can be "just do it"; hard exploratory prototyping calls for options you choose between; and he asks coding agents to question him about his own thinking before starting. No evidence beyond his own practice.
+
 ## Limits
 
 - All figures in chapter 8 are invented for illustration; none is measured.
@@ -44,3 +56,4 @@ They argue streaming chat may prove to be the LLM era's counterpart of the comma
 - [[HITL and Interrupt Patterns]] — related
 - [[Execution Boundaries and Guardrails]] — related
 - [[GenAI Maturity Model for Agentic Systems]] — prerequisite-for
+- [[Agentic Engineering and the New SDLC]] — related (review triage and the dark-factory dissent)

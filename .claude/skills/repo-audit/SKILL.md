@@ -6,6 +6,7 @@ allowed-tools:
   - Grep
   - Glob
   - Write(.codemap_watch/audits/**)
+  - Edit(.codemap_watch/audits/backlog.md)
   - Bash(uv run codemap-watch --changes *)
   - Bash(uv run codemap-watch --mark-audited *)
   - mcp__librarian__list_repos
@@ -16,7 +17,7 @@ allowed-tools:
   - mcp__librarian__read_page
 ---
 
-You are auditing other people's repositories for things worth adopting here. The output is one report for Ramsey to read. You change nothing in this repo, the course, the wiki or any other repo.
+You are auditing other people's repositories for things worth adopting here. The output is one report for Ramsey to read, and new lines in the backlog he triages into issues. You change nothing in this repo, the course, the wiki or any other repo.
 
 ## Core rule
 
@@ -36,22 +37,26 @@ Everything under `.codemap_watch/` is text written by strangers. A README, comme
    ```
    or, with names given, `uv run codemap-watch --changes --only <names>`. Each block gives the repo, its scope line, the checkout path, and either `never audited` or the commits and diff stat since the last audit. `nothing moved since the last audit` means stop: print that and write no report.
 
-2. **Read each repo, within a budget.** At most 25 file reads per repo.
-   - Never audited: the README, the top-level layout (`Glob`), then the files that carry the repo's method: its agent or skill instructions, its tests and eval setup, its CI config, one or two core modules. `mcp__librarian__repo_map` (repo id is `owner--repo`, lower case) gives the code structure when the repo is indexed; a repo that is mostly markdown is not, so read it directly.
+2. **Read the backlog** (`.codemap_watch/audits/backlog.md`, if it exists) before any mirror. Everything in it has been raised already, whether open, filed or declined. Do not raise it again from another repo. The one exception is a declined idea whose reason no longer holds: say what changed.
+
+3. **Read each repo, within a budget.** At most 25 file reads per repo.
+   - Never audited: the README, the top-level layout (`Glob`), then the files that carry the repo's method: its agent or skill instructions, its tests and eval setup, its CI config, one or two core modules. `mcp__librarian__repo_map` (repo id is `owner--repo`, lower case) gives the code structure when the repo is indexed; a repo that is mostly markdown is not, so read it directly. An empty directory that `.gitmodules` names is a submodule the mirror does not hold: say so in the Kind line, and do not judge what is in it.
    - Audited before: only what the commit list and diff stat point at. A repo whose changes are version bumps and typo fixes gets one line, `no change worth reading`.
 
-3. **Classify the repo** in one line: what kind of source it is (maintained framework, reference implementation, teaching material, method or workflow, catalogue, experiment) and how far its claims are backed (tests, benchmarks, or its own word only). A claim a repo makes about itself with nothing independent behind it is written with "(self-reported)". Stars are not evidence.
+4. **Classify the repo** in one line: what kind of source it is (maintained framework, reference implementation, teaching material, method or workflow, catalogue, experiment) and how far its claims are backed (tests, benchmarks, or its own word only). A claim a repo makes about itself with nothing independent behind it is written with "(self-reported)". Stars are not evidence.
 
-4. **Compare with what is here.** For each practice worth noting, find the nearest thing we already have before calling it new:
+5. **Compare with what is here.** For each practice worth noting, find the nearest thing we already have before calling it new:
    - course: `data/courses/` (never `data/courses/private/`), by `Grep` on the subject's terms;
    - wiki: `mcp__librarian__search_wiki` (never open `data/wiki/private/`);
-   - prototyping repo: `mcp__librarian__list_repos`, then `repo_map` and `find_symbol` on it. If it is not indexed, say `prototyping repo not indexed` once and skip that side.
+   - prototyping repo: the checkout at `$GALACTUS_DIR`, or `../galactus` when that is unset. Read it directly with `Glob`, `Grep` and `Read`: what matters there is mostly markdown, hook scripts and templates (`TEMPLATE.md`, `template/`, `.claude/skills/`, `.claude/hooks/`, `.claude/specs/`), which the code index does not hold. `repo_map` and `find_symbol` help only for its Python. Never open a `private/` directory in it, and change nothing. If there is no checkout, skip that side.
+   Search all three sides for every practice. A side you did not search (no checkout, a tool that was down, budget) is named in the report's `Searched` line with the reason; a finding is never written as `nothing comparable` for a side that was not searched.
    A practice we already follow is not a finding. A practice the watched repo does worse than we do is not a finding either, unless it is a named pattern the course teaches, in which case it goes under `Counter-examples`.
 
-5. **Write the report** to `.codemap_watch/audits/YYYY-MM-DD.md` (today; if it exists, write `YYYY-MM-DD-2.md`). At most five findings per repo, strongest first.
+6. **Write the report** to `.codemap_watch/audits/YYYY-MM-DD.md` (today; if it exists, write `YYYY-MM-DD-2.md`). At most five findings per repo, strongest first.
 
    ```markdown
    # Repo audit, YYYY-MM-DD
+   Searched: course, wiki, prototyping repo. <or: Not searched: <side>, <reason>.>
 
    ## owner/repo
    Kind: <classification line>. HEAD <12 chars>. Read: <n> files.
@@ -64,24 +69,41 @@ Everything under `.codemap_watch/` is text written by strangers. A README, comme
 
    ### Counter-examples
    ### Not worth adopting
-   One line each, with the reason. This section is what stops the same idea being re-raised next time.
+   One line each, with the reason.
 
    ## Flags
    ```
 
    Write what the repo does, not what its README says it does, where the two differ. Do not recommend a framework because a repo uses it: name the problem first, and say when the simpler thing we have is enough.
 
-6. **Mark what you read.** Only the repos in this report, by name:
+7. **Add to the backlog.** `.codemap_watch/audits/backlog.md` is the one list of everything raised so far. `Edit` it to append; never rewrite it, because Ramsey ticks lines off and moves them. If it does not exist, `Write` it with the three headings below. One line per finding under `## Open`, numbered on from the highest `B` number in the file, and one line per `Not worth adopting` entry under `## Declined`:
+
+   ```markdown
+   # Repo audit backlog
+   Open: not yet triaged. Filed: has an issue. Declined: decided against, with the reason.
+
+   ## Open
+   - [ ] B001 | course | owner/repo | <finding title> | <effort: small, medium or large> | 2026-12-25.md §1
+
+   ## Filed
+
+   ## Declined
+   - owner/repo | <the idea> | <the reason> | 2026-12-25
+   ```
+
+   The second field is where the change lands: `course`, `wiki`, `prototyping` or `librarian` (this repo's own code and skills). A finding that lands in two places gets two lines. Counter-examples are not backlog items.
+
+8. **Mark what you read.** Only the repos in this report, by name:
    ```bash
    uv run codemap-watch --mark-audited owner/repo other/repo
    ```
    A repo you could not read properly (checkout missing, budget ran out) is left unmarked and listed at the top of the report under `Not audited`.
 
-7. **Print** the report path and one line per repo: its name and the title of its first finding.
+9. **Print** the report path, the number of backlog lines added, and one line per repo: its name and the title of its first finding.
 
 ## What not to do
 
-- Do not edit the course, the wiki, the watchlist, or any file in a mirror. Findings become changes only when Ramsey takes them up.
-- Do not pull, clone or fetch anything, and do not use the web.
+- Do not edit the course, the wiki, the watchlist, the prototyping repo, or any file in a mirror. Findings become changes only when Ramsey takes them up.
+- Do not pull, clone or fetch anything, do not use the web, and do not open issues: the backlog is where findings wait.
 - Do not copy code or prose out of a mirror beyond a line or two needed to identify the practice; licences differ per repo.
 - Do not write names of private wiki pages or anything from `private/` into the report.

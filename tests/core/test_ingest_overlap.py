@@ -58,3 +58,36 @@ def test_explicit_source_and_exit_code(tmp_path: Path, capsys: pytest.CaptureFix
     assert main([str(page)]) == 0
     assert main([str(page), "--source", str(raw), "--words", "6"]) == 1
     assert '"scores were similar across hardware settings"' in capsys.readouterr().out
+
+
+def test_no_pages_without_since_is_a_usage_error() -> None:
+    with pytest.raises(SystemExit) as exc:
+        main([])
+    assert exc.value.code == 2
+
+
+def test_changed_pages_lists_wiki_edits_and_skips_index_and_ignored(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import subprocess
+
+    from librarian.ingest import overlap
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    wiki = tmp_path / "data" / "wiki"
+    (wiki / "private").mkdir(parents=True)
+    (tmp_path / ".gitignore").write_text("data/wiki/private/\n")
+    (wiki / "old.md").write_text("old\n")
+    (wiki / "same.md").write_text("same\n")
+    git("init", "-q")
+    git("-c", "user.email=t@t", "-c", "user.name=t", "add", ".")
+    git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "base")
+    (wiki / "old.md").write_text("old\nedited\n")
+    (wiki / "new.md").write_text("new\n")
+    (wiki / "_index.md").write_text("index\n")
+    (wiki / "private" / "secret.md").write_text("secret\n")
+    monkeypatch.setattr(overlap, "REPO_ROOT", tmp_path)
+
+    assert [p.name for p in overlap.changed_pages("HEAD")] == ["new.md", "old.md"]

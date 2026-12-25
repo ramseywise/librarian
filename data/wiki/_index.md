@@ -12,7 +12,7 @@ sources:
 Canonical list of all wiki pages, grouped by domain (the primary retrieval axis).
 Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 
-**2093 pages** across 17 domains.
+**2094 pages** across 17 domains.
 
 ## Programming
 
@@ -1156,6 +1156,7 @@ Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 - [[ChatTester Intention Prompt and Compile Repair]] — An LLM unit-test generator that first asks for the method's intention and then repairs compile errors in a bounded loop, built on an empirical study of ChatGPT-generated Java tests.
 - [[ChemCrow Chemistry Tool Agent]] — ChemCrow wraps GPT-4 in a ReAct loop with 18 chemistry, search, safety and reaction tools; the authors report four robot-executed syntheses and expert preference over tool-less GPT-4 on 14 tasks, while a GPT-4 judge ranked the two the other way round (self-reported).
 - [[CoAct-1 Coding Actions for Computer Use]] — A computer-use multi-agent system whose Orchestrator delegates each subtask to a GUI Operator or a Programmer that writes Python and Bash, so code becomes an action beside clicks.
+- [[Code Validation as a Merge Gate]] — When agents write most of the code, the code reviewer becomes the gate that decides merge, so its precision, independence and measured recall matter more than the coder's; covers a three-part definition of a valid change, the reviewer/fixer loop and risk-tiered auto-approve.
 - [[Code, Workflow, RAG or Agent Decision Guide]] — A qualitative four-way decision guide for choosing plain code, a deterministic workflow, a chatbot or retrieval system, or an autonomous agent, with design principles; no cost or latency numbers back it.
 - [[Code-Based Self-Verification and Weighted Voting]] — Prompting a code-interpreter model to verify its answer with code, then weighting sampled answers by verification state, lifted MATH accuracy where natural-language verification did not.
 - [[CodeScientist Semi-Automated Discovery]] — CodeScientist generates ideas from papers and code blocks, runs experiments, and relies on external reviewers plus a vetoing expert; the denominators matter, because 6 surviving discoveries came from 250 runs on 50 human-picked ideas.

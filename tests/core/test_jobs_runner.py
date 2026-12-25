@@ -184,6 +184,28 @@ def test_repo_audit_writes_its_report_and_nothing_else() -> None:
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --sync-stars")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --discover")
+    assert _permitted("repo-audit", "Edit", ".codemap_watch/audits/backlog.md")
+
+
+def test_repo_audit_can_read_the_prototyping_repo_and_no_other_job_can(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo, sibling = tmp_path / "librarian", tmp_path / "galactus"
+    repo.mkdir()
+    monkeypatch.delenv("GALACTUS_DIR", raising=False)
+    assert build_options(JOBS["repo-audit"], repo)["add_dirs"] == []  # no checkout: skipped
+    sibling.mkdir()
+    assert build_options(JOBS["repo-audit"], repo)["add_dirs"] == [str(sibling)]
+    named = tmp_path / "elsewhere"
+    named.mkdir()
+    monkeypatch.setenv("GALACTUS_DIR", str(named))
+    assert build_options(JOBS["repo-audit"], repo)["add_dirs"] == [str(named)]
+    for name, job in JOBS.items():
+        if name != "repo-audit":
+            assert build_options(job, repo)["add_dirs"] == []
+    # Nothing in the checkout is writable: the only write rules are relative to this repo.
+    assert not _permitted("repo-audit", "Write", str(named / "README.md"))
+    assert not _permitted("repo-audit", "Edit", str(named / "README.md"))
 
 
 def test_read_only_jobs_have_no_write_tools() -> None:

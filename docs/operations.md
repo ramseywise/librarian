@@ -122,7 +122,15 @@ overrides), fast-forwarded on every run; a default `codemap` run indexes the mir
 a mirror is executed. `--discover` searches GitHub by topic for repos created in the last `--since-days` (default 120)
 with `--min-stars` (default 500), keeps the fastest-growing five per topic (stars per day) that are not on the list and writes `.codemap_watch/candidates.md`;
 it only proposes, and starring is what adds a repo (`librarian jobs run codemap-discover`). `--changes --next N` limits the report to the N repos longest without an audit;
-`/repo-audit` (job `repo-audit`) reads those, writes `.codemap_watch/audits/<date>.md` and marks them audited by name. `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes.
+`/repo-audit` (job `repo-audit`) reads those, writes `.codemap_watch/audits/<date>.md` and marks them audited by name. It compares with the course, the wiki and the prototyping repo's checkout (`$GALACTUS_DIR`, else `../galactus`, read-only), and appends each finding to `.codemap_watch/audits/backlog.md`, the list to triage into issues (Open, Filed, Declined). `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes.
+
+`librarian scrape youtube` reads `src/librarian/ingest/youtube_channels.txt` and writes transcripts to `data/raw/youtube/`.
+YouTube blocks an address that asks for many transcripts in a short time (about 45 in under two hours did it on
+2026-12-24, and the block still held a day later), so `--max-requests N` stops after N transcript requests and leaves the
+rest for the next run, and a block ends the run after its first refused request. Videos rejected for length go to
+`.cache/youtube-skipped.tsv` (`--skip-file`) and are judged from there next time, so they cost no request unless a cap is
+raised. `make youtube-install` schedules `librarian jobs run youtube-scrape` (15 requests every 6 hours, no model, never
+commits) with launchd; the log is `.claude/logs/youtube-scrape.log` and `make youtube-uninstall` removes it.
 
 `librarian index info [FILE] [--digest]` prints the manifest of the current index build as JSON: build id, schema
 version, embedding model and dimension, build time, the release that built it, size and row counts. `/metrics` carries

@@ -10,6 +10,8 @@ sources:
   - data/raw/papers/2026-11-06-agarwal-2026-ai-ides-or-autonomous-agents.md
   - data/raw/papers/2026-11-06-huang-2025-professional-software-developers-don-t.md
   - data/raw/youtube/2026-12-21-infoq-system-design-in-ai-native-evolving-architectures-6395719a.md
+  - data/raw/youtube/2026-12-18-latentspace-dark-factories-are-total-bullshit-atlassian-ceo-mi-f57d8d9d.md
+  - data/raw/youtube/2026-12-24-latentspace-the-death-of-human-code-review-greptile-ceo-daksh-dd9fdc8e.md
 ---
 
 # Agentic Engineering and the New SDLC
@@ -161,6 +163,8 @@ A Sonar workshop on its Gitar product (AI Engineer talk, auto captions, low conf
 - **Complement, not replacement.** The speaker stressed that a probabilistic AI reviewer sits beside deterministic rules-based analysis, not instead of it.
 - **Claimed further features, not demonstrated:** checking a pull request against its Jira or Linear ticket, learning conventions and false positives from reviewer feedback weighted by seniority, cross-repository and cross-PR break detection, and a security mode.
 
+A Latent Space interview with the CEO of a code-review vendor makes the same bottleneck argument from the other side: with implementation much faster, validation, CI and the code host itself strain (the speaker's account, self-reported). See [[Code Validation as a Merge Gate]] for his three-part definition of a valid change, the reviewer/fixer loop and risk-tiered auto-approve.
+
 The workshop shows the pattern of tests-as-gate plus a review agent with written intent; it gives no evidence on false-positive rate or fix quality.
 
 ## Architecture drift in AI-assisted codebases (one podcast, self-reported practice)
@@ -177,6 +181,19 @@ From an InfoQ podcast interview with Mandeep Singh (an engineer and author of a 
 
 Not covered: no measurements of drift, no evidence that the named tools catch it, and no detail on how CALM rules are expressed.
 
+## Against dark factories: one CEO interview (Latent Space, self-reported)
+
+From a Latent Space interview with Atlassian's CEO (auto captions, low confidence). Claims about Atlassian's products, internal practice and customers are the speaker's own (self-reported); the opinions are his and unmeasured.
+
+- **Maturity ladder.** He describes a progression of terms over about 18 months: prompts and skills, then agents, then harnesses (repeatable runs), then loops with context, then factories (loops put together). People must be moved step by step ("horse to spaceship"); he does not expect to move a whole company at once, and "AI native" keeps moving. Compare [[GenAI Maturity Model for Agentic Systems]].
+- **Dark factory objection.** Fully unattended production is, in his words, an idea people "will learn has gone really badly". The open design question is which changes need human review, not whether any do. He prefers "living factory", because the factory itself keeps being evolved. This is the dissent recorded in [[Multiplayer Software Factory Concurrency]].
+- **Output is not adoption (the "story factory").** More merged code is like bricks piled outside a factory: users must learn about features. Atlassian says it turns pull requests into programmable assets, for example a front-end replica of its Loom desktop app that can be scripted into videos in many formats, languages and themes because the assets use design-system tokens (self-reported, demonstrated by description only).
+- **Context layer cuts token cost.** The company says its "teamwork graph" (typed work items, pull requests, documents and the links between them) hands an agent the best fragment for a task, with 20 to over 40% token savings on equivalent tasks (self-reported; no setup given), and that agent sessions are mined for links and turned into memories fed to later queries. His map analogy: an index that says "go west" removes three quarters of the search space; fewer paths walked means lower cost and better quality. Preferred the CLI over MCP for further token savings (self-reported). The mechanism, precomputing and permissioning context rather than letting the agent chase links one by one, is the same point as [[Context Engineering]].
+- **Bulk-run error compounding.** He describes sending an overnight run costing "a few thousand" dollars that was wasted. His lesson: test small before a "times a thousand" run, because an agent that is 90 or 99% accurate per step degrades over many loops; share such mistakes and keep them cheap.
+- **Review and bottlenecks.** Internally the reported bottleneck is CI wait time as merges grow; teams experiment with running only some tests per merge and the full suite repeatedly, backing out a broken merge (self-reported). He also names environment upkeep (daily dependency updates) as a growing time sink.
+- **Metrics.** DX measures productivity both qualitatively (ask engineers the three things that are worse than at their last job) and quantitatively (cycle time, token cost), and compares teams and anonymised peer groups; he reports AI token spend falling and a change in AI-code survival in October (self-reported, DX data across over 300,000 engineers; the episode description says 340,000+ and 70% of merged code AI-written). Paying outsourcers per story point is risky when the vendor estimates its own points (estimate inflation).
+- **Wizard tower.** The best AI users should publish their techniques rather than hoard them; he expects the gap between top and average developers to narrow as practices get copied, but says he may be wrong.
+
 ## Limits
 
 - Agarwal et al. concede some significant pre-treatment coefficients for warnings and complexity, intent-to-treat estimates that cannot measure usage intensity, attribution errors that probably attenuate effects, a small IDE-first sample (so the IDE-first warnings result is weak), non-random assignment between the two groups, and a single 6-month horizon. They treat "agent" as a bundle of about 12 tools. Internal inconsistency: the adoption window is May to July 2025 in the Figure 1 caption but April to June in the body.
@@ -192,4 +209,7 @@ Not covered: no measurements of drift, no evidence that the named tools catch it
 - [[Git Branch Triage]] — related (branch hygiene when agents leave in-flight work behind)
 - [[TypeScript any Escapes]] — related (lint rules that are correctness gates, not style)
 - [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — instance-of
+- [[Code Validation as a Merge Gate]] — extends (what the review phase becomes when review is the gate)
+- [[Multiplayer Software Factory Concurrency]] — related (dark-factory dissent)
+- [[Human-Agent Interaction Patterns]] — related (pairing, delegation, autonomous modalities)
 - [[Expand, Migrate, Contract]] — related (change a running system in steps; cf. the legacy-feature advice above)

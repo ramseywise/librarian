@@ -348,3 +348,4 @@ One conference talk (Stephen Chin and Cassandra Chin, AI Engineer, 2026-12-15; a
 - [[MAG-V Trajectory Verification]] — related
 - [[SPoC Pseudocode-to-Code]] — related (compiler feedback inside a search loop)
 - [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — instance-of
+- [[Code Validation as a Merge Gate]] — instance-of (reviewer/fixer loop on a pull request)
