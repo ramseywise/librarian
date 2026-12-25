@@ -5,6 +5,7 @@ summary: Two analysts bring the same metric to the same meeting with two differe
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Kimball and Ross, The Data Warehouse Toolkit, 2nd ed. (Wiley, 2002), ch. 1 to 15

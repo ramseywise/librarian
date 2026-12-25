@@ -5,6 +5,7 @@ summary: Kernel tuning that gains 20% is wasted on a host where NCCL has quietly
 order: 4
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 3–5

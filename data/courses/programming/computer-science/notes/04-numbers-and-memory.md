@@ -5,6 +5,7 @@ summary: 'print(sys.int_info) for bits in (0, 1, 29, 30, 60, 61, 90, 1_000): pri
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - math-strings
 - floating-point

@@ -5,6 +5,7 @@ summary: Ingest hands you tables in which every column is a string, the names be
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/04-analytics-engineering

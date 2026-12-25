@@ -5,6 +5,7 @@ summary: A team needs to keep some data and someone says "let's use a document d
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://db.cs.cmu.edu/papers/2024/whatgoesaround-sigmodrec2024.pdf

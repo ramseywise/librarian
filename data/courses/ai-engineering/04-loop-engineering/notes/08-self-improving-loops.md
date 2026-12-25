@@ -5,6 +5,7 @@ summary: A loop that runs for weeks accumulates wrong state, wasted wakeups and 
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/the-art-of-loop-engineering

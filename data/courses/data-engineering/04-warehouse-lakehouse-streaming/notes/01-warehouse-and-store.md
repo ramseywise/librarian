@@ -5,6 +5,7 @@ summary: A bill for a dashboard is a physics lesson in disguise.
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://15721.courses.cs.cmu.edu/spring2024/papers/19-snowflake/p215-dageville-snowflake.pdf

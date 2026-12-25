@@ -5,6 +5,7 @@ summary: 'data = json.loads(''{"name": "Ada", "langs": ["py", "ts"], "active": t
 order: 9
 kind: reading
 section: Informatics / Notes
+tier: practitioner
 wiki:
 - json
 - xml

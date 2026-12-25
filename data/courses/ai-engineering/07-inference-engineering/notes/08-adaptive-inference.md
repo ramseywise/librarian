@@ -5,6 +5,7 @@ summary: 'Stacked speedup tables make adaptive techniques look like free multipl
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 15, 16, 19

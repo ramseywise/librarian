@@ -5,6 +5,7 @@ summary: 'Martin''s book puts a number on it: the ratio of time spent reading to
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - readable-code
 - naming

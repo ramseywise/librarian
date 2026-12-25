@@ -5,6 +5,7 @@ summary: Ask one agent to scrape stores, invent a plug-in for each and email the
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2401.04398

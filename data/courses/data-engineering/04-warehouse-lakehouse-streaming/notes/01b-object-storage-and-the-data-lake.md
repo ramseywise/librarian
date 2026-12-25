@@ -5,6 +5,7 @@ summary: Every warehouse and lakehouse in this pillar ends up reading objects fr
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html

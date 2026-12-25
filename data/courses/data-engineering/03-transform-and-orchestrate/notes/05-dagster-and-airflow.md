@@ -5,6 +5,7 @@ summary: Two orchestrators can run the same four steps on the same schedule and 
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://docs.dagster.io/guides/build/partitions-and-backfills/partitioning-assets

@@ -5,6 +5,7 @@ summary: '// main.ts import Calculator, { add } from ''./math.ts''; import type 
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - es-modules
 - tsconfig

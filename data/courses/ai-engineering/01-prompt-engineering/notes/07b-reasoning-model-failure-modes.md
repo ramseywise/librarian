@@ -5,6 +5,7 @@ summary: A reasoning model can fail without anything in its output looking wrong
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2412.16720

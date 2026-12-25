@@ -5,6 +5,7 @@ summary: 'A migration is a change to a live system while it runs: the table has 
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.postgresql.org/docs/current/explicit-locking.html

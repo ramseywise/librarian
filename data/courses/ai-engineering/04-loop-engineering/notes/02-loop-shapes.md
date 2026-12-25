@@ -5,6 +5,7 @@ summary: 'Anthropic built Claude Code around one loop (gather → act → verify
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://machinelearningmastery.com/an-introduction-to-loop-engineering/

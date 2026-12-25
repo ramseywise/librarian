@@ -5,6 +5,7 @@ summary: 'A process is what the OS gives a program to run in: an address space, 
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - process
 - thread

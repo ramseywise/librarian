@@ -5,6 +5,7 @@ summary: Most graphs waste their first decision. A step that could be a function
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph

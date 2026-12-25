@@ -5,6 +5,7 @@ summary: Adding agents feels like adding capacity, but agents that coordinate on
 order: 10
 kind: reading
 section: Notes
+tier: specialist
 origin: web-authored
 sources:
 - https://medium.com/data-science-collective/ai-agents-complete-course-f226aa4550a1

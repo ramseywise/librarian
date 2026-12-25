@@ -5,6 +5,7 @@ summary: 'A taxi app looks like one product and is really a small crowd of stora
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: book-condensed
 sources:
 - Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 1 and 2

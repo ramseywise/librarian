@@ -5,6 +5,7 @@ summary: In 2021 four authors from Databricks predicted that the data warehouse 
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - lakehouse-vs-warehouse-decision
 origin: synthesis

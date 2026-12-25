@@ -5,6 +5,7 @@ summary: This chapter builds on Python 02 · 04 Objects, which covers writing a 
 order: 19
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-classes
 - python-classmethod

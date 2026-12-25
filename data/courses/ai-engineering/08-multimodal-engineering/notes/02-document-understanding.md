@@ -5,6 +5,7 @@ summary: 'The invoice assistant now receives whole PDFs: a twelve-page supplier 
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2205.14100

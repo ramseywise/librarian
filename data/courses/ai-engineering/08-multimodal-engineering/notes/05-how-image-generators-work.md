@@ -5,6 +5,7 @@ summary: Marketing for the invoice assistant wants generated illustrations for i
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2301.04856

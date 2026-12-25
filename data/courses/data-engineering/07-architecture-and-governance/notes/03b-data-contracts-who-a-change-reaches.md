@@ -5,6 +5,7 @@ summary: Goods notes the lineage route, where provenance lets a producer "quickl
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://raw.githubusercontent.com/datahub-project/datahub/master/docs/managed-datahub/observe/data-contract.md

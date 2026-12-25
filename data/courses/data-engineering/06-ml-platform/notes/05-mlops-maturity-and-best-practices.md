@@ -5,6 +5,7 @@ summary: The previous four chapters each added a tool, and nobody should adopt a
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/01-intro

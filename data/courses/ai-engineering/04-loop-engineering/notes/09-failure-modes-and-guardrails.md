@@ -5,6 +5,7 @@ summary: 'MindStudio''s list overlaps: no exit condition, repeated failures with
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://medium.com/@adnanmasood/loop-engineering-a-guide-for-engineers-and-practitioners-893bb65ea943

@@ -5,6 +5,7 @@ summary: 'A graph drawn over work nobody understands yet fixes the first guess i
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph

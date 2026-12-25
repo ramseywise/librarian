@@ -5,6 +5,7 @@ summary: 'Cost: latency per hop, plus a process to operate.'
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - Bojie Li, AI Agents in Depth (2026), ch. 4–5 — https://github.com/bojieli/ai-agent-book

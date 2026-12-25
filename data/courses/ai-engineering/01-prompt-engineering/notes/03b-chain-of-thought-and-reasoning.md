@@ -5,6 +5,7 @@ summary: The model has fixed compute per token and no internal monologue (01).
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4, Ch 5, Ch 8

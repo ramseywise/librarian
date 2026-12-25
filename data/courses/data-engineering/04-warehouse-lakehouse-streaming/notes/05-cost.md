@@ -5,6 +5,7 @@ summary: Our taxi dashboard refreshes every 15 minutes and costs about $36,000 a
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://cloud.google.com/bigquery/pricing

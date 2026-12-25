@@ -5,6 +5,7 @@ summary: A model with a one-million-token window can still fail a question whose
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2507.13334

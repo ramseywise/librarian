@@ -5,6 +5,7 @@ summary: Teams rarely know how mature their harness is, and "we have evals" ofte
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://medium.com/data-science-collective/ai-agents-complete-course-f226aa4550a1

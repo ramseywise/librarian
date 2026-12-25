@@ -5,6 +5,7 @@ summary: The event loop is always running in Node.
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - js-event-loop
 - promises

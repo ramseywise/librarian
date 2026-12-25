@@ -5,6 +5,7 @@ summary: 'Precedence follows PEMDAS. When in doubt, add parentheses: they cost n
 order: 2
 kind: reading
 section: Foundations / Notes
+tier: foundations
 wiki:
 - python-values
 - python-types

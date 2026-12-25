@@ -5,6 +5,7 @@ summary: 'def party(self) -> int: self.x += 1 return self.x'
 order: 10
 kind: reading
 section: Informatics / Notes
+tier: foundations
 wiki:
 - python-classes
 - python-objects

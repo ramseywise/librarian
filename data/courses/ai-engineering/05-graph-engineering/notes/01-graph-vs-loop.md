@@ -5,6 +5,7 @@ summary: When an agent stops converging, the instinct is to draw more boxes.
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph

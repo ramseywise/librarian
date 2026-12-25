@@ -5,6 +5,7 @@ summary: Six months after a model ships, someone asks why it predicted what it d
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/02-experiment-tracking

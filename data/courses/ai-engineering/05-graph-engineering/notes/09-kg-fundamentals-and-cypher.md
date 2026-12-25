@@ -5,6 +5,7 @@ summary: An agent can recite that a drug treats a disease and still have no way 
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 1–3 and appendices A–B

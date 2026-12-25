@@ -5,6 +5,7 @@ summary: 'A model reading unstructured context has to infer the role of each spa
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/davidkimai/Context-Engineering (40_reference/schema_cookbook.md, cognitive-tools/cognitive-schemas/, 00_COURSE/02_context_processing/04_structured_context.md, 00_foundations/05_cognitive_tools.md § Context Schemas — snapshot 2026-08-14)

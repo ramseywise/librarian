@@ -5,6 +5,7 @@ summary: '"Auth" covers three separate questions, and most bugs come from answer
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - session-cookie
 - session-fixation

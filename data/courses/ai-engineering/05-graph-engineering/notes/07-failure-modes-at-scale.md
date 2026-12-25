@@ -5,6 +5,7 @@ summary: A graph can pass every internal check while being wrong.
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.eigent.ai/blog/graph-engineering-ai-agents

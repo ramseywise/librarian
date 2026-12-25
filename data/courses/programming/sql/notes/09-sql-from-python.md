@@ -5,6 +5,7 @@ summary: The ingest pattern (get-or-create, one transaction per batch) is in Pyt
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - sql-from-python
 - sql-injection

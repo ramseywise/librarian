@@ -5,6 +5,7 @@ summary: On 31 January 2017 an engineer at GitLab wiped the data directory of th
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/

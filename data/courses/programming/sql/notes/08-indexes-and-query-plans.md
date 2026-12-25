@@ -5,6 +5,7 @@ summary: 'Most databases use a B-tree: a balanced, sorted tree of keys.'
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - sql-indexes
 - sql-explain

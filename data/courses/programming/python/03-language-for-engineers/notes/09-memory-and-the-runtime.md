@@ -5,6 +5,7 @@ summary: Every CPython object carries a header, and containers add pointers on t
 order: 20
 kind: reading
 section: Language for engineers / Notes
+tier: specialist
 wiki:
 - python-reference-counting
 - python-garbage-collector

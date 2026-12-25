@@ -5,6 +5,7 @@ summary: Notes 01–08 describe the harness as components.
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://openai.com/index/harness-engineering/

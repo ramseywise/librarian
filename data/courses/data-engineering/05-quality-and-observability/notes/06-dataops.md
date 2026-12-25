@@ -5,6 +5,7 @@ summary: 'A data team can write correct models and still ship wrong numbers: a c
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://dataopsmanifesto.org/en/

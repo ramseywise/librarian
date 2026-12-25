@@ -5,6 +5,7 @@ summary: 'The acceptance baseline from note 01, made concrete for a coding agent
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents

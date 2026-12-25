@@ -5,6 +5,7 @@ summary: Unplug the mouse. A surprising amount of the standard is tested by that
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - wcag
 - conformance-levels

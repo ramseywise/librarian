@@ -5,6 +5,7 @@ summary: A data pipeline is a chain of programs that never meet.
 order: 3
 kind: reading
 section: Notes
+tier: foundations
 origin: book-condensed
 sources:
 - Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 3 and 4

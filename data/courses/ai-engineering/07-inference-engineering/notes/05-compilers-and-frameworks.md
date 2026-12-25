@@ -5,6 +5,7 @@ summary: 'A torch.compile that worked in a demo can quietly stop helping in prod
 order: 6
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 13–14

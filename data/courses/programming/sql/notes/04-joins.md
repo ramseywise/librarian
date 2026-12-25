@@ -5,6 +5,7 @@ summary: Conceptually, the database builds every pair of rows (the cross product
 order: 5
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - sql-joins
 - sql-inner-join

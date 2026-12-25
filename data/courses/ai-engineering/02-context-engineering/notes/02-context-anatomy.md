@@ -5,6 +5,7 @@ summary: An agent can have the right facts and still fail because they sit in th
 order: 3
 kind: reading
 section: Notes
+tier: foundations
 origin: web-authored
 sources:
 - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents

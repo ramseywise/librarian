@@ -5,6 +5,7 @@ summary: 're.search(r"^From: ", line) # a Match or None: is the pattern anywhere
 order: 7
 kind: reading
 section: Informatics / Notes
+tier: practitioner
 wiki:
 - python-regex
 - regex-groups

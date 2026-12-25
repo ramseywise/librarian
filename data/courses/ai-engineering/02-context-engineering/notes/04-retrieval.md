@@ -5,6 +5,7 @@ summary: 'The RAG-era assumption was: retrieve before inference.'
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents

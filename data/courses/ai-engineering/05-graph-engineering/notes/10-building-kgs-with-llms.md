@@ -5,6 +5,7 @@ summary: An LLM will turn any document into triples that look right, and that is
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 4–8 and appendix C

@@ -5,6 +5,7 @@ summary: b = a a ───┐ ├──► [1, 2, 3] one object, two names b ─
 order: 12
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-data-model
 - python-dunder-methods

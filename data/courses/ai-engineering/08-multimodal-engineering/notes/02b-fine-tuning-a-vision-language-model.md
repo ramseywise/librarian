@@ -5,6 +5,7 @@ summary: The invoice assistant reads most supplier PDFs with the routes in Docum
 order: 4
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2305.04790

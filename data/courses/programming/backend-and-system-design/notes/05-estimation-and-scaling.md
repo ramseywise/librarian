@@ -5,6 +5,7 @@ summary: 'An estimate exists to decide something: whether one database is enough
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - back-of-envelope-estimation
 - peak-factor

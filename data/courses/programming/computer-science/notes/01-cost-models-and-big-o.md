@@ -5,6 +5,7 @@ summary: A cost model is a decision about what counts as one step.
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - cost-model
 - big-o

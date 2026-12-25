@@ -5,6 +5,7 @@ summary: 'The doom loop: an agent produces 10+ variations of a broken solution, 
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering

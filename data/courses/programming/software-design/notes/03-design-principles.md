@@ -5,6 +5,7 @@ summary: The question of how to divide a system into modules has a 1972 answer t
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - coupling
 - cohesion

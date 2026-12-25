@@ -5,6 +5,7 @@ summary: Tuning a prompt by feel stops working once a one-word edit can move you
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2302.03668

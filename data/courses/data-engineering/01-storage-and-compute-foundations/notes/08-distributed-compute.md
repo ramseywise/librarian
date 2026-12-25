@@ -5,6 +5,7 @@ summary: Distributed compute exists because some jobs do not fit on one machine,
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 10

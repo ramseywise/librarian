@@ -5,6 +5,7 @@ summary: A rider finishes a trip in a tunnel. The phone sends the event ninety s
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://kafka.apache.org/42/design/design

@@ -5,6 +5,7 @@ summary: Harbour has been in production for a month.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.anthropic.com/research/next-generation-constitutional-classifiers

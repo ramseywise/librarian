@@ -5,6 +5,7 @@ summary: 'Every loop starts with a human doing four things: approving each tool 
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.aibuilderclub.com/blog/types-of-agentic-loops

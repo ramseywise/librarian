@@ -5,6 +5,7 @@ summary: Compaction lets a long-running agent keep going, and it's also how an a
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - context-compaction
 origin: web-authored

@@ -5,6 +5,7 @@ summary: The dbt project from the transform chapter rebuilds everything on every
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://docs.getdbt.com/docs/build/data-tests

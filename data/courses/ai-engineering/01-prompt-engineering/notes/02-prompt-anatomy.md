@@ -5,6 +5,7 @@ summary: A prompt is a document with a budget, and most bad prompts fail on what
 order: 3
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4–6

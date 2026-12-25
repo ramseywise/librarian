@@ -5,6 +5,7 @@ summary: Once nobody is pressing go, the trigger becomes the most expensive line
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/the-art-of-loop-engineering

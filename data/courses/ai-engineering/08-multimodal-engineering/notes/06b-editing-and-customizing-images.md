@@ -5,6 +5,7 @@ summary: 'The invoice assistant''s illustrator has a picture that is nearly righ
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 7, 9

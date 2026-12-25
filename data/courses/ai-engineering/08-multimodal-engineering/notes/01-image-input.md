@@ -5,6 +5,7 @@ summary: A customer uploads a phone photo of an invoice and asks your assistant 
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2111.11432

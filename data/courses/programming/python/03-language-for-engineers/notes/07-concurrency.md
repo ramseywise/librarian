@@ -5,6 +5,7 @@ summary: The GIL lets only one thread run Python bytecode at a time.
 order: 18
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-asyncio
 - python-threads

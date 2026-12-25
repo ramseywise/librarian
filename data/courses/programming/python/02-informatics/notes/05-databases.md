@@ -5,6 +5,7 @@ summary: This note covers the Python side of py4e's chapter.
 order: 11
 kind: reading
 section: Informatics / Notes
+tier: practitioner
 wiki:
 - sqlite3
 - relational-modeling

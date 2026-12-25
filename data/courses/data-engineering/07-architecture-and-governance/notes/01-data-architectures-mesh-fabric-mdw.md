@@ -5,6 +5,7 @@ summary: A finance team joins trips to tax rates, gets a clean result and files 
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - James Serra, Deciphering Data Architectures (O'Reilly, 2024), ch. 10

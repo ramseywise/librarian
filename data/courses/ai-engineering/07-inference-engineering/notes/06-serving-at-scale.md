@@ -5,6 +5,7 @@ summary: Autoscaling on GPU utilization, routing with round-robin and running ba
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 15–16

@@ -5,6 +5,7 @@ summary: Every Git transcript here came from running the block on Git 2.55.0 and
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - git-object-model
 - reflog

@@ -5,6 +5,7 @@ summary: 'def top(scores: Mapping[str, float], n: int = 3) -> list[tuple[str, fl
 order: 16
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-type-hints
 - python-dataclasses

@@ -5,6 +5,7 @@ summary: Two workers finish at once and both write findings.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - langgraph-state-reducers
 origin: web-authored

@@ -5,6 +5,7 @@ summary: 'for word, n in counts.items(): # iterate over key/value pairs ...'
 order: 6
 kind: reading
 section: Foundations / Notes
+tier: foundations
 wiki:
 - python-lists
 - python-dicts

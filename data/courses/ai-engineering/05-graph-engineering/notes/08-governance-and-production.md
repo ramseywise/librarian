@@ -5,6 +5,7 @@ summary: '"The graph did it" is not an answer when the bill triples or a tool br
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.truefoundry.com/blog/graph-engineering-enterprise-guide

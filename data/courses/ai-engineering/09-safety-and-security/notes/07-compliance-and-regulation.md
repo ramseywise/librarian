@@ -5,6 +5,7 @@ summary: Harbour's first enterprise prospect sends a questionnaire.
 order: 8
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - http://data.europa.eu/eli/reg/2024/1689/oj

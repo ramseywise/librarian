@@ -5,6 +5,7 @@ summary: Harbour's team ran twenty hand-written attacks before launch, and none 
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2202.03286

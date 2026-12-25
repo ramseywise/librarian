@@ -5,6 +5,7 @@ summary: In the previous chapter you changed the DOM by hand.
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - declarative-ui
 - render-as-a-function

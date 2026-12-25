@@ -5,6 +5,7 @@ summary: 'Harbour''s team adds one more tool: a small code runner, so the agent 
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2506.08837

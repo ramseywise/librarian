@@ -5,6 +5,7 @@ summary: 'Two of the four are centralised. A mesh is not the absence of central 
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - James Serra, Deciphering Data Architectures (O'Reilly, 2024), ch. 13

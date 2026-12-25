@@ -5,6 +5,7 @@ summary: The upstream course calls this "the budget model".
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - why-context-is-finite
 origin: synthesis

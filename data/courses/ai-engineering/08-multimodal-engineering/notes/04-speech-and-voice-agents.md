@@ -5,6 +5,7 @@ summary: The invoice assistant gets a phone line. A customer calls and says, "I 
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2005.08100

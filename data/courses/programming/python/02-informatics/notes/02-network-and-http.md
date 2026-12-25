@@ -5,6 +5,7 @@ summary: py4e starts with a raw socket to show that nothing is magic.
 order: 8
 kind: reading
 section: Informatics / Notes
+tier: practitioner
 wiki:
 - http
 - sockets

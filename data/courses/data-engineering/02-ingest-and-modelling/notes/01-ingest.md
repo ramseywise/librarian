@@ -5,6 +5,7 @@ summary: Every number your company reports begins with someone copying rows out 
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/01-docker-terraform
