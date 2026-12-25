@@ -466,7 +466,11 @@ class Settings(BaseSettings):
     embedding_model: str = Field(
         default="all-MiniLM-L6-v2", validation_alias=_env("LIBRARIAN_EMBEDDING_MODEL")
     )
-    # Loaded only under a `cross-encoder*` experiment (retrieval/cross_encoder.py).
+    # The second ranking stage (retrieval/cross_encoder.py): `cross-encoder-blend` (default),
+    # `cross-encoder`, or `none` for the BM25 and cosine blend alone.
+    reranker: str = Field(
+        default="cross-encoder-blend", validation_alias=_env("LIBRARIAN_RERANKER")
+    )
     cross_encoder_model: str = Field(
         default="cross-encoder/ms-marco-MiniLM-L-6-v2",
         validation_alias=_env("LIBRARIAN_CROSS_ENCODER_MODEL"),

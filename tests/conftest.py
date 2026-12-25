@@ -19,6 +19,9 @@ def pytest_configure(config: pytest.Config) -> None:
     # TestClient-as-context-manager runs the app lifespan; don't build the real course
     # catalog or load the embedding model there.
     os.environ.setdefault("LIBRARIAN_SKIP_WARMUP", "1")
+    # The suite asserts first-stage scores on small fixtures; ranking quality with the
+    # cross-encoder is judged by `make eval-gate`, and its own tests fake the model.
+    os.environ.setdefault("LIBRARIAN_RERANKER", "none")
     # Startup validation refuses to start the API without a key while chat is enabled.
     os.environ.setdefault("ANTHROPIC_API_KEY", "test-key")
     # The suite's fakes speak Anthropic, whichever provider .env picks for `make app`.

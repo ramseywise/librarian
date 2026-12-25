@@ -1,0 +1,17 @@
+# Core questions answered from the query cache from the first ask.
+# One per line; a reworded ask with the same content words also hits ("what is prompt caching").
+# Loaded when the API or the MCP server starts. Suggested 2026-12-25, not yet reviewed:
+# the first five are the most repeated searches in logs/retrieval.jsonl, the rest are one
+# plain question per core wiki domain.
+reciprocal rank fusion
+retrieval evaluation
+prompt caching
+how to evaluate an agent
+drift detection
+agent memory
+context engineering
+chunking strategies
+hybrid search
+reranking
+prompt injection
+tool design for agents

@@ -14,6 +14,10 @@ Only a process serving a loaded index build caches (the API, the MCP server). An
 to that build's id, so a rebuild or a reload empties the cache in effect. Library mode (the CLI,
 the eval harness, tests) refreshes the index from disk on every search and has no build id to
 tie an entry to, so it never caches. Degraded results are never stored.
+
+Core questions: `data/wiki/_core_queries.txt` lists the questions worth answering from the cache
+from the first ask. `ranking.prime_cache` runs each at startup under every scope the tools
+search with and pins the results, so ordinary traffic cannot evict them.
 """
 
 from __future__ import annotations
@@ -26,13 +30,14 @@ from typing import TYPE_CHECKING
 
 from librarian.config import get_settings
 from librarian.log_config import get_logger
-from librarian.retrieval import embeddings, index
+from librarian.retrieval import corpus, embeddings, index
 
 if TYPE_CHECKING:
     import numpy as np
 
 log = get_logger(__name__)
 
+CORE_QUERIES_FILE = "_core_queries.txt"
 EXACT = "exact"
 SEMANTIC = "semantic"
 
@@ -119,6 +124,7 @@ class _Entry:
     words: frozenset[str]
     vector: np.ndarray | None
     rows: list[tuple]
+    pinned: bool = False
 
 
 def normalise(query: str) -> str:
@@ -153,6 +159,11 @@ class QueryCache:
     def __init__(self) -> None:
         self._entries: OrderedDict[tuple[Scope, str], _Entry] = OrderedDict()
         self._lock = threading.Lock()
+        # The build whose core queries were last primed (see `ranking.prime_cache`), or None.
+        self.primed_build: str | None = None
+        # Set by the first `prime_cache` call: this process primes, so a later build (or one
+        # that was still building at startup) is primed on its first search.
+        self.prime_wanted = False
 
     def __len__(self) -> int:
         return len(self._entries)
@@ -189,9 +200,13 @@ class QueryCache:
                 self._entries.move_to_end((best.scope, best.normal))
         return Hit(list(best.rows), SEMANTIC, similarity)
 
-    def put(self, key_scope: Scope, query: str, rows: list[tuple]) -> None:
+    def put(self, key_scope: Scope, query: str, rows: list[tuple], *, pinned: bool = False) -> None:
+        """Store `rows`. A pinned entry (a core query) is never evicted for room, only by a
+        new build, and does not count against the size."""
         normal = normalise(query)
-        entry = _Entry(key_scope, normal, content_words(query), _vector(query), list(rows))
+        old = self._entries.get((key_scope, normal))
+        pinned = pinned or (old is not None and old.pinned)
+        entry = _Entry(key_scope, normal, content_words(query), _vector(query), list(rows), pinned)
         size = get_settings().query_cache_size
         with self._lock:
             # Entries of an older build can never be hit again: drop them now.
@@ -199,8 +214,9 @@ class QueryCache:
                 del self._entries[key]
             self._entries[(key_scope, normal)] = entry
             self._entries.move_to_end((key_scope, normal))
-            while len(self._entries) > size:
-                self._entries.popitem(last=False)
+            loose = [k for k, e in self._entries.items() if not e.pinned]
+            for key in loose[: max(0, len(loose) - size)]:
+                del self._entries[key]
 
 
 def _vector(query: str) -> np.ndarray | None:
@@ -214,6 +230,16 @@ def _vector(query: str) -> np.ndarray | None:
         return None
     norm = float((vec @ vec) ** 0.5)
     return vec / norm if norm else None
+
+
+def core_queries() -> list[str]:
+    """The curated core questions (`data/wiki/_core_queries.txt`): one per line, `#` comments."""
+    try:
+        text = (corpus.WIKI_DIR / CORE_QUERIES_FILE).read_text(encoding="utf-8")
+    except OSError:
+        return []
+    lines = (line.strip() for line in text.splitlines())
+    return [line for line in lines if line and not line.startswith("#")]
 
 
 cache = QueryCache()

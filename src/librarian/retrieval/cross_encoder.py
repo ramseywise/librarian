@@ -1,13 +1,16 @@
-"""Cross-encoder reranking: the `cross-encoder*` experiments, off by default.
+"""Cross-encoder reranking: the second ranking stage, `cross-encoder-blend` by default.
 
 The default ranking scores a query and a page apart (BM25, and the cosine of two vectors made
 separately). A cross-encoder reads the query and the page text together, which is slower and
 usually sharper at the top of the list. Here it reorders the candidates the blend has already
 scored; it never adds one.
 
-Opt-in through `LIBRARIAN_EXPERIMENT`, like the `section-*` and `hybrid-union` experiments, and
-like them it stays off until it clears `make eval-gate` on all six arms. The model is not part of
-the image or the warmup: the first search under the experiment downloads and loads it.
+The blend became the default on 2026-12-25 after clearing `make eval-gate` on all six arms
+(numbers in docs/status.md). `LIBRARIAN_RERANKER=none` switches it off; `cross-encoder` (the
+model's order alone) failed the sem and graph floors and stays an experiment, selectable through
+`LIBRARIAN_RERANKER` or `LIBRARIAN_EXPERIMENT`. The model is in the image and the API warmup;
+elsewhere the first search loads it. If it cannot be loaded, searches keep the first-stage
+order and report `reranker_unavailable`.
 """
 
 from __future__ import annotations
@@ -42,25 +45,54 @@ _FRONTMATTER_RE = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 
 _model: CrossEncoder | None = None
 _model_lock = threading.Lock()
+# Why the model could not be loaded, or ''. Set once; searches then keep the first-stage order
+# and report `reranker_unavailable`.
+LOAD_ERROR = ""
 
 
 def mode(variant: str) -> str:
-    """The `cross-encoder*` experiment named in `variant`, or ''."""
+    """The reranker in force: one named in the experiment `variant`, else the configured one.
+
+    '' means none: `LIBRARIAN_RERANKER=none`, or a setting that names no known reranker.
+    """
     for name in (CROSS_ENCODER_BLEND_EXPERIMENT, CROSS_ENCODER_EXPERIMENT):
         if name in variant:
             return name
-    return ""
+    configured = get_settings().reranker.strip().lower()
+    return (
+        configured
+        if configured in (CROSS_ENCODER_BLEND_EXPERIMENT, CROSS_ENCODER_EXPERIMENT)
+        else ""
+    )
 
 
 def get_model() -> CrossEncoder:
-    global _model
+    """The loaded model. A failed load is remembered and not tried again in this process:
+    a host with no route to the model would otherwise wait on a download for every search."""
+    global _model, LOAD_ERROR
     if _model is None:
         with _model_lock:
             if _model is None:
+                if LOAD_ERROR:
+                    raise RuntimeError(LOAD_ERROR)
                 from sentence_transformers import CrossEncoder
 
-                _model = CrossEncoder(MODEL_NAME)
+                try:
+                    _model = CrossEncoder(MODEL_NAME)
+                except Exception as exc:
+                    LOAD_ERROR = f"{type(exc).__name__}: {exc}"
+                    raise
     return _model
+
+
+def warmup() -> None:
+    """Load the model now if a reranker is configured. A failure is recorded, not raised."""
+    if not embeddings.HAS_EMBEDDINGS or not mode(""):
+        return
+    try:
+        scores("warmup", ["warmup"])
+    except Exception as exc:
+        log.error("cross_encoder.warmup.failed", error=str(exc))
 
 
 def passage(title: str, summary: str, content: str) -> str:
@@ -97,10 +129,18 @@ def reorder(query: str, ranked: list[tuple], limit: int, variant: str) -> list[t
     except Exception as e:
         log.warning("cross_encoder_failed", error=str(e), error_type=type(e).__name__)
         return ranked[:limit]
-    if variant == CROSS_ENCODER_BLEND_EXPERIMENT:
-        first, second = _unit([float(r[6]) for r in ranked]), _unit(logits)
-        final = [(a + b) / 2 for a, b in zip(first, second, strict=True)]
-    else:
-        final = [1.0 / (1.0 + math.exp(-x)) for x in logits]
-    order = sorted(range(len(ranked)), key=lambda i: (final[i], -i), reverse=True)
-    return [(*ranked[i][:6], final[i]) for i in order[:limit]]
+    relevance = [1.0 / (1.0 + math.exp(-x)) for x in logits]
+    if variant != CROSS_ENCODER_BLEND_EXPERIMENT:
+        order = sorted(range(len(ranked)), key=lambda i: (relevance[i], -i), reverse=True)
+        return [(*ranked[i][:6], relevance[i]) for i in order[:limit]]
+    first = [float(r[6]) for r in ranked]
+    scaled = [(a + b) / 2 for a, b in zip(_unit(first), _unit(logits), strict=True)]
+    order = sorted(range(len(ranked)), key=lambda i: (scaled[i], -i), reverse=True)
+    # The scaled mean sets the order but always puts the best candidate near 1.0, even for a
+    # query the corpus cannot answer. The score reported is absolute instead: the mean of the
+    # first-stage score and the model's relevance, never rising down the list.
+    out, ceiling = [], 1.0
+    for i in order[:limit]:
+        ceiling = min(ceiling, (first[i] + relevance[i]) / 2)
+        out.append((*ranked[i][:6], ceiling))
+    return out

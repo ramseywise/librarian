@@ -44,7 +44,7 @@ from librarian.retrieval.pages import (
     lookup_page,
     read_page,
 )
-from librarian.retrieval.ranking import best_sections, disabled, search_rows
+from librarian.retrieval.ranking import best_sections, disabled, prime_cache, search_rows
 
 __all__ = [
     "SECTION_RESULTS",
@@ -65,6 +65,7 @@ __all__ = [
     "list_pages",
     "lookup_page",
     "open_index",
+    "prime_cache",
     "read_page",
     "rebuild_index",
     "search",

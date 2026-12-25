@@ -46,12 +46,12 @@ RUN --mount=type=cache,target=/root/.cache/uv uv venv /app/.venv \
     && uv pip install --no-deps --require-hashes -r /tmp/req-nocuda.txt \
     && uv pip install --no-deps --require-hashes --index-url https://download.pytorch.org/whl/cpu -r /tmp/req-torch-cpu.txt
 
-# The embedding model, so the container does not download it on first start (readiness waits for it).
+# The embedding model and the reranker (retrieval/cross_encoder.py), so the container does not download it on first start (readiness waits for it).
 # Before `COPY src`, so a code change keeps this layer. A download that stalls is killed after
 # 5 minutes and retried, so the build fails instead of hanging.
 ENV HF_HOME=/opt/hf HF_HUB_DOWNLOAD_TIMEOUT=60
 RUN for attempt in 1 2 3; do \
-        timeout 300 /app/.venv/bin/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')" \
+        timeout 300 /app/.venv/bin/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2'); from sentence_transformers import CrossEncoder; CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')" \
         && break; \
         echo "model download attempt ${attempt} failed" >&2; \
         [ "${attempt}" = 3 ] && exit 1; \

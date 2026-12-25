@@ -5,6 +5,7 @@ The embedding model is never loaded here: `_vector` is replaced with fixed unit 
 
 from __future__ import annotations
 
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -210,3 +211,58 @@ def test_library_mode_never_caches(
     ranking.search_rows("chunking")
     assert served.calls == 2
     assert len(query_cache.cache) == 0
+
+
+# --- core questions ----------------------------------------------------------------------
+
+
+def test_a_pinned_entry_survives_eviction_but_not_a_new_build(
+    vectors: dict, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        query_cache,
+        "get_settings",
+        lambda: SimpleNamespace(query_cache_size=1, query_cache_similarity=0.9),
+    )
+    cache = QueryCache()
+    cache.put(SCOPE, "core question", ROWS, pinned=True)
+    cache.put(SCOPE, "one", ROWS)
+    cache.put(SCOPE, "two", ROWS)
+    assert cache.get(SCOPE, "core question") is not None
+    assert cache.get(SCOPE, "one") is None
+    cache.put(SCOPE, "core question", ROWS)  # an ordinary repeat keeps the pin
+    cache.put(SCOPE, "three", ROWS)
+    assert cache.get(SCOPE, "core question") is not None
+    cache.put(("build-2", *SCOPE[1:]), "four", ROWS)
+    assert cache.get(SCOPE, "core question") is None
+
+
+def test_core_queries_skips_comments_and_blank_lines(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(corpus, "WIKI_DIR", tmp_path)
+    assert query_cache.core_queries() == []
+    (tmp_path / query_cache.CORE_QUERIES_FILE).write_text("# note\n\nprompt caching\n  chunking \n")
+    assert query_cache.core_queries() == ["prompt caching", "chunking"]
+
+
+def test_priming_stores_each_core_query_under_every_tool_scope(
+    served: SimpleNamespace, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(corpus, "WIKI_DIR", tmp_path)
+    (tmp_path / query_cache.CORE_QUERIES_FILE).write_text("prompt caching\nchunking\n")
+    assert ranking.prime_cache() == 2 * len(ranking.PRIMED_SCOPES)
+    assert served.calls == 2 * len(ranking.PRIMED_SCOPES)
+    assert query_cache.cache.primed_build == "build-1"
+    # The chat agent's wiki search (limit 8) is now a hit on the first ask.
+    ranking.search_rows("prompt caching", limit=8, tool="agent_search")
+    assert served.calls == 2 * len(ranking.PRIMED_SCOPES)
+    assert served.lines[-1]["cache"] == query_cache.EXACT
+
+
+def test_priming_is_a_no_op_without_a_loaded_build(
+    served: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(index, "get_handle", lambda: None)
+    assert ranking.prime_cache() == 0
+    assert served.calls == 0

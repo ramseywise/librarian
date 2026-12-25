@@ -5,8 +5,11 @@ The model is never loaded here: `scores` is replaced, so these run offline.
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 
+from librarian.config import Settings
 from librarian.retrieval import cross_encoder
 
 
@@ -38,6 +41,46 @@ def fake_scores(values: list[float], seen: list | None = None):  # noqa: ANN201
 )
 def test_mode_reads_the_variant_string(variant: str, expected: str) -> None:
     assert cross_encoder.mode(variant) == expected
+
+
+@pytest.mark.parametrize(
+    ("setting", "expected"),
+    [
+        ("cross-encoder-blend", "cross-encoder-blend"),
+        ("Cross-Encoder", "cross-encoder"),
+        ("none", ""),
+        ("", ""),
+        ("something-else", ""),
+    ],
+)
+def test_without_an_experiment_the_setting_decides(
+    monkeypatch: pytest.MonkeyPatch, setting: str, expected: str
+) -> None:
+    monkeypatch.setattr(cross_encoder, "get_settings", lambda: SimpleNamespace(reranker=setting))
+    assert cross_encoder.mode("") == expected
+    assert cross_encoder.mode("hybrid-union") == expected
+
+
+def test_the_blend_is_the_shipped_default() -> None:
+    assert Settings.model_fields["reranker"].default == "cross-encoder-blend"
+
+
+def test_a_failed_load_is_not_tried_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    sentence_transformers = pytest.importorskip("sentence_transformers")
+    loads = []
+
+    def boom(name: str) -> None:
+        loads.append(name)
+        raise OSError("no route to the model hub")
+
+    monkeypatch.setattr(sentence_transformers, "CrossEncoder", boom)
+    monkeypatch.setattr(cross_encoder, "_model", None)
+    monkeypatch.setattr(cross_encoder, "LOAD_ERROR", "")
+    for _ in range(3):
+        out = cross_encoder.reorder("q", RANKED, 2, cross_encoder.CROSS_ENCODER_BLEND_EXPERIMENT)
+        assert [r[0] for r in out] == ["a", "b"]  # first-stage order, cut to the limit
+    assert len(loads) == 1
+    assert "no route" in cross_encoder.LOAD_ERROR
 
 
 def test_the_model_alone_sets_the_order(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -100,3 +143,19 @@ def test_the_passage_is_title_summary_and_body_without_frontmatter(
     assert passages[0].startswith("A. about a\n\n# A")
     assert "tags:" not in passages[0]
     assert len(passages[0]) == cross_encoder.PASSAGE_CHARS
+
+
+def test_the_blend_reports_an_absolute_score_that_never_rises(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # A query nothing answers: every logit is very negative. The best row must not score near 1.
+    monkeypatch.setattr(cross_encoder, "scores", fake_scores([-9.0, -8.0, -10.0]))
+    out = cross_encoder.reorder("q", RANKED, 3, cross_encoder.CROSS_ENCODER_BLEND_EXPERIMENT)
+    scores = [r[6] for r in out]
+    assert scores[0] < 0.5
+    assert scores == sorted(scores, reverse=True)
+    # A query the top row answers: high first-stage score and a high logit.
+    monkeypatch.setattr(cross_encoder, "scores", fake_scores([8.0, -8.0, -10.0]))
+    out = cross_encoder.reorder("q", RANKED, 3, cross_encoder.CROSS_ENCODER_BLEND_EXPERIMENT)
+    assert out[0][0] == "a"
+    assert out[0][6] > 0.9
