@@ -6,6 +6,7 @@ Git runs against a local repository in a temp directory; nothing here touches th
 from __future__ import annotations
 
 import subprocess
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -202,3 +203,77 @@ def test_main_list_and_unknown_only(
 
     assert watch.main(["--watch-file", str(path), "--only", "x/y"]) == 1
     assert "not in the watchlist" in capsys.readouterr().err
+
+
+def _item(name: str, stars: int, created: str, **extra: object) -> dict:
+    return {
+        "full_name": name,
+        "stargazers_count": stars,
+        "created_at": f"{created}T00:00:00Z",
+    } | extra
+
+
+def test_rank_candidates_orders_by_stars_per_day_and_drops_known_forks_and_bad_rows() -> None:
+    found = {
+        "llm": [
+            _item("a/slow", 9000, "2026-01-01"),
+            _item("b/fast", 3000, "2026-06-21", language="Python", description="x | y"),
+            _item("Known/Repo", 99999, "2026-06-01"),
+            _item("c/fork", 99999, "2026-06-01", fork=True),
+            _item("not a repo", 5, "2026-06-01"),
+            _item("d/nodate", 5, ""),
+        ],
+        "rag": [_item("b/fast", 3000, "2026-06-21")],
+    }
+    ranked = watch.rank_candidates(found, {"known/repo"}, date(2026, 7, 1), per_topic=10)
+
+    assert [c.full_name for c in ranked] == ["b/fast", "a/slow"]
+    assert ranked[0].per_day == 300.0 and ranked[0].topics == ("llm", "rag")
+    top = watch.rank_candidates(found, set(), date(2026, 7, 1), per_topic=1)
+    assert [(c.full_name, c.topics[0]) for c in top] == [("Known/Repo", "llm"), ("b/fast", "rag")]
+
+
+def test_discover_writes_a_report_and_fails_when_every_search_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "watch.txt"
+    path.write_text("on | o/r | x\n")
+    today = date.today().isoformat()
+    monkeypatch.setattr(
+        watch,
+        "search_topic",
+        lambda topic, since, min_stars: (
+            [_item("o/r", 9, today), _item("n/new", 700, today)] if topic == "llm" else None
+        ),
+    )
+    found = watch.discover(path, tmp_path / "m", since_days=30, min_stars=1, per_topic=5)
+    assert found is not None and [c.full_name for c in found] == ["n/new"]
+    report = (tmp_path / "m" / watch.CANDIDATES_FILENAME).read_text()
+    assert "| n/new |" in report and "o/r" not in report
+
+    monkeypatch.setattr(watch, "search_topic", lambda *a: None)
+    assert watch.discover(path, tmp_path / "m2", 30, 1, 5) is None
+    assert not (tmp_path / "m2").exists()
+
+
+def test_audit_order_puts_never_audited_first_then_oldest_audit() -> None:
+    repos = watch.parse_watchlist(
+        "on | a/new | x\non | b/old | x\non | c/recent | x\non | d/new | x\n"
+    )
+    state = {"b/old": {"audited_on": "2026-01-01"}, "c/recent": {"audited_on": "2026-06-01"}}
+    assert [r.full_name for r in watch.audit_order(repos, state)] == [
+        "a/new",
+        "d/new",
+        "b/old",
+        "c/recent",
+    ]
+
+
+def test_bare_mark_audited_is_refused_away_from_a_terminal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "watch.txt"
+    path.write_text("on | o/r | x\n")
+    monkeypatch.setenv("CODEMAP_WATCH_DIR", str(tmp_path / "m"))
+    assert watch.main(["--watch-file", str(path), "--mark-audited"]) == 1
+    assert "name the repos" in capsys.readouterr().err

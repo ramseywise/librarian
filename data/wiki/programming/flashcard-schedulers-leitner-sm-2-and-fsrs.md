@@ -2,7 +2,7 @@
 title: "Flashcard Schedulers: Leitner, SM-2 and FSRS"
 tags: [programming, comparison]
 summary: "Leitner boxes and SM-2 need no review history, while FSRS tracks per-card memory state, fits parameters per user or preset and beats half-life regression at predicting recall on its own project's benchmark; prediction is not learning, and no controlled comparison of learning outcomes was found, so start simple."
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
   - data/raw/web/2026-11-05-flashcard-scheduler-sources.md
   - data/raw/web/2026-11-05-citation-check-corrections.md
@@ -93,5 +93,6 @@ Also this wiki's inference: log what a later replay needs from the start, at lea
   not name FSRS, and its full text was not read.
 
 ## See Also
+- [[Focused and Diffuse Modes of Learning]] — related (a speaker's account of breaks and sleep between sessions)
 - [[Spaced Repetition and Self-Quizzing From a Knowledge Base]] — prerequisite-for (the effects a scheduler automates)
 - [[Text Classification Metrics: Macro-F1, Log-Loss and Calibration]] — related (what log loss rewards)

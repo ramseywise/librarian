@@ -2,7 +2,7 @@
 title: Spaced Repetition and Self-Quizzing From a Knowledge Base
 tags: [programming, concept]
 summary: "Retrieving material beats rereading it at a delay but not immediately, and the best gap between sessions grows with how long you need to keep it; this wiki infers that a KB should ask recall questions and grade them later, with no credit for how a quiz scores straight after reading."
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
   - data/raw/web/2026-11-05-testing-effect-and-spacing-research.md
   - data/raw/web/2026-11-05-citation-check-corrections.md
@@ -64,4 +64,5 @@ so the application above has no direct support. The 2006 paper also shows study 
 five minutes, so this wiki infers that cramming is a real choice when the test is minutes away.
 
 ## See Also
+- [[Focused and Diffuse Modes of Learning]] — related (one speaker's mechanism for why time away helps; untested here)
 - [[Flashcard Schedulers: Leitner, SM-2 and FSRS]] — extends (turning the spacing finding into due dates)

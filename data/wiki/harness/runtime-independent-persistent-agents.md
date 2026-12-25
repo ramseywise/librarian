@@ -2,7 +2,7 @@
 title: Runtime-Independent Persistent Agents (RIPA)
 tags: [harness, agents, concept]
 summary: "RIPA defines a persistent agent as an identity, memory and executable-body triple that outlives the model, harness and server running it, and moves between them through a six-phase fenced migration; evidence is a handful of case studies on one agent lineage (self-reported)."
-updated: 2026-11-08
+updated: 2026-12-25
 sources:
   - data/raw/papers/2026-11-06-zhao-2026-runtime-independent-persistent-agents.md
 ---
@@ -41,3 +41,4 @@ All of it is self-reported and comes from one evolving agent lineage.
 - [[Fencing Tokens and Zombie Writers]] — prerequisite-for (fencing epoch idea)
 - [[Memory Architecture]] — related (what persists across runs)
 - [[Idempotent Retries and Request IDs]] — related (idempotency keys for external effects)
+- [[Persistent Agent Pillars]] — related (a different sense of "persistent": goal-driven, self-triggered, learning)

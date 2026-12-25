@@ -68,6 +68,17 @@ FEEDS_INGEST_CLI = _cli(
     "wiki relink",
     "wiki log ingest",
 )
+# The repo audit reads the mirrors and the code index, and writes its report beside the mirrors
+# (gitignored). It marks only the repos it names; it never pulls, so no network.
+REPO_AUDIT_TOOLS = [
+    "mcp__librarian__list_repos",
+    "mcp__librarian__repo_map",
+    "mcp__librarian__get_file_symbols",
+    "mcp__librarian__find_symbol",
+    "Bash(uv run codemap-watch --changes:*)",
+    "Bash(uv run codemap-watch --mark-audited:*)",
+    "Write(.codemap_watch/audits/**)",
+]
 WEEKLY_MAKE = ["Bash(make review-findings)", "Bash(make signals)", "Bash(make deck-check)"]
 # The agent compiles into the wiki and nowhere else; the manifest is written by `ingest mark`.
 FEEDS_INGEST_WRITE = ["Write(data/wiki/**)", "Edit(data/wiki/**)"]
@@ -159,6 +170,17 @@ JOBS: dict[str, Job] = {
     "codemap-watch": Job(
         description="pull the watched GitHub repos, then reindex (no model involved)",
         commands=(("uv", "run", "codemap-watch"), ("uv", "run", "codemap")),
+    ),
+    "repo-audit": Job(
+        description="audit the three watched repos longest unread (/repo-audit); writes a report",
+        prompt="/repo-audit",
+        allowed_tools=[*READ_TOOLS, *REPO_AUDIT_TOOLS],
+        max_turns=80,
+        max_budget_usd=3.0,
+    ),
+    "codemap-discover": Job(
+        description="propose new fast-growing GitHub repos to watch (no model involved)",
+        commands=(("uv", "run", "codemap-watch", "--discover"),),
     ),
 }
 

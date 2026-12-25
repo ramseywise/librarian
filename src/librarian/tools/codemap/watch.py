@@ -18,8 +18,14 @@ Usage:
     uv run codemap-watch --list               # the watchlist with mirror state
     uv run codemap-watch --sync-stars         # add new GitHub stars to the watchlist (needs gh)
     uv run codemap-watch --changes            # what moved since the last audit
+    uv run codemap-watch --changes --next 3   # only the 3 repos longest without an audit
     uv run codemap-watch --mark-audited [REPO ...]
     uv run codemap-watch --only owner/repo    # limit any of the above to named repos
+    uv run codemap-watch --discover           # new, fast-growing repos not on the list (needs gh)
+
+``--discover`` only proposes: it searches GitHub by topic for repos created in the last
+``--since-days`` days, ranks them by stars gained per day, and writes the ones the watchlist does
+not have to ``candidates.md`` in the mirror directory. Starring one is what adds it.
 """
 
 from __future__ import annotations
@@ -30,8 +36,8 @@ import os
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
-from datetime import date
+from dataclasses import dataclass, replace
+from datetime import date, timedelta
 from pathlib import Path
 
 import structlog
@@ -48,6 +54,21 @@ REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_.-]+$")
 CLONE_TIMEOUT_S = 600
 GIT_TIMEOUT_S = 120
 MAX_LOG_LINES = 40
+CANDIDATES_FILENAME = "candidates.md"
+# GitHub topics searched by --discover, narrowest first (each takes its quota in this order).
+DISCOVER_TOPICS = (
+    "reinforcement-learning",
+    "llm-evaluation",
+    "context-engineering",
+    "data-engineering",
+    "mcp",
+    "rag",
+    "machine-learning",
+    "agentic-ai",
+    "ai-agents",
+    "llm",
+)
+DISCOVER_PER_TOPIC = 30
 
 
 @dataclass(frozen=True)
@@ -228,6 +249,11 @@ def changes(repo: WatchedRepo, mirror: Path, state: dict[str, dict[str, str]]) -
     )
 
 
+def audit_order(repos: list[WatchedRepo], state: dict[str, dict[str, str]]) -> list[WatchedRepo]:
+    """Repos never audited first (in list order), then the longest since their last audit."""
+    return sorted(repos, key=lambda r: state.get(r.full_name, {}).get("audited_on", ""))
+
+
 def mark_audited(repos: list[WatchedRepo], mirror: Path) -> list[str]:
     """Set each pulled repo's audited commit to its HEAD. Returns the names that were moved."""
     state = load_state(mirror)
@@ -293,6 +319,138 @@ def sync_stars(path: Path, stars: list[tuple[str, str]]) -> list[str]:
     return [name for name, _ in added]
 
 
+@dataclass(frozen=True)
+class Candidate:
+    full_name: str
+    stars: int
+    created: str  # YYYY-MM-DD
+    per_day: float  # stars per day since creation: the growth signal
+    language: str
+    description: str
+    topics: tuple[str, ...]  # the searched topics it turned up under
+
+
+def search_topic(topic: str, since: date, min_stars: int) -> list[dict] | None:
+    """Repos under `topic` created on or after `since` with at least `min_stars`, most starred
+    first, via `gh`. None when the search failed."""
+    query = f"topic:{topic} created:>={since.isoformat()} stars:>={min_stars} archived:false"
+    try:
+        proc = subprocess.run(
+            [
+                "gh",
+                "api",
+                "-X",
+                "GET",
+                "search/repositories",
+                "-f",
+                f"q={query}",
+                "-f",
+                "sort=stars",
+                "-f",
+                f"per_page={DISCOVER_PER_TOPIC}",
+                "--jq",
+                ".items",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=GIT_TIMEOUT_S,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0:
+        log.warning("codemap_watch.search_failed", topic=topic, stderr=proc.stderr.strip()[-200:])
+        return None
+    try:
+        items = json.loads(proc.stdout or "[]")
+    except json.JSONDecodeError:
+        return None
+    return items if isinstance(items, list) else None
+
+
+def rank_candidates(
+    found: dict[str, list[dict]], known: set[str], today: date, per_topic: int
+) -> list[Candidate]:
+    """Merge per-topic search results, drop what the watchlist already lists (`known`, lower
+    case), and keep the `per_topic` fastest-growing (stars per day since creation) under each topic, in
+    the order the topics were searched; a repo is listed once, under the first topic that takes it,
+    which leads its `topics`. Forks and malformed rows are dropped."""
+    merged: dict[str, Candidate] = {}
+    for topic, items in found.items():
+        for item in items:
+            name = item.get("full_name")
+            stars = item.get("stargazers_count")
+            created = str(item.get("created_at") or "")[:10]
+            if not isinstance(name, str) or not REPO_RE.match(name) or not isinstance(stars, int):
+                continue
+            if name.lower() in known or item.get("fork"):
+                continue
+            try:
+                age_days = max((today - date.fromisoformat(created)).days, 1)
+            except ValueError:
+                continue
+            previous = merged.get(name.lower())
+            merged[name.lower()] = Candidate(
+                full_name=name,
+                stars=stars,
+                created=created,
+                per_day=round(stars / age_days, 1),
+                language=str(item.get("language") or "-"),
+                description=_scope_text(str(item.get("description") or "")),
+                topics=(*(previous.topics if previous else ()), topic),
+            )
+    ranked = sorted(merged.values(), key=lambda c: (-c.per_day, c.full_name.lower()))
+    # A quota per topic, narrow topics first: one ranking over everything is taken over by
+    # whatever went viral under the broad topics, and the narrow subjects never show.
+    chosen: list[Candidate] = []
+    taken: set[str] = set()
+    for topic in found:
+        picks = [c for c in ranked if topic in c.topics and c.full_name not in taken][:per_topic]
+        taken.update(c.full_name for c in picks)
+        chosen += [replace(c, topics=(topic, *(t for t in c.topics if t != topic))) for c in picks]
+    return chosen
+
+
+def candidates_report(candidates: list[Candidate], since: date, today: date) -> str:
+    lines = [
+        f"# Repo candidates, {today.isoformat()}",
+        "",
+        f"Created since {since.isoformat()}, not on the watchlist: the fastest-growing per topic.",
+        "Descriptions are the repo owners' own text. Star a repo on GitHub and run",
+        "`uv run codemap-watch --sync-stars` to watch it.",
+        "",
+        "| stars/day | stars | created | repo | language | topics | description |",
+        "|---:|---:|---|---|---|---|---|",
+    ]
+    lines += [
+        f"| {c.per_day} | {c.stars} | {c.created} | {c.full_name} | {c.language} "
+        f"| {', '.join(c.topics)} | {c.description} |"
+        for c in candidates
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def discover(
+    path: Path, mirror: Path, since_days: int, min_stars: int, per_topic: int
+) -> list[Candidate] | None:
+    """Search every topic, rank, and write `candidates.md`. None when every search failed."""
+    today = date.today()
+    since = today - timedelta(days=since_days)
+    found: dict[str, list[dict]] = {}
+    for topic in DISCOVER_TOPICS:
+        items = search_topic(topic, since, min_stars)
+        if items is not None:
+            found[topic] = items
+    if not found:
+        return None
+    known = {repo.full_name.lower() for repo in load_watchlist(path)}
+    candidates = rank_candidates(found, known, today, per_topic)
+    mirror.mkdir(parents=True, exist_ok=True)
+    (mirror / CANDIDATES_FILENAME).write_text(candidates_report(candidates, since, today))
+    log.info("codemap_watch.discovered", topics=len(found), candidates=len(candidates))
+    return candidates
+
+
 def _select(repos: list[WatchedRepo], only: list[str] | None) -> list[WatchedRepo]:
     if not only:
         return repos
@@ -318,8 +476,17 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--sync-stars", action="store_true", help="add new GitHub stars as `on`")
     mode.add_argument("--changes", action="store_true", help="what moved since the last audit")
     mode.add_argument(
+        "--discover", action="store_true", help="propose new fast-growing repos (writes a report)"
+    )
+    mode.add_argument(
         "--mark-audited", nargs="*", metavar="OWNER/REPO", help="set audited = HEAD (all, or named)"
     )
+    p.add_argument("--next", type=int, metavar="N", help="--changes: only the N longest unaudited")
+    p.add_argument("--since-days", type=int, default=120, help="--discover: created within N days")
+    p.add_argument(
+        "--min-stars", type=int, default=500, help="--discover: at least this many stars"
+    )
+    p.add_argument("--per-topic", type=int, default=5, help="--discover: candidates per topic")
     args = p.parse_args(argv)
 
     if args.sync_stars:
@@ -331,6 +498,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(added)} new star(s) added to {args.watch_file.name}")
         for name in added:
             print(f"  on  {name}")
+        return 0
+
+    if args.discover:
+        found = discover(
+            args.watch_file, mirror_dir(), args.since_days, args.min_stars, args.per_topic
+        )
+        if found is None:
+            print("search failed: is `gh` installed and signed in?", file=sys.stderr)
+            return 1
+        for c in found:
+            print(
+                f"{c.topics[0]:<22} {c.per_day:>7}/day {c.stars:>7}  {c.full_name}  {c.description}"
+            )
+        print(f"{len(found)} candidate(s) written to {mirror_dir() / CANDIDATES_FILENAME}")
         return 0
 
     try:
@@ -354,11 +535,18 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.changes:
         state = load_state(mirror)
-        reports = [r for repo in repos if repo.enabled and (r := changes(repo, mirror, state))]
+        ordered = audit_order(repos, state) if args.next else repos
+        reports = [r for repo in ordered if repo.enabled and (r := changes(repo, mirror, state))]
+        if args.next:
+            reports = reports[: args.next]
         print("\n".join(reports) if reports else "nothing moved since the last audit")
         return 0
 
     if args.mark_audited is not None:
+        if not args.mark_audited and not sys.stdin.isatty():
+            # A bare --mark-audited marks every repo; unattended runs must name what they read.
+            print("name the repos to mark when not at a terminal", file=sys.stderr)
+            return 1
         moved = mark_audited([repo for repo in repos if repo.enabled], mirror)
         print(f"{len(moved)} repo(s) marked audited")
         return 0

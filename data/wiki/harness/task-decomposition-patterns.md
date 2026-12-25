@@ -2,7 +2,7 @@
 title: Task Decomposition Patterns
 tags: [agents, llm, pattern]
 summary: "Four axes for splitting work across agents — functional, spatial, temporal, and data-driven — distinguished by what each one assumes about independence, and the dependency structure that decides which axis a given task actually admits."
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
   - data/raw/claude-docs/playground/skills/workflow-build/SKILL.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--agents-design.md
@@ -122,3 +122,4 @@ for the measurements and rationale.
 - [[LLM Action Grounding for Embodied Planning]] — instance-of
 - [[HuggingGPT Controller LLM]] — instance-of
 - [[Plan-and-Solve Prompting]] — instance-of
+- [[Multiplayer Software Factory Concurrency]] — related (carving ownership when many people's agents share one main)

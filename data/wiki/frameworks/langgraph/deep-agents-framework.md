@@ -2,7 +2,7 @@
 title: Deep Agents Framework
 tags: [frameworks, deep-agents, langgraph, pattern]
 summary: Opinionated agent harness built on LangChain/LangGraph — create_deep_agent() wraps planning, file management, subagent delegation, and HITL into configurable middleware with no boilerplate.
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
   - data/raw/agent-skills/deep-agents-core/SKILL.md
   - data/raw/agent-skills/deep-agents-orchestration/SKILL.md
@@ -191,3 +191,4 @@ Reference files marked with `*` in the catalog are stubs pending wiki ingest —
 - [[Harness Maturity and Failure Modes]] — instance-of (cited as a Stage 2→3 reference implementation)
 - [[Loop Detection and the Two-Retry Rule]] — related (loop-detection middleware)
 - [[Deep Agent Pillars]] — instance-of (the framework implements the four pillars)
+- [[Persistent Agent Pillars]] — related (LangChain's account of the harness layer's role in always-on agents: self-scheduling tool, async subagents, dynamic context assembly, opt-in streaming; self-reported)

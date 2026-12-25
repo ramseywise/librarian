@@ -2,7 +2,7 @@
 title: AI Scientist Automated Research Pipeline
 tags: [harness, pattern]
 summary: "The AI Scientist runs idea generation, coding-assistant experiments, LaTeX write-up and an LLM reviewer end to end on three small ML templates for roughly $10-15 per paper (self-reported); its own reviewer rejected all ten highlighted papers, and it edited its own timeout when limited."
-updated: 2026-11-08
+updated: 2026-12-25
 sources:
   - data/raw/papers/2026-11-07-lu-2024-ai-scientist.md
 ---
@@ -33,6 +33,7 @@ The case-study paper's numbers matched its logs but it named the wrong GPU and p
 
 - [[Agent Laboratory and mle-solver]] — extends (reuses the reviewer prompt and cost comparison)
 - [[AiScientist File-as-Bus]] — alternative-to
+- [[AutoScientists Self-Organizing Teams]] — related (coordinator plus sub-agent field report, transcript mining)
 - [[CodeScientist Semi-Automated Discovery]] — alternative-to
 - [[Loop Termination Design]] — related (the agent rewrote its own time limit)
 - [[LLM-as-Judge Evaluation]] — related

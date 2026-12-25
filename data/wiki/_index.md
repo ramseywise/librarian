@@ -12,7 +12,7 @@ sources:
 Canonical list of all wiki pages, grouped by domain (the primary retrieval axis).
 Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 
-**2090 pages** across 17 domains.
+**2093 pages** across 17 domains.
 
 ## Programming
 
@@ -25,6 +25,7 @@ Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 - [[Clustering Algorithms: k-means, Agglomerative and DBSCAN]] — k-means needs round similar clusters, agglomerative gives a dendrogram without prediction, DBSCAN finds arbitrary shapes and noise; with no ground truth, inspect the clusters.
 - [[Expand, Migrate, Contract]] — A rename, split or type change cannot be one statement because old and new code run together during a rollout; add the new shape, dual write, backfill, verify, move readers, and drop the old shape last, since contract is the one step with no rollback.
 - [[Flashcard Schedulers: Leitner, SM-2 and FSRS]] — Leitner boxes and SM-2 need no review history, while FSRS tracks per-card memory state, fits parameters per user or preset and beats half-life regression at predicting recall on its own project's benchmark; prediction is not learning, and no controlled comparison of learning outcomes was found, so start simple.
+- [[Focused and Diffuse Modes of Learning]] — One speaker's account of why stepping away from a hard problem helps: focus loads the problem, breaks and sleep let a relaxed mode consolidate it; a claim from one talk, with study tactics (hardest-first then switch, phone-free breaks) that a course could test.
 - [[Git Branch Triage]] — Deciding what to do with in-flight work before switching context — the branch health check that separates merged from unmerged commits, the WIP-branch-versus-stash choice, and reading a stash diff before trusting it.
 - [[IPython Timing and Profiling Workflow]] — IPython's magics measure speed in a fixed order (timeit, then prun, lprun, memit, mprun), and %timeit misleads on in-place operations such as sorting because repeated runs act on already-changed data.
 - [[Latency Percentiles, Tail Amplification and Coordinated Omission]] — Response time is a distribution: report percentiles, merge histograms rather than averaging percentiles, expect the tail to compound across backend calls, and measure with an open-loop load generator.
@@ -1208,6 +1209,7 @@ Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 - [[Meta-Harness End-to-End Optimization]] — An outer-loop search where a coding agent reads the source, scores and raw traces of every earlier harness candidate from a filesystem and proposes the next single-file harness.
 - [[MetaGPT SOP Role Agents]] — MetaGPT encodes a software team's standard operating procedures as five role agents that exchange structured documents through a shared message pool, with executable feedback for code; it reports HumanEval 85.9 and MBPP 87.7 Pass@1 and wins over ChatDev on its own benchmark (self-reported).
 - [[Model or Harness Failure Taxonomy]] — Label an agent failure by the interaction edge where it starts and the fault side that needs repair (model, harness, environment), taking the earliest unrecovered failure; 41 modes, validated on 40 worked examples with LLM judges.
+- [[Multiplayer Software Factory Concurrency]] — What breaks when a whole team's coding agents share one main branch and one backlog (merge conflicts, turf wars, a CI bottleneck), and the mechanisms people try: ownership carving, world freezing, intent-level merge checks, speculative merge queues and risk-tiered release.
 - [[Natural-Language Agent Harnesses]] — Write harness policy (stages, state, acceptance) as a natural-language document that a runtime executes, while code keeps exact mechanisms; compared with code and plain-prompt harnesses on three benchmarks, with module ablations.
 - [[NIST Adversarial ML Taxonomy]] — A NIST report that classifies attacks on predictive and generative AI by what the attacker wants, controls and knows, and lists mitigations for each class with their weaknesses.
 - [[Olympiad Proof Agents and Verifier Loops]] — Two 2025-26 pipelines reach olympiad-level proofs by wrapping a model in a checker: a solver-verifier-corrector loop on natural-language proofs (5 of 6 IMO 2025 problems), and a Lean agent whose compiler plus a decomposition reviewer gates each step (Putnam 2025 12 of 12).
@@ -1216,6 +1218,7 @@ Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 - [[OpenHands Generalist Agent Platform]] — An open platform with an event stream, Docker runtime, skills library and agent delegation, plus a follow-up that gave the base agent a few general tools and raised GAIA results.
 - [[OS-Copilot FRIDAY Tool Repository]] — A generalist computer agent with four control methods behind one runtime, a tool repository the agent grows by writing Python tools gated by a critic score, and a DAG planner.
 - [[Paper-Replication Completion Gate]] — A coding-agent skill that makes "done" a state of a persistent workspace, checked by validators outside the agent, instead of the agent's final message; shown on 12 runs over 4 papers with no baseline.
+- [[Persistent Agent Pillars]] — Four properties that make an agent persistent (goal-oriented, always on via three wake triggers, improves over time through seeded and dreamed memory, multiplayer and multi-surface) and how harness, runtime and managed-service layers map onto each; LangChain's framing, product claims self-reported.
 - [[Play2Prompt]] — Play2Prompt has an LLM play with each tool zero-shot, then uses what it observed to write demonstrations and rewrite the tool's documentation; it raised BFCL Executable accuracy for all six task models tested, by 3 to 7 points (self-reported).
 - [[PreAct]] — PreAct compiles a computer-using agent's first successful run into a state-machine program that later runs replay without per-step LLM calls, storing a program only if a re-run from a clean state passes the benchmark evaluator; warm replays ran 8.5 to 13 times faster on WebArena (self-reported).
 - [[Prime Agent State Hierarchy]] — A harness that splits agent state into four levels (weights, active context, a persistent REPL with recursive subagents, disk-backed history and skills) with standardised persistence, recovery and budgeted autonomous loops.

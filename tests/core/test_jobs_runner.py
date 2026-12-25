@@ -172,6 +172,20 @@ def test_no_job_allows_open_bash_or_git_write(name: str) -> None:
     assert not any(t.startswith(("Bash(git commit", "Bash(git push")) for t in allowed)
 
 
+def test_repo_audit_writes_its_report_and_nothing_else() -> None:
+    assert _permitted("repo-audit", "Write", ".codemap_watch/audits/2026-12-25.md")
+    assert not _permitted("repo-audit", "Edit", ".codemap_watch/audits/2026-12-25.md")
+    assert not _permitted("repo-audit", "Write", ".codemap_watch/state.json")
+    assert not _permitted("repo-audit", "Write", ".codemap_watch/owner--repo/setup.py")
+    assert not _permitted("repo-audit", "Write", "data/wiki/rag/x.md")
+    assert not _permitted("repo-audit", "Write", "data/courses/ai-engineering/x.md")
+    assert _permitted("repo-audit", "Bash", "uv run codemap-watch --changes --next 3")
+    assert _permitted("repo-audit", "Bash", "uv run codemap-watch --mark-audited o/r")
+    assert not _permitted("repo-audit", "Bash", "uv run codemap-watch")
+    assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --sync-stars")
+    assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --discover")
+
+
 def test_read_only_jobs_have_no_write_tools() -> None:
     for name in ("wiki-weekly", "weekly"):
         assert not {"Write", "Edit"} & set(JOBS[name].allowed_tools)

@@ -9,6 +9,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/interviewing--notes--agents-google-adk.md
   - data/raw/papers/2026-11-06-agarwal-2026-ai-ides-or-autonomous-agents.md
   - data/raw/papers/2026-11-06-huang-2025-professional-software-developers-don-t.md
+  - data/raw/youtube/2026-12-21-infoq-system-design-in-ai-native-evolving-architectures-6395719a.md
 ---
 
 # Agentic Engineering and the New SDLC
@@ -162,6 +163,20 @@ A Sonar workshop on its Gitar product (AI Engineer talk, auto captions, low conf
 
 The workshop shows the pattern of tests-as-gate plus a review agent with written intent; it gives no evidence on false-positive rate or fix quality.
 
+## Architecture drift in AI-assisted codebases (one podcast, self-reported practice)
+
+From an InfoQ podcast interview with Mandeep Singh (an engineer and author of a system-design book; the auto-captions are low confidence). His claims are opinion and personal practice, not measured.
+
+- **Design is never final.** Start with the simplest system that serves today's requirements and change it when a concrete bottleneck appears. His example is levels.fyi, which began on Google Forms, Sheets and Lambda and later moved to PostgreSQL. How much forward design to do depends on scale: a startup can absorb downtime and fix after the fact, while a large service must name its breaking points in advance and keep a list of them (the technical debt) so it can bound the blast radius.
+- **Why code generation raises the value of design.** He argues that coding is no longer the bottleneck, so choosing components, spotting bottlenecks and weighing cost become the scarce skills. Without that understanding you cannot judge the options an agent proposes.
+- **Drift mechanism.** Each time an agent proposes a fix for a bottleneck and the reviewer approves without asking why earlier decisions were made, the non-functional requirements (system boundary, consistency, failure behaviour) can be violated a little. Small violations accumulate until the system is something other than what was designed (his image: a house that ends up a hotel).
+- **Guardrails he describes for his own hobby repository (self-reported).** Formal review first. Then automate whatever the review checks by hand: linters and style checks on every new change, an architecture drift analyzer, and an architecture-as-code model (he names CALM, which he calls a common architecture language) so that component-interaction rules are declared and a breach fails a check. Decision records state the options considered and why one was chosen; no fixed ADR format is required, the why is what matters. A habit the interviewer adds: record the trigger for revisiting, for example sharding when one database node reaches a stated row count.
+- **Vendor lock-in.** Prefer battle-tested open-source or standard components and avoid premature optimisation for scale that probably will not arrive. The cost trade-off is real: managed services save operations work, open source is not free to maintain, and a sunset managed service forces a migration.
+- **Legacy systems.** Add the new feature in the system's existing style first, ship it, and track the architecture improvement separately, instead of fixing the architecture before delivering. AI helps most in understanding old code.
+- **Foundations headroom.** Design the foundation for a few multiples of current load, and assume a rewrite when scale outgrows it.
+
+Not covered: no measurements of drift, no evidence that the named tools catch it, and no detail on how CALM rules are expressed.
+
 ## Limits
 
 - Agarwal et al. concede some significant pre-treatment coefficients for warnings and complexity, intent-to-treat estimates that cannot measure usage intensity, attribution errors that probably attenuate effects, a small IDE-first sample (so the IDE-first warnings result is weak), non-random assignment between the two groups, and a single 6-month horizon. They treat "agent" as a bundle of about 12 tools. Internal inconsistency: the adoption window is May to July 2025 in the Figure 1 caption but April to June in the body.
@@ -177,3 +192,4 @@ The workshop shows the pattern of tests-as-gate plus a review agent with written
 - [[Git Branch Triage]] — related (branch hygiene when agents leave in-flight work behind)
 - [[TypeScript any Escapes]] — related (lint rules that are correctness gates, not style)
 - [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — instance-of
+- [[Expand, Migrate, Contract]] — related (change a running system in steps; cf. the legacy-feature advice above)

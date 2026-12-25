@@ -37,6 +37,60 @@ on  | alexeygrigorev/data-science-interviews | Data science interview questions 
 on  | dswh/ai-engineer-roadmap | A roadmap describing the required skills, learning resources and sample tools to become an
 on  | TimeCopilot/timecopilot | TimeCopilot: the Agentic Forecasting Framework. Built on LLMs and Time Series Foundation M
 
+
+# Starred, added 2026-12-25
+on  | karpathy/nanochat | The best ChatGPT that $100 can buy.
+on  | pymc-devs/pymc | Bayesian Modeling and Probabilistic Programming in Python
+on  | huggingface/agents-course | This repository contains the Hugging Face Agents Course.
+on  | anthropics/claude-cookbooks | A collection of notebooks/recipes showcasing some fun and effective ways of using Claude.
+on  | rasbt/LLMs-from-scratch | Implement a ChatGPT-like LLM in PyTorch from scratch, step by step
+on  | huggingface/deep-rl-class | This repo contains the Hugging Face Deep Reinforcement Learning Course.
+on  | vwxyzjn/cleanrl | High-quality single file implementation of Deep Reinforcement Learning algorithms with research-frie
+on  | Farama-Foundation/Gymnasium | A standard API for single-agent reinforcement learning environments, with popular reference environm
+on  | DLR-RM/stable-baselines3 | PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms.
+on  | getzep/graphiti | Build Real-Time Knowledge Graphs for AI Agents
+on  | microsoft/graphrag | A modular graph-based Retrieval-Augmented Generation (RAG) system
+on  | PrefectHQ/fastmcp | 🚀 The fast, Pythonic way to build MCP servers and clients.
+on  | mem0ai/mem0 | The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that
+on  | modelcontextprotocol/python-sdk | The official Python SDK for Model Context Protocol servers and clients
+on  | promptfoo/promptfoo | Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare p
+on  | langfuse/langfuse | 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill mana
+on  | SWE-agent/SWE-agent | SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can al
+on  | UKGovernmentBEIS/inspect_ai | Inspect: A framework for large language model evaluations
+on  | OpenHands/OpenHands | 🙌 OpenHands: AI-Driven Development
+on  | stanfordnlp/dspy | DSPy: The framework for programming—not prompting—language models
+on  | huggingface/smolagents | 🤗 smolagents: a barebones library for agents that think in code.
+on  | anthropics/claude-agent-sdk-python | starred
+on  | openai/openai-agents-python | A lightweight, powerful framework for multi-agent workflows
+on  | langchain-ai/langgraph | Build resilient agents.
+on  | google/adk-python | An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI a
+on  | pydantic/pydantic-ai | How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interfa
+
+# Starred, added 2026-12-25: engineering discipline (architecture, testing, MLOps, data, evals, security)
+on  | cosmicpython/book | A Book about Pythonic Application Architecture Patterns for Managing Complexity. Cosmos is the Oppos
+on  | testcontainers/testcontainers-python | Testcontainers is a Python library that providing a friendly API to run Docker container. It is desi
+on  | HypothesisWorks/hypothesis | The property-based testing library for Python
+on  | mlflow/mlflow | The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all
+on  | dagster-io/dagster | An orchestration platform for the development, production, and observation of data assets.
+on  | dbt-labs/dbt | dbt enables data analysts and engineers to transform their data using the same practices that softwa
+on  | evidentlyai/evidently | Evidently is ​​an open-source ML and LLM observability framework. Evaluate, test, and monitor any AI
+on  | Arize-ai/phoenix | AI Observability & Evaluation
+on  | EleutherAI/lm-evaluation-harness | A framework for few-shot evaluation of language models.
+on  | microsoft/PyRIT | Open-source AI red teaming toolkit from Microsoft. Test generative AI systems with automated scans,
+on  | NVIDIA/garak | the LLM vulnerability scanner
+on  | open-telemetry/opentelemetry-python | OpenTelemetry Python API and SDK
+
+# Same batch, off until an audit or project needs them
+off | msaroufim/ml-design-patterns | Software Architecture for ML engineers
+off | feast-dev/feast | The Open Source Feature Store for AI/ML
+off | Giskard-AI/giskard-oss | 🐢 Open-Source Evaluation & Testing library for LLM Agents
+off | NVIDIA-NeMo/Guardrails | NeMo Guardrails is an open-source library for applying programmable safety and security controls to
+off | dlt-hub/dlt | data load tool (dlt) is an open source Python library that makes data loading easy 🛠️
+off | apache/airflow | Apache Airflow - A platform to programmatically author, schedule, and monitor workflows
+off | OWASP/www-project-top-10-for-large-language-model-applications | OWASP Top 10 for Large Language Model Apps (Part of the GenAI Security Project)
+off | schemathesis/schemathesis | Catch API bugs before your users do
+off | pact-foundation/pact-python | Python version of Pact. Enables consumer driven contract testing, providing a mock service and DSL f
+
 # Relevant but large (over ~100 MB on GitHub): off until wanted
 off | alexeygrigorev/ai-engineering-field-guide | Research into AI engineering interview assignments, take-home challenges, and hiring pract
 off | bojieli/ai-agent-book | 《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码
@@ -199,31 +253,3 @@ off | KevinLiao159/TalkingData | TalkingData AdTracking Fraud Detection Challeng
 off | GitiHubi/deepAI | Detection of Accounting Anomalies using Deep Autoencoder Neural Networks - A lab we prepar
 off | yazanobeidi/fraud-detection | Credit Card Fraud Detection using ML: IEEE style paper + Jupyter Notebook
 off | brightmart/text_classification | all kinds of text classification models and more with deep learning
-
-# Starred, added 2026-12-25
-on  | karpathy/nanochat | The best ChatGPT that $100 can buy.
-on  | pymc-devs/pymc | Bayesian Modeling and Probabilistic Programming in Python
-on  | huggingface/agents-course | This repository contains the Hugging Face Agents Course.
-on  | anthropics/claude-cookbooks | A collection of notebooks/recipes showcasing some fun and effective ways of using Claude.
-on  | rasbt/LLMs-from-scratch | Implement a ChatGPT-like LLM in PyTorch from scratch, step by step
-on  | huggingface/deep-rl-class | This repo contains the Hugging Face Deep Reinforcement Learning Course.
-on  | vwxyzjn/cleanrl | High-quality single file implementation of Deep Reinforcement Learning algorithms with research-frie
-on  | Farama-Foundation/Gymnasium | A standard API for single-agent reinforcement learning environments, with popular reference environm
-on  | DLR-RM/stable-baselines3 | PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms.
-on  | getzep/graphiti | Build Real-Time Knowledge Graphs for AI Agents
-on  | microsoft/graphrag | A modular graph-based Retrieval-Augmented Generation (RAG) system
-on  | PrefectHQ/fastmcp | 🚀 The fast, Pythonic way to build MCP servers and clients.
-on  | mem0ai/mem0 | The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that
-on  | modelcontextprotocol/python-sdk | The official Python SDK for Model Context Protocol servers and clients
-on  | promptfoo/promptfoo | Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare p
-on  | langfuse/langfuse | 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill mana
-on  | SWE-agent/SWE-agent | SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can al
-on  | UKGovernmentBEIS/inspect_ai | Inspect: A framework for large language model evaluations
-on  | OpenHands/OpenHands | 🙌 OpenHands: AI-Driven Development
-on  | stanfordnlp/dspy | DSPy: The framework for programming—not prompting—language models
-on  | huggingface/smolagents | 🤗 smolagents: a barebones library for agents that think in code.
-on  | anthropics/claude-agent-sdk-python | starred
-on  | openai/openai-agents-python | A lightweight, powerful framework for multi-agent workflows
-on  | langchain-ai/langgraph | Build resilient agents.
-on  | google/adk-python | An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI a
-on  | pydantic/pydantic-ai | How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interfa

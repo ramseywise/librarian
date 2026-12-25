@@ -119,7 +119,10 @@ whose HEAD and tree are unchanged since the last index; `--force` re-walks it. `
 as `on` (needs `gh`). Each `on` repo is a blobless clone under `.codemap_watch/` (gitignored, `$CODEMAP_WATCH_DIR`
 overrides), fast-forwarded on every run; a default `codemap` run indexes the mirrors too, under the id `owner--repo`.
 `--changes` prints the commits and diffstat since the last audit and `--mark-audited` moves that mark to HEAD. Nothing in
-a mirror is executed. `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes.
+a mirror is executed. `--discover` searches GitHub by topic for repos created in the last `--since-days` (default 120)
+with `--min-stars` (default 500), keeps the fastest-growing five per topic (stars per day) that are not on the list and writes `.codemap_watch/candidates.md`;
+it only proposes, and starring is what adds a repo (`librarian jobs run codemap-discover`). `--changes --next N` limits the report to the N repos longest without an audit;
+`/repo-audit` (job `repo-audit`) reads those, writes `.codemap_watch/audits/<date>.md` and marks them audited by name. `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes.
 
 `librarian index info [FILE] [--digest]` prints the manifest of the current index build as JSON: build id, schema
 version, embedding model and dimension, build time, the release that built it, size and row counts. `/metrics` carries
