@@ -26,8 +26,8 @@
 # Steps 1 and 3 cost no usage, so they run even after a limit or STOP_HOUR ended the passes above.
 # Step 2 edits librarian's data/wiki/ and stages each batch there; it never commits either.
 # INGEST=0 skips all three. PAPERS=0 EXTRACT=0 STOP_HOUR=24 runs the ingestion alone.
-# Every session is bounded at NIGHTLY_MAX_TURNS turns (default 150) and NIGHTLY_MAX_BUDGET_USD dollars
-# (default 10).
+# Every session is bounded at NIGHTLY_MAX_BUDGET_USD dollars (default 10). NIGHTLY_MAX_TURNS (default
+# 150) is passed as well but did not reliably stop a session when tried; see SESSION_BOUNDS below.
 
 set -uo pipefail
 
@@ -69,10 +69,15 @@ WIKI_DENY=("Write(data/raw/**)" "Edit(data/raw/**)" "Write(**/private/**)" "Edit
 # Denied in every session, /papers, /chapter and /extract included: no pass writes raw sources or a
 # private tree, and none needs sudo or a recursive delete.
 SESSION_DENY=("Bash(git commit:*)" "Bash(git push:*)" "Bash(gh pr:*)" "Bash(sudo:*)" "Bash(rm -rf:*)" "${WIKI_DENY[@]}")
-# Each unattended session is bounded: at most NIGHTLY_MAX_TURNS agent turns and NIGHTLY_MAX_BUDGET_USD
-# dollars of model use, whichever comes first. The CLI ends the session at either bound; the next
-# session starts from the ledger as after a usage limit. (--max-turns is accepted by the CLI but not
-# listed in `claude --help`; --max-budget-usd is listed, print mode only.)
+# Each unattended session is bounded by NIGHTLY_MAX_BUDGET_USD dollars of model use (--max-budget-usd,
+# listed in `claude --help`, print mode only). The CLI ends the session at the bound and the next
+# session starts from the ledger as after a usage limit.
+# --max-turns is passed too but is NOT a dependable bound. Hand run of 2026-12-25 (CLI 2.1.358,
+# NIGHTLY_MAX_TURNS=5, 21 /extract sessions, issue #233): one session ended with "Error: Reached max
+# turns (5)" and exit 1, and the next started from the ledger as intended; the sessions either side of
+# it sent 27 and 29 model messages and ended normally. What the flag counts is not known, so size the
+# budget as if it were the only bound. A capped session does not end the run: only STOP_HOUR, a usage
+# limit or a pass that makes no progress does.
 NIGHTLY_MAX_TURNS="${NIGHTLY_MAX_TURNS:-150}"
 NIGHTLY_MAX_BUDGET_USD="${NIGHTLY_MAX_BUDGET_USD:-10}"
 SESSION_BOUNDS=(--max-turns "$NIGHTLY_MAX_TURNS" --max-budget-usd "$NIGHTLY_MAX_BUDGET_USD")

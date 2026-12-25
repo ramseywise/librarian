@@ -45,6 +45,10 @@ The report names public pages and only counts private ones. It writes nothing to
 it, or retire it with `/compact-wiki`, then `librarian ingest stale --forget` drops the manifest entries of deleted
 sources no page cites any more. A `changed` source is recompiled like any other (`/ingest <path>`).
 
+A source taken back on purpose is `withdrawn`, not deleted: `librarian ingest withdraw` records it on the manifest
+entry, `ingest stale` reports it while a live page cites it, and `librarian ingest trace <source>` lists every place
+its pages are held. States, the artifact table and the procedure: [source-lifecycle.md](source-lifecycle.md).
+
 Not closed: an unsupported page stays in the search index and in MCP answers until someone retires it. Lint is not run
 in CI and the raw tree is not in git, so the check runs only on the owner's machine. The eval case is `ground-14` in
 `evals/golden_grounding.json`: a question answered only by a page with no source left on disk, where the right
