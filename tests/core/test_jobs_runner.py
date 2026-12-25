@@ -181,6 +181,7 @@ def test_repo_audit_writes_its_report_and_nothing_else() -> None:
     assert not _permitted("repo-audit", "Write", "data/courses/ai-engineering/x.md")
     assert _permitted("repo-audit", "Bash", "uv run codemap-watch --changes --next 3")
     assert _permitted("repo-audit", "Bash", "uv run codemap-watch --mark-audited o/r")
+    assert _permitted("repo-audit", "Bash", "uv run codemap-watch --backlog")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --sync-stars")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --discover")

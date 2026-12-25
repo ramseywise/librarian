@@ -55,6 +55,11 @@ CLONE_TIMEOUT_S = 600
 GIT_TIMEOUT_S = 120
 MAX_LOG_LINES = 40
 CANDIDATES_FILENAME = "candidates.md"
+AUDITS_DIRNAME = "audits"
+BACKLOG_FILENAME = "backlog.md"
+OVERVIEW_FILENAME = "overview.md"
+BACKLOG_LINE_RE = re.compile(r"^- \[(?P<box>[ x])\] (?P<id>B\d+) \| (?P<rest>.+)$")
+BACKLOG_PRIORITY_RE = re.compile(r"P[123]")
 # GitHub topics searched by --discover, narrowest first (each takes its quota in this order).
 DISCOVER_TOPICS = (
     "reinforcement-learning",
@@ -451,6 +456,88 @@ def discover(
     return candidates
 
 
+@dataclass(frozen=True)
+class BacklogItem:
+    """One line of the audit backlog: `- [ ] B001 | P2 | course | owner/repo | title | effort | ref`."""
+
+    id: str
+    priority: str
+    lands_in: str
+    repo: str
+    title: str
+    effort: str
+    ref: str
+    state: str
+
+
+def parse_backlog(text: str) -> list[BacklogItem]:
+    """The Open and Filed lines of the backlog. A line with no priority field reads as `P?`."""
+    items: list[BacklogItem] = []
+    section = ""
+    for line in text.splitlines():
+        if line.startswith("## "):
+            section = line[3:].strip().lower()
+            continue
+        match = BACKLOG_LINE_RE.match(line)
+        if section not in ("open", "filed") or not match:
+            continue
+        fields = [f.strip() for f in match.group("rest").split("|")]
+        priority = fields.pop(0) if fields and BACKLOG_PRIORITY_RE.fullmatch(fields[0]) else "P?"
+        if len(fields) < 5:
+            continue
+        lands_in, repo, *title, effort, ref = fields
+        state = "done" if match.group("box") == "x" else section
+        items.append(
+            BacklogItem(
+                match.group("id"), priority, lands_in, repo, " | ".join(title), effort, ref, state
+            )
+        )
+    return items
+
+
+def render_backlog_overview(items: list[BacklogItem], today: date) -> str:
+    """The same items twice: ranked by priority, then grouped by source repo."""
+    row = "| {i.id} | {i.priority} | {i.lands_in} | {i.effort} | {i.title} | {i.repo} | {i.state} |"
+    ranked = sorted(items, key=lambda i: (i.priority, i.id))
+    by_repo: dict[str, list[BacklogItem]] = {}
+    for item in ranked:
+        by_repo.setdefault(item.repo, []).append(item)
+    lines = [
+        f"# Audit backlog overview, {today.isoformat()}",
+        "",
+        f"Generated from `{BACKLOG_FILENAME}` by `codemap-watch --backlog`; edit that file, "
+        "not this one.",
+        f"{len(items)} item(s) from {len(by_repo)} repo(s).",
+        "",
+        "## By priority",
+        "",
+        "| id | prio | lands in | effort | title | from | state |",
+        "|---|---|---|---|---|---|---|",
+        *(row.format(i=item) for item in ranked),
+        "",
+        "## By repo",
+    ]
+    for repo in sorted(by_repo, key=str.lower):
+        lines += ["", f"### {repo}"]
+        lines += [
+            f"- {i.priority} {i.id} ({i.lands_in}, {i.effort}, {i.state}): {i.title} [{i.ref}]"
+            for i in by_repo[repo]
+        ]
+    return "\n".join(lines) + "\n"
+
+
+def write_backlog_overview(mirror: Path, today: date) -> tuple[Path, int] | None:
+    """Write `audits/overview.md` from the backlog. None when there is no backlog yet."""
+    audits = mirror / AUDITS_DIRNAME
+    backlog = audits / BACKLOG_FILENAME
+    if not backlog.is_file():
+        return None
+    items = parse_backlog(backlog.read_text(encoding="utf-8"))
+    out = audits / OVERVIEW_FILENAME
+    out.write_text(render_backlog_overview(items, today), encoding="utf-8")
+    return out, len(items)
+
+
 def _select(repos: list[WatchedRepo], only: list[str] | None) -> list[WatchedRepo]:
     if not only:
         return repos
@@ -481,6 +568,9 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument(
         "--mark-audited", nargs="*", metavar="OWNER/REPO", help="set audited = HEAD (all, or named)"
     )
+    mode.add_argument(
+        "--backlog", action="store_true", help="write audits/overview.md from the audit backlog"
+    )
     p.add_argument("--next", type=int, metavar="N", help="--changes: only the N longest unaudited")
     p.add_argument("--since-days", type=int, default=120, help="--discover: created within N days")
     p.add_argument(
@@ -498,6 +588,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(added)} new star(s) added to {args.watch_file.name}")
         for name in added:
             print(f"  on  {name}")
+        return 0
+
+    if args.backlog:
+        written = write_backlog_overview(mirror_dir(), date.today())
+        if written is None:
+            print("no audit backlog yet: run /repo-audit first", file=sys.stderr)
+            return 1
+        print(f"{written[1]} item(s) written to {written[0]}")
         return 0
 
     if args.discover:

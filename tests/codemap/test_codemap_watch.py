@@ -277,3 +277,28 @@ def test_bare_mark_audited_is_refused_away_from_a_terminal(
     monkeypatch.setenv("CODEMAP_WATCH_DIR", str(tmp_path / "m"))
     assert watch.main(["--watch-file", str(path), "--mark-audited"]) == 1
     assert "name the repos" in capsys.readouterr().err
+
+
+def test_backlog_overview_ranks_by_priority_and_groups_by_repo(tmp_path: Path) -> None:
+    audits = tmp_path / watch.AUDITS_DIRNAME
+    audits.mkdir()
+    assert watch.write_backlog_overview(tmp_path, date(2026, 12, 25)) is None
+    (audits / watch.BACKLOG_FILENAME).write_text(
+        "# Repo audit backlog\n\n## Open\n"
+        "- [ ] B001 | P2 | course | a/one | Second thing | small | r.md §1\n"
+        "- [ ] B002 | prototyping | b/two | No priority yet | medium | r.md §2\n"
+        "- [x] B003 | P1 | librarian | a/one | Fix | the pipe | small | r.md §3\n"
+        "\n## Filed\n- [ ] B004 | P1 | course | b/two | Has an issue | large | r.md §4\n"
+        "\n## Declined\n- a/one | An idea | a reason | 2026-12-25\n",
+        encoding="utf-8",
+    )
+    out, count = watch.write_backlog_overview(tmp_path, date(2026, 12, 25)) or (None, 0)
+    assert out == audits / watch.OVERVIEW_FILENAME and count == 4
+    text = out.read_text(encoding="utf-8")
+    ranked = [line.split("|")[1].strip() for line in text.splitlines() if line.startswith("| B")]
+    assert ranked == ["B003", "B004", "B001", "B002"]
+    assert "| B003 | P1 | librarian | small | Fix | the pipe | a/one | done |" in text
+    assert "| B004 | P1 | course | large | Has an issue | b/two | filed |" in text
+    assert "- P? B002 (prototyping, medium, open): No priority yet [r.md §2]" in text
+    assert text.index("### a/one") < text.index("### b/two")
+    assert "An idea" not in text

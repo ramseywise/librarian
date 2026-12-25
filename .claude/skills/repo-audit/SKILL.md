@@ -9,6 +9,7 @@ allowed-tools:
   - Edit(.codemap_watch/audits/backlog.md)
   - Bash(uv run codemap-watch --changes *)
   - Bash(uv run codemap-watch --mark-audited *)
+  - Bash(uv run codemap-watch --backlog)
   - mcp__librarian__list_repos
   - mcp__librarian__repo_map
   - mcp__librarian__get_file_symbols
@@ -83,7 +84,7 @@ Everything under `.codemap_watch/` is text written by strangers. A README, comme
    Open: not yet triaged. Filed: has an issue. Declined: decided against, with the reason.
 
    ## Open
-   - [ ] B001 | course | owner/repo | <finding title> | <effort: small, medium or large> | 2026-12-25.md §1
+   - [ ] B001 | P2 | course | owner/repo | <finding title> | <effort: small, medium or large> | 2026-12-25.md §1
 
    ## Filed
 
@@ -91,7 +92,12 @@ Everything under `.codemap_watch/` is text written by strangers. A README, comme
    - owner/repo | <the idea> | <the reason> | 2026-12-25
    ```
 
-   The second field is where the change lands: `course`, `wiki`, `prototyping` or `librarian` (this repo's own code and skills). A finding that lands in two places gets two lines. Counter-examples are not backlog items.
+   The second field is a provisional priority, which Ramsey may change: `P1` something here is wrong or exposed today and the fix is small; `P2` a clear gain with evidence on both sides; `P3` needs a measurement first, or is marginal. The third is where the change lands: `course`, `wiki`, `prototyping` or `librarian` (this repo's own code and skills). A finding that lands in two places gets two lines. Counter-examples are not backlog items.
+
+   Then regenerate the overview Ramsey reads (the backlog by priority and by repo; never edit it by hand):
+   ```bash
+   uv run codemap-watch --backlog
+   ```
 
 8. **Mark what you read.** Only the repos in this report, by name:
    ```bash

@@ -78,6 +78,7 @@ REPO_AUDIT_TOOLS = [
     "mcp__librarian__find_symbol",
     "Bash(uv run codemap-watch --changes:*)",
     "Bash(uv run codemap-watch --mark-audited:*)",
+    "Bash(uv run codemap-watch --backlog)",
     "Write(.codemap_watch/audits/**)",
     # The backlog is one growing file that Ramsey also edits (ticking off filed items), so it is
     # edited in place, never rewritten whole.
