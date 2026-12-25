@@ -5,6 +5,7 @@ summary: Your code has to do something with the completion, and a reply that is 
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 7

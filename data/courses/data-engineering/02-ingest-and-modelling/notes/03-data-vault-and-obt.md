@@ -5,6 +5,7 @@ summary: The star from the last chapter sits in the middle of a range.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Fivetran, Star Schema vs OBT for Data Warehouse Performance (Michael Kaminsky, 2022), https://www.fivetran.com/blog/star-schema-vs-obt

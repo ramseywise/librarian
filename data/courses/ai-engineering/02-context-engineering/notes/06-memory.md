@@ -5,6 +5,7 @@ summary: An agent that forgets between sessions makes the user repeat themselves
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - agent-memory-types
 origin: web-authored

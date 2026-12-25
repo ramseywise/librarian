@@ -13,7 +13,9 @@ torch, fastapi) load only for the verbs that need them.
     librarian ingest mark|status|pending|fields|provenance
                                                        manifest: record compiled files, show pending,
                                                        field coverage, raw files and runs behind a page
-    librarian jobs run <name>|list                     unattended jobs through the Agent SDK
+    librarian ingest stale|trace|withdraw              deleted, changed or withdrawn sources; everything
+                                                       derived from one source; record a withdrawal
+    librarian jobs run <name>|list                    unattended jobs through the Agent SDK
     librarian ingest triage|lint-raw|overlap|precheck|closeout
                                                        gate a raw source, validate raw filenames,
                                                        find copied wording and mechanical defects,
@@ -126,6 +128,14 @@ GROUPS: dict[str, dict[str, Verb]] = {
         "stale": Verb(
             "librarian.ingest.stale:main",
             help="deleted or changed sources and the pages citing them",
+        ),
+        "trace": Verb(
+            "librarian.ingest.lifecycle:trace_main",
+            help="everything derived from one raw source; --check exits 1 while it is served",
+        ),
+        "withdraw": Verb(
+            "librarian.ingest.lifecycle:withdraw_main",
+            help="record a raw source as withdrawn (the file stays)",
         ),
         "lint-raw": Verb("librarian.ingest.lint_raw:main", help="validate data/raw/ filenames"),
         "overlap": Verb(

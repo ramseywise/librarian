@@ -5,6 +5,7 @@ summary: The same applies to NOT IN. If the subquery returns even one NULL, x NO
 order: 3
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - sql-null
 - sql-three-valued-logic

@@ -5,6 +5,7 @@ summary: Breaking rule 3 on purpose, by denormalising, is a legitimate choice fo
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - sql-ddl
 - sql-constraints

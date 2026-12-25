@@ -4,6 +4,7 @@ summary: A phone line hands the recogniser narrow, compressed, sometimes missing
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - ../references.md

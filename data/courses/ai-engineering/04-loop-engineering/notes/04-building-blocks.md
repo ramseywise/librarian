@@ -5,6 +5,7 @@ summary: Osmani and the KodeKloud course list the same six parts.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://addyosmani.com/blog/loop-engineering/

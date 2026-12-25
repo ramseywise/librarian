@@ -5,6 +5,7 @@ summary: '"Which investment firms are near Palo Alto?" needs no model at all: a 
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 14

@@ -5,6 +5,7 @@ summary: 'def iter(self): # an iterator returns itself return self'
 order: 13
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-iterators
 - python-generators

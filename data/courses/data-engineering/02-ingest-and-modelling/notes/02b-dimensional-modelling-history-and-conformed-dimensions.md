@@ -5,6 +5,7 @@ summary: Dimensions do change. In Kimball's example, a product called IntelliKid
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Kimball and Ross, The Data Warehouse Toolkit, 2nd ed. (Wiley, 2002), ch. 2 to 15

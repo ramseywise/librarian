@@ -5,6 +5,7 @@ summary: An API returns 200 and the row is "saved".
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), the sidebar 'Replication and Durability' in ch. 7 and the introduction to Part III

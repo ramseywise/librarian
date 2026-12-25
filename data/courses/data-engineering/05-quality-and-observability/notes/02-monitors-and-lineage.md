@@ -5,6 +5,7 @@ summary: 'Know, before a stakeholder does, that a pipeline or a model has gone w
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/05-monitoring

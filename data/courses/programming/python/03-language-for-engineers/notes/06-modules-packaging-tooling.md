@@ -5,6 +5,7 @@ summary: Commit uv.lock. It pins every transitive version, so CI and teammates g
 order: 17
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-modules
 - python-packaging

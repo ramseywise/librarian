@@ -5,6 +5,7 @@ summary: Everything from chapters 1 to 4 still applies.
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - server-sent-events
 - stream-failure-modes

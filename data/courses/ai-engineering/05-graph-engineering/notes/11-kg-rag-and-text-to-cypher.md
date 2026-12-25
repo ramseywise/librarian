@@ -5,6 +5,7 @@ summary: Vector RAG can rank three chunks at 0.906, 0.903 and 0.902 for a questi
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 13

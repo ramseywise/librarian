@@ -5,6 +5,7 @@ summary: Four shipped designs, from simplest to most engineered.
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2510.27246

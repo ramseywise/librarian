@@ -5,6 +5,7 @@ summary: A team that budgets from its training run and watches one GPU-utilizati
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: book-condensed
 sources:
 - Huyen, AI Engineering (O'Reilly, 2025), ch. 9

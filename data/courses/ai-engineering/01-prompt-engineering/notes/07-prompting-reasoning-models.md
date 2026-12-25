@@ -5,6 +5,7 @@ summary: 'Paste your carefully engineered chain-of-thought prompt into a reasoni
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.promptingguide.ai/guides/reasoning-llms

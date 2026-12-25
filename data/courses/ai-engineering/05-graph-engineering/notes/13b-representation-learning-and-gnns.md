@@ -5,6 +5,7 @@ summary: 'Manual features don''t scale to graphs with millions of nodes, and lea
 order: 19
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 11

@@ -5,6 +5,7 @@ summary: The numbers come from practice/serving_encoders_vlm_lab.py, on an M4 Pr
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - ../practice/serving_encoders_vlm_lab.py (generated text and invoices, M4 Pro, 24 GB)

@@ -5,6 +5,7 @@ summary: A loop that runs for hours outlives the conversation that started it.
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents

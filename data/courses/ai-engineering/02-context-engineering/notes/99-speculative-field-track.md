@@ -5,6 +5,7 @@ summary: Treat every claim below as hypothesis or metaphor unless it's tied to a
 order: 16
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://github.com/davidkimai/Context-Engineering (00_foundations/08–14, 00_COURSE/08_field_theory_integration/00–03, NOCODE/00_foundations/05–10, NOCODE/10_mental_models/01–05 — snapshot 2026-08-14)

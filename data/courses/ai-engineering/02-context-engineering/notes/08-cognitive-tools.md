@@ -5,6 +5,7 @@ summary: The key design choice is that each tool runs in its own context.
 order: 10
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2506.12115

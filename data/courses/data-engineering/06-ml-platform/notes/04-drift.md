@@ -5,6 +5,7 @@ summary: Models fail differently from services. A crashed service throws errors.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/1810.11953

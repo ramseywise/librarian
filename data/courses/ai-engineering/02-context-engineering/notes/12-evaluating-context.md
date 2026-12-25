@@ -5,6 +5,7 @@ summary: An end-to-end score tells you that something failed, but not where.
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2407.01370

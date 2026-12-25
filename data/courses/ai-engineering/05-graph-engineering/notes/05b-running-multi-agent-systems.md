@@ -5,6 +5,7 @@ summary: 'The Actor model (Hewitt, 1973) is the precedent: isolated actors that 
 order: 7
 kind: reading
 section: Notes
+tier: specialist
 wiki:
 - a2a-agent-protocol
 origin: web-authored

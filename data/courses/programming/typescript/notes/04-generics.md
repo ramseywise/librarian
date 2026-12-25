@@ -5,6 +5,7 @@ summary: T is inferred from the arguments, so you rarely write first<number>(…
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - ts-generics
 - ts-constraints

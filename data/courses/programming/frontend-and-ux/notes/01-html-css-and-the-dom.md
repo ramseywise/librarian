@@ -5,6 +5,7 @@ summary: 'You send bytes. The browser parses them into two trees: the DOM (Docum
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - dom
 - accessibility-tree

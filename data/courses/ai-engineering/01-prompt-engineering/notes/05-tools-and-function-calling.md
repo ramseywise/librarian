@@ -5,6 +5,7 @@ summary: A chat model cannot look up today's weather or change a thermostat, so 
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 8

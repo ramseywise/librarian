@@ -5,6 +5,7 @@ summary: 'weekly = compute_pay(45, 10.0) # 475.0'
 order: 3
 kind: reading
 section: Foundations / Notes
+tier: foundations
 wiki:
 - python-functions
 - python-parameters

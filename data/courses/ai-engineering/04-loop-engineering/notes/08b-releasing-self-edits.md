@@ -5,6 +5,7 @@ summary: The gate may itself need to change as tasks change.
 order: 10
 kind: reading
 section: Notes
+tier: specialist
 origin: web-authored
 sources:
 - https://github.com/karpathy/autoresearch

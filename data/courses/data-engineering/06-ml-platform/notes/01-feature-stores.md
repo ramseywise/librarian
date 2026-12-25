@@ -5,6 +5,7 @@ summary: A taxi-duration model scores an RMSE of 2.79 minutes offline and 5.48 i
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/DataTalksClub/mlops-zoomcamp/tree/e34bf8f540b75dfd712ffcc97d3c000ae1c2e3e7/01-intro

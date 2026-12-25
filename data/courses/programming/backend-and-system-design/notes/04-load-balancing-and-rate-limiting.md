@@ -5,6 +5,7 @@ summary: A balancer takes one address and spreads requests over many servers, re
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - load-balancing
 - power-of-two-choices

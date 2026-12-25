@@ -383,7 +383,7 @@ class Settings(BaseSettings):
     # questions per block; the share of a block that counts as passing it and as failing it
     # (between the two is the middle band); days before a learner may sit it again.
     intake_subjects: str = Field(
-        default="data-analytics,data-science,generative-ai",
+        default="data-analytics,data-science,generative-ai,ai-engineering,data-engineering,programming",
         validation_alias=_env("LIBRARIAN_INTAKE_SUBJECTS"),
     )
     intake_block_size: int = Field(

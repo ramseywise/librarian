@@ -5,6 +5,7 @@ summary: 'for word in ["a", "b"]: # a definite loop: runs once per item print(wo
 order: 4
 kind: reading
 section: Foundations / Notes
+tier: foundations
 wiki:
 - python-loops
 - python-while

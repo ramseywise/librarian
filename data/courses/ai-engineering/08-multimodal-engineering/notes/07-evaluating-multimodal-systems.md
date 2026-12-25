@@ -5,6 +5,7 @@ summary: The invoice assistant passes its benchmark at 90%, and users complain a
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://doi.org/10.1007/978-3-319-10599-4_29

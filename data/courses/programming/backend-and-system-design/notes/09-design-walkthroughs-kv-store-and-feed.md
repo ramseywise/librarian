@@ -5,6 +5,7 @@ summary: The method from chapter 8 applies, and every figure here is again hypot
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - lsm-tree
 - memtable

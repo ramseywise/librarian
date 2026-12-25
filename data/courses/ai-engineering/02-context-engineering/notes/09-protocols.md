@@ -5,6 +5,7 @@ summary: '"Protocol" here means a prompt pattern. Wire protocols that carry cont
 order: 11
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://github.com/davidkimai/Context-Engineering (NOCODE/README.md, NOCODE/00_foundations/03_protocol_shells.md, 04_pareto_lang.md, NOCODE/20_practical_protocols/01–09 — snapshot 2026-08-14)

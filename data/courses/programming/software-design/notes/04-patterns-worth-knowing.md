@@ -5,6 +5,7 @@ summary: Scored = tuple[str, float] Reranker = Callable[[str, list[Scored]], lis
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - design-patterns
 - strategy-pattern

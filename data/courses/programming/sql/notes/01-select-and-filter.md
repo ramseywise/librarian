@@ -5,6 +5,7 @@ summary: Build them with bash practice/setup.sh, then open one with sqlite3 -hea
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - sql-select
 - sql-where

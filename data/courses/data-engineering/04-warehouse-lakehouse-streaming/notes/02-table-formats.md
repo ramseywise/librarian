@@ -5,6 +5,7 @@ summary: A nightly job rewrites June's taxi data in the lake.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf

@@ -5,6 +5,7 @@ summary: Window functions are evaluated after WHERE, GROUP BY and HAVING, so you
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - sql-window-functions
 - sql-ranking

@@ -5,6 +5,7 @@ summary: Ask a database for one customer's record and it wants its rows together
 order: 4
 kind: reading
 section: Notes
+tier: foundations
 origin: book-condensed
 sources:
 - Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 3

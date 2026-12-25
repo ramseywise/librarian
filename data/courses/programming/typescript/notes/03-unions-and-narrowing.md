@@ -5,6 +5,7 @@ summary: 'function show(id: ID): string { return id.toUpperCase(); // error: toU
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - ts-unions
 - ts-narrowing

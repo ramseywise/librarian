@@ -5,6 +5,7 @@ summary: A customer writes to a support agent asking why a refund is late, and t
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/

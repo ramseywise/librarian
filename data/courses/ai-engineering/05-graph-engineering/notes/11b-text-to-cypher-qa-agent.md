@@ -5,6 +5,7 @@ summary: A text-to-Cypher prompt alone leaves a user staring at one failed query
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - https://arxiv.org/abs/2507.21892

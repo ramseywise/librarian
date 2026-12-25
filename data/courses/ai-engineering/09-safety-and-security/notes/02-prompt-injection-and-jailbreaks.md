@@ -5,6 +5,7 @@ summary: A help-centre page in Harbour's index has been edited by a contractor's
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - input-guardrails-pipeline
 origin: synthesis

@@ -5,6 +5,7 @@ summary: An agent asks for approval on Friday, the process restarts over the wee
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - runtime-topology
 - adk-hitl-patterns

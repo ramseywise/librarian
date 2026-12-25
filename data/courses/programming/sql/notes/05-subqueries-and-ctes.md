@@ -5,6 +5,7 @@ summary: Planners often rewrite these as joins. When they can't, a correlated su
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - sql-subqueries
 - sql-correlated-subquery

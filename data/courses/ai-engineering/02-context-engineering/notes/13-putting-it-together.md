@@ -5,6 +5,7 @@ summary: Full prior text passes a 32k window between sections 10 and 20, where a
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/davidkimai/Context-Engineering (00_foundations/01–07, 00_COURSE/10_orchestration_capstone, 40_reference/patterns.md, cognitive-tools/cognitive-architectures/{solver,tutor,research,reconstruction-memory}-architecture.md, 00_foundations/06_advanced_applications.md — snapshot 2026-08-14)

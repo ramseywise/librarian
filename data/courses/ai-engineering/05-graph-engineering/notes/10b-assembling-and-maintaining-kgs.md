@@ -5,6 +5,7 @@ summary: Resolved mentions still aren't a graph. A load without a constraint dup
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 4, ch. 6 and appendix C

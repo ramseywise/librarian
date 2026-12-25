@@ -5,6 +5,7 @@ summary: This chapter is a map. Inference, retrieval, harnesses and observabilit
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - ai-gateway
 - llm-reference-architecture

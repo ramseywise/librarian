@@ -5,6 +5,7 @@ summary: On Monday a backend engineer changes fare from dollars to cents, becaus
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://bitol-io.github.io/open-data-contract-standard/latest/

@@ -5,6 +5,7 @@ summary: Strings are immutable. s[0] = "B" is an error.
 order: 5
 kind: reading
 section: Foundations / Notes
+tier: foundations
 wiki:
 - python-strings
 - python-slicing

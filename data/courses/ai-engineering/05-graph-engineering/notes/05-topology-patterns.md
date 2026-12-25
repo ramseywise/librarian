@@ -5,6 +5,7 @@ summary: Teams pick a topology by reputation. They reach for a supervisor or a d
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph

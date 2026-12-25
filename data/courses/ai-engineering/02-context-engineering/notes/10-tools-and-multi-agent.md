@@ -5,6 +5,7 @@ summary: Your agent's window is full at 100k tokens, so you split the work among
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2511.20639

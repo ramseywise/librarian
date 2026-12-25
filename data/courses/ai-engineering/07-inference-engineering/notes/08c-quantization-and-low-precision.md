@@ -5,6 +5,7 @@ summary: FP16 16 bits |################################| 14.0 GB FP8 8 bits |###
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 19

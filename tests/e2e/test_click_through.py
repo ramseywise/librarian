@@ -815,6 +815,10 @@ def _sit(
         ("sitB2", "Generative AI", "b-genai"),
         # Experience "use at work" starts on core questions, so block 2 can appear (never-used ends after one).
         ("sitB3", "Data Analytics", "b-da-experienced"),
+        # The three subjects whose question pool was written on 2026-12-25 (#226).
+        ("sitB4", "Programming", "b-prog"),
+        ("sitB5", "Data Engineering", "b-de"),
+        ("sitB6", "AI Engineering", "b-aie"),
     ],
 )
 def test_b_intake_sitting(browser: Browser, stack: Stack, db: str, subject: str, shot: str) -> None:
@@ -822,7 +826,7 @@ def test_b_intake_sitting(browser: Browser, stack: Stack, db: str, subject: str,
     stack.stop_api()
     stack.start_api(db)
     pg, con = _page(browser, stack)
-    result = _sit(pg, stack, subject, shot, "use-at-work" if db == "sitB3" else None)
+    result = _sit(pg, stack, subject, shot, None if db in ("sitB1", "sitB2") else "use-at-work")
     api = stack.get("/api/syllabus")
     result["api_subjects"] = [
         (

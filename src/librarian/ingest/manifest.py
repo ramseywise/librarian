@@ -96,6 +96,11 @@ def new_run_id() -> str:
     return f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:6]}"
 
 
+def _withdrawal(entry: dict | None) -> dict:
+    """The withdrawal fields of an entry (`librarian ingest withdraw`), kept when it is re-marked."""
+    return {k: v for k, v in (entry or {}).items() if k in ("withdrawn_at", "withdrawn_reason")}
+
+
 def ingested_on(entry: dict) -> str:
     """The date an entry was compiled; the old key `ingested` is still read (see `migrate_keys`)."""
     return str(entry.get("ingested_at") or entry.get("ingested") or "unknown date")
@@ -138,6 +143,8 @@ def check(path: str | Path) -> tuple[bool, str]:
         return False, f"file not found: {rel}"
     current_hash = file_hash(p)
     entries = _load()
+    if rel in entries and entries[rel].get("withdrawn_at"):
+        return False, f"withdrawn on {entries[rel]['withdrawn_at']}"
     if rel not in entries:
         return True, "not yet ingested"
     if entries[rel]["hash"] != current_hash:
@@ -160,6 +167,7 @@ def mark(path: str | Path, wiki_pages: list[str], run_id: str | None = None) -> 
             "ingested_at": date.today().isoformat(),
             "wiki_pages": wiki_pages,
             "run_id": run_id or new_run_id(),
+            **_withdrawal(entries.get(rel)),
         }
         _save(entries)
 
@@ -204,6 +212,8 @@ class ManifestSession:
         if not p.exists():
             return False, f"file not found: {rel}"
         current_hash = file_hash(p)
+        if self._entries.get(rel, {}).get("withdrawn_at"):
+            return False, f"withdrawn on {self._entries[rel]['withdrawn_at']}"
         if rel not in self._entries:
             return True, "not yet ingested"
         if self._entries[rel]["hash"] != current_hash:
@@ -220,6 +230,7 @@ class ManifestSession:
             "ingested_at": date.today().isoformat(),
             "wiki_pages": wiki_pages,
             "run_id": self.run_id,
+            **_withdrawal(self._entries.get(rel)),
         }
         self._dirty = True
 
@@ -261,6 +272,8 @@ def pending(patterns: list[str]) -> list[tuple[str, str]]:
         entry = entries.get(rel)
         if entry is None:
             out.append(("new", rel))
+        elif entry.get("withdrawn_at"):
+            continue  # withdrawn: never recompiled, whatever the file says now
         elif entry["hash"] != file_hash(f):
             out.append(("changed", rel))
     return out

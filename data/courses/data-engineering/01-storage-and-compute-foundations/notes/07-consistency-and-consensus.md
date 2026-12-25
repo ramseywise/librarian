@@ -5,6 +5,7 @@ summary: Two orchestrator schedulers must not both launch the nightly job.
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), ch. 9

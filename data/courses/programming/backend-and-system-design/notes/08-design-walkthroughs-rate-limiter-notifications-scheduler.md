@@ -5,6 +5,7 @@ summary: 'The interviewing track has its own six-step version, built for narrati
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - system-design-method
 - distributed-rate-limiter

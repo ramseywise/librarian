@@ -5,6 +5,7 @@ summary: 'def pair(): listener = socket.create_server(("127.0.0.1", 0)) client =
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - tcp
 - three-way-handshake

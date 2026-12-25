@@ -5,6 +5,7 @@ summary: 'Start from what you know: a murder, on 2018-01-15, in SQL City.'
 order: 11
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - sql-joins
 - sql-subqueries

@@ -5,6 +5,7 @@ summary: A user of the invoice assistant asks, "Which supplier's prices rose mos
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2201.02639

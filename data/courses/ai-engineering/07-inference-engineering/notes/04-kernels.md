@@ -5,6 +5,7 @@ summary: Raising occupancy does nothing for a kernel already at peak DRAM throug
 order: 5
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 7–12

@@ -5,6 +5,7 @@ summary: 'Classic trap: closures capture variables, not values.'
 order: 14
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-closures
 - python-decorators

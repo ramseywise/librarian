@@ -5,6 +5,7 @@ summary: A user signs up as "Bruce Remove All Data Lee" and plants an instructio
 order: 14
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.promptingguide.ai/risks/adversarial

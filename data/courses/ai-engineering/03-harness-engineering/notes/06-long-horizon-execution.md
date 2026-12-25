@@ -5,6 +5,7 @@ summary: Models don't run out of ability on long tasks so much as they run out o
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.anthropic.com/engineering/harness-design-long-running-apps

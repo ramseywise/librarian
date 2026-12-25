@@ -5,6 +5,7 @@ summary: A fan-out of ten agents with no shared record derives the same findings
 order: 17
 kind: reading
 section: Notes
+tier: specialist
 origin: synthesis
 sources:
 - https://github.com/karpathy/autoresearch

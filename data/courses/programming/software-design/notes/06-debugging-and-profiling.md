@@ -5,6 +5,7 @@ summary: 'Google''s SRE book frames troubleshooting as the hypothetico-deductive
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - debugging-method
 - pdb

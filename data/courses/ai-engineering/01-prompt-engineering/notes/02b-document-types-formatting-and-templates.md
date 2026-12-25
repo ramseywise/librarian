@@ -5,6 +5,7 @@ summary: 'Together they create the Valley of Meh: content in the early middle of
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 4–6

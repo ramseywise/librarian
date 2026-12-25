@@ -5,6 +5,7 @@ summary: 'Fowler gives a good test of sufficiency: you have enough tests if bugs
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - test-pyramid
 - test-sizes

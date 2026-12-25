@@ -5,6 +5,7 @@ summary: A long prompt stalls every decode sharing its GPU, and a busy server ca
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 17–18, 19

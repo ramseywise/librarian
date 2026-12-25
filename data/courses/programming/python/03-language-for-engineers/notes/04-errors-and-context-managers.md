@@ -5,6 +5,7 @@ summary: 'Wilson shows how a bare except: pass turns a caller''s mistake into a 
 order: 15
 kind: reading
 section: Language for engineers / Notes
+tier: practitioner
 wiki:
 - python-exceptions
 - python-custom-exceptions

@@ -5,6 +5,7 @@ summary: The tool interface is the part of an agent that most often decides whet
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://developers.openai.com/blog/skills-shell-tips

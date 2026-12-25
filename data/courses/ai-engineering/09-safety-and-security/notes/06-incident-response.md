@@ -5,6 +5,7 @@ summary: 'On a Tuesday, a customer writes to Harbour support: "Why did your assi
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2412.13678

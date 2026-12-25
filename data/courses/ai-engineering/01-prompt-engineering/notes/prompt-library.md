@@ -5,6 +5,7 @@ summary: When you have a task and a blank prompt, you need the shape that works 
 order: 16
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.promptingguide.ai/introduction/examples

@@ -5,6 +5,7 @@ summary: A & B has every property of both. It is how you combine types without r
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - ts-utility-types
 - ts-mapped-types

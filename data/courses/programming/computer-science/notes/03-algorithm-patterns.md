@@ -5,6 +5,7 @@ summary: Start by asking what's being thrown away.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - two-pointers
 - sliding-window

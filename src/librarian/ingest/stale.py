@@ -12,10 +12,13 @@ it is now and prints one line per source that no longer matches:
 - `changed`: the file's hash differs from the compiled one. Its pages may state what the source
   no longer says; recompile it (it is also in `ingest pending`).
 
+- `withdrawn`: `librarian ingest withdraw` recorded it and a page that is not a tombstone still
+  cites it. Listed until those pages are retired or re-sourced (docs/source-lifecycle.md).
+
 Public pages are named; pages under `private/` are only counted. Nothing in the wiki is written:
 what to do with a page is a judgement (re-source it, rewrite it, or retire it with
 `/compact-wiki`). `--forget` drops the manifest entries of deleted sources that no page cites any
-more, so a handled deletion stops being reported. Exit 1 while a deleted source is still cited.
+more, so a handled deletion stops being reported. Exit 1 while a deleted or withdrawn source is still cited.
 """
 
 from __future__ import annotations
@@ -37,7 +40,7 @@ WIKI_DIR = get_settings().wiki_dir
 
 @dataclass
 class StaleSource:
-    status: str  # deleted | changed
+    status: str  # deleted | withdrawn | changed
     source: str
     compiled: str  # the date the manifest recorded
     pages: list[str] = field(default_factory=list)  # public pages citing it now, repo-relative
@@ -59,6 +62,14 @@ def _has_live_source(page: Path, root: Path) -> bool:
     return False
 
 
+def _retired(page: Path) -> bool:
+    try:
+        tags = frontmatter.loads(page.read_text(errors="replace")).metadata.get("tags") or []
+    except (ValueError, yaml.YAMLError):
+        return False
+    return isinstance(tags, list) and "tombstone" in tags
+
+
 def stale(wiki_dir: Path | None = None) -> list[StaleSource]:
     """Every manifest entry whose raw file is gone or differs from the compiled hash."""
     wiki_dir = wiki_dir or WIKI_DIR
@@ -68,7 +79,9 @@ def stale(wiki_dir: Path | None = None) -> list[StaleSource]:
     out: list[StaleSource] = []
     for rel, entry in manifest._load().items():  # pyright: ignore[reportPrivateUsage]
         path = root / rel
-        if not path.is_file():
+        if entry.get("withdrawn_at"):
+            status = "withdrawn"
+        elif not path.is_file():
             status = "deleted"
         elif entry.get("hash") != manifest.file_hash(path):
             status = "changed"
@@ -76,6 +89,8 @@ def stale(wiki_dir: Path | None = None) -> list[StaleSource]:
             continue
         row = StaleSource(status, rel, manifest.ingested_on(entry))
         for page in cited.get(rel, []):
+            if status == "withdrawn" and _retired(page):
+                continue  # a tombstone keeps its `sources:` but serves nothing
             if page.is_relative_to(private_dir):
                 row.private_pages += 1
                 continue
@@ -83,8 +98,11 @@ def stale(wiki_dir: Path | None = None) -> list[StaleSource]:
             row.pages.append(name)
             if status == "deleted" and not _has_live_source(page, root):
                 row.unsupported.append(name)
+        if status == "withdrawn" and not row.pages and not row.private_pages:
+            continue  # withdrawn and no live page cites it: handled
         out.append(row)
-    return sorted(out, key=lambda r: (r.status != "deleted", r.source))
+    order = {"deleted": 0, "withdrawn": 1, "changed": 2}
+    return sorted(out, key=lambda r: (order[r.status], r.source))
 
 
 def forget(wiki_dir: Path | None = None) -> list[str]:
@@ -119,14 +137,16 @@ def main(argv: list[str] | None = None) -> int:
             for page in r.unsupported:
                 print(f"  UNSUPPORTED: {page} has no source left on disk")
     deleted = [r for r in rows if r.status == "deleted"]
+    withdrawn = [r for r in rows if r.status == "withdrawn"]  # only those a live page cites
     cited = [r for r in deleted if r.pages or r.private_pages]
     print(
         f"{len(deleted)} deleted source(s), {len(cited)} still cited, "
         f"{sum(len(r.unsupported) for r in rows)} unsupported public page(s); "
-        f"{len(rows) - len(deleted)} changed source(s)",
+        f"{len(withdrawn)} withdrawn source(s) still cited; "
+        f"{len(rows) - len(deleted) - len(withdrawn)} changed source(s)",
         file=sys.stderr,
     )
-    return 1 if cited else 0
+    return 1 if cited or withdrawn else 0
 
 
 if __name__ == "__main__":

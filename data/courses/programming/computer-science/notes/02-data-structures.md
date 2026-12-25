@@ -5,6 +5,7 @@ summary: 'A Python list holds a C array of pointers plus two numbers: the length
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - arrays-hashing
 - linked-list

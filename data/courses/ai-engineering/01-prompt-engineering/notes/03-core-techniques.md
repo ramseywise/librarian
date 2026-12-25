@@ -5,6 +5,7 @@ summary: 'Teams copy a technique because a paper reported a big gain, then pay f
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - react-synergizing-reasoning-and-acting
 origin: synthesis

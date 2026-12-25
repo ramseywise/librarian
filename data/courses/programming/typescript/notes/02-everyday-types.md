@@ -5,6 +5,7 @@ summary: 'type Point = { x: number; y: number }; type ID = number | string; // o
 order: 3
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - ts-primitives
 - ts-interfaces

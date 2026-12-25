@@ -5,6 +5,7 @@ summary: A cron line that runs a shell script works until the first morning it d
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/02-workflow-orchestration

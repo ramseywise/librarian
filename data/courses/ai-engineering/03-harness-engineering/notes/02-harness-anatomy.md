@@ -5,6 +5,7 @@ summary: '"Improve the harness" is not an actionable instruction until you can n
 order: 3
 kind: reading
 section: Notes
+tier: foundations
 origin: web-authored
 sources:
 - https://arxiv.org/abs/2607.06906

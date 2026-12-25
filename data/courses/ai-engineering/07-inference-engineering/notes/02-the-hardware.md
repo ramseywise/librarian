@@ -5,6 +5,7 @@ summary: A model can fit in addressable memory and still be unusably slow.
 order: 3
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 2, 6

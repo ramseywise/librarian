@@ -29,6 +29,7 @@ Detail docs:
 - Book and article source formats: [docs/raw-formats.md](docs/raw-formats.md)
 - Wiki subdirectory list, domain tags, optional sections, domains index: [docs/wiki-schema.md](docs/wiki-schema.md)
 - Telemetry, lint check list, health-number table (`make wiki-stats`): [docs/wiki-health.md](docs/wiki-health.md)
+- Source states, what is derived from a source (`librarian ingest trace`), withdrawing one: [docs/source-lifecycle.md](docs/source-lifecycle.md)
 - Confidence table, tombstone, conflict and resolution templates, ingest examples: [docs/wiki-templates.md](docs/wiki-templates.md)
 - What was actually verified and where: [docs/status.md](docs/status.md)
 
@@ -105,7 +106,7 @@ Content...
 
 ### Tombstones
 
-Compaction never deletes a page: it keeps the filename, adds `tombstone` to tags and reduces the body to one line `[[Successor]] — supersedes`. Excluded from the search index, readable via `read_page`, exempt from orphan rules; only `/compact-wiki` creates them. Template: [docs/wiki-templates.md](docs/wiki-templates.md).
+Compaction never deletes a page: it keeps the filename, adds `tombstone` to tags and reduces the body to one line `[[Successor]] — supersedes`. Excluded from the search index, readable via `read_page`, exempt from orphan rules; only `/compact-wiki` creates them, and withdrawing a source (a sole-source page is retired with no successor: [docs/source-lifecycle.md](docs/source-lifecycle.md)). Template: [docs/wiki-templates.md](docs/wiki-templates.md).
 
 ## Wikilinks and Typed Relationships
 

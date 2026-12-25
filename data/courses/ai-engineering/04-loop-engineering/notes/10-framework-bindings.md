@@ -5,6 +5,7 @@ summary: 'Frameworks name the same loop parts differently, and they differ on th
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: curated
 sources:
 - https://adk.dev/agents/workflow-agents/loop-agents/

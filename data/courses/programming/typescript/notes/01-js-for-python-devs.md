@@ -5,6 +5,7 @@ summary: 'There are no runtime types. x as User (a type assertion: you tell the 
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - javascript-basics
 - ts-runtime

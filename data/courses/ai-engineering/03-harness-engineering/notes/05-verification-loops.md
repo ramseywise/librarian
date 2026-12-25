@@ -5,6 +5,7 @@ summary: An agent's "done" is a claim, and the agent making it is the party leas
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering

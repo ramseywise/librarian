@@ -5,6 +5,7 @@ summary: 'const client = new Anthropic(); // reads ANTHROPIC_API_KEY const messa
 order: 10
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - anthropic-sdk
 - llm-streaming

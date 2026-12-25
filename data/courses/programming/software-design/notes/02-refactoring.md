@@ -5,6 +5,7 @@ summary: Most people use the word more loosely. In Kim et al.'s survey of 328 Mi
 order: 3
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - refactoring
 - characterization-testing

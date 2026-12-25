@@ -5,6 +5,7 @@ summary: Ask a model for a thousand training stories and you get a thousand near
 order: 15
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.promptingguide.ai/applications/generating

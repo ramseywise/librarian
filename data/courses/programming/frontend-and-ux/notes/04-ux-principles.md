@@ -5,6 +5,7 @@ summary: Nielsen's Usability 101 splits usability into five parts, which gives y
 order: 5
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - usability-components
 - usability-heuristics

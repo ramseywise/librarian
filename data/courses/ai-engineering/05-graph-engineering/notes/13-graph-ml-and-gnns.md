@@ -5,6 +5,7 @@ summary: Standard classifiers assume independent rows, and a node's label depend
 order: 18
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - Negro et al., Knowledge Graphs and LLMs in Action (Manning, 2025), ch. 4

@@ -5,6 +5,7 @@ summary: A tool call is untrusted input, because retrieved text can talk the mod
 order: 6
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://addyosmani.com/blog/agent-harness-engineering/

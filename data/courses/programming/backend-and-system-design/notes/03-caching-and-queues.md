@@ -5,6 +5,7 @@ summary: Put a small fast store in front of a large slow one, and you win to the
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - cache-aside
 - cache-hit-ratio

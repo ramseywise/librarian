@@ -5,6 +5,7 @@ summary: A container is an ordinary process with a restricted view of the machin
 order: 7
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - container-image
 - image-layers

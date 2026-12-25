@@ -5,6 +5,7 @@ summary: WHERE runs before grouping, so it can't see aggregates.
 order: 4
 kind: reading
 section: Notes
+tier: foundations
 wiki:
 - sql-group-by
 - sql-having

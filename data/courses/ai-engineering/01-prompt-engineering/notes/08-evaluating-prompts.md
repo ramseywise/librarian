@@ -5,6 +5,7 @@ summary: 'Without an eval, every prompt change is a guess: Clavié et al.'
 order: 12
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 10

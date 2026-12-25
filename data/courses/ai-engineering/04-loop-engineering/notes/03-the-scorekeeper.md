@@ -5,6 +5,7 @@ summary: In a loop the generator runs cheaply, over and over.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://notes.kodekloud.com/docs/Loop-Engineering/What-Is-a-Loop/The-Scorekeeper/page.md

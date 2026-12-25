@@ -5,6 +5,7 @@ summary: Every pipeline gets run twice eventually.
 order: 5
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://dataintensive.net/

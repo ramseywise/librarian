@@ -5,6 +5,7 @@ summary: At 09:10 on a Monday, a monitor says distance is up 60% and an analyst 
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://sre.google/sre-book/managing-incidents/

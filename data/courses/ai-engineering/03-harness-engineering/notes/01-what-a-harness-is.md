@@ -5,6 +5,7 @@ summary: 'A model that answers well in a demo can still fail in production for r
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: web-authored
 sources:
 - https://addyosmani.com/blog/agent-harness-engineering/

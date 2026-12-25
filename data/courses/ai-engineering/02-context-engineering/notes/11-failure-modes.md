@@ -5,6 +5,7 @@ summary: When an agent starts acting strangely, the reflex is to reword the prom
 order: 13
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents

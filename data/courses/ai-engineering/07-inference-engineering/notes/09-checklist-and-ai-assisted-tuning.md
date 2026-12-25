@@ -5,6 +5,7 @@ summary: By this point there are dozens of settings, and applying them in the or
 order: 12
 kind: reading
 section: Notes
+tier: specialist
 origin: book-condensed
 sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 20 and appendix

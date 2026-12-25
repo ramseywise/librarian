@@ -5,6 +5,7 @@ summary: An average tells you what a server does. A user's page often waits for 
 order: 8
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - tail-latency
 - fan-out-amplification

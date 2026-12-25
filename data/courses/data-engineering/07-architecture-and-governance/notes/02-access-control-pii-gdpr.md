@@ -5,6 +5,7 @@ summary: A rider writes in and asks to be deleted.
 order: 4
 kind: reading
 section: Notes
+tier: practitioner
 origin: web-authored
 sources:
 - https://eur-lex.europa.eu/eli/reg/2016/679/oj

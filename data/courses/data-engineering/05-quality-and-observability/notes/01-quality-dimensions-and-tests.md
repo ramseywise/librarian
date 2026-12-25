@@ -5,6 +5,7 @@ summary: Suppose the monthly revenue report comes out 18% too high while every j
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 origin: synthesis
 sources:
 - https://www.vldb.org/pvldb/vol11/p1781-schelter.pdf

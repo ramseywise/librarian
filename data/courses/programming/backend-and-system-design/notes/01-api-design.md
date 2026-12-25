@@ -5,6 +5,7 @@ summary: An API is a contract between programs that fail independently.
 order: 2
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - http-method-semantics
 - idempotency

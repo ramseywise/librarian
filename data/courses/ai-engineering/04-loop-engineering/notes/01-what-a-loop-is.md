@@ -5,6 +5,7 @@ summary: 'Most agent work still stalls on a person: someone reads the output, de
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: web-authored
 sources:
 - https://addyosmani.com/blog/loop-engineering/

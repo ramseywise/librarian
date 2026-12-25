@@ -5,6 +5,7 @@ summary: Ask a model how many words are in a paragraph after pasting it, and it 
 order: 2
 kind: reading
 section: Notes
+tier: foundations
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 1–3

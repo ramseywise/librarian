@@ -5,6 +5,7 @@ summary: 'as is an assertion: "trust me". The fix is a schema that validates at 
 order: 9
 kind: reading
 section: Notes
+tier: practitioner
 wiki:
 - runtime-validation
 - zod
