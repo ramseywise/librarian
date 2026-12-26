@@ -72,16 +72,23 @@ class LeakReport:
 
 
 def _title_leak_pattern(private: list[Page], public: list[Page]) -> re.Pattern[str] | None:
-    """Private titles and file stems of 3+ words, minus names a public page also has:
-    a mention of those can't be told from a mention of the public page."""
-    taken = {p.title.casefold() for p in public} | {p.stem.casefold() for p in public}
+    """Private titles and file stems of 3+ words, minus names a public page also has,
+    whole or as a run of words inside its title or stem ("x-of-y" inside "Zero-Shot
+    X-of-Y"): a mention of those can't be told from a mention of the public page."""
+    public_names = [p.title for p in public] + [p.stem for p in public]
+    taken = {n.casefold() for n in public_names}
     names: set[str] = set()
     for page in private:
         if len(page.title.split()) >= TITLE_LEAK_MIN_WORDS:
             names.add(page.title)
         if len(page.stem.split("-")) >= TITLE_LEAK_MIN_WORDS:
             names.add(page.stem)
-    return _names_pattern(n for n in names if n.casefold() not in taken)
+    names = {n for n in names if n.casefold() not in taken}
+    candidates = _names_pattern(names)
+    if candidates is None:
+        return None
+    inside_public = {m.casefold() for n in public_names for m in candidates.findall(n)}
+    return _names_pattern(n for n in names if n.casefold() not in inside_public)
 
 
 def _private_path_pattern(private: list[Page]) -> re.Pattern[str] | None:

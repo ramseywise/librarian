@@ -18,7 +18,7 @@ Consider creating a bridge page or adding cross-references.
 
 ## context ↔ programming (0 cross-links)
   - context: 61 pages
-  - programming: 67 pages
+  - programming: 66 pages
 
 ## data-analytics ↔ frameworks (0 cross-links)
   - data-analytics: 208 pages
@@ -90,7 +90,7 @@ Consider creating a bridge page or adding cross-references.
 
 ## graph ↔ programming (0 cross-links)
   - graph: 57 pages
-  - programming: 67 pages
+  - programming: 66 pages
 
 ## llm ↔ mcp (0 cross-links)
   - llm: 299 pages
@@ -102,7 +102,7 @@ Consider creating a bridge page or adding cross-references.
 
 ## loop ↔ programming (0 cross-links)
   - loop: 29 pages
-  - programming: 67 pages
+  - programming: 66 pages
 
 ## loop ↔ rag (0 cross-links)
   - loop: 29 pages
@@ -112,21 +112,17 @@ Consider creating a bridge page or adding cross-references.
   - mcp: 22 pages
   - multimodal: 172 pages
 
-## mcp ↔ prompting (0 cross-links)
-  - mcp: 22 pages
-  - prompting: 141 pages
-
 ## memory ↔ multimodal (0 cross-links)
   - memory: 56 pages
   - multimodal: 172 pages
 
 ## memory ↔ programming (0 cross-links)
   - memory: 56 pages
-  - programming: 67 pages
+  - programming: 66 pages
 
 ## multimodal ↔ programming (0 cross-links)
   - multimodal: 172 pages
-  - programming: 67 pages
+  - programming: 66 pages
 
 ## multimodal ↔ rag (0 cross-links)
   - multimodal: 172 pages
@@ -178,4 +174,8 @@ Consider creating a bridge page or adding cross-references.
 
 ## mcp ↔ programming (2 cross-links)
   - mcp: 22 pages
-  - programming: 67 pages
+  - programming: 66 pages
+
+## mcp ↔ prompting (2 cross-links)
+  - mcp: 22 pages
+  - prompting: 141 pages

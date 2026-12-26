@@ -330,6 +330,17 @@ class TestCheck:
         write_page(wiki, "rag/same.md", PRIVATE_TITLE, f"[[{PRIVATE_TITLE}]] and {PRIVATE_TITLE}")
         assert run(["check"], wiki, telemetry) == 0
 
+    def test_private_name_inside_a_public_title_is_not_a_warning(
+        self, wiki: Path, telemetry: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        """A link to the public page can't be told from a mention of the private one
+        (e.g. _relink_suggestions.md pairing two public pages flagged 100 lines)."""
+        longer = f"Zero-Shot {PRIVATE_TITLE}"
+        write_page(wiki, "rag/longer.md", longer, "body")
+        write_page(wiki, "rag/other.md", "Other Page", f"see [[{longer}]]")
+        assert run(["check"], wiki, telemetry) == 0
+        assert "0 blocker(s), 0 warning(s)" in capsys.readouterr().out
+
     def test_tracked_telemetry_scanned_and_asked_is_not(
         self, wiki: Path, telemetry: Path, capsys: pytest.CaptureFixture[str]
     ) -> None:

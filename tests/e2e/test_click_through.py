@@ -831,6 +831,11 @@ def _sit(
     ],
 )
 def test_b_intake_sitting(browser: Browser, stack: Stack, db: str, subject: str, shot: str) -> None:
+    # Close every page an earlier test left open. On reconnect they would all refetch the glossary
+    # and semantic edges, which take 25-40 s each on the cold API, and the new page's one
+    # GET /api/intake would wait behind them: the profile form then never left "Loading...".
+    for ctx in browser.contexts:
+        ctx.close()
     # A fresh temporary database per sitting: a finished intake locks a retake for a while.
     stack.stop_api()
     stack.start_api(db)
