@@ -84,7 +84,8 @@ make ui                  # in a second terminal: the app on http://localhost:517
 ```
 
 The app has the lessons, flashcards, quizzes, code exercises and a graph of how the wiki pages connect. The chat panel
-needs `ANTHROPIC_API_KEY`: copy `.env.example` to `.env` and set it there.
+needs `ANTHROPIC_API_KEY`: copy `.env.example` to `.env` and set it there. Without a key the API refuses to start;
+to run the lessons without chat, start it with `LIBRARIAN_CHAT_ENABLED=false make api`.
 
 `make api` can run exercise code on your machine, so keep it on localhost.
 

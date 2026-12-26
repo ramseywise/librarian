@@ -20,6 +20,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from evals.review import case_review, is_reviewed
+
 if TYPE_CHECKING:
     import anthropic
 
@@ -43,6 +45,13 @@ class GoldenEntry:
     # A query the corpus should NOT answer (source_pages is empty). Never counted in hit rate, MRR
     # or recall; graded separately by `RetrievalGrader.grade_negatives`.
     negative: bool = False
+    # Review provenance (issue #215): reviewed only when both are set (`evals.review`).
+    reviewed_by: str | None = None
+    reviewed_on: str | None = None
+
+    @property
+    def reviewed(self) -> bool:
+        return is_reviewed(self.reviewed_by, self.reviewed_on)
 
 
 @dataclass
@@ -516,16 +525,21 @@ def load_golden_dataset(path: str | None = None) -> list[GoldenEntry]:
     with open(path) as f:
         raw = json.load(f)
 
-    return [
-        GoldenEntry(
-            id=item["id"],
-            category=item["category"],
-            query=item["query"],
-            expected_answer=item["expected_answer"],
-            source_pages=item["source_pages"],
-            difficulty=item["difficulty"],
-            accept_pages=item.get("accept_pages", []),
-            negative=item.get("negative", False),
+    entries = []
+    for item in raw:
+        by, on = case_review(item)
+        entries.append(
+            GoldenEntry(
+                id=item["id"],
+                category=item["category"],
+                query=item["query"],
+                expected_answer=item["expected_answer"],
+                source_pages=item["source_pages"],
+                difficulty=item["difficulty"],
+                accept_pages=item.get("accept_pages", []),
+                negative=item.get("negative", False),
+                reviewed_by=by,
+                reviewed_on=on,
+            )
         )
-        for item in raw
-    ]
+    return entries

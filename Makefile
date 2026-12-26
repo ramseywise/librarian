@@ -2,7 +2,7 @@
 # repo targets below must keep working on a machine without ~/.claude set up.
 -include ~/.claude/Makefile.common
 
-.PHONY: slides slides-all flashcards deck-graph deck-graph-check deck-check app app-build dev deploy-content obsidian api voice ui mcp index-rebuild install-ui install-api setup-ollama test test-watch audit-injection test-e2e install-browsers ingest scrape scrape-sessions scrape-docs scrape-repos lint lint-raw help codemap-reindex codemap-api install-codemap install-presenter eval eval-live eval-nofts eval-gate eval-chat eval-chat-dry eval-grounding eval-grounding-dry e2e-container e2e-compose
+.PHONY: slides slides-all flashcards deck-graph deck-graph-check deck-check app app-build dev deploy-content obsidian api voice ui mcp index-rebuild install-ui install-api setup-ollama test test-watch audit-injection test-e2e install-browsers ingest scrape scrape-sessions scrape-docs scrape-repos lint lint-raw help codemap-reindex codemap-api install-codemap install-presenter eval eval-live eval-nofts eval-gate eval-chat eval-chat-dry eval-grounding eval-grounding-dry eval-review-status e2e-container e2e-compose
 
 # The private tmpfs masks need their mountpoints on the host: the data mount is read-only.
 LOCAL_COMPOSE = docker compose -f docker-compose.yml -f docker-compose.local.yml
@@ -129,6 +129,10 @@ eval-grounding:
 eval-grounding-dry:
 	uv run python -m evals.run_grounding_eval --dry-run $(if $(LIMIT),--limit $(LIMIT),)
 
+# Reviewed / unreviewed golden cases per set (mark with: uv run python -m evals.review mark SET ID... --by NAME).
+eval-review-status:
+	uv run python -m evals.review status
+
 eval-gate:
 	uv run python -m evals.run_eval --live --arm sem --verbose
 	uv run python -m evals.run_eval --live --arm nofts --verbose
@@ -254,6 +258,7 @@ help:
 	@echo "eval-chat-dry    — the same, no API calls: plan and estimated cost"
 	@echo "eval-grounding   — BILLABLE: citation grounding on evals/golden_grounding.json (report-only; LIMIT=N)"
 	@echo "eval-grounding-dry — the same, no API calls: plan and estimated cost"
+	@echo "eval-review-status — reviewed and unreviewed golden cases per set (mark: python -m evals.review mark)"
 	@echo "eval-gate        — run every gated live arm (sem, nofts, uniform, course, graph, multihop); no baseline written"
 
 # Course checks, run over data/courses/.
