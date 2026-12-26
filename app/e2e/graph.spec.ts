@@ -60,9 +60,9 @@ test.describe("graph", () => {
   });
 
   test("scope: a Browse & filter topic chip narrows the atlas and All nodes to that directory", async ({ page }) => {
-    // Tall viewport on purpose: at 1280x720 the dock's scroll area collapses to 0px once a filter
-    // is active, so the chips and Clear cannot be reached (reported on issue #216, not worked around).
-    await page.setViewportSize({ width: 1280, height: 1000 });
+    // 1280x720 on purpose: the dock's filter area used to collapse to 0px here once a filter was
+    // active, so the chips and Clear could not be reached (#216).
+    await page.setViewportSize({ width: 1280, height: 720 });
     await mockApi(page);
     await page.goto("/");
     await page.getByRole("button", { name: /Browse & filter/ }).click();
