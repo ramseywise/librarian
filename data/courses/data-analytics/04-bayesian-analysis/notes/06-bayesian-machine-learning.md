@@ -13,7 +13,7 @@ depth_sections:
 origin: synthesis
 sources:
 - Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 9
-- ../practice/BayesianML/
+- ../practice/bayesianml/
 - https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 7 Bayesian Machine Learning, unfinished outline)
 - Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/
 - https://arxiv.org/abs/1111.4246 (Hoffman and Gelman, JMLR, 2014)

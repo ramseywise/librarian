@@ -17,6 +17,8 @@ sources:
 - Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4
 - https://arxiv.org/abs/2402.07867
 - https://arxiv.org/abs/2504.20734
+- https://github.com/onyx-dot-app/onyx/blob/b384c53f9ecd/backend/onyx/document_index/FILTER_SEMANTICS.md
+- https://github.com/onyx-dot-app/onyx/blob/b384c53f9ecd/backend/onyx/context/search/pipeline.py
 confidence: high
 cleaned: 2026-11-08
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/07b-security-changing-text-multimodal-and-live-indexes.md
@@ -106,6 +108,38 @@ no filter: ['kb-18', 'kb-04', 'kb-05']
 customer:  ['kb-04', 'kb-05', 'kb-06']
 support:   ['kb-18', 'kb-04', 'kb-05']
 ```
+
+### A caller's filter narrows the scope and never widens it
+
+An agent has a scope: the document sets it was given. A request can carry its own filter too, such as "only these sets". Join the two with AND. If the caller's filter is OR-ed into the scope, it adds documents to what the agent can see, and anyone who can send a filter can read outside the scope. Here is the bug and the fix on four documents (a toy index, not any library's code):
+
+```python
+docs = [
+    {"id": "d1", "set": "billing", "audience": "support"},
+    {"id": "d2", "set": "billing", "audience": "support"},
+    {"id": "d3", "set": "hr", "audience": "support"},
+    {"id": "d4", "set": "legal", "audience": "support"},
+]
+agent_scope = {"billing", "hr"}      # what this agent may search
+caller_asks = {"hr", "legal"}        # a set list supplied with the request
+
+def search(scope_ok):
+    return [d["id"] for d in docs if scope_ok(d)]
+
+# Bug: the caller's sets are OR-ed into the scope, so they widen it.
+widened = search(lambda d: d["set"] in agent_scope or d["set"] in caller_asks)
+# Fix: the scope stays as it is and the caller's sets are a separate AND.
+narrowed = search(lambda d: d["set"] in agent_scope and d["set"] in caller_asks)
+print("OR :", widened)
+print("AND:", narrowed)
+```
+
+```text
+OR : ['d1', 'd2', 'd3', 'd4']
+AND: ['d3']
+```
+
+The OR version returns `d4` from `legal`, which the agent was never given. Onyx's design notes show why this is easy to get wrong: its index ORs an agent's knowledge elements together, so a request's sets cannot simply join them. At commit b384c53f9ecd, `_build_index_filters` in `backend/onyx/context/search/pipeline.py` puts the request's sets in the agent's scope only when the agent has no knowledge of its own. Otherwise it passes them as `forced_document_set`, a separate AND clause, and `FILTER_SEMANTICS.md` says "The request can only narrow what the agent sees." An empty list means no request filter, and, when it has a database session, the function checks that the user may view each set the request names before using it. This describes that implementation at that commit, and the toy above is only the shape of the idea. Test it the same way as the permissions block: ask for a set outside the agent's scope and assert that nothing comes back from it.
 
 ---
 
@@ -221,6 +255,7 @@ This closes the course. Notes 08–12 are production write-ups that apply these 
 
 ## Pitfalls
 
+- **A caller's filter OR-ed into an agent's scope.** Symptom: a request that names a set the agent was not given returns its documents. Keep the scope, and AND the caller's filter on top of it.
 - **Permissions in the prompt.** Symptom: an internal document appears in a customer's answer. Enforce audience at retrieval, and test it with a question aimed at a restricted document.
 - **Silent regex drops.** Symptom: the corpus quietly loses technical pages that mention `pip install`. Log every drop and review the log.
 - **Filtering on the publication date.** Symptom: the bot quotes a rule that is published but doesn't take effect for months. Filter on effective dates, and report a pending change as a pending change.

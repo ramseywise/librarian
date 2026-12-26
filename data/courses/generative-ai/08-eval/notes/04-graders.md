@@ -48,6 +48,13 @@ sources:
 - https://arxiv.org/abs/2302.06476
 - https://arxiv.org/abs/2212.07919
 - https://arxiv.org/abs/2005.00661
+- https://arxiv.org/abs/2307.11088
+- https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L435
+- https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L529
+- https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L582
+- https://github.com/stanfordnlp/dspy/blob/79269142cddf/dspy/evaluate/evaluate.py#L195-L199
+- https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f3/sweagent/agent/reviewer.py#L440-L442
+- https://github.com/promptfoo/promptfoo/blob/19fdf9b23c26/src/assertions/ragDefaults.ts#L29-L31
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/04-graders.md
@@ -221,6 +228,10 @@ Not every grader is trustworthy enough to gate on. Give each one an explicit sta
 
 A threshold change without fresh calibration evidence moves the grader back to experimental. Release decisions must name which state each cited metric is in.
 
+A grader that fails reports **not graded**. A crash, a timeout, a judge reply that does not parse or a missing `requires` input each produce an explicit not-graded result with a reason (a label such as `grader_error`), never a middle or zero score. Report the count of ungraded rows beside the rate (for example, 12 of 200 rows not graded, rate over the other 188). Read as 0.5 a failure passes as a mediocre answer, read as 0 it passes as a bad one, and read as "no harm" it passes a harmful reply. The same rule holds under negation. A check that passes when harm is absent must not read a judge error as "no harm", so a failure stays a failure when the check is inverted, and the inversion is never applied to a row that was not graded.
+
+Four public repos show the failure and the fix, each read at the commit linked (code read, not run). Context-Engineering's scoring functions [return 0.5 when they have no reference and when they raise](https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L435) ([on failure](https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L529), [again](https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L582)). DSPy's `Evaluate` [gives an example that raises a `failure_score` (default 0.0), adds it into the headline average](https://github.com/stanfordnlp/dspy/blob/79269142cddf/dspy/evaluate/evaluate.py#L195-L199) and returns a score and the rows, with no count of failed rows. SWE-agent's reviewer [sets the score to -100.0 when no judge sample parses](https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f3/sweagent/agent/reviewer.py#L440-L442), which sorts as an ordinary low score, and skips failed samples without counting them. promptfoo's RAG assertions are the fix: [a grader failure is returned unchanged when the check is inverted](https://github.com/promptfoo/promptfoo/blob/19fdf9b23c26/src/assertions/ragDefaults.ts#L29-L31), with the comment "Grader failures must remain failures under negation".
+
 ---
 
 ## Combining graders: scoring design
@@ -294,6 +305,7 @@ All-or-nothing scoring also changes what progress looks like over model versions
 - [ ] Code graders run first; failures short-circuit expensive graders
 - [ ] All graders implement one interface, with `requires` and `grader_version`
 - [ ] Each grader has a state (heuristic / calibrated / experimental)
+- [ ] A grader that fails reports "not graded", and the ungraded count sits beside the rate
 - [ ] Composite scoring rule written down; dimensions always reported alongside
 - [ ] Binary pass/fail by default; scales only with described levels
 
@@ -312,6 +324,7 @@ All-or-nothing scoring also changes what progress looks like over model versions
 - **No veto on hallucination.** Symptom: a fluent answer with an invented fact outscores a terse correct one, and keyword stuffing raises the score. Fix: make it a veto item, so the total goes to zero when it fires.
 - **Comparing wording with BLEU or ROUGE.** Symptom: a good paraphrase scores low, and a longer answer scores higher, because ROUGE recall favors length. Tokenization alone moved BLEU by up to 1.8 points on one WMT'17 language pair. Fix: keep these for narrow uses, and check facts or tests instead.
 - **Abstention scored like a wrong answer.** Symptom: the system guesses more over time, because a guess has the higher expected score. Fix: a three-outcome grader with a stated confidence target, and report the abstention rate on its own.
+- **A failed grader read as a score.** Symptom: a crashed or timed-out grader looks like a mediocre answer, and the pass rate drifts toward the middle. Fix: report "not graded" with the count of ungraded rows beside the rate, and keep a failure a failure under negation.
 - **Changing a threshold quietly.** Symptom: a green dashboard after someone lowered a bar, with no evidence behind it. Fix: a threshold change without calibration puts the grader back to experimental, which can't block a release.
 - **Rubrics that need the grader's expertise.** Symptom: graders disagree on "shows good reasoning". Fix: make each item self-contained, such as "cites at least two named sources and says how each supports the conclusion".
 

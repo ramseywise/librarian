@@ -133,7 +133,7 @@ Everything else: [references.md](references.md).
 
 ### External sources
 
-Read into [notes/](notes/) on 2026-10-28; papers in [sources/](sources/) added 2026-10.
+Read into [notes/](notes/) on 2026-10-28; papers in `sources/` added 2026-10.
 
 | Source | Contributes |
 |---|---|
@@ -148,7 +148,7 @@ Read into [notes/](notes/) on 2026-10-28; papers in [sources/](sources/) added 2
 | Chen et al. (2026), [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) ([PDF](sources/chen-2026-self-evolving-agents-continual-learners.pdf)) | Plasticity vs stability (r = −0.72) and why shared-prompt edits forget, in [08](notes/08b-releasing-self-edits.md#measuring-the-evolve-loop-itself) (Fig. 2) |
 | Zhong et al. (2026), [DiscoveryRSI](https://arxiv.org/abs/2610.23839) ([PDF](sources/zhong-2026-discoveryrsi.pdf)) | A research-scale self-improving loop and the limits of its rubric, in [08](notes/08b-releasing-self-edits.md#at-the-frontier-recursive-self-improvement) (Fig. 1) |
 
-Figures in [sources/images/](sources/images/): `aibuilderclub-*` (AI Builder Club, note 01), `li-ai-agents-in-depth-fig9-*` (Li, Apache-2.0, note 08), and crops from the three papers above (notes 02, 08). The other notes carry mermaid diagrams.
+Figures in `sources/images/`: `aibuilderclub-*` (AI Builder Club, note 01), `li-ai-agents-in-depth-fig9-*` (Li, Apache-2.0, note 08), and crops from the three papers above (notes 02, 08). The other notes carry mermaid diagrams.
 
 Further reading, cited in the notes:
 

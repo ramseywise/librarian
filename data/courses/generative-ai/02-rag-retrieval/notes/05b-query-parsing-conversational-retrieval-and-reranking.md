@@ -26,6 +26,7 @@ sources:
 - Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
 - https://arxiv.org/abs/2310.04408
 - https://arxiv.org/abs/2610.32318
+- https://github.com/PacktPublishing/LLM-Engineers-Handbook/blob/28a1ca0cfaaa/llm_engineering/application/rag/self_query.py
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/05b-query-parsing-conversational-retrieval-and-reranking.md
@@ -135,6 +136,8 @@ Two rewrites from Huyen matter in chat (*AI Engineering*, ch. 6). Identity resol
 ### Self-query: letting the LLM write the filter
 
 A self-query retriever has an LLM split the question into a semantic query and a metadata filter. LangChain's `SelfQueryRetriever` takes a list of `AttributeInfo(name, description, type)` describing the filterable fields, and `enable_limit=True` lets it read "Return 2 Fantasy books" as a genre filter plus a limit of 2 (*Learning LangChain*, ch. 3; *Prompt Engineering for GenAI*, ch. 5). The descriptions are part of the prompt, so they need care. Phoenix and Taylor's example indexes books but keeps the content description "Brief summary of a movie". Nothing errors; the LLM just gets a wrong description of the corpus, which is how these slips go unnoticed. The Handbook does a narrower version by hand: an LLM extracts the author's name from the query, and the search filters on it (*LLM Engineer's Handbook*, ch. 9).
+
+In that code ([`self_query.py`](https://github.com/PacktPublishing/LLM-Engineers-Handbook/blob/28a1ca0cfaaa/llm_engineering/application/rag/self_query.py), commit `28a1ca0cfaaa`), any reply other than "none" is taken as an author name and passed to `get_or_create`, which makes a user record when none matches, and the search then filters on that new user. From reading the code, not from a measured failure rate, a name the model got wrong would leave the filter matching nothing. Four rules follow for any self-query step. Check the extracted value against the values in the index. On a miss, fall back to unfiltered search. Never create a record from model output. Log the filter that actually ran.
 
 ---
 

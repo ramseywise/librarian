@@ -13,6 +13,8 @@ sources:
 - Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
 - Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
 - https://github.com/rasbt/LLMs-from-scratch
+- https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch04/03_kv-cache/tests.py
+- https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch04/test_cached_generation_context.py
 - https://arxiv.org/abs/2312.11805
 - https://arxiv.org/abs/2502.05171
 - https://arxiv.org/abs/2611.33468
@@ -254,6 +256,8 @@ print("K, V vectors computed for this token: full =", 2 * x.shape[1], " cached =
 same output: True
 K, V vectors computed for this token: full = 20  cached = 2
 ```
+
+This demo shows the idea but not the places a real cache fails: one head and one query token, with no causal mask, no position index and no context limit. A real cache needs the mask shifted by the cached length and the new token's true position. Raschka's repository tests for this by checking that cached and uncached greedy generation return the same tokens, including at the context boundary, and that going past the context length is rejected ([`tests.py`](https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch04/03_kv-cache/tests.py), [`test_cached_generation_context.py`](https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch04/test_cached_generation_context.py), at commit 5c086406c49b). The check is on tokens, not logits, which can differ in the last digits.
 
 What you pay for that is memory, and it scales with every part of the model's shape. One key and one value per token, per head, per layer. Reducing the number of key/value heads is exactly what GQA does:
 

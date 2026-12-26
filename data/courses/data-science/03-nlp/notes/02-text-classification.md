@@ -8,9 +8,9 @@ section: Notes
 tier: practitioner
 origin: synthesis
 sources:
-- ../practice/text-analytics-with-python/Ch05 - Text Classification/
-- ../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.ipynb
-- ../practice/approaching-almost-any-nlp-problem-on-kaggle.ipynb
+- https://github.com/dipanjanS/text-analytics-with-python
+- ../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.md
+- ../practice/approaching-almost-any-nlp-problem-on-kaggle.md
 - https://www.kaggle.com/code/abhishek/approaching-almost-any-nlp-problem-on-kaggle
 - Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
 - Bird, Klein and Loper, Natural Language Processing with Python (O'Reilly, 2009)

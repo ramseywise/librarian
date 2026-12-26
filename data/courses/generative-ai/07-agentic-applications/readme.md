@@ -193,7 +193,7 @@ The two labs built here run offline and are covered above. The items below were 
 
 ### Datasets used by the data-analysis lab
 
-Read in place and not copied, so the lab depends on the DA 01 practice folder (fetch with `fetch_data.sh` there): [tips.csv](../../data-analytics/01-python-for-data-analysis/practice/data/tips.csv) and [titanic/train.csv](../../data-analytics/01-python-for-data-analysis/practice/mckinney/datasets/titanic/train.csv).
+Read in place and not copied, so the lab depends on the DA 01 practice folder (fetch with `fetch_data.sh` there): `tips.csv` and `titanic/train.csv`.
 
 ### Interview guide
 

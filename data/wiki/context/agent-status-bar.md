@@ -2,7 +2,7 @@
 title: Agent Status Bar
 tags: [context, context-management, agents, pattern]
 summary: "A short, code-maintained, key-value block the harness appends at the end of the context every turn (counters, time, TODO, environment, errors) — it works because in-context learning is closer to lookup than aggregation, so distilled state beats raw history; it is lossy and trusted almost unconditionally, so its accuracy must be monitored."
-updated: 2026-10-30
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--02-context-anatomy.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--05-compression-compaction.md
@@ -104,5 +104,5 @@ reasoning or more samples.
 - [[Structured Context and Schemas]] — instance-of (a state schema maintained by code)
 - [[Context-Aware Compression]] — alternative-to (adds distilled conclusions vs replacing raw records)
 - [[Index-Time Distillation]] — extends (the same idea applied to a corpus)
-- [[Context Failure Modes]] — prerequisite-for (a writable status bar is an injection channel)
+- [[Context Failure Modes]] — related (a writable status bar is an injection channel)
 - [[Fast-Slow Thinking Architecture]] — extends (a rolling state line as the text channel between a fast and a slow model)

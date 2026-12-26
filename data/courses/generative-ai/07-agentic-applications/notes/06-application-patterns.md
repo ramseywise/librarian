@@ -29,6 +29,7 @@ sources:
 - https://arxiv.org/abs/2011.00564
 - https://arxiv.org/abs/2310.11589
 - https://arxiv.org/abs/2401.02994
+- https://github.com/assistant-ui/assistant-ui/blob/1a44e898326d/packages/ui/src/components/react/assistant-ui/elements/approval-card.test.tsx
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/06-application-patterns.md
@@ -284,6 +285,7 @@ The chapter cites two papers, not yet read for this course: Wu et al., *Grounded
 
 - **Picking chat by default.** It is the easiest to add, so it gets built first, even when the work is slow and nobody wants to sit and wait for it.
 - **Write tools with no confirmation.** Add them only behind an interrupt, and make the confirmation show what will change.
+- **Reading a dismissed approval as an answer.** Pressing Escape on the card does not deny the request, and once a person does choose, focus moves to a receipt of what was decided. That is assistant-ui's stance; its own tests assert only those two things (Escape does not call the deny handler; focus lands on the receipt) at commit `1a44e898326d` ([`approval-card.test.tsx`](https://github.com/assistant-ui/assistant-ui/blob/1a44e898326d/packages/ui/src/components/react/assistant-ui/elements/approval-card.test.tsx)), with no outcome data behind it. More in [AI interfaces](../../../programming/frontend-and-ux/notes/05-ai-interfaces.md#feedback-and-control).
 - **Explanations as the safety mechanism.** On two of Bansal et al.'s three tasks, the Explain-Top-1 condition lowered accuracy when the AI was wrong, and no explanation condition gave a significant net gain over confidence. Show evidence the person can check.
 - **Whole-document rewrites.** They cannot be merged with what the user did meanwhile. Emit targeted operations against stable anchors.
 - **Reflection with no anchors and no log.** The alerts an agent stops sending are invisible. Keep events it must always surface, and log each rule change.

@@ -216,7 +216,7 @@ Everything else: [references.md](references.md).
 
 ## References
 
-Papers with local PDFs, mapped to chapters: [references.md](references.md). PDFs: [sources/](sources/). **★** marks the ones to read first.
+Papers with local PDFs, mapped to chapters: [references.md](references.md). PDFs: `sources/`. **★** marks the ones to read first.
 
 ### Origin readings
 Where the term "context engineering" came from (mid-2025), and the essays that shaped it:

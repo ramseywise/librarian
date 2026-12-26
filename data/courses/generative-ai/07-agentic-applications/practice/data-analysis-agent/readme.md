@@ -26,8 +26,8 @@ Charts are written to `out/`.
 
 Both tables are read in place from the data-analytics pillar, and neither is copied here:
 
-- `tips`: [data-analytics/01-python-for-data-analysis/practice/data/tips.csv](../../../../data-analytics/01-python-for-data-analysis/practice/data/tips.csv)
-- `titanic`: [data-analytics/01-python-for-data-analysis/practice/mckinney/datasets/titanic/train.csv](../../../../data-analytics/01-python-for-data-analysis/practice/mckinney/datasets/titanic/train.csv)
+- `tips`: `data-analytics/01-python-for-data-analysis/practice/data/tips.csv`
+- `titanic`: `data-analytics/01-python-for-data-analysis/practice/mckinney/datasets/titanic/train.csv`
 
 If those files move, change the paths in `datasets.py`.
 

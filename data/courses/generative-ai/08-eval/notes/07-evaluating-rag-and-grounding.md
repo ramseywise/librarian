@@ -38,6 +38,7 @@ sources:
 - https://arxiv.org/abs/2212.03827
 - https://arxiv.org/abs/2305.18153
 - https://arxiv.org/abs/1506.02142
+- https://github.com/MemPalace/mempalace/blob/8815db887bd3/benchmarks/BENCHMARKS.md
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/07-evaluating-rag-and-grounding.md
@@ -309,6 +310,7 @@ Iusztin & Labonne pair the two: RAGAS for quick iteration, ARES once trained for
 
 - **Blaming generation for retrieval misses.** Symptom: prompt work doesn't move the answer score. Fix: score generation only on `generation_eligible` rows and report the rest as their own slice.
 - **Choosing k for a flattering number.** Symptom: excellent Recall@50 when only the top 5 reach the prompt. Fix: set k to what goes into the model.
+- **Recall at k with k at or above the pool.** Symptom: a perfect recall that a reranker cannot move. In MemPalace's LoCoMo benchmark, each of 10 conversations has 19 to 32 sessions and top-k was 50, so every session was retrieved whatever the ranking; the reranker only reordered the set, and the metric measured membership ([BENCHMARKS.md lines 543-545](https://github.com/MemPalace/mempalace/blob/8815db887bd3/benchmarks/BENCHMARKS.md#L543-L545), at commit 8815db887bd3; the project's own write-up). Fix: report pool size beside every recall at k, drop rows where k is at or above it, and use an order-aware metric (MRR or nDCG) for any claim about a reranker.
 - **Passing pointers to the grader.** Symptom: grounding near zero, or scores that come from the judge's own knowledge, and a low cross-check with other judges. Fix: `requires = {"retrieved_context"}` in the grader interface, `context_missing` as a label, and a CI assertion that the text was non-empty.
 - **One holistic faithfulness question.** Symptom: lenient scores that don't say which claim failed. Fix: extract claims, verify each as supported, contradicted or not found, and report contradicted separately.
 - **Grounding with no tiers.** Symptom: "let me know if…" fails while an invented menu path slips through. Fix: strict, paraphrase and general tiers, each with its own evidence rule.

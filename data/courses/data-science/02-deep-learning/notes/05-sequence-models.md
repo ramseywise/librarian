@@ -11,7 +11,6 @@ tier: practitioner
 depth: core
 origin: synthesis
 sources:
-- ../practice/ng-deep-learning/Sequence Models/
 - https://www.coursera.org/specializations/deep-learning
 - Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
 - Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 12, 13

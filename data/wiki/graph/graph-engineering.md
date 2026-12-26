@@ -2,7 +2,7 @@
 title: Graph Engineering
 tags: [llm, agents, infra, langgraph, concept]
 summary: "The fifth layer of the stack — designing which nodes exist, which transitions are permitted, and how the runtime work graph mutates, so multi-agent work has an organizational structure rather than just more agents."
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--README.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--graph-engineering.md
@@ -314,9 +314,9 @@ human-in-the-loop interrupts **from the same mechanism**.
 - [[LangGraph State Reducers]] — instance-of (the concurrency primitive for fan-in)
 - [[Verification Loops]] — extends (generate-then-verify, lifted to topology)
 - [[LangGraph Advanced Patterns]] — instance-of
-- [[Multi-Agent Topology Patterns]] — prerequisite-for
-- [[Multi-Agent Failure Modes at Scale]] — prerequisite-for
-- [[Knowledge Graph Fundamentals and Cypher]] — prerequisite-for
+- [[Multi-Agent Topology Patterns]] — extends
+- [[Multi-Agent Failure Modes at Scale]] — extends
+- [[Knowledge Graph Fundamentals and Cypher]] — extends
 - [[GitSwarm Decentralized Compounding Inference]] — related (swarm on a shared commit graph)
 - [[Workflow Graph Static vs Dynamic Taxonomy]] — related
 - [[Multi-Agent Debate Failure Modes]] — related

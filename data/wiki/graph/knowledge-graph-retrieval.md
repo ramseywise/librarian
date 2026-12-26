@@ -2,7 +2,7 @@
 title: Knowledge Graph Retrieval
 tags: [rag, llm, concept]
 summary: "Vector search finds things that sound like your question; graphs find things that are connected to your answer — but traversal depth compounds error, which makes entity resolution the load-bearing sub-problem."
-updated: 2026-11-08
+updated: 2026-12-26
 sources:
   - data/raw/articles/2026-07-19-knowledge-graphs-for-rag.md
   - data/raw/claude-docs/playground/docs/support-agents/accounting-knowledge.md
@@ -194,7 +194,7 @@ Method pages for named approaches: [[GraphRAG Local-to-Global Community Summarie
 
 ## See Also
 - [[Graph Engineering]] — extends
-- [[Knowledge Graph as Shared Agent Memory]] — prerequisite-for (the same structure used as write-path memory)
+- [[Knowledge Graph as Shared Agent Memory]] — related (the same structure used as write-path memory)
 - [[Graph Topology Primitives]] — extends (typed edges)
 - [[RAG Retrieval Strategies]] — alternative-to (similarity retrieval vs connection retrieval)
 - [[Reciprocal Rank Fusion (RRF)]] — prerequisite-for (fusing graph and vector result lists)

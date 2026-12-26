@@ -2,7 +2,7 @@
 title: "StyleGAN Style-Based Generator"
 tags: [multimodal, gans, concept]
 summary: "StyleGAN rebuilds the GAN generator around a mapping network and per-layer style modulation; StyleGAN2 replaces AdaIN with weight demodulation and drops progressive growing, StyleGAN3 removes aliasing to fix texture sticking, and Self-Distilled StyleGAN filters uncurated data and truncates toward cluster centres."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-karras-2019-style-based-generator-architecture-generative.md
   - data/raw/papers/2026-11-07-karras-2021-alias-free-generative-adversarial-networks.md
@@ -65,5 +65,5 @@ A StyleGAN2 and an encoder are trained together on the raw collection. Images wh
 - [[BigGAN Large-Scale GAN Training]] — related (origin of the truncation trick that StyleGAN and Self-Distilled StyleGAN adapt)
 - [[Frechet Inception Distance and the Two Time-Scale Update Rule]] — prerequisite-for
 - [[StyleCLIP Text-Driven StyleGAN Editing]] — extends
-- [[Progressive Growing of GANs]] — prerequisite-for
+- [[Progressive Growing of GANs]] — related
 - [[Spectral Normalization for GANs]] — related (tested in StyleGAN2 and found to worsen FFHQ FID)

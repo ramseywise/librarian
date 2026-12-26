@@ -16,6 +16,8 @@ sources:
 - Raieli & Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 2–3
 - https://arxiv.org/abs/2203.02155
 - https://github.com/rasbt/LLMs-from-scratch
+- https://github.com/karpathy/nanochat/blob/92d63d4e8bb4/nanochat/loss_eval.py
+- https://github.com/karpathy/nanochat/blob/92d63d4e8bb4/dev/LOG.md
 - https://arxiv.org/abs/2304.01373
 - https://arxiv.org/abs/1910.02054
 - https://arxiv.org/abs/1710.03740
@@ -201,6 +203,9 @@ How much can a model hold at all? Morris et al. trained GPT-style models of up t
 
 At 100 exposures it fell to 1 bit per parameter. Quantizing to int8 kept the full capacity and int4 cut it to 0.7. Mixing in junk data at 7 junk tokens per useful one cut capacity for the useful facts 20-fold. Prepending a domain-style tag to the useful data brought that loss down to 2× ([arXiv:2404.05405](https://arxiv.org/abs/2404.05405) (Allen-Zhu & Li, 2024-04, preprint)). Their fitted law says loss-based membership inference falls to chance at about 100 tokens per parameter, a ratio the authors say contemporary LLMs already exceed. They checked the law only on GPT-2 models up to 1.5B, and it covers a loss-threshold attack only, not extraction of rare strings like Carlini's UUIDs.
 
+
+How documents become training rows changes the loss. A loader either streams all tokens into one buffer and cuts it into rows, so a row can start in the middle of a document, or it builds each row from whole documents that start at a BOS token. When a document does not fit the rest of a row it is cropped, and the tail is discarded; packing documents more cleverly wastes less. In one nanochat run at a row length of 2,048 tokens, on its real pretraining data, simple cropping discarded 39.4% of tokens, of which 22.9% was the unavoidable minimum (tokens in documents longer than a row). A best-fit packer, which picks the largest buffered document that still fits, cut that to 34.6% with no padding. The author's note on the switch to BOS-aligned rows is that earlier validation losses were "not comparable", because every token can now see its document's start and the loss looks lower in a way that is partly "fake" ([`dev/LOG.md`, lines 764-805 at commit 92d63d4e8bb4](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4/dev/LOG.md); self-reported, single run, one machine). Record the loader in the run's config, and do not compare loss across a loader change. [Post-training for agents](../../05-rl/notes/05-post-training-for-agents.md#the-three-stages) shows where pretraining sits among the three stages.
+
 ---
 
 ### Entropy, cross-entropy, KL and perplexity
@@ -212,6 +217,7 @@ The model assigns each possible next token a probability `p`. Its **log-probabil
 - **KL divergence** is the extra cost of using `q` in place of `p`: `KL(p‖q) = H(p, q) − H(p) = Σ p·ln(p/q)`. It is never negative and is 0 only when `q = p`. Because the entropy of the data does not depend on the model, minimising cross-entropy and minimising KL are the same job. The average loss cannot go below `H(p)`, the true uncertainty of the next token given its context. On real text that floor is above 0, because many continuations are plausible.
 - **KL is not symmetric**: `KL(p‖q) ≠ KL(q‖p)`. The forward form `KL(p‖q)` is large when the model gives near-zero probability to a token the data uses, so a model trained on it spreads probability over every plausible token. The reverse form `KL(q‖p)` is large when the model puts probability where the data has almost none, so the model can safely concentrate on one common continuation (one *mode*, a peak of the distribution). Pretraining minimises the forward form. RLHF ([chapter 8](08-preference-optimisation-overview.md)) penalises the reverse form `KL(π‖π_ref)`, where `π` is the model being tuned and `π_ref` its frozen starting copy; [RL 12](../../05-rl/notes/12-rlhf-failure-modes.md#overoptimization) explains why that keeps the tuned model where its reward can be trusted.
 - **Perplexity** is `exp(cross-entropy)`, the effective number of equally likely tokens the model is choosing between. A model that is certain has perplexity 1; a uniform guess over a vocabulary of V tokens has perplexity V.
+- **Bits per byte** is the remedy when tokenizers differ. It is the summed loss converted to bits, divided by the bytes of the text those target tokens spell: `bpb = (Σ −ln q(token) / ln 2) / Σ bytes(token)`. Both sums run over the same target tokens, so how the text was split no longer matters. Special tokens such as BOS (beginning of sequence) are left out of both sums. This is how nanochat scores a base model; its `evaluate_bpb` keeps a per-token byte-count table with 0 for special tokens ([`loss_eval.py`, lines 10-31 at commit 92d63d4e8bb4](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4/nanochat/loss_eval.py)).
 
 ![Logits to negative average log probability](../assets/sources/images/build-a-large-language-model-from-scratch-fig5-7.png)
 *Image Source: Raschka, *Build a Large Language Model (From Scratch)* (Manning, 2024), Fig. 5-7*
@@ -249,7 +255,7 @@ Run with NumPy on a three-token vocabulary. The model pays 0.05 nats more than t
 
 - **Skipping the `ln(vocab)` check.** A loss that starts wrong is telling you there is a bug, long before the expensive part begins.
 - **Using only training loss.** Keep a held-out split from the same distribution, and watch it for the gap.
-- **Reading perplexity across tokenizers.** It depends on the vocabulary, so scores from different tokenizers are not comparable.
+- **Reading perplexity across tokenizers.** It depends on the vocabulary, so scores from different tokenizers are not comparable. Compare bits per byte instead ([formula](#entropy-cross-entropy-kl-and-perplexity)).
 - **Splitting after shuffling overlapping windows.** The same text ends up on both sides of the split and the validation score looks better than it is. Split first, then cut windows.
 - **Saving weights without the optimizer state.** A resumed run then behaves as if its optimizer were new.
 

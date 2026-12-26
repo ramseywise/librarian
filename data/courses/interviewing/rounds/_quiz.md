@@ -366,8 +366,7 @@ questions:
   depth: core
   subject: data-science
   topic: gradient-boosting
-  prompt: Why gradient boosting over a neural net on tabular data? The course names four reasons — which
-    is *not* one?
+  prompt: Why gradient boosting over a neural net on tabular data? Which of these is *not* a reason?
   options:
   - Sample efficiency
   - Native missing/categorical handling
@@ -787,7 +786,7 @@ questions:
 - id: c20
   subject: generative-ai
   topic: long-context
-  prompt: 'The course''s stated mitigation for long-context degradation:'
+  prompt: 'What is the mitigation for long-context degradation?'
   options:
   - Bigger context windows with more attention capacity
   - Context engineering, not bigger windows
@@ -1084,7 +1083,7 @@ questions:
   depth: core
   subject: generative-ai
   topic: tool-design
-  prompt: 'Building agent tools, the course''s advice on how many:'
+  prompt: 'How many tools should you build for an agent?'
   options:
   - As many as possible — the model will pick
   - Few, well-described, hard to misuse
@@ -1252,8 +1251,7 @@ questions:
   depth: core
   subject: ai-engineering
   topic: cost-metrics
-  prompt: The course insists cost be reported per successful task rather than per API call. Why does that framing
-    matter?
+  prompt: Why report cost per successful task rather than per API call?
   options:
   - It is easier to compute from the billing data
   - A cheap model that fails and retries can cost more per task than a dear one that succeeds
@@ -1324,7 +1322,7 @@ questions:
   depth: core
   subject: ai-engineering
   topic: tool-descriptions
-  prompt: The course keeps skill and tool descriptions to a small token budget. Why does that budget matter at all?
+  prompt: Why keep skill and tool descriptions to a small token budget?
   options:
   - Long descriptions confuse the tokenizer and break parsing
   - Every description sits in the prefix of every call, a fixed tax per request
@@ -1404,7 +1402,7 @@ questions:
   depth: core
   subject: generative-ai
   topic: agent-reliability
-  prompt: Why does `0.75³ ≈ 42%` appear in the eval notes?
+  prompt: What does `0.75³ ≈ 42%` show about an agent?
   options:
   - It is the expected pass rate across the three eval tiers combined
   - It shows per-step reliability compounding across an agent's steps
@@ -1445,7 +1443,7 @@ questions:
   depth: core
   subject: generative-ai
   topic: eval-sets
-  prompt: The course starts an eval set with 20–50 real failures. Why real failures rather than synthetic cases?
+  prompt: Why start an eval set with 20–50 real failures rather than synthetic cases?
   options:
   - Synthetic data is more expensive to produce at this size
   - Real failures show where you actually fail; synthetic cases show your assumptions
@@ -1513,7 +1511,7 @@ questions:
 - id: i1
   subject: data-engineering
   topic: idempotency
-  prompt: 'The course names one word "interviewers listen for" in orchestration. It is:'
+  prompt: 'Which property means a job gives the same result whether it runs once or five times, so that retries and backfills are safe?'
   options:
   - Atomicity
   - Idempotency
@@ -1656,24 +1654,10 @@ questions:
   explanation: 'A feature store solves two problems: the same feature computed one way in training and another in
     serving, and several teams rebuilding the same features. Data volume or streaming alone does not call for one.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: i12
-  subject: data-engineering
-  topic: feature-store
-  prompt: A feature store is justified by online/offline consistency (train/serve skew) and feature reuse across
-    teams. If neither condition holds, what does the course say?
-  options:
-  - Build a lightweight feature store anyway for future-proofing
-  - A well-tested mart is enough
-  - Use a caching layer instead
-  - Compute features inline at request time
-  answer: A well-tested mart is enough
-  explanation: A tested mart, a table of features built by the warehouse pipeline, gives one definition of each
-    feature without another system to run.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i13
   subject: data-engineering
   topic: batch-vs-streaming
-  prompt: 'Batch vs streaming — the course''s default:'
+  prompt: 'Batch vs streaming: which is the default?'
   options:
   - Streaming, since it subsumes batch
   - Batch until a product need forces streaming
@@ -1687,7 +1671,7 @@ questions:
   depth: core
   subject: data-engineering
   topic: mlops-llm-mapping
-  prompt: LLM-era mappings the course says to state out loud — which is *wrong*?
+  prompt: Which mapping from the MLOps and data stack to LLM-era work is *wrong*?
   options:
   - Embedding pipelines are ETL
   - Prompt/config versioning is model-registry thinking applied to prompts
@@ -1846,7 +1830,7 @@ questions:
 - id: j14
   subject: programming
   topic: interview-technique
-  prompt: 'The course says "never stop at the design." Closing well means:'
+  prompt: 'A system-design round should not stop at the design. Closing well means:'
   options:
   - Summarizing the components you drew
   - Stating success metrics with numbers — e.g. p95 under 2s while holding faithfulness above 0.9

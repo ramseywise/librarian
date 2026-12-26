@@ -17,6 +17,7 @@ sources:
 - https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook
 - https://vercel.com/i/what-are-agentic-workflows
 - https://github.com/walkinglabs/learn-harness-engineering (lecture 13)
+- https://github.com/browser-use/browser-use/blob/9eee74e3a830/browser_use/agent/loop.py#L265-L301
 - https://arxiv.org/abs/2506.10943
 - https://arxiv.org/abs/2408.08435
 - https://arxiv.org/abs/2603.19461
@@ -119,6 +120,12 @@ flowchart TD
 Decide the human handoff points **before** the first run: blockers, risky or irreversible actions, and anything that needs taste. A loop that asks at the right moment is safer than one that keeps going.
 
 Harness machinery for stall detection and retries: [harness note 05](../../03-harness-engineering/notes/05b-recovery-and-termination.md#loop-detection).
+
+### Check the final answer once
+
+A model's "done" can be checked once before it ends the run. At commit `9eee74e3a830`, [browser-use's `check_delivery`](https://github.com/browser-use/browser-use/blob/9eee74e3a830/browser_use/agent/loop.py#L265-L301) runs on the final result and sends the model back with a repair message if the result is a placeholder (no word character, or a structured value with nothing in it) or links to workspace files that do not exist. It fires once per run, since any later finish is accepted, and it is skipped on the run's last request, where nothing could follow a refusal. The cost is one more model call. The code comment cites one incident for it, an empty `authors` list returned when the model had 34 in its REPL (self-reported; a code comment, not a measured rate).
+
+This check is deterministic, so it avoids the limit of a model-graded one. A check that asks the same model whether its answer is complete shares the model's blind spots, which is the weak-verification row above; keep it below deterministic checks ([03](03-the-scorekeeper.md)).
 
 ---
 

@@ -11,8 +11,7 @@ depth_sections:
   Is deep learning a different kind of model?: deep
 origin: synthesis
 sources:
-- ../../01-classical-ml/practice/ng-machine-learning/ex4/ex4.ipynb
-- ../practice/ng-deep-learning/Neural Networks and Deep Learning/
+- ../../01-classical-ml/practice/ng-machine-learning/ex4/ex4.md
 - https://www.coursera.org/specializations/deep-learning
 - Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
 - James et al., An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 10

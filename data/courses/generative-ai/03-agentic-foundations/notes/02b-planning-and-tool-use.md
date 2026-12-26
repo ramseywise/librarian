@@ -23,6 +23,9 @@ sources:
 - Xie et al. 2023, Self-Evaluation Guided Beam Search for Reasoning — https://arxiv.org/abs/2305.00633
 - 'Liang et al. 2024, TaskMatrix.AI: Completing Tasks by Connecting Foundation Models with Millions of APIs, Intell. Comput. 2024 — https://arxiv.org/abs/2303.16434'
 - 'Zhou et al. 2024, WebArena: A Realistic Web Environment for Building Autonomous Agents — https://arxiv.org/abs/2307.13854'
+- https://arxiv.org/abs/2402.10890
+- https://arxiv.org/abs/2404.05966
+- https://arxiv.org/abs/2411.18478
 confidence: medium
 cleaned: '2026-11-06'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/02b-planning-and-tool-use.md

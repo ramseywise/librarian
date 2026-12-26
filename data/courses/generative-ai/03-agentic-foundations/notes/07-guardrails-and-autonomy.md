@@ -14,6 +14,7 @@ sources:
 - James Phoenix & Mike Taylor, Prompt Engineering for Generative AI (O'Reilly, 2024), ch. 6
 - Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 16
 - 'Deshpande et al. 2023, Toxicity in ChatGPT: Analyzing Persona-assigned Language Models — https://arxiv.org/abs/2304.05335'
+- https://github.com/onecli/onecli/blob/dfe3aa844b6a/README.md
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/07-guardrails-and-autonomy.md
@@ -172,6 +173,17 @@ Escalation needs a payload, not just a trigger. *Agentic Architectural Patterns*
 Containment has a pattern of its own. *Agentic Architectural Patterns* (ch. 5) borrows the supervision tree from Erlang and Akka. Supervisors manage only the lifecycle of their child agents, and capabilities are granted per subtree, so a research branch cannot reach billing tools. When a child crashes or breaks a policy, a one-for-one strategy restarts only that child, and an escalate strategy fails the supervisor itself so the problem moves up the tree. Two rules matter in practice: stop restarting a child that crashes repeatedly (its example is 5 crashes in 1 second) so a crash loop does not burn resources, and do not let children bypass their supervisor to talk to the root. For conflicts between agents it prefers policy-based resolution, where a fixed rule such as "all loan batches must pass a fairness check before approval" overrides a speed KPI, logs the reason for every resolution, and ends in a human when automation cannot decide. It also suggests simulating agent interactions before deployment. The chapter gives no failure-rate or recovery-time data.
 
 Ch. 8 and ch. 10 add three details to the escalation and permission rules above. First, the book separates two kinds of ambiguity: *strategic* ambiguity (a fuzzy goal) is resolved by the agent's plan, which a *plan confirmation* step can put to the user as a go/no-go before execution, while *tactical* ambiguity (a new problem mid-run) is what triggers escalation. Its escalation gate is one comparison against a threshold: a loan agent escalates when confidence is below 0.95, packaging the evidence (an appraisal of 1,800 sq ft against tax records of 1,500) for a reviewer. The chapter never says how confidence is calibrated, and it covers neither approval fatigue nor action reversibility, so treat 0.95 as an invented example. Second, a *proxy agent* holds the credentials, so the primary agent never sees an API key and cannot leak one; the cost is one more hop of latency (*Agentic Architectural Patterns*, ch. 8). Third, authorization and compliance are different checks. Authorization asks whether the agent may touch a resource. A compliance monitor intercepts the action before execution and asks whether it should be allowed given current state, such as whether the patient consented to research use. The book's demo is default-deny (`return False`), enforced at choke points before data stores, external APIs and user messages, not on every action, because of latency. It adds OAuth 2.0 client credentials with short-lived JWTs and a gateway for agent identity, and, for event-driven triggers, idempotent actions and a dead-letter queue because delivery is at-least-once (*Agentic Architectural Patterns*, ch. 10). Ch. 7's mesh-firewall sketch defaults to allow when no policy exists, which contradicts its own least-privilege advice; copy the default-deny version. All of these examples are mocks with invented patients, tokens and prices.
+
+What a credential proxy has to guarantee, as design goals. The list is taken from the README of one open-source proxy, OneCLI (`onecli/onecli` at `dfe3aa844b6a`), which describes its own product, so every item is self-reported and I did not test any of it:
+
+- The agent never holds the value. The proxy attaches it on the way out, so there is nothing for the agent to print, log or leak (self-reported).
+- A key goes only to the host its service was made for (self-reported).
+- Write-only: no route returns a stored value to an agent, the dashboard or the CLI, and it is decrypted only when a request needs it (self-reported).
+- Scope is explicit: a session lists the services the agent may use, and each tool on a service is set to allow, needs approval (held up to 3 minutes, not sent if nobody answers) or never (self-reported).
+- It fails closed: when the proxy cannot tell whether a request is allowed, it does not send it (self-reported).
+- Every session is listed with who started it, its services and its end date, so "which agent used which key last week" has an answer (self-reported).
+
+How one such proxy tests its log redaction is in [tool and execution sandboxing](../../../ai-engineering/09-safety-and-security/notes/04-tool-and-execution-sandboxing.md#credentials-as-opaque-handles).
 
 ![Proxy agent: the booking agent never sees the partner API key, the proxy translates the request and the response](../assets/sources/images/agentic-architectural-patterns-fig8-6.png)
 

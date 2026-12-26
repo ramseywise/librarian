@@ -2,7 +2,7 @@
 title: Harness Subsystem Attribution
 tags: [llm, agents, infra, pattern]
 summary: "Diagnose a failing agent by attributing the failure to one of five subsystems — instructions, tools, environment, state, feedback — fix only that one on a fixed model, and use ablation to learn which subsystems are load-bearing."
-updated: 2026-11-08
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--01-what-a-harness-is.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--02-harness-anatomy.md
@@ -74,10 +74,10 @@ strips anything.
 ## See Also
 - [[Harness Anatomy]] — extends (a diagnostic cut over the nine components)
 - [[Harness Engineering]] — instance-of (the skill-issue reframe turned into a procedure)
-- [[Iterative Harness Simplification]] — prerequisite-for (ablation shows what is load-bearing)
+- [[Iterative Harness Simplification]] — related (ablation shows what is load-bearing)
 - [[Verification Loops]] — extends (the gulf of evaluation is the common failure)
 - [[Harness Orchestration]] — related
-- [[Runtime vs Process Observability]] — prerequisite-for
+- [[Runtime vs Process Observability]] — related
 - [[Model or Harness Failure Taxonomy]] — extends
 - [[SoL-Pi Auto-Research Harness]] — related
 - [[Meta-Harness End-to-End Optimization]] — related

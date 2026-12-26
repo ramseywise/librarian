@@ -12,7 +12,7 @@ depth_sections:
   'Chunking: the feature ladder (*NLP with Python*, ch. 7)': core
 origin: synthesis
 sources:
-- ../practice/text-analytics-with-python/Ch08 - Semantic Analysis/
+- https://github.com/dipanjanS/text-analytics-with-python
 - Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
 - Bird, Klein and Loper, Natural Language Processing with Python (O'Reilly, 2009), https://www.nltk.org/book/
 - https://spacy.io/usage/linguistic-features#named-entities

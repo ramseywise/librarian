@@ -28,3 +28,12 @@ examples:
     runs_offline: true
     verified_by: "uv run ab_test_from_scratch.py"
     licence: course
+  - path: "practice/cuped_relative_lift.py"
+    purpose: "Simulates 10,000 experiments with a known +10% relative lift to check the delta-method variance of a CUPED-adjusted relative lift: coverage of the 95% interval, adjusted beside unadjusted."
+    demonstrates:
+      - "notes/03-experimentation-at-scale.md"
+    pattern: analysis
+    language: python
+    runs_offline: true
+    verified_by: "uv run cuped_relative_lift.py"
+    licence: course

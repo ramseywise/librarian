@@ -13,12 +13,11 @@ tier: practitioner
 depth: core
 origin: synthesis
 sources:
-- ../../03-nlp/practice/text-analytics-with-python/Ch10 - The Promise of Deep Learning/
-- ../practice/deep-learning-starter-simple-lstm.ipynb
+- https://github.com/dipanjanS/text-analytics-with-python
+- ../practice/deep-learning-starter-simple-lstm.md
 - Raieli and Iuculano, Building AI Agents with LLMs, RAG, and Knowledge Graphs (Packt, 2025), ch. 1
 - Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
-- ../../03-nlp/practice/intro-to-nlp/tensorFlow/ (tensor intro, pipeline review, RNN classification, LSTM text generation)
-- ../../03-nlp/practice/intro-to-nlp/transformers/transformers_models_apis.ipynb
+- https://www.coursera.org/learn/natural-language-processing-tensorflow
 - https://aclanthology.org/P11-1015/
 - https://arxiv.org/abs/1408.5882
 - https://arxiv.org/abs/1803.11175

@@ -9,7 +9,7 @@ tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/amueller/introduction_to_ml_with_python
-- ../practice/intro-to-ml-in-python/02-supervised-learning.ipynb
+- ../practice/intro-to-ml-in-python/02-supervised-learning.md
 - https://scikit-learn.org/stable/modules/ensemble.html
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
 - Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 14

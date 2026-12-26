@@ -2,7 +2,7 @@
 title: Multiple Comparisons Corrections
 tags: [data-analytics, probability-and-statistics, pattern]
 summary: "Running many tests makes a false positive likely, 64 percent for 20 tests at 5 percent, so adjust: Bonferroni and Holm control the chance of any false positive, Benjamini-Hochberg controls the share of false discoveries and keeps more power."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--02-probability-and-statistics--notes--02-probability-foundations.md
   - data/raw/repos/learn-ai-engineering/data-analytics--02-probability-and-statistics--notes--05-hypothesis-testing.md
@@ -71,7 +71,7 @@ Bonferroni and Holm are valid whatever the dependence; BH wants independence or 
 The Practical Statistics extraction flags that book's Bonferroni wording as wrong: alpha is divided by n observations in the text, when n should count tests.
 
 ## See Also
-- [[P-Value Misreadings]] — prerequisite-for
+- [[P-Value Misreadings]] — related
 - [[Winner's Curse]] — related (picking the best of many)
 - [[Small-N Trap and Shrinkage]] — related (subgroups are small and many)
 - [[Statistical Test Selection]] — related

@@ -19,6 +19,8 @@ sources:
 - https://arxiv.org/abs/1707.06347
 - https://arxiv.org/abs/2106.01345 (Decision Transformer)
 - https://arxiv.org/abs/1207.4708
+- https://github.com/Farama-Foundation/Gymnasium/blob/220ce4a48f27/docs/introduction/migration_guide.md
+- https://github.com/DLR-RM/stable-baselines3/blob/928637704bac/stable_baselines3/common/on_policy_algorithm.py
 - https://arxiv.org/abs/2301.04104 (DreamerV3; Nature 2025)
 confidence: medium
 cleaned: 2026-11-08
@@ -138,19 +140,21 @@ SARSA      (on-policy):   Q(s,a) ← Q(s,a) + α [ r + γ·Q(s',a')        − Q
 ```
 
 ```python
-def q_update(Q, s, a, r, s_next, done, alpha=0.1, gamma=0.99):
-    target = r if done else r + gamma * max(Q[s_next].values())  # SARSA: Q[s_next][a_next]
+def q_update(Q, s, a, r, s_next, terminated, alpha=0.1, gamma=0.99):
+    target = r if terminated else r + gamma * max(Q[s_next].values())  # SARSA: Q[s_next][a_next]
     Q[s][a] += alpha * (target - Q[s][a])                        # alpha * TD error
 
 # One step of a corridor: moving right from cell 3 costs 0.5 and lands next to a known payoff
 Q = {3: {"left": 0.0, "right": 0.0}, 4: {"left": 0.0, "right": 10.0}}
-q_update(Q, s=3, a="right", r=-0.5, s_next=4, done=False)
+q_update(Q, s=3, a="right", r=-0.5, s_next=4, terminated=False)
 print(round(Q[3]["right"], 3))   # 0.1 * (-0.5 + 0.99 * 10.0 - 0.0)
 ```
 
 ```text
 0.94
 ```
+
+A time limit is not a terminal state. Gymnasium's `step` returns two flags: `terminated` (the task ended, by success or failure) and `truncated` (an outside limit such as a step budget cut the episode). Only `terminated` zeroes the bootstrap, so the target is `reward + gamma * (1 - terminated) * value(next_obs)` ([Gymnasium migration guide](https://github.com/Farama-Foundation/Gymnasium/blob/220ce4a48f27/docs/introduction/migration_guide.md), at commit 220ce4a48f27). A truncated episode still has future value, so it bootstraps from the value of its last observation; a single `done` flag makes the learner treat every time-limit cut as if nothing came after it. The guide says to use the combined `done` only to decide when to reset. At commit 928637704bac, stable-baselines3's `on_policy_algorithm.py` handles the same case another way: for a step cut by a time limit it adds `gamma` times the value of the last observation to that step's reward.
 
 Q-learning is from Watkins' PhD thesis, *Learning from Delayed Rewards* (PhD thesis, University of Cambridge, 1989, Ch. 7 and Appendix 1; [doi:10.17863/cam.132164](https://doi.org/10.17863/cam.132164)). He writes the update as Q ← (1−α)Q + α(r + γ·max_a Q(s′,a)) and calls it incremental, Monte-Carlo value iteration. The agent may act any way it likes as long as it tries every action in every state many times. His convergence proof, via a notional "action-replay" process, covers the **tabular one-step** case on finite MDPs: it needs infinitely many visits to each pair and learning factors that fall to zero but sum to infinity, and derives no rate, though he asserts convergence is rapid. He could prove nothing for multi-step Q-learning or for function approximation. His own demonstrations were small (a CMAC route-finding task and a simulated Skinner box, one run or 50 seeds, no competing methods, only the analytic optimum), so the evidence for deep Q-learning comes from the DQN papers, not here.
 

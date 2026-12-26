@@ -146,7 +146,7 @@ Commands worth having in your fingers:
 
 A conditional breakpoint beats stepping through a loop. Here, one document among many gets a bad chunk count:
 
-```python
+```python run
 import pathlib
 import re
 import subprocess

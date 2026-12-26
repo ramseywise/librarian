@@ -18,6 +18,6 @@ uv run --python 3.12 --with scikit-learn --with xgboost --with lightgbm \
     --with catboost --with pandas python compare_boosters.py
 ```
 
-It takes a few minutes and writes [`results.csv`](results.csv), one row per model and seed. The data comes from [`../intro-to-ml-in-python/data/adult.data`](../intro-to-ml-in-python/data/adult.data), so nothing is downloaded beyond the packages. Timings are from a laptop that was busy with other work, so read them as rough ratios.
+It takes a few minutes and writes `results.csv`, one row per model and seed. The data comes from `../intro-to-ml-in-python/data/adult.data`, so nothing is downloaded beyond the packages. Timings are from a laptop that was busy with other work, so read them as rough ratios.
 
 The discussion and the table of results are in [`notes/07-boosting-in-practice.md`](../../notes/07-boosting-in-practice.md).

@@ -2,7 +2,7 @@
 title: Loop Engineering
 tags: [llm, agents, infra, concept]
 summary: "The fourth layer of the stack — designing the cycle that re-prompts, checks, and stops an agent when nobody is watching, replacing yourself as the person who prompts it."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop--README.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop--loop-engineering.md
@@ -323,8 +323,8 @@ A book chapter on agent improvement loops (feedback pipelines, experimentation, 
 - [[Loop Detection and the Two-Retry Rule]] — extends
 - [[Long-Horizon Execution]] — extends
 - [[Context Engineering]] — extends
-- [[Loop Scorekeeper]] — prerequisite-for
-- [[Loop State File]] — prerequisite-for
+- [[Loop Scorekeeper]] — extends
+- [[Loop State File]] — extends
 - [[Graph Engineering]] — extends (the layer above: when one loop is no longer the right shape)
 - [[Loop-to-Graph Escalation]] — extends (the decision procedure for crossing that boundary)
 - [[Cheap-First Gating and Model Cascades]] — related (a per-request gate rather than per-step tiers)

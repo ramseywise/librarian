@@ -77,7 +77,7 @@ SWE's order of preference, learned "the hard way" after years of mocking-framewo
 
 The failure to watch for is a mock that accepts anything. Here the application calls `embed` with the wrong arguments:
 
-```python
+```python run
 from unittest.mock import MagicMock, create_autospec
 
 class Embedder:
@@ -115,7 +115,7 @@ real: Embedder.embed() missing 1 required positional argument: 'model'
 
 Then there's brittleness. These two versions of `answer` behave the same for every caller, and only one test survives the switch:
 
-```python
+```python run
 from unittest.mock import MagicMock
 
 class DictCache:
@@ -182,7 +182,7 @@ Keep the fake honest as well. SWE's position is that fakes need tests of their o
 
 [Chapter 3](03-design-principles.md#l-liskov-substitution) showed an embedder that type-checks while dropping rows. A type checker can't catch that, and a contract test can. Write the behaviour you rely on once, and run it against every implementation, including the fake:
 
-```python
+```python run
 class FakeEmbedder:
     dimension = 3
     def embed(self, texts):
@@ -386,7 +386,7 @@ A flaky test passes and fails with no change in the code. SWE's arithmetic: at a
 
 How a per-test rate looks from the level of a whole CI run:
 
-```python
+```python run
 for tests in (100, 1_000, 10_000):
     cells = [f"{1 - (1 - rate) ** tests:6.1%}" for rate in (0.0001, 0.001, 0.01)]
     print(f"{tests:>6} tests  " + "  ".join(cells))
@@ -402,7 +402,7 @@ Those columns are per-test flake rates of 0.01%, 0.1% and 1%, and each cell is t
 
 Nearly all causes come down to something the test doesn't control: clocks, thread timing, network latency, random seeds, and shared state between tests. Inject the source of nondeterminism:
 
-```python
+```python run
 from datetime import datetime, timedelta, timezone
 
 def is_stale(fetched_at: datetime, max_age: timedelta, now=lambda: datetime.now(timezone.utc)) -> bool:
@@ -426,7 +426,7 @@ Martin's F.I.R.S.T. is a checklist for the same properties (*Clean Code*, ch. 9,
 
 An LLM call is a slow, costly, nondeterministic dependency, so separate what's deterministic from what isn't. Most code around a model is ordinary logic: prompt assembly, parsing, retries, tool dispatch, budgets. That logic takes small tests with a scripted stand-in, and the scripted stand-in can produce the failures a real model only gives you occasionally:
 
-```python
+```python run
 import json
 from collections.abc import Callable, Iterable
 

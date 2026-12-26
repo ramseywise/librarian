@@ -183,7 +183,7 @@ questions:
     own.
 - id: d19
   topic: graphrag
-  prompt: 'GraphRAG restraint — the course''s caution:'
+  prompt: 'Why show restraint with GraphRAG?'
   options:
   - GraphRAG is always preferable for large enterprise document corpora
   - It is overkill for factual lookup; a wiki's links already give a graph

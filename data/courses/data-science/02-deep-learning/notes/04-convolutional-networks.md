@@ -16,7 +16,6 @@ depth_sections:
   Contrastive pretraining without labels: deep
 origin: synthesis
 sources:
-- ../practice/ng-deep-learning/Convolutional Neural Networks/
 - https://www.coursera.org/specializations/deep-learning
 - Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
 - Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 18

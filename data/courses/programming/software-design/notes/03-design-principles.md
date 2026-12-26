@@ -51,7 +51,7 @@ The question of how to divide a system into modules has a 1972 answer that still
 
 Here's the same contrast for an embedding store, when you need to change how vectors are stored:
 
-```python
+```python run
 import array
 import math
 
@@ -112,7 +112,7 @@ Parnas even marks down his own good design. His circular-shift module promised a
 
 Ousterhout's contribution is a way to judge an interface: compare what it costs to learn with what it hides. Here I'm relying on what he says in [the debate with Martin](https://github.com/johnousterhout/aposd-vs-clean-code) and his [Stanford page](https://web.stanford.edu/~ouster/cgi-bin/aposd.php); I haven't read *A Philosophy of Software Design* itself. A deep method has a simple interface over a lot of functionality. A shallow one's interface is about as complicated as its body, so it doesn't reduce what the programmer needs to know.
 
-```python
+```python run
 # Shallow: the name restates the body, and the caller still knows everything.
 def get_model_name(config: dict) -> str:
     return config["model"]["name"]
@@ -149,7 +149,7 @@ Depth is an argument against a lot of "just wrap it" code. It's also a judgement
 
 DRY is the most-followed principle here, and the most over-applied. Kent Beck's version, [as Fowler relays it](https://martinfowler.com/bliki/BeckDesignRules.html), says everything should be said once and only once, and Fowler calls removing duplication a powerful way to drive out good designs. Against that, [Sandi Metz](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction) makes a claim that has become a proverb, "duplication is far cheaper than the wrong abstraction", and describes how it happens: someone extracts a shared thing, a new requirement almost fits, someone adds a parameter and a conditional, and it repeats until nobody can read the result.
 
-```python
+```python run
 # Three requirements later, one "shared" function.
 def format_record(record: dict, for_eval=False, for_prompt=False, redact=False, max_chars=None) -> str:
     text = record["text"]
@@ -212,7 +212,7 @@ The people framing is his 2014 gloss. The 2008 book states it structurally: a cl
 
 The book answers that worry in advance, and only by assertion: "a system with many small classes has no more moving parts than a system with a few large classes" (*Clean Code*, ch. 10, p. 139), like a toolbox with labelled drawers. No data backs it, and its own worked example shows the price. Splitting Knuth's prime-printing program into three classes took it from a little over one page to nearly three (p. 146). The authors put that down to longer names and class boilerplate. A reader still has three pages to get through.
 
-```python
+```python run
 # Pricing answers to finance and rendering answers to whoever reads the report.
 # Do they change for different reasons? Pricing: yes, separately. A new field: no.
 from dataclasses import dataclass
@@ -242,7 +242,7 @@ Both are right about this example. A price-sheet update never touches `render`. 
 
 [Martin's summary](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html): a module should be extendable without being modified, as with device independence, where a program needn't care whether it writes to a file or a pipe. North's slides reportedly answer "write simple code", as Martin quotes them (I've read North's CUPID article and Martin's reply, not the slides). In Python, this is typically a registry or a function argument:
 
-```python
+```python run
 import json
 from typing import Callable
 
@@ -270,7 +270,7 @@ Chapter 6 states the trade-off that OCP by subclassing hides. Functions over pla
 
 The one principle here with formal roots. [Liskov and Wing (1994)](https://doi.org/10.1145/197320.197383) state the requirement: a property provable about objects of type T should hold for objects of a subtype S. Their position is that subtyping is a question of *behaviour*, and it's about specifications, not just method signatures. Martin [says the same](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) and owns up to a past mistake: it's not about inheritance, "all duck-types are subtypes of an implied interface". That makes it the most useful of the five for Python, where nothing checks it.
 
-```python
+```python run
 from typing import Protocol
 
 class Embedder(Protocol):
@@ -311,7 +311,7 @@ The signature matches, so `mypy` passes it, and `zip` silently truncates so ther
 
 "Keep interfaces small so that users don't end up depending on things they don't need." [Martin's own reasoning](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) leans on recompilation and redeployment, and he says dynamically typed languages are affected "much less". So Python mostly loses the original motive. What survives is that a function should ask for only what it uses, which makes it easier to test and to reuse. `typing.Protocol` lets the *caller* declare that need:
 
-```python
+```python run
 from typing import Protocol
 
 class HasTextAndId(Protocol):
@@ -342,7 +342,7 @@ print(to_context_line(Stub()))     # no delete, owner or acl needed
 
 Martin: "Depend in the direction of abstraction. High level modules should not depend upon low level details." The motive is sound: your evaluation logic shouldn't import a vendor SDK. In Python you rarely need a container or a framework for it. The book's example gives the testing motive directly: a `Portfolio` that takes a `StockExchange` interface in its constructor can be tested with a stub that fixes one share price at 100, so five shares must be worth 500, where the live exchange would give a different answer every five minutes (*Clean Code*, ch. 10, pp. 149-150). Pass the thing in:
 
-```python
+```python run
 from typing import Callable
 
 Complete = Callable[[str], str]
@@ -380,7 +380,7 @@ The wiring place has a name in *Clean Code*: separate the startup process, where
 
 So what happens to that gap in CPython?
 
-```python
+```python run nocompare
 import time
 from dataclasses import dataclass
 

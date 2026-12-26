@@ -16,7 +16,7 @@ sources:
 - Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 16, 19
 - Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 3, 4, 17, 18
 - Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 3, 4
-- ../practice/intro-to-ml-in-python/02-supervised-learning.ipynb
+- ../practice/intro-to-ml-in-python/02-supervised-learning.md
 - https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
 confidence: high
 cleaned: 2026-11-01

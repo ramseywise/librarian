@@ -9,17 +9,12 @@ tier: foundations
 origin: synthesis
 sources:
 - https://github.com/dipanjanS/text-analytics-with-python
-- ../practice/text-analytics-with-python/Ch01 - Natural Language Processing Basics/
-- ../practice/text-analytics-with-python/Ch03 - Processing and Understanding Text/
-- ../practice/text-analytics-with-python/Ch04 - Feature Engineering for Text Representation/Ch04a - Feature Engineering Text Data - Traditional Strategies.ipynb
-- ../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.ipynb
+- ../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.md
 - Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
 - Bird, Klein and Loper, Natural Language Processing with Python (O'Reilly, 2009), https://www.nltk.org/book/
 - https://arxiv.org/abs/cs/0205028
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
-- ../practice/intro-to-nlp/nltk/text_preprocessing_nltk.ipynb
-- ../practice/intro-to-nlp/tensorFlow/text-processing/
-- ../practice/intro-to-nlp/tensorFlow/tensor-intro-review/tensorFlow_tokenizing_review.ipynb
+- https://www.coursera.org/learn/natural-language-processing-tensorflow
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/03-nlp/notes/01-text-representation.md

@@ -2,7 +2,7 @@
 title: Feature Pyramid Networks
 tags: [multimodal, vision-backbones, concept]
 summary: "FPN adds a top-down pathway with lateral connections to a ResNet so every pyramid level has strong semantics from a single input scale; in Faster R-CNN it improves COCO box AP and small-object proposal recall."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-08-lin-2017-feature-pyramid-networks-object-detection.md
 ---
@@ -31,7 +31,7 @@ The last-stage outputs C2 to C5 of a ResNet backbone (strides 4, 8, 16, 32) are 
 
 ## See Also
 - [[Faster R-CNN]] — prerequisite-for
-- [[Residual Connections and the Degradation Problem]] — prerequisite-for
+- [[Residual Connections and the Degradation Problem]] — related
 - [[DETR Set Prediction Object Detection]] — related (the authors of DETR expect FPN-like fixes for small objects)
 - [[Object Detection Anchors, Non-Max Suppression and Focal Loss]] — related
 - [[Microsoft COCO]] — related

@@ -31,6 +31,8 @@ Issue kinds, most actionable first:
     no_tier              a lesson has no tier in a module where another lesson has one (information)
     depth_order          a tagged lesson's sections step back down in depth, so it is not yet written
                          intro, then core, then deep (information: the lesson's rebuild list)
+    tier_inversion       a lesson `requires` a lesson at a higher tier, so the background comes after the
+                         lesson that needs it (information while tiers are set by hand)
 """
 
 from __future__ import annotations
@@ -70,7 +72,14 @@ SUBJECTS = (
     "ai-engineering",
 )
 SKIP_PARTS = {"practice", "sources", "slides", "checkpoints", "__pycache__", ".ipynb_checkpoints"}
-INFO_KINDS = {"no_inbound", "concept_unlinked", "no_unit_at_depth", "no_tier", "depth_order"}
+INFO_KINDS = {
+    "no_inbound",
+    "concept_unlinked",
+    "no_unit_at_depth",
+    "no_tier",
+    "depth_order",
+    "tier_inversion",
+}
 
 FENCE = re.compile(r"^```.*?^```", re.S | re.M)
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s#]+)(?:#[^)]*)?\)")
@@ -114,9 +123,10 @@ def front_value(front: str, key: str) -> str | None:
 def classification(front: str, prose: str) -> dict:
     """A lesson's tier and depth from its frontmatter: `tier`, `depth` (the default for its
     sections), `depths` (every depth it has something at) and `depth_order` (the sections that step
-    back down). All empty for a lesson that carries neither field."""
-    empty = {"tier": "", "depth": "", "depths": [], "depth_order": []}
-    if "depth" not in front and "tier" not in front:
+    back down), plus `requires` (the course-relative paths of the lessons it names as background).
+    All empty for a lesson that carries none of these fields."""
+    empty = {"tier": "", "depth": "", "depths": [], "depth_order": [], "requires": []}
+    if "depth" not in front and "tier" not in front and "requires" not in front:
         return empty
     try:
         meta = yaml.safe_load(front)
@@ -128,11 +138,13 @@ def classification(front: str, prose: str) -> dict:
     sections = sections_of(meta.get("depth_sections"))
     found = covered(own, sections)
     headings = [(len(marks), text) for marks, text in LEVELED.findall(prose)]
+    requires = meta.get("requires")
     return {
         "tier": tier_of(meta.get("tier")),
         "depth": own,
         "depths": [d for d in DEPTHS if d in found],
         "depth_order": order_breaks(own, sections, headings),
+        "requires": [str(r) for r in requires] if isinstance(requires, list) else [],
     }
 
 
@@ -316,6 +328,10 @@ def build(root: Path, ledger: Path | None = None, concepts: Path | None = None) 
                 add(
                     "depth_order", path, "steps back down: " + "; ".join(notes[path]["depth_order"])
                 )
+            for needed in notes[path]["requires"]:
+                own, before = notes[path]["tier"], notes.get(needed, {}).get("tier", "")
+                if own and before and TIERS.index(before) > TIERS.index(own):
+                    add("tier_inversion", path, f"{own}, and requires {needed} ({before})")
 
         deck = root / name / "slides" / "deck.yaml"
         pillar["has_deck"] = deck.is_file()

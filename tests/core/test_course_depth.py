@@ -183,3 +183,23 @@ def test_a_module_with_no_tier_at_all_raises_no_tier_issue(tmp_path: Path) -> No
     _write(tmp_path / "courses" / "generative-ai" / "01-a" / "notes" / "01-one.md", "# One\n")
     data = _map(tmp_path / "courses", tmp_path)
     assert not [i for i in data["issues"] if i["kind"] in {"no_tier", "depth_order"}]
+
+
+def test_a_lesson_that_requires_a_higher_tier_is_a_tier_inversion(tmp_path: Path) -> None:
+    notes = tmp_path / "courses" / "data-science" / "02-a" / "notes"
+    base = "data-science/02-a/notes/"
+    _write(notes / "01-one.md", "---\ntitle: One\ntier: specialist\n---\n# One\n")
+    _write(notes / "02-two.md", "---\ntitle: Two\ntier: practitioner\n---\n# Two\n")
+    _write(
+        notes / "03-three.md",
+        f"---\ntitle: Three\ntier: practitioner\nrequires:\n- {base}01-one.md\n"
+        f"- {base}02-two.md\n- {base}09-missing.md\n---\n# Three\n",
+    )
+    data = _map(tmp_path / "courses", tmp_path)
+    assert data["notes"][f"{base}03-three.md"]["requires"][0] == f"{base}01-one.md"
+    found = [(i["path"], i["detail"]) for i in data["issues"] if i["kind"] == "tier_inversion"]
+    # the same tier and a lesson that does not exist are not inversions
+    assert found == [
+        (f"{base}03-three.md", f"practitioner, and requires {base}01-one.md (specialist)")
+    ]
+    assert "tier_inversion" in curriculum_map.INFO_KINDS

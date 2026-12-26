@@ -165,7 +165,7 @@ Everything else: [references.md](references.md).
 - Huyen, *AI Engineering*, ch. 6 (RAG half): folded into 01–05 and 07.
 - Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs*, ch. 5–6: folded into 01–07.
 - Rothman, *Context Engineering for Multi-Agent Systems*, ch. 3 and 7: folded into 01, 06 and 07.
-- Oshin & Campos, *Learning LangChain*, ch. 2–3; Iusztin & Labonne, *LLM Engineer's Handbook*, ch. 4 and 9; Phoenix & Taylor, *Prompt Engineering for Generative AI*, ch. 5: folded into 01 and 03–07. Their PDFs live in [01-llm-fundamentals/sources/](../01-llm-fundamentals/sources/).
+- Oshin & Campos, *Learning LangChain*, ch. 2–3; Iusztin & Labonne, *LLM Engineer's Handbook*, ch. 4 and 9; Phoenix & Taylor, *Prompt Engineering for Generative AI*, ch. 5: folded into 01 and 03–07. Their PDFs live in `01-llm-fundamentals/sources/`.
 - Rows and chapter maps are in [references.md](references.md).
 
 ### Coursework and labs
@@ -180,7 +180,7 @@ None are copied. Every upstream lab is linked, with its label in the note's `## 
 | Li ch. 3 labs (ANNOY vs. HNSW, hybrid + rerank, agentic RAG, RAPTOR vs. GraphRAG) | [upstream](https://github.com/bojieli/ai-agent-book/tree/main/chapter3) | needs API key |
 
 ### Readings
-- [sources/](sources/): paper PDFs and routed book chapters. Which note cites each, which are still queued, and which are duplicates or off-topic is in [references.md](references.md).
+- `sources/`: paper PDFs and routed book chapters. Which note cites each, which are still queued, and which are duplicates or off-topic is in [references.md](references.md).
 
 ### Interviewing guide
 - [Interviewing](../../interviewing/00-start-here/readme.md): role map to these checklists, and the rounds.

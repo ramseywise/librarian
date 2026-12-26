@@ -12,8 +12,8 @@ origin: synthesis
 sources:
 - Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 13
 - https://github.com/amueller/introduction_to_ml_with_python
-- ../practice/intro-to-ml-in-python/04-representing-data-feature-engineering.ipynb
-- ../practice/intro-to-ml-in-python/06-algorithm-chains-and-pipelines.ipynb
+- ../practice/intro-to-ml-in-python/04-representing-data-feature-engineering.md
+- ../practice/intro-to-ml-in-python/06-algorithm-chains-and-pipelines.md
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
 - https://arxiv.org/abs/1201.0490
 - James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 6-7
@@ -48,7 +48,7 @@ Blocks run top to bottom from this `notes/` folder. Outputs came from running th
 
 ## Categorical variables
 
-The adult census dataset (M&G ch. 4, [`adult.data`](../practice/intro-to-ml-in-python/data/adult.data)) predicts income > $50k. M&G use six columns: age, workclass, education, gender, hours-per-week and occupation. Four of those are strings.
+The adult census dataset (M&G ch. 4, `adult.data`) predicts income > $50k. M&G use six columns: age, workclass, education, gender, hours-per-week and occupation. Four of those are strings.
 
 ### One-hot encoding
 
@@ -289,7 +289,7 @@ Feature selection is a fitted step. Selecting on all data and then cross-validat
 
 ## Expert knowledge
 
-The Citi Bike rental series (M&G ch. 4, [`citibike.csv`](../practice/intro-to-ml-in-python/data/citibike.csv)) shows the value of domain features. It counts rentals per 3-hour slot for one station across August 2015, so the first 184 slots train and the rest test, in time order. Start from the raw POSIX timestamp and add what someone who rides a bike knows:
+The Citi Bike rental series (M&G ch. 4, `citibike.csv`) shows the value of domain features. It counts rentals per 3-hour slot for one station across August 2015, so the first 184 slots train and the rest test, in time order. Start from the raw POSIX timestamp and add what someone who rides a bike knows:
 
 ```python
 from sklearn.preprocessing import OneHotEncoder as OHE

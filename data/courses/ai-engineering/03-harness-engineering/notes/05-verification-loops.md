@@ -32,6 +32,7 @@ sources:
 - https://arxiv.org/abs/2606.17929
 - https://arxiv.org/abs/2205.14334
 - https://arxiv.org/abs/2610.34577
+- https://github.com/gmickel/flow-next/blob/89a3978d3872/plugins/flow-next/scripts/flowctl.py#L4494
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/03-harness-engineering/notes/05-verification-loops.md
@@ -375,6 +376,7 @@ Experienced developers already do this review themselves, and keep agents on a s
 - **Trusting unit tests alone.** Symptom: both mocked sides pass while a relative path meets a callee that expects an absolute one. Fix: unit tests can't see boundary defects, so add runtime and system layers to the check.
 - **Letting the maker grade its own work.** Symptom: confident approval of broken features. Fix: use a separate evaluator with weighted criteria. In the DAW run, QA was $10 of $124.70 and still found that core features were presentational only.
 - **Keeping a verifier that cries wolf.** Symptom: valid work keeps getting flagged, and throughput falls with no accuracy gain. Fix: measure false positives and delete the verifier if it doesn't earn its place. PRINCE removed its LLM SQL reviewer for this reason.
+- **Reading the verdict off the whole transcript.** Symptom: the report says PASS while the reviewer's last message says FAIL, because tool output inside the run echoed a verdict token (a grep that printed a line from a test file). Fix: parse the reviewer's final message only and take the last match, or require structured output so no free text is parsed. The worked case is flow-next's Codex review: its raw event stream also held `<verdict>` tags echoed from repo files, and the tool reported SHIP while the reviewer said NEEDS_WORK. [`extract_codex_final_message`](https://github.com/gmickel/flow-next/blob/89a3978d3872/plugins/flow-next/scripts/flowctl.py#L4494) now keeps only the reviewer's own messages, and the parser takes the last match (self-reported, from the function's own docstring at that commit).
 - **Shipping on Pass@k.** Symptom: the eval shows the agent can do the task, and users see it fail intermittently. Fix: Pass@k measures capability and Pass^k measures whether it succeeds every time, so ship on Pass^k.
 
 ## Try it

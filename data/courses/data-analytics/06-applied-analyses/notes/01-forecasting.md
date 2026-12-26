@@ -15,6 +15,7 @@ sources:
 - Wilson, Machine Learning Engineering in Action, Manning, 2022 (ch. 5, experimentation prep work)
 - https://doi.org/10.1016/j.ijforecast.2006.03.001
 - https://doi.org/10.1080/00031305.2017.1380080
+- https://doi.org/10.1198/016214506000001437
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/06-applied-analyses/notes/01-forecasting.md
@@ -334,7 +335,29 @@ STL + ETS              47.6
 
 STL plus ETS misses badly. Its intervals contain under half of the outcomes they promised to contain 80% of, because they are built from a model that cannot see Black Friday. Harmonic regression errs the other way and is too wide. Prophet is a little narrow, though close. Taylor and Letham's intervals come from simulating future trend changes on the assumption that they resemble past ones, so treat them as an estimate, and measure coverage on your own backtest. Never quote an interval you have not tested.
 
-We will not use the model's interval for the staffing decision, as it turns out. We can do better with the backtest errors directly.
+Coverage alone can be met by a very wide band, so score the width too. The interval score adds the width to a penalty of 2/α times the distance by which the actual missed the interval, with α = 0.2 for an 80% interval; it is equation 43 in section 6.2 of [Gneiting and Raftery, JASA, 2007](https://doi.org/10.1198/016214506000001437), and lower is better. Misses are charged heavily, so a few bad weeks dominate the mean, and the median shown beside it tells you how many.
+
+```python
+def interval_score(y, lo, hi, alpha=0.2):
+    return (hi - lo) + 2 / alpha * (lo - y).clip(lower=0) + 2 / alpha * (y - hi).clip(lower=0)
+
+with_pi = with_pi.assign(iscore=interval_score(with_pi.actual, with_pi.low, with_pi.high))
+by_model = with_pi.groupby("model")["iscore"].agg(["mean", "median"]).round(0)
+by_model["coverage"] = (coverage * 100).round(1)
+print(by_model.to_string())
+```
+
+```text
+                       mean  median  coverage
+model
+Harmonic regression   637.0   511.0      93.0
+Prophet               604.0   343.0      74.8
+STL + ETS            1259.0   556.0      47.6
+```
+
+STL plus ETS has the worst mean by a factor of two, and its median is close to the harmonic model's, so its score comes from the weeks it missed. Report the score beside coverage, not instead of it. A model can post a good score on a wide band that covers too much, and coverage is what tells you so.
+
+We will not use the model's interval for the staffing decision, as it turns out. We can do better with the backtest errors directly, which is also the idea behind conformal intervals: see [Conformal intervals from backtest errors](../../../data-science/05-time-series-and-recommenders/notes/01-time-series-ml.md#conformal-intervals-from-backtest-errors) for how many backtest windows a given level needs.
 
 ## From forecast to decision
 

@@ -13,6 +13,11 @@ sources:
 - https://genai.owasp.org/llm-top-10/
 - https://arxiv.org/abs/2608.25776
 - https://arxiv.org/abs/2406.13352
+- https://github.com/huggingface/smolagents/blob/e31bf18292d5/docs/source/en/tutorials/secure_code_execution.md
+- https://github.com/vercel/ai/blob/731e76e439cc/packages/ai/src/generate-text/tool-approval-signature.ts
+- https://github.com/Skyvern-AI/skyvern/blob/f72878c93844/skyvern/forge/sdk/protected_reference.py
+- https://github.com/Skyvern-AI/skyvern/blob/f72878c93844/skyvern/forge/sdk/credential_site_policy.py
+- https://github.com/onecli/onecli/blob/dfe3aa844b6a/apps/gateway-e2e/tests/log-redaction.test.ts
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/04-tool-and-execution-sandboxing.md
@@ -118,6 +123,16 @@ The `APPROVE` path needs design as well. A person who sees hundreds of approval 
 
 **Credentials follow the same logic.** A tool holding a service-wide key turns any confused-deputy bug into access to everything. Give each call a short-lived token scoped to the customer in the session, so that a bypass of the policy still meets a database that says no. The agent itself shouldn't see the token, and the tool layer should inject it. Anything the model can read, an injection can try to print.
 
+### An approval names the exact call
+
+An approval that records only "yes" can be replayed: a person approves a refund of 40, and the same yes releases a refund of 4,000. Bind the approval to the call. In the Vercel AI SDK (`vercel/ai` at `731e76e439cc`, [`tool-approval-signature.ts`](https://github.com/vercel/ai/blob/731e76e439cc/packages/ai/src/generate-text/tool-approval-signature.ts)), this implementation signs an HMAC-SHA256 over the approval id, the tool call id, the tool name and a digest of the tool input. Verification recomputes the digest from the input about to run, so a changed input fails the check. The fields are JSON-encoded in an array with a version prefix, because an older format joined them with newlines and was ambiguous when a field contained one (the file's own comment). A server that keeps no state between the request and the answer can sign the record and check what comes back. A server that does keep state can store the record instead, and the file doesn't say which the SDK expects. Signing is optional here: `maybeSignApproval` returns `undefined` when no secret is passed. The file doesn't show where the SDK gets a secret from, so check your version before assuming approvals are signed.
+
+### Credentials as opaque handles
+
+"Keep the token out of the context" needs a mechanism. The model gets a handle, and the value is fetched only where it is used. Skyvern's `ProtectedReferenceStore` (`Skyvern-AI/skyvern` at `f72878c93844`, [`protected_reference.py`](https://github.com/Skyvern-AI/skyvern/blob/f72878c93844/skyvern/forge/sdk/protected_reference.py)) shows the shape. `bind` takes a resolver function and not a value, and returns a reference with a random id. The store keeps the resolver under a key of kind, reference id, owner, run id and consumer id. `resolve` must be called with the same run id and consumer id, or it raises `not_authorized`, and its errors are built to carry no identifier or value. The destination is a separate check in [`credential_site_policy.py`](https://github.com/Skyvern-AI/skyvern/blob/f72878c93844/skyvern/forge/sdk/credential_site_policy.py): it decides where a stored credential's secret may be released, by site (scheme, port and registrable domain, with private suffixes such as `github.io` kept apart) or, for a login saved for one origin, by exact origin. I read the two files and not the code that calls both, so whether one call enforces all three bindings isn't shown.
+
+Test redaction where the secret would leak. A masking function that passes its unit test says little about the log line written when a send fails. The onecli gateway's end-to-end suite ([`log-redaction.test.ts`](https://github.com/onecli/onecli/blob/dfe3aa844b6a/apps/gateway-e2e/tests/log-redaction.test.ts), `onecli/onecli` at `dfe3aa844b6a`) starts the real gateway binary and seeds a secret that the gateway injects into the query string. It then sends a request to a closed port so that the send fails, and asserts that the captured logs contain the URL path and not the secret. Its comment gives the reason: the HTTP client names the failed URL in its error, and the gateway logs the error. The same check runs on the second proxy lane. Do the same: provoke the failure path and search the real output for the secret.
+
 ## Isolating code the model wrote
 
 Running generated code is the sharpest version of the problem, since the model picks what runs. [Execution boundaries](../../03-harness-engineering/notes/04-execution-boundaries.md#sandboxes) goes through the sandbox options. To see which threat each option addresses, it helps to build the weakest one that is still better than nothing, and then see what it fails to stop.
@@ -171,13 +186,16 @@ file outside dir  exit 0: synthetic customer export
 
 The runaway loop's exit code of -24 is the signal `SIGXCPU`, meaning the CPU limit fired before the wall-clock timeout. The last line is the lesson. Clearing the environment, limiting CPU and limiting file size stop the accidents, and the child can still read any file the parent's user can read, and it can still open a network connection. Resource limits aren't confinement. Real confinement comes from the operating system or a virtual machine: a container with a read-only filesystem and no network, or better, a microVM or a hosted sandbox when the code comes from anywhere you don't trust. Pick by asking which failure would hurt.
 
-| Threat | Rlimits, clean env | Container, no network | MicroVM or hosted sandbox |
-|---|---|---|---|
-| Runaway CPU, disk filling | Yes | Yes | Yes |
-| Reading service secrets in the environment | Yes | Yes | Yes |
-| Reading other files on the host | No | Yes | Yes |
-| Calling the network | No | Yes | Yes, if configured |
-| Kernel escape from a malicious program | No | Partly: shares the host kernel | Strongest of these |
+| Threat | Rlimits, clean env | In-process allowlist interpreter | Container, no network | MicroVM or hosted sandbox |
+|---|---|---|---|---|
+| Runaway CPU, disk filling | Yes | Partly: an operation cap stops loops, and an allowed package can still fill a disk | Yes | Yes |
+| Reading service secrets in the environment | Yes | No boundary: it runs in your process, so check what the allowed imports expose | Yes | Yes |
+| Reading other files on the host | No | Only the import allowlist stands in the way | Yes | Yes |
+| Calling the network | No | Only the import allowlist stands in the way | Yes | Yes, if configured |
+| Kernel escape from a malicious program | No | No: same process, same kernel | Partly: shares the host kernel | Strongest of these |
+
+The in-process column is a language-level interpreter that runs the model's code operation by operation and refuses what is not on a list, such as smolagents' `LocalPythonExecutor`. It stops runaway loops and obvious imports. It is not confinement, so it goes in front of a container, never in place of one. Its own docs say "no local python sandbox can ever be completely secure" and name remote execution as the robust option (self-reported, [secure code execution](https://github.com/huggingface/smolagents/blob/e31bf18292d5/docs/source/en/tutorials/secure_code_execution.md), commit `e31bf18292d5`). The executor's source file has been patched repeatedly.
+
 
 ## Egress: the third leg of the trifecta
 
@@ -298,6 +316,8 @@ Measure the cost as well as the safety. AgentDojo's authors ([arXiv:2406.13352](
 - **Matching hosts by substring.** Lookalike domains pass. Parse, and compare exactly.
 - **Approving a server once.** Its tool descriptions can change after review unless pinned.
 - **Gating everything.** Approval fatigue turns a human check into a reflex. Gate what's irreversible.
+- **An approval that doesn't name the call.** Record the call id, the tool name and a digest of the input, and check them before the tool runs, or one yes can be replayed for another call.
+- **Testing redaction on the happy path.** Provoke a failed send and search the real logs for the secret.
 
 ## Try it
 
