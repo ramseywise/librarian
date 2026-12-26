@@ -302,3 +302,34 @@ def test_backlog_overview_ranks_by_priority_and_groups_by_repo(tmp_path: Path) -
     assert "- P? B002 (prototyping, medium, open): No priority yet [r.md §2]" in text
     assert text.index("### a/one") < text.index("### b/two")
     assert "An idea" not in text
+
+
+@pytest.mark.usefixtures("local_urls")
+def test_changes_strips_invisible_characters_and_caps_commit_subjects(
+    tmp_path: Path, upstream: Path
+) -> None:
+    mirror = tmp_path / "mirror"
+    repo = WatchedRepo("o/r", "scope", True)
+    watch.pull_all([repo], mirror)
+    watch.mark_audited([repo], mirror)
+    # zero-width space, right-to-left override, a tag-block character, and a backtick.
+    hostile = "fix\u200b bug \u202egnirts\u202c \U000e0041 `x`"
+    for i, subject in enumerate([hostile, "y" * 500]):
+        (upstream / f"c{i}.py").write_text(f"x = {i}\n")
+        _git(upstream, "add", ".")
+        _git(upstream, "commit", "--quiet", "-m", subject)
+    watch.pull_all([repo], mirror)
+    report = watch.changes(repo, mirror, watch.load_state(mirror))
+    assert report is not None
+    log_lines = [ln for ln in report.splitlines() if ln.startswith("`")]
+    assert len(log_lines) == 2
+    for ch in ("\u200b", "\u202e", "\u202c", "\U000e0041"):
+        assert ch not in report
+    assert any("fix bug gnirts" in ln for ln in log_lines)
+    # The backticks of the subject cannot close the span early.
+    assert all(ln.count("`") == 2 for ln in log_lines)
+    assert max(len(ln) for ln in log_lines) <= watch.MAX_SUBJECT_CHARS + 2
+
+
+def test_scope_text_drops_invisible_characters() -> None:
+    assert watch._scope_text("a\u200b b\u202e | c\n\U000e0041d") == "a b / c d"

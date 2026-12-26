@@ -11,7 +11,8 @@
 #   backup                      one encrypted backup to the bucket now
 #   restore <object|latest> [--replace] [--identity FILE]
 #                               stop the API, restore into a new database, check it, swap, start
-#   upgrade <image-tag>         db check, backup, pull, up, wait for /readyz, roll back on failure (host only)
+#   upgrade <image-tag>         db check, backup, pull, up, wait for /readyz; on failure back to the previous
+#                               image, started with LIBRARIAN_DB_AHEAD_OK=1 so it runs on the newer schema (host only)
 #   content push                rsync wiki and courses to DEPLOY_HOST:DEPLOY_PATH (never private/)
 #
 # --local (or LIBRARIAN_MODE=local) adds docker-compose.local.yml: API on 127.0.0.1:8000, no TLS,
@@ -218,6 +219,10 @@ cmd_upgrade() {
     fi
     echo "== $next is not ready; going back to $prev" >&2
     export LIBRARIAN_IMAGE="$prev"
+    # The new image may have migrated the database before it failed; the previous image does not know
+    # that revision. This flag (passed through by docker-compose.yml) makes its entrypoint skip
+    # `db upgrade` instead of refusing. Only this path sets it.
+    export LIBRARIAN_DB_AHEAD_OK=1
     compose up -d --no-build
     wait_ready || die "ROLLBACK FAILED: $prev is not ready either. The backup from the gate is in the bucket (./librarian restore latest)."
     die "upgrade to $next failed readiness; $prev is serving again. Logs: ./librarian logs librarian"

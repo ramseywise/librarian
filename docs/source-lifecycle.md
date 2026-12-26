@@ -95,7 +95,9 @@ removed** as the only action (a page does not record which claim came from which
 
 - The manifest's `wiki_pages` is not a reliable source-to-page record. It is written once at compile and not updated
   when a page moves or stops citing the source. On 2026-12-25 the traced real source (below) had its page recorded at
-  a path that no longer exists.
+  a path that no longer exists. Re-marking a changed source no longer loses the older compile: the replaced entry
+  (hash, date, run id, pages) is appended to a `prior` list on the new one, shown as `prior` rows in `ingest trace`. The newest 10 are kept (`PRIOR_KEEP`).
+  Expand-only: readers that do not know the key ignore it. Entries marked before this change have no `prior`.
 - `sources:` is parsed separately in six places (lint, `ingest stale`, ingest close-out and `ingest trace` among
   them). Nothing keeps them in agreement.
 - The readings ledger and the manifest are not connected: a paper's ledger row does not know its raw file's state.

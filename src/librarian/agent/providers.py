@@ -12,7 +12,7 @@ from typing import cast
 import anthropic
 
 from librarian.agent.gemini import AsyncGemini
-from librarian.config import Settings
+from librarian.config import LLM_CLIENT_TIMEOUT_S, Settings
 
 
 def key_name(provider: str) -> str:
@@ -30,4 +30,4 @@ def build_client(settings: Settings) -> anthropic.AsyncAnthropic:
         )
     if settings.chat_provider == "gemini":
         return cast("anthropic.AsyncAnthropic", AsyncGemini(settings.chat_api_key))
-    return anthropic.AsyncAnthropic(api_key=settings.chat_api_key)
+    return anthropic.AsyncAnthropic(api_key=settings.chat_api_key, timeout=LLM_CLIENT_TIMEOUT_S)

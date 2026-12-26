@@ -42,6 +42,7 @@ source: learn-ai-engineering/ai-engineering/05-graph-engineering/references.md
 |---|---|---|
 | ★ | LangGraph [docs](https://docs.langchain.com/langgraph) and [GitHub](https://github.com/langchain-ai/langgraph) | 02, 03, 04, 05, 07, 08 |
 | ★ | LangChain, [*3 years of graph engineering with LangGraph*](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph): production agents need cycles; loops are simplified graphs | 01–06 |
+| | a2a-python SDK, [`src/a2a/utils/constants.py`](https://github.com/a2aproject/a2a-python/blob/42bd1b9e7dde/src/a2a/utils/constants.py) and [`src/a2a/types/a2a_pb2.pyi`](https://github.com/a2aproject/a2a-python/blob/42bd1b9e7dde/src/a2a/types/a2a_pb2.pyi) at `42bd1b9e7dde`: card path `/.well-known/agent-card.json`, the eight task states, and which four are terminal. One implementation (protocol 1.0); the specification text itself was not read | 05b |
 | ★ | Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents) | 01, 06, 12 |
 | ★ | Anthropic, [*How we built our multi-agent research system*](https://www.anthropic.com/engineering/multi-agent-research-system): source of the ~15× token figure | 06, 07, 12 |
 | | Anthropic, [knowledge graph construction cookbook](https://platform.claude.com/cookbook/capabilities-knowledge-graph-guide) | 10, 12 |

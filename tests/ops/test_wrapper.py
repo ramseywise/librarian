@@ -86,6 +86,7 @@ def test_upgrade_checks_the_database_then_gates_on_a_backup_before_pulling() -> 
 FAKE_DOCKER = """#!/bin/sh
 # Stands in for docker: logs the image and arguments; /readyz (compose exec) fails on a "bad" image.
 echo "$LIBRARIAN_IMAGE|$*" >> "$FAKE_DOCKER_LOG"
+case "$*" in *"up -d"*) echo "$LIBRARIAN_IMAGE|${LIBRARIAN_DB_AHEAD_OK:-unset}" >> "$FAKE_DOCKER_LOG.ahead" ;; esac
 case "$*" in *"db check"*) [ -z "$FAKE_DB_CHECK_FAIL" ] || exit 1 ;; esac
 case "$*" in *" exec "*) case "$LIBRARIAN_IMAGE" in *bad*) exit 1 ;; esac ;; esac
 exit 0
@@ -108,6 +109,7 @@ def _real_upgrade(
         docker.chmod(0o755)
     log = tmp_path / "docker.log"
     log.unlink(missing_ok=True)
+    (tmp_path / "docker.log.ahead").unlink(missing_ok=True)
     result = subprocess.run(
         ["bash", str(wrapper), "upgrade", tag],
         capture_output=True,
@@ -143,6 +145,9 @@ def test_upgrade_to_an_image_that_never_gets_ready_goes_back_to_the_old_one(
     assert ups == [bad, old]  # the last `up` is the old image
     assert log[-1].startswith(f"{old}|") and " exec " in log[-1]  # and it answered /readyz
     assert not (tmp_path / ".ops" / "image").exists()  # the failed tag is never recorded
+    # Only the rollback `up` carries the "database is ahead" flag; the upgrade itself must not.
+    ahead = (tmp_path / "docker.log.ahead").read_text().splitlines()
+    assert ahead == [f"{bad}|unset", f"{old}|1"]
 
 
 def test_upgrade_stops_before_the_backup_when_the_database_check_fails(

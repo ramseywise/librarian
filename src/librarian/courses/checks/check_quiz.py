@@ -4,6 +4,8 @@
     librarian courses check quiz [path ...]      paths are under data/courses/ (default: everything)
 
 Reads every public `<course>/<module>/_quiz.md` (never data/courses/private/). Exit 1 on any problem.
+Warnings print after the problems and never change the exit code: a question whose answer is the
+single longest option by more than 20% (characters). Option order is not checked: both viewers shuffle.
 A question needs a prompt, two or more distinct options, an answer that is one of them, an id made of
 letters, digits, `.`, `_` and `-` (given, or the hash of the prompt) that no other question in the file
 uses, and, when it names a `lesson`, a lesson of the same module. A question with no `options` is a
@@ -54,6 +56,16 @@ def run(root: Path, paths: Sequence[str]) -> tuple[int, list[str]]:
     return files, lines
 
 
+def warnings(root: Path, paths: Sequence[str]) -> list[str]:
+    """ "path: warning" lines for the public quiz files under `paths` (see `quiz.warnings_in`)."""
+    out: list[str] = []
+    for path in public_files(root, *paths):
+        target = root / path
+        if target.name == quiz.QUIZ_FILE and target.is_file():
+            out += [f"{path}: {w}" for w in quiz.warnings_in(target)]
+    return out
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="librarian courses check quiz",
@@ -68,8 +80,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     root = (args.root or default_root()).resolve()
     paths = [p.removeprefix("data/courses/") for p in args.paths]
     files, lines = run(root, paths)
+    warned = warnings(root, paths)
     print("\n".join(lines))
-    print(f"quiz-check: {files} files, {len(lines)} problems")
+    print("\n".join(f"WARNING {w}" for w in warned))
+    print(f"quiz-check: {files} files, {len(lines)} problems, {len(warned)} warnings")
     return 1 if lines else 0
 
 

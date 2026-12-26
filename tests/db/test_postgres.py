@@ -27,6 +27,7 @@ from librarian.db.migrate import pending, upgrade
 from librarian.ops import dbtools
 from librarian.ops.restore import PostgresTarget
 from librarian.pricing import TokenUsage
+from tests.db import spend_reservation_cases as spend_cases
 
 URL = os.environ.get("LIBRARIAN_TEST_DATABASE_URL", "")
 pytestmark = pytest.mark.skipif(not URL, reason="LIBRARIAN_TEST_DATABASE_URL is not set")
@@ -159,3 +160,9 @@ def test_a_dump_restores_over_a_changed_database(pg: Engine, tmp_path: Path) -> 
         for name in ("drill", "drill_restore_t1", renamed):
             if name:
                 base._admin(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
+
+
+@pytest.mark.parametrize("name", [n for n in dir(spend_cases) if n.startswith("check_")])
+def test_spend_reservation(name: str, pg: Engine) -> None:
+    """Concurrent holds, release, settle once, expiry and the user cap, on Postgres."""
+    getattr(spend_cases, name)(pg)

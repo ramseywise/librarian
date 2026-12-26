@@ -16,6 +16,10 @@ resolution-markers = [
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[options]
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer-span = "P7D"
+
 [[package]]
 name = "aiofile"
 version = "3.12.3"
@@ -1786,6 +1790,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "python-dotenv" },
     { name = "python-frontmatter" },
+    { name = "pyyaml" },
     { name = "rich" },
     { name = "sqlalchemy" },
     { name = "structlog" },
@@ -1804,6 +1809,7 @@ api = [
     { name = "prometheus-client" },
     { name = "scikit-learn" },
     { name = "sentence-transformers" },
+    { name = "starlette" },
     { name = "umap-learn" },
     { name = "uvicorn", extra = ["standard"] },
     { name = "watchfiles" },
@@ -1827,7 +1833,6 @@ observability = [
 presenter = [
     { name = "lxml" },
     { name = "python-pptx" },
-    { name = "pyyaml" },
     { name = "replicate" },
 ]
 voice = [
@@ -1888,13 +1893,14 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "python-frontmatter", specifier = ">=1.3.0" },
     { name = "python-pptx", marker = "extra == 'presenter'", specifier = ">=1.0.2" },
-    { name = "pyyaml", marker = "extra == 'presenter'", specifier = ">=6.0.5" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "replicate", marker = "extra == 'presenter'", specifier = ">=1.0.0" },
     { name = "rich", specifier = ">=13.0.0" },
     { name = "scikit-learn", marker = "extra == 'api'", specifier = ">=1.10.0" },
     { name = "sentence-transformers", marker = "extra == 'api'", specifier = ">=6.3.0" },
     { name = "sentry-sdk", extras = ["fastapi"], marker = "extra == 'observability'", specifier = ">=3.1.0" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
+    { name = "starlette", marker = "extra == 'api'", specifier = ">=1.10.0" },
     { name = "structlog", specifier = ">=26.1.0" },
     { name = "tree-sitter", marker = "extra == 'codemap'", specifier = ">=0.27.0" },
     { name = "tree-sitter-python", marker = "extra == 'codemap'", specifier = ">=0.23.0" },

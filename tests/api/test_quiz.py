@@ -181,3 +181,29 @@ def test_check_quiz_takes_subjects_from_the_public_course_folders(tmp_path: Path
 
 def test_the_seeded_interview_quiz_passes_the_check() -> None:
     assert check_quiz.main(["interviewing"]) == 0
+
+
+def test_a_longest_answer_warns_without_failing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    module = tmp_path / "c" / "m"
+    module.mkdir(parents=True)
+    long_answer = "- {prompt: P%d, options: [short, a much longer correct answer, mid one], answer: a much longer correct answer}\n"
+    fair = "- {prompt: F, options: [aaaaa, bbbbb, ccc], answer: bbbbb}\n"
+    _file(module, "".join(long_answer % i for i in range(4)) + fair)
+    path = module / "_quiz.md"
+    out = quiz.warnings_in(path)
+    assert sum("answer is the longest option" in w for w in out) == 4
+    assert not any("option 2" in w for w in out)  # every answer at position 2: order is not checked
+    assert check_quiz.main(["--root", str(tmp_path)]) == 0  # warnings do not fail
+    printed = capsys.readouterr().out
+    assert "WARNING c/m/_quiz.md: question 1: answer is the longest option" in printed
+    assert "0 problems, 4 warnings" in printed
+
+
+def test_an_answer_under_the_margin_or_tied_does_not_warn(tmp_path: Path) -> None:
+    body = (
+        "- {prompt: A, options: [aaaaaaaaaa, bbbbbbbbbbbb], answer: bbbbbbbbbbbb}\n"  # +20%, not more
+        "- {prompt: B, options: [aaaaa, bbbbb], answer: aaaaa}\n"
+    )
+    assert quiz.warnings_in(_file(tmp_path, body)) == []

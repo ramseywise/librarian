@@ -285,10 +285,17 @@ def test_smoke_labs_real_tree_completes() -> None:
 
 
 def test_cli_dispatch(capsys: pytest.CaptureFixture[str]) -> None:
-    assert cli(["courses", "check"]) == 0
+    assert cli(["courses", "check", "--help"]) == 0
     assert "smoke-labs" in capsys.readouterr().out
     assert cli(["courses", "check", "nope"]) == 2
     assert cli(["courses", "review", "nope"]) == 2
+
+
+def test_bare_check_and_review_exit_2(capsys: pytest.CaptureFixture[str]) -> None:
+    # A workflow step `courses check` with no name must fail, not go green without a check.
+    assert cli(["courses", "check"]) == 2
+    assert "usage:" in capsys.readouterr().err
+    assert cli(["courses", "review"]) == 2
 
 
 # --- concept homes --------------------------------------------------------------------------------

@@ -19,7 +19,7 @@ from typing import Any, cast
 
 import anthropic
 
-from librarian.agent import events, providers, support
+from librarian.agent import errors, events, providers, support
 from librarian.agent import grounding as grounding_mod
 from librarian.agent.grounding import CITATION_RE, Evidence, extract_citations
 from librarian.agent.grounding import public_page_exists as _public_page_exists
@@ -296,12 +296,21 @@ async def run_agent_stream(
             log.error("agent.stream.timeout", turns=turns)
             yield events.token(events.TIMED_OUT)
         except Exception as exc:
-            stop_reason = "error"
+            category = errors.classify(exc)
+            # A provider failure is named for what it is; our own bug keeps the "error" reason.
+            stop_reason = "error" if category == errors.INTERNAL_ERROR else category
             error = True
             turn_span.set_attribute("is_error", True)
+            turn_span.set_attribute("error.category", category)
             model_span.record_exception(exc)
-            log.error("agent.stream.failed", error=str(exc), error_type=type(exc).__name__)
-            yield events.token(events.FAILED)
+            log.error(
+                "agent.stream.failed",
+                error=str(exc),
+                error_type=type(exc).__name__,
+                error_category=category,
+                retryable=errors.is_retryable(category),
+            )
+            yield events.token(events.TIMED_OUT if category == errors.TIMEOUT else events.FAILED)
         answered = True
 
         # Grounding is checked per answer: a citation counts only if that page was read in

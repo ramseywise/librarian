@@ -43,6 +43,19 @@ LIBRARIAN_AUDIT_RETENTION_DAYS=365     # audit rows older than this are deleted 
 LIBRARIAN_DRILL_ANSWERS_KEPT=20        # typed drill answers kept per user per drill; older attempts lose the text
 ```
 
+More settings (all optional; `tests/core/test_env_docs.py` fails when a `LIBRARIAN_*` variable read in code is in no doc):
+
+- Agent input caps, in characters, 0 turns a cap off: `LIBRARIAN_AGENT_BRIEF_MAX_CHARS` (open-lab brief, 60000), `LIBRARIAN_AGENT_STUDY_MAX_CHARS` (study block, 30000), `LIBRARIAN_AGENT_TOOL_RESULT_MAX_CHARS` (each tool result, 100000). Text over a cap is cut and says so.
+- `LIBRARIAN_AGENT_DEBUG_CONTEXT=1` logs the exact `system` and `messages` of each model call at debug level. They hold lab code and page text, so leave it off unless you are looking.
+- `LIBRARIAN_CLAIM_JUDGE_TIMEOUT_S` (30) and `LIBRARIAN_CLAIM_JUDGE_PAGE_CHARS` (20000): the claim judge's time limit and the most characters of a cited page it is shown.
+- Rate-limit windows in seconds: `LIBRARIAN_AUTH_RATE_WINDOW_S` (60, the window for `LIBRARIAN_AUTH_RATE_LIMIT` on `/auth/*`), `LIBRARIAN_CHAT_RATE_WINDOW_S` (60, chat stream), `LIBRARIAN_COMPUTE_RATE_WINDOW_S` (60, compute routes and the public MCP limits), `LIBRARIAN_FEEDBACK_RATE_LIMIT` (30 rows) per `LIBRARIAN_FEEDBACK_RATE_WINDOW_S` (3600) per user.
+- Intake placement: a block is passed at `LIBRARIAN_INTAKE_PASS_SHARE` (0.75) or more answered right and failed at `LIBRARIAN_INTAKE_FAIL_SHARE` (0.25) or less; `LIBRARIAN_INTAKE_RETAKE_DAYS` (7) is the wait before a retake and `LIBRARIAN_INTAKE_INTERPRET_TIMEOUT_S` (20) the time limit on the model call that reads the learner's interests.
+- `LIBRARIAN_LAB_RUN_MAX_TOTAL_CHARS` (1000000): most editor characters across all files in one lab run request.
+- Search: `LIBRARIAN_EMBEDDING_MODEL` (`all-MiniLM-L6-v2`) and `LIBRARIAN_CROSS_ENCODER_MODEL` (`cross-encoder/ms-marco-MiniLM-L-6-v2`) name the embedding and second-stage models; `LIBRARIAN_QUERY_CACHE_SIMILARITY` (0.9) is the cosine a reworded query needs to reuse a cached result; `LIBRARIAN_SECTION_MIN_CHARS` (300) and `LIBRARIAN_SECTION_MAX_CHARS` (2000) bound the section split, `LIBRARIAN_SECTION_OUTPUT_CHARS` (3000) the best section a result carries (0 turns it off).
+- Serving: `LIBRARIAN_EXPOSE_DOCS=1` serves `/docs`, `/redoc` and `/openapi.json`; `LIBRARIAN_TOOLS_ENABLED=false` makes `/api/tools` answer 404; `LIBRARIAN_SHUTDOWN_GRACE_S` (30) is how long uvicorn waits for open requests after SIGTERM (keep the compose `stop_grace_period` above it); `LIBRARIAN_WEB_DIR` points at the built web UI served at `/`; `LIBRARIAN_CONTENT_DIR` at a deployment's prebuilt content (default `var/content/current`).
+- Dev machine only (`make api` sets both): `LIBRARIAN_DEV_BUILD_SLIDES` builds decks on request, `LIBRARIAN_DEV_WATCH` watches `data/wiki`, pushes graph updates over `/ws` and rebuilds the course catalog after an edit.
+- Observability: `LIBRARIAN_RELEASE` is the `release` on logs, spans and Sentry events; `LIBRARIAN_TRACE_CONTENT=1` puts the query and answer text on the `agent.turn` span (off by default); `LIBRARIAN_EXPERIMENT` is the span's `experiment` attribute when `LIBRARIAN_EXPERIMENTS` is empty.
+
 Database retention: the daily `ops schedule` task (the compose `backup` service), after the backup and the feedback prune,
 deletes `audit` rows older than `LIBRARIAN_AUDIT_RETENTION_DAYS` (default 365; 0 keeps all) and `login_tokens` rows whose
 link expired more than a day ago (the day keeps the hourly send limit's window intact). `librarian ops prune-db [--dry-run]`
@@ -152,6 +165,7 @@ ingest manifest records; `librarian ingest stale` lists sources deleted or chang
 | `login_tokens` | database | single use with an expiry; deleted daily once a day past expiry |
 | `attempts.answer` (what a learner typed on a drill) | database | the newest `LIBRARIAN_DRILL_ANSWERS_KEPT` (default 20) per user per drill keep their text; 20,000 characters each |
 | `attempts`, `progress`, `intakes`, `placements`, `api_keys`, `chat_usage` | database | none (study history; one usage row per user per day) |
+| `chat_reservations` (the estimate held for each chat call until it settles or is released) | database | a hold older than 15 minutes is given back by the next reservation; finished rows are deleted after 2 days |
 | `data/telemetry/*.jsonl` | file | one row per run; no bound |
 | Voice | no log files | transcripts stay out of logs (`voice/log_policy.py`) |
 

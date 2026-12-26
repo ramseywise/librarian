@@ -19,11 +19,11 @@ questions:
   topic: gradient-boosting
   prompt: How does gradient boosting build its trees?
   options:
-  - Independently, on bootstrap samples, then averages them
-  - One deep tree, then prunes it
-  - In sequence, each fitted to the errors of the ensemble so far
-  - In parallel, each on a different subset of features
-  answer: In sequence, each fitted to the errors of the ensemble so far
+  - Independently, each on a bootstrap sample, then averages them
+  - One very deep tree that is then pruned back
+  - In sequence, each fitted to the current errors
+  - In parallel, each on a different random subset of features
+  answer: In sequence, each fitted to the current errors
   explanation: Boosting is sequential and each tree corrects the current ensemble, which lowers bias. Answer
     A describes bagging.
 - id: n3
@@ -55,11 +55,11 @@ questions:
   topic: overfitting
   prompt: A model scores 99% on training data and 72% on validation data. Which response fits?
   options:
-  - Add more features
-  - Train for longer
-  - Use a more flexible model
-  - Regularise, simplify the model or get more data
-  answer: Regularise, simplify the model or get more data
+  - Add more features so the model can fit the validation data
+  - Train for longer so the validation score catches up
+  - Use a more flexible model to close the gap
+  - Regularise or get more data
+  answer: Regularise or get more data
   explanation: A large gap between training and validation scores is overfitting, a variance problem. The other
     options add capacity and widen the gap.
 - id: n6
@@ -68,11 +68,11 @@ questions:
   prompt: A fraud model reaches 99.8% accuracy on data where 0.2% of transactions are fraud. What does that
     tell you?
   options:
-  - The model is excellent
-  - 'Very little: predicting "not fraud" every time scores the same'
-  - The model is overfitting
-  - The threshold is too low
-  answer: 'Very little: predicting "not fraud" every time scores the same'
+  - The model is excellent, since 99.8% accuracy is close to perfect
+  - 'Little: always predicting "not fraud" scores the same'
+  - The model is overfitting to the fraud examples in the training set
+  - The decision threshold is set too low, so it flags too many cases
+  answer: 'Little: always predicting "not fraud" scores the same'
   explanation: With 0.2% positives, a model that never flags fraud is 99.8% accurate. Use precision, recall
     and PR-AUC.
 - id: n8
@@ -80,11 +80,11 @@ questions:
   topic: roc-auc
   prompt: 'A classifier has a ROC-AUC of 0.5. This means:'
   options:
-  - Its ranking of positives over negatives is no better than random
-  - It classifies half the cases correctly
-  - Its precision is 50%
-  - It is well calibrated
-  answer: Its ranking of positives over negatives is no better than random
+  - It ranks positives over negatives no better than chance
+  - It classifies exactly half of the cases correctly at any threshold
+  - Its precision is 50% at every threshold
+  - Its predicted probabilities are well calibrated
+  answer: It ranks positives over negatives no better than chance
   explanation: ROC-AUC is the probability that a random positive is scored above a random negative. 0.5 is
     a coin flip.
 - id: n9
@@ -104,22 +104,22 @@ questions:
   topic: time-series-validation
   prompt: You are predicting next month's defaults from several years of loan data. How should you validate?
   options:
-  - Shuffled k-fold cross-validation
-  - Train on earlier periods and test on later ones
-  - Leave-one-out cross-validation
-  - A random 80/20 split stratified by outcome
-  answer: Train on earlier periods and test on later ones
+  - Shuffled k-fold cross-validation over all the loans at once
+  - Train on earlier periods, test on later ones
+  - Leave-one-out cross-validation across every loan
+  - A random 80/20 split stratified by default outcome
+  answer: Train on earlier periods, test on later ones
   explanation: Shuffled splits let the model train on the future and overstate performance. Validate forward
     in time.
 - id: n11
   topic: decision-trees
   prompt: Which is a real weakness of a single decision tree?
   options:
-  - It needs scaled features
-  - It cannot model interactions
-  - Small changes in the data can produce a very different tree
-  - It cannot use categorical features
-  answer: Small changes in the data can produce a very different tree
+  - It needs all features scaled to the same range before splitting
+  - It cannot model interactions between features
+  - A small change in the data can give a very different tree
+  - It cannot use categorical features without one-hot encoding
+  answer: A small change in the data can give a very different tree
   explanation: Trees are high-variance learners, which is the reason forests average them. They handle interactions
     and need no scaling.
 - id: n12
@@ -127,11 +127,11 @@ questions:
   topic: naive-bayes
   prompt: What does Naive Bayes assume?
   options:
-  - Features are independent of each other given the class
-  - Features are Normally distributed
-  - Classes are balanced
-  - The decision boundary is linear
-  answer: Features are independent of each other given the class
+  - Features are independent given the class
+  - Features are Normally distributed within every class
+  - Classes are balanced in the training data
+  - The decision boundary is linear in the raw features
+  answer: Features are independent given the class
   explanation: The "naive" part is conditional independence of features given the class. Gaussian Naive Bayes
     adds a Normal assumption, but that is one variant.
 - id: n13
@@ -163,11 +163,11 @@ questions:
   topic: pca
   prompt: Why standardise features before PCA?
   options:
-  - PCA cannot run on features with different units
-  - A feature measured on a large scale would dominate the components
-  - Standardising makes the components independent of each other
-  - It reduces the number of components needed to one
-  answer: A feature measured on a large scale would dominate the components
+  - PCA cannot run at all on features that have different units
+  - A large-scale feature would dominate the components
+  - Standardising makes the components independent of each other, which PCA needs
+  - It reduces the number of components needed to a single one
+  answer: A large-scale feature would dominate the components
   explanation: PCA finds directions of greatest variance, and variance depends on units. Income in euros would swamp
     age in years.
 - id: p2
@@ -187,11 +187,11 @@ questions:
   topic: clustering
   prompt: When is DBSCAN a better choice than k-means?
   options:
-  - The clusters have irregular shapes and the data contain noise points
-  - The clusters are round and of similar size
-  - You know the number of clusters in advance
-  - The clusters differ widely in density
-  answer: The clusters have irregular shapes and the data contain noise points
+  - The clusters are irregular and the data has noise points
+  - The clusters are round, compact and of similar size
+  - You know exactly how many clusters to expect in advance
+  - The clusters differ widely in density from one to the next
+  answer: The clusters are irregular and the data has noise points
   explanation: DBSCAN grows clusters from dense regions, needs no k and labels sparse points as noise. Its weak
     spot is clusters of very different density.
 - id: p4
@@ -210,33 +210,33 @@ questions:
   topic: em-algorithm
   prompt: In the EM algorithm for a mixture model, what does the E step compute?
   options:
-  - New means and covariances for each component
-  - The probability that each component produced each point, under the current parameters
-  - The number of components to use
-  - The gradient of the likelihood
-  answer: The probability that each component produced each point, under the current parameters
+  - New means and covariances for each component from the data
+  - How likely each component is to have produced each point
+  - The number of components to use, chosen by BIC
+  - The gradient of the likelihood with respect to the means
+  answer: How likely each component is to have produced each point
   explanation: The E step computes responsibilities. The M step then re-estimates the parameters, weighting each
     point by them. Each round cannot lower the likelihood.
 - id: p6
   topic: silhouette-score
   prompt: A point has a silhouette score close to 1. What does that mean?
   options:
-  - It lies on the border between two clusters
-  - It is probably assigned to the wrong cluster
-  - The number of clusters is too high
-  - It is much closer to its own cluster than to the nearest other cluster
-  answer: It is much closer to its own cluster than to the nearest other cluster
+  - It lies right on the border between two neighbouring clusters
+  - It is probably assigned to the wrong cluster and should move
+  - The number of clusters is too high for this dataset
+  - It is much closer to its own cluster than to the next one
+  answer: It is much closer to its own cluster than to the next one
   explanation: The silhouette compares the mean distance to the point's own cluster with that to the nearest other
     one. Near 0 is a border point, and negative suggests a wrong assignment.
 - id: s1
   topic: kernel-trick
   prompt: What does the kernel trick let a support vector machine do?
   options:
-  - Train without labels
-  - Use inner products in a high-dimensional feature space without ever computing the features
-  - Skip regularisation
-  - Handle missing values
-  answer: Use inner products in a high-dimensional feature space without ever computing the features
+  - Train without labels by finding clusters in the feature space
+  - Use inner products in a high-dimensional space without computing its features
+  - Skip regularisation entirely, since the margin already controls it
+  - Handle missing values by imputing them in the feature space
+  answer: Use inner products in a high-dimensional space without computing its features
   explanation: The algorithm only needs inner products between examples, and a kernel returns them directly, so
     a non-linear boundary costs no explicit feature map.
 - id: s2
@@ -244,11 +244,11 @@ questions:
   topic: target-encoding
   prompt: What is the main risk of target encoding a categorical feature?
   options:
-  - It creates too many columns
-  - It cannot handle unseen categories
-  - It removes the order of the categories
-  - It leaks the label into the feature unless computed inside each training fold
-  answer: It leaks the label into the feature unless computed inside each training fold
+  - It creates one new column for every category level
+  - It cannot handle categories that were unseen in training
+  - It removes any order the categories had, so ordinal data is lost
+  - It leaks the label unless computed inside each training fold
+  answer: It leaks the label unless computed inside each training fold
   explanation: The encoding is built from the target. Fitted on all rows, each row's own label leaks into its feature,
     most of all for rare categories.
 - id: s3
@@ -256,11 +256,11 @@ questions:
   topic: train-test-split
   prompt: What is the test set for?
   options:
-  - One final estimate of performance after every modelling choice is made
-  - Choosing hyperparameters
-  - Early stopping
-  - Selecting features
-  answer: One final estimate of performance after every modelling choice is made
+  - One final performance estimate, once all choices are made
+  - Choosing hyperparameters by comparing models
+  - Early stopping, by watching its error each epoch
+  - Selecting features that score best on held-out data
+  answer: One final performance estimate, once all choices are made
   explanation: Any choice made on the test set biases its estimate upwards. Tuning belongs to the validation set
     or to cross-validation.
 - id: s4
@@ -268,11 +268,11 @@ questions:
   topic: hyperparameter-search
   prompt: Why does random search often beat grid search for the same budget?
   options:
-  - It evaluates each configuration faster
-  - It guarantees the optimum
-  - Usually only a few hyperparameters matter, and random search tries more distinct values of each
-  - It needs no validation set
-  answer: Usually only a few hyperparameters matter, and random search tries more distinct values of each
+  - It evaluates each configuration faster than a grid does
+  - It guarantees finding the optimum within the search range
+  - Usually only a few hyperparameters matter, and it tries more values of each
+  - It needs no validation set, since the draws are random
+  answer: Usually only a few hyperparameters matter, and it tries more values of each
   explanation: A grid repeats the same few values of the important hyperparameter across every setting of the unimportant
     ones.
 - id: w20

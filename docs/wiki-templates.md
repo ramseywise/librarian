@@ -14,7 +14,7 @@ All raw sources may include an optional `confidence` field in frontmatter:
 
 When a `low` confidence source contradicts a `high` confidence wiki claim, flag the conflict but note the disparity. When a `high` confidence source contradicts `medium`, update the wiki and note both sources. Default to `medium` if the field is absent.
 
-**Self-reported claims:** when a source makes a claim about itself (a vendor about its product, an author about their own tool) and nothing independent confirms it, name the source and write "(self-reported)" inline straight after the claim. This holds whatever the source's confidence level.
+**Self-reported claims:** when a source makes a claim about itself (a vendor about its product, an author about their own tool) and nothing independent confirms it, name the source and write "(self-reported)" inline straight after the claim. This holds whatever the source's confidence level. Two sources count as one source when they share an author or vendor, when one repeats the other, or when they are the README and the docs page of one repository.
 
 ## Tombstone Page
 

@@ -12,6 +12,7 @@ import pytest
 
 from evals import run_chat_eval as rce
 from evals.run_chat_eval import ChatQuestion, parse_rubric_reply, run_chat_eval
+from evals.run_grounding_eval import errored_failure
 from librarian.retrieval import corpus, embeddings
 
 PAGE = "---\ntitle: {t}\ntags: [rag]\nsummary: s\nupdated: 2026-07-20\n---\n\n# {t}\n\n{b}\n"
@@ -224,3 +225,32 @@ def test_golden_chat_file_shape() -> None:
         for p in q.expected_pages:
             assert p in stems, f"{q.id}: {p} is not a public page"
             assert "tombstone" not in stems[p].split("---")[1], f"{q.id}: {p} is a tombstone"
+
+
+@pytest.mark.unit
+async def test_errored_answer_is_not_scored_and_is_counted_apart(
+    wiki: Path, fake_anthropic: type
+) -> None:
+    client = fake_anthropic(replies=['{"scores": [1, 1]}'])
+    client.raise_on_stream = RuntimeError("529 overloaded")
+    qs = [
+        ChatQuestion("a", "one?", ["chunking"], ["l1", "l2"]),
+        ChatQuestion("u", "none?", [], ["says it is uncovered", "no invention"]),
+    ]
+    report = await run_chat_eval(
+        qs, client=client, model="claude-sonnet-5-5", judge_model="claude-sonnet-5-5"
+    )
+    assert all(r.errored for r in report.results)
+    assert client.create_calls == []  # nothing to judge, so no billable judge call
+    s = report.summary()
+    assert s["n_errored"] == 2 and s["n"] == 0
+    assert s["grounding"] is None and s["no_answer_clean"] is None  # not scored as clean
+    assert s["rubric_score"] is None and s["n_judged"] == 0
+    assert "Errored (excluded)" in str(report)
+    assert errored_failure(s) == "2 of 2 questions errored (more than 10%)."
+
+
+@pytest.mark.unit
+def test_one_errored_question_in_ten_does_not_fail_the_run() -> None:
+    assert errored_failure({"n": 9, "n_errored": 1}) is None
+    assert errored_failure({"n": 8, "n_errored": 2}) is not None

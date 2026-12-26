@@ -185,9 +185,10 @@ def _fake_agent(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_one_members_cap_trips_without_stopping_another(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # Sonnet 5.5 bills $10 per million output tokens.
+    # Sonnet 5.5 bills $10 per million output tokens. A request is held at its output limit first
+    # (8192 tokens = $0.082), so the cap must leave room for one hold.
     monkeypatch.setenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
-    monkeypatch.setenv("LIBRARIAN_CHAT_USER_DAILY_BUDGET_USD", "0.05")
+    monkeypatch.setenv("LIBRARIAN_CHAT_USER_DAILY_BUDGET_USD", "0.09")
     get_settings.cache_clear()
     _fake_agent(monkeypatch)
     a, b = _member("a@example.com"), _member("b@example.com")

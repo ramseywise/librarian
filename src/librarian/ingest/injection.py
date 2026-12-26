@@ -111,11 +111,23 @@ class Hit:
     kind: str  # one of CATEGORIES
 
 
+_ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
+
+
+def _strip_zero_width(text: str) -> str:
+    """`text` without zero-width characters, so a phrase split by them still matches."""
+    return text.translate(_ZERO_WIDTH)
+
+
 def scan_line(number: int, line: str) -> list[Hit]:
+    # The hidden-character patterns look at the raw line (the run is the signal); every other
+    # category looks at the stripped copy, where a phrase interleaved with zero-width characters
+    # reads as itself.
+    clean = _strip_zero_width(line)
     return [
         Hit(number, kind)
         for kind, patterns in PATTERNS.items()
-        if any(p.search(line) for p in patterns)
+        if any(p.search(line if kind == "hidden" else clean) for p in patterns)
     ]
 
 

@@ -18,10 +18,11 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from librarian import experiments, feedback
 from librarian.agent import run_agent_stream
+from librarian.agent.loop import MAX_TOKENS
 from librarian.api import prom
 from librarian.api.routers.release import served_release
-from librarian.api.security import SignedIn, chat_limiter, compute_rate_limit
-from librarian.config import get_release, get_settings
+from librarian.api.security import Reservation, SignedIn, chat_limiter, compute_rate_limit
+from librarian.config import Settings, get_release, get_settings
 from librarian.courses import catalog as courses
 from librarian.db import get_engine
 from librarian.log_config import get_logger
@@ -99,8 +100,26 @@ async def chat_stream(req: ChatRequest, user: SignedIn, request: Request) -> Str
     settings = get_settings()
     if not settings.chat_enabled:
         raise HTTPException(status_code=404, detail="chat is disabled")
-    # 429 before any model call
-    chat_limiter.admit(settings, user_id=user.id, user_cap=not user.is_admin)
+    # 429 before any model call. The estimate is held until the stream ends: whatever happens
+    # after this line must settle or release it (the expiry sweep is only the backstop).
+    held = chat_limiter.admit(
+        settings, user_id=user.id, user_cap=not user.is_admin, max_output_tokens=MAX_TOKENS
+    )
+    try:
+        return await _stream_response(req, user, request, settings, held, request_started)
+    except BaseException:
+        chat_limiter.release(held)
+        raise
+
+
+async def _stream_response(
+    req: ChatRequest,
+    user: SignedIn,
+    request: Request,
+    settings: Settings,
+    held: Reservation,
+    request_started: float,
+) -> StreamingResponse:
     history = [t.model_dump() for t in req.history]
     brief = None
     if req.lab is not None:
@@ -127,8 +146,18 @@ async def chat_stream(req: ChatRequest, user: SignedIn, request: Request) -> Str
         if study is None:
             raise HTTPException(status_code=404, detail="study item not found")
 
+    used = [TokenUsage()]
+
     def on_usage(usage: TokenUsage) -> None:
-        chat_limiter.record_usage(settings, usage, user.id)
+        used[0] = used[0] + usage
+
+    def finish() -> None:
+        """Settle what the model turns cost, or release the hold when none ran. Runs once
+        however the stream ends: complete, error, or the client going away."""
+        if used[0] == TokenUsage():
+            chat_limiter.release(held)
+        else:
+            chat_limiter.settle(held, settings, used[0])
 
     variant = experiments.resolve(
         settings,
@@ -154,27 +183,30 @@ async def chat_stream(req: ChatRequest, user: SignedIn, request: Request) -> Str
     async def generate() -> AsyncIterator[str]:
         # The variant applies to this request only: the hybrid candidate path reads it through
         # observability.experiment(), and worker threads inherit it.
-        set_variant(variant)
-        stream = run_agent_stream(
-            req.query,
-            history,
-            on_usage=on_usage,
-            user_id=None if settings.open_mode else user.id,
-            variant=variant,
-            release=served_release() or get_release(),
-            brief=brief,
-            study=study,
-        )
-        first_token = True
-        async for event in stream:
-            if first_token and event["type"] == "token":
-                first_token = False
-                prom.observe_first_token(request_started)
-            if event["type"] == "grounding" and not event["cited"]:
-                await asyncio.to_thread(note_unanswered)
-            yield f"data: {json.dumps(event)}\n\n"
-        if first_token:
-            prom.note_no_token()
+        try:
+            set_variant(variant)
+            stream = run_agent_stream(
+                req.query,
+                history,
+                on_usage=on_usage,
+                user_id=None if settings.open_mode else user.id,
+                variant=variant,
+                release=served_release() or get_release(),
+                brief=brief,
+                study=study,
+            )
+            first_token = True
+            async for event in stream:
+                if first_token and event["type"] == "token":
+                    first_token = False
+                    prom.observe_first_token(request_started)
+                if event["type"] == "grounding" and not event["cited"]:
+                    await asyncio.to_thread(note_unanswered)
+                yield f"data: {json.dumps(event)}\n\n"
+            if first_token:
+                prom.note_no_token()
+        finally:
+            finish()
 
     return StreamingResponse(
         generate(),

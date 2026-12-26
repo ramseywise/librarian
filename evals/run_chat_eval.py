@@ -7,7 +7,10 @@
 Each question runs through `librarian.agent.loop.run_agent_stream` (the path the UI uses) against
 the current index. The answer text is held in memory for the judge and never written anywhere: the
 baseline keeps scores, cited page ids and costs only. An LLM judge scores each rubric line 0 to 1.
-The judge is the oracle, so this is a WARN-only gate: it prints warning lines and exits 0.
+The judge is the oracle, so its scores are WARN-only: they print warning lines and never fail
+the run. Questions that error (API error, timeout, exception) are left out of every score. When
+more than 10% of them error (`MAX_ERRORED_SHARE`, shared with the grounding eval), the numbers
+describe an outage rather than the agent, so the run exits 1.
 
 Metrics:
     grounding           share of answers with no citation to a page the run did not read
@@ -40,6 +43,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from evals.graders import AgentGrader, AgentRun, GoldenEntry
+from librarian.agent import events
 from librarian.pricing import TokenUsage, cost_usd
 
 if TYPE_CHECKING:
@@ -59,6 +63,8 @@ JUDGE_USAGE = TokenUsage(input=1_500, output=400)
 
 # A fall of more than this against the latest saved baseline is a warning.
 WARN_DROP = 0.10
+# Notices `run_agent_stream` appends when the turn failed rather than answered.
+_FAILURE_NOTICES = frozenset({events.FAILED, events.TIMED_OUT})
 
 
 @dataclass
@@ -180,6 +186,7 @@ class ChatResult:
     judge_rationale: str
     agent_cost: float | None
     judge_cost: float | None
+    errored: bool = False  # API error, timeout or exception: excluded from every rate
 
 
 async def run_question(
@@ -206,13 +213,38 @@ async def run_question(
         study = courses.study_brief(**_study_kwargs(q.study))
         if study is None:
             raise ValueError(f"{q.id}: no public study item for {q.study}")
-    async for event in agent.run_agent_stream(
-        q.question, client=client, model=model, source="eval", on_usage=on_usage, study=study
-    ):
-        if event["type"] == "token":
-            tokens.append(event["content"])
-        elif event["type"] == "grounding":
-            grounding = event
+    errored = False
+    try:
+        async for event in agent.run_agent_stream(
+            q.question, client=client, model=model, source="eval", on_usage=on_usage, study=study
+        ):
+            if event["type"] == "token":
+                tokens.append(event["content"])
+                if event["content"] in _FAILURE_NOTICES:
+                    errored = True
+            elif event["type"] == "grounding":
+                grounding = event
+    except Exception:  # one broken question must not end the run with nothing written
+        errored = True
+    if errored:
+        # The loop turns a failure into an empty answer; scoring it would read as a clean
+        # abstention. Skip the judge (billable) and count it apart.
+        return ChatResult(
+            id=q.id,
+            answerable=q.answerable,
+            tutor=q.study is not None,
+            cited=[],
+            pages_read=[],
+            ungrounded=[],
+            grounded=False,
+            citation_precision=None,
+            cited_recall=None,
+            rubric_score=None,
+            judge_rationale="",
+            agent_cost=_cost(model, usage),
+            judge_cost=None,
+            errored=True,
+        )
     answer = "".join(tokens)  # in memory only: judged below, never stored
 
     run = AgentRun(
@@ -273,14 +305,15 @@ class ChatReport:
     results: list[ChatResult]
 
     def summary(self) -> dict[str, Any]:
-        r = self.results
+        r = [x for x in self.results if not x.errored]
         answerable = [x for x in r if x.answerable]
         no_answer = [x for x in r if not x.answerable and not x.tutor]
         tutor = [x.rubric_score for x in r if x.tutor and x.rubric_score is not None]
         precision = [x.citation_precision for x in r if x.citation_precision is not None]
-        costs = [c for x in r for c in (x.agent_cost, x.judge_cost) if c is not None]
+        costs = [c for x in self.results for c in (x.agent_cost, x.judge_cost) if c is not None]
         return {
             "n": len(r),
+            "n_errored": sum(x.errored for x in self.results),
             "n_answerable": len(answerable),
             "n_no_answer": len(no_answer),
             "grounding": _mean([float(x.grounded) for x in r]),
@@ -306,6 +339,7 @@ class ChatReport:
         return "\n".join(
             [
                 f"Questions         : {s['n']} ({s['n_answerable']} answerable, {s['n_no_answer']} no-answer)",
+                f"Errored (excluded): {s['n_errored']}",
                 f"Grounding         : {f(s['grounding'])}",
                 f"Citation precision: {f(s['citation_precision'])}  (n={s['n_precision']})",
                 f"Cited recall      : {f(s['cited_recall'])}",
@@ -376,6 +410,10 @@ def warnings(summary: dict[str, Any], baseline: dict[str, Any] | None, reviewed:
     out: list[str] = []
     if not reviewed:
         out.append("golden_chat.json is not human-reviewed: read the scores as indicative.")
+    if summary.get("n_errored"):
+        out.append(
+            f"{summary['n_errored']} question(s) could not run and are left out of every score."
+        )
     if baseline is None:
         out.append("no earlier chat baseline to compare with.")
         return out
@@ -449,7 +487,13 @@ def main(argv: list[str] | None = None) -> int:
     for w in warnings(report.summary(), previous, reviewed):
         print(f"WARN: {w}")
     print(f"\nBaseline saved -> {path}")
-    return 0  # WARN-only: the judge is the oracle, so this never blocks
+    from evals.run_grounding_eval import errored_failure  # it imports this module
+
+    errored = errored_failure(report.summary())
+    if errored:
+        print(f"FAIL: {errored}")
+        return 1
+    return 0  # the judge's scores are WARN-only: the judge is the oracle
 
 
 if __name__ == "__main__":

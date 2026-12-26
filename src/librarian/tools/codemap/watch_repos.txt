@@ -82,10 +82,10 @@ on  | open-telemetry/opentelemetry-python | OpenTelemetry Python API and SDK
 
 # Same batch, off until an audit or project needs them
 off | msaroufim/ml-design-patterns | Software Architecture for ML engineers
-off | feast-dev/feast | The Open Source Feature Store for AI/ML
+on  | feast-dev/feast | The Open Source Feature Store for AI/ML
 off | Giskard-AI/giskard-oss | 🐢 Open-Source Evaluation & Testing library for LLM Agents
 off | NVIDIA-NeMo/Guardrails | NeMo Guardrails is an open-source library for applying programmable safety and security controls to
-off | dlt-hub/dlt | data load tool (dlt) is an open source Python library that makes data loading easy 🛠️
+on  | dlt-hub/dlt | data load tool (dlt) is an open source Python library that makes data loading easy 🛠️
 off | apache/airflow | Apache Airflow - A platform to programmatically author, schedule, and monitor workflows
 off | OWASP/www-project-top-10-for-large-language-model-applications | OWASP Top 10 for Large Language Model Apps (Part of the GenAI Security Project)
 off | schemathesis/schemathesis | Catch API bugs before your users do
@@ -105,7 +105,7 @@ off | DataTalksClub/llm-zoomcamp | LLM Zoomcamp - a free online course about rea
 # Other stars: off
 off | dssg-nyc/nonprofit-success-ai | For Data Diplomats Project Management
 off | kitchen-engineer42/Anything2Ontology | Turn basically anything into a workspace ready for app-building.
-off | gogoymh/ontology-anything | Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-groun
+on  | gogoymh/ontology-anything | Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-groun
 off | PacktPublishing/Building-AI-Agents-for-Finance | Building AI Agents for Finance, published by Packt
 off | dingran/quant-notes | Quantitative Interview Preparation Guide, updated version here ==>
 off | iamtodor/data-science-interview-questions-and-answers | Data science interview questions with answers. Not ideally (yet)
@@ -113,7 +113,7 @@ off | kojino/120-Data-Science-Interview-Questions | Answers to 120 commonly aske
 off | technologiestiftung/kulturkataster | Kulturkataster
 off | josephmisiti/awesome-machine-learning | A curated list of awesome Machine Learning frameworks, libraries and software.
 off | Pavankunchala/Reinforcement-learning-with-verifable-rewards-Learnings | RLVR Testing and Training
-off | Dongbumlee/ontosmith | A decision-model-based ontology & knowledge-graph builder — builds governed knowledge grap
+on  | Dongbumlee/ontosmith | A decision-model-based ontology & knowledge-graph builder — builds governed knowledge grap
 off | allenai/scibert | A BERT model for scientific text.
 off | AkariAsai/OpenScholar | This repository includes the official implementation of OpenScholar: Synthesizing Scientif
 off | neilsonnn/image-blaster | An image-to-world skillset for Claude.
@@ -152,7 +152,7 @@ off | PacktPublishing/Agentic-Architectural-Patterns-for-Building-Multi-Agent-Sy
 off | ofirpress/attention_with_linear_biases | Code for the ALiBi method for transformer language models (ICLR 2022)
 off | ed-donner/action | Repo to accompany Jon Krohn and Ed Donner's workshop on Agentic AI in Action at ODSC East
 off | PacktPublishing/Building-Autonomous-AI-Agents-with-LangGraph | starred
-off | getomni-ai/zerox | OCR & Document Extraction using vision models
+on  | getomni-ai/zerox | OCR & Document Extraction using vision models
 off | sorin-ionescu/prezto | The configuration framework for Zsh
 off | ReceiptManager/receipt-parser-legacy | A supermarket receipt parser written in Python using tesseract OCR
 off | naiveHobo/TextRank | Implementation of TextRank with the option of using pre-trained Word2Vec embeddings as the
@@ -253,3 +253,87 @@ off | KevinLiao159/TalkingData | TalkingData AdTracking Fraud Detection Challeng
 off | GitiHubi/deepAI | Detection of Accounting Anomalies using Deep Autoencoder Neural Networks - A lab we prepar
 off | yazanobeidi/fraud-detection | Credit Card Fraud Detection using ML: IEEE style paper + Jupyter Notebook
 off | brightmart/text_classification | all kinds of text classification models and more with deep learning
+
+# Starred, added 2026-12-25
+off | JuliusBrussee/caveman | why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers,
+on  | getnao/nao | 👾 nao is the #1 open source agentic BI. (1) Create context with nao-core cli, (2) deploy nao chat in
+on  | Kaelio/ktx | ktx is an executable context layer for data and analytics agents 🐙 Allow Claude Code, Codex, or othe
+on  | laminlabs/lamindb | Open-source data management for multimodal AI. Query, trace, and govern with a lineage-native, forma
+on  | expectedparrot/edsl | Design, conduct and analyze results of AI-powered surveys and experiments. Simulate social science a
+off | replicate/cog | Containers for machine learning
+off | hatchet-dev/hatchet | 🪓 An orchestration engine for background tasks, AI agents, and durable workflows
+on  | growthbook/growthbook | Open Source Feature Flags, Experimentation, and Product Analytics
+on  | mito-ds/mito | Jupyter extensions that help you write code faster: Context aware AI Chat, Autocomplete, and Spreads
+on  | tuva-health/tuva-core | Main repo including core data model, data marts, data quality tests, and terminology sets.
+on  | apache/hamilton | Apache Hamilton helps data scientists and engineers define testable, modular, self-documenting dataf
+on  | elementary-data/elementary | The dbt-native data observability solution for data & analytics engineers. Monitor your data pipelin
+on  | unslothai/notebooks | 250+ Fine-tuning & RL Notebooks for text, vision, audio, embedding, TTS models.
+on  | lancedb/vectordb-recipes | Resource, examples & tutorials for multimodal AI, RAG and agents using vector search and LLMs
+on  | morphik-org/morphik-core | Open-source multimodal retrieval engine (Morphik Core)
+on  | onyx-dot-app/onyx | Open Source AI Platform - AI Chat with advanced features that works with every LLM
+on  | traceroot-ai/traceroot | traceroot: the open-source platform that continuously improves your ai agents.
+on  | lmnr-ai/lmnr | Laminar - open-source observability platform purpose-built for AI agents. YC S24.
+on  | OpenPipe/ART | Agent Reinforcement Trainer: train multi-step agents for real-world tasks using GRPO. Give your agen
+on  | traceloop/openllmetry | Open-source observability for your GenAI or LLM application, based on OpenTelemetry
+on  | vibrantlabsai/ragas | Supercharge Your LLM Application Evaluations 🚀
+on  | confident-ai/deepteam | DeepTeam is a framework to red team LLMs and AI agents.
+on  | confident-ai/deepeval | The LLM Evaluation Framework
+on  | rowboatlabs/rowboat | Your agent team, in one group chat.
+on  | Skyvern-AI/skyvern | Automate browser based workflows with AI
+off | anomalyco/opencode | The open source coding agent.
+on  | mastra-ai/mastra | Mastra is the modern TypeScript framework for AI-powered applications and agents.
+on  | onecli/onecli | OneCLI is an open-source vault for the keys your AI agents use.
+on  | mcp-use/mcp-use | The fullstack MCP framework to develop MCP Apps for ChatGPT / Claude & MCP Servers for AI Agents.
+on  | Graphify-Labs/graphify | Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph.
+on  | TracecatHQ/tracecat | Open-source agentic security automation platform.
+on  | khoj-ai/khoj | Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule
+on  | HarnessRouter/harnessrouter | HarnessRouter Community Edition: the self-hosted, Apache-2.0 edition of the unified interface for ag
+on  | browser-use/browser-use | Stealth browser infrastructure for AI agents.
+
+# Starred, added 2026-12-25
+on  | illuin-tech/colpali | The code used to train and run inference with the ColVision models, e.g. ColPali, ColQwen2, and ColS
+on  | docling-project/docling | Get your documents ready for gen AI
+on  | datalab-to/marker | Convert PDF to markdown + JSON quickly with high accuracy
+on  | openclaw/openclaw | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
+
+# Coverage gaps, added 2026-12-26: post-training RL, ontologies and graphs, inference, voice,
+# uncertainty, frontend, causal inference, forecasting, data contracts
+on  | huggingface/trl | Train transformer language models with reinforcement learning.
+on  | PrimeIntellect-ai/verifiers | Our library for RL environments + evals
+on  | sierra-research/tau2-bench | τ-Bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains
+on  | linkml/linkml | Linked Open Data Modeling Language
+on  | neo4j/neo4j-graphrag-python | Neo4j GraphRAG for Python
+on  | HKUDS/LightRAG | [EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation
+on  | vllm-project/vllm | A high-throughput and memory-efficient inference and serving engine for LLMs
+on  | pipecat-ai/pipecat | Open Source framework for voice agents, multimodal apps, and realtime AI. Maintained by Daily and the community.
+on  | scikit-learn-contrib/MAPIE | A scikit-learn-compatible library for estimating prediction intervals and controlling risks, based on conformal predictions.
+on  | assistant-ui/assistant-ui | Typescript/React Library for AI Chat 💬🚀
+on  | vercel/ai | The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents
+on  | py-why/dowhy | DoWhy is a Python library for causal inference that supports explicit modeling and testing of causal assumptions. DoWhy is based on a unified language for causal inference, combining causal graphical models and potential outcomes frameworks.
+on  | Nixtla/statsforecast | Lightning ⚡️ fast forecasting with statistical and econometric models.
+on  | huggingface/sentence-transformers | State-of-the-Art Embeddings, Retrieval, and Reranking
+on  | unionai-oss/pandera | A light-weight, flexible, and expressive statistical data testing library
+on  | SQLMesh/sqlmesh | Scalable and efficient data transformation framework - backwards compatible with dbt.
+
+# Same batch, off: comparison references
+off | OpenRLHF/OpenRLHF | An Easy-to-use, Scalable and High-performance Agentic RL Framework based on Ray (PPO & DAPO & REINFORCE++ &  VLM & TIS & vLLM & Ray & Async  RL)
+off | openenv/OpenEnv | An interface library for RL post training with environments.
+off | huggingface/peft | 🤗 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.
+off | RDFLib/rdflib | RDFLib is a Python library for working with RDF, a simple yet powerful language for representing information.
+off | topoteretes/cognee | Cognee: AI Memory for Agents
+off | sgl-project/sglang | SGLang is a high-performance serving framework for large language models and multimodal models.
+off | livekit/agents | A framework for building realtime voice AI agents 🤖🎙️📹
+off | pipecat-ai/voice-ui-kit | Components, hooks and template apps for building React voice AI applications quickly. Designed to support and accelerate Pipecat AI development.
+off | ag-ui-protocol/ag-ui | AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.
+off | recommenders-team/recommenders | Best Practices on Recommendation Systems
+off | apache/iceberg-python | PyIceberg
+off | bytewax/bytewax | Python Stream Processing
+off | ServiceNow/BrowserGym | BrowserGym, a Gym environment for web task automation
+
+# Transparency International: UNFCCC proceedings and negotiation text analysis, added 2026-12-26
+on  | akimx98/OpenCOP | starred (TI proceedings study)
+on  | elisadamico/aosis-unfccc-negotiations | starred (TI proceedings study)
+on  | zxsa0716/cina | starred (TI proceedings study)
+on  | rufuspollock/climate-negotiations | starred (TI proceedings study)
+on  | Global-Witness/augmenta | starred (TI proceedings study)
+on  | fallow-rs/fallow | Keep TypeScript and JavaScript codebases clean: dead code, duplication, architecture rule violations
