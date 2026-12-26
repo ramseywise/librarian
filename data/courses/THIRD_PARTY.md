@@ -34,6 +34,24 @@ uncleared folder grows or when a listed folder is missing.
 | Path | Files | Upstream | What's here | Status |
 |---|---|---|---|---|
 
+## Kept for now: figures to redraw
+
+Figures copied as files, kept by the owner's decision of 2026-12-26 until they are redrawn here. A redrawn figure cites
+its source in the caption and leaves this table. Until then the source is cited here and nothing more is claimed: no
+licence text is copied beside these files, so the terms of the licences named below are not yet met, and the two rows
+with no licence are not cleared at all. Settle each row (redraw, remove, or add the licence text) before the repository
+is made public.
+
+`Files` is the number of tracked files whose path contains `Path`. It may only go down
+(`tests/core/test_third_party.py`).
+
+| Path | Files | Source | Licence found | Plan |
+|---|---|---|---|---|
+| `/assets/images/ai-agent-book/` | 28 | Bojie Li, *AI Agents in Depth*, https://github.com/bojieli/ai-agent-book (`book-en/images/`) | Apache-2.0; upstream has no `NOTICE` | SVG figures in 7 modules, unchanged apart from whitespace. To be redrawn |
+| `ai-engineering/01-prompt-engineering/assets/notes/images/img/` | 3 | DAIR.AI, *Prompt Engineering Guide*, https://github.com/dair-ai/Prompt-Engineering-Guide (`img/`) | MIT, Copyright (c) 2022 DAIR.AI | Byte-identical PNGs. No tracked file embeds them. To be redrawn or cited where used |
+| `ai-engineering/05-graph-engineering/assets/notebooks/knowledge-graphs-for-rag/images/` | 4 | DeepLearning.AI and Neo4j, short course *Knowledge Graphs for RAG* (Kollegger, 2024), https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/ | None found; the site's terms of use forbid copying | Course slide images. No tracked file embeds them. To be redrawn |
+| `ai-engineering/04-loop-engineering/assets/images/anthropic-` | 2 | AI Builder Club, "Loop engineering: the Anthropic playbook" (2026), https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook | None found; the page says all rights reserved | The site's own diagrams. No tracked file embeds them. To be redrawn |
+
 ## Rewritten here: do not copy from these again
 
 Earlier versions of these folders held text or code that no licence covers: the repositories have none, or, for `dsa/`, the

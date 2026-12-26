@@ -2,7 +2,7 @@
 title: Conflicts
 tags: [index, conflict]
 summary: Flagged contradictions between sources. Each entry needs human review before resolution.
-updated: 2026-11-10
+updated: 2026-12-26
 ---
 
 # Conflicts
@@ -14,7 +14,64 @@ updated: 2026-11-10
 
 ## Open Conflicts
 
-*None open.*
+*Entries waiting for human review. A resolved entry moves to Resolved Conflicts below.*
+
+## Conflict: Does multi-agent work among copies of one model match a single agent? — 2026-11-08
+
+**Claim A** (from `[[Multi-Agent Topology Patterns]]`, sourced from `data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--05-topology-patterns.md`):
+> Debate among copies of one model matches a single agent given the same compute; recombining the same information cannot add any.
+
+**Claim B** (from new sources `data/raw/papers/2026-11-06-li-2026-scaling-behavior-single-llm-driven.md`, recorded in `[[Protocol-Driven Multi-Agent Collaboration]]`, and `data/raw/papers/2026-11-06-ao-2026-reliability-limits-llm-based-multi.md`, recorded in `[[Delegation Ceiling and Posterior Distortion]]`):
+> Agents built on one base model do not merely match a single agent: in a sequential chain, accuracy rose, peaked and then fell as agents were added, 7B and 8B models never benefited, and one 70B task fell from 58.82% to 25.49% at 8 agents (self-reported). In a relay study no multi-agent condition beat the single agent, and relays scored far below it (self-reported).
+
+The two may differ in scope (debate at matched compute vs sequential chains and relays at growing agent counts), but Claim A states parity while Claim B reports parity as an upper bound with frequent losses.
+
+**Status:** Unresolved
+**Impact:** Whether the new-information test should say same-model collaboration "matches" or "at best matches, often loses to" a single agent; [[Multi-Agent Topology Patterns]], [[Multi-Agent Failure Modes]], [[Protocol-Driven Multi-Agent Collaboration]].
+
+## Conflict: Does distilled memory beat raw-record retrieval on LoCoMo? — 2026-11-09
+
+**Claim A** (from `[[Zero-Mem Zero-Token Memory Operations]]`, sourced from `data/raw/papers/2026-11-06-xiao-2026-zero-mem.md`):
+> Keeping raw conversation traces and organising them with deterministic retrieval machinery beats every LLM-distilled memory system. On LoCoMo with a GPT-4o-mini reader, plain RAG over raw text (44.73 F1) is ahead of MemoryOS, A-Mem and LightMem, and Mem0 leads it by only 0.4 F1 (self-reported). With a Qwen2.5-14B reader, A-Mem, Mem0 and LightMem all fall below plain RAG and the long-context baseline (self-reported).
+
+**Claim B** (from new source `data/raw/papers/2026-11-06-yao-2026-atommem.md`, recorded in `[[AtomMem Atomic-Fact Memory]]`):
+> Storage quality is what matters most, and distilling dialogue into verified atomic facts beats keeping the raw history. On LoCoMo with GPT-4o-mini, facts alone lift multi-hop F1 from about 21 to about 37 over the raw-history baseline, and the full system beats five prior memory systems, Mem0 included (self-reported).
+
+The setups differ (F1 against judge-scored metrics, each paper's own re-implemented baselines, top-5 against top-10 cap, and AtomMem's raw-history baseline is unspecified), so the numbers are not directly comparable. The conflict is in the design claim each page states: Claim A says extraction is unnecessary or harmful once raw text is retrievable, Claim B says extraction is the main lever. Both are on the same benchmark with the same reader. The pages link to each other as opposites but the tension is not otherwise recorded. [[Designed Memory vs Raw-Record Search]] sides with raw storage for strong models and with extraction only for the weakest model, and [[Mem0 Extract-and-Update Memory]] (self-reported, company authors) puts Mem0 above the best RAG setting on its own harness.
+
+**Status:** Unresolved
+**Impact:** Whether the memory design guidance should default to storing raw traces with search, or to distilling facts at write time; [[Memory Lifecycle]], [[Designed Memory vs Raw-Record Search]], [[Memory Architecture]].
+**Would settle it:** One harness run on LoCoMo (and one longer-context set) with a fixed reader, a fixed top-k and one metric, comparing a specified raw-text retriever, Mem0, A-Mem, AtomMem and Zero-Mem, with seeds and intervals and a no-memory arm (neither paper has one).
+
+## Conflict: Do sinusoidal and rotary position encodings extrapolate past the trained length? — 2026-11-19
+
+**Claim A** (from `[[Positional Encoding]]`, sourced from `data/raw/pdfs/2017-06-12-attention-is-all-you-need.md`):
+> "This also allows extrapolation to sequence lengths longer than those seen during training." (on sinusoidal encodings)
+>
+> "RoPE (Rotary Position Embedding): applies rotation to query/key vectors based on position, enabling length extrapolation"
+
+The cited Vaswani source itself hedges: sinusoids "may allow" the model to extrapolate.
+
+**Claim B** (from new sources `data/raw/papers/2026-11-07-press-2021-train-short-test-long.md` and `data/raw/papers/2026-11-07-su-2023-roformer.md`, recorded in `[[Position Encodings — Relative, Rotary, ALiBi and CAPE]]`):
+> A sinusoidal model trained on 512 tokens does not extrapolate: its validation score improves only up to k=20, holds to k=50 and then worsens (WikiText-103, Baevski and Auli model). The RoFormer extraction states the paper has no test of extrapolation beyond the trained length.
+
+Claim A states extrapolation as a property of the design; Press et al. measured no extrapolation for sinusoidal encodings (trained at L=512) and states, without a number, that rotary extrapolates poorly or slowly; the RoFormer paper itself has no extrapolation test.
+
+**Status:** Unresolved
+**Impact:** Whether [[Positional Encoding]] should present extrapolation as a benefit of sinusoidal encodings and RoPE; [[Position Interpolation]], [[Position Encodings — Relative, Rotary, ALiBi and CAPE]].
+
+## Conflict: How far does HumanEval pass@k fall under EvalPlus's extra tests? — 2026-11-19
+
+**Claim A** (from `[[EvalPlus and HumanEval+]]`, sourced from `data/raw/papers/2026-11-07-liu-2023-your-code-generated-chatgpt-really.md`):
+> Across 26 LLMs, pass@k falls by up to 19.3-28.9% depending on k once the extended HumanEval+ tests are used (self-reported).
+
+**Claim B** (from new source `data/raw/papers/2026-11-08-fan-2023-large-language-models-software-engineering.md`, recorded in `[[EvalPlus and HumanEval+]]`):
+> A software-engineering survey reports a HumanEval pass@k drop of up to 15% for 14 popular LLMs, GPT-4 and ChatGPT among them, once generated tests are added.
+
+Fan's maximum (15%) is below Liu's minimum (19.3%), so the different model counts alone do not explain the gap. Fan reports the result second-hand and does not say which EvalPlus version it cites, and neither extraction says whether the drops are relative or absolute.
+
+**Status:** Unresolved
+**Impact:** Which drop figure [[EvalPlus and HumanEval+]] and [[HumanEval and pass@k]] should quote for how much the original HumanEval tests overstate correctness.
 
 ---
 
@@ -390,60 +447,3 @@ The two likely measure different configurations (streamed vs fully serial; endpo
 **Status:** Resolved — 2026-10-30
 **Resolution:** Claim B is correct — the 53.4%/42.9% figures have no stated method and are removed; [[Knowledge Graph Retrieval]] now cites only the GraphRAG paper's evidence.
 **Impact:** Whether the wiki should quote any graph-vs-vector accuracy number; [[Knowledge Graph Retrieval]], [[Graph Engineering]], [[Text-to-Cypher]].
-
-## Conflict: Does multi-agent work among copies of one model match a single agent? — 2026-11-08
-
-**Claim A** (from `[[Multi-Agent Topology Patterns]]`, sourced from `data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--05-topology-patterns.md`):
-> Debate among copies of one model matches a single agent given the same compute; recombining the same information cannot add any.
-
-**Claim B** (from new sources `data/raw/papers/2026-11-06-li-2026-scaling-behavior-single-llm-driven.md`, recorded in `[[Protocol-Driven Multi-Agent Collaboration]]`, and `data/raw/papers/2026-11-06-ao-2026-reliability-limits-llm-based-multi.md`, recorded in `[[Delegation Ceiling and Posterior Distortion]]`):
-> Agents built on one base model do not merely match a single agent: in a sequential chain, accuracy rose, peaked and then fell as agents were added, 7B and 8B models never benefited, and one 70B task fell from 58.82% to 25.49% at 8 agents (self-reported). In a relay study no multi-agent condition beat the single agent, and relays scored far below it (self-reported).
-
-The two may differ in scope (debate at matched compute vs sequential chains and relays at growing agent counts), but Claim A states parity while Claim B reports parity as an upper bound with frequent losses.
-
-**Status:** Unresolved
-**Impact:** Whether the new-information test should say same-model collaboration "matches" or "at best matches, often loses to" a single agent; [[Multi-Agent Topology Patterns]], [[Multi-Agent Failure Modes]], [[Protocol-Driven Multi-Agent Collaboration]].
-
-## Conflict: Does distilled memory beat raw-record retrieval on LoCoMo? — 2026-11-09
-
-**Claim A** (from `[[Zero-Mem Zero-Token Memory Operations]]`, sourced from `data/raw/papers/2026-11-06-xiao-2026-zero-mem.md`):
-> Keeping raw conversation traces and organising them with deterministic retrieval machinery beats every LLM-distilled memory system. On LoCoMo with a GPT-4o-mini reader, plain RAG over raw text (44.73 F1) is ahead of MemoryOS, A-Mem and LightMem, and Mem0 leads it by only 0.4 F1 (self-reported). With a Qwen2.5-14B reader, A-Mem, Mem0 and LightMem all fall below plain RAG and the long-context baseline (self-reported).
-
-**Claim B** (from new source `data/raw/papers/2026-11-06-yao-2026-atommem.md`, recorded in `[[AtomMem Atomic-Fact Memory]]`):
-> Storage quality is what matters most, and distilling dialogue into verified atomic facts beats keeping the raw history. On LoCoMo with GPT-4o-mini, facts alone lift multi-hop F1 from about 21 to about 37 over the raw-history baseline, and the full system beats five prior memory systems, Mem0 included (self-reported).
-
-The setups differ (F1 against judge-scored metrics, each paper's own re-implemented baselines, top-5 against top-10 cap, and AtomMem's raw-history baseline is unspecified), so the numbers are not directly comparable. The conflict is in the design claim each page states: Claim A says extraction is unnecessary or harmful once raw text is retrievable, Claim B says extraction is the main lever. Both are on the same benchmark with the same reader. The pages link to each other as opposites but the tension is not otherwise recorded. [[Designed Memory vs Raw-Record Search]] sides with raw storage for strong models and with extraction only for the weakest model, and [[Mem0 Extract-and-Update Memory]] (self-reported, company authors) puts Mem0 above the best RAG setting on its own harness.
-
-**Status:** Unresolved — needs human review
-**Impact:** Whether the memory design guidance should default to storing raw traces with search, or to distilling facts at write time; [[Memory Lifecycle]], [[Designed Memory vs Raw-Record Search]], [[Memory Architecture]].
-**Would settle it:** One harness run on LoCoMo (and one longer-context set) with a fixed reader, a fixed top-k and one metric, comparing a specified raw-text retriever, Mem0, A-Mem, AtomMem and Zero-Mem, with seeds and intervals and a no-memory arm (neither paper has one).
-
-## Conflict: Do sinusoidal and rotary position encodings extrapolate past the trained length? — 2026-11-19
-
-**Claim A** (from `[[Positional Encoding]]`, sourced from `data/raw/pdfs/2017-06-12-attention-is-all-you-need.md`):
-> "This also allows extrapolation to sequence lengths longer than those seen during training." (on sinusoidal encodings)
->
-> "RoPE (Rotary Position Embedding): applies rotation to query/key vectors based on position, enabling length extrapolation"
-
-The cited Vaswani source itself hedges: sinusoids "may allow" the model to extrapolate.
-
-**Claim B** (from new sources `data/raw/papers/2026-11-07-press-2021-train-short-test-long.md` and `data/raw/papers/2026-11-07-su-2023-roformer.md`, recorded in `[[Position Encodings — Relative, Rotary, ALiBi and CAPE]]`):
-> A sinusoidal model trained on 512 tokens does not extrapolate: its validation score improves only up to k=20, holds to k=50 and then worsens (WikiText-103, Baevski and Auli model). The RoFormer extraction states the paper has no test of extrapolation beyond the trained length.
-
-Claim A states extrapolation as a property of the design; Press et al. measured no extrapolation for sinusoidal encodings (trained at L=512) and states, without a number, that rotary extrapolates poorly or slowly; the RoFormer paper itself has no extrapolation test.
-
-**Status:** Unresolved
-**Impact:** Whether [[Positional Encoding]] should present extrapolation as a benefit of sinusoidal encodings and RoPE; [[Position Interpolation]], [[Position Encodings — Relative, Rotary, ALiBi and CAPE]].
-
-## Conflict: How far does HumanEval pass@k fall under EvalPlus's extra tests? — 2026-11-19
-
-**Claim A** (from `[[EvalPlus and HumanEval+]]`, sourced from `data/raw/papers/2026-11-07-liu-2023-your-code-generated-chatgpt-really.md`):
-> Across 26 LLMs, pass@k falls by up to 19.3-28.9% depending on k once the extended HumanEval+ tests are used (self-reported).
-
-**Claim B** (from new source `data/raw/papers/2026-11-08-fan-2023-large-language-models-software-engineering.md`, recorded in `[[EvalPlus and HumanEval+]]`):
-> A software-engineering survey reports a HumanEval pass@k drop of up to 15% for 14 popular LLMs, GPT-4 and ChatGPT among them, once generated tests are added.
-
-Fan's maximum (15%) is below Liu's minimum (19.3%), so the different model counts alone do not explain the gap. Fan reports the result second-hand and does not say which EvalPlus version it cites, and neither extraction says whether the drops are relative or absolute.
-
-**Status:** Unresolved
-**Impact:** Which drop figure [[EvalPlus and HumanEval+]] and [[HumanEval and pass@k]] should quote for how much the original HumanEval tests overstate correctness.

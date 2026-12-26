@@ -348,6 +348,25 @@ def test_smoke_labs_runs_and_reports(courses: Path, capsys: pytest.CaptureFixtur
     assert "boom" in capsys.readouterr().out
 
 
+def test_smoke_labs_does_not_run_a_helper_module(
+    courses: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The manifest's `pattern: other` with no `demonstrates` is an imported helper, not a lab."""
+    folder = courses / "c" / "m" / "practice"
+    write(folder / "ok.py", "print('hi')\n")
+    write(folder / "style.py", "raise SystemExit(3)  # a helper: not runnable on its own\n")
+    write(
+        folder / "manifest.yaml",
+        "examples:\n"
+        "  - {path: practice/ok.py, pattern: other, demonstrates: [notes/01-a.md]}\n"
+        "  - {path: practice/style.py, pattern: other, demonstrates: []}\n",
+    )
+    assert smoke_labs.helpers(folder) == {"style.py"}
+    assert smoke_labs.main([str(folder), "--timeout", "20"]) == 0
+    out = capsys.readouterr().out
+    assert "1 of 1 labs passed" in out and "style.py" not in out
+
+
 def test_smoke_labs_real_tree_completes() -> None:
     assert smoke_labs.main(["no-such-folder"]) == 2
 

@@ -110,3 +110,25 @@ def test_lint_says_nothing_without_a_raw_tree(tmp_path: Path) -> None:
     """A clone or a host has no raw tree; every source would look dead there."""
     _page(tmp_path, "rag/only.md", ["data/raw/removed.md"])
     assert dead_sources(tmp_path / "data" / "wiki", tmp_path) == []
+
+
+def test_lint_does_not_judge_a_raw_tree_the_wiki_was_not_compiled_from(tmp_path: Path) -> None:
+    """A clone whose owner added one source of their own: one note, not a blocker per page."""
+    raw = tmp_path / "data" / "raw"
+    for n in range(5):
+        _page(tmp_path, f"rag/p{n}.md", [f"{raw.relative_to(tmp_path)}/theirs-{n}.md"])
+    mine = raw / "articles" / "2026-12-26-mine.md"
+    mine.parent.mkdir(parents=True)
+    mine.write_text("a first source")
+    _page(tmp_path, "rag/mine.md", [str(mine.relative_to(tmp_path))])
+
+    found = dead_sources(tmp_path / "data" / "wiki", tmp_path)
+    assert [(f.severity, f.page) for f in found] == [("NOTE", "raw tree")]
+    assert "1 of the 6 local" in found[0].message
+
+    # With half or more of the named paths on disk it is the owner's tree, and it is judged.
+    for n in range(2):
+        (raw / f"theirs-{n}.md").write_text("x")
+    found = dead_sources(tmp_path / "data" / "wiki", tmp_path)
+    assert sorted({f.severity for f in found}) == ["BLOCKER", "WARN"]
+    assert len([f for f in found if f.severity == "BLOCKER"]) == 3

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 3 * * *" # nightly, for `test-extras`; the other jobs run too
 
 # Supersede in-flight runs on the same ref — three pushes to a PR should cost one
 # lint+test set, not three.
@@ -179,8 +181,10 @@ jobs:
     # tests/known_skips.txt or the job fails, and a line of that list that matches nothing fails too.
     # Torch comes from PyPI here and from the CPU index in the image; same version (the Dockerfile
     # checks that), different build.
+    # Not on pull requests: it is a second full suite (6 to 10 minutes). It runs on every push to
+    # main and nightly, so a new skip is seen within a day; it cannot be a required check.
     needs: changes
-    if: needs.changes.outputs.python == 'true'
+    if: github.event_name != 'pull_request' && needs.changes.outputs.python == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

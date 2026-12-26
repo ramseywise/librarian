@@ -48,8 +48,13 @@ def check_dir(subdir: Path, errors: list, warnings: list) -> None:
 def main(argv: list[str] | None = None) -> int:
     """Check data/raw/ filenames. Takes no options; argv is accepted for the CLI."""
     if not ROOT.exists():
-        print(f"ERROR: raw/ not found at {ROOT}", file=sys.stderr)
-        return 1
+        # A clone has no raw tree (it is not in git), so there is nothing to check yet.
+        print(
+            f"no raw tree at {ROOT}: nothing to check. To add a first source, create "
+            "a folder for its type under it (e.g. articles/) and save the file there as "
+            "YYYY-MM-DD-lowercase-slug.md"
+        )
+        return 0
 
     errors: list = []
     warnings: list = []
