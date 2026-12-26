@@ -89,6 +89,10 @@ deck-check:  ## Fail if a built deck no longer matches its yaml; decks not built
 codemap-reindex:
 	uv run codemap
 
+codemap-watch:  ## Pull the watched GitHub repos (watch_repos.txt), then reindex
+	uv run codemap-watch
+	uv run codemap
+
 codemap-api:
 	uv run uvicorn librarian.tools.codemap.api:app --reload --host $${CODEMAP_API_HOST:-127.0.0.1} --port $${CODEMAP_API_PORT:-8100}
 
@@ -218,6 +222,7 @@ help:
 	@echo "install-codemap  — uv sync --extra codemap"
 	@echo "install-presenter — uv sync --extra presenter"
 	@echo "codemap-reindex  — reindex repos in codemap repos.local.txt (else repos.txt) → .code_index.duckdb"
+	@echo "codemap-watch    — pull watched GitHub repos into .codemap_watch/, then reindex"
 	@echo "codemap-api      — start Codemap Query API (port 8100)"
 	@echo "setup-ollama     — pull the configured Ollama model"
 	@echo "test             — run unit tests (no servers needed)"
@@ -347,3 +352,17 @@ papers-nightly-uninstall:  ## Remove the nightly /papers job
 	@launchctl bootout gui/$$(id -u)/com.wiseer.papers-nightly 2>/dev/null || true
 	@rm -f ~/Library/LaunchAgents/com.wiseer.papers-nightly.plist
 	@echo "Removed com.wiseer.papers-nightly"
+
+.PHONY: youtube-install youtube-uninstall
+
+youtube-install:  ## Install the YouTube transcript scrape (15 requests every 6h, no model, never commits)
+	@mkdir -p .claude/logs
+	@sed "s|__REPO__|$(CURDIR)|g" scripts/youtube/com.wiseer.youtube-scrape.plist > ~/Library/LaunchAgents/com.wiseer.youtube-scrape.plist
+	@launchctl bootout gui/$$(id -u)/com.wiseer.youtube-scrape 2>/dev/null || true
+	@launchctl bootstrap gui/$$(id -u) ~/Library/LaunchAgents/com.wiseer.youtube-scrape.plist
+	@echo "Installed com.wiseer.youtube-scrape — log: .claude/logs/youtube-scrape.log"
+
+youtube-uninstall:  ## Remove the YouTube transcript scrape job
+	@launchctl bootout gui/$$(id -u)/com.wiseer.youtube-scrape 2>/dev/null || true
+	@rm -f ~/Library/LaunchAgents/com.wiseer.youtube-scrape.plist
+	@echo "Removed com.wiseer.youtube-scrape"

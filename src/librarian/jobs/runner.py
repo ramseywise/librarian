@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -68,6 +69,25 @@ FEEDS_INGEST_CLI = _cli(
     "wiki relink",
     "wiki log ingest",
 )
+# The repo audit reads the mirrors and the code index, and writes its report beside the mirrors
+# (gitignored). It marks only the repos it names; it never pulls, so no network.
+REPO_AUDIT_TOOLS = [
+    "mcp__librarian__list_repos",
+    "mcp__librarian__repo_map",
+    "mcp__librarian__get_file_symbols",
+    "mcp__librarian__find_symbol",
+    "Bash(uv run codemap-watch --changes:*)",
+    "Bash(uv run codemap-watch --mark-audited:*)",
+    "Bash(uv run codemap-watch --backlog)",
+    "Write(.codemap_watch/audits/**)",
+    # The backlog is one growing file that Ramsey also edits (ticking off filed items), so it is
+    # edited in place, never rewritten whole.
+    "Edit(.codemap_watch/audits/backlog.md)",
+]
+# The prototyping repo the audit compares against: its markdown, hooks and templates are not in
+# the code index, so the job reads the checkout itself. Read-only: no job has a write rule there.
+PROTOTYPING_REPO_ENV = "GALACTUS_DIR"
+PROTOTYPING_REPO_SIBLING = "galactus"
 WEEKLY_MAKE = ["Bash(make review-findings)", "Bash(make signals)", "Bash(make deck-check)"]
 # The agent compiles into the wiki and nowhere else; the manifest is written by `ingest mark`.
 FEEDS_INGEST_WRITE = ["Write(data/wiki/**)", "Edit(data/wiki/**)"]
@@ -128,6 +148,7 @@ class Job:
     allowed_tools: list[str] = field(default_factory=list)
     max_turns: int = 60
     max_budget_usd: float = 5.0
+    reads_prototyping_repo: bool = False
 
 
 JOBS: dict[str, Job] = {
@@ -156,12 +177,62 @@ JOBS: dict[str, Job] = {
         description="reindex the configured repos (no model involved)",
         commands=(("uv", "run", "codemap"),),
     ),
+    "youtube-scrape": Job(
+        description=(
+            "fetch up to 15 new YouTube transcripts into data/raw/youtube/ (no model involved); "
+            "small batches so YouTube does not block the IP"
+        ),
+        commands=(
+            (
+                "uv",
+                "run",
+                "librarian",
+                "scrape",
+                "youtube",
+                "--since-days",
+                "14",
+                "--max-per-channel",
+                "3",
+                "--min-words",
+                "600",
+                "--max-minutes",
+                "45",
+                "--max-requests",
+                "15",
+            ),
+        ),
+    ),
+    "codemap-watch": Job(
+        description="pull the watched GitHub repos, then reindex (no model involved)",
+        commands=(("uv", "run", "codemap-watch"), ("uv", "run", "codemap")),
+    ),
+    "repo-audit": Job(
+        description="audit the three watched repos longest unread (/repo-audit); writes a report",
+        prompt="/repo-audit",
+        allowed_tools=[*READ_TOOLS, *REPO_AUDIT_TOOLS],
+        max_turns=80,
+        max_budget_usd=3.0,
+        reads_prototyping_repo=True,
+    ),
+    "codemap-discover": Job(
+        description="propose new fast-growing GitHub repos to watch (no model involved)",
+        commands=(("uv", "run", "codemap-watch", "--discover"),),
+    ),
 }
+
+
+def prototyping_repo(cwd: Path) -> Path | None:
+    """The prototyping repo's checkout: `$GALACTUS_DIR`, else a `galactus` directory beside `cwd`."""
+    named = os.environ.get(PROTOTYPING_REPO_ENV)
+    path = Path(named).expanduser() if named else cwd.parent / PROTOTYPING_REPO_SIBLING
+    return path if path.is_dir() else None
 
 
 def build_options(job: Job, cwd: Path) -> dict[str, Any]:
     """The `ClaudeAgentOptions` fields for a job, as a dict so tests can read them without the SDK."""
+    extra = prototyping_repo(cwd) if job.reads_prototyping_repo else None
     return {
+        "add_dirs": [str(extra)] if extra else [],
         "cwd": str(cwd),
         "permission_mode": "dontAsk",
         "allowed_tools": list(job.allowed_tools),

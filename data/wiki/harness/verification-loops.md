@@ -2,8 +2,9 @@
 title: Verification Loops
 tags: [llm, agents, eval, concept]
 summary: "Models stop at the first plausible solution and rate their own work generously — two distinct failures needing two distinct fixes: a forced verification pass, and an external evaluator that never generates — calibrated, thresholded per dimension, and bound by a written sprint contract."
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
+  - data/raw/youtube/2026-12-15-aiengineer-warning-this-pull-request-contains-graphic-content-ab69e367-cleaned.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--05-verification-loops.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--05-verification-loops.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--reliable-agents.md
@@ -291,6 +292,17 @@ It also disciplines the generator: **an agent required to cite can only assert w
 retrieved**, which constrains hallucination at the point of writing rather than catching it
 afterward.
 
+## Worked Case: Verifying Agent-Written PR Descriptions
+
+One conference talk (Stephen Chin and Cassandra Chin, AI Engineer, 2026-12-15; auto captions, so low confidence) applies this loop to pull request descriptions. Everything below about the Tracetoon tool and its results is the speakers' own account (self-reported); no independent check was found.
+
+- **Failure modes named:** an AI-written PR overstates what was checked, and it can cite a test run that predates the last code change, so the claim does not apply to the submitted code. In one example the tool's own reviewer wrongly said no later passing run existed, because two commands in the trace had run in parallel and their order was misread. Another case: a `cd` in one command changes the working directory for later commands, so attributing a command to the wrong directory produced a wrong explanation.
+- **Source of evidence:** the tool does not reuse the coding session's accumulated context. It rereads the agent logs (Claude, Codex), scopes them to the branch, and distils fresh context for the writer.
+- **Loop:** research, draft, review, revise, repeated until the reviewer judges it good enough. The speakers say PRs produced without a review step contain many more factual errors and overstatements, even with a top-tier model.
+- **Cost trade-off (as reported):** writing below a Sonnet-class model came out as procedural bolded lists. The speakers' preferred split was a Sonnet-class writer plus Haiku-class reviewers run in parallel, each focused on one question (accuracy, completeness).
+- **Deterministic front end:** collecting evidence from the logs and assembling the brief is plain in-memory code, not an LLM step. The speakers store the evidence (runs, edits, request, rationale, checks) as a graph and pull a neighbourhood of related facts into a compact brief; they also mention community grouping (Louvain). See [[Graph Engineering]].
+- **Reported result:** across 20 PRs on several models, they claim a small quality gain and a cost reduction for the graph-built brief against the original implementation. The captions garble the exact percentages and model mapping, so none are recorded here.
+
 ## See Also
 - [[Evaluator Exploits in Discovery Loops]] — related
 - [[AIRA Draft-Debug-Improve Search]] — related
@@ -335,3 +347,5 @@ afterward.
 - [[Instruction Fidelity Auditing]] — instance-of
 - [[MAG-V Trajectory Verification]] — related
 - [[SPoC Pseudocode-to-Code]] — related (compiler feedback inside a search loop)
+- [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — instance-of
+- [[Code Validation as a Merge Gate]] — instance-of (reviewer/fixer loop on a pull request)

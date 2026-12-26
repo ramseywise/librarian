@@ -67,6 +67,7 @@ in your own Claude Code settings; the repo does not configure them.
 | `data/raw/pdfs/` | PDF text extracts | `src/librarian/ingest/ingest_pdf.py` |
 | `data/raw/meetings/` | Meeting transcripts | Manual drop |
 | `data/raw/web/` | Web article captures | Manual drop or URL mode |
+| `data/raw/youtube/` | Video transcripts from subscribed channels (auto-captions are `confidence: low`; clean before compiling) | `src/librarian/ingest/scrape_youtube.py` + `youtube_channels.txt` |
 | `data/raw/books/` | Book quotes + notes | Manual drop ([format](raw-formats.md)) |
 | `data/raw/articles/` | Article highlights + notes | Manual drop or URL mode ([format](raw-formats.md)) |
 

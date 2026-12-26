@@ -2,8 +2,9 @@
 title: CAID Centralized Asynchronous Isolated Delegation
 tags: [harness, pattern]
 summary: A manager agent builds a dependency graph and delegates ready units to engineer agents, each in its own git worktree, merging through tests; beat a single agent on two coding benchmarks at higher cost and no clear wall-clock saving.
-updated: 2026-11-08
+updated: 2026-12-25
 sources:
+  - data/raw/youtube/2026-12-14-aiengineer-multiplayer-software-factories-patrick-debois-tess-92cd8434.md
   - data/raw/papers/2026-11-06-geng-2026-effective-strategies-asynchronous-software-engineering.md
 ---
 
@@ -37,3 +38,4 @@ Setup used the OpenHands SDK (v1.11.0) with the single agent limited to 100 iter
 - [[Task Decomposition Patterns]] — prerequisite-for
 - [[Harness Orchestration]] — prerequisite-for
 - [[Protocol-Driven Multi-Agent Collaboration]] — related
+- [[Multiplayer Software Factory Concurrency]] — related (the team-scale version: shared main, merge queues)

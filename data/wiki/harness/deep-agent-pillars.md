@@ -2,7 +2,7 @@
 title: Deep Agent Pillars
 tags: [llm, agents, deep-agents, concept]
 summary: "What separates a deep agent from a shallow tool-calling loop — explicit planning, an orchestrator with clean-context sub-agents, external memory with agentic search, and verification — all sitting on context engineering, and convergent across coding agents, agent SDKs, and deep-research products."
-updated: 2026-10-30
+updated: 2026-12-25
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--deep-agents.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--README.md
@@ -48,3 +48,4 @@ and HITL interrupts.
 - [[Harness Engineering]] — related (part of)
 - [[Harness Orchestration]] — extends
 - [[Long-Horizon Execution]] — prerequisite-for
+- [[Persistent Agent Pillars]] — related (a different four-part framing: goal, always-on, improving, multiplayer)

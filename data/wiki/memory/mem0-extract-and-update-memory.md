@@ -2,7 +2,7 @@
 title: "Mem0 Extract-and-Update Memory"
 tags: [memory, pattern]
 summary: "Mem0 extracts salient facts from each message pair and lets an LLM choose ADD, UPDATE, DELETE or NOOP against similar stored memories; its authors report near-full-context accuracy on LoCoMo at a fraction of the latency and tokens, with a graph variant that helps temporal questions but not single- or multi-hop ones (self-reported, company authors)."
-updated: 2026-11-08
+updated: 2026-12-25
 sources:
   - data/raw/papers/2026-11-07-chhikara-2025-mem0.md
 ---
@@ -31,3 +31,4 @@ Setup: the LOCOMO benchmark (10 conversations, roughly 26k tokens each) with GPT
 - [[Memory Forms Taxonomy]] — prerequisite-for
 - [[A-Mem Zettelkasten Agentic Memory]] — alternative-to
 - [[Multi-Session Agent Benchmarks]] — related (LoCoMo)
+- [[Query-Conditioned Extractive Highlights]] — related (same personal-agent stack: Mem0 memory beside web search)

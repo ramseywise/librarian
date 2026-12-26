@@ -21,7 +21,7 @@ import duckdb
 import structlog
 
 from librarian.config import discover_root
-from librarian.tools.codemap import db, manifest, parser, symbol_embeddings
+from librarian.tools.codemap import db, manifest, parser, symbol_embeddings, watch
 from librarian.tools.codemap.manifest import git_state
 
 log = structlog.get_logger()
@@ -391,8 +391,18 @@ def run(
     dry_run: bool = False,
     force: bool = False,
 ) -> dict:
+    # Watched mirrors join the default run only: an explicit file (argument or
+    # $CODEMAP_REPOS_FILE) is the whole list, which keeps a scoped run and the tests exact.
+    with_watched = repos_file is None and not os.environ.get("CODEMAP_REPOS_FILE")
     repos_file = repos_file or default_repos_file()
     repos = load_repos(repos_file)
+    if with_watched:
+        taken = {r.repo_id for r in repos}
+        repos += [
+            RepoConfig(repo_id=slug, root_path=path)
+            for slug, path in watch.mirrored_repos()
+            if slug not in taken
+        ]
     if only_repo:
         repos = [r for r in repos if r.repo_id == only_repo]
 

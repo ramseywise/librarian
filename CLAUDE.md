@@ -40,7 +40,7 @@ Detail docs:
 ### `data/raw/` — Immutable Input Zone
 
 - **NEVER edit or delete files in `data/raw/`**. It is append-only.
-- Subdirectories by source type: `notion/` (`YYYY-MM-DD-page-title.md`), `linear/`, `meetings/` (`YYYY-MM-DD-topic.md`), `playground-docs/` (research + plan docs from playground repo and `.claude/docs/archived/`), `pdfs/` (extracted text), `web/` (saved research, bookmarks, captures), `repos/` (CLAUDE.md, README, skills, docs scraped via `src/librarian/ingest/scrape_repos.py`; repos configured in `data/raw/repos/repos.txt`), `books/` and `articles/` (formats: [docs/raw-formats.md](docs/raw-formats.md)).
+- Subdirectories by source type: `notion/` (`YYYY-MM-DD-page-title.md`), `linear/`, `meetings/` (`YYYY-MM-DD-topic.md`), `playground-docs/` (research + plan docs from playground repo and `.claude/docs/archived/`), `pdfs/` (extracted text), `web/` (saved research, bookmarks, captures), `youtube/` (channel transcripts via `librarian scrape youtube`; channels in `src/librarian/ingest/youtube_channels.txt`), `repos/` (CLAUDE.md, README, skills, docs scraped via `src/librarian/ingest/scrape_repos.py`; repos configured in `data/raw/repos/repos.txt`), `books/` and `articles/` (formats: [docs/raw-formats.md](docs/raw-formats.md)).
 - Optional `confidence` frontmatter (`high` / `medium` / `low`); default `medium`. `low` contradicting `high` is flagged as a conflict, not applied. Table: [docs/wiki-templates.md](docs/wiki-templates.md).
 - **Self-reported claims:** when a source makes a claim about itself (a vendor about its product, an author about their own tool) and nothing independent confirms it, name the source and write "(self-reported)" inline straight after the claim, whatever the source's confidence.
 

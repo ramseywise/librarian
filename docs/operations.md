@@ -21,7 +21,7 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 ## CLI
 
 - CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|compact-signals|week`,
-  `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|trace|withdraw|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|bookmarks`,
+  `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|trace|withdraw|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|youtube|bookmarks`,
   `librarian courses check|review`, `librarian feedback export|prune`, `librarian users add|list|invite|invites|promote`, `librarian keys create|list|revoke`,
   `librarian db upgrade|check|import-attempts|import-drill-log`, `librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db`,
   `librarian release build|pull|pin|unpin|list`, `librarian mcp [--rebuild]`, `librarian api`. Each is a thin dispatcher to the
@@ -113,6 +113,24 @@ results, progress, learning events, intake answers, placement) and voice signall
 The code-map query API (`make codemap-api`) serves loopback callers with no setup. For any other bind address set
 `CODEMAP_API_TOKEN` (clients send it as a bearer token); without one the process refuses to start. `codemap` skips a repo
 whose HEAD and tree are unchanged since the last index; `--force` re-walks it. `list_repos` shows the indexed commit.
+
+`codemap-watch` mirrors other people's GitHub repos so they can be indexed and audited. The list is
+`src/librarian/tools/codemap/watch_repos.txt` (`on|off | owner/repo | scope`); `--sync-stars` appends new GitHub stars
+as `on` (needs `gh`). Each `on` repo is a blobless clone under `.codemap_watch/` (gitignored, `$CODEMAP_WATCH_DIR`
+overrides), fast-forwarded on every run; a default `codemap` run indexes the mirrors too, under the id `owner--repo`.
+`--changes` prints the commits and diffstat since the last audit and `--mark-audited` moves that mark to HEAD. Nothing in
+a mirror is executed. `--discover` searches GitHub by topic for repos created in the last `--since-days` (default 120)
+with `--min-stars` (default 500), keeps the fastest-growing five per topic (stars per day) that are not on the list and writes `.codemap_watch/candidates.md`;
+it only proposes, and starring is what adds a repo (`librarian jobs run codemap-discover`). `--changes --next N` limits the report to the N repos longest without an audit;
+`/repo-audit` (job `repo-audit`) reads those, writes `.codemap_watch/audits/<date>.md` and marks them audited by name. It compares with the course, the wiki and the prototyping repo's checkout (`$GALACTUS_DIR`, else `../galactus`, read-only), and appends each finding to `.codemap_watch/audits/backlog.md`, the list to triage into issues (Open, Filed, Declined). Each open line carries a provisional priority (`P1` to `P3`); `uv run codemap-watch --backlog` writes `.codemap_watch/audits/overview.md`, the same items ranked by priority and grouped by source repo. `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes.
+
+`librarian scrape youtube` reads `src/librarian/ingest/youtube_channels.txt` and writes transcripts to `data/raw/youtube/`.
+YouTube blocks an address that asks for many transcripts in a short time (about 45 in under two hours did it on
+2026-12-24, and the block still held a day later), so `--max-requests N` stops after N transcript requests and leaves the
+rest for the next run, and a block ends the run after its first refused request. Videos rejected for length go to
+`.cache/youtube-skipped.tsv` (`--skip-file`) and are judged from there next time, so they cost no request unless a cap is
+raised. `make youtube-install` schedules `librarian jobs run youtube-scrape` (15 requests every 6 hours, no model, never
+commits) with launchd; the log is `.claude/logs/youtube-scrape.log` and `make youtube-uninstall` removes it.
 
 `librarian index info [FILE] [--digest]` prints the manifest of the current index build as JSON: build id, schema
 version, embedding model and dimension, build time, the release that built it, size and row counts. `/metrics` carries

@@ -17,3 +17,10 @@
 {"date": "2026-11-19", "op": "ingest", "detail": "llm-fundamentals follow-up (C1-C3): 26 sources -> 1 new, 26 updated; 4 GenAI for Dummies chapters not ingested"}
 {"date": "2026-12-18", "op": "ingest", "detail": "data/raw/web/ -> 7 new, 36 updated, 154 links, 0 conflicts"}
 {"date": "2026-12-18", "op": "ingest", "detail": "data/raw/web/ -> 11 new, 43 updated, 189 links, 0 conflicts"}
+{"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 2 new, 8 updated, 20 links, 0 conflicts"}
+{"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 1 new, 3 updated, 9 links, 0 conflicts"}
+{"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 1 new, 5 updated, 11 links, 0 conflicts"}
+{"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 2 new, 9 updated, 23 links, 0 conflicts"}
+{"date": "2026-12-25", "op": "ingest", "detail": "infoq-system-design-in-ai-native -> 0 new, 1 updated"}
+{"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 3 new, 12 updated, 29 links, 0 conflicts"}
+{"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 1 new, 5 updated, 19 links, 0 conflicts"}

@@ -44,6 +44,10 @@ rendered by `src/librarian/tools/skillsync.py` with the small `VARS` table in th
 `adk-context`, `harness-audit`, `evals-bootstrap`, `codemap` (`codemap` entry point and the MCP
 code-index tools).
 
+`repo-audit`: reads the watched GitHub mirrors (`codemap-watch --changes --next 3`), compares them with the
+course, the wiki and the indexed prototyping repo, and writes `.codemap_watch/audits/<date>.md`. It edits nothing else
+and marks only the repos it read (`codemap-watch --mark-audited <names>`).
+
 `present`: a brief to a one-off talk deck. Calls `librarian present` (the presenter tool: Claude writes the content, `build_deck`
 renders it), then previews with the slides tooling.
 
@@ -84,6 +88,20 @@ yourself; this repo never does):
   <key>StandardOutPath</key><string>/absolute/path/to/librarian/logs/jobs.out</string>
   <key>StandardErrorPath</key><string>/absolute/path/to/librarian/logs/jobs.out</string>
 </dict></plist>
+```
+
+Watched GitHub repos (no model, so no key needed): pull and reindex nightly, look for new repos weekly.
+
+```
+30 6 * * * cd /absolute/path/to/librarian && /opt/homebrew/bin/uv run librarian jobs run codemap-watch >> logs/jobs.out 2>&1
+0 7 * * 1 cd /absolute/path/to/librarian && /opt/homebrew/bin/uv run librarian jobs run codemap-discover >> logs/jobs.out 2>&1
+```
+
+The audit does use the model (three repos a run, capped at $3): weekly works through the list in about five months,
+so run it by hand for the repos you care about first (`/repo-audit owner/repo`).
+
+```
+0 9 * * 6 cd /absolute/path/to/librarian && /opt/homebrew/bin/uv run --extra jobs librarian jobs run repo-audit >> logs/jobs.out 2>&1
 ```
 
 The agent needs `ANTHROPIC_API_KEY` (or a logged-in Claude Code) in the job's environment.

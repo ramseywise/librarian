@@ -2,7 +2,7 @@
 title: Graph Engineering
 tags: [llm, agents, infra, langgraph, concept]
 summary: "The fifth layer of the stack — designing which nodes exist, which transitions are permitted, and how the runtime work graph mutates, so multi-agent work has an organizational structure rather than just more agents."
-updated: 2026-11-10
+updated: 2026-12-25
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--README.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--graph-engineering.md
@@ -13,6 +13,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--05-topology-patterns.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--06-when-not-to-build-a-graph.md
   - data/raw/papers/2026-11-07-building-ai-agents-llms-rag-kgs-ch09-creating-single-multi-agent-systems.md
+  - data/raw/youtube/2026-12-15-aiengineer-warning-this-pull-request-contains-graphic-content-ab69e367-cleaned.md
 ---
 
 # Graph Engineering
@@ -233,6 +234,8 @@ rather than execution topology. The distinction is worth keeping sharp:
 
 Both live in this pillar. See [[Knowledge Graph Retrieval]] for the retrieval side and
 [[Knowledge Graph as Shared Agent Memory]] for where the two senses converge.
+
+One conference talk (AI Engineer, 2026-12-15; auto captions) describes a small embedded graph database used as an evidence store for pull request writing: runs, edits, requests, rationale and checks are nodes, a neighbourhood query gathers the facts around a change into a brief, and the speakers say the brief building is deterministic code so cheaper models can review it. The speaker works for the database's vendor and the cost and quality claims are self-reported; details in [[Verification Loops]].
 
 ## Single- and multi-agent walk-through (Packt chapter 9)
 
