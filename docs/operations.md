@@ -131,7 +131,7 @@ whose HEAD and tree are unchanged since the last index; `--force` re-walks it. `
 `src/librarian/tools/codemap/watch_repos.txt` (`on|off | owner/repo | scope`); `--sync-stars` appends new GitHub stars
 as `on` (needs `gh`). Each `on` repo is a blobless clone under `.codemap_watch/` (gitignored, `$CODEMAP_WATCH_DIR`
 overrides), fast-forwarded on every run; a default `codemap` run indexes the mirrors too, under the id `owner--repo`.
-`--changes` prints the commits and diffstat since the last audit and `--mark-audited` moves that mark to HEAD. Nothing in
+`--changes` prints the commits and diffstat since the last audit, `--diff SHA --only owner/repo` prints one of those commits' patch (capped at 600 lines; the audit job reads commits this way, with no git rule), and `--mark-audited` moves that mark to HEAD. Nothing in
 a mirror is executed. `--discover` searches GitHub by topic for repos created in the last `--since-days` (default 120)
 with `--min-stars` (default 500), keeps the fastest-growing five per topic (stars per day) that are not on the list and writes `.codemap_watch/candidates.md`;
 it only proposes, and starring is what adds a repo (`librarian jobs run codemap-discover`). `--changes --next N` limits the report to the N repos longest without an audit;

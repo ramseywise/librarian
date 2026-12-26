@@ -19,6 +19,7 @@ Usage:
     uv run codemap-watch --sync-stars         # add new GitHub stars to the watchlist (needs gh)
     uv run codemap-watch --changes            # what moved since the last audit
     uv run codemap-watch --changes --next 3   # only the 3 repos longest without an audit
+    uv run codemap-watch --diff SHA --only owner/repo   # one commit's patch, capped
     uv run codemap-watch --mark-audited [REPO ...]
     uv run codemap-watch --only owner/repo    # limit any of the above to named repos
     uv run codemap-watch --discover           # new, fast-growing repos not on the list (needs gh)
@@ -44,7 +45,7 @@ import structlog
 
 from librarian.config import discover_root
 from librarian.log_config import configure_logging
-from librarian.sanitize import code_span, sanitize_text
+from librarian.sanitize import code_span, sanitize_text, strip_invisible
 
 log = structlog.get_logger()
 
@@ -57,6 +58,9 @@ CLONE_TIMEOUT_S = 600
 GIT_TIMEOUT_S = 120
 MAX_LOG_LINES = 40
 MAX_SUBJECT_CHARS = 200
+# `--diff` prints one commit's patch, capped: past this the audit reads the files in the checkout.
+MAX_DIFF_LINES = 600
+_SHA = re.compile(r"[0-9a-fA-F]{7,40}")
 CANDIDATES_FILENAME = "candidates.md"
 AUDITS_DIRNAME = "audits"
 BACKLOG_FILENAME = "backlog.md"
@@ -260,6 +264,46 @@ def changes(repo: WatchedRepo, mirror: Path, state: dict[str, dict[str, str]]) -
         + ("\n" if shown else "")
         + more
         + stat
+    )
+
+
+def commit_diff(repo: WatchedRepo, mirror: Path, sha: str) -> str | None:
+    """One commit's subject, diff stat and patch in `repo`'s mirror, the patch capped at
+    MAX_DIFF_LINES, or None when `sha` is not a commit on the mirrored HEAD's history.
+
+    The audit job reads a commit this way instead of through a git rule of its own: `sha` must
+    look like a hash (so it can never be read as an option) and be an ancestor of the pulled HEAD,
+    and every line is stripped of invisible characters, since the patch is a stranger's text."""
+    if not _SHA.fullmatch(sha):
+        return None
+    head = load_state(mirror).get(repo.full_name, {}).get("head")
+    checkout = mirror / repo.slug
+    if not head or not checkout.is_dir():
+        return None
+    full = (
+        _git(["rev-parse", "--verify", "--quiet", f"{sha}^{{commit}}"], cwd=checkout) or ""
+    ).strip()
+    if not full or _git(["merge-base", "--is-ancestor", full, head], cwd=checkout) is None:
+        return None
+    subject = _git(["log", "-1", "--format=%s", full], cwd=checkout) or ""
+    stat = _git(["show", "--format=", "--stat", "--stat-width=100", full], cwd=checkout) or ""
+    patch = _git(
+        ["show", "--format=", "--patch", "--no-color", "--no-ext-diff", "--no-textconv", full],
+        cwd=checkout,
+    )
+    lines = [strip_invisible(line) for line in (patch or "").splitlines()]
+    shown = lines[:MAX_DIFF_LINES]
+    more = (
+        f"... {len(lines) - len(shown)} more line(s); read the files at {checkout}\n"
+        if len(lines) > len(shown)
+        else ""
+    )
+    return (
+        f"## {repo.full_name} {full[:12]} {code_span(subject, MAX_SUBJECT_CHARS)}\n"
+        + stat
+        + "\n".join(shown)
+        + ("\n" if shown else "")
+        + more
     )
 
 
@@ -572,6 +616,9 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--sync-stars", action="store_true", help="add new GitHub stars as `on`")
     mode.add_argument("--changes", action="store_true", help="what moved since the last audit")
     mode.add_argument(
+        "--diff", metavar="SHA", help="one commit's patch (capped); needs --only OWNER/REPO"
+    )
+    mode.add_argument(
         "--discover", action="store_true", help="propose new fast-growing repos (writes a report)"
     )
     mode.add_argument(
@@ -647,6 +694,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.next:
             reports = reports[: args.next]
         print("\n".join(reports) if reports else "nothing moved since the last audit")
+        return 0
+
+    if args.diff:
+        if len(repos) != 1 or not args.only:
+            print("--diff needs exactly one repo: --only OWNER/REPO", file=sys.stderr)
+            return 1
+        report = commit_diff(repos[0], mirror, args.diff)
+        if report is None:
+            print(f"{args.diff}: not a commit in the {repos[0].full_name} mirror", file=sys.stderr)
+            return 1
+        print(report, end="")
         return 0
 
     if args.mark_audited is not None:

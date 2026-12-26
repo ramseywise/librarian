@@ -12,6 +12,7 @@ from librarian.jobs.runner import (
     JOBS,
     Job,
     build_options,
+    denied_calls,
     main,
     run_job,
     without_session_marker,
@@ -196,6 +197,8 @@ def test_repo_audit_writes_its_report_and_nothing_else() -> None:
     assert _permitted("repo-audit", "Bash", "uv run codemap-watch --changes --next 3")
     assert _permitted("repo-audit", "Bash", "uv run codemap-watch --mark-audited o/r")
     assert _permitted("repo-audit", "Bash", "uv run codemap-watch --backlog")
+    assert _permitted("repo-audit", "Bash", "uv run codemap-watch --diff abc1234 --only o/r")
+    assert not _permitted("repo-audit", "Bash", "git -C .codemap_watch/o--r diff HEAD~1")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --sync-stars")
     assert not _permitted("repo-audit", "Bash", "uv run codemap-watch --discover")
@@ -272,3 +275,20 @@ def test_session_marker_helper_is_harmless_when_unset(monkeypatch: pytest.Monkey
     with without_session_marker():
         assert "CLAUDECODE" not in os.environ
     assert "CLAUDECODE" not in os.environ
+
+
+def test_denied_calls_name_the_tool_and_hide_private_paths() -> None:
+    long_command = "git diff " + "x" * 400
+    rows = denied_calls(
+        [
+            {"tool_name": "Bash", "tool_use_id": "t1", "tool_input": {"command": long_command}},
+            {"tool_name": "Read", "tool_input": {"file_path": "data/wiki/private/meta/x.md"}},
+            "not a dict",
+        ]
+    )
+    assert [r["tool"] for r in rows] == ["Bash", "Read", "?"]
+    assert rows[0]["input"].startswith('{"command": "git diff xxx')
+    assert len(rows[0]["input"]) == 200 and rows[0]["input"].endswith("...")
+    assert "private" not in rows[1]["input"].replace("<private path>", "")
+    assert "meta/x.md" not in rows[1]["input"]
+    assert denied_calls(None) == []

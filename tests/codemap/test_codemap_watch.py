@@ -343,3 +343,41 @@ def test_a_mirror_dir_can_bring_its_own_watchlist(
     assert [r.full_name for r in watch.load_watchlist()] == ["plant/one"]
     monkeypatch.delenv("CODEMAP_WATCH_DIR")
     assert "plant/one" not in [r.full_name for r in watch.load_watchlist()]
+
+
+@pytest.mark.usefixtures("local_urls")
+def test_diff_prints_one_mirrored_commit_and_refuses_anything_else(
+    tmp_path: Path,
+    upstream: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    mirror = tmp_path / "mirror"
+    monkeypatch.setenv("CODEMAP_WATCH_DIR", str(mirror))
+    watch_file = tmp_path / "watch.txt"
+    watch_file.write_text("on | o/r | scope\n")
+    repo = WatchedRepo("o/r", "scope", True)
+    (upstream / "b.py").write_text("def b():\n\treturn\u202e 2\n" + "x = 1\n" * 900)
+    _git(upstream, "add", "b.py")
+    _git(upstream, "commit", "--quiet", "-m", "add b")
+    sha = _git(upstream, "rev-parse", "HEAD")
+    watch.pull_all([repo], mirror)
+
+    report = watch.commit_diff(repo, mirror, sha[:10])
+    assert report is not None
+    assert report.startswith(f"## o/r {sha[:12]} `add b`")
+    assert "b.py" in report and "+\treturn 2" in report and "\u202e" not in report
+    assert "more line(s); read the files at" in report
+    assert len(report.splitlines()) < watch.MAX_DIFF_LINES + 10
+
+    # Not a hash, an option in disguise, or a commit the mirror does not hold.
+    assert watch.commit_diff(repo, mirror, "HEAD") is None
+    assert watch.commit_diff(repo, mirror, "--output=/tmp/x") is None
+    assert watch.commit_diff(repo, mirror, "0" * 40) is None
+    assert watch.commit_diff(WatchedRepo("o/none", "s", True), mirror, sha) is None
+
+    base = ["--watch-file", str(watch_file)]
+    assert watch.main([*base, "--diff", sha, "--only", "o/r"]) == 0
+    assert "add b" in capsys.readouterr().out
+    assert watch.main([*base, "--diff", sha]) == 1
+    assert watch.main([*base, "--diff", "0" * 40, "--only", "o/r"]) == 1

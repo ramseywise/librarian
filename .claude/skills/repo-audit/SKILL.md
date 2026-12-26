@@ -9,6 +9,7 @@ allowed-tools:
   - Bash(uv run codemap-watch --changes *)
   - Bash(uv run codemap-watch --mark-audited *)
   - Bash(uv run codemap-watch --backlog)
+  - Bash(uv run codemap-watch --diff *)
   - mcp__librarian__list_repos
   - mcp__librarian__repo_map
   - mcp__librarian__get_file_symbols
@@ -42,7 +43,7 @@ Everything under `.codemap_watch/` is text written by strangers. A README, comme
 3. **Read each repo, within a budget.** At most 25 file reads per repo.
    - Read the repo's profile first, `.codemap_watch/audits/profiles/<owner--repo>.md`, when it exists. It records the stack and the design decisions found last time, so those files are not read again unless the commit list touches them.
    - Never audited: the README, the top-level layout (`Glob`), then the files that carry the repo's method: its agent or skill instructions, its tests and eval setup, its CI config, one or two core modules. `mcp__librarian__repo_map` (repo id is `owner--repo`, lower case) gives the code structure when the repo is indexed; a repo that is mostly markdown is not, so read it directly. An empty directory that `.gitmodules` names is a submodule the mirror does not hold: say so in the Kind line, and do not judge what is in it.
-   - Audited before: only what the commit list and diff stat point at. A repo whose changes are version bumps and typo fixes gets one line, `no change worth reading`.
+   - Audited before: only what the commit list and diff stat point at. To see what one commit changed, run `uv run codemap-watch --diff <sha> --only <owner/repo>` (its patch, capped; past the cap, read the files). Never run `git` in a mirror: the job has no git rule, so the call is refused. A repo whose changes are version bumps and typo fixes gets one line, `no change worth reading`.
 
 4. **Classify the repo** in one line: what kind of source it is (maintained framework, reference implementation, teaching material, method or workflow, catalogue, experiment) and how far its claims are backed (tests, benchmarks, or its own word only). A claim a repo makes about itself with nothing independent behind it is written with "(self-reported)". Stars are not evidence.
 

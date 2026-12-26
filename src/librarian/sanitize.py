@@ -26,6 +26,12 @@ def sanitize_text(text: str, limit: int = 200) -> str:
     return " ".join(kept.split())[:limit]
 
 
+def strip_invisible(line: str) -> str:
+    """One line of a multi-line text (a patch, a file) with its Cc and Cf characters dropped,
+    tabs and spacing kept, so indentation and code read as they were."""
+    return "".join(ch for ch in line if ch == "\t" or not _is_invisible(ch))
+
+
 def code_span(text: str, limit: int = 200) -> str:
     """`text` sanitised and wrapped in a Markdown code span; backticks inside become apostrophes."""
     return f"`{sanitize_text(text, limit).replace('`', chr(39))}`"
