@@ -146,8 +146,11 @@ def test_depth_subject_and_topic_are_kept_and_never_sent(tmp_path: Path) -> None
         "- {prompt: Tagged?, options: [a, b], answer: a, depth: deep, "
         "subject: programming, topic: hashing}\n"
         "- {prompt: Plain?, options: [a, b], answer: a}\n"
+        "- {prompt: Round?, options: [a, b], answer: a, depth: technique}\n"
     )
-    tagged, plain = quiz.load(_file(tmp_path, body), set())
+    path = _file(tmp_path, body)
+    tagged, plain, technique = quiz.load(path, set())
+    assert technique.depth == "technique" and not quiz.problems_in(path, set())
     assert (tagged.depth, tagged.subject, tagged.topic) == ("deep", "programming", "hashing")
     assert (plain.depth, plain.subject, plain.topic) == ("", "", "")
     assert not {"depth", "subject", "topic"} & set(quiz.public_payload(tagged, None))
@@ -160,7 +163,9 @@ def test_an_illegal_depth_or_unknown_subject_is_a_problem(tmp_path: Path) -> Non
     )
     path = _file(tmp_path, body)
     lines = quiz.problems_in(path, set(), {"programming"})
-    assert any("question 1: depth 'hard' is not one of intro, core, deep" in p for p in lines)
+    assert any(
+        "question 1: depth 'hard' is not one of intro, core, deep, technique" in p for p in lines
+    )
     assert any("question 2: subject 'cooking' is not a course" in p for p in lines)
     # Without the course names the subject is not checked, and the lenient loader drops only the bad depth.
     assert not any("subject" in p for p in quiz.problems_in(path, set()))

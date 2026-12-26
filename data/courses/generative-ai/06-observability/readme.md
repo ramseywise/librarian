@@ -37,7 +37,7 @@ What a good grader is, how to calibrate a judge, and how to read a result with n
 
 ## Start here
 
-1. Read notes 01–04 in order: trace, score, judge at scale, query.
+1. New to tracing? Read [note 00](notes/00-observability-in-plain-language.md) first: trace, span, score, dataset and run in plain words, with the names each tool uses. Then read notes 01–04 in order: trace, score, judge at scale, query.
 2. Read 05 for the contract that makes 01–04 possible on one system, then 06 for what the same traces cost and how long they took.
 3. For the theory behind any score here, follow the links into [generative-ai/08-eval](../08-eval/readme.md).
 4. Keep the [rules of thumb](#rules-of-thumb) as the one-page summary, and use the [deck](#deck) to revise.
@@ -47,7 +47,7 @@ What a good grader is, how to calibrate a judge, and how to read a result with n
 ```
 README.md      this file: overview, start here, syllabus, rules of thumb, resource map
 references.md  every source the notes cite, mapped to notes, with licences
-notes/         01–06, the course; code inline
+notes/         00–06, the course; code inline
 practice/      the stubbed agent and synthetic traces, and the check that runs every block
 slides/        the lecture deck
 sources/       the AgentOps paper and the dashboard figure
@@ -59,6 +59,7 @@ sources/       the AgentOps paper and the dashboard figure
 
 | # | Note | Covers |
 |---|---|---|
+| 0 | [Observability in plain language](notes/00-observability-in-plain-language.md) | The intro unit: why a log is not enough; trace, span and session, with each tool's name for them; score; dataset and run; cost and latency as things you observe; observability versus eval. No code to run |
 | 1 | [Tracing with Langfuse](notes/01-tracing-with-langfuse.md) | Reading one turn as a tree; session, trace, observation and score; SDK v5 wiring, `@observe`, `CallbackHandler`; the `ContextVar` pattern for tools; OpenTelemetry; online scores and what they miss; masking and sampling |
 | 2 | [Scoring, datasets and experiments](notes/02-scoring-datasets-experiments.md) | Golden dataset; `run_experiment`; judge in code vs managed evaluators; embedding similarity; reading two versions by category; the bootstrap interval; a release gate with floors |
 | 3 | [Judge pipelines over trace exports](notes/03-judge-pipelines-over-trace-exports.md) | ETL from exported traces; one judge per failure mode; evidence-first grounding schema; gated verification; lenient vs strict A/B; cost; what recall a second stage can lose |

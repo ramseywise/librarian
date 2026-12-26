@@ -28,7 +28,7 @@ No book has a chapter on LLM observability that this pillar relies on. The two f
 
 | | Book, chapter | Cost | Notes | Use it for |
 |---|---|---|---|---|
-| ★ | Beyer, Jones, Petoff, Murphy (eds), *Site Reliability Engineering*, [ch 6 Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) | Free online | 06 | The four golden signals (latency, traffic, errors, saturation), and why tails matter more than means |
+| ★ | Beyer, Jones, Petoff, Murphy (eds), *Site Reliability Engineering*, [ch 6 Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) | Free online | 00, 06 | The four golden signals (latency, traffic, errors, saturation), and why tails matter more than means |
 | | Iusztin and Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 2 Tooling and Installation. Chapter PDF in `../01-llm-fundamentals/sources/llm-engineers-handbook/` | Proprietary, personal copy | 01 | Why prompt chains need traces rather than logs, and the tool landscape (Opik, Langfuse, Galileo, LangSmith). Notes cite it as `(*LLM Engineer's Handbook*, ch. 2)` |
 | | Beyer, Murphy, Rensin, Kawahara, Thorne (eds), *The Site Reliability Workbook*, [ch 5 Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) | Free online | 06 | Turning a target into an alert, the next step after note 06's threshold replay |
 
@@ -50,9 +50,9 @@ Free unless marked. None is required: `practice/` needs no account or key.
 
 | Course | Platform, cost | Where | Notes | Use it for |
 |---|---|---|---|---|
-| ★ Langfuse Academy | Langfuse, free docs | [academy](https://langfuse.com/academy), start at [tracing](https://langfuse.com/academy/tracing) and [monitoring](https://langfuse.com/academy/monitoring) | 01, 02, 06 | The vendor's account of the loop, with the hosted UI this pillar replaces with fakes |
-| *Introduction to LangSmith* | LangChain Academy, free | [course](https://academy.langchain.com/courses/intro-to-langsmith) | 01, 02 | The same ideas on the alternative platform; pairs with [04-agentic-frameworks 05](../04-agentic-frameworks/notes/05-langsmith.md) |
-| *Evaluating AI Agents* | DeepLearning.AI with Arize AI, free during the platform beta | [course](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) | 01, 02, 03 | Tracing, then evaluating, one agent end to end on a different tool |
+| ★ Langfuse Academy | Langfuse, free docs | [academy](https://langfuse.com/academy), start at [tracing](https://langfuse.com/academy/tracing) and [monitoring](https://langfuse.com/academy/monitoring) | 00, 01, 02, 06 | The vendor's account of the loop, with the hosted UI this pillar replaces with fakes |
+| *Introduction to Agent Observability & Evaluations* (formerly *Introduction to LangSmith*) | LangChain Academy, free | [course](https://academy.langchain.com/courses/intro-to-langsmith) | 00, 01, 02 | The same ideas on the alternative platform; pairs with [04-agentic-frameworks 05](../04-agentic-frameworks/notes/05-langsmith.md) |
+| *Evaluating AI Agents* | DeepLearning.AI with Arize AI, free during the platform beta | [course](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) | 00, 01, 02, 03 | Tracing, then evaluating, one agent end to end on a different tool |
 | *Automated Testing for LLMOps* | DeepLearning.AI, free during the platform beta | [course](https://www.deeplearning.ai/short-courses/automated-testing-llmops/) | 02 | Putting a release gate in CI |
 | *Quality and Safety for LLM Applications* | DeepLearning.AI, free during the platform beta | [course](https://www.deeplearning.ai/short-courses/quality-safety-llm-applications/) | 01, 05 | Online heuristics for injection, leakage and refusals |
 

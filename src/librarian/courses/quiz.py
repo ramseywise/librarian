@@ -16,7 +16,8 @@ The three formats are the levels of one topic: multiple choice (1, recognise), f
 (2, recall) and worked problems (3, calculate).
 
 Three optional fields place a question for the intake quiz and the syllabus, and none of them is
-a level: `depth` (`librarian.courses.depth`: intro, core or deep), `subject` (the course the
+a level: `depth` (`librarian.courses.depth`: intro, core or deep, or `technique` for a question on
+interview technique, which the intake quiz never draws), `subject` (the course the
 question tests, when that is not the course its file sits in, as with the interviewing bank) and
 `topic` (a free label within the subject).
 
@@ -35,7 +36,7 @@ from typing import Any
 
 import frontmatter
 
-from librarian.courses.depth import DEPTHS, depth_of
+from librarian.courses.depth import QUESTION_DEPTHS, question_depth_of
 from librarian.log_config import get_logger
 
 log = get_logger(__name__)
@@ -155,8 +156,8 @@ def parse_question(
     if lesson and lessons is not None and lesson not in lessons:
         problems.append(f"lesson {lesson!r} is not in this module")
     depth = raw.get("depth")
-    if depth is not None and not depth_of(depth):
-        problems.append(f"depth {depth!r} is not one of {', '.join(DEPTHS)}")
+    if depth is not None and not question_depth_of(depth):
+        problems.append(f"depth {depth!r} is not one of {', '.join(QUESTION_DEPTHS)}")
     subject = _text(raw.get("subject"))
     if subject and subjects is not None and subject not in subjects:
         problems.append(f"subject {subject!r} is not a course")
@@ -171,7 +172,7 @@ def parse_question(
         lesson=lesson,
         tolerance=tolerance,
         hint=_text(raw.get("hint")) if options_raw is None else "",
-        depth=depth_of(depth),
+        depth=question_depth_of(depth),
         subject=subject,
         topic=_text(raw.get("topic")),
     ), []

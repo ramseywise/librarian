@@ -52,12 +52,13 @@ source: learn-ai-engineering/generative-ai/09-llms-from-scratch/references.md
 | Resource | Why | Maps to |
 |---|---|---|
 | Karpathy, [*Neural Networks: Zero to Hero*](https://karpathy.ai/zero-to-hero.html), snapshot in [`practice/nn-zero-to-hero/`](practice/nn-zero-to-hero/) (MIT licence) | The spine of this pillar. These chapters are written to go with it | all |
-| Karpathy, [micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0) | Backpropagation, spelled out | [01](notes/01-micrograd.md) |
+| Karpathy, [micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0) | Backpropagation, spelled out | [00](notes/00-from-scratch-in-plain-language.md), [01](notes/01-micrograd.md) |
+| Sanderson (3Blue1Brown), [But what is a Neural Network?](https://3blue1brown.com/lessons/neural-networks), [Gradient descent, how neural networks learn](https://3blue1brown.com/lessons/gradient-descent), [Backpropagation, intuitively](https://3blue1brown.com/lessons/backpropagation) | Networks, the cost function and backpropagation in pictures, with no code | [00](notes/00-from-scratch-in-plain-language.md) |
 | Karpathy, makemore lectures: [1](https://www.youtube.com/watch?v=PaCmpygFfXo), [2](https://www.youtube.com/watch?v=TCH_1BHY58I), [3](https://www.youtube.com/watch?v=P6sfmUTpUmc), [4](https://www.youtube.com/watch?v=q8SA3rM6ckI), [5](https://www.youtube.com/watch?v=t3YJ5hKiMQ0) | From bigrams to a WaveNet-style tree | [02](notes/02-makemore.md) |
 | ★ Karpathy, [Let's build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) and [Let's reproduce GPT-2 (124M)](https://www.youtube.com/watch?v=l8pRSuU81PU) | Lecture numbers in the chapter were checked against the transcripts | [03](notes/03-nanogpt.md) |
 | Karpathy, [Let's build the GPT tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) | BPE, the piece this pillar skips, and the opening of [LLM fundamentals](../01-llm-fundamentals/readme.md) | [03](notes/03-nanogpt.md) |
 | 3Blue1Brown, [Neural networks](https://www.3blue1brown.com/topics/neural-networks) | The visual intuition for backpropagation and attention | [01](notes/01-micrograd.md), [03](notes/03-nanogpt.md) |
-| Alammar, [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) | Pictures of every tensor in the 2017 block | [03](notes/03-nanogpt.md) |
+| Alammar, [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) | Pictures of every tensor in the 2017 block | [00](notes/00-from-scratch-in-plain-language.md), [03](notes/03-nanogpt.md) |
 | Rush et al., [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) | The 2017 paper, line by line, with encoder and cross-attention | [03](notes/03-nanogpt.md) |
 | Stanford [CS224N](https://web.stanford.edu/class/cs224n/) | The academic course: language models, RNNs, attention, transformers | [02](notes/02-makemore.md), [03](notes/03-nanogpt.md) |
 | fast.ai, [Practical Deep Learning](https://course.fast.ai) | The top-down complement to this bottom-up pillar | [01](notes/01-micrograd.md) |

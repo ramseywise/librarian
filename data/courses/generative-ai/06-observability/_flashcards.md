@@ -90,6 +90,27 @@ cards:
 - front: Why is the router the wrong first target?
   back: Protect the cache first, cap the loops, batch the judges, then test cheaper models through the release gate.
   lesson: generative-ai/06-observability/notes/06-cost-and-latency-dashboards
+- front: Why is a service log not enough for an LLM agent?
+  back: Agent failures often return success on every call. The failure is in the sequence of steps, and the turn cannot be replayed because outputs vary, so you need a record of each step.
+  lesson: generative-ai/06-observability/notes/00-observability-in-plain-language
+- front: What is a trace, and what is a span?
+  back: A trace is one request end to end, as a tree of timed steps. A span, called an observation in Langfuse and a run in LangSmith, is one of those steps.
+  lesson: generative-ai/06-observability/notes/00-observability-in-plain-language
+- front: What is a score?
+  back: A judgement attached to a trace or step after the fact, from code, a model judge or a person.
+  lesson: generative-ai/06-observability/notes/00-observability-in-plain-language
+- front: What is the difference between online and offline scoring?
+  back: Offline scores a fixed dataset before a change ships. Online scores live traffic after it ships, usually without reference answers.
+  lesson: generative-ai/06-observability/notes/00-observability-in-plain-language
+- front: What do a dataset and a run give you?
+  back: The same questions asked of two agent versions, each item linked to its trace and scores, so you can compare the versions item by item.
+  lesson: generative-ai/06-observability/notes/00-observability-in-plain-language
+- front: Why report p95 and not the mean latency?
+  back: The mean blends a rare slow tail into the middle and describes no real customer. The p95 shows the bad but regular experience.
+  lesson: generative-ai/06-observability/notes/00-observability-in-plain-language
+- front: How do observability and eval differ?
+  back: Observability collects and reads the evidence. Eval judges it. What you can judge later is fixed by what you log now.
+  lesson: generative-ai/06-observability/notes/00-observability-in-plain-language
 - front: What is the difference between a trace and an observation?
   back: A trace is one request end to end, and observations are the spans, generations and tool calls nested in it. The root observation supplies the trace's input and output
   lesson: generative-ai/06-observability/notes/01-tracing-with-langfuse

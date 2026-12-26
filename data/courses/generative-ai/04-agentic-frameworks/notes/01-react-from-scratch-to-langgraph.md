@@ -23,6 +23,8 @@ source: learn-ai-engineering/generative-ai/04-agentic-frameworks/notes/01-react-
 
 An agent framework is a set of decisions someone else made about a loop you could write yourself. This chapter writes that loop by hand, watches it fail in the ways real agents fail, then rebuilds it as a two-node LangGraph `StateGraph` so you can point at exactly which lines the framework took over. The same research agent, built here, runs through every chapter of this pillar: persisted and paused in [note 02](02-agentic-search-persistence-streaming.md), given memory in [note 03](03-long-term-memory-with-langgraph.md), rebuilt on Google ADK in [note 04](04-google-adk.md), traced in [note 05](05-langsmith.md), and measured against the others in [note 06](06-framework-selection.md).
 
+If the words graph, state, checkpoint or interrupt are new, read [note 00](00-frameworks-in-plain-language.md) first: it defines them with nothing to run.
+
 Course: DeepLearning.AI, *AI Agents in LangGraph* (Harrison Chase, Rotem Weiss), lessons L1 and L2. The theory of why an agent is a cyclic graph is in [ai-engineering/05-graph-engineering 02 — graph primitives](../../../ai-engineering/05-graph-engineering/notes/02-graph-primitives.md) and [03 — state and reducers](../../../ai-engineering/05-graph-engineering/notes/03-state-and-reducers.md). This chapter is the mechanics.
 
 ---

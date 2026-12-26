@@ -22,6 +22,8 @@ source: learn-ai-engineering/generative-ai/09-llms-from-scratch/notes/01-microgr
 
 Every network you have trained so far ended with `loss.backward()`, and something filled in millions of gradients. By the end of this chapter you will have written that something, in about 100 lines of plain Python, and it will agree with PyTorch to every printed digit.
 
+If you have not trained a network yet, read [note 00](00-from-scratch-in-plain-language.md) first: it defines loss, gradient and the training loop, and says what these chapters assume.
+
 This is the first of three chapters on Karpathy's *Neural Networks: Zero to Hero*, and they tell one story: build the whole stack by hand so that nothing underneath a language model stays magic. This one builds the engine for gradients. [makemore](02-makemore.md) uses it to build character-level language models and shows how to keep deep ones trainable. [nanoGPT](03-nanogpt.md) ends at a working GPT. Watch the lectures and code along in the notebooks; these chapters are what to come back to.
 
 The whole idea is one picture. A computation is a graph, each node knows only its own derivative, and gradients flow backward from the output, multiplied along the way.

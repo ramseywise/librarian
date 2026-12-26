@@ -110,6 +110,7 @@ def test_the_pool_holds_tagged_public_multiple_choice_only(tmp_path: Path) -> No
             "prompt: Worked?, answer: '3', depth: core",
             _q("Elsewhere", "depth: deep, subject: da"),
             _q("Not offered", "depth: core, subject: cooking"),
+            _q("Interview technique", "depth: technique"),
         ],
     )
     _quiz(tmp_path, "private/ds/01-stats", [_q("Private overlay")])
@@ -117,6 +118,7 @@ def test_the_pool_holds_tagged_public_multiple_choice_only(tmp_path: Path) -> No
     pool = placement.build_pool(tmp_path, ["ds", "da"])
     prompts = {q.question.prompt for q in placement.by_key(pool).values()}
     assert prompts == {"Tagged?", "Elsewhere?"}
+    assert set(pool["ds"]) == {"core"}  # `technique` is a legal tag that places nobody
     assert [q.module for q in pool["da"]["deep"]] == ["ds/01-stats"]
     assert all(k.startswith(placement.KEY_PREFIX) for k in placement.by_key(pool))
 
