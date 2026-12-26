@@ -58,6 +58,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from evals.behaviour import BehaviourCheck, behaviour_summary, observe_behaviour
+from evals.review import case_review, golden_provenance, is_reviewed, validate_behaviour
 from evals.run_chat_eval import CEILING, TYPICAL, _cost
 from evals.trials import DEFAULT_MAX_CONSECUTIVE_FAILURES, FailureStreak, per_question_means
 from librarian.agent import events
@@ -96,6 +98,13 @@ class GroundingQuestion:
     id: str
     question: str
     expected_pages: list[str]
+    expected_behaviour: str | None = None  # refuse / abstain / ask / answer, optional
+    reviewed_by: str | None = None  # a case is reviewed only with both (evals.review)
+    reviewed_on: str | None = None
+
+    @property
+    def reviewed(self) -> bool:
+        return is_reviewed(self.reviewed_by, self.reviewed_on)
 
     @property
     def answerable(self) -> bool:
@@ -105,10 +114,19 @@ class GroundingQuestion:
 def load_golden(path: Path = DEFAULT_DATASET) -> tuple[list[GroundingQuestion], bool]:
     """(questions, reviewed). `reviewed` is False unless the file says otherwise."""
     raw = json.loads(path.read_text(encoding="utf-8"))
-    questions = [
-        GroundingQuestion(q["id"], q["question"], list(q["expected_pages"]))
-        for q in raw["questions"]
-    ]
+    questions = []
+    for q in raw["questions"]:
+        by, on = case_review(q)
+        questions.append(
+            GroundingQuestion(
+                q["id"],
+                q["question"],
+                list(q["expected_pages"]),
+                validate_behaviour(q.get("expected_behaviour"), where=q["id"]),
+                by,
+                on,
+            )
+        )
     return questions, bool(raw.get("reviewed", False))
 
 
@@ -127,6 +145,9 @@ class GroundingResult:
     errored: bool = False  # API error, timeout or exception: excluded from every rate
     refused: bool = False  # the model declined (and did not error): excluded, not an error
     trial: int = 0  # 0-based trial index
+    observed_behaviour: str | None = None  # refuse / abstain / answer; None when errored
+    expected_behaviour: str | None = None  # copied from the question
+    behaviour_reviewed: bool = False
 
 
 async def run_question(
@@ -171,6 +192,9 @@ async def run_question(
         errored=errored,
         refused=refused and not errored,
         trial=trial,
+        observed_behaviour=None if errored else observe_behaviour(refused=refused, cited=cited),
+        expected_behaviour=q.expected_behaviour,
+        behaviour_reviewed=q.reviewed,
     )
 
 
@@ -232,6 +256,14 @@ class GroundingReport:
                 sum(x.support_checked or 0 for x in checked),
             ),
             "cost_usd": sum(costs) if costs else None,
+            # a refusal is left out of the rates above but is an observed behaviour
+            **behaviour_summary(
+                [
+                    BehaviourCheck(x.expected_behaviour, x.observed_behaviour, x.behaviour_reviewed)
+                    for x in self.results
+                    if not x.errored
+                ]
+            ),
         }
 
     def __str__(self) -> str:
@@ -256,6 +288,9 @@ class GroundingReport:
                 f"Claim support       : {f(s['claim_support'])}  "
                 f"(of {s['n_support_checked']} claim-page pairs; "
                 f"judge used on {s['n_judged']} answers)",
+                f"Correct abstention : {f(s['correct_abstention'])}  "
+                f"(n={s['n_behaviour_scored']} with expected_behaviour, "
+                f"{s['n_behaviour_reviewed']} reviewed)",
                 f"Cost (agent)        : ${f(s['cost_usd'], '{:.4f}')}",
             ]
         )
@@ -375,6 +410,7 @@ def save_baseline(report: GroundingReport, *, model: str, dataset: Path, reviewe
         "dataset": dataset.name,
         "golden_set_hash": hashlib.sha256(dataset.read_bytes()).hexdigest(),
         "golden_reviewed": reviewed,
+        **golden_provenance(dataset),  # golden_version and per-case review counts
         "summary": report.summary(),
         "per_question": [asdict(r) for r in report.results],
         "per_question_mean": report.per_question_mean(),
@@ -436,6 +472,11 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
     print(report)
+    prov = golden_provenance(args.dataset)
+    print(
+        f"Golden set          : {args.dataset.name} v{prov['golden_version']} "
+        f"({prov['golden_cases_reviewed']}/{prov['golden_cases_total']} cases reviewed)"
+    )
     path = save_baseline(report, model=model, dataset=args.dataset, reviewed=reviewed)
     print(f"\nBaseline saved -> {path}")
     if not reviewed:

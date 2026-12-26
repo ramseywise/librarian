@@ -17,6 +17,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 from collections.abc import Iterator
@@ -81,10 +82,14 @@ REPO_AUDIT_TOOLS = [
     "Bash(uv run codemap-watch --changes:*)",
     "Bash(uv run codemap-watch --mark-audited:*)",
     "Bash(uv run codemap-watch --backlog)",
-    "Write(.codemap_watch/audits/**)",
-    # The backlog is one growing file that Ramsey also edits (ticking off filed items), so it is
-    # edited in place, never rewritten whole.
-    "Edit(.codemap_watch/audits/backlog.md)",
+    # A commit's patch comes through codemap-watch, never a git rule: `Bash(git diff:*)` would admit
+    # any diff in any repo, while `--diff` takes only a hash on a mirror's history and caps it.
+    "Bash(uv run codemap-watch --diff:*)",
+    # Claude Code checks Write against Edit rules: a `Write(path)` allow rule matches nothing, which
+    # is why the job never saved a report until this rule became `Edit(...)` (checked 2026-12-26,
+    # claude-agent-sdk 0.2.200). The skill, not a rule, keeps the backlog edited in place (Ramsey
+    # ticks items off in it), because Edit(path) also admits a whole rewrite.
+    "Edit(.codemap_watch/audits/**)",
 ]
 # The prototyping repo the audit compares against: its markdown, hooks and templates are not in
 # the code index, so the job reads the checkout itself. Read-only: no job has a write rule there.
@@ -92,7 +97,7 @@ PROTOTYPING_REPO_ENV = "GALACTUS_DIR"
 PROTOTYPING_REPO_SIBLING = "galactus"
 WEEKLY_MAKE = ["Bash(make review-findings)", "Bash(make signals)", "Bash(make deck-check)"]
 # The agent compiles into the wiki and nowhere else; the manifest is written by `ingest mark`.
-FEEDS_INGEST_WRITE = ["Write(data/wiki/**)", "Edit(data/wiki/**)"]
+FEEDS_INGEST_WRITE = ["Edit(data/wiki/**)"]  # Edit rules cover Write too (see REPO_AUDIT_TOOLS)
 GIT_STAGE_ONLY = ["Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)"]
 
 # No job may change these: `data/raw/` is append-only (the scrapers, run as the job's `commands`,
@@ -136,7 +141,7 @@ ALWAYS_DENIED = [
     *(f"Bash({command}:*)" for command in SHELL_BYPASSES),
     # Grep and Glob read files too; denied by name so no reliance on Read rules covering them.
     *(f"{tool}({path})" for path in NO_READ_PATHS for tool in ("Read", "Grep", "Glob")),
-    *(f"{tool}({path})" for path in NO_WRITE_PATHS for tool in ("Write", "Edit")),
+    *(f"Edit({path})" for path in NO_WRITE_PATHS),  # an Edit rule covers Write as well
     "WebFetch",
     "WebSearch",
 ]
@@ -270,6 +275,27 @@ def _log(name: str, row: dict[str, Any]) -> None:
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+DENIED_INPUT_CHARS = 200
+_PRIVATE_PATH = re.compile(r"\S*private/\S*")
+
+
+def denied_calls(denials: list[Any] | None) -> list[dict[str, str]]:
+    """The tool calls a run was refused, as `{tool, input}` rows for jobs.jsonl: the input as
+    compact JSON, any path through a `private/` directory replaced, cut to DENIED_INPUT_CHARS.
+    The log gets pasted into issues and reviews, so it never names a private page."""
+    rows: list[dict[str, str]] = []
+    for denial in denials or []:
+        entry = denial if isinstance(denial, dict) else {}
+        tool = str(entry.get("tool_name") or "?")
+        raw = entry.get("tool_input", "")
+        text = raw if isinstance(raw, str) else json.dumps(raw, ensure_ascii=False, sort_keys=True)
+        text = _PRIVATE_PATH.sub("<private path>", text)
+        if len(text) > DENIED_INPUT_CHARS:
+            text = text[: DENIED_INPUT_CHARS - 3] + "..."
+        rows.append({"tool": tool, "input": text})
+    return rows
+
+
 async def _run_agent(job: Job, cwd: Path) -> dict[str, Any]:
     try:
         from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
@@ -289,6 +315,7 @@ async def _run_agent(job: Job, cwd: Path) -> dict[str, Any]:
                     "turns": message.num_turns,
                     "cost_usd": message.total_cost_usd,
                     "denials": len(message.permission_denials or []),
+                    "denied": denied_calls(message.permission_denials),
                 }
     return outcome
 

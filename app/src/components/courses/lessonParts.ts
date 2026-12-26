@@ -140,3 +140,44 @@ export function stripDuplicateH1(body: string, title: string): string {
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
   return norm(m[1]) === norm(title) ? body.slice(m[0].length) : body;
 }
+
+/** A stretch of the lecture: the text before the first `##`, or one `##` section with its heading. */
+export interface DepthPart {
+  text: string;
+  /** The `##` heading text ("" for the opening stretch). */
+  heading: string;
+  /** The section's depth: its `depth_sections` entry, else the note's; "" until the note is tagged. */
+  depth: string;
+  /** True when the learner's tier does not open this depth, so the section starts collapsed. */
+  folded: boolean;
+}
+
+/** Split `lecture` at its `##` headings (not inside fences) and mark each section by depth (#263).
+ * With `open` undefined (no placement in this subject) nothing is folded. An h3's own `depth_sections`
+ * entry is not folded on its own: it stays open or shut with the `##` section around it. */
+export function foldByDepth(
+  lecture: string, depth: string, sections: Record<string, string>, open: readonly string[] | undefined,
+): DepthPart[] {
+  const parts: DepthPart[] = [];
+  let lines: string[] = [];
+  let heading = "";
+  let fence: string | null = null;
+  const flush = () => {
+    const text = lines.join("\n");
+    const d = heading ? sections[heading] ?? depth : depth;
+    if (text.trim()) parts.push({ text, heading, depth: d, folded: !!heading && !!open && !!d && !open.includes(d) });
+    lines = [];
+  };
+  for (const line of lecture.split("\n")) {
+    const f = line.match(FENCE_RE);
+    if (f) fence = fence === null ? f[1] : line.trimStart().startsWith(fence) ? null : fence;
+    const h2 = fence === null ? line.match(/^## +(.+?)\s*#*\s*$/) : null;
+    if (h2) {
+      flush();
+      heading = h2[1].trim();
+    }
+    lines.push(line);
+  }
+  flush();
+  return parts;
+}

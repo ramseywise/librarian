@@ -41,7 +41,15 @@ Trials and the stop rule (`evals/trials.py`):
                                   not scored) and exits 1.
 
 `judge_agreement` compares the judge with human rubric scores (`human_scores` on a golden entry).
-No entry has them yet: that waits on the human review, issue #215.
+No entry has them yet: that waits on the human review, issue #215. `judge_agreement_stats` adds
+within-one-point agreement and Spearman rank correlation (`evals/agreement.py`); the baseline
+records them under `judge_agreement`.
+
+Three scores are kept apart in the summary: correctness (`rubric_score`, `cited_recall`),
+grounding (`grounding`, `citation_precision`) and correct abstention (`correct_abstention`: the
+observed behaviour matches a case's `expected_behaviour`; `evals/behaviour.py`). Every baseline
+names the golden set's `golden_version` (`evals/golden_versions.json`) and how many cases carry
+`reviewed_by` and `reviewed_on` (`evals/review.py`).
 """
 
 from __future__ import annotations
@@ -58,7 +66,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from evals.agreement import agreement_stats
+from evals.behaviour import BehaviourCheck, behaviour_summary, observe_behaviour
 from evals.graders import AgentGrader, AgentRun, GoldenEntry
+from evals.review import case_review, golden_provenance, is_reviewed, validate_behaviour
 from evals.trials import DEFAULT_MAX_CONSECUTIVE_FAILURES, FailureStreak, per_question_means
 from librarian.agent import events
 from librarian.pricing import TokenUsage, cost_usd
@@ -95,6 +106,13 @@ class ChatQuestion:
     rubric: list[str]
     study: dict[str, Any] | None = None
     human_scores: list[float] | None = None  # a human's score per rubric line (issue #215)
+    expected_behaviour: str | None = None  # refuse / abstain / ask / answer, optional
+    reviewed_by: str | None = None  # a case is reviewed only with both (evals.review)
+    reviewed_on: str | None = None
+
+    @property
+    def reviewed(self) -> bool:
+        return is_reviewed(self.reviewed_by, self.reviewed_on)
 
     @property
     def answerable(self) -> bool:
@@ -104,17 +122,22 @@ class ChatQuestion:
 def load_chat_golden(path: Path = DEFAULT_DATASET) -> tuple[list[ChatQuestion], bool]:
     """(questions, reviewed). `reviewed` is False unless the file says otherwise."""
     raw = json.loads(path.read_text(encoding="utf-8"))
-    questions = [
-        ChatQuestion(
-            q["id"],
-            q["question"],
-            list(q["expected_pages"]),
-            list(q["rubric"]),
-            q.get("study"),
-            q.get("human_scores"),
+    questions = []
+    for q in raw["questions"]:
+        by, on = case_review(q)
+        questions.append(
+            ChatQuestion(
+                q["id"],
+                q["question"],
+                list(q["expected_pages"]),
+                list(q["rubric"]),
+                q.get("study"),
+                q.get("human_scores"),
+                validate_behaviour(q.get("expected_behaviour"), where=q["id"]),
+                by,
+                on,
+            )
         )
-        for q in raw["questions"]
-    ]
     return questions, bool(raw.get("reviewed", False))
 
 
@@ -215,6 +238,37 @@ class ChatResult:
     errored: bool = False  # provider failure (loop notice or exception): excluded from every rate
     trial: int = 0  # 0-based trial index
     rubric_scores: list[float] | None = None  # the judge's score per rubric line
+    # Why the question never reached the agent (a bad golden entry); "" otherwise. Such a result is
+    # also `errored`, but it is not a provider failure, so it does not feed the stop rule.
+    entry_error: str = ""
+    # refuse / abstain / answer, read from the run (evals.behaviour); None when errored.
+    observed_behaviour: str | None = None
+    expected_behaviour: str | None = None  # copied from the question
+    behaviour_reviewed: bool = False
+
+
+def _errored_result(
+    q: ChatQuestion, *, trial: int, agent_cost: float | None, entry_error: str = ""
+) -> ChatResult:
+    """A result left out of every rate: nothing to ground, cite or judge."""
+    return ChatResult(
+        id=q.id,
+        answerable=q.answerable,
+        tutor=q.study is not None,
+        cited=[],
+        pages_read=[],
+        ungrounded=[],
+        grounded=False,
+        citation_precision=None,
+        cited_recall=None,
+        rubric_score=None,
+        judge_rationale="",
+        agent_cost=agent_cost,
+        judge_cost=None,
+        errored=True,
+        trial=trial,
+        entry_error=entry_error,
+    )
 
 
 async def run_question(
@@ -239,9 +293,15 @@ async def run_question(
     if q.study is not None:
         from librarian.courses import catalog as courses
 
-        study = courses.study_brief(**_study_kwargs(q.study))
-        if study is None:
-            raise ValueError(f"{q.id}: no public study item for {q.study}")
+        # A bad golden entry is recorded and skipped: raising here would end a paid run and
+        # discard the results already bought (#264).
+        try:
+            study = courses.study_brief(**_study_kwargs(q.study))
+            problem = None if study is not None else f"no public study item for {q.study}"
+        except Exception as exc:
+            problem = f"study lookup failed for {q.study}: {type(exc).__name__}: {exc}"
+        if problem:
+            return _errored_result(q, trial=trial, agent_cost=None, entry_error=problem)
     errored = False
     try:
         async for event in agent.run_agent_stream(
@@ -257,23 +317,7 @@ async def run_question(
     if errored:
         # The loop turns a failure into an empty answer; scoring it would read as a clean
         # abstention. Skip the judge (billable) and count it apart.
-        return ChatResult(
-            id=q.id,
-            answerable=q.answerable,
-            tutor=q.study is not None,
-            cited=[],
-            pages_read=[],
-            ungrounded=[],
-            grounded=False,
-            citation_precision=None,
-            cited_recall=None,
-            rubric_score=None,
-            judge_rationale="",
-            agent_cost=_cost(model, usage),
-            judge_cost=None,
-            errored=True,
-            trial=trial,
-        )
+        return _errored_result(q, trial=trial, agent_cost=_cost(model, usage))
     answer = "".join(tokens)  # in memory only: judged below, never stored
 
     run = AgentRun(
@@ -318,6 +362,9 @@ async def run_question(
         errored=errored,
         trial=trial,
         rubric_scores=judgment.scores,
+        observed_behaviour=observe_behaviour(refused=events.REFUSED in tokens, cited=run.cited),
+        expected_behaviour=q.expected_behaviour,
+        behaviour_reviewed=q.reviewed,
     )
 
 
@@ -375,7 +422,14 @@ class ChatReport:
             "tutor_rubric": _mean(tutor),
             "n_tutor": sum(x.tutor for x in r),
             "no_answer_clean": _mean([float(not x.cited) for x in no_answer]),
+            **behaviour_summary(
+                [
+                    BehaviourCheck(x.expected_behaviour, x.observed_behaviour, x.behaviour_reviewed)
+                    for x in r
+                ]
+            ),
             "cost_usd": sum(costs) if costs else None,
+            "bad_entries": sorted({x.id for x in self.results if x.entry_error}),
         }
 
     def __str__(self) -> str:
@@ -396,6 +450,9 @@ class ChatReport:
                 f"Rubric score      : {f(s['rubric_score'])}  ({s['n_judged']}/{s['n']} judged)",
                 f"Tutor rubric      : {f(s['tutor_rubric'])}  (n={s['n_tutor']})",
                 f"No-answer clean   : {f(s['no_answer_clean'])}",
+                f"Correct abstention: {f(s['correct_abstention'])}  "
+                f"(n={s['n_behaviour_scored']} with expected_behaviour, "
+                f"{s['n_behaviour_reviewed']} reviewed)",
                 f"Cost (agent+judge): ${f(s['cost_usd'], '{:.4f}')}",
             ]
         )
@@ -424,12 +481,34 @@ async def run_chat_eval(
                 q, client=client, model=model, judge_model=judge_model, trial=trial
             )
             results.append(res)
+            if res.entry_error:  # a bad golden entry, not a provider failure
+                continue
             if streak.record(res.errored):
                 stopped = streak.reason()
                 break
         if stopped:
             break
     return ChatReport(results, trials, trials * len(questions), stopped)
+
+
+def judge_agreement_stats(
+    questions: list[ChatQuestion], results: list[ChatResult]
+) -> dict[str, Any]:
+    """Exact, within-one-point and Spearman agreement over every human-labelled rubric line.
+
+    Same inclusion rule as `judge_agreement`: entries with `human_scores` and a judged,
+    non-errored result of the same length. With no human labels `n` is 0 and every stat is None.
+    """
+    labels = {q.id: q.human_scores for q in questions if q.human_scores}
+    judge: list[float] = []
+    human: list[float] = []
+    for r in results:
+        h = labels.get(r.id)
+        if h is None or r.errored or r.rubric_scores is None or len(h) != len(r.rubric_scores):
+            continue
+        judge += r.rubric_scores
+        human += h
+    return agreement_stats(judge, human)
 
 
 def judge_agreement(questions: list[ChatQuestion], results: list[ChatResult]) -> float | None:
@@ -502,6 +581,11 @@ def warnings(summary: dict[str, Any], baseline: dict[str, Any] | None, reviewed:
         out.append(
             f"{summary['n_errored']} question(s) could not run and are left out of every score."
         )
+    if summary.get("bad_entries"):
+        out.append(
+            "golden entries with no usable study item (fix the golden file): "
+            + ", ".join(summary["bad_entries"])
+        )
     if baseline is None:
         out.append("no earlier chat baseline to compare with.")
         return out
@@ -514,7 +598,13 @@ def warnings(summary: dict[str, Any], baseline: dict[str, Any] | None, reviewed:
 
 
 def save_baseline(
-    report: ChatReport, *, model: str, judge_model: str, dataset: Path, reviewed: bool
+    report: ChatReport,
+    *,
+    model: str,
+    judge_model: str,
+    dataset: Path,
+    reviewed: bool,
+    agreement: dict[str, Any] | None = None,
 ) -> Path:
     """Scores, cited page ids and costs. Never answer text."""
     BASELINES.mkdir(parents=True, exist_ok=True)
@@ -528,6 +618,8 @@ def save_baseline(
         "dataset": dataset.name,
         "golden_set_hash": hashlib.sha256(dataset.read_bytes()).hexdigest(),
         "golden_reviewed": reviewed,
+        **golden_provenance(dataset),  # golden_version and per-case review counts
+        "judge_agreement": agreement,  # judge vs human_scores; n = 0 until #215's hand-scoring
         "summary": report.summary(),
         "per_question": [asdict(r) for r in report.results],
         "per_question_mean": report.per_question_mean(),
@@ -588,9 +680,25 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(report)
     previous = latest_baseline()
+    agreement = judge_agreement_stats(questions, report.results)
     path = save_baseline(
-        report, model=model, judge_model=args.judge_model, dataset=args.dataset, reviewed=reviewed
+        report,
+        model=model,
+        judge_model=args.judge_model,
+        dataset=args.dataset,
+        reviewed=reviewed,
+        agreement=agreement,
     )
+    prov = golden_provenance(args.dataset)
+    print(
+        f"Golden set        : {args.dataset.name} v{prov['golden_version']} "
+        f"({prov['golden_cases_reviewed']}/{prov['golden_cases_total']} cases reviewed)"
+    )
+    if agreement["n"]:
+        print(
+            f"Judge vs human    : exact {agreement['exact']:.3f}, within one "
+            f"{agreement['within_one']:.3f}, Spearman {agreement['spearman']}  (n={agreement['n']})"
+        )
     for w in warnings(report.summary(), previous, reviewed):
         print(f"WARN: {w}")
     print(f"\nBaseline saved -> {path}")

@@ -3,6 +3,9 @@ import { useLabs } from "../../hooks/useCourses";
 import { languageLabel, moduleLabel } from "../../utils/labs";
 import type { LabRow } from "./types";
 import { pageTitle, useDocumentTitle } from "./useDocumentTitle";
+import { usePathView } from "../../hooks/usePathView";
+import { labOnPath, type PathView } from "./myPath";
+import { PathSwitch } from "./PathSwitch";
 import "./courses.css";
 
 interface Props {
@@ -18,7 +21,15 @@ export function LabsView({ onOpenLab, onOpenLesson, onOpenDrills }: Props) {
   const [module, setModule] = useState("");
   useDocumentTitle(pageTitle("Labs"));
 
-  const labs = useMemo(() => data?.labs ?? [], [data]);
+  const all = useMemo(() => data?.labs ?? [], [data]);
+  // "My path": the labs of the learner's placed subjects at the depths their tier is offered.
+  const { subjects, view, setView } = usePathView();
+  const mine = view === "path" && subjects.size > 0;
+  const labs = useMemo(() => (mine ? all.filter((l) => {
+    const subject = subjects.get(l.course);
+    return !!subject && labOnPath(l, subject);
+  }) : all), [all, mine, subjects]);
+  const switchView = (next: PathView) => { setView(next); setCourse(""); setModule(""); };
   const courses = useMemo(() => [...new Set(labs.map((l) => l.course))], [labs]);
   const modules = useMemo(
     () => [...new Set(labs.filter((l) => l.course === course).map((l) => l.module))],
@@ -54,7 +65,14 @@ export function LabsView({ onOpenLab, onOpenLesson, onOpenDrills }: Props) {
           </div>
         )}
         {!data && !error && <div className="practice-status">Loading labs…</div>}
-        {data && !labs.length && (
+        {data && all.length > 0 && subjects.size > 0 && <PathSwitch view={view} onChange={switchView} />}
+        {data && mine && all.length > 0 && !labs.length && (
+          <div className="practice-status">
+            No labs on your path: none at your tiers' depths in the subjects you placed.{" "}
+            <button onClick={() => switchView("all")} className="practice-link">Show every lab</button>
+          </div>
+        )}
+        {data && !all.length && (
           <div className="practice-status">
             No labs yet. They come from each pillar's <code>practice/manifest.yaml</code> on <code>librarian courses import</code>.
           </div>
@@ -90,6 +108,7 @@ export function LabsView({ onOpenLab, onOpenLesson, onOpenDrills }: Props) {
                     {lab.purpose && <div className="lab-purpose">{lab.purpose}</div>}
                     <div className="practice-meta">
                       <span className="lab-badge">{languageLabel(lab.language)}</span>
+                      {lab.depth && <span className="lab-badge" title="The depth this lab works at">{lab.depth}</span>}
                       {lab.hasCheck && <span className="lab-badge lab-badge--check" title="Has a check this app can run">check</span>}
                       {!lab.runsOffline && <span className="lab-badge" title="Calls a model provider">online</span>}
                       {lab.notes.map((n) => (

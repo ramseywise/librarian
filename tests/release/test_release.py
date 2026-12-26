@@ -8,7 +8,7 @@ import json
 import shutil
 import tarfile
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import httpx
@@ -194,6 +194,33 @@ def test_a_release_without_a_withdrawn_field_is_not_refused(env: dict[str, Path]
     del old["withdrawn"]  # built before the field existed
     (stage / "manifest.json").write_text(json.dumps(old))
     assert release.pin("content-a").release == "content-a"
+
+
+@pytest.mark.parametrize(
+    ("damage", "message"),
+    [
+        (lambda m: "{not json", r"cannot read the manifest of content-b"),
+        (lambda m: json.dumps(m | {"withdrawn": {"path": "x"}}), r"malformed `withdrawn`"),
+        (lambda m: json.dumps(m | {"withdrawn": ["sources/x.md"]}), r"malformed `withdrawn`"),
+    ],
+    ids=["unreadable-manifest", "withdrawn-not-a-list", "withdrawn-entry-not-an-object"],
+)
+def test_a_newer_release_whose_withdrawals_cannot_be_read_refuses_the_install(
+    env: dict[str, Path], damage: Callable[[dict[str, object]], str], message: str
+) -> None:
+    _build(env, "content-a")
+    release.pull()
+    _build(env, "content-b")
+    release.pull()
+    stage = env["root"] / "releases" / "content-b" / "manifest.json"
+    stage.write_text(damage(json.loads(stage.read_text())))
+
+    with pytest.raises(release.ReleaseError, match=message):
+        release.pin("content-a")
+    assert release.current_name() == "content-b"
+    assert release.pinned() is None
+
+    assert release.pin("content-a", allow_withdrawn=True).release == "content-a"
 
 
 def test_the_current_release_and_two_before_it_stay_on_disk(env: dict[str, Path]) -> None:

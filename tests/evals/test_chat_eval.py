@@ -13,6 +13,7 @@ import pytest
 from evals import run_chat_eval as rce
 from evals.run_chat_eval import ChatQuestion, parse_rubric_reply, run_chat_eval
 from evals.run_grounding_eval import errored_failure
+from librarian.agent import events
 from librarian.retrieval import corpus, embeddings
 
 PAGE = "---\ntitle: {t}\ntags: [rag]\nsummary: s\nupdated: 2026-07-20\n---\n\n# {t}\n\n{b}\n"
@@ -135,14 +136,51 @@ async def test_study_question_runs_in_tutor_mode_and_is_not_a_no_answer(
     s = report.summary()
     assert s["n_no_answer"] == 0 and s["n_tutor"] == 1 and s["tutor_rubric"] == 0.5
     assert s["no_answer_clean"] is None and "Tutor rubric" in str(report)
-    with pytest.raises(ValueError, match="no public study item"):
-        await run_chat_eval(
-            [ChatQuestion("t2", "q?", [], ["l1"], {"quiz": "private/x", "question": "q1"})],
-            client=client,
-            model="claude-sonnet-5-5",
-            judge_model="claude-sonnet-5-5",
-        )
+    bad = await run_chat_eval(
+        [ChatQuestion("t2", "q?", [], ["l1"], {"quiz": "private/x", "question": "q1"})],
+        client=client,
+        model="claude-sonnet-5-5",
+        judge_model="claude-sonnet-5-5",
+    )
     assert asked[-1] == {"quiz_id": "private/x", "question": "q1"}
+    assert bad.results[0].errored and "no public study item" in bad.results[0].entry_error
+
+
+@pytest.mark.unit
+async def test_bad_study_entry_is_recorded_and_the_run_goes_on(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    """#264: one unresolvable study item must not end a paid run or count as a provider failure."""
+    from librarian.agent import loop as agent
+    from librarian.courses import catalog as courses
+
+    def fake_brief(**kwargs: object) -> str | None:
+        if kwargs.get("deck") == "boom":
+            raise KeyError("card")
+        return None  # every other study item is missing
+
+    async def ok(*a: object, **k: object):  # noqa: ANN202
+        yield events.token("An answer.")
+        yield {"type": "grounding", "pages_read": [], "cited": [], "ungrounded": []}
+
+    monkeypatch.setattr(courses, "study_brief", fake_brief)
+    monkeypatch.setattr(agent, "run_agent_stream", ok)
+    client = fake_anthropic(replies=['{"scores": [1]}'] * 2)
+    qs = [
+        ChatQuestion("a", "q?", [], ["l1"]),
+        ChatQuestion("missing", "q?", [], ["l1"], {"deck": "nope", "card": "9"}),
+        ChatQuestion("raises", "q?", [], ["l1"], {"deck": "boom", "card": "0"}),
+        ChatQuestion("b", "q?", [], ["l1"]),
+    ]
+    report = await run_chat_eval(
+        qs, client=client, model="m", judge_model="m", max_consecutive_failures=1
+    )
+    s = report.summary()
+    assert [r.id for r in report.results] == ["a", "missing", "raises", "b"]
+    assert report.stopped is None  # bad entries do not feed the provider-failure stop rule
+    assert (s["n"], s["n_errored"], s["bad_entries"]) == (2, 2, ["missing", "raises"])
+    assert "KeyError" in report.results[2].entry_error
+    assert any("missing, raises" in w for w in rce.warnings(s, None, reviewed=True))
 
 
 @pytest.mark.unit

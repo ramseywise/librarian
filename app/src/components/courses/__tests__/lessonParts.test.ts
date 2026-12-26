@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { openingRepeatsSummary, splitLesson } from "../lessonParts";
+import { foldByDepth, openingRepeatsSummary, splitLesson } from "../lessonParts";
 
 const code = ["```python", "a = 1", "b = 2", "c = a + b", "print(c)", "```"];
 const note = [
@@ -66,5 +66,27 @@ describe("openingRepeatsSummary", () => {
   });
   it("only looks at the first paragraph", () => {
     expect(openingRepeatsSummary(`Other.\n\n${summary}`, summary)).toBe(false);
+  });
+});
+
+describe("foldByDepth", () => {
+  const lecture = "Opening.\n\n## Basics\n\nA.\n\n## The proof\n\n```md\n## not a heading\n```\n\nB.\n\n## Practice\n\nC.";
+  const sections = { "The proof": "deep" };
+
+  it("folds a section whose depth the tier does not open, and keeps the rest open", () => {
+    const parts = foldByDepth(lecture, "core", sections, ["intro", "core"]);
+    expect(parts.map((p) => [p.heading, p.depth, p.folded])).toEqual([
+      ["", "core", false], ["Basics", "core", false], ["The proof", "deep", true], ["Practice", "core", false],
+    ]);
+    expect(parts[2].text).toContain("## not a heading"); // a heading inside a fence does not split
+  });
+
+  it("folds nothing without a placement or on an untagged note", () => {
+    expect(foldByDepth(lecture, "core", sections, undefined).some((p) => p.folded)).toBe(false);
+    expect(foldByDepth(lecture, "", {}, ["intro"]).some((p) => p.folded)).toBe(false);
+  });
+
+  it("loses no text", () => {
+    expect(foldByDepth(lecture, "core", sections, ["core"]).map((p) => p.text).join("\n")).toBe(lecture);
   });
 });

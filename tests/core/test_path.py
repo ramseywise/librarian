@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from librarian.courses import path
-from librarian.courses.loader import Catalog
+from librarian.courses.loader import Catalog, LessonRec
 
 
 def _lesson(lid: str, tier: str = "", **over: Any) -> dict[str, Any]:  # noqa: ANN401
@@ -163,3 +163,100 @@ def test_only_notes_are_units() -> None:
     built = path.build(_cat(_course("ds", [module])), [_placed("ds", "practitioner")])
     assert built["subjects"][0]["modules"][0]["units"] == []
     assert built["gaps"][0]["reason"] == "empty"
+
+
+def _rec(lid: str, tier: str = "", requires: tuple[str, ...] = (), **over: Any) -> LessonRec:  # noqa: ANN401
+    course, module = lid.split("/")[:2]
+    base: dict[str, Any] = {
+        "id": lid,
+        "course": course,
+        "module": module,
+        "title": lid,
+        "summary": "",
+        "order": 0,
+        "section": "Notes",
+        "kind": "reading",
+        "source": "",
+        "body": "",
+    }
+    return LessonRec(**(base | {"tier": tier, "requires": list(requires)} | over))
+
+
+def _cat_with(recs: list[LessonRec], *courses: dict[str, Any]) -> Catalog:
+    return Catalog(courses=list(courses), lessons={r.id: r for r in recs}, wiki={}, by_concept={})
+
+
+def test_a_required_note_from_an_unplaced_subject_is_inserted_as_background() -> None:
+    recs = [
+        _rec("ml/01-a/needs", "foundations", requires=("py/02-b/basics",)),
+        _rec("ml/01-a/other", "foundations"),
+        _rec("py/02-b/basics", "practitioner", requires=("py/01-a/syntax",)),
+        _rec("py/01-a/syntax", "foundations"),
+    ]
+    ml = _course(
+        "ml",
+        [
+            _mod(
+                "01-a",
+                [_lesson("ml/01-a/other", "foundations"), _lesson("ml/01-a/needs", "foundations")],
+            )
+        ],
+    )
+    py = _course(
+        "py",
+        [
+            _mod("01-a", [_lesson("py/01-a/syntax", "foundations")]),
+            _mod("02-b", [_lesson("py/02-b/basics", "practitioner")]),
+        ],
+    )
+    built = path.build(_cat_with(recs, ml, py), [_placed("ml", "foundations")])
+    [subject] = built["subjects"]
+    units = subject["modules"][0]["units"]
+    # Inserted just before the note that needs it; and its own requirement, before it in turn.
+    assert [u["id"] for u in units] == [
+        "ml/01-a/other",
+        "py/01-a/syntax",
+        "py/02-b/basics",
+        "ml/01-a/needs",
+    ]
+    by_id = {u["id"]: u for u in units}
+    assert by_id["py/02-b/basics"]["status"] == "background"
+    assert by_id["py/02-b/basics"]["neededBy"] == ["ml/01-a/needs"]
+    assert by_id["py/01-a/syntax"]["neededBy"] == ["py/02-b/basics"]
+    assert subject["background"] == 2
+    assert subject["assigned"] == 2
+
+
+def test_a_required_note_already_listed_as_offered_becomes_background_in_place() -> None:
+    recs = [
+        _rec("ds/01-a/f", "foundations", requires=("ds/01-a/s",)),
+        _rec("ds/01-a/s", "specialist"),
+        _rec("ds/01-a/p", "practitioner"),
+    ]
+    mod = _mod(
+        "01-a",
+        [
+            _lesson("ds/01-a/f", "foundations"),
+            _lesson("ds/01-a/p", "practitioner"),
+            _lesson("ds/01-a/s", "specialist"),
+        ],
+    )
+    built = path.build(_cat_with(recs, _course("ds", [mod])), [_placed("ds", "foundations")])
+    assert _statuses(built) == {
+        "ds/01-a/f": "assigned",
+        "ds/01-a/p": "offered",
+        "ds/01-a/s": "background",
+    }
+    assert built["subjects"][0]["offered"] == 1
+
+
+def test_requires_never_pulls_in_private_or_unknown_notes_or_marks_assigned_ones() -> None:
+    recs = [
+        _rec("ds/01-a/f", "foundations", requires=("ds/01-a/g", "ds/x/gone", "ds/01-a/secret")),
+        _rec("ds/01-a/g", "foundations", requires=("ds/01-a/f",)),  # a cycle ends
+        _rec("ds/01-a/secret", "foundations", private=True),
+    ]
+    mod = _mod("01-a", [_lesson("ds/01-a/f", "foundations"), _lesson("ds/01-a/g", "foundations")])
+    built = path.build(_cat_with(recs, _course("ds", [mod])), [_placed("ds", "foundations")])
+    assert _statuses(built) == {"ds/01-a/f": "assigned", "ds/01-a/g": "assigned"}
+    assert built["subjects"][0]["background"] == 0

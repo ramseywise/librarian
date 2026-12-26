@@ -226,26 +226,42 @@ def _withdrawals_since(root: Path, name: str, built_at: str) -> dict[str, str]:
     The host has no ingest manifest, so the only withdrawal list it can see is the one a later
     release carries. With no other release at least as new as `name` there is nothing to check
     against and this is empty: a host holding only the old release cannot tell. A release built
-    before the `withdrawn` field existed counts as an empty list.
+    before the `withdrawn` field existed (field absent) counts as an empty list.
+
+    Fails closed (#265): a release whose manifest cannot be read might be the newer one, and a
+    `withdrawn` field that is present but not a list of entries cannot be trusted as empty, so
+    both raise and name the release. `--allow-withdrawn` skips this whole check.
     """
-    best: tuple[str, float, dict[str, object]] | None = None
+    best: tuple[str, float, str, dict[str, object]] | None = None
     for d in _installed(root):
         if d.name == name:
             continue
         try:
             m = json.loads((d / paths.MANIFEST).read_text())
-        except (OSError, ValueError):
-            continue
+            if not isinstance(m, dict):
+                raise ValueError("manifest is not an object")
+        except (OSError, ValueError) as e:
+            raise ReleaseError(
+                f"{name}: cannot read the manifest of {d.name} on disk ({e}), so its withdrawn"
+                " sources are unknown. Remove that release or pass --allow-withdrawn."
+            ) from e
         key = (str(m.get("created_at") or ""), d.stat().st_mtime)
         if best is None or key > best[:2]:
-            best = (*key, m)
+            best = (*key, d.name, m)
     if best is None or best[0] < built_at:
         return {}
-    listed = best[2].get("withdrawn")
+    newer, listed = best[2], best[3].get("withdrawn", [])
+    malformed = ReleaseError(
+        f"{name}: the manifest of {newer} has a malformed `withdrawn` field, so its withdrawn"
+        " sources are unknown. Pass --allow-withdrawn to install anyway."
+    )
+    if not isinstance(listed, list):
+        raise malformed
     out: dict[str, str] = {}
-    for item in listed if isinstance(listed, list) else []:
-        if isinstance(item, dict) and item.get("path"):
-            out[str(item["path"])] = str(item.get("withdrawn_at") or "")
+    for item in listed:
+        if not (isinstance(item, dict) and item.get("path")):
+            raise malformed
+        out[str(item["path"])] = str(item.get("withdrawn_at") or "")
     return out
 
 

@@ -143,9 +143,11 @@
 .map-dock-row { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
 .map-dock-row .map-search { flex: 1; min-width: 0; }
 .map-dock-row .map-search-input { width: 100%; }
+/* The filters keep a floor: on a short screen the ring, switch and search row used to take the whole
+   dock and squeeze this to 0px, hiding Clear and the chips (#216). Past the floor the dock scrolls. */
 .map-dock-scroll {
   flex: 1;
-  min-height: 0;
+  min-height: 4.5rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;

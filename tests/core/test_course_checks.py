@@ -265,6 +265,22 @@ def test_manifest_entry_must_exist(courses: Path) -> None:
     assert any("does not exist" in p for p in problems)
 
 
+def test_manifest_depth_is_optional_and_must_be_a_depth() -> None:
+    entry = (
+        '  - path: "practice/lab.py"\n    purpose: "x"\n    demonstrates: []\n    pattern: analysis\n'
+        "    language: python\n    runs_offline: true\n    verified_by: none\n    licence: course\n"
+    )
+    tracked = {"data-science/01-m/practice/lab.py"}
+
+    def problems(extra: str) -> list[str]:
+        text = "examples:\n" + entry + extra
+        return check_manifest.check_pillar("data-science/01-m", text, tracked, None)
+
+    assert problems("") == []
+    assert problems("    depth: deep\n") == []
+    assert any("depth 'hard'" in p for p in problems("    depth: hard\n"))
+
+
 def test_manifest_real_tree_completes(capsys: pytest.CaptureFixture[str]) -> None:
     check_manifest.main([])
     assert "manifest-check" in capsys.readouterr().out

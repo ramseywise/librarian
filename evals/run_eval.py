@@ -62,6 +62,7 @@ from evals.graders import (
     RetrievalResult,
     load_golden_dataset,
 )
+from evals.review import golden_provenance
 from librarian import retrieval
 from librarian.retrieval import embeddings
 
@@ -314,6 +315,7 @@ def _save_baseline(
         "arm": arm if live else None,
         "dataset": dataset_file.name,
         "golden_set_hash": hashlib.sha256(dataset_file.read_bytes()).hexdigest(),
+        **golden_provenance(dataset_file),  # golden_version and per-case review counts
         "embedding_model_id": embeddings.MODEL_NAME,
         "edge_count": _edge_count() if live else None,
         "n_entries": report.n_entries,
@@ -435,6 +437,7 @@ def _save_agent_baseline(
         "judge_model": JUDGE_MODEL if report.judge_results else None,
         "dataset": dataset_file.name,
         "golden_set_hash": hashlib.sha256(dataset_file.read_bytes()).hexdigest(),
+        **golden_provenance(dataset_file),  # golden_version and per-case review counts
         "n_entries": report.n_entries,
         "mean_read_recall": report.mean_read_recall,
         "mean_cited_recall": report.mean_cited_recall,
@@ -447,6 +450,15 @@ def _save_agent_baseline(
     }
     out_path.write_text(json.dumps(data, indent=2))
     return out_path
+
+
+def _golden_line(dataset_file: Path) -> str:
+    """The golden set a report was measured on: file, version, reviewed cases."""
+    p = golden_provenance(dataset_file)
+    return (
+        f"Golden set        : {dataset_file.name} v{p['golden_version']} "
+        f"({p['golden_cases_reviewed']}/{p['golden_cases_total']} cases reviewed)"
+    )
 
 
 def _main_agent(args: argparse.Namespace) -> None:
@@ -464,6 +476,7 @@ def _main_agent(args: argparse.Namespace) -> None:
     judge = LLMJudgeGrader(client, JUDGE_MODEL) if args.judge else None
     report = asyncio.run(run_agent_eval(entries, client=client, judge=judge))
     print(report)
+    print(_golden_line(_resolve_dataset_path(args.dataset)))
     if args.verbose:
         _print_agent_failures(report)
     if args.save_baseline:
@@ -535,6 +548,7 @@ def main() -> None:
 
     report = run(dataset_path=args.dataset, verbose=args.verbose, live=args.live, arm=args.arm)
     print(report)
+    print(_golden_line(_resolve_dataset_path(args.dataset, args.arm)))
 
     # Gate on floors. Oracle mode uses the global floors. Live mode gates only
     # the arms with a committed baseline (see LIVE_ARM_FLOORS) — `lex` and `graph` are

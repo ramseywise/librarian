@@ -45,6 +45,7 @@ MANIFEST = """examples:
     runs_offline: true
     verified_by: uv run importance_noise.py
     licence: course
+    depth: core
   - path: practice/credit-default-lab
     purpose: A full pipeline.
     demonstrates: [notes/Pipelines.md]
@@ -53,6 +54,7 @@ MANIFEST = """examples:
     runs_offline: false
     verified_by: cd credit-default-lab && uv run --no-project pytest_runner.py
     licence: course
+    depth: advanced
   - path: practice/chartstyle.py
     purpose: Shared chart style.
     demonstrates: []
@@ -185,6 +187,16 @@ def test_loader_keeps_mirrored_labs_and_skips_helpers(tree: Path) -> None:
     assert noise.files == ("importance_noise.py",)
     assert noise.run == labs.Command(("uv", "run", "importance_noise.py"))
     assert noise.check == labs.Command(("uv", "run", "importance_noise.py"))
+
+
+def test_a_lab_carries_its_depth_and_an_unknown_one_is_ignored(tree: Path) -> None:
+    found = labs.all_labs()
+    assert found[f"{MOD}/practice/importance_noise.py"].depth == "core"
+    assert found[f"{MOD}/practice/credit-default-lab"].depth == ""  # "advanced" is not a depth
+    assert found[f"{MOD}/practice/widget.ts"].depth == ""
+    rows = {r["id"]: r for r in courses.list_labs()}
+    assert rows[f"{MOD}/practice/importance_noise.py"]["depth"] == "core"
+    assert "depth" not in rows[f"{MOD}/practice/widget.ts"]
 
 
 def test_folder_lab_finds_its_entry_and_editable_files(tree: Path) -> None:

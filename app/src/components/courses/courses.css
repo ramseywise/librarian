@@ -331,6 +331,10 @@ a.course-row-title:hover { color: var(--link); text-decoration: underline; }
 .lesson-tabs .lab-tab { font-size: var(--fs-base); padding: var(--space-3) var(--space-6); }
 .lesson-panel > .lesson-labs { margin-top: 0; }
 .lesson-panel > .lesson-prose > :first-child { margin-top: 0; }
+/* A section above the learner's tier (#263): collapsed, its heading and depth in the summary. */
+.lesson-fold { margin: 1.25rem 0; border-top: 1px solid var(--border-subtle); padding-top: 0.5rem; }
+.lesson-fold > summary { cursor: pointer; font-weight: 600; }
+.lesson-fold-depth { margin-left: 0.5rem; font-size: 0.75rem; font-weight: 500; color: var(--text-dim); text-transform: uppercase; }
 .lesson-panel > * + .lesson-prose { margin-top: var(--space-8); }
 .lesson-deck { margin-bottom: var(--space-7); border-left: 3px solid var(--accent); }
 .lesson-objectives { margin-bottom: var(--space-7); }

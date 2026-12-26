@@ -71,6 +71,7 @@ def lab_outline(lab: labs.Lab) -> dict[str, Any]:
         "runsOffline": lab.runs_offline,
         "hasRun": lab.run is not None,
         "hasCheck": lab.check is not None,
+        **({"depth": lab.depth} if lab.depth else {}),
     }
 
 

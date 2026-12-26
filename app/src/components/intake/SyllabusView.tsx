@@ -71,7 +71,7 @@ function Subject({ subject: s }: { subject: SyllabusSubject }) {
 }
 
 function Module({ module: m }: { module: SyllabusModule }) {
-  const mine = m.units.filter((u) => u.status === "assigned" || u.status === "nearest");
+  const mine = m.units.filter((u) => u.status === "assigned" || u.status === "nearest" || u.status === "background");
   const rest = m.units.filter((u) => u.status === "offered" || u.status === "untiered");
   const practice = [
     m.practice.flashcards && `${m.practice.flashcards} flashcards`,
@@ -104,6 +104,9 @@ function Unit({ unit: u }: { unit: SyllabusUnit }) {
       <a href={`#/courses/${u.id}`}>{u.title}</a>
       {u.done && <span className="syllabus-tag">Done</span>}
       {u.status === "nearest" && <span className="syllabus-tag">Nearest</span>}
+      {u.status === "background" && (
+        <span className="syllabus-tag" title={`Needed by ${(u.neededBy ?? []).join(", ")}`}>Background</span>
+      )}
       {tags.length > 0 && <span className="intake-hint"> {tags.join(" · ")}</span>}
     </li>
   );

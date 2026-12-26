@@ -32,8 +32,17 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   `nearest` and is listed in `gaps` (`nothing_at_tier`, `untiered` or `empty`). The tier also sets
   which section depths start open (foundations: `intro`; practitioner: `intro`, `core`; specialist:
   `core`, `deep`) and the practice mix; modules the learner's free text named come first. Private
-  courses, modules and lessons are left out. Not built: `requires` (adding back background a learner
-  lacks, bridging across subjects), folding sections by depth in the lesson view, and lab depth.
+  courses, modules and lessons are left out. A note on the path that `requires` a note not on it gets
+  that note as a `background` unit (transitively; from any subject, inserted before the note that needs
+  it). The lesson view folds a `##` section whose depth the learner's tier does not open (signed out or
+  not placed: nothing folds). A lab may carry an optional `depth` in its `practice/manifest.yaml` entry
+  (`intro`, `core`, `deep`; anything else is ignored with a warning and fails the manifest check). It is
+  on the path when that depth is in the tier's practice labs (foundations: none; practitioner: `core`;
+  specialist: `deep`); an unlabelled lab is on the path for every tier that gets labs, so a label only
+  narrows. The module page and the Labs view have a "My path / Everything" switch (remembered in
+  `localStorage`, default My path) that lists only path notes (assigned and background) and path labs;
+  with no syllabus there is no switch and everything is listed. Not built: bridging modules across
+  subjects; no existing lab is labelled yet.
 - **Intake and placement:** `src/librarian/courses/placement.py` holds the rule and
   `src/librarian/courses/intake.py` the store (`intakes`, `intake_responses`, `placements`; migration
   `0009_intake`). A learner gives a profile, then per chosen subject answers two blocks of
@@ -51,6 +60,9 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   (`app/src/components/intake/IntakeView.tsx`: profile, blocks, then the suggested tier per subject
   with the self-rating beside it, a tier switch and the reviewed questions) and `#/syllabus`
   (`SyllabusView.tsx`, "My syllabus" in the side navigation).
+  To calibrate the cut-offs, `librarian courses review intake-sittings [--pass-share X] [--fail-share Y]`
+  prints each completed sitting's block scores, bands and tier against the cut-offs (or trial ones; it
+  writes nothing and shows no user id or free text).
 - The course README in the source repo also sets what the course page shows, read by
   `course_outline` in `src/librarian/courses/importer.py`: the numbered list under `## Course outcomes`
   becomes `outcomes` in `_course.md`; module links under `## Core…` and `## Advanced…` headings set each

@@ -140,3 +140,30 @@ describe("LessonView parts", () => {
     expect(screen.getByRole("tab", { name: "Labs" })).toHaveAttribute("aria-selected", "true");
   });
 });
+
+describe("LessonView depth folds", () => {
+  const note: Lesson = {
+    id: "ds/01-a/notes/x", title: "X", section: "Notes", kind: "reading", summary: "",
+    course: "ds", module: "ds/01-a", source: "", concepts: [], prev: null, next: null,
+    depth: "core", depthSections: { "The proof": "deep" },
+    body: "## Basics\n\nPlain words.\n\n## The proof\n\nHard words.",
+  };
+  const renderNote = (openDepths?: string[]) => render(
+    <LessonView lesson={note} courseTitle="DS" done={false} onMarkDone={vi.fn()} onOpen={vi.fn()}
+      onOpenConcept={vi.fn()} onAsk={vi.fn()} onToc={vi.fn()} onActiveHeading={vi.fn()} openDepths={openDepths} />,
+  );
+
+  it("collapses a section above the learner's tier and leaves the rest open", () => {
+    renderNote(["intro", "core"]);
+    const fold = screen.getByText("Hard words.").closest("details");
+    expect(fold).not.toBeNull();
+    expect(fold).not.toHaveAttribute("open");
+    expect(fold!.querySelector("summary")).toHaveTextContent("The proof");
+    expect(screen.getByText("Plain words.").closest("details")).toBeNull();
+  });
+
+  it("folds nothing for a learner with no placement", () => {
+    renderNote(undefined);
+    expect(screen.getByText("Hard words.").closest("details")).toBeNull();
+  });
+});

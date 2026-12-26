@@ -5,6 +5,7 @@ import type { Course, Lesson } from "../types";
 import { resetProgressStoreForTests } from "../../../hooks/useCourseProgress";
 import { resetCourseCachesForTests } from "../../../hooks/useCourses";
 import { CoursesView } from "../CoursesView";
+import { subject } from "./myPath.test";
 
 const outline = { id: "c1/m1/intro", title: "Intro", section: "", kind: "reading", summary: "" };
 const course: Course = {
@@ -234,6 +235,39 @@ describe("CoursesView course page", () => {
     expect(screen.queryByRole("link", { name: "Puzzle one" })).toBeNull();
     expect(screen.getByRole("link", { name: "Extra notebook" })).toHaveAttribute("href", "#/courses/c1/c1/m1/practice/extra");
     expect(screen.getByRole("link", { name: "References" })).toHaveAttribute("href", "#/courses/c1/c1/m1/references");
+  });
+
+  it("on My path lists only the learner's notes and labs, and Everything lists the rest", async () => {
+    const part = (id: string, title: string) => ({ ...outline, id: `c1/c1/m1/${id}`, title });
+    const full: Course = {
+      ...course,
+      modules: [{ ...course.modules[0], lessons: [part("notes/01-frames", "Frames"), part("notes/02-joins", "Joins")] }],
+    };
+    const unit = (id: string, status: "assigned" | "offered") =>
+      ({ id: `c1/c1/m1/${id}`, title: id, summary: "", tier: "practitioner", depths: [], status, done: false });
+    const syllabus = {
+      intake: "done",
+      subjects: [subject("practitioner", ["core"], [unit("notes/01-frames", "assigned"), unit("notes/02-joins", "offered")])],
+      gaps: [],
+    };
+    const labs = [{ ...lab, id: "c1/c1/m1/practice/a", depth: "core" }, { ...lab, id: "c1/c1/m1/practice/b", title: "Deep lab", depth: "deep" }];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      const body = url === "/api/courses" ? [full] : url === "/api/courses/labs" ? { labs, canRun: false }
+        : url === "/api/syllabus" ? syllabus : {};
+      return new Response(JSON.stringify(body), { status: 200 });
+    }));
+    render(<CoursesView route="c1/c1/m1" navigate={vi.fn()} onOpenConcept={vi.fn()} onAsk={vi.fn()} />);
+
+    expect(await screen.findByText("1 more note is in Everything.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Frames" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Joins" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Probability puzzles" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Deep lab" })).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Everything" }));
+    expect(screen.getByRole("link", { name: "Joins" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Deep lab" })).toBeInTheDocument();
+    expect(screen.queryByText("1 more note is in Everything.")).toBeNull();
   });
 
   it("lists the wiki pages the lessons cite and links to them on the graph", async () => {

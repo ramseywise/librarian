@@ -120,6 +120,7 @@ questions:
     in O(n), so the sort dominates the total.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a9
+  depth: intro
   subject: programming
   topic: binary-trees
   prompt: Which traversal of a binary search tree yields values in sorted order?
@@ -177,6 +178,7 @@ questions:
     alone gives O(log n).
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a13
+  depth: core
   subject: programming
   topic: dynamic-programming
   prompt: Which pair of conditions signals a dynamic-programming problem?
@@ -191,6 +193,7 @@ questions:
     property signals a greedy algorithm.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a14
+  depth: deep
   subject: programming
   topic: dynamic-programming
   prompt: 'Top-down memoization vs bottom-up tabulation:'
@@ -205,6 +208,7 @@ questions:
     of the table.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a15
+  depth: core
   subject: programming
   topic: sql-aggregation
   prompt: '`WHERE` and `HAVING` differ how?'
@@ -276,6 +280,7 @@ questions:
     never yields it, so CPU-bound threads run one at a time and `multiprocessing` is the fix.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: a20
+  depth: core
   subject: programming
   topic: python-gil
   prompt: 'Multithreading in Python is the right tool for:'
@@ -350,6 +355,7 @@ questions:
     when 95% of the rows are one class.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b5
+  depth: core
   subject: data-science
   topic: regularization
   prompt: 'L1 vs L2 regularization:'
@@ -463,6 +469,7 @@ questions:
     perfectly and still be miscalibrated, so a ranking metric does not show it.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b13
+  depth: core
   subject: data-science
   topic: calibration
   prompt: Which tools assess calibration?
@@ -492,6 +499,7 @@ questions:
     data-preparation glue. The other options are modelling problems, not system debt.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b15
+  depth: deep
   subject: data-science
   topic: bayes-error
   prompt: 'From Ng''s "Structuring ML Projects", human-level performance is used as:'
@@ -506,6 +514,7 @@ questions:
     is avoidable. A model can beat human level, so it is not a ceiling.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: b16
+  depth: deep
   subject: data-science
   topic: k-means
   prompt: Choosing K in k-means, the honest senior answer adds what to elbow/silhouette?
@@ -519,6 +528,7 @@ questions:
     the operations team can run four campaigns, seven segments are no use to them.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c1
+  depth: core
   subject: generative-ai
   topic: attention
   prompt: 'Scaled dot-product attention is:'
@@ -533,6 +543,7 @@ questions:
     √d, not d.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c2
+  depth: deep
   subject: generative-ai
   topic: attention
   prompt: Why divide by √d?
@@ -546,6 +557,7 @@ questions:
     putting all the weight on one token, where gradients vanish; dividing by √d keeps the spread roughly constant.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c3
+  depth: deep
   subject: generative-ai
   topic: attention
   prompt: 'Self-attention compares every token with every earlier one. That quadratic cost most directly
@@ -590,6 +602,7 @@ questions:
     encoders such as BERT, and cross-attention describes encoder–decoder models.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c6
+  depth: deep
   subject: generative-ai
   topic: kv-cache
   prompt: 'The KV cache is described as the mechanism underneath:'
@@ -603,6 +616,7 @@ questions:
     for the next token. Prompt caching keeps that stored state for a shared prefix from one request to the next.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c7
+  depth: deep
   subject: generative-ai
   topic: llm-nondeterminism
   prompt: 'Even at temperature 0, production output isn''t fully deterministic. Named causes:'
@@ -617,6 +631,7 @@ questions:
     two near-tied tokens. Seeds, top-p and top-k do not apply at temperature 0.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c8
+  depth: deep
   subject: generative-ai
   topic: llm-inference
   prompt: 'Prefill vs decode:'
@@ -660,6 +675,7 @@ questions:
     more memory, not less.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c11
+  depth: core
   subject: generative-ai
   topic: rlhf
   prompt: 'RLHF''s characteristic failure mode:'
@@ -673,6 +689,7 @@ questions:
     which is not always what people wanted, for example answers that sound agreeable or confident.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c12
+  depth: core
   subject: generative-ai
   topic: dpo-vs-rlhf
   prompt: DPO differs from RLHF how?
@@ -686,6 +703,7 @@ questions:
     no RL loop — "the common industry default now."
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c13
+  depth: deep
   subject: generative-ai
   topic: dpo-vs-rlhf
   prompt: DPO skips the reward model and optimises preference pairs directly, where RLHF trains a reward model and
@@ -715,6 +733,7 @@ questions:
     at inference time.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c15
+  depth: core
   subject: generative-ai
   topic: adaptation-ladder
   prompt: Where does the adaptation ladder place LoRA?
@@ -770,6 +789,7 @@ questions:
     and few-shot examples in the prompt, and test cases in the evals that check the behaviour holds.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c19
+  depth: deep
   subject: generative-ai
   topic: long-context
   prompt: '"Lost in the middle" describes:'
@@ -784,6 +804,7 @@ questions:
     or retrieval.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c20
+  depth: core
   subject: generative-ai
   topic: long-context
   prompt: 'What is the mitigation for long-context degradation?'
@@ -872,6 +893,7 @@ questions:
     its cost only when the steps cannot be known in advance.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e3
+  depth: intro
   subject: generative-ai
   topic: workflow-patterns
   prompt: Which is *not* one of the five workflow patterns?
@@ -885,6 +907,7 @@ questions:
     Retrieval is something you add to the model as a building block, not a workflow pattern.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e4
+  depth: intro
   subject: generative-ai
   topic: workflow-patterns
   prompt: Parallelization splits into which two variations?
@@ -912,6 +935,7 @@ questions:
     at run time, for example which files a code change has to touch.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e6
+  depth: intro
   subject: generative-ai
   topic: agent-harness
   prompt: '"Agent = Model + Harness" — the harness contributes:'
@@ -955,6 +979,7 @@ questions:
     it had moved out of the root directory, so the tool was changed to require absolute paths and the mistakes stopped.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e9
+  depth: core
   subject: generative-ai
   topic: long-running-agents
   prompt: Why does crash recovery (checkpoint and resume) matter more as an agent's task gets longer?
@@ -1095,6 +1120,7 @@ questions:
     the backend's shape instead of the task's.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e20
+  depth: deep
   subject: generative-ai
   topic: agent-evaluation
   prompt: 'Grading agents on trajectory as well as outcome matters because:'
@@ -1165,6 +1191,7 @@ questions:
     is too noisy to tell you.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f5
+  depth: core
   subject: ai-engineering
   topic: semantic-caching
   prompt: 'Prefix caching and semantic caching are:'
@@ -1221,6 +1248,7 @@ questions:
     different question, and compaction drops context. That is why prefix caching is the first lever to pull.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: f9
+  depth: intro
   subject: ai-engineering
   topic: cost-levers
   prompt: Which lever reduces *perceived* rather than actual cost?
@@ -1334,6 +1362,7 @@ questions:
     the tool.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g1
+  depth: intro
   subject: generative-ai
   topic: eval-basics
   prompt: 'The three components of an eval:'
@@ -1347,6 +1376,7 @@ questions:
     vary), and a grader is the logic that scores an attempt.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g2
+  depth: core
   subject: generative-ai
   topic: graders
   prompt: 'The grader ladder, cheapest first:'
@@ -1360,6 +1390,7 @@ questions:
     A model judge handles what needs judgement, and people cost the most, so they are used to calibrate the judge.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g3
+  depth: intro
   subject: generative-ai
   topic: eval-tiers
   prompt: 'Tier 1 (unit) evals are characterized by:'
@@ -1373,6 +1404,7 @@ questions:
     call they are fast and free, so they can run on every commit.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g4
+  depth: intro
   subject: generative-ai
   topic: eval-tiers
   prompt: 'Tier 2 evals are:'
@@ -1386,6 +1418,7 @@ questions:
     what order and with what arguments.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g5
+  depth: core
   subject: generative-ai
   topic: eval-tiers
   prompt: 'Tier 3 (end-to-end) evals should run:'
@@ -1414,6 +1447,7 @@ questions:
     number.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g7
+  depth: core
   subject: generative-ai
   topic: eval-types
   prompt: 'Capability evals vs regression evals:'
@@ -1427,6 +1461,7 @@ questions:
     regression eval protects what already works, so any drop is a signal.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g8
+  depth: intro
   subject: generative-ai
   topic: eval-types
   prompt: What happens to a capability eval once the agent passes it reliably?
@@ -1509,6 +1544,7 @@ questions:
     Either one alone misses failures the other catches.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i1
+  depth: intro
   subject: data-engineering
   topic: idempotency
   prompt: 'Which property means a job gives the same result whether it runs once or five times, so that retries and backfills are safe?'
@@ -1522,6 +1558,7 @@ questions:
     and backfills safe.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i2
+  depth: intro
   subject: data-engineering
   topic: idempotency
   prompt: 'Its three named mechanisms:'
@@ -1535,6 +1572,7 @@ questions:
     and a dedup key drops a repeated event. Each makes a second run harmless.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i3
+  depth: intro
   subject: data-engineering
   topic: mlops-maturity
   prompt: 'The MLOps maturity ladder, in order:'
@@ -1548,6 +1586,7 @@ questions:
     a pipeline automates it, CI/CD gates what ships, and monitoring closes the loop.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i4
+  depth: intro
   subject: data-engineering
   topic: rollout-strategies
   prompt: 'The rollout ladder:'
@@ -1575,6 +1614,7 @@ questions:
     inputs, with no risk to users. Routing a small share of live traffic is a canary.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i6
+  depth: core
   subject: data-engineering
   topic: training-pipeline
   prompt: 'The training pipeline DAG, in order:'
@@ -1588,6 +1628,7 @@ questions:
     that accepts unevaluated models is a filing cabinet, not a gate.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i7
+  depth: intro
   subject: data-engineering
   topic: ml-monitoring
   prompt: 'The four monitoring layers:'
@@ -1601,6 +1642,7 @@ questions:
     changed, and, once labels arrive, was the model right. Labels come late, so the first three are the early warnings.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i8
+  depth: core
   subject: data-engineering
   topic: ml-monitoring
   prompt: 'Alert thresholds should be tied to:'
@@ -1614,6 +1656,7 @@ questions:
     every alert a consequence.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i9
+  depth: core
   subject: data-engineering
   topic: data-debugging
   prompt: 'Debugging "the dashboard number is wrong", the ordered lineage walk is:'
@@ -1627,6 +1670,7 @@ questions:
     means comparing row counts across a join, and definition drift means reading the logic and asking people.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i10
+  depth: core
   subject: data-engineering
   topic: data-debugging
   prompt: When debugging "the dashboard number is wrong", the lineage walk checks source freshness, then ingest
@@ -1655,6 +1699,7 @@ questions:
     serving, and several teams rebuilding the same features. Data volume or streaming alone does not call for one.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: i13
+  depth: core
   subject: data-engineering
   topic: batch-vs-streaming
   prompt: 'Batch vs streaming: which is the default?'
@@ -1666,20 +1711,6 @@ questions:
   answer: Batch until a product need forces streaming
   explanation: Batch is simpler to build, test and rerun. Streaming adds ordering, late data and state, so pay for
     it only when the product needs data that is seconds old.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: i14
-  depth: core
-  subject: data-engineering
-  topic: mlops-llm-mapping
-  prompt: Which mapping from the MLOps and data stack to LLM-era work is *wrong*?
-  options:
-  - Embedding pipelines are ETL
-  - Prompt/config versioning is model-registry thinking applied to prompts
-  - Eval suites in CI/CD are the MLOps monitoring story in new clothes
-  - Vector databases replace the data warehouse for analytics
-  answer: Vector databases replace the data warehouse for analytics
-  explanation: The AIE-with-MLOps-roots advantage is showing that the new stack is the old stack renamed
-    — but vector search is retrieval infrastructure, not analytics.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j2
   subject: programming
@@ -1841,6 +1872,7 @@ questions:
     separates a design from a drawing.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j15
+  depth: deep
   subject: programming
   topic: circuit-breaker
   prompt: Which pattern exists specifically to prevent *cascading* failures in a distributed system?
@@ -1887,6 +1919,7 @@ questions:
     or an improvement with no target and nothing protected.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k3
+  depth: core
   topic: cost-estimation
   prompt: 'The napkin token-cost formula:'
   options:
@@ -1899,6 +1932,7 @@ questions:
     None of the others is a cost of tokens.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k4
+  depth: deep
   topic: model-selection
   prompt: '"Mistral 7B gives 90% of the accuracy — why still pick it over GPT-4?" The intended answer:'
   options:
@@ -1911,6 +1945,7 @@ questions:
     slogan.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k5
+  depth: deep
   topic: model-selection
   prompt: The intended answer to "Mistral 7B gives 90% of the accuracy, so why still pick it over GPT-4?" is that
     the last 10% costs 20× and the use case's error tolerance does not need it. When should you reverse that
@@ -1966,6 +2001,7 @@ questions:
     and *veto* on guardrails.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k9
+  depth: intro
   topic: failure-ux
   prompt: 'Failure UX on low confidence — the triad:'
   options:
@@ -1978,6 +2014,7 @@ questions:
     check, and hand over to a person.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k10
+  depth: core
   topic: prioritization
   prompt: 'The prioritization formula:'
   options:
@@ -1991,6 +2028,7 @@ questions:
     reach is RICE.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k11
+  depth: deep
   topic: ship-decision
   prompt: '"The model is 92% accurate — ship it?" The structured answer requires:'
   options:

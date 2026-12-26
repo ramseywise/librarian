@@ -27,6 +27,7 @@ questions:
   explanation: Headings mark where the author changed topic, which is the cheapest reliable boundary. A section
     over the budget is then split at paragraphs and sentences, so no chunk breaks in the middle of a thought.
 - id: d3
+  depth: deep
   topic: chunking
   prompt: Why is semantic chunking usually not the default chunking strategy?
   options:
@@ -40,6 +41,7 @@ questions:
     87.37 for breakpoint chunking). Semantic chunking won clearly only on synthetic documents stitched from unrelated
     short ones, and changing the embedder moved results more.'
 - id: d4
+  depth: core
   topic: chunking
   prompt: 'Typical chunk token budget and overlap:'
   options:
@@ -52,6 +54,7 @@ questions:
     short enough that its embedding is about one thing, with an overlap of about an eighth so a sentence cut at
     a boundary survives whole in one chunk. Tune both on your own corpus.'
 - id: d5
+  depth: core
   topic: parent-child-chunking
   prompt: 'Parent/child chunking means:'
   options:
@@ -75,6 +78,7 @@ questions:
   explanation: 'A minimum length meant to drop stray headers also drops a complete one-line answer, and nothing
     raises an error: the question simply never retrieves it.'
 - id: d7
+  depth: core
   topic: embeddings
   prompt: 'E5-family embedding models require:'
   options:
@@ -86,6 +90,7 @@ questions:
   explanation: E5 models were trained with those prefixes on each side, so leaving them out at inference quietly
     lowers retrieval quality.
 - id: d9
+  depth: core
   topic: hybrid-search
   prompt: Vector-only search and BM25-only search fail in which way?
   options:
@@ -97,6 +102,7 @@ questions:
   explanation: Embeddings capture meaning, so they match paraphrases but blur a rare exact string such as an error
     code. BM25 matches tokens, so it does the opposite. This is the case for hybrid search.
 - id: d10
+  depth: core
   topic: rank-fusion
   prompt: Reciprocal Rank Fusion uses which constant?
   options:
@@ -109,6 +115,7 @@ questions:
     paper (Cormack et al., 2009) and is the usual default; it flattens the gap between top ranks so one list cannot
     dominate.
 - id: d11
+  depth: deep
   topic: rank-fusion
   prompt: Why RRF instead of a weighted sum of BM25 and cosine scores?
   options:
@@ -120,6 +127,7 @@ questions:
   explanation: BM25 scores are unbounded and change with query length, while cosine similarities sit in a narrow
     band. A weighted sum needs a normalisation tuned per corpus; ranks can be compared as they are.
 - id: d13
+  depth: deep
   topic: agentic-rag
   prompt: 'CRAG vs Self-RAG, in one line:'
   options:
@@ -131,6 +139,7 @@ questions:
   explanation: CRAG grades the retrieved documents in a separate step and routes on the grade before generating,
     which is control flow you write. Self-RAG trains the model to make those decisions itself while it generates.
 - id: d14
+  depth: deep
   topic: agentic-rag
   prompt: 'Self-RAG''s canonical mechanism (Asai et al.):'
   options:
@@ -182,6 +191,7 @@ questions:
     ones while each still costs a retrieval. Where the gain stops paying depends on the corpus; measure it on your
     own.
 - id: d19
+  depth: deep
   topic: graphrag
   prompt: 'Why show restraint with GraphRAG?'
   options:
@@ -264,6 +274,7 @@ questions:
   explanation: Embeddings match on meaning. Keyword search wins on exact identifiers and rare names, which is why
     hybrid search runs both.
 - id: r4
+  depth: core
   topic: rank-fusion
   prompt: What does reciprocal rank fusion need from each result list?
   options:
