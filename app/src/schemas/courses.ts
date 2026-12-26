@@ -33,6 +33,12 @@ export const lessonOutlineSchema = z.object({
   problemCount: z.number().optional(),
   /** Present (true) only for a lesson under data/courses/private/: local, never published. */
   private: z.boolean().optional(),
+  /** The note's tier and depth, and the headings whose depth differs (depth-rubric.md). Absent until tagged. */
+  tier: z.string().optional(),
+  depth: z.string().optional(),
+  depthSections: z.record(z.string(), z.string()).optional(),
+  /** Lesson ids this note names as background (`requires`). */
+  requires: z.array(z.string()).optional(),
 });
 
 export const sourceRefSchema = z.object({ title: z.string(), source: z.string(), url: z.string().optional() });

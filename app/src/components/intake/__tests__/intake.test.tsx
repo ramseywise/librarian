@@ -169,4 +169,14 @@ describe("SyllabusView", () => {
     expect(screen.getByText(/not sorted by tier yet, so all of them are offered/)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("Notes (1)").closest("details")).toHaveAttribute("open"));
   });
+
+  it("lists a background note with the assigned ones, tagged with what needs it", async () => {
+    const background = { ...unit("py/01-a/notes/syntax", "Syntax", "background", "practitioner"), neededBy: ["ds/01-ml/notes/trees"] };
+    const ml = mod("01-ml", "Classical ML", [background, unit("ds/01-ml/notes/trees", "Trees", "assigned", "foundations")]);
+    serve({ "GET /api/syllabus": { intake: "done", subjects: [{ ...subject, modules: [ml] }], gaps: [] } });
+    render(<SyllabusView />);
+    const tag = await screen.findByText("Background");
+    expect(tag).toHaveAttribute("title", "Needed by ds/01-ml/notes/trees");
+    expect(screen.getByRole("link", { name: "Syntax" }).closest("details")).toBeNull();
+  });
 });

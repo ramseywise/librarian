@@ -32,8 +32,11 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   `nearest` and is listed in `gaps` (`nothing_at_tier`, `untiered` or `empty`). The tier also sets
   which section depths start open (foundations: `intro`; practitioner: `intro`, `core`; specialist:
   `core`, `deep`) and the practice mix; modules the learner's free text named come first. Private
-  courses, modules and lessons are left out. Not built: `requires` (adding back background a learner
-  lacks, bridging across subjects), folding sections by depth in the lesson view, and lab depth.
+  courses, modules and lessons are left out. A note on the path that `requires` a note not on it gets
+  that note as a `background` unit (transitively; from any subject, inserted before the note that needs
+  it). The lesson view folds a `##` section whose depth the learner's tier does not open (signed out or
+  not placed: nothing folds). Not built: bridging modules across subjects, lab depth and a "My path /
+  Everything" switch (#266).
 - **Intake and placement:** `src/librarian/courses/placement.py` holds the rule and
   `src/librarian/courses/intake.py` the store (`intakes`, `intake_responses`, `placements`; migration
   `0009_intake`). A learner gives a profile, then per chosen subject answers two blocks of

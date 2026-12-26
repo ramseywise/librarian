@@ -56,7 +56,9 @@ const unitSchema = z.object({
   summary: z.string(),
   tier: z.string(),
   depths: z.array(z.string()),
-  status: z.enum(["assigned", "offered", "nearest", "untiered"]),
+  status: z.enum(["assigned", "offered", "nearest", "untiered", "background"]),
+  /** For a background unit: the ids of the notes on the path that require it. */
+  neededBy: z.array(z.string()).optional(),
   done: z.boolean(),
 });
 export type SyllabusUnit = z.infer<typeof unitSchema>;

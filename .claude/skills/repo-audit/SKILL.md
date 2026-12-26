@@ -5,8 +5,7 @@ allowed-tools:
   - Read
   - Grep
   - Glob
-  - Write(.codemap_watch/audits/**)
-  - Edit(.codemap_watch/audits/backlog.md)
+  - Edit(.codemap_watch/audits/**)
   - Bash(uv run codemap-watch --changes *)
   - Bash(uv run codemap-watch --mark-audited *)
   - Bash(uv run codemap-watch --backlog)

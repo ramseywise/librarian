@@ -1,11 +1,11 @@
 import { ResourceNotice } from "../ResourceNotice";
-import { useEffect, useMemo, useRef, useState, type ComponentProps, type MouseEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ComponentProps, type MouseEvent } from "react";
 import type { Lesson, Deck, LabOutline } from "./types";
 import { useGlossary } from "../../hooks/useGlossary";
 import { ReportButton } from "../feedback/ReportButton";
 import { DrillTimer } from "./DrillTimer";
 import { Markdown } from "./Markdown";
-import { openingRepeatsSummary, splitLesson, stripDuplicateH1 } from "./lessonParts";
+import { foldByDepth, openingRepeatsSummary, splitLesson, stripDuplicateH1 } from "./lessonParts";
 import { CLOBBER_PREFIX, splitSolution } from "./markdownUtils";
 import { StudyLevels } from "./StudyLevels";
 import { useSpeech } from "../../hooks/useSpeech";
@@ -26,7 +26,11 @@ interface Props {
   onAsk: (question: string) => void;
   onToc: (toc: TocEntry[]) => void;
   onActiveHeading: (id: string | null) => void;
+  /** The section depths the learner's tier in this subject opens; undefined (no placement) opens all. */
+  openDepths?: readonly string[];
 }
+
+const DEPTH_LABEL: Record<string, string> = { intro: "Intro", core: "Core", deep: "Deep" };
 
 export interface TocEntry { id: string; text: string; level: number }
 
@@ -68,7 +72,7 @@ function LessonReadAloud({ body, title }: { body: string; title: string }) {
   return <ReadAloud speech={speech} label="Read aloud" segments={segments} skipLabel="Next section" />;
 }
 
-export function LessonView({ lesson, courseTitle, decks = [], done, onMarkDone, onOpen, onOpenConcept, onAsk, onToc, onActiveHeading }: Props) {
+export function LessonView({ lesson, courseTitle, decks = [], done, onMarkDone, onOpen, onOpenConcept, onAsk, onToc, onActiveHeading, openDepths }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const proseRef = useRef<HTMLDivElement>(null);
   const body = stripDuplicateH1(lesson.body, lesson.title);
@@ -90,6 +94,10 @@ export function LessonView({ lesson, courseTitle, decks = [], done, onMarkDone, 
     ?? decks.find((d) => !!stem && d.covers?.includes(stem))
     ?? decks.find((d) => lesson.id.startsWith(`${d.id}/`));
   const exercises = split?.exercises ? splitSolution(split.exercises) : null;
+  const lecture = useMemo(
+    () => (split ? foldByDepth(split.lecture, lesson.depth ?? "", lesson.depthSections ?? {}, openDepths) : []),
+    [split, lesson.depth, lesson.depthSections, openDepths],
+  );
   const { data: glossary, error: glossaryError, retry: retryGlossary } = useGlossary(null, true);
   useEffect(() => {
     setShowSolution(false);
@@ -212,7 +220,14 @@ export function LessonView({ lesson, courseTitle, decks = [], done, onMarkDone, 
                 )}
                 {/* Delegated click: the "Code N" links inside are real anchors, so the keyboard already reaches them. */}
                 {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-                <div className="lesson-prose" onClick={openCode}>{md(split.lecture)}</div>
+                <div className="lesson-prose" onClick={openCode}>
+                  {lecture.map((p, i) => p.folded ? (
+                    <details key={i} className="lesson-fold">
+                      <summary>{p.heading} <span className="lesson-fold-depth">{DEPTH_LABEL[p.depth] ?? p.depth}</span></summary>
+                      {md(p.text)}
+                    </details>
+                  ) : <Fragment key={i}>{md(p.text)}</Fragment>)}
+                </div>
               </>
             ) : tab === "study" ? (
               <>

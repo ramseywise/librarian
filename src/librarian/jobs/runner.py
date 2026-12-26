@@ -81,10 +81,11 @@ REPO_AUDIT_TOOLS = [
     "Bash(uv run codemap-watch --changes:*)",
     "Bash(uv run codemap-watch --mark-audited:*)",
     "Bash(uv run codemap-watch --backlog)",
-    "Write(.codemap_watch/audits/**)",
-    # The backlog is one growing file that Ramsey also edits (ticking off filed items), so it is
-    # edited in place, never rewritten whole.
-    "Edit(.codemap_watch/audits/backlog.md)",
+    # Claude Code checks Write against Edit rules: a `Write(path)` allow rule matches nothing, which
+    # is why the job never saved a report until this rule became `Edit(...)` (checked 2026-12-26,
+    # claude-agent-sdk 0.2.200). The skill, not a rule, keeps the backlog edited in place (Ramsey
+    # ticks items off in it), because Edit(path) also admits a whole rewrite.
+    "Edit(.codemap_watch/audits/**)",
 ]
 # The prototyping repo the audit compares against: its markdown, hooks and templates are not in
 # the code index, so the job reads the checkout itself. Read-only: no job has a write rule there.
@@ -92,7 +93,7 @@ PROTOTYPING_REPO_ENV = "GALACTUS_DIR"
 PROTOTYPING_REPO_SIBLING = "galactus"
 WEEKLY_MAKE = ["Bash(make review-findings)", "Bash(make signals)", "Bash(make deck-check)"]
 # The agent compiles into the wiki and nowhere else; the manifest is written by `ingest mark`.
-FEEDS_INGEST_WRITE = ["Write(data/wiki/**)", "Edit(data/wiki/**)"]
+FEEDS_INGEST_WRITE = ["Edit(data/wiki/**)"]  # Edit rules cover Write too (see REPO_AUDIT_TOOLS)
 GIT_STAGE_ONLY = ["Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)"]
 
 # No job may change these: `data/raw/` is append-only (the scrapers, run as the job's `commands`,
@@ -136,7 +137,7 @@ ALWAYS_DENIED = [
     *(f"Bash({command}:*)" for command in SHELL_BYPASSES),
     # Grep and Glob read files too; denied by name so no reliance on Read rules covering them.
     *(f"{tool}({path})" for path in NO_READ_PATHS for tool in ("Read", "Grep", "Glob")),
-    *(f"{tool}({path})" for path in NO_WRITE_PATHS for tool in ("Write", "Edit")),
+    *(f"Edit({path})" for path in NO_WRITE_PATHS),  # an Edit rule covers Write as well
     "WebFetch",
     "WebSearch",
 ]

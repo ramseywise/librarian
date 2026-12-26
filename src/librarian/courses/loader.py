@@ -56,6 +56,7 @@ class LessonRec:
     depth_sections: dict[str, str] = field(
         default_factory=dict
     )  # heading → depth, where it differs
+    requires: list[str] = field(default_factory=list)  # lesson ids this note names as background
     flashcards: int = 0
     questions: int = 0  # multiple choice
     problems: int = 0  # worked problems
@@ -282,6 +283,7 @@ def _outline(r: LessonRec) -> dict[str, Any]:
         **({"tier": r.tier} if r.tier else {}),
         **({"depth": r.depth} if r.depth else {}),
         **({"depthSections": r.depth_sections} if r.depth_sections else {}),
+        **({"requires": r.requires} if r.requires else {}),
         **({"flashcardCount": r.flashcards} if r.flashcards else {}),
         **({"quizCount": r.questions} if r.questions else {}),
         **({"problemCount": r.problems} if r.problems else {}),

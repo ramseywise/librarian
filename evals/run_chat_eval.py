@@ -215,6 +215,33 @@ class ChatResult:
     errored: bool = False  # provider failure (loop notice or exception): excluded from every rate
     trial: int = 0  # 0-based trial index
     rubric_scores: list[float] | None = None  # the judge's score per rubric line
+    # Why the question never reached the agent (a bad golden entry); "" otherwise. Such a result is
+    # also `errored`, but it is not a provider failure, so it does not feed the stop rule.
+    entry_error: str = ""
+
+
+def _errored_result(
+    q: ChatQuestion, *, trial: int, agent_cost: float | None, entry_error: str = ""
+) -> ChatResult:
+    """A result left out of every rate: nothing to ground, cite or judge."""
+    return ChatResult(
+        id=q.id,
+        answerable=q.answerable,
+        tutor=q.study is not None,
+        cited=[],
+        pages_read=[],
+        ungrounded=[],
+        grounded=False,
+        citation_precision=None,
+        cited_recall=None,
+        rubric_score=None,
+        judge_rationale="",
+        agent_cost=agent_cost,
+        judge_cost=None,
+        errored=True,
+        trial=trial,
+        entry_error=entry_error,
+    )
 
 
 async def run_question(
@@ -239,9 +266,15 @@ async def run_question(
     if q.study is not None:
         from librarian.courses import catalog as courses
 
-        study = courses.study_brief(**_study_kwargs(q.study))
-        if study is None:
-            raise ValueError(f"{q.id}: no public study item for {q.study}")
+        # A bad golden entry is recorded and skipped: raising here would end a paid run and
+        # discard the results already bought (#264).
+        try:
+            study = courses.study_brief(**_study_kwargs(q.study))
+            problem = None if study is not None else f"no public study item for {q.study}"
+        except Exception as exc:
+            problem = f"study lookup failed for {q.study}: {type(exc).__name__}: {exc}"
+        if problem:
+            return _errored_result(q, trial=trial, agent_cost=None, entry_error=problem)
     errored = False
     try:
         async for event in agent.run_agent_stream(
@@ -257,23 +290,7 @@ async def run_question(
     if errored:
         # The loop turns a failure into an empty answer; scoring it would read as a clean
         # abstention. Skip the judge (billable) and count it apart.
-        return ChatResult(
-            id=q.id,
-            answerable=q.answerable,
-            tutor=q.study is not None,
-            cited=[],
-            pages_read=[],
-            ungrounded=[],
-            grounded=False,
-            citation_precision=None,
-            cited_recall=None,
-            rubric_score=None,
-            judge_rationale="",
-            agent_cost=_cost(model, usage),
-            judge_cost=None,
-            errored=True,
-            trial=trial,
-        )
+        return _errored_result(q, trial=trial, agent_cost=_cost(model, usage))
     answer = "".join(tokens)  # in memory only: judged below, never stored
 
     run = AgentRun(
@@ -376,6 +393,7 @@ class ChatReport:
             "n_tutor": sum(x.tutor for x in r),
             "no_answer_clean": _mean([float(not x.cited) for x in no_answer]),
             "cost_usd": sum(costs) if costs else None,
+            "bad_entries": sorted({x.id for x in self.results if x.entry_error}),
         }
 
     def __str__(self) -> str:
@@ -424,6 +442,8 @@ async def run_chat_eval(
                 q, client=client, model=model, judge_model=judge_model, trial=trial
             )
             results.append(res)
+            if res.entry_error:  # a bad golden entry, not a provider failure
+                continue
             if streak.record(res.errored):
                 stopped = streak.reason()
                 break
@@ -501,6 +521,11 @@ def warnings(summary: dict[str, Any], baseline: dict[str, Any] | None, reviewed:
     if summary.get("n_errored"):
         out.append(
             f"{summary['n_errored']} question(s) could not run and are left out of every score."
+        )
+    if summary.get("bad_entries"):
+        out.append(
+            "golden entries with no usable study item (fix the golden file): "
+            + ", ".join(summary["bad_entries"])
         )
     if baseline is None:
         out.append("no earlier chat baseline to compare with.")

@@ -13,8 +13,13 @@ never locked. The **depth** of a section decides whether it starts open (`OPEN`)
 - A note with no tier is offered, marked `untiered`, and counted: it is never guessed into a tier.
 - Practice is attached by tier (`PRACTICE`); the counts are those of the assigned notes.
 
-Not built: `requires` (no note carries it in this tree), so nothing is added back as background
-and no bridging module is inserted between subjects.
+- `requires` adds background (#263): a note on the learner's path (assigned or nearest) that
+  requires a note not on it gets that note as a `background` unit, marked `neededBy` with the ids
+  that need it, and so on down its own `requires`. A required note already listed (offered or
+  untiered) changes status in place. One the syllabus does not list (another subject, placed or
+  not) is inserted just before the first note that needs it. No bridging module is built. Today
+  every edge stays inside one subject and points at the same or a lower tier (`tier_inversion`
+  is 0), so no learner's path changes yet.
 
 Reads the public catalog only: a private course, module or lesson never appears.
 """
@@ -24,12 +29,13 @@ from __future__ import annotations
 from typing import Any
 
 from librarian.courses.depth import DEPTHS, TIERS, covered
-from librarian.courses.loader import Catalog
+from librarian.courses.loader import Catalog, outline
 
 FOUNDATIONS, PRACTITIONER, SPECIALIST = TIERS
 INTRO, CORE, DEEP = DEPTHS
 
 ASSIGNED, OFFERED, NEAREST, UNTIERED = "assigned", "offered", "nearest", "untiered"
+BACKGROUND = "background"  # not at the learner's tier, but a note on their path requires it
 # A unit is a note: readmes, references and practice files carry no tier and are not listed.
 # The importer and the chapter template write `section: Notes` on every note.
 NOTES = "Notes"
@@ -124,6 +130,39 @@ def _module(
     }
 
 
+def _add_background(cat: Catalog, subjects: list[dict[str, Any]], done: set[str]) -> None:
+    """Mark or insert the notes that the learner's path `requires` (see the module docstring)."""
+    where = {u["id"]: (u, m) for s in subjects for m in s["modules"] for u in m["units"]}
+    queue = [
+        (need, uid)
+        for uid, (u, _) in where.items()
+        if u["status"] in (ASSIGNED, NEAREST) and uid in cat.lessons
+        for need in cat.lessons[uid].requires
+    ]
+    while queue:
+        need, by = queue.pop(0)
+        rec = cat.lessons.get(need)
+        if rec is None or rec.private or rec.section != NOTES:
+            continue  # a dangling or private `requires` is the curriculum check's to report
+        if need in where:
+            unit = where[need][0]
+            if unit["status"] in (ASSIGNED, NEAREST):
+                continue
+            fresh = unit["status"] != BACKGROUND
+        else:
+            host = where[by][1]
+            unit = _unit(outline(rec), SPECIALIST, done)  # status is set below
+            units = host["units"]
+            units.insert(next(i for i, u in enumerate(units) if u["id"] == by), unit)
+            where[need] = (unit, host)
+            fresh = True
+        if fresh:
+            unit["status"], unit["neededBy"] = BACKGROUND, []
+            queue += [(n, need) for n in rec.requires]
+        if by not in unit["neededBy"]:
+            unit["neededBy"].append(by)
+
+
 def _is_front(module: dict[str, Any]) -> bool:
     return module["id"] in ("00-start-here", "sources")
 
@@ -178,4 +217,10 @@ def build(
                 "untiered": sum(1 for u in units if u["status"] == UNTIERED),
             }
         )
+    _add_background(cat, subjects, finished)
+    for s in subjects:
+        units = [u for m in s["modules"] for u in m["units"]]
+        s["offered"] = sum(1 for u in units if u["status"] == OFFERED)
+        s["untiered"] = sum(1 for u in units if u["status"] == UNTIERED)
+        s["background"] = sum(1 for u in units if u["status"] == BACKGROUND)
     return {"subjects": subjects, "gaps": gaps}

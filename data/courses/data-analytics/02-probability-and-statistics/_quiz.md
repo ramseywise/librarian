@@ -223,6 +223,7 @@ questions:
   explanation: The 95% describes the procedure over repeated experiments. Because the interval excludes zero,
     the result is significant at 5%.
 - id: m4
+  depth: core
   topic: estimator-bias
   prompt: 'The sample variance computed with divisor n is:'
   options:
@@ -234,6 +235,7 @@ questions:
   explanation: Deviations are taken from the sample mean, which is closer to the data than the true mean, so
     the divisor n underestimates by the factor (n − 1)/n.
 - id: m5
+  depth: core
   topic: bias-variance
   prompt: 'The mean squared error of an estimator equals:'
   options:

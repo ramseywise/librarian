@@ -329,6 +329,13 @@ COURSE_FRONT = "00-start-here"  # the importer's home for a course's root files
 COURSE_SHELF = "sources"  # a course's shared readings, a module only if it has lessons
 
 
+def _requires(raw: object) -> list[str]:
+    """A note's `requires` (course-relative `.md` paths) as lesson ids; anything else is []."""
+    if not isinstance(raw, list):
+        return []
+    return [str(r).removesuffix(".md") for r in raw if isinstance(r, str) and r.strip()]
+
+
 def _is_course_front(module: dict[str, Any]) -> bool:
     return module["id"] == COURSE_FRONT or (module["id"] == COURSE_SHELF and not module["lessons"])
 
@@ -397,6 +404,7 @@ def _load(
                             tier=tier_of(fm(post).get("tier")),
                             depth=depth_of(fm(post).get("depth")),
                             depth_sections=sections_of(fm(post).get("depth_sections")),
+                            requires=_requires(fm(post).get("requires")),
                             private=is_under_private(md, private_root),
                         )
                     )

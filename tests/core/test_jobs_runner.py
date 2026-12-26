@@ -36,11 +36,17 @@ def _glob(pattern: str) -> re.Pattern[str]:
 def _matches(rule: str, tool: str, target: str) -> bool:
     """Whether a `Tool(spec)` rule covers `target` (a command or a repo-relative path)."""
     m = re.fullmatch(r"(\w+)(?:\((.*)\))?", rule)
-    if not m or m.group(1) != tool:
+    if not m:
         return False
-    spec = m.group(2)
+    rule_tool, spec = m.group(1), m.group(2)
     if spec is None:
-        return True
+        return rule_tool == tool
+    # As Claude Code checks them: an `Edit(path)` rule covers Write as well, and a `Write(path)` rule
+    # matches nothing (probed 2026-12-26, claude-agent-sdk 0.2.200).
+    if rule_tool == "Write":
+        return False
+    if rule_tool != tool and not (rule_tool == "Edit" and tool == "Write"):
+        return False
     if tool == "Bash":
         if spec.endswith(":*"):
             prefix = spec[:-2]
@@ -182,7 +188,7 @@ def test_no_job_allows_open_bash_or_git_write(name: str) -> None:
 
 def test_repo_audit_writes_its_report_and_nothing_else() -> None:
     assert _permitted("repo-audit", "Write", ".codemap_watch/audits/2026-12-25.md")
-    assert not _permitted("repo-audit", "Edit", ".codemap_watch/audits/2026-12-25.md")
+    assert _permitted("repo-audit", "Write", ".codemap_watch/audits/profiles/o--r.md")
     assert not _permitted("repo-audit", "Write", ".codemap_watch/state.json")
     assert not _permitted("repo-audit", "Write", ".codemap_watch/owner--repo/setup.py")
     assert not _permitted("repo-audit", "Write", "data/wiki/rag/x.md")
@@ -215,6 +221,14 @@ def test_repo_audit_can_read_the_prototyping_repo_and_no_other_job_can(
     # Nothing in the checkout is writable: the only write rules are relative to this repo.
     assert not _permitted("repo-audit", "Write", str(named / "README.md"))
     assert not _permitted("repo-audit", "Edit", str(named / "README.md"))
+
+
+@pytest.mark.parametrize("name", sorted(JOBS))
+def test_no_rule_uses_the_write_path_form(name: str) -> None:
+    """`Write(path)` matches nothing in Claude Code, so an allow is dead and a deny protects nothing."""
+    opts = build_options(JOBS[name], Path("/repo"))
+    rules = [*opts["allowed_tools"], *opts["disallowed_tools"]]
+    assert not [r for r in rules if r.startswith("Write(")]
 
 
 def test_read_only_jobs_have_no_write_tools() -> None:

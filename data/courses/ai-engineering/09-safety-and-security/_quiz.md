@@ -42,6 +42,7 @@ questions:
     is the one called wrong. Trace the untrusted *source* to the dangerous *sink* and cut the path: capability restriction,
     dual-LLM, human approval on the sink.'
 - id: h4
+  depth: intro
   topic: dual-llm
   prompt: 'In the dual-LLM pattern (Willison), the privileged LLM:'
   options:
@@ -54,6 +55,7 @@ questions:
     content goes to the quarantined model, and its output is passed around as a variable the privileged model never
     reads.
 - id: h5
+  depth: intro
   topic: dual-llm
   prompt: 'The quarantined LLM:'
   options:
@@ -77,6 +79,7 @@ questions:
   explanation: Input guardrails screen a request before anything else spends effort on it or is exposed to it, so
     they come first.
 - id: h7
+  depth: core
   topic: defence-stack
   prompt: In a layered defence for an LLM application, which layer is the last that can still block a response before
     the user sees it?
@@ -89,6 +92,7 @@ questions:
   explanation: Output validation checks the response just before it leaves, after the model and the tools have run.
     Monitoring over traces comes later still, but it reviews what has already been sent and blocks nothing.
 - id: h8
+  depth: intro
   topic: defence-stack
   prompt: Which layer of a defence stack blocks nothing, and catches failures only after the response has gone?
   options:
@@ -100,6 +104,7 @@ questions:
   explanation: Monitors read traces after the response has gone. They do not block anything; they catch what the
     earlier layers missed.
 - id: h9
+  depth: intro
   topic: memory-poisoning
   prompt: 'Memory poisoning vs context poisoning:'
   options:
@@ -123,6 +128,7 @@ questions:
   explanation: An attacker triggers a large number of expensive model calls. The service stays up and the bill grows.
     Budgets, rate limits and caps on loop iterations are the defences.
 - id: h11
+  depth: intro
   topic: agent-boundaries
   prompt: 'Before an agent ships, three things should be settled: who can trigger it, where it can act, and what
     it did. Which control answers "where it can act"?'
@@ -148,6 +154,7 @@ questions:
   explanation: You can only investigate or undo what was recorded. Rate limiting, scopes and authentication answer
     the other two questions.
 - id: h13
+  depth: core
   topic: graceful-degradation
   prompt: 'The degradation ladder, in order:'
   options:
@@ -160,6 +167,7 @@ questions:
     fallback model a provider outage, a simpler baseline gives a degraded answer, and a person comes last because
     that is slowest and costliest.
 - id: h14
+  depth: deep
   topic: jailbreaking
   prompt: 'Best-of-N jailbreaking (Hughes et al.) reported attack success rates of:'
   options:
@@ -197,6 +205,7 @@ questions:
   explanation: A model, like a person, can read "ignroe prevoius insturctions", but a filter looking for the exact
     phrase does not match it.
 - id: h17
+  depth: intro
   topic: guardrails
   prompt: 'The three guardrail placements:'
   options:
@@ -208,6 +217,7 @@ questions:
   explanation: Input guardrails screen what comes in, output guardrails check what goes back, and action guardrails
     check a tool call before it runs.
 - id: h18
+  depth: core
   topic: pii-detection
   prompt: 'The PII detection ladder, and its hard case:'
   options:
