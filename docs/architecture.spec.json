@@ -2,7 +2,7 @@
   "title": "Librarian: system design, voice assistant in focus",
   "eyebrow": "librarian · compiled wiki and course product",
   "standfirst": "Librarian serves a compiled wiki and a course product through a web app, a chat agent and an MCP server. Browser narration of slides is built. Conversational voice, a duplex session with speech recognition and synthesis, is designed, and its source is not in the tracked tree of main.",
-  "checked": "commit c4d6f06a on main, 2026-12-09. Nothing on the voice plates was run for this page",
+  "checked": "main as of 2026-12-09. Nothing on the voice plates was run for this page",
   "meta": [
     [
       "Built",
@@ -14,7 +14,7 @@
     ],
     [
       "Voice source",
-      "Not in main. Exists on an unmerged branch, commit 5fc93ac1, 2026-11-27"
+      "Not in main. Exists on an unmerged branch, as of 2026-11-27"
     ],
     [
       "Code",
@@ -1541,7 +1541,7 @@
               }
             ]
           },
-          "finding": "The voice source exists on branch chore/cartographer-telemetry-ingest-worker at commit 5fc93ac1 (2026-11-27), unmerged. Main has only stale `__pycache__` for it.",
+          "finding": "The voice source exists on branch chore/cartographer-telemetry-ingest-worker as of 2026-11-27, unmerged. Main has only stale `__pycache__` for it.",
           "caption": "Values in this plate that name a limit or a model were read from that branch with `git show`, not run. The wording of the plan, `.claude/docs/plans/2026-11-03-learning-platform.md`, calls the browser option Wave 6a (Web Speech API) and this one Wave 6b (Pipecat). Option C, hosted voice widgets, stays a fallback spike.",
           "tables": [
             {
@@ -1718,7 +1718,7 @@
                   "@gap:q1"
                 ],
                 [
-                  "The same, on branch commit `5fc93ac1`",
+                  "The same, on the branch as of 2026-11-27",
                   "About 4,200 lines of source and tests, read not run",
                   "@planned:q1"
                 ]
@@ -1754,7 +1754,7 @@
                   "id": "q1",
                   "cells": [
                     "V1",
-                    "Voice source only on an unmerged branch (5fc93ac1)",
+                    "Voice source only on an unmerged branch (2026-11-27)",
                     "Review, run its tests, merge or drop it",
                     "Open now: an owner's call",
                     "@gap"
@@ -1958,7 +1958,7 @@
                 ],
                 [
                   "Branch values: idle 300 s, max 1,800 s, 60 turns, 60,000 tokens, tiny.en int8, af_heart, stop 0.2 s",
-                  "Read from branch files at 5fc93ac1, not exercised"
+                  "Read from branch files as of 2026-11-27, not exercised"
                 ],
                 [
                   "Latency figures",

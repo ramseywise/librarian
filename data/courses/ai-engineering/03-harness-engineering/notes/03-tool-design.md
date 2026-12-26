@@ -197,8 +197,8 @@ SWE-agent's ablations (GPT-4 Turbo, SWE-bench Lite, 18.0% for the full interface
 
 ### Coding-agent search and edit tools
 
-![Five file-editing schemes, each with an example edit and its trade-off: diff + apply model, old→new string, line numbers, and others](../assets/sources/images/li-ai-agents-in-depth-fig5-4.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter5.md) (2026), Fig. 5-4 (Apache-2.0)*
+![A table of five file-editing schemes, each row giving what the model writes, its strength, its weakness and where it is used](../assets/images/edit-schemes-compared.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter5.md) (2026), Fig. 5-4.*
 
 Search, from coarse to fine:
 
@@ -233,8 +233,8 @@ Skills invert this. A short name and description (*what* + *when*, ~10 tokens) s
 
 ### Tool discovery at scale
 
-![Two-level tool matching: semantic search picks the GitHub server (0.92) from five, then the top-3 of its 26 tools](../assets/sources/images/li-ai-agents-in-depth-fig4-2.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter4.md) (2026), Fig. 4-2 (Apache-2.0)*
+![Two score-bar columns: five servers ranked with GitHub first at 0.92, then five of its 26 tools ranked, with the top three injected into context](../assets/images/two-stage-tool-lookup.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter4.md) (2026), Fig. 4-2.*
 
 The cost of eager loading is concrete. Li measures five typical MCP servers at about 55K tokens of definitions, roughly 30% of a 200K window, before the first user message. The fixes, from heaviest to lightest:
 

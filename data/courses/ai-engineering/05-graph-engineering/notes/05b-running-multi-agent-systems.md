@@ -60,8 +60,8 @@ The Actor model (Hewitt, 1973) is the precedent: isolated actors that share noth
 
 ### A virtual file system with four areas
 
-![Mounting structure of the four area types in the Agent Virtual File System](../assets/sources/images/li-ai-agents-in-depth-fig10-2.svg)
-*Image Source: Li, AI Agents in Depth, ch. 10, Fig. 10-2 (Apache-2.0)*
+![Two agents read and write a private scratchpad and a shared workspace, but only read external mounts and built-in skills.](../assets/images/virtual-file-system-areas.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter10.md) (2026), Fig. 10-2.*
 
 | Area | Example | Access | Concurrency |
 |---|---|---|---|
@@ -112,8 +112,8 @@ On nanobodies against the SARS-CoV-2 KP.3 spike, the lab built a design workflow
 
 ### Manager: agents as tools
 
-![Manager Parallel Coordination](../assets/sources/images/li-ai-agents-in-depth-fig10-6.svg)
-*Image Source: Li, AI Agents in Depth, ch. 10, Fig. 10-6 (Apache-2.0)*
+![A manager sends tasks over a message bus to four workers with separate contexts and collects their results, while the fourth waits on two others.](../assets/images/manager-parallel-workers.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter10.md) (2026), Fig. 10-6.*
 
 To the manager, each sub-agent is a tool call that returns a structured summary. The weak point is the **planner**: a bad plan sinks every worker. Plan-and-Act ([arXiv:2503.09572](https://arxiv.org/abs/2503.09572)) invests in the planner rather than the workers. It fine-tunes a dedicated LLaMA-3.3-70B planner on synthetic plans written back onto successful trajectories, and it **replans after every executor step** instead of committing to the first plan. Dynamic replanning took web-navigation success to 53.9%, and adding chain-of-thought to 57.6% on WebArena-Lite. That doesn't contradict the advice to give a reviewer roughly the same capability as the agent it reviews; planner and reviewer are different roles.
 
@@ -143,8 +143,8 @@ A manager tree needs rules for when it is done. OneManCompany (Yu, Fu et al., [a
 
 ### Decentralised: orchestration vs. choreography
 
-![MetaGPT Multi-Agent Collaboration Network](../assets/sources/images/li-ai-agents-in-depth-fig10-9.svg)
-*Image Source: Li, AI Agents in Depth, ch. 10, Fig. 10-9 (Apache-2.0)*
+![Five software roles each hand a fixed-format document to the next with no manager, and failed tests send a bug report back to the engineers.](../assets/images/role-document-chain.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter10.md) (2026), Fig. 10-9.*
 
 Orchestration has a conductor; choreography has each agent know its next step. Choreography removes the bottleneck and the single point of failure, and makes the whole flow harder to see.
 

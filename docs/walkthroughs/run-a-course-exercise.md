@@ -113,8 +113,7 @@ cd ../../../..                       # back to the repo root
 grep -B8 'verified_by: "uv run' data/courses/*/*/practice/manifest.yaml | grep -E 'path:|runs_offline'
 ```
 
-That lists the exercises with a recorded `uv run` command. At the time of the agent run (2026-12-26, repo commit
-`f0ac1492`) there were 67 such entries with `runs_offline: true`. Run one with `uv run <file>` from its `practice/`
+That lists the exercises with a recorded `uv run` command. At the time of the agent run (2026-12-26) there were 67 such entries with `runs_offline: true`. Run one with `uv run <file>` from its `practice/`
 folder, as in step 2. Some are slow: in the same run `ch07_data_generating_process.py` took about 107 s and
 `ch08_panel_data.py` about 151 s (cold cache, Mac laptop, through the command below), while `probability_puzzles.py`
 took 6.7 s.

@@ -560,8 +560,8 @@ parts:
         beat: fundamentals
         kicker: The slow loop
         title: A second loop can edit the first
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig9-1.svg
-        caption: "Execute, record, form signals, generate candidate updates, verify, release (Li, 2026, Fig. 9-1, Apache-2.0)"
+        image: ../assets/images/evolve-two-lanes.svg
+        caption: "The fast loop does the work; the slow loop reads its traces and releases verified updates (drawn for this course, after Li, 2026, Fig. 9-1)"
         bullets:
           - An evolve loop is a slower loop pointed at a faster one
           - "It rewrites files and leaves weights alone"
@@ -607,8 +607,8 @@ parts:
         beat: fundamentals
         kicker: The target
         title: Put the lesson in the smallest place that works
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig9-3.svg
-        caption: "Knowledge docs, prompts and Skills, programs and harness, parameters (Li, 2026, Fig. 9-3, Apache-2.0)"
+        image: ../assets/images/lesson-carriers.svg
+        caption: "Knowledge docs, prompts and Skills, programs and harness, parameters (drawn for this course, after Li, 2026, Fig. 9-3)"
         bullets:
           - "Starts as an **experience doc**, from comparison and not summary"
           - "Promoted to a **Skill** rule after repeated validation"

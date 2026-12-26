@@ -165,7 +165,8 @@ step_push() {
 
 MANUAL, before the push:
   [ ] GitHub > $slug > Settings > Branches > main: turn ON "Allow force pushes".
-  [ ] Close the open Dependabot pull request (the plan names #204); Dependabot opens a new one.
+  [ ] Merge or close every open pull request first (gh pr list): its branch holds old history and
+      cannot be merged into the new main. Dependabot opens its own again.
 Commands:
   git push --force-with-lease=main:$before origin clean-main:main
   git branch -M clean-main main
@@ -183,7 +184,7 @@ MANUAL, after the push:
   [ ] Ask GitHub Support to delete the refs/pull/N/head refs and cached views. Say that old commits
       hold private meeting, session and document captures, and give a few old SHAs (they are in the
       saved stale-SHA list and in the bundle).
-  [ ] Local old branches and the librarian-security worktree still hold old history: move unfinished
+  [ ] Local old branches and every other worktree (git worktree list) still hold old history: move unfinished
       work to the new main as a patch, then delete them (git worktree remove, git branch -D).
       Never push an old branch.
   [ ] Replace or drop the commit SHAs quoted in the docs (scripts/check_stale_shas.py lists them).

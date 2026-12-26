@@ -186,8 +186,8 @@ parts:
         title: A voice turn is a serial sum, and people can feel it
         kicker: The problem
         recall: Which stages make up the latency of a cascaded voice response, and which is usually largest?
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig6-7.svg
-        caption: Latency waterfall for a serial response (Li, AI Agents in Depth, 2026, ch. 6)
+        image: ../assets/images/serial-latency-best-vs-worst.svg
+        caption: "Best and worst case for a serial response (drawn for this course, after Li, AI Agents in Depth, 2026, Fig. 6-7)"
         bullets:
           - "**VAD** waits 500 to 800 ms on silence."
           - "**Then** ASR, first token, first segment and TTS."

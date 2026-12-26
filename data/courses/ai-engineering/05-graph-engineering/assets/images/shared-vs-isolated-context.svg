@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530">
+<title>Shared versus isolated context</title>
+<desc>Three phases run in one shared conversation history, while three isolated agents each keep their own window and exchange only files.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<rect x="40" y="20" width="880" height="205" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="60" y="50" font-size="18" font-weight="bold">Shared context: one trajectory</text>
+<g fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5">
+<rect x="70" y="75" width="240" height="70" rx="8"/><rect x="360" y="75" width="240" height="70" rx="8"/><rect x="650" y="75" width="240" height="70" rx="8"/></g>
+<g font-size="18" font-weight="bold"><text x="190" y="102" text-anchor="middle">Requirements</text><text x="480" y="102" text-anchor="middle">Implementation</text><text x="770" y="102" text-anchor="middle">Review</text></g>
+<g fill="#52606d"><text x="190" y="126" text-anchor="middle">asks questions, saves them</text><text x="480" y="126" text-anchor="middle">writes and runs the code</text><text x="770" y="126" text-anchor="middle">lints, tests, approves</text></g>
+<g stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"><line x1="310" y1="110" x2="358" y2="110"/><line x1="600" y1="110" x2="648" y2="110"/></g>
+<text x="60" y="190">Every phase reads all earlier turns: nothing is lost in transfer, but the window only grows.</text>
+<rect x="40" y="260" width="880" height="250" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="60" y="290" font-size="18" font-weight="bold">Isolated context: one window per agent</text>
+<g fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5">
+<rect x="70" y="310" width="240" height="70" rx="8"/><rect x="360" y="310" width="240" height="70" rx="8"/><rect x="650" y="310" width="240" height="70" rx="8"/></g>
+<g font-size="18" font-weight="bold"><text x="190" y="337" text-anchor="middle">Glossary</text><text x="480" y="337" text-anchor="middle">Translation</text><text x="770" y="337" text-anchor="middle">Proofreading</text></g>
+<g fill="#52606d"><text x="190" y="361" text-anchor="middle">own window, own tools</text><text x="480" y="361" text-anchor="middle">own window, own tools</text><text x="770" y="361" text-anchor="middle">own window, own tools</text></g>
+<g fill="#dcfce7" stroke="#15803d" stroke-width="1.5">
+<rect x="70" y="415" width="240" height="40" rx="8"/><rect x="360" y="415" width="240" height="40" rx="8"/><rect x="650" y="415" width="240" height="40" rx="8"/></g>
+<g text-anchor="middle"><text x="190" y="440">term list</text><text x="480" y="440">translated chapter</text><text x="770" y="440">review report</text></g>
+<g stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"><line x1="190" y1="380" x2="190" y2="413"/><line x1="480" y1="380" x2="480" y2="413"/><line x1="770" y1="380" x2="770" y2="413"/></g>
+<text x="60" y="490">Only files and tool arguments cross between agents: easy to parallelise, harder to keep in sync.</text>
+</g></svg>

@@ -48,8 +48,8 @@ This reframes the design question from "what should the agent remember?" to **"w
 
 ## Memory types
 
-![Comparison of Four Memory Strategies](../assets/sources/images/li-ai-agents-in-depth-fig3-2.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Figure 3-2: Comparison of Four Memory Strategies (Apache-2.0)*
+![Table of four memory storage formats, from simple notes to advanced JSON cards, with what each keeps and what each costs.](../assets/images/memory-note-formats.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Fig. 3-2.*
 
 | Type | Scope | Lifetime | Example |
 |---|---|---|---|
@@ -158,8 +158,8 @@ Design consequence: **the one-line hook is the highest-leverage text in the syst
 
 ## Memory hygiene
 
-![Mem0 Memory Management Architecture](../assets/sources/images/li-ai-agents-in-depth-fig3-3.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Figure 3-3: Mem0 Memory Management Architecture (Apache-2.0)*
+![Two vertical flows: the older Mem0 design settles conflicts when writing, the newer one keeps everything and ranks on retrieval.](../assets/images/mem0-write-time-vs-read-time.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Fig. 3-3.*
 
 Memory must be **editable and auditable**. Wrong, outdated, and contradictory entries have to be removable rather than accumulating indefinitely. Append-only memory is a slow-motion failure: contradictions accumulate, and the model gets two conflicting facts with no basis to choose — **context poisoning** (see [11-failure-modes.md](11-failure-modes.md)).
 

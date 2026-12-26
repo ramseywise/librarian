@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420"><rect width="100%" height="100%" fill="#ffffff"/><title>Serial voice pipeline latency, best and worst case</title><desc>Two stacked bars show five serial stages adding up to 950 ms in the best case and 2300 ms in the worst, against a 2 s restlessness line.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<text x="20" y="62" font-weight="bold" font-size="18">Best</text><text x="20" y="82" fill="#52606d">950 ms</text>
+<text x="20" y="127" font-weight="bold" font-size="18">Worst</text><text x="20" y="147" fill="#52606d">2300 ms</text>
+<line x1="120" y1="170" x2="840" y2="170" stroke="#3e4c59" stroke-width="1.5"/>
+<g text-anchor="middle" fill="#52606d">
+<line x1="120" y1="170" x2="120" y2="176" stroke="#3e4c59" stroke-width="1.5"/><text x="120" y="194">0</text>
+<line x1="276.5" y1="170" x2="276.5" y2="176" stroke="#3e4c59" stroke-width="1.5"/><text x="276.5" y="194">500 ms</text>
+<line x1="433" y1="170" x2="433" y2="176" stroke="#3e4c59" stroke-width="1.5"/><text x="433" y="194">1000 ms</text>
+<line x1="589.5" y1="170" x2="589.5" y2="176" stroke="#3e4c59" stroke-width="1.5"/><text x="589.5" y="194">1500 ms</text>
+<line x1="746" y1="170" x2="746" y2="176" stroke="#3e4c59" stroke-width="1.5"/><text x="746" y="194">2000 ms</text></g>
+</g>
+<g stroke="#ffffff" stroke-width="2">
+<rect x="120" y="40" width="156.5" height="50" fill="#fef3c7"/><rect x="276.5" y="40" width="15.7" height="50" fill="#dbeafe"/><rect x="292.2" y="40" width="31.3" height="50" fill="#dbeafe"/><rect x="323.5" y="40" width="31.3" height="50" fill="#dbeafe"/><rect x="354.8" y="40" width="62.7" height="50" fill="#dcfce7"/>
+<rect x="120" y="105" width="250.4" height="50" fill="#fef3c7"/><rect x="370.4" y="105" width="62.6" height="50" fill="#dbeafe"/><rect x="433" y="105" width="156.5" height="50" fill="#dbeafe"/><rect x="589.5" y="105" width="94" height="50" fill="#dbeafe"/><rect x="683.5" y="105" width="156.5" height="50" fill="#dcfce7"/></g>
+<line x1="746" y1="28" x2="746" y2="170" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="752" y="30" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#b91c1c">about 2 s: people get restless</text>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2933">
+<rect x="120" y="226" width="720" height="176" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="140" y="252" font-weight="bold">Stage, in order</text><text x="560" y="252" font-weight="bold" text-anchor="end">Best</text><text x="700" y="252" font-weight="bold" text-anchor="end">Worst</text>
+<rect x="140" y="264" width="14" height="14" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><text x="164" y="277">Wait for end of speech (VAD)</text><text x="560" y="277" text-anchor="end">500</text><text x="700" y="277" text-anchor="end">800</text>
+<rect x="140" y="288" width="14" height="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="164" y="301">Speech to text (ASR)</text><text x="560" y="301" text-anchor="end">50</text><text x="700" y="301" text-anchor="end">200</text>
+<rect x="140" y="312" width="14" height="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="164" y="325">LLM time to first token</text><text x="560" y="325" text-anchor="end">100</text><text x="700" y="325" text-anchor="end">500</text>
+<rect x="140" y="336" width="14" height="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="164" y="349">LLM first short segment</text><text x="560" y="349" text-anchor="end">100</text><text x="700" y="349" text-anchor="end">300</text>
+<rect x="140" y="360" width="14" height="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="164" y="373">Speech synthesis (TTS), first segment</text><text x="560" y="373" text-anchor="end">200</text><text x="700" y="373" text-anchor="end">500</text>
+<text x="780" y="277" fill="#52606d">all in ms</text>
+<text x="140" y="394" fill="#52606d" font-size="13">Short reply, no reasoning, no streaming</text></g>
+</svg>

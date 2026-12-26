@@ -84,8 +84,8 @@ These combine. A common shape is a cached prefix (instructions, tool definitions
 
 ## Just-in-time context
 
-![Comparison of Agentic RAG and Non-Agentic RAG](../assets/sources/images/li-ai-agents-in-depth-fig3-12.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Figure 3-12: Comparison of Agentic RAG and Non-Agentic RAG (Apache-2.0)*
+![Two lanes: single-pass retrieval runs once before the answer, agentic retrieval loops back to query again until the answer is covered.](../assets/images/agentic-vs-single-pass-retrieval.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Fig. 3-12.*
 
 Instead of loading data, maintain **lightweight identifiers** and load at runtime:
 
@@ -208,8 +208,8 @@ Source and date metadata let the model resolve conflicts. The "say so" line is t
 
 ## Contextual retrieval
 
-![Contextual Retrieval](../assets/sources/images/li-ai-agents-in-depth-fig3-14.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Figure 3-14: Contextual Retrieval (Apache-2.0)*
+![An LLM prefixes each chunk with its document context at index time, so the chunk matches queries it would otherwise miss; the reported failure reductions sit below.](../assets/images/contextual-retrieval-index-time.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Fig. 3-14.*
 
 Every chunking strategy cuts a fragment off from its context. "The company's Q2 revenue grew 3%": which company, which year? Anthropic's **contextual retrieval** has an LLM write a short prefix for each chunk *at index time* ("From the KPI section of ACME Corp's 2025 Q2 financial report"), then indexes prefix + chunk. One step improves both retrieval paths: BM25 gains exact keywords to match (ACME, 2025 Q2), and the embedding gains the missing context.
 

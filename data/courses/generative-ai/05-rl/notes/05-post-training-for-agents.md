@@ -49,8 +49,8 @@ The Q-learning agent in the treasure-hunt lab needs about 10,000 games, and an L
 
 ## The three stages
 
-![SFT→RL Two-Stage Training Pipeline; Mid-training Precedes These Two Behavioral-Alignment Stages](../assets/sources/images/li-ai-agents-in-depth-fig8-11.svg)
-*Figure 8-11, SFT→RL Two-Stage Training Pipeline; Mid-training Precedes These Two Behavioral-Alignment Stages. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md) (Apache-2.0).*
+![SFT first fixes the output form, then RL improves strategy; skipping SFT leaves RL with unparseable output and no reward.](../assets/images/sft-then-rl-handoff.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md) (2026), Fig. 8-11.*
 
 | Stage | Data | Objective | What it learns | Cost |
 |---|---|---|---|---|

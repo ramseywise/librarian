@@ -603,8 +603,8 @@ parts:
         title: Training an agent adds a second stage to pretraining
         recall: "Why does SFT come before RL in post-training?"
         kicker: The problem
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig8-11.svg
-        caption: SFT then RL, after pretraining (Li, AI Agents in Depth, Fig. 8-11)
+        image: ../assets/images/sft-then-rl-handoff.svg
+        caption: "SFT then RL (drawn for this course, after Li, AI Agents in Depth, 2026, Fig. 8-11)"
         bullets:
           - "**SFT** teaches form, so a reward can be computed at all."
           - "**RL** teaches strategy with no reference answer."
@@ -767,8 +767,8 @@ parts:
         beat: practice
         title: "RLVP: reward the outcome, penalize the path"
         recall: Why do verifiable process penalties restore GRPO's gradient on all-fail groups?
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig8-13.svg
-        caption: Sixteen rollouts on one SWE-bench task, verified and compared (Li, Fig. 8-13)
+        image: ../assets/images/group-advantage-variance.svg
+        caption: "A group gives a signal only when its rollouts differ (drawn for this course, after Li, AI Agents in Depth, 2026, Fig. 8-13)"
         bullets:
           - "**Asymmetry:** was this action bad? is cheap; is this progress? is not."
           - "**Terminal-Bench:** violations fell from 3.71 to 0.66, success unchanged."

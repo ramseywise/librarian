@@ -49,14 +49,14 @@ file carries `imported_hash`, a hash of the text the importer wrote:
 - source deleted or moved                  → generated copy removed (unless edited)
 Files without `imported_hash` are hand-authored lessons and are never touched, except under
 `--adopt REV`: a hashless file whose text is unchanged since librarian commit REV is taken
-back as generated (the 2026-11-06 import stripped every hash; adopt 5cf0abad once).
+back as generated (the 2026-11-06 import stripped every hash; adopted once, from the commit of that import).
 
 Usage:
     uv run librarian courses import
     uv run librarian courses import --dry-run
     uv run librarian courses import --subject ai-engineering
     uv run librarian courses import --source ~/workspace/learn-ai-engineering
-    uv run librarian courses import --adopt 5cf0abad --dry-run
+    uv run librarian courses import --adopt REV --dry-run
     uv run librarian courses import --worktree --dry-run   # uncommitted sibling work too
 """
 

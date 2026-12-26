@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460">
+<title>Manager running workers in parallel over a message bus</title>
+<desc>A manager sends task messages over a bus to four workers with separate contexts, collects results, and releases the fourth worker only after the second and third finish.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<rect x="30" y="150" width="200" height="140" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="130" y="195" font-size="18" font-weight="bold" text-anchor="middle">Manager</text>
+<g fill="#52606d" text-anchor="middle"><text x="130" y="222">starts workers, watches</text><text x="130" y="244">status, merges results</text></g>
+<rect x="380" y="30" width="36" height="400" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text transform="translate(404 230) rotate(-90)" text-anchor="middle" font-weight="bold" font-size="14">message bus</text>
+<g stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M230 220 L378 220"/></g>
+<text x="240" y="208" fill="#52606d">task_assigned</text>
+<g fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"><rect x="560" y="30" width="370" height="80" rx="8"/><rect x="560" y="130" width="370" height="80" rx="8"/><rect x="560" y="230" width="370" height="80" rx="8"/></g>
+<rect x="560" y="350" width="370" height="80" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g font-size="18" font-weight="bold"><text x="580" y="58">Worker 1: collect data</text><text x="580" y="158">Worker 2: analyse content</text><text x="580" y="258">Worker 3: make charts</text><text x="580" y="378">Worker 4: validate format</text></g>
+<g fill="#52606d"><text x="580" y="84">running, own context</text><text x="580" y="184">running, own context</text><text x="580" y="284">finished, sent result</text><text x="580" y="404">waiting for workers 2 and 3</text></g>
+<g stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M416 70 L558 70"/><path d="M416 170 L558 170"/><path d="M416 270 L558 270"/></g>
+<path d="M416 390 L558 390" stroke="#3e4c59" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+<g stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M560 295 L418 295"/><path d="M378 262 L232 262"/></g>
+<text x="250" y="282" fill="#52606d">result</text>
+<text x="30" y="340" fill="#52606d">Workers can also message each other</text>
+<text x="30" y="360" fill="#52606d">(data_ready), without the manager</text>
+<text x="30" y="380" fill="#52606d">reading the data.</text>
+</g></svg>

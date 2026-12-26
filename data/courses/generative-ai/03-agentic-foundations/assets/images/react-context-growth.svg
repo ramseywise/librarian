@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>Context growth across a ReAct run</title>
+<desc>Three model calls side by side: each call sees the fixed prefix and everything before it, adds one step, and the framework appends the tool results.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<text x="30" y="34" font-size="18" font-weight="bold">Call 1</text>
+<text x="100" y="34" fill="#52606d">model sees</text>
+<rect x="30" y="50" width="280" height="38" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="170.0" y="74.0" text-anchor="middle">System prompt, tool schemas</text>
+<rect x="30" y="96" width="280" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="170.0" y="120.0" text-anchor="middle">User: total and average</text>
+<rect x="30" y="246" width="280" height="64" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="170.0" y="273.0" text-anchor="middle" font-weight="bold">Model adds</text>
+<text x="170.0" y="293.0" text-anchor="middle">reasoning + 3 convert calls</text>
+<rect x="30" y="326" width="280" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="170.0" y="349.0" text-anchor="middle" font-weight="bold">Framework adds</text>
+<text x="170.0" y="369.0" text-anchor="middle">3 exchange rates</text>
+<text x="340" y="34" font-size="18" font-weight="bold">Call 2</text>
+<text x="410" y="34" fill="#52606d">model sees</text>
+<rect x="340" y="50" width="280" height="38" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="480.0" y="74.0" text-anchor="middle">System prompt, tool schemas</text>
+<rect x="340" y="96" width="280" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="480.0" y="120.0" text-anchor="middle">User: total and average</text>
+<rect x="340" y="142" width="280" height="38" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="480.0" y="166.0" text-anchor="middle">Round 1: calls and rates</text>
+<rect x="340" y="246" width="280" height="64" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="480.0" y="273.0" text-anchor="middle" font-weight="bold">Model adds</text>
+<text x="480.0" y="293.0" text-anchor="middle">reasoning + code call</text>
+<rect x="340" y="326" width="280" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="480.0" y="349.0" text-anchor="middle" font-weight="bold">Framework adds</text>
+<text x="480.0" y="369.0" text-anchor="middle">total and average</text>
+<text x="650" y="34" font-size="18" font-weight="bold">Call 3</text>
+<text x="720" y="34" fill="#52606d">model sees</text>
+<rect x="650" y="50" width="280" height="38" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="790.0" y="74.0" text-anchor="middle">System prompt, tool schemas</text>
+<rect x="650" y="96" width="280" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="790.0" y="120.0" text-anchor="middle">User: total and average</text>
+<rect x="650" y="142" width="280" height="38" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="790.0" y="166.0" text-anchor="middle">Round 1: calls and rates</text>
+<rect x="650" y="188" width="280" height="38" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="790.0" y="212.0" text-anchor="middle">Round 2: code call, result</text>
+<rect x="650" y="246" width="280" height="64" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="790.0" y="273.0" text-anchor="middle" font-weight="bold">Model adds</text>
+<text x="790.0" y="293.0" text-anchor="middle">final answer in content</text>
+<text x="790.0" y="360" text-anchor="middle" fill="#52606d">no tool call, so the loop ends</text>
+<g stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M310 354 H325 V165 H340"/>
+<path d="M620 354 H635 V211 H650"/>
+<path d="M170 310 V326"/><path d="M480 310 V326"/>
+</g>
+<rect x="30" y="425" width="22" height="22" rx="4" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/><text x="60" y="441" fill="#52606d">fixed prefix or earlier rounds</text>
+<rect x="315.0" y="425" width="22" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="345.0" y="441" fill="#52606d">user input</text>
+<rect x="450.0" y="425" width="22" height="22" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><text x="480.0" y="441" fill="#52606d">model output</text>
+<rect x="600.0" y="425" width="22" height="22" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="630.0" y="441" fill="#52606d">tool results</text>
+
+</g></svg>

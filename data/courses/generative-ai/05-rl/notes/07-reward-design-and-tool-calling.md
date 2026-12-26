@@ -62,8 +62,8 @@ A support agent solves a ticket on turn nine. Which turn earned the credit, the 
 
 ## Reward design for multi-turn agents
 
-![Credit Assignment in Multi-Turn Interactions](../assets/sources/images/li-ai-agents-in-depth-fig8-15.svg)
-*Figure 8-15, Credit Assignment in Multi-Turn Interactions. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md) (Apache-2.0).*
+![An outcome reward arrives once at the end of a multi-turn episode, while a process reward scores every turn.](../assets/images/turn-credit-assignment.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md) (2026), Fig. 8-15.*
 
 The general checklist for shaping a reward (and how agents hack it) is in
 [10](10-engineering-rl-systems.md#engineering-an-rl-problem). Multi-turn adds **credit assignment**. Was it the question in turn 2 or the explanation in turn 7 that solved the ticket? It also adds **partial observability**.
@@ -231,8 +231,8 @@ preference model. Call a reward "verifiable" only if code can compute it.
 
 ## RLVP: reward the outcome, penalize the path
 
-![16 Rollouts, Verification, and Relative Advantage on the Same SWE-bench Task](../assets/sources/images/li-ai-agents-in-depth-fig8-13.svg)
-*Figure 8-13, 16 Rollouts, Verification, and Relative Advantage on the Same SWE-bench Task. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md) (Apache-2.0).*
+![Four rollouts scored against their group mean: mixed outcomes give signal, identical outcomes give none, and path penalties restore differences.](../assets/images/group-advantage-variance.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter8.md) (2026), Fig. 8-13.*
 
 Outcome rewards can't teach **outcome-neutral constraints**. Worse, they reward breaking them:
 

@@ -76,9 +76,9 @@ ChemCrow ([arXiv:2304.05376](https://arxiv.org/abs/2304.05376) (Bran et al., 202
 
 *Image Source: Bran et al., [ChemCrow: Augmenting large-language models with chemistry tools](https://arxiv.org/abs/2304.05376) (2023), Fig. 4*
 
-![ReAct trajectory: thought, action, observation repeated until an answer](../assets/sources/images/li-ai-agents-in-depth-fig1-4.svg)
+![Three model calls side by side, each seeing the fixed prefix plus every earlier round and adding one step, with the framework appending tool results.](../assets/images/react-context-growth.svg)
 
-*Figure: a ReAct trajectory (Li, AI Agents in Depth, ch 1).*
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter1.md) (2026), Fig. 1-4.*
 
 ---
 

@@ -109,8 +109,8 @@ The later chapters keep this example. [02](02-tool-use-and-react.md) gives it to
 
 ## The formula
 
-![The Agent–Environment interaction loop and the Model–Harness structure inside the Agent](../assets/sources/images/li-ai-agents-in-depth-fig1-1.svg)
-*Figure 1-1, The Agent–Environment interaction loop and the Model–Harness structure inside the Agent. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter1.md) (Apache-2.0).*
+![The environment sends observations into the context of an agent, whose model decides the next step through its tools, all run by a harness, and the actions flow back to the environment.](../assets/images/agent-environment-loop.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter1.md) (2026), Fig. 1-1.*
 
 **Agent = LLM + Context + Tools.** Read each term broadly:
 
@@ -196,8 +196,8 @@ The tool-results row was measured on robots before ReAct. SayCan (Ahn et al., 20
 
 ## The ReAct loop
 
-![Agent trajectory—ReAct loop for a multi-currency aggregation task](../assets/sources/images/li-ai-agents-in-depth-fig1-4.svg)
-*Figure 1-4, Agent trajectory—ReAct loop for a multi-currency aggregation task. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter1.md) (Apache-2.0).*
+![Three model calls side by side, each seeing the fixed prefix plus every earlier round and adding one step, with the framework appending tool results.](../assets/images/react-context-growth.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter1.md) (2026), Fig. 1-4.*
 
 **Reason → act → observe**, repeated until done. On every call the model gets the static prefix plus the full trajectory, then its response is appended to the trajectory:
 

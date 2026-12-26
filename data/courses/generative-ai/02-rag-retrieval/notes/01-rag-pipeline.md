@@ -305,8 +305,8 @@ The chunking code, a comparison on a Tallybook page, and the sizes and overlaps 
 
 ## Hybrid retrieval
 
-![Hybrid Retrieval and Reranking Pipeline](../assets/sources/images/li-ai-agents-in-depth-fig3-9.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Figure 3-9: Hybrid Retrieval and Reranking Pipeline (Apache-2.0)*
+![A query feeds a lexical and a dense retriever in parallel, their lists are fused by rank, then a cross-encoder reranks the top candidates.](../assets/images/hybrid-retrieval-stages.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter3.md) (2026), Fig. 3-9.*
 
 Lexical search (BM25) finds exact terms: names, error codes, identifiers. Dense search finds paraphrases. Run both, fuse the rankings (reciprocal rank fusion is the common default), then rerank the fused top-n with a cross-encoder. That pipeline is the reasonable default for production retrieval.
 

@@ -345,8 +345,8 @@ parts:
         beat: practice
         kicker: The evidence
         title: Discover tools instead of preloading them
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig4-2.svg
-        caption: "Two-level matching, server then tool (Li, AI Agents in Depth, 2026, Apache-2.0)"
+        image: ../assets/images/two-stage-tool-lookup.svg
+        caption: "Two-level matching, server then tool (drawn for this course, after Li, AI Agents in Depth, 2026, Fig. 4-2)"
         bullets:
           - "Five MCP servers: about **55K tokens**, roughly 30% of a 200K window, before the first message"
           - "Dynamic discovery: Opus 4 **49% to 74%** on tool selection"

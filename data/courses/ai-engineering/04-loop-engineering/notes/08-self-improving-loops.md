@@ -60,8 +60,8 @@ The word "self-improvement" also names something much smaller. A survey of LLM i
 
 ## The evolve loop
 
-![The continual-evolution loop: execute a task, record the trajectory, form outcome/process/quality signals, generate candidate updates to knowledge, instructions, programs or parameters, then verify and release a new agent version](../assets/sources/images/li-ai-agents-in-depth-fig9-1.svg)
-*Image Source: Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter9.md) (2026), Fig. 9-1 (Apache-2.0)*
+![Two lanes: a fast loop that runs tasks and keeps records, and a slow loop that reads signals, drafts edits to four targets, checks them and ships a new version back to the fast loop](../assets/images/evolve-two-lanes.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter9.md) (2026), Fig. 9-1.*
 
 > **An evolve loop is a loop with a second, slower loop pointed at it. The fast loop does the work. The slow loop edits the fast loop.**
 
@@ -213,8 +213,8 @@ Run it: upstream [chapter9/trajectory-verifier](https://github.com/bojieli/ai-ag
 
 ## Where the lesson goes: four media
 
-![Four carriers for a lesson: knowledge docs, prompts and Skills, programs and harness, parameters; easy to update at one end, internalized at the other](../assets/sources/images/li-ai-agents-in-depth-fig9-3.svg)
-*Image Source: Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter9.md) (2026), Fig. 9-3 (Apache-2.0)*
+![Four media for a lesson, from experience docs to parameters, with what each holds and how it is edited, on a scale from easy to change to built into the model](../assets/images/lesson-carriers.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter9.md) (2026), Fig. 9-3.*
 
 The [four edit targets](#the-four-edit-targets) say *which part* of the loop's config to change. The book adds a second question: *what medium* should hold the lesson. The answer depends on how the capability is best represented, not on how long it has been around.
 

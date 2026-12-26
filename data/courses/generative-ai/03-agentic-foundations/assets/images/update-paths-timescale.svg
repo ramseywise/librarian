@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>Three ways an agent learns</title>
+<desc>A table comparing contextual adaptation, external artifacts and parameter updates by where the update lives, how long it lasts and what it suits, ordered from immediate to slow.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<text x="250" y="32" font-weight="bold" fill="#52606d">Update lives in</text>
+<text x="500" y="32" font-weight="bold" fill="#52606d">Lasts</text>
+<text x="680" y="32" font-weight="bold" fill="#52606d">Suits</text>
+<rect x="30" y="50" width="200" height="90" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="130" y="92" text-anchor="middle" font-size="18" font-weight="bold">Contextual</text><text x="130" y="116" text-anchor="middle" font-size="18" font-weight="bold">adaptation</text>
+<rect x="240" y="50" width="690" height="90" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="250" y="90">Examples, state and</text>
+<text x="250" y="110">retrieved text in context</text>
+<text x="500" y="100">This task only</text>
+<text x="680" y="100">Fast, cheap adjustment</text>
+<rect x="30" y="155" width="200" height="90" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="130" y="197" text-anchor="middle" font-size="18" font-weight="bold">External</text><text x="130" y="221" text-anchor="middle" font-size="18" font-weight="bold">artifacts</text>
+<rect x="240" y="155" width="690" height="90" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="250" y="195">Docs, prompts, skills,</text>
+<text x="250" y="215">code and harness</text>
+<text x="500" y="195">Across tasks;</text>
+<text x="500" y="215">auditable</text>
+<text x="680" y="195">Facts, strategy written in</text>
+<text x="680" y="215">words, fixed rules</text>
+<rect x="30" y="260" width="200" height="90" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="130" y="314" text-anchor="middle" font-size="18" font-weight="bold">Parameters</text>
+<rect x="240" y="260" width="690" height="90" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="250" y="300">Model weights, changed</text>
+<text x="250" y="320">by post-training</text>
+<text x="500" y="310">Permanent</text>
+<text x="680" y="300">High-dimensional skills</text>
+<text x="680" y="320">that rules cannot express</text>
+<text x="480" y="395" text-anchor="middle" fill="#52606d">Top to bottom: quicker to change and shorter-lived, to slower and more permanent.</text>
+<text x="480" y="418" text-anchor="middle" fill="#52606d">The three paths work together at different timescales.</text>
+</g></svg>
