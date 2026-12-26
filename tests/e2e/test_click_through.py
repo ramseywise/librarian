@@ -127,7 +127,16 @@ class Stack:
         env = {**os.environ, "VITE_API_URL": self.api_url}
         log = open(self.tmp / "vite.log", "wb")  # noqa: SIM115 — the server process writes to it for its whole life
         self.ui = subprocess.Popen(
-            ["npx", "vite", "--host", "127.0.0.1", "--port", str(self.ui_port), "--strictPort"],
+            [
+                "npx",
+                "vite",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(self.ui_port),
+                "--strictPort",
+                "--bypass-lock",
+            ],
             cwd=ROOT / "app",
             env=env,
             stdout=log,

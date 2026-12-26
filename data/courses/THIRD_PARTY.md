@@ -34,13 +34,13 @@ uncleared folder grows or when a listed folder is missing.
 | Path | Files | Upstream | What's here | Status |
 |---|---|---|---|---|
 
-## Kept for now: figures to redraw
+## Kept for now: figures with their source cited
 
-Figures copied as files, kept by the owner's decision of 2026-12-26 until they are redrawn here. A redrawn figure cites
-its source in the caption and leaves this table. Until then the source is cited here and nothing more is claimed: no
-licence text is copied beside these files, so the terms of the licences named below are not yet met, and the two rows
-with no licence are not cleared at all. Settle each row (redraw, remove, or add the licence text) before the repository
-is made public.
+Figures copied as files. On 2026-12-26 the owner decided to keep these nine PNGs, each with its source cited here and
+in the caption wherever a lesson shows the figure (the 28 redrawn SVG figures left the table the same day, see below).
+Citing a source is attribution, not permission: no licence text is copied beside these files, so the MIT terms of the
+DAIR row are not met, and the two rows with no licence are not cleared. A figure that is redrawn here cites its source in
+the caption and leaves this table.
 
 `Files` is the number of tracked files whose path contains `Path`. It may only go down
 (`tests/core/test_third_party.py`).
@@ -49,11 +49,11 @@ Left this table on 2026-12-26: the 28 SVG figures from Bojie Li, *AI Agents in D
 (https://github.com/bojieli/ai-agent-book, Apache-2.0), formerly under `<module>/assets/images/ai-agent-book/`. Each was
 redrawn here with its own layout and wording, the copies were removed, and each caption cites the book figure it follows.
 
-| Path | Files | Source | Licence found | Plan |
+| Path | Files | Source | Licence found | Decision |
 |---|---|---|---|---|
-| `ai-engineering/01-prompt-engineering/assets/notes/images/img/` | 3 | DAIR.AI, *Prompt Engineering Guide*, https://github.com/dair-ai/Prompt-Engineering-Guide (`img/`) | MIT, Copyright (c) 2022 DAIR.AI | Byte-identical PNGs. No tracked file embeds them. To be redrawn or cited where used |
-| `ai-engineering/05-graph-engineering/assets/notebooks/knowledge-graphs-for-rag/images/` | 4 | DeepLearning.AI and Neo4j, short course *Knowledge Graphs for RAG* (Kollegger, 2024), https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/ | None found; the site's terms of use forbid copying | Course slide images. No tracked file embeds them. To be redrawn |
-| `ai-engineering/04-loop-engineering/assets/images/anthropic-` | 2 | AI Builder Club, "Loop engineering: the Anthropic playbook" (2026), https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook | None found; the page says all rights reserved | The site's own diagrams. No tracked file embeds them. To be redrawn |
+| `ai-engineering/01-prompt-engineering/assets/notes/images/img/` | 3 | DAIR.AI, *Prompt Engineering Guide*, https://github.com/dair-ai/Prompt-Engineering-Guide (`img/`) | MIT, Copyright (c) 2022 DAIR.AI | Kept, cited (owner, 2026-12-26). Byte-identical PNGs. Two are shown in lessons from the local mirror's copies, captioned with the source: `task-planner-agent.png` in prompt-engineering note 06, `chat-mode.png` in note 11. `sky.png` is shown nowhere |
+| `ai-engineering/05-graph-engineering/assets/notebooks/knowledge-graphs-for-rag/images/` | 4 | DeepLearning.AI and Neo4j, short course *Knowledge Graphs for RAG* (Kollegger, 2024), https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/ | None found; the site's terms of use forbid copying | Kept, cited (owner, 2026-12-26). Course slide images. No lesson or notebook shows them, so this row is their only citation |
+| `ai-engineering/04-loop-engineering/assets/images/anthropic-` | 2 | AI Builder Club, "Loop engineering: the Anthropic playbook" (2026), https://www.aibuilderclub.com/blog/loop-engineering-anthropic-playbook | None found; the page says all rights reserved | Kept, cited (owner, 2026-12-26). The site's own diagrams, not Anthropic's. Both are shown in loop-engineering note 01, and the agent loop on its deck, from the local mirror's copies, each captioned with the source |
 
 ## Rewritten here: do not copy from these again
 

@@ -337,3 +337,47 @@ on  | zxsa0716/cina | starred (TI proceedings study)
 on  | rufuspollock/climate-negotiations | starred (TI proceedings study)
 on  | Global-Witness/augmenta | starred (TI proceedings study)
 on  | fallow-rs/fallow | Keep TypeScript and JavaScript codebases clean: dead code, duplication, architecture rule violations
+
+# Starred, added 2026-12-26
+on  | AllenDowney/ThinkStats | Notebooks for the third edition of Think Stats
+on  | yetone/kill-ai-slop | A field guide to the visual & copy tics of AI-generated products — and an Agent Skill that scans you
+on  | steipete/oracle | Ask the oracle when you're stuck. Invoke GPT-5 Pro with a custom context and files.
+on  | mattpocock/sandcastle | Orchestrate sandboxed coding agents in TypeScript with sandcastle.run()
+on  | FareedKhan-dev/production-grade-agentic-system | Core 7 layers of production grade agentic system
+on  | rasbt/reasoning-from-scratch | Implement a reasoning LLM in PyTorch from scratch, step by step
+on  | natolambert/rlhf-book | Textbook on reinforcement learning from human feedback
+on  | bagozzib/UNFCCC-Attendance-Data | Code to extract individual attendance data for UNFCCC COPs and pre-COPs (Scientific Data, 2024)
+on  | mmaitino/ENB_data | Projeto de contrução de banco de dados de interações conflitivas e cooperativas entre países em nego
+on  | svansanten/TextToDistributiveJusticeMT | This repository is part of thesis research on identifying Distributive Justice Principles with GPT.
+
+# Starred, added 2026-12-26
+on  | benseverndev-oss/goldenmatch | Zero-config entity resolution feeding a durable identity layer: messy records from any source become
+on  | tpierrain/kenjaku | Kenjaku is a Karpathy-style LLM wiki, reinforced where it counts with battle-tested software (includ
+on  | relai-ai/agent-eval-loop | Build evals from traces, code, and coding sessions, then measure and improve AI agent behavior, incl
+on  | atomicstrata/llm-wiki-compiler | The knowledge compiler. Raw sources in, interlinked wiki out. Inspired by Karpathy's LLM Wiki patter
+on  | prime-radiant-inc/superpowers-evals | Behavioral eval lab (Quorum) for the superpowers project that drives real coding-agent CLIs (Claude,
+on  | open-kitty/spec-kitty | Open-source CLI for spec-driven development with AI coding agents. Keeps specs, plans, work packages
+on  | xoai/sage-wiki | sage-wiki is a graph memory and knowledge base that AI agents and humans build and query together. D
+on  | dsifry/metaswarm | A self-improving multi-agent orchestration framework for Claude Code, Gemini CLI, and Codex CLI — 18
+
+# Starred, added 2026-12-26
+on  | morganlinton/VulcanBench | Benchmark AI coding agents on your own code. Run any model or agent, find out why runs failed, and c
+on  | Valen-Team/Roller | Turn agent runs into training data. Roller rolls out Claude Code, Codex, OpenClaw and five other Har
+on  | mikehasa/agentacct | See what your coding agents did and what it cost. Breaks each task down into work steps — tools used
+on  | edonadei/caliper | Run your real agent with and without your skills, MCPs, and rules. See which ones actually help, and
+on  | JayantDevkar/claude-code-karma | Dashboard for monitoring claude code sessions.
+on  | obra/superpowers | An agentic skills framework & software development methodology that works.
+on  | github/spec-kit | 💫 Toolkit to help you get started with SDD or any other process!
+on  | Fission-AI/OpenSpec | Spec-driven development (SDD) for AI coding assistants.
+on  | The-Sentience-Company/easel | A local review board for work an agent wants a human to look at — agent publishes, you annotate in t
+on  | omnigent-ai/omnigent | Omnigent is an open-source AI agent framework and meta-harness: orchestrate Claude Code, Codex, Curs
+on  | tikalk/adlc-team-skills | Agent skills for the Agentic SDLC: team lifecycle (team-boot, team-learn, team-init, team-repair), s
+on  | Muvon/octocode | Structural code intelligence for AI agents — semantic search, knowledge graphs, and a built-in MCP s
+on  | rohitg00/agentmemory | #1 Persistent memory for AI coding agents based on real-world benchmarks
+on  | EverMind-AI/EverOS | Shared, local-first Markdown memory for every AI agent — Claude Code, Codex, OpenClaw, Hermes, and D
+on  | jaronlu/llm-wiki-mcp | MCP server that gives AI agents a governed wiki — candidates proposed, human approves, wiki updates
+on  | ThreatRecall/zettelforge | Agentic memory for CTI in Python — STIX knowledge graphs, threat-actor alias resolution, offline-fir
+on  | lucasastorian/llmwiki | Open Source Implementation of Karpathy's LLM Wiki. Upload documents, connect your Claude account via
+on  | yantrikos/yantrikdb | Cognitive memory engine for AI agents — temporal decay, contradiction detection, autonomous consolid
+on  | axoviq-ai/synthadoc | Synthadoc: an open-source, self-hosted, self-improving LLM wiki and knowledge compiler. Turns PDFs,
+on  | kkollsga/kglite | Embedded Cypher knowledge graph for Python and Rust. Bundled MCP server, describe() schema, and code

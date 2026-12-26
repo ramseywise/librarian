@@ -52,7 +52,7 @@ Expect nine lines, four of them entries and five of them tagged pages:
 ```
 
 The count will change as the owner resolves entries. Use the real list you get. The whole lint run ends with a line
-such as `lint: 9 blockers, 34 warnings, 2 notes` and exits with status 1 while any blocker remains.
+such as `lint: 9 blockers, 34 warnings, 3 notes` and exits with status 1 while any blocker remains.
 
 This walk-through resolves the HumanEval entry, because it is short.
 
@@ -117,7 +117,7 @@ uv run librarian wiki lint 2>&1 | grep -i "conflict\|^lint"
 ```
 
 Expect the HumanEval entry and the `evalplus-humaneval-plus.md` page gone from the list, and the final line to read
-`lint: 7 blockers, 34 warnings, 2 notes` (two fewer blockers than before).
+`lint: 7 blockers, 34 warnings, 3 notes` (two fewer blockers than before).
 
 **If the page is still listed,** the `conflict` tag is still in its frontmatter. **If the entry is still listed,**
 the status line must start exactly `**Status:** Resolved`.
@@ -158,5 +158,7 @@ cache, most of it reading the entry and the page. `wiki lint` itself ran in 1.4 
 |---|---|---|---|
 | 2026-12-26 | Agent run from a tracked-files-only clone (does not count as the human record the issue needs) | Steps 1 to 7 run; step 8 not run (the clone was kept for inspection) | Blockers went from 9 to 7 as described. The raw source files named by the entry were absent, so the verdict was reached from the page text only. The "Open Conflicts" heading said `None open` while four entries were unresolved. |
 |  |  |  |  |
+
+Last agent run: 2026-12-26, tracked-files-only clone (a fresh `git clone --no-hardlinks` of main plus `uv sync`). Steps 1 to 8 all ran and matched the page (blockers 9 to 7, final line `lint: 7 blockers, 34 warnings, 3 notes`). The edits in steps 5 and 6 were made by script, and nothing was committed.
 
 Back to the [index](README.md).

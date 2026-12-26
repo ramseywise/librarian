@@ -125,7 +125,7 @@ make smoke-labs FOLDER=data-analytics/02-probability-and-statistics/practice
 ```
 
 Expect `4 of 4 labs passed`. The folder's fifth Python file, `chartstyle.py`, is a helper module for the charts
-that the manifest marks `pattern: other`, so it is not run. The run took about 2.5 minutes with packages cached. The other kinds of practice (quizzes, flashcards,
+that the manifest marks `pattern: other`, so it is not run. The last agent run took about 3 minutes with packages cached (3 min 12 s; the two slowest labs took 141 s and 192 s). The other kinds of practice (quizzes, flashcards,
 drills) are in the web app: see "Practise with the courses" in the [README](../../README.md), which also needs Node.js.
 How labs work, and which parts are not verified, is in [courses.md](../courses.md) under "Labs" and "Not verified".
 
@@ -150,5 +150,7 @@ and 5. Reading the file and doing step 5 by hand: allow 20 minutes. The `make sm
 |---|---|---|---|
 | 2026-12-26 | Agent run from a tracked-files-only clone (does not count as the human record the issue needs) | Steps 1 to 4 run; step 5 run for the restore of `N` only, not the search for the smallest `N` | Steps ran as written. `make smoke-labs` on the folder failed on the helper `chartstyle.py`, which the docs say is not a lab. |
 |  |  |  |  |
+
+Last agent run: 2026-12-26, tracked-files-only clone (a fresh `git clone --no-hardlinks` of main plus `uv sync`). Ran: steps 1 to 5 (including the `N = 2_000` break, which failed with `23.6%` as written, and the restore), the manifest count (67 entries) and `make smoke-labs` (4 of 4 passed). Not run: the search for the smallest `N` and the different-seed check in step 5.
 
 Back to the [index](README.md).

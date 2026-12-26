@@ -15,12 +15,13 @@ UNCLEARED_ROW = re.compile(
 REWRITTEN_ROW = re.compile(r"^\| `(?P<path>[^`]+)` \| (?P<upstream>https://[^|]+) \| [^|]*→", re.M)
 KEPT_ROW = re.compile(r"^\| `(?P<path>[^`]+)` \| (?P<files>\d+) \| ", re.M)
 LICENSED_ROW = re.compile(r"^\| `(?P<path>[^`]+)` \| http", re.M)
-LICENCE_PREFIXES = ("LICENSE", "LICENCE", "NOTICE")
+LICENCE_PREFIXES = ("LICENSE", "LICENCE", "NOTICE", "COPYING")
+COURSES_PREFIX = "data/courses/"
 
 
-def _tracked() -> list[str]:
+def _git_ls_files(*pathspec: str) -> list[str]:
     result = subprocess.run(
-        ["git", "ls-files", "-z", "--", "data/courses"],
+        ["git", "ls-files", "-z", "--", *pathspec],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -28,7 +29,12 @@ def _tracked() -> list[str]:
     )
     if result.returncode != 0 or not result.stdout:
         pytest.skip("not a git checkout")
-    return [path.removeprefix("data/courses/") for path in result.stdout.split("\0") if path]
+    return [path for path in result.stdout.split("\0") if path]
+
+
+def _tracked() -> list[str]:
+    """Tracked files under data/courses/, relative to it."""
+    return [path.removeprefix(COURSES_PREFIX) for path in _git_ls_files("data/courses")]
 
 
 def _uncleared() -> dict[str, tuple[int, str]]:
@@ -79,37 +85,57 @@ def _licence_files(tracked: list[str]) -> list[str]:
 
 
 def unregistered_licence_folders(tracked: list[str], register: str) -> list[str]:
-    """Folders holding a LICENSE, LICENSE.*, LICENCE or NOTICE file that no register row covers."""
+    """Folders holding a LICENSE, LICENSE.*, LICENCE, NOTICE or COPYING file that no register row covers.
+
+    `tracked` is repo-relative. The repo's own licences at the root are skipped. A row's path is
+    relative to data/courses/ for course material and repo-relative for anything else.
+    """
     rows = [m["path"].rstrip("/") for m in LICENSED_ROW.finditer(register)]
     missing = set()
     for path in _licence_files(tracked):
         folder = str(Path(path).parent)
-        if not any(folder == row or folder.startswith(f"{row}/") for row in rows):
+        if folder == ".":
+            continue
+        keys = {folder, folder.removeprefix(COURSES_PREFIX)}
+        if not any(key == row or key.startswith(f"{row}/") for key in keys for row in rows):
             missing.add(folder)
     return sorted(missing)
 
 
 def test_every_vendored_licence_is_registered() -> None:
-    tracked = _tracked()
-    assert _licence_files(tracked)
+    """Across the whole repo, not only data/courses/: a vendored folder anywhere needs a row."""
+    tracked = _git_ls_files()
+    assert _licence_files([p for p in tracked if p.startswith(COURSES_PREFIX)])
     stray = unregistered_licence_folders(tracked, REGISTER.read_text(encoding="utf-8"))
     assert not stray, f"vendored folder missing from THIRD_PARTY.md: {stray}"
 
 
 def test_planted_licence_folder_without_a_row_fails() -> None:
     register = REGISTER.read_text(encoding="utf-8")
+    new = "data/courses/ai-engineering/09-new"
     tracked = [
-        "programming/typescript/practice/type-challenges/LICENSE",
-        "ai-engineering/09-new/assets/images/some-upstream/LICENSE",
-        "ai-engineering/09-new/assets/images/other-upstream/NOTICE",
-        "ai-engineering/09-new/assets/images/third-upstream/LICENSE.txt",
-        "ai-engineering/09-new/private/assets/LICENSE",
+        "LICENSE",
+        "LICENSE-CONTENT",
+        "data/courses/programming/typescript/practice/type-challenges/LICENSE",
+        f"{new}/assets/images/some-upstream/LICENSE",
+        f"{new}/assets/images/other-upstream/NOTICE",
+        f"{new}/assets/images/third-upstream/LICENSE.txt",
+        f"{new}/private/assets/LICENSE",
+        "app/src/vendor/some-lib/LICENSE",
+        "scripts/vendored/gpl-tool/COPYING",
     ]
     assert unregistered_licence_folders(tracked, register) == [
-        "ai-engineering/09-new/assets/images/other-upstream",
-        "ai-engineering/09-new/assets/images/some-upstream",
-        "ai-engineering/09-new/assets/images/third-upstream",
+        "app/src/vendor/some-lib",
+        f"{new}/assets/images/other-upstream",
+        f"{new}/assets/images/some-upstream",
+        f"{new}/assets/images/third-upstream",
+        "scripts/vendored/gpl-tool",
     ]
+
+
+def test_licence_row_outside_courses_is_repo_relative() -> None:
+    register = "| `app/src/vendor/some-lib/` | https://example.org/lib | MIT | x |\n"
+    assert unregistered_licence_folders(["app/src/vendor/some-lib/LICENSE"], register) == []
 
 
 def test_licence_row_covers_its_subfolders_but_not_a_sibling_prefix() -> None:
