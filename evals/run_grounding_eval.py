@@ -31,6 +31,16 @@ as `refused`, printed beside the errored count and left out of every rate too, s
 also ends with no citation and would otherwise read as an abstention. They are not errors and
 never fail the run; the errored share is errored / all questions, refusals included.
 
+Trials and the stop rule (`evals/trials.py`):
+    --trials N                    run each question N times (default 1: one run, as before). Each
+                                  result carries its `trial` index; the summary pools every run and
+                                  the baseline adds `per_question_mean` (trials and the share of
+                                  runs that cited an expected page, per question).
+    --max-consecutive-failures K  stop after K errored runs in a row (default 3; 0 = never). On a
+                                  stop the run prints why, saves what it has (with a `stopped`
+                                  field), skips the questions it never reached (they are not
+                                  scored) and exits 1.
+
 REPORT-ONLY: `THRESHOLDS` holds no floor until a baseline has been measured, and with no floor
 set the run prints its numbers and exits 0. `golden_grounding.json` carries `"reviewed": false`
 until a human has checked the questions.
@@ -49,6 +59,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from evals.run_chat_eval import CEILING, TYPICAL, _cost
+from evals.trials import DEFAULT_MAX_CONSECUTIVE_FAILURES, FailureStreak, per_question_means
 from librarian.agent import events
 from librarian.config import get_settings
 from librarian.pricing import TokenUsage
@@ -115,10 +126,11 @@ class GroundingResult:
     cost: float | None
     errored: bool = False  # API error, timeout or exception: excluded from every rate
     refused: bool = False  # the model declined (and did not error): excluded, not an error
+    trial: int = 0  # 0-based trial index
 
 
 async def run_question(
-    q: GroundingQuestion, *, client: anthropic.AsyncAnthropic, model: str
+    q: GroundingQuestion, *, client: anthropic.AsyncAnthropic, model: str, trial: int = 0
 ) -> GroundingResult:
     from librarian.agent import loop as agent
 
@@ -158,6 +170,7 @@ async def run_question(
         cost=_cost(model, usage),
         errored=errored,
         refused=refused and not errored,
+        trial=trial,
     )
 
 
@@ -168,6 +181,23 @@ def _share(hits: int, total: int) -> float | None:
 @dataclass
 class GroundingReport:
     results: list[GroundingResult]
+    trials: int = 1
+    planned: int | None = None  # runs the plan held; None = every run was reached
+    stopped: str | None = None  # why the stop rule ended the run, if it did
+
+    def per_question_mean(self) -> dict[str, dict[str, float | int | None]]:
+        def hit(x: GroundingResult) -> float | None:
+            return None if x.expected_cited is None else float(x.expected_cited)
+
+        return per_question_means(
+            list(self.results),
+            {
+                "expected_page_cited": [hit(x) for x in self.results],
+                "ungrounded_share": [
+                    len(x.ungrounded) / len(x.cited) if x.cited else None for x in self.results
+                ],
+            },
+        )
 
     def summary(self) -> dict[str, Any]:
         r = [x for x in self.results if not (x.errored or x.refused)]
@@ -180,6 +210,9 @@ class GroundingReport:
             "n": len(r),
             "n_errored": sum(x.errored for x in self.results),
             "n_refused": sum(x.refused for x in self.results),
+            "trials": self.trials,
+            "n_not_run": 0 if self.planned is None else self.planned - len(self.results),
+            "stopped": self.stopped,
             "n_answerable": len(answerable),
             "n_unanswerable": len(unanswerable),
             "n_citing": len(citing),
@@ -210,8 +243,10 @@ class GroundingReport:
         return "\n".join(
             [
                 f"Questions           : {s['n']} ({s['n_answerable']} answerable, "
-                f"{s['n_unanswerable']} unanswerable)",
-                f"Errored (excluded)  : {s['n_errored']}",
+                f"{s['n_unanswerable']} unanswerable)"
+                + (f", {s['trials']} trials each" if s["trials"] > 1 else ""),
+                f"Errored (excluded)  : {s['n_errored']}"
+                + (f"   not run: {s['n_not_run']}" if s["n_not_run"] else ""),
                 f"Refused (excluded)  : {s['n_refused']}",
                 f"All citations read  : {f(s['all_citations_read'])}  (n={s['n_citing']} citing)",
                 f"Ungrounded citations: {f(s['ungrounded_citations'])}  "
@@ -227,10 +262,30 @@ class GroundingReport:
 
 
 async def run_grounding_eval(
-    questions: list[GroundingQuestion], *, client: anthropic.AsyncAnthropic, model: str
+    questions: list[GroundingQuestion],
+    *,
+    client: anthropic.AsyncAnthropic,
+    model: str,
+    trials: int = 1,
+    max_consecutive_failures: int = DEFAULT_MAX_CONSECUTIVE_FAILURES,
 ) -> GroundingReport:
-    """Sequential, like the other agent evals: readable telemetry and gentle on rate limits."""
-    return GroundingReport([await run_question(q, client=client, model=model) for q in questions])
+    """Sequential, like the other agent evals: readable telemetry and gentle on rate limits.
+
+    Trial-major, and stops after `max_consecutive_failures` errored runs in a row.
+    """
+    streak = FailureStreak(max_consecutive_failures)
+    results: list[GroundingResult] = []
+    stopped: str | None = None
+    for trial in range(trials):
+        for q in questions:
+            res = await run_question(q, client=client, model=model, trial=trial)
+            results.append(res)
+            if streak.record(res.errored):
+                stopped = streak.reason()
+                break
+        if stopped:
+            break
+    return GroundingReport(results, trials, trials * len(questions), stopped)
 
 
 # -- dry run, gate, baseline ----------------------------------------------------------------
@@ -245,11 +300,17 @@ def estimate_cost(n: int, model: str) -> dict[str, float | None]:
 
 
 def dry_run_text(
-    questions: list[GroundingQuestion], model: str, reviewed: bool, *, judge: bool = False
+    questions: list[GroundingQuestion],
+    model: str,
+    reviewed: bool,
+    *,
+    judge: bool = False,
+    trials: int = 1,
 ) -> str:
-    est = estimate_cost(len(questions), model)
+    est = estimate_cost(len(questions) * trials, model)
     lines = [
-        f"DRY RUN: no client is created and nothing is billed. Would run {len(questions)} questions.",
+        f"DRY RUN: no client is created and nothing is billed. Would run {len(questions)} questions"
+        + (f" x {trials} trials." if trials > 1 else "."),
         f"  agent model: {model}   (no rubric judge: metrics are counted from the grounding event)",
         f"  claim-support judge (LIBRARIAN_CLAIM_JUDGE): {'ON, one extra call per answer with a failing pair, not in the estimate' if judge else 'off'}",
         f"  golden set reviewed by a human: {reviewed}",
@@ -316,6 +377,7 @@ def save_baseline(report: GroundingReport, *, model: str, dataset: Path, reviewe
         "golden_reviewed": reviewed,
         "summary": report.summary(),
         "per_question": [asdict(r) for r in report.results],
+        "per_question_mean": report.per_question_mean(),
     }
     path.write_text(json.dumps(data, indent=2))
     return path
@@ -331,7 +393,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--dry-run", action="store_true", help="print the plan and cost estimate; no API calls"
     )
+    parser.add_argument("--trials", type=int, default=1, help="runs per question (default 1)")
+    parser.add_argument(
+        "--max-consecutive-failures",
+        type=int,
+        default=DEFAULT_MAX_CONSECUTIVE_FAILURES,
+        help="stop after this many errored runs in a row; 0 never stops (default 3)",
+    )
     args = parser.parse_args(argv)
+    if args.trials < 1:
+        parser.error("--trials must be at least 1")
+    if args.max_consecutive_failures < 0:
+        parser.error("--max-consecutive-failures must be 0 or more")
 
     questions, reviewed = load_golden(args.dataset)
     if args.limit:
@@ -341,7 +414,11 @@ def main(argv: list[str] | None = None) -> int:
 
     model = args.model or agent.default_model()
     if args.dry_run:
-        print(dry_run_text(questions, model, reviewed, judge=get_settings().claim_judge))
+        print(
+            dry_run_text(
+                questions, model, reviewed, judge=get_settings().claim_judge, trials=args.trials
+            )
+        )
         return 0
 
     import anthropic
@@ -349,12 +426,23 @@ def main(argv: list[str] | None = None) -> int:
 
     load_dotenv(EVALS_DIR.parent / ".env")
     client = anthropic.AsyncAnthropic()
-    report = asyncio.run(run_grounding_eval(questions, client=client, model=model))
+    report = asyncio.run(
+        run_grounding_eval(
+            questions,
+            client=client,
+            model=model,
+            trials=args.trials,
+            max_consecutive_failures=args.max_consecutive_failures,
+        )
+    )
     print(report)
     path = save_baseline(report, model=model, dataset=args.dataset, reviewed=reviewed)
     print(f"\nBaseline saved -> {path}")
     if not reviewed:
         print("WARN: golden_grounding.json is not human-reviewed: read the numbers as indicative.")
+    if report.stopped:
+        print(f"FAIL: {report.stopped}")
+        return 1
     errored = errored_failure(report.summary())
     if errored:
         print(f"FAIL: {errored}")

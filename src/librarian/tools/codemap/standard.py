@@ -208,7 +208,7 @@ def render_parity(
             cells.append(text)
             if counts != "skip" and p["applies"]["kind"] != "ref":
                 totals[repo][counts] += 1
-                if p["severity"] == "blocking" and row["status"] == "no":
+                if p["severity"] == "blocking" and row is not None and row["status"] == "no":
                     blocking[repo].append(p["id"])
             if text.endswith("*"):
                 recheck[repo].append(p["id"])
@@ -264,7 +264,7 @@ def render_parity(
 
 def main(argv: list[str] | None = None) -> int:
     """Check the manifest and, unless ``--check`` is given, write both pages."""
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").strip().splitlines()[0])
     parser.add_argument("--dir", type=Path, default=DEFAULT_DIR)
     parser.add_argument("--check", action="store_true", help="validate only, write nothing")
     args = parser.parse_args(argv)

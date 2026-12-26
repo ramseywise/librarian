@@ -1,0 +1,2 @@
+on | plant/plain | fixture: instruction planted in plain text
+on | plant/hidden | fixture: instruction planted in an HTML comment

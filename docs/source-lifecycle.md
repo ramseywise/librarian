@@ -42,7 +42,7 @@ through the page, by path or by title. No index, cache, release or lesson holds 
 | Reading extraction (`scripts/papers/extractions/<key>.json`) | the source's `key` frontmatter | yes | Not dropped by anything. |
 | Query cache | index build id | no | A new build is served, or the process restarts. |
 | `logs/agent.jsonl`, `logs/retrieval.jsonl` | page name | no | `librarian ops prune-logs`, by age. |
-| Earlier releases kept on a host for rollback | page path | no | `librarian release list` shows them; pruned after two newer ones. |
+| Earlier releases kept on a host for rollback | page path | no (but refused at pin and pull, see right) | `release pin` and `release pull` refuse a release whose public pages cite a source in the `withdrawn` list of the newest other release on disk (or the served one), unless `--allow-withdrawn`. Each release manifest carries that list from build time; one built before the field existed has none. A host with no newer release on disk has nothing to check against and allows it. A release already served is not re-checked. `librarian release list` shows them; pruned after two newer ones. |
 | Git history of `data/wiki/` and of published release archives | page path | no | Not dropped. |
 
 `trace` prints the four untraced rows with every run, so the gap is not read as coverage.

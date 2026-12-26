@@ -15,7 +15,7 @@ from librarian.config import get_settings
 
 REPO_ROOT = get_settings().root
 DB_PATH = get_settings().code_index_path
-SCHEMA_VERSION = "3"
+SCHEMA_VERSION = "4"
 
 _SCHEMA_STATEMENTS = [
     "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, val TEXT)",
@@ -68,7 +68,8 @@ _SCHEMA_STATEMENTS = [
         edge_type     TEXT NOT NULL,
         weight        INTEGER DEFAULT 1,
         src_symbol_id TEXT,
-        dst_symbol_id TEXT
+        dst_symbol_id TEXT,
+        resolution    TEXT
     )
     """,
     "CREATE INDEX IF NOT EXISTS edges_src ON edges (src_file_id)",
@@ -87,6 +88,12 @@ _MIGRATIONS: dict[str, list[str]] = {
     "2": [
         "ALTER TABLE repos ADD COLUMN indexed_commit TEXT",
         "ALTER TABLE repos ADD COLUMN indexed_dirty BOOLEAN",
+    ],
+    # Expand-only: how a call edge's callee was matched. 'exact' (one definition has the name),
+    # 'ambiguous' (several do; one edge per match), NULL (an import edge, an unresolved call, or
+    # an edge resolved before this column existed).
+    "3": [
+        "ALTER TABLE edges ADD COLUMN resolution TEXT",
     ],
 }
 

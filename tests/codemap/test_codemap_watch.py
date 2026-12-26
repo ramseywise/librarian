@@ -333,3 +333,13 @@ def test_changes_strips_invisible_characters_and_caps_commit_subjects(
 
 def test_scope_text_drops_invisible_characters() -> None:
     assert watch._scope_text("a\u200b b\u202e | c\n\U000e0041d") == "a b / c d"
+
+
+def test_a_mirror_dir_can_bring_its_own_watchlist(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "watch_repos.txt").write_text("on | plant/one | fixture\n")
+    monkeypatch.setenv("CODEMAP_WATCH_DIR", str(tmp_path))
+    assert [r.full_name for r in watch.load_watchlist()] == ["plant/one"]
+    monkeypatch.delenv("CODEMAP_WATCH_DIR")
+    assert "plant/one" not in [r.full_name for r in watch.load_watchlist()]

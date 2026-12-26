@@ -51,6 +51,7 @@ log = structlog.get_logger()
 WATCH_FILE = Path(__file__).with_name("watch_repos.txt")
 MIRROR_DIRNAME = ".codemap_watch"
 STATE_FILENAME = "state.json"
+WATCHLIST_FILENAME = "watch_repos.txt"
 REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_.-]+$")
 CLONE_TIMEOUT_S = 600
 GIT_TIMEOUT_S = 120
@@ -120,6 +121,9 @@ def parse_watchlist(text: str) -> list[WatchedRepo]:
 
 def load_watchlist(path: Path | None = None) -> list[WatchedRepo]:
     path = path or WATCH_FILE
+    local = mirror_dir() / WATCHLIST_FILENAME
+    if path == WATCH_FILE and os.environ.get("CODEMAP_WATCH_DIR") and local.is_file():
+        path = local  # a mirror directory that brings its own list (the injection check's fixture)
     return parse_watchlist(path.read_text()) if path.is_file() else []
 
 

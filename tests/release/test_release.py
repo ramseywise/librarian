@@ -20,6 +20,7 @@ from librarian import release, retrieval
 from librarian.api import main as main_module
 from librarian.api.routers import release as release_routes
 from librarian.config import get_settings
+from librarian.ingest import manifest as ingest_manifest_module
 from librarian.release import package, paths
 from librarian.release.package import sha256_file
 from librarian.retrieval import artifact, corpus, embeddings
@@ -146,6 +147,53 @@ def test_pin_rolls_back_and_pull_keeps_it_until_unpinned(env: dict[str, Path]) -
     assert release.pull().release == "content-a"
     release.unpin()
     assert release.pull().release == "content-c"
+
+
+def _withdraw_source(path: Path, source: str) -> None:
+    path.write_text(json.dumps({"path": source, "withdrawn_at": "2026-12-01"}) + "\n")
+
+
+def test_pinning_a_release_that_cites_a_withdrawn_source_is_refused(
+    env: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = "data/" + "raw/web/vendor-post.md"
+    ingest_manifest = env["state"].parent / "ingest-manifest.jsonl"
+    monkeypatch.setattr(ingest_manifest_module, "MANIFEST_PATH", ingest_manifest)
+    cited = PAGE.format(t="Beta").replace("---\n\n#", f"sources:\n  - {source}\n---\n\n#")
+    beta = env["src"] / "wiki" / "notes" / "beta.md"
+    beta.write_text(cited)
+
+    _build(env, "content-a")
+    release.pull()  # nothing newer on disk: nothing to check against
+    beta.unlink()  # the page is retired once its source is withdrawn
+    _withdraw_source(ingest_manifest, source)
+    built_b = _build(env, "content-b")
+    assert built_b.manifest["withdrawn"] == [{"path": source, "withdrawn_at": "2026-12-01"}]
+    release.pull()
+    assert release.current_name() == "content-b"
+
+    with pytest.raises(
+        release.ReleaseError, match=r"notes/beta\.md.*" + source.replace(".", r"\.")
+    ):
+        release.pin("content-a")
+    assert release.current_name() == "content-b"
+    assert release.pinned() is None
+
+    assert release.pin("content-a", allow_withdrawn=True).release == "content-a"
+    assert release.current_name() == "content-a"
+
+
+def test_a_release_without_a_withdrawn_field_is_not_refused(env: dict[str, Path]) -> None:
+    _build(env, "content-a")
+    release.pull()
+    built = _build(env, "content-b")
+    assert "withdrawn" in built.manifest
+    release.pull()
+    stage = env["root"] / "releases" / "content-b"
+    old = json.loads((stage / "manifest.json").read_text())
+    del old["withdrawn"]  # built before the field existed
+    (stage / "manifest.json").write_text(json.dumps(old))
+    assert release.pin("content-a").release == "content-a"
 
 
 def test_the_current_release_and_two_before_it_stay_on_disk(env: dict[str, Path]) -> None:

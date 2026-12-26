@@ -133,6 +133,7 @@ def find_callers(symbol_name: str, repo: str) -> str:
     lines = [
         f"- **{r['caller_name'] or '(module-level)'}** ({r['caller_kind'] or 'call'}) "
         f"in `{r['rel_path']}` (repo: {r['repo_id']}, weight: {r['weight']})"
+        + (" [ambiguous match]" if r.get("resolution") == "ambiguous" else "")
         for r in results
     ]
     return f"{len(results)} caller(s) of {symbol_name!r}:\n\n" + "\n".join(lines)

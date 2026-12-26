@@ -19,6 +19,8 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -243,6 +245,23 @@ def build_options(job: Job, cwd: Path) -> dict[str, Any]:
     }
 
 
+# Set by a running Claude Code session. A nested agent that inherits it can think it is a child of
+# that session. `ClaudeAgentOptions.env` is merged over `os.environ` by the SDK (never a
+# replacement), so a key cannot be removed through it; the marker has to leave `os.environ`.
+SESSION_MARKER_ENV = "CLAUDECODE"
+
+
+@contextmanager
+def without_session_marker() -> Iterator[None]:
+    """Run the body with `CLAUDECODE` absent from `os.environ`, then put it back."""
+    saved = os.environ.pop(SESSION_MARKER_ENV, None)
+    try:
+        yield
+    finally:
+        if saved is not None:
+            os.environ[SESSION_MARKER_ENV] = saved
+
+
 def _log(name: str, row: dict[str, Any]) -> None:
     path = get_settings().logs_dir / "jobs.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -260,16 +279,17 @@ async def _run_agent(job: Job, cwd: Path) -> dict[str, Any]:
     assert job.prompt is not None
     options = ClaudeAgentOptions(**build_options(job, cwd))
     outcome: dict[str, Any] = {"ok": False, "error": "no result message"}
-    async for message in query(prompt=job.prompt, options=options):
-        if isinstance(message, ResultMessage):
-            if message.result:
-                print(message.result)
-            outcome = {
-                "ok": not message.is_error,
-                "turns": message.num_turns,
-                "cost_usd": message.total_cost_usd,
-                "denials": len(message.permission_denials or []),
-            }
+    with without_session_marker():
+        async for message in query(prompt=job.prompt, options=options):
+            if isinstance(message, ResultMessage):
+                if message.result:
+                    print(message.result)
+                outcome = {
+                    "ok": not message.is_error,
+                    "turns": message.num_turns,
+                    "cost_usd": message.total_cost_usd,
+                    "denials": len(message.permission_denials or []),
+                }
     return outcome
 
 

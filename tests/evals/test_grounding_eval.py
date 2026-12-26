@@ -259,3 +259,85 @@ def test_lost_support_cases_name_a_public_page_that_is_still_unsupported() -> No
             assert not corpus.is_private(matches[0]), q["id"]
             if has_raw:
                 assert page_id in unsupported, f"{page_id} has a source again: drop {q['id']}"
+
+
+@pytest.mark.unit
+async def test_trials_run_each_question_n_times_with_the_trial_index(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    from librarian.agent import loop as agent
+
+    monkeypatch.setattr(agent, "run_agent_stream", _scripted_stream({"q0?": "ok", "q1?": "ok"}))
+    qs = [GroundingQuestion("q0", "q0?", []), GroundingQuestion("q1", "q1?", [])]
+    report = await run_grounding_eval(qs, client=fake_anthropic(), model="m", trials=3)
+    assert [(r.id, r.trial) for r in report.results] == [
+        (q, t) for t in range(3) for q in ("q0", "q1")
+    ]
+    s = report.summary()
+    assert s["n"] == 6 and s["trials"] == 3 and s["n_not_run"] == 0 and s["stopped"] is None
+    assert report.per_question_mean()["q0"]["trials"] == 3
+
+
+@pytest.mark.unit
+async def test_default_is_one_trial() -> None:
+    assert rge.GroundingReport([]).summary()["trials"] == 1
+
+
+@pytest.mark.unit
+async def test_run_stops_after_consecutive_failures_and_keeps_what_it_has(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    # ok, fail, fail, ok resets the streak; then three failures in a row stop the run.
+    report = await _run_with(
+        monkeypatch, fake_anthropic, ["ok", "failed", "failed", "ok"] + ["failed"] * 3 + ["ok"] * 3
+    )
+    assert len(report.results) == 7 and report.stopped is not None
+    s = report.summary()
+    assert s["n_not_run"] == 3 and s["n_errored"] == 5 and "3 provider failures" in s["stopped"]
+
+
+@pytest.mark.unit
+async def test_stop_rule_off_with_zero(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    report = await _run_with(monkeypatch, fake_anthropic, ["failed"] * 5, max_failures=0)
+    assert len(report.results) == 5 and report.stopped is None
+
+
+async def _run_with(  # noqa: ANN202
+    monkeypatch: pytest.MonkeyPatch,
+    fake_anthropic: type,
+    outcomes: list[str],
+    max_failures: int = 3,
+):
+    from librarian.agent import loop as agent
+
+    questions = {f"q{i}?": outcome for i, outcome in enumerate(outcomes)}
+    monkeypatch.setattr(agent, "run_agent_stream", _scripted_stream(questions))
+    qs = [GroundingQuestion(q.rstrip("?"), q, []) for q in questions]
+    return await run_grounding_eval(
+        qs, client=fake_anthropic(), model="m", max_consecutive_failures=max_failures
+    )
+
+
+@pytest.mark.unit
+def test_main_saves_a_stopped_run_and_exits_non_zero(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import anthropic
+
+    from librarian.agent import events
+    from librarian.agent import loop as agent
+
+    async def failing(*a: object, **k: object):  # noqa: ANN202
+        yield events.token(events.FAILED)
+
+    monkeypatch.setattr(agent, "run_agent_stream", failing)
+    monkeypatch.setattr(anthropic, "AsyncAnthropic", lambda *a, **k: object())
+    monkeypatch.setattr(rge, "BASELINES", tmp_path)
+    code = rge.main(["--limit", "6", "--max-consecutive-failures", "2"])
+    assert code == 1
+    out = capsys.readouterr().out
+    assert "stopped after 2 provider failures" in out
+    saved = json.loads(next(tmp_path.glob("grounding-*.json")).read_text())
+    assert len(saved["per_question"]) == 2 and saved["summary"]["n_not_run"] == 4

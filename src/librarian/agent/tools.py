@@ -161,7 +161,9 @@ class Tool:
         return parsed.content if isinstance(parsed, ToolResult) else None
 
     def run(self, args: Mapping[str, Any], ctx: ToolContext | None = None) -> str:
-        """`call`, as text only: what the MCP surfaces return, where bad arguments read as text."""
+        """`call`, as text only: the error flag is dropped, so a failure reads as an answer. For a
+        caller that only shows text. The MCP surfaces use `call` and set the protocol's error flag
+        (`isError`) from `is_error`, so a client can tell a failed call from a result."""
         return self.call(args, ctx).content
 
 

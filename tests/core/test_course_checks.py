@@ -242,6 +242,13 @@ def test_crosswalk_unit_must_exist_and_output_is_stable(courses: Path, tmp_path:
     assert crosswalk.run(courses, out, check=True)[0] == 1
 
 
+def test_crosswalk_unit_must_match_case(courses: Path, tmp_path: Path) -> None:
+    write(courses / "programming" / "sql" / "01.md", note())
+    write(courses / "programming" / "drills" / "q.md", note(units="[programming/SQL]"))
+    code, lines = crosswalk.run(courses, tmp_path / "cw.md")
+    assert code == 1 and any("unit does not exist: programming/SQL" in line for line in lines)
+
+
 def test_crosswalk_skips_private_links_silently(courses: Path, tmp_path: Path) -> None:
     write(courses / "private" / "x" / f"{PRIVATE_NAME}.md", note())
     write(

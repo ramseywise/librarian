@@ -62,9 +62,9 @@ def contract_paths(text: str) -> list[tuple[int, str]]:
 
 
 def _is_ignored(path: str) -> bool:
-    r = subprocess.run(
-        ["git", "check-ignore", "-q", path.rstrip("/")], cwd=REPO, capture_output=True
-    )
+    # Keep a trailing slash: on a clean checkout `data/wiki/private/` is absent, and git
+    # matches a directory-only pattern against a missing path only when the slash says so.
+    r = subprocess.run(["git", "check-ignore", "-q", path], cwd=REPO, capture_output=True)
     return r.returncode == 0
 
 

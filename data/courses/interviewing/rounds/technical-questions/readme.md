@@ -7,7 +7,7 @@ kind: reading
 section: Technical questions
 units:
 - generative-ai/01-llm-fundamentals
-- generative-ai/05-RL
+- generative-ai/05-rl
 - generative-ai/09-llms-from-scratch
 - ai-engineering/01-prompt-engineering
 - data-science/03-nlp

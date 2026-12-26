@@ -117,6 +117,19 @@ def _prior(entry: dict | None) -> dict:
     return {"prior": kept}
 
 
+def withdrawn_sources() -> list[dict[str, str]]:
+    """Public raw sources marked withdrawn, as `{path, withdrawn_at}`, sorted by path.
+
+    A release manifest carries this list (#242) so a host can refuse to bring back a page that
+    cites one. Paths under a `private/` directory are left out: a release never names them.
+    """
+    return [
+        {"path": rel, "withdrawn_at": str(e["withdrawn_at"])}
+        for rel, e in sorted(_load().items())
+        if e.get("withdrawn_at") and "private" not in Path(rel).parts
+    ]
+
+
 def ingested_on(entry: dict) -> str:
     """The date an entry was compiled; the old key `ingested` is still read (see `migrate_keys`)."""
     return str(entry.get("ingested_at") or entry.get("ingested") or "unknown date")

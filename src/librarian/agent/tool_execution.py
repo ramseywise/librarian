@@ -40,7 +40,7 @@ async def call_tool(
         log.warning("agent.tool.refused", tool=name)
         return ToolResult.error(NOT_PERMITTED, f"Tool {name} is not available here.")
     try:
-        return await asyncio.to_thread(tool.call, args, ctx)
+        result = await asyncio.to_thread(tool.call, args, ctx)
     except Exception as exc:
         log.error("agent.tool.failed", tool=name, error=str(exc), error_type=type(exc).__name__)
         return ToolResult.error(
@@ -48,6 +48,14 @@ async def call_tool(
             f"Tool {name} failed: {type(exc).__name__}. Try a different approach.",
             retryable=True,
         )
+    if result.is_error:
+        log.warning(
+            "agent.tool.error_result",
+            tool=name,
+            error_code=result.error_code,
+            retryable=result.retryable,
+        )
+    return result
 
 
 async def run_tool(

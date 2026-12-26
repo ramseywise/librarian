@@ -254,3 +254,71 @@ async def test_errored_answer_is_not_scored_and_is_counted_apart(
 def test_one_errored_question_in_ten_does_not_fail_the_run() -> None:
     assert errored_failure({"n": 9, "n_errored": 1}) is None
     assert errored_failure({"n": 8, "n_errored": 2}) is not None
+
+
+@pytest.mark.unit
+async def test_errored_chat_runs_are_excluded_and_trials_and_stop_rule_apply(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    from librarian.agent import events
+    from librarian.agent import loop as agent
+
+    async def failing(*a: object, **k: object):  # noqa: ANN202
+        yield events.token(events.TIMED_OUT)
+
+    monkeypatch.setattr(agent, "run_agent_stream", failing)
+    client = fake_anthropic()
+    qs = [ChatQuestion(f"q{i}", "q?", [], ["l1"]) for i in range(5)]
+    report = await run_chat_eval(
+        qs,
+        client=client,
+        model="m",
+        judge_model="m",
+        trials=2,
+        max_consecutive_failures=3,
+    )
+    s = report.summary()
+    assert (s["n"], s["n_errored"], s["n_not_run"], s["trials"]) == (0, 3, 7, 2)
+    assert "3 provider failures" in (report.stopped or "")
+    assert s["no_answer_clean"] is None and s["rubric_score"] is None  # not scored
+    assert client.create_calls == []  # no judge call for an errored run
+
+
+@pytest.mark.unit
+async def test_chat_trials_record_the_index_and_per_question_mean(
+    monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
+) -> None:
+    from librarian.agent import events
+    from librarian.agent import loop as agent
+
+    async def ok(*a: object, **k: object):  # noqa: ANN202
+        yield events.token("An answer.")
+        yield {"type": "grounding", "pages_read": [], "cited": [], "ungrounded": []}
+
+    monkeypatch.setattr(agent, "run_agent_stream", ok)
+    client = fake_anthropic(
+        replies=[
+            '{"scores": [1], "rationale": "a"}',
+            '{"scores": [0], "rationale": "b"}',
+        ]
+    )
+    qs = [ChatQuestion("q1", "q?", [], ["l1"], human_scores=[1.0])]
+    report = await run_chat_eval(qs, client=client, model="m", judge_model="m", trials=2)
+    assert [r.trial for r in report.results] == [0, 1]
+    assert report.per_question_mean()["q1"] == {"trials": 2, "rubric_score": 0.5}
+    assert rce.judge_agreement(qs, report.results) == 0.5
+
+
+@pytest.mark.unit
+def test_judge_agreement_is_none_without_human_labels() -> None:
+    q = ChatQuestion("q1", "q?", [], ["l1"])
+    r = rce.ChatResult("q1", False, False, [], [], [], True, None, None, 1.0, "", None, None)
+    r.rubric_scores = [1.0]
+    assert rce.judge_agreement([q], [r]) is None
+    assert all(x.human_scores is None for x in rce.load_chat_golden()[0])  # waits on #215
+
+
+@pytest.mark.unit
+def test_chat_dry_run_scales_with_trials(capsys: pytest.CaptureFixture[str]) -> None:
+    assert rce.main(["--dry-run", "--limit", "2", "--trials", "2"]) == 0
+    assert "2 questions x 2 trials" in capsys.readouterr().out
