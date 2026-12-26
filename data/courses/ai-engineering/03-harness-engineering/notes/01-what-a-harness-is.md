@@ -16,6 +16,7 @@ sources:
 - https://openai.com/index/harness-engineering/
 - https://docs.langchain.com/oss/python/concepts/products
 - https://github.com/walkinglabs/learn-harness-engineering
+- https://github.com/walkinglabs/learn-harness-engineering/blob/fe2c4ebd2010/docs/en/projects/project-01-baseline-vs-minimal-harness/index.md
 - Bojie Li, AI Agents in Depth (2026), ch. 1, 5 — https://github.com/bojieli/ai-agent-book
 - Agashe et al., Evolving Agent Interfaces (2026), arXiv 2610.28601 — https://arxiv.org/abs/2610.28601
 - https://github.com/openclaw/openclaw
@@ -218,7 +219,7 @@ The working loop that comes out of the reframe:
 1. **Run** the task on a fixed model.
 2. **Attribute** the failure to one subsystem: instructions, tools, environment, state or feedback ([note 02](02-harness-anatomy.md#the-five-subsystems)).
 3. **Fix that subsystem**, and only that one.
-4. **Re-run** the same task and compare.
+4. **Re-run** the same task and compare. Run the before and after in two separate directories, set up one at a time, and never as two branches of one repo: an agent can read sibling directories and branch refs, and so see the other arm. The [learn-harness-engineering project 01 protocol](https://github.com/walkinglabs/learn-harness-engineering/blob/fe2c4ebd2010/docs/en/projects/project-01-baseline-vs-minimal-harness/index.md) (at commit fe2c4ebd2010) archives and deletes one directory before the next arm runs. How to read the two results is in [Reading results: comparing two agent setups](../../../generative-ai/08-eval/notes/09-reading-results.md#comparing-two-agent-setups-four-rules).
 
 Change the model only after several rounds of this stop helping. Swapping models first hides which part of the harness was missing, so the same failure comes back under the next model.
 
@@ -301,6 +302,14 @@ Practical consequence: **a harness needs periodic subtraction, not just addition
    <details><summary>What to look for</summary>
 
    Expect rollback to be absent and the baseline to be weakest, the two patterns the note names. A part counts only if you can point to the code that enforces it. The pillar lab, [tool-server-sandbox-py](../practice/tool-server-sandbox-py/readme.md), builds one of them, the execution boundary, end to end.
+
+   </details>
+
+4. Pick one small task and run it twice with the same model: once with a bare setup and once with a minimal harness (an instructions file, a feature list, a startup script). Use two separate directories, one at a time. Record five measures for each: completion, time to first launch, retries, missing items and premature stop. Then read the pair with the [four rules](../../../generative-ai/08-eval/notes/09-reading-results.md#comparing-two-agent-setups-four-rules).
+
+   <details><summary>What to look for</summary>
+
+   The five measures are the ones the learn-harness-engineering project uses. One pair of runs is an anecdote, not a rate: say which measure moved, and do not claim a size for the gain from one run per arm. If an arm did not load what you thought it did, that run is void. If it loaded and the agent failed, the run counts.
 
    </details>
 

@@ -118,7 +118,7 @@ weave.init(f"{WANDB_ENTITY}/{WANDB_PROJECT}")
 
 Let's start with a simple call to the LLM using/
 
-![](images/01_trace.png)
+*Figure omitted: `images/01_trace.png` is not in this repo.*
 
 ```python
 # Define a simple message list (conversation history)
@@ -159,7 +159,7 @@ response = call_model(model_name=MODEL_SMALL, messages=messages)
 console.md(response.content)
 ```
 
-![](images/02_nested_trace.png)
+*Figure omitted: `images/02_nested_trace.png` is not in this repo.*
 
 ## 2. Introducing Tool Calling
 
@@ -167,7 +167,7 @@ Agents become much more powerful when they can use **tools** – external functi
 
 Check the Mistral docs for function calling: https://platform.openai.com/docs/guides/function-calling
 
-![](images/function-calling-diagram-steps.png)
+*Figure omitted: `images/function-calling-diagram-steps.png` is not in this repo.*
 
 First, let's define a simple Python function we want the LLM to be able to call. We add `@weave.op` to trace when this function actually gets executed.
 
@@ -570,7 +570,7 @@ result = research("What are the most popular pokemons?")
 console.md(result)
 ```
 
-![](images/04_pokedex.png)
+*Figure omitted: `images/04_pokedex.png` is not in this repo.*
 
 This is "Almost" an agent, but it's missing the loop. Let's add that next.
 
@@ -579,7 +579,7 @@ This is "Almost" an agent, but it's missing the loop. Let's add that next.
 Let's implement a basic agentic loop. We'll use the `pokedex` function we just created. The implementation we have above has some limitations:
 - Its a single turn, so if it fails to answer my question in one pass it is over.
 
-![](images/05_agent.png)
+*Figure omitted: `images/05_agent.png` is not in this repo.*
 
 From the really good [Anthropic Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) article and encourage people to read it.
 
@@ -690,7 +690,7 @@ class SimpleAgent:
         return state
 ```
 
-![](images/07_simple_agent.png)
+*Figure omitted: `images/07_simple_agent.png` is not in this repo.*
 
 ```python
 agent = SimpleAgent(

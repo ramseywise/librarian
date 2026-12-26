@@ -15,7 +15,7 @@ source: learn-ai-engineering/ai-engineering/04-loop-engineering/references.md
 
 # Loop Engineering — Papers and Further Reading
 
-> The papers behind the chapters in [notes/](notes/). PDFs of the arXiv papers are in [sources/](sources/). Course index: [README](readme.md).
+> The papers behind the chapters in [notes/](notes/). PDFs of the arXiv papers are in `sources/`. Course index: [README](readme.md).
 
 ---
 
@@ -23,8 +23,8 @@ source: learn-ai-engineering/ai-engineering/04-loop-engineering/references.md
 
 | | Source | Notes |
 |---|---|---|
-| ★ | Michael Albada, *Building Applications with AI Agents* (O'Reilly, 2025). Chapter PDFs in [sources/building-applications-with-ai-agents/](sources/building-applications-with-ai-agents/) (ch. 11, 13); ch. 3 is in [harness engineering's sources](../03-harness-engineering/sources/building-applications-with-ai-agents/). Folded in as: ch. 3 → [07](notes/07-autonomy-ladder.md#who-chooses-the-rung); ch. 11 → [08](notes/08-self-improving-loops.md), [08b](notes/08b-releasing-self-edits.md); ch. 13 → [07](notes/07-autonomy-ladder.md#the-human-side-of-the-ladder). Ch. 11's escalation thresholds and bandit numbers are the author's rules of thumb, and its first DSPy snippet uses a retired API. Notes cite it as `(*Building Applications with AI Agents*, ch. N)` | 07, 08 |
-| ★ | Mayo Oshin and Nuno Campos, *Learning LangChain* (O'Reilly, 2025). Chapter PDFs in [generative-ai/01-llm-fundamentals/sources/learning-langchain/](../../generative-ai/01-llm-fundamentals/sources/learning-langchain/). Folded in as: ch. 8 → [07](notes/07-autonomy-ladder.md#why-each-rung-costs-reliability), [10](notes/10-framework-bindings.md#langchain--langgraph). Its `interrupt_before` and `gpt-3.5-turbo` code is dated. Notes cite it as `(*Learning LangChain*, ch. N)` | 07, 10 |
+| ★ | Michael Albada, *Building Applications with AI Agents* (O'Reilly, 2025). Chapter PDFs in `sources/building-applications-with-ai-agents/` (ch. 11, 13); ch. 3 is in harness engineering's sources (`../03-harness-engineering/sources/building-applications-with-ai-agents/`). Folded in as: ch. 3 → [07](notes/07-autonomy-ladder.md#who-chooses-the-rung); ch. 11 → [08](notes/08-self-improving-loops.md), [08b](notes/08b-releasing-self-edits.md); ch. 13 → [07](notes/07-autonomy-ladder.md#the-human-side-of-the-ladder). Ch. 11's escalation thresholds and bandit numbers are the author's rules of thumb, and its first DSPy snippet uses a retired API. Notes cite it as `(*Building Applications with AI Agents*, ch. N)` | 07, 08 |
+| ★ | Mayo Oshin and Nuno Campos, *Learning LangChain* (O'Reilly, 2025). Chapter PDFs in `generative-ai/01-llm-fundamentals/sources/learning-langchain/`. Folded in as: ch. 8 → [07](notes/07-autonomy-ladder.md#why-each-rung-costs-reliability), [10](notes/10-framework-bindings.md#langchain--langgraph). Its `interrupt_before` and `gpt-3.5-turbo` code is dated. Notes cite it as `(*Learning LangChain*, ch. N)` | 07, 10 |
 
 ## Courses and videos
 
@@ -32,6 +32,14 @@ source: learn-ai-engineering/ai-engineering/04-loop-engineering/references.md
 |---|---|---|---|
 | *Agentic AI* (Andrew Ng) | DeepLearning.AI, self-paced, free to audit; graded assessments and certificate need Pro | [course](https://www.deeplearning.ai/courses/agentic-ai/) | Module 2 (reflection) with [02](notes/02-loop-shapes.md), module 5 (highly autonomous agents) with [07](notes/07-autonomy-ladder.md) |
 | *AI Agents Course* | Hugging Face, free, including the certificate | [course](https://huggingface.co/learn/agents-course/unit0/introduction) | Unit 1's think, act, observe cycle with [the canonical skeleton](notes/02-loop-shapes.md#the-canonical-skeleton) |
+
+## Public repositories
+
+| Source | Why read it | Maps to |
+|---|---|---|
+| TimeCopilot, [`agent.py`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/agent.py#L113) and [`forecaster.py`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/forecaster.py#L372) at `829a1293bf3f` | A model-written `is_better_than_seasonal_naive` boolean is the retry gate, and the cross-validation tool runs one window by default | [03](notes/03-the-scorekeeper.md) |
+| browser-use, [`loop.py` `check_delivery`](https://github.com/browser-use/browser-use/blob/9eee74e3a830/browser_use/agent/loop.py#L265-L301) at `9eee74e3a830` | A deterministic check on the final answer (placeholder, links to files that do not exist) that sends the model back once; the incident its comment cites is self-reported | [09](notes/09-failure-modes-and-guardrails.md#check-the-final-answer-once) |
+| cobusgreyling, [`loop-engineering` `canary.ts`](https://github.com/cobusgreyling/loop-engineering/blob/f10a68d4488b/tools/loop-drill/src/canary.ts#L1-L19) at `f10a68d4488b` | A clean tree must be accepted and each one-bug mutant rejected; a setup failure is not scored as a catch | [03](notes/03-the-scorekeeper.md#test-the-scorekeeper-itself) |
 
 ## AI Papers of the Week
 

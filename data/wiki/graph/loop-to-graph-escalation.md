@@ -2,7 +2,7 @@
 title: Loop-to-Graph Escalation
 tags: [llm, agents, infra, pattern]
 summary: "A loop is a graph with one node and an edge back to itself — so graph is not a maturity level you graduate to but a cost you justify, and the five signals name what a single loop structurally cannot do."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--graph-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--README.md
@@ -143,7 +143,7 @@ It also advises a per-run complexity budget covering model calls, sub-agents, to
 - [[Loop Engineering]] — extends (the default you escalate from)
 - [[Verification Loops]] — extends (the overloaded verifier is the most common false signal)
 - [[Loop Termination Design]] — extends
-- [[Multi-Agent Topology Patterns]] — prerequisite-for (which shape to escalate to)
+- [[Multi-Agent Topology Patterns]] — extends (which shape to escalate to)
 - [[Loop Scorekeeper]] — extends (splitting the verifier into per-criterion checks)
 - [[Graph Topology Primitives]] — extends
 - [[Right-Sizing a Document-to-LLM Pipeline]] — instance-of (a 7-step pipeline with one repair loop that does not earn a graph framework)

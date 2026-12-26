@@ -24,3 +24,4 @@
 {"date": "2026-12-25", "op": "ingest", "detail": "infoq-system-design-in-ai-native -> 0 new, 1 updated"}
 {"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 3 new, 12 updated, 29 links, 0 conflicts"}
 {"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 1 new, 5 updated, 19 links, 0 conflicts"}
+{"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-mem0-add-only-algorithm.md -> 0 new, 1 updated"}

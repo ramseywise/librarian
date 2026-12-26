@@ -46,7 +46,7 @@ Every Git transcript here came from running the block on Git 2.55.0 and Python 3
 
 [Pro Git](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) calls Git a content-addressable filesystem: a key-value store whose key is a hash of the content plus a header. There are three object types that matter day to day. A *blob* holds a file's bytes and no name. A *tree* lists names, modes and the hashes of blobs and subtrees. A *commit* holds one tree, its parents, the author and committer, and a message.
 
-```python
+```python run
 import hashlib, os, pathlib, subprocess, tempfile
 
 REPO = pathlib.Path(tempfile.mkdtemp()) / "repo"
@@ -134,7 +134,7 @@ flowchart LR
 
 If a mistake only moved a pointer, the old commit is still there and you need its hash. The [reflog](https://git-scm.com/docs/git-reflog) records when the tips of branches and other references changed in your local repository. Here's a `git reset --hard` that throws away two commits, and the way back:
 
-```python
+```python run
 import os, pathlib, subprocess, tempfile
 
 REPO = pathlib.Path(tempfile.mkdtemp()) / "repo"
@@ -192,7 +192,7 @@ The tidy-up habit worth having is `fixup`. You notice a mistake in an earlier co
 
 [`git range-diff`](https://git-scm.com/docs/git-range-diff) then compares the two versions of the series, so it answers what a plain diff can't: what changed between this round of review and the last, once the base has moved?
 
-```python
+```python run
 import os, pathlib, subprocess, tempfile
 
 REPO = pathlib.Path(tempfile.mkdtemp()) / "repo"
@@ -271,7 +271,7 @@ Rebase versus merge is a real trade-off, not a matter of taste. Rebasing gives a
 
 Here token estimates went wrong somewhere in 64 commits, and one commit in the middle doesn't even import:
 
-```python
+```python run
 import os, pathlib, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(tempfile.mkdtemp())
@@ -350,7 +350,7 @@ A linear walk could take up to 63 checks. Bisect stepped over the broken commit 
 
 [`git worktree`](https://git-scm.com/docs/git-worktree) gives you another working directory attached to the same repository. A production bug arrives in the middle of a refactor, and you don't need to stash or commit half-done work:
 
-```python
+```python run
 import os, pathlib, subprocess, tempfile
 
 ROOT = pathlib.Path(tempfile.mkdtemp())
@@ -410,7 +410,7 @@ The diff shows what changed. A commit message has to say what the diff can't: th
 
 The mechanical rules can be checked by machine, and the checker doubles as a `commit-msg` hook:
 
-```python
+```python run
 import re
 
 def lint(message):
@@ -463,7 +463,7 @@ It also recommends keeping refactoring separate from features and bug fixes, for
 
 Size is easy to measure, provided you leave out what nobody reads:
 
-```python
+```python run
 import os, pathlib, subprocess, tempfile
 
 REPO = pathlib.Path(tempfile.mkdtemp()) / "repo"

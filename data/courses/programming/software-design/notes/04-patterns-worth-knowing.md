@@ -26,6 +26,10 @@ sources:
 - Martin Fowler, Gateway (2021) — https://martinfowler.com/articles/gateway-pattern.html
 - 'Robert C. Martin, Clean Code (Prentice Hall, 2008), chapter 8 (boundaries, by James Grenning: wrapping a boundary type, the interface you wish you had) — chapter PDFs in programming/sources/martin-clean-code/'
 - Edward Hieatt and Rob Mee, Repository, in Fowler's PoEAA catalogue — https://martinfowler.com/eaaCatalog/repository.html
+- Harry Percival and Bob Gregory, Architecture Patterns with Python (O'Reilly, 2020), chapters 2, 4, 6 and 7 trade-off sections, at commit d4522c44ed89 — https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_02_repository.asciidoc
+- Percival and Gregory, chapter 4, service layer — https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_04_service_layer.asciidoc
+- Percival and Gregory, chapter 6, unit of work — https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_06_uow.asciidoc
+- Percival and Gregory, chapter 7, aggregate — https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_07_aggregate.asciidoc
 confidence: high
 cleaned: 2026-11-02
 source: learn-ai-engineering/programming/software-design/notes/04-patterns-worth-knowing.md
@@ -70,7 +74,7 @@ flowchart TD
 
 The behaviour varies and the caller picks. In this retriever, the reranking choice is an argument:
 
-```python
+```python run
 from typing import Callable
 
 Scored = tuple[str, float]
@@ -102,7 +106,7 @@ When the strategy needs configuration, `functools.partial` or a closure usually 
 
 An adapter makes one interface look like another. Fowler's [gateway](https://martinfowler.com/articles/gateway-pattern.html) is close kin, and he says what separates them: an adapter assumes both interfaces already exist, whereas you design a gateway's interface as you wrap the external system. It's a single place to confront the foreign code, working in your system's terms, and containing only the translation. Logic built on top belongs in its clients. Two provider SDKs returning different shapes are a typical case. These dicts are made up for the example; they imitate no real vendor:
 
-```python
+```python run
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -154,7 +158,7 @@ James Grenning's chapter in *Clean Code* gives two more reasons, with no vendor 
 
 [Rhodes](https://python-patterns.guide/gang-of-four/decorator-pattern/) separates what Python's `@` syntax does from the Decorator Pattern. He notes the term was reused for an unrelated language feature in Python 2.4, and he says "decorator class" for the pattern. The two look alike from a distance: a function decorator wraps one call when the function is defined, while a decorator class wraps an object at runtime. Here are both, with a retry:
 
-```python
+```python run
 import functools
 import time
 
@@ -219,7 +223,7 @@ Rhodes's reason for a decorator class is specific: it helps when you need to adj
 
 Rhodes's [example](https://python-patterns.guide/gang-of-four/abstract-factory/) is the standard library's `json.loads(text, parse_float=Decimal)`: the caller supplies what to build, and the type itself is a perfectly good factory. In config-driven systems, the usual form is a registry that maps a name to a constructor:
 
-```python
+```python run
 import json
 from decimal import Decimal
 from functools import partial
@@ -260,7 +264,7 @@ The mapping is greppable and a typo in config gets a real message. A self-regist
 
 [Hieatt and Mee's definition](https://martinfowler.com/eaaCatalog/repository.html) has it mediating between domain and data mapping layers, "acting like an in-memory domain object collection", and they say it becomes more important with many domain classes or heavy querying.
 
-```python
+```python run
 import sqlite3
 from dataclasses import dataclass
 from typing import Protocol
@@ -307,11 +311,100 @@ InMemoryTraces ['r2']
 
 **The cost.** It can hide the query plan. A `costliest` method looks free, and N of them in a loop is a performance bug you can't see from the caller. Transactions and joins across repositories don't map onto a collection. And analytical work usually wants SQL, not a set of method names that end up reinventing it, as [the SQL track](../../sql/readme.md) makes plain. Reach for it around a real domain, with a small and stable set of queries. For a script or a notebook, keep the SQL.
 
+## Service layer, unit of work and aggregate: leave them out until the rules arrive
+
+Leave all three out when the application is a create-read-update-delete wrapper around a database. That is the book's own advice: Percival and Gregory, [*Architecture Patterns with Python*](https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_02_repository.asciidoc) (O'Reilly, 2020; the source is CC-By-ND), say that such an app needs neither a domain model nor a repository (chapter 2), and, at the end of [chapter 7](https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_07_aggregate.asciidoc), that if it is essentially that and isn't likely to be more, "you don't need these patterns". Two points are my reading, not the book's: the three patterns below sit on top of the domain model, and they pay off when a use case has business rules that must hold across several objects and must not be half-applied. Nothing else in this course has that shape: the [backend track](../../backend-and-system-design/readme.md) designs the infrastructure around a request and has no use case with rules of its own, so treat this section as a vocabulary check and not as a pattern to reach for.
+
+The example is a spend budget with one rule, that reservations may never exceed the limit.
+
+```python run
+from copy import deepcopy
+from dataclasses import dataclass, field
+
+class OverBudget(Exception):
+    pass
+
+@dataclass
+class Budget:
+    """The aggregate root. Reservations are only ever changed through it."""
+    budget_id: str
+    limit: float
+    reservations: dict[str, float] = field(default_factory=dict)
+
+    @property
+    def reserved(self) -> float:
+        return round(sum(self.reservations.values()), 2)
+
+    def reserve(self, run_id: str, cost: float) -> None:
+        if run_id in self.reservations:          # a retried request changes nothing
+            return
+        if self.reserved + cost > self.limit:    # the invariant lives here, not in the caller
+            raise OverBudget(f"{self.budget_id}: {self.reserved} + {cost} exceeds {self.limit}")
+        self.reservations[run_id] = cost
+
+class Budgets:                                   # repository: hands out copies it has seen
+    def __init__(self, store: dict[str, Budget]):
+        self._store, self.seen = store, {}
+    def get(self, budget_id: str) -> Budget:
+        self.seen[budget_id] = deepcopy(self._store[budget_id])
+        return self.seen[budget_id]
+
+class UnitOfWork:                                # one atomic block: commit, or nothing happened
+    def __init__(self, store: dict[str, Budget]):
+        self._store = store
+    def __enter__(self):
+        self.budgets = Budgets(self._store)
+        return self
+    def __exit__(self, *exc_info):
+        pass                                     # no commit() was reached: the copies are dropped
+    def commit(self) -> None:
+        self._store.update(self.budgets.seen)
+
+def reserve_spend(uow: UnitOfWork, budget_id: str, run_id: str, cost: float) -> float:
+    """The service: load, call the domain rule, commit. It holds no rules itself."""
+    with uow:
+        budget = uow.budgets.get(budget_id)
+        budget.reserve(run_id, cost)
+        uow.commit()
+        return budget.reserved
+
+store = {"team-a": Budget("team-a", limit=1.00)}
+uow = UnitOfWork(store)
+
+print(reserve_spend(uow, "team-a", "r1", 0.60))
+try:
+    reserve_spend(uow, "team-a", "r2", 0.50)
+except OverBudget as error:
+    print("rejected:", error)
+print(reserve_spend(uow, "team-a", "r1", 0.60))   # retry of r1: same answer, no double count
+
+try:
+    with uow:
+        uow.budgets.get("team-a").reserve("r3", 0.20)
+        raise RuntimeError("crash before commit")
+except RuntimeError:
+    pass
+print("after the crash:", store["team-a"].reserved)
+```
+
+```text
+0.6
+rejected: team-a: 0.6 + 0.5 exceeds 1.0
+0.6
+after the crash: 0.6
+```
+
+**Service layer.** One function per use case, which loads what it needs, asks the domain to act, and commits. Here that is `reserve_spend`. The rule is in `Budget.reserve`, not in the service and not in an HTTP handler, so a command-line job and a web route call the same function. The book's own trade-off table ([chapter 4](https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_04_service_layer.asciidoc)) says to leave it out when the app is purely a web app and its view functions can be the one place that holds the use cases, and to add it only once you see orchestration creeping into the controllers. Put too much logic in the service and the domain can become a bag of fields (the book calls this the Anemic Domain antipattern).
+
+**Unit of work.** The boundary of one atomic operation: a context manager that either commits all of what the block changed or none of it. The last block shows it: a change made and then a crash before `commit()` leaves the store as it was, so the system is safe by default. The book's [chapter 6](https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_06_uow.asciidoc) lists as a con that your ORM probably already has good abstractions around atomicity: SQLAlchemy has context managers, and "You can go a long way just passing a session around." It also warns that rollbacks, threads and nested transactions need real thought. The example is a toy: it copies objects and writes them back, which no database does, and shows only the shape.
+
+**Aggregate.** A cluster of objects changed only through one root, which checks the rules that span them. Here `Budget` owns its reservations and nothing outside edits them. The book ties the root to transactions and locks, so choosing it is a performance decision as well as a modelling one. The book's [chapter 7](https://github.com/cosmicpython/book/blob/d4522c44ed89/chapter_07_aggregate.asciidoc) lists the costs: another concept to teach, a rule to change one aggregate at a time, and eventual consistency between aggregates. My own addition: leave it out when no rule spans more than one row, because then each row is its own boundary and a class per table is enough.
+
 ## Observer: hooks for events
 
 Observers let one event notify many listeners that the emitter doesn't know about. This is how [LLM tracing](../../../generative-ai/06-observability/notes/01-tracing-with-langfuse.md) and most framework callbacks work:
 
-```python
+```python run
 from collections import defaultdict
 from typing import Callable
 
@@ -358,7 +451,7 @@ atlas-small cost 0.002
 
 Unix pipes, in [North's words](https://dannorth.net/blog/cupid-for-joyful-coding/), let you compose a handful of commands that each do one thing. In Python, [generators](../../python/03-language-for-engineers/notes/02-generators-and-iteration.md) give you the same thing lazily:
 
-```python
+```python run
 import json
 from typing import Iterable, Iterator
 
@@ -405,7 +498,7 @@ Each stage is testable with a list literal, and laziness means a big file isn't 
 
 An agent run or an ingestion job has a lifecycle. Booleans like `is_running`, `is_done` and `has_failed` allow combinations that mean nothing. An enum and a transition table don't:
 
-```python
+```python run
 from enum import Enum, auto
 
 class Run(Enum):
@@ -455,7 +548,7 @@ The table is the design: you can read it, draw it, and test it exhaustively. The
 
 Template method: a base class fixes the skeleton, and subclasses fill in steps. Rhodes's [composition chapter](https://python-patterns.guide/gang-of-four/composition-over-inheritance/) has the classic problem with it: when you specialise along two axes at once (filter *and* destination, in his logging example), subclasses multiply, whereas composed objects don't.
 
-```python
+```python run
 from abc import ABC, abstractmethod
 
 class Evaluator(ABC):                                 # template method
@@ -500,7 +593,7 @@ Rhodes also takes on the objection that a single class with `if` statements is s
 
 Rhodes's [verdict](https://python-patterns.guide/gang-of-four/singleton/): the Gang of Four's form is a poor fit for Python, and a `__new__`-based version has three problems. It's hard to read, `Logger()` misleadingly looks as though it makes a new object, and it forces a commitment that a [global object](https://python-patterns.guide/python/module-globals/) doesn't, since a global still lets a test create its own separate instance.
 
-```python
+```python run
 import functools
 
 class ModelClient:
@@ -542,7 +635,7 @@ test-model
 
 Here's every level of wrapping in this chapter, timed:
 
-```python
+```python run nocompare
 import functools
 import timeit
 
@@ -637,6 +730,7 @@ The absolute numbers are small, tens of nanoseconds on this machine. A remote mo
 | How do you write a singleton in Python? | Usually don't: use a module-level object, or `functools.cache` for laziness. It lets tests make separate instances. |
 | What's wrong with mutable globals? | Distant code becomes coupled, and tests can't run independently or in parallel. Easiest to justify for process-wide resources like `os.environ`. |
 | When is a repository worth it? | Around a real domain with a stable, small query surface. It costs you visibility of queries and doesn't map to transactions or analytics well. |
+| When do you need a service layer, unit of work or aggregate? | When a use case has business rules that span several objects and must not be half-applied. For a create-read-update-delete wrapper, none of them. |
 | What's the risk with observers? | Hidden control flow, order dependence, slow or failing listeners. Decide whether listener errors propagate. |
 | Why use a transition table? | Illegal transitions raise an error through `to()`, and you can test the whole table. It doesn't make them unrepresentable, since direct assignment to `state` bypasses it. |
 | Inheritance or composition for two axes of variation? | Composition. Inheritance gives you one subclass per combination. |

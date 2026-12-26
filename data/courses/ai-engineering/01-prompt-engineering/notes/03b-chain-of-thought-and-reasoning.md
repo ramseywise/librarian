@@ -41,6 +41,7 @@ sources:
 - https://arxiv.org/abs/2210.01240
 - https://arxiv.org/abs/2212.10001
 - https://arxiv.org/abs/2002.05867
+- https://doi.org/10.18653/v1/2023.ijcnlp-main.20
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/03b-chain-of-thought-and-reasoning.md

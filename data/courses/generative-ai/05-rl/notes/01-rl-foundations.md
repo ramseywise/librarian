@@ -17,6 +17,8 @@ sources:
 - https://arxiv.org/abs/2305.18290 (DPO)
 - https://cdn.openai.com/WebGPT.pdf (WebGPT)
 - https://arxiv.org/abs/1707.06347
+- https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a/cleanrl/ppo.py
+- https://github.com/DLR-RM/stable-baselines3/blob/928637704bac/stable_baselines3/ppo/ppo.py
 - https://doi.org/10.1007/bf00992696 (Williams, REINFORCE, Mach. Learn. 1992)
 - https://arxiv.org/abs/2503.06072 (post-training survey, notation and taxonomy)
 - https://arxiv.org/abs/2402.03300
@@ -311,6 +313,19 @@ ratio 1.1: loss -1.10, gradient -1.10
 ratio 1.5: loss -1.20, gradient 0.00
 ratio 3.0: loss -1.20, gradient 0.00
 ```
+
+**From the loss to a working loop.** The clipped loss is one line of a PPO implementation. The single-file [cleanrl `ppo.py`](https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a/cleanrl/ppo.py) (commit fe8d8a03c41a; its claim to match the baselines implementation is self-reported) and [stable-baselines3 `ppo.py`](https://github.com/DLR-RM/stable-baselines3/blob/928637704bac/stable_baselines3/ppo/ppo.py) (commit 928637704bac) add the details below. Each row says what that implementation does, not what PPO requires. Defaults are cleanrl's for the discrete-action script (`gamma` 0.99, `gae_lambda` 0.95, `clip_coef` 0.2, four minibatches, four epochs) unless a row names stable-baselines3.
+
+| Detail | What this implementation does | Source |
+|---|---|---|
+| Generalised advantage estimation masked at episode ends | The bootstrap value and the running GAE term are both multiplied by `1 - done`, so advantages do not leak across an episode boundary. Its `done` is `terminations or truncations`, so a time-limit cut is masked like a real terminal state (see [1b](01b-algorithm-families-td-and-dqn.md#temporal-difference-learning-q-learning-vs-sarsa)) | cleanrl `ppo.py:205-206`, `:221-230` |
+| Advantage normalisation per minibatch | Subtracts the minibatch mean and divides by its standard deviation plus 1e-8. stable-baselines3 skips it when the minibatch holds one sample | cleanrl `ppo.py:261-262`; stable-baselines3 `ppo/ppo.py:217-219` |
+| Clipped value loss | The new value is kept within `clip_coef` (0.2, the policy's clip) of the old value, and the larger of the clipped and unclipped squared errors is used. **Disputed:** stable-baselines3 leaves it off by default (`clip_range_vf=None`) and documents that the clip depends on the reward scale, so treat it as a choice to test, not a requirement | cleanrl `ppo.py:271-279`; stable-baselines3 `ppo/ppo.py:43-48`, `:234-242` |
+| Orthogonal weight initialisation | Every linear layer gets an orthogonal weight matrix scaled by gain 1.41 (the square root of 2) and zero bias; the value head uses gain 1.0 and the policy head 0.01 | cleanrl `ppo.py:94-95`, `:98-112` |
+| Adam epsilon of 1e-5 | `optim.Adam(..., eps=1e-5)` in place of the PyTorch default of 1e-8 | cleanrl `ppo.py:168` |
+| Learning-rate annealing | The learning rate falls linearly from its initial value toward zero over the iterations of the run (`anneal_lr` is on by default) | cleanrl `ppo.py:187-190` |
+| Gradient-norm clipping | The global gradient norm is clipped to 0.5 before each optimiser step; stable-baselines3 uses the same default | cleanrl `ppo.py:289`; stable-baselines3 `ppo/ppo.py:277` |
+| Early stop on approximate KL | The estimate is `(exp(log_ratio) - 1) - log_ratio`, averaged, where `log_ratio` is the new minus the old log-probability. stable-baselines3 stops the update when it exceeds 1.5 times `target_kl`; cleanrl stops after an epoch when it exceeds `target_kl` itself. Both are off by default (`target_kl` is `None`) | stable-baselines3 `ppo/ppo.py:264`, `:267`; cleanrl `ppo.py:257`, `:292` |
 
 > **Contradicts.** Winder describes the negative-advantage case as "at low ratios … the policy
 > parameters will continue to change at the same rate", and says PPO ignores the importance

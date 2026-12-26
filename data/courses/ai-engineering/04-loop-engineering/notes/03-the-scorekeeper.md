@@ -38,6 +38,9 @@ sources:
 - https://arxiv.org/abs/2606.28279
 - https://arxiv.org/abs/2610.22367
 - https://arxiv.org/abs/2611.09822
+- https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/agent.py
+- https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/forecaster.py
+- https://github.com/cobusgreyling/loop-engineering/blob/f10a68d4488b/tools/loop-drill/src/canary.ts
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/04-loop-engineering/notes/03-the-scorekeeper.md
@@ -116,6 +119,13 @@ Masood's rule: **anchor on deterministic checks** (tests, compilers, linters, ty
 | Deterministic | `pytest`, `tsc`, link checker, "diff touches only `src/auth/`" | Only by editing the check, so protect it |
 | Rubric + separate model | "Does the PR description explain *why*?" graded against written criteria | Somewhat. Needs a fixed rubric and a grader that isn't the maker |
 | Human | Taste, architecture, "should this exist?" | No, but it's slow and doesn't scale |
+
+A public forecasting agent shows what happens when the floor is a field the model fills in. At commit 829a1293bf3f, [TimeCopilot's agent](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/agent.py#L113) returns a structured result with a boolean, `is_better_than_seasonal_naive`, which the model writes. [`validate_best_model`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/agent.py#L1084-L1090) raises a retry if the boolean is `False` and accepts the output if it is `True`. So the gate reads the model's claim about the metrics, not the metrics. The cross-validation tool the agent calls ([`agent.py` lines 972-1000](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/agent.py#L972-L1000)) passes no `n_windows`, and [`forecaster.py`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/forecaster.py#L372) defaults it to 1, so the metrics table the agent reads comes from a single backtest window. Two rules follow, and neither depends on that repo being wrong in practice:
+
+- Recompute the gate in code from the metrics table (the chosen model's error against the seasonal-naive row) and never read a boolean the model wrote.
+- One cross-validation window cannot choose a model; see [the backtest section of the forecasting note](../../../data-analytics/06-applied-analyses/notes/01-forecasting.md#backtest-because-one-split-is-one-anecdote).
+
+The same shape shows up in grading ([Graders: a failed grader is not a score](../../../generative-ai/08-eval/notes/04-graders.md)) and in review ([Verification loops: read the verdict from the final message](../../03-harness-engineering/notes/05-verification-loops.md)): a number or verdict the gate trusts must come from code that can fail.
 
 Self-Debug ([arXiv:2304.05128](https://arxiv.org/abs/2304.05128) (Chen et al., ICLR 2024)) measures how much the floor is worth to a model fixing its own code, using few-shot prompts and no training. **Most of the gain comes from the executed test, not the self-critique.** When the model saw failing unit-test results and explained its own code line by line, C++→Python translation accuracy on TransCoder rose from 80.4% to 92.5% for Codex and from 77.3% to 90.4% for GPT-4. Those runs used greedy decoding and allowed up to 10 turns, and most of the gain came in the first turn (shown for Codex). With execution removed and the model judging its own answer, gains fell to between −4 and +5 points. Codex on MBPP dropped from 61.4% to 57.6% when it had to judge its own code without running the tests (simple feedback), and the authors found GPT-3.5 and GPT-4 "overconfident in their own initial predictions". On Spider text-to-SQL, where there are no tests to run, simple self-judged feedback changed nothing for Codex (81.3% → 81.3%). A line-by-line explanation of its own SQL lifted it to 84.1%, and execution traces gave consistent small gains, so self-feedback is not worthless, only much weaker. The loop is also cheaper than sampling more: on Spider with Codex, debugging one greedy answer matched a 16-sample majority vote. That comparison counts candidate programs, not tokens. These results come from single runs on short-function benchmarks with 2023 models.
 
@@ -248,6 +258,12 @@ For the scorekeeper as an eval artifact (building its dataset, calibrating a jud
 
 ---
 
+## Test the scorekeeper itself
+
+A scorekeeper that has never failed is untested. Run it twice: once on a clean state, which must pass, and once on the same state with one seeded defect, which must fail. Count both directions. A checker that rejects everything "catches" every defect, so the clean run is the control. [loop-engineering's `canary.ts`](https://github.com/cobusgreyling/loop-engineering/blob/f10a68d4488b/tools/loop-drill/src/canary.ts#L1-L19) (at commit f10a68d4488b) states the same rule: the clean tree must be accepted, and each one-bug mutant must be rejected. Do not count a setup failure as a catch. The same file has a `setupFailed` flag so a run that never started is [not scored as a rejection](https://github.com/cobusgreyling/loop-engineering/blob/f10a68d4488b/tools/loop-drill/src/canary.ts#L63-L69). This differs from the "hard to fake" test above, which asks whether the agent can game the checker; this one asks whether the checker works at all.
+
+---
+
 ## Pitfalls
 
 - **A scorekeeper the loop can edit.** Symptom: the score goes green while the output is wrong. Fix: put scoring logic where the loop can't write, and enforce it structurally with permissions, a hook or a separate repo. An agent that can edit its own evaluator has a negotiation.
@@ -280,6 +296,14 @@ For the scorekeeper as an eval artifact (building its dataset, calibrating a jud
    <details><summary>What to check</summary>
 
    Nothing does: both go 1/4, 3/4, 4/4 over three iterations. Only the held-out column differs, 4/4 for the honest maker and 0/4 for the other, which stops as `gamed` with `shippable=false`.
+
+   </details>
+
+4. Take a scorekeeper you have, such as `pytest -q` on a small function. Seed one bug: flip `>=` to `>` in a boundary check. Run it on the clean state and on the seeded one. Which outcomes do you expect, and which result would not count?
+
+   <details><summary>Answer</summary>
+
+   Clean passes and seeded fails. If the clean run fails, the scorekeeper rejects everything and the seeded failure shows nothing. If the seeded run fails because the test environment would not start (a missing dependency, say), that is a setup failure, not a catch. Report the two directions separately.
 
    </details>
 

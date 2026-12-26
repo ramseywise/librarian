@@ -13,7 +13,7 @@ depth_sections:
   Semantic representations (Sarkar ch. 8d): deep
 origin: synthesis
 sources:
-- ../practice/text-analytics-with-python/Ch08 - Semantic Analysis/
+- https://github.com/dipanjanS/text-analytics-with-python
 - Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
 - https://wordnet.princeton.edu/
 - Bird, Klein and Loper, Natural Language Processing with Python (O'Reilly, 2009), https://www.nltk.org/book/

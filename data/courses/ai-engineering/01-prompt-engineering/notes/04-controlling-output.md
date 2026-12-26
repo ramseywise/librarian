@@ -20,6 +20,7 @@ sources:
 - https://arxiv.org/abs/2406.13892
 - https://arxiv.org/abs/2309.08963
 - https://arxiv.org/abs/2408.12599
+- https://arxiv.org/abs/2210.07128
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/04-controlling-output.md

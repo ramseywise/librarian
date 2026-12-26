@@ -106,6 +106,14 @@ def score_maxsim(q, index):
     return np.array([(q @ p.T).max(axis=1).sum() for p in index])
 
 
+def score_maxsim_batch(q, batch, mask=None):
+    """MaxSim over a padded batch [pages, patches, dim]. With a mask [pages, patches], pad slots cannot win the max."""
+    sims = np.einsum("qd,npd->nqp", q, batch)
+    if mask is not None:
+        sims = np.where(mask[:, None, :], sims, -np.inf)
+    return sims.max(axis=2).sum(axis=1)
+
+
 def score_text(i):
     """A text index finds the page only when the text states the fact, and otherwise matches on subject alone."""
     t = targets[i]
@@ -163,3 +171,36 @@ for name, (fn, size) in designs.items():
     ms = 1000 * (time.perf_counter() - start) / N_QUERIES
     print(f"{name:38}{hits / N_QUERIES:9.2f}{rr / N_QUERIES:7.2f}{ms:10.2f}{size / 1024:9.1f}{size * 1e6 / 1e9:16,.1f}")
 print(f"\npooling all pages took {pool_secs:.1f}s; ms/query is brute force in numpy on this machine, with no index")
+
+
+# %% Padding
+# Real page batches are ragged: pages have different patch counts and the batch is padded to the longest. If the encoder's
+# output at a pad slot is not exactly zero (here: the corpus mean, a generic vector), an unmasked MaxSim can let a pad slot
+# win a query token's max, and how often depends on how much padding a page got. The masked version is the one to use.
+pad_rng = np.random.default_rng(99)
+lengths = pad_rng.integers(400, PATCHES + 1, size=N_PAGES)
+real = np.arange(PATCHES)[None, :] < lengths[:, None]
+pad_vec = unit(np.concatenate(pages).mean(axis=0)).astype(np.float32)
+batch = np.zeros((N_PAGES, PATCHES, DIM), dtype=np.float32)
+for k, p in enumerate(pages):
+    batch[k, :lengths[k]] = p[:lengths[k]]
+    batch[k, lengths[k]:] = pad_vec
+
+print(f"\nragged batch: pages keep {lengths.min()}-{lengths.max()} of {PATCHES} patches, pad slots hold the corpus-mean vector")
+print(f"{'MaxSim on the padded batch':30}{'recall@5':>9}{'MRR':>7}{'mean score of target page':>27}")
+results = {}
+for label, mask in [("unmasked", None), ("masked (used)", real)]:
+    hits, rr, tgt = 0, 0.0, []
+    all_scores = []
+    for i, q in enumerate(queries):
+        sc = score_maxsim_batch(q, batch, mask)
+        all_scores.append(sc)
+        rank = int((sc > sc[targets[i]]).sum()) + 1
+        hits += rank <= 5
+        rr += 1 / rank
+        tgt.append(sc[targets[i]])
+    results[label] = np.array(all_scores)
+    print(f"{label:30}{hits / N_QUERIES:9.2f}{rr / N_QUERIES:7.2f}{np.mean(tgt):27.3f}")
+diff = results["unmasked"] - results["masked (used)"]
+print(f"largest score inflation from an unmasked pad slot: {diff.max():.3f} (query-token sums, 12 tokens); "
+      f"mean {diff.mean():.3f}")

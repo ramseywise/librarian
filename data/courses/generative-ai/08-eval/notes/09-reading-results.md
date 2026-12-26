@@ -25,6 +25,7 @@ sources:
 - https://arxiv.org/abs/2506.02126
 - https://arxiv.org/abs/2312.11444
 - https://arxiv.org/abs/2311.16989
+- https://github.com/mksglu/context-mode/blob/afcc2c787a0b/bench/evidence/gateway/prereg.md
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/08-eval/notes/09-reading-results.md
@@ -183,6 +184,17 @@ for name in ("v1", "v2"):               # v2 = SQL prompt + "Think before you re
 ```
 
 The lab ends with v1 and v2 side by side in the Phoenix UI. Read it with this note. The dataset is about **7 questions**, run once each. At n = 7 a single flipped task moves a rate by 14 points, so 0.82 vs 0.86 is noise. Pair by question, count the discordant tasks, and repeat each one k times before you conclude anything ([06](06b-components-trials-and-cost.md#non-determinism-run-every-task-k-times)). Also check the graders before the agents. `evaluate_sql_result` passes silently when no SQL ran, and it compares only the digits in the result, so `1,200` and `12.00` match. A version that skips the SQL tool gets a perfect SQL score.
+
+---
+
+## Comparing two agent setups: four rules
+
+When the two arms are two agent setups (a baseline harness and a changed one), the paired difference is only as good as the claim that each arm ran what its label says. [Harness note 01](../../../ai-engineering/03-harness-engineering/notes/01-what-a-harness-is.md#fix-the-harness-first) says how to set the two arms up in separate directories. These four rules cover reading the results. They come from one public pre-registration, [context-mode's gateway benchmark](https://github.com/mksglu/context-mode/blob/afcc2c787a0b/bench/evidence/gateway/prereg.md) (at commit afcc2c787a0b; its headline numbers are the author's own and are not used here).
+
+1. **Verify each arm from the event log, never from model prose.** Read which arm ran from the run's `init` event (which tools and servers were loaded), not from what the model says about itself.
+2. **Void a run only when the arm failed to set up.** A wrong answer, a timeout, a 429 or a crash is a result and counts. Dropping those turns a comparison into a showcase.
+3. **Rotate arm order.** It matters only when the arms share a cache or a rate limit, where whoever goes first warms or drains it. The pre-registration rotates the order by cycle number modulo 3 and states the imbalance that leaves.
+4. **Set a spend stop and write the rules down before the first measured run.** The pre-registration was pushed before the first measured cycle and fixes a $50 list-price stop. Rules written after you have seen numbers are a choice of what to report.
 
 ---
 

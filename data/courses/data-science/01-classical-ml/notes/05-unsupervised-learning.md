@@ -9,9 +9,9 @@ tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/amueller/introduction_to_ml_with_python
-- ../practice/intro-to-ml-in-python/03-unsupervised-learning.ipynb
-- ../practice/ng-machine-learning/ex7/ex7.ipynb
-- ../practice/ng-machine-learning/ex8/ex8.ipynb
+- ../practice/intro-to-ml-in-python/03-unsupervised-learning.md
+- ../practice/ng-machine-learning/ex7/ex7.md
+- ../practice/ng-machine-learning/ex8/ex8.md
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
 - ../practice/music-clustering-lab/music_clustering_lab.py
 - https://doi.org/10.1214/aos/1176344136

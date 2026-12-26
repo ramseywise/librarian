@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 from collections import Counter
+from dataclasses import replace
 from typing import Any
 
 from librarian.config import get_settings
@@ -113,6 +114,26 @@ def placements(snapshot: dict[str, Any]) -> dict[str, dict[str, Any]]:
                     ):
                         place["tier"] = tier
     return out
+
+
+def without_semantic(cat: Catalog) -> Catalog:
+    """`cat` with each lesson's embedding-neighbour concepts dropped (explicit, compiled and
+    title-mention links kept). Those neighbours exist only where the `api` extra and its
+    vectors do, so anything built on them differs between a laptop and CI."""
+    lessons = {
+        lid: replace(rec, concepts=rec.concepts[: len(rec.concepts) - rec.semantic])
+        for lid, rec in cat.lessons.items()
+    }
+    return replace(cat, lessons=lessons)
+
+
+def linked_placements() -> dict[str, dict[str, Any]]:
+    """`placements()` from a fresh build that counts only links a note makes itself.
+
+    For checks: the saved snapshot can be stale, and it counts embedding neighbours, so a
+    page could take its tier from a note that never mentions it, and only on some machines.
+    """
+    return placements(_build(without_semantic(catalog()), []))
 
 
 def placement(page_id: str) -> dict[str, Any] | None:

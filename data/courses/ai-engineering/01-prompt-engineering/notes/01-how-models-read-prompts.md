@@ -6,6 +6,8 @@ order: 2
 kind: reading
 section: Notes
 tier: foundations
+wiki:
+- few-shot-prompting
 origin: synthesis
 sources:
 - Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly 2024) — Ch 1–3

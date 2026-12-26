@@ -33,6 +33,9 @@ sources:
 - https://arxiv.org/abs/2312.17238
 - https://arxiv.org/abs/2306.02561
 - https://doi.org/10.18653/v1/2024.acl-long.70
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/sweeps.md
+- https://github.com/giltene/wrk2/blob/44a94c17d8e6a0bac8559b53da76848e430cb7a7/README.md
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/06-serving-at-scale.md
@@ -236,6 +239,8 @@ Two problems with the recipe for LLMs:
 - **Believing the cascade headline.** Symptom: a plan built on Fregly's "5×" for sending 60% of queries to a 10× smaller model, when the arithmetic gives about 2.2× (0.46). Fix: compute it, and count the small model's cost on escalated queries too.
 - **Keeping retrieval and business logic in the GPU process.** Symptom: the GPU idles while CPU code runs, and both have to scale together. Fix: split a CPU service from the LLM service, as the Handbook's LLM Twin build does.
 - **Missing a KV shortage.** Symptom: a spike in `DCGM_FI_DEV_MEM_COPY_UTIL` with flat compute, then a latency jump as the engine swaps KV to host memory. Fix: alert on copy-engine utilization and KV utilization.
+- **Repeated benchmark runs on one server.** Symptom: throughput creeps up from run to run, because later runs reuse prompts left in the prefix cache. At commit 0e94d321cae6, vLLM's benchmark docs warn that repeating `vllm bench serve` against the same server can do this, including with the synthetic random dataset, which is reproducible for a fixed `--seed` (default 0) ([cli.md](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md)). Fix: vary the seed, reset or restart the server between runs, or use `vllm bench sweep serve`, which calls the server's cache-reset endpoints between runs ([sweeps.md](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/sweeps.md)). Prefix hits can also come from shared prefixes inside one run, so report the cache hit rate beside the number.
+- **Closed-loop load that hides the tail.** Symptom: p99 looks healthy because the client waits for a slow reply before sending the next request, so a stall produces few slow samples. The wrk2 README calls this coordinated omission and fixes it by sending on a fixed schedule and timing each request from when it should have been sent; in its 1.4 s stall example the corrected 99th percentile is 200x larger ([wrk2 README](https://github.com/giltene/wrk2/blob/44a94c17d8e6a0bac8559b53da76848e430cb7a7/README.md), an HTTP load tool, not an LLM one). Fix: use an open-loop rate (`--request-rate` with a finite value in vLLM's benchmark, default `inf`). If you cap concurrency with `--max-concurrency`, add `client_queue_time` to `--percentile-metrics`, and read `e2el_including_client_queue`, which at commit 0e94d321cae6 reports schedule-relative latency for a finite rate ([cli.md](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md)).
 - **Bursty streams.** Symptom: tokens arrive in clumps though TPOT is fine, because Nagle's algorithm holds small writes. Fix: set `TCP_NODELAY` on token-streaming sockets, and stream over SSE.
 
 ## Try it

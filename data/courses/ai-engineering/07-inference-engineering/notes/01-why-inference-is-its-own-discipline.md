@@ -17,6 +17,7 @@ sources:
 - https://arxiv.org/abs/1606.07947
 - https://arxiv.org/abs/2601.22001
 - https://arxiv.org/abs/2511.07885
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/01-why-inference-is-its-own-discipline.md
@@ -87,6 +88,8 @@ Huyen separates **online** APIs (latency matters; a user is waiting) from **batc
 | **TPOT**, time per output token | Mean gap between output tokens after the first | Decode |
 | **TBT / ITL** | Gap between consecutive tokens (LinkedIn says TBT; NVIDIA says ITL) | Decode, scheduler stalls |
 | **Time to publish** | Time until the user-visible answer is done; for agents and reasoning models, includes hidden steps | Everything |
+
+With speculative decoding, ITL and TPOT stop being the same number. At commit 0e94d321cae6, vLLM's benchmark defines ITL as the gaps between consecutive *streamed outputs*, and TPOT per request as (end-to-end latency − TTFT) / (output tokens − 1). One streamed output can carry several accepted draft tokens, and ITL adds no zero-length gaps for them. In the docs' example, two 40 ms gaps give a mean ITL of 40 ms, while 5 tokens over 180 ms with a 100 ms TTFT give a TPOT of 20 ms ([vLLM benchmark docs](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md)). Report which one a number is.
 
 Total latency = TTFT + TPOT × output tokens. Two systems with the same total can feel very different. Huyen sets a floor from human reading speed: a very fast reader takes about **120 ms per token**, so a TPOT around 120 ms (**6–8 tokens/s**) is enough for streamed chat. Faster than that only matters when a machine reads the output, as in agents, tool calls and chained calls.
 

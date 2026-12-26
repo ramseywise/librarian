@@ -195,6 +195,9 @@ cards:
 - front: When is a repository worth it?
   back: Around a real domain with a stable, small query surface. It costs you visibility of queries and doesn't map to transactions or analytics well.
   lesson: programming/software-design/notes/04-patterns-worth-knowing
+- front: When do you need a service layer, unit of work or aggregate?
+  back: When a use case has business rules that span several objects and must not be half-applied. For a create-read-update-delete wrapper, none of them.
+  lesson: programming/software-design/notes/04-patterns-worth-knowing
 - front: What's the risk with observers?
   back: Hidden control flow, order dependence, slow or failing listeners. Decide whether listener errors propagate.
   lesson: programming/software-design/notes/04-patterns-worth-knowing

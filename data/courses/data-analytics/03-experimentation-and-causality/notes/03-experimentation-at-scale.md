@@ -21,6 +21,9 @@ sources:
 - https://doi.org/10.1093/biomet/64.2.191
 - https://doi.org/10.1145/2783258.2788583
 - https://doi.org/10.2307/2530245
+- https://github.com/growthbook/growthbook/blob/4ec5b24dbf891c86e959e79a9dd8ac0299a09875/packages/stats/gbstats/models/tests.py
+- https://github.com/growthbook/growthbook/blob/4ec5b24dbf891c86e959e79a9dd8ac0299a09875/packages/stats/gbstats/utils.py
+- https://github.com/growthbook/growthbook/blob/4ec5b24dbf891c86e959e79a9dd8ac0299a09875/packages/stats/gbstats/models/results.py
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/03-experimentation-and-causality/notes/03-experimentation-at-scale.md
@@ -152,6 +155,86 @@ print(f"70% with history: SE {se2:.4f} against raw {se0:.4f}, full history {effe
 ```
 
 Three rules apply. Use a covariate measured strictly **before exposure**, because anything the treatment can touch brings bias back. Prefer the same metric from the pre-period, as it is usually the strongest predictor. And check that the arms' pre-period means agree: a gap there is itself evidence of an assignment problem, and it gives you a free A/A test.
+
+**A relative lift needs more care.** [Chapter 1](01-ab-testing.md#running-the-test) built its relative-lift interval without CUPED. With the adjustment the estimate is L̂ = Δ̂ / Ȳc, where Δ̂ is the CUPED difference and Ȳc the *unadjusted* control mean. Δ̂ and Ȳc both contain the control outcomes, so they covary, and the delta method for a ratio, with θ held fixed, must carry that covariance. With r = μt/μc = 1 + L and the adjusted outcome Y − θX in each arm, the terms collapse to
+
+Var(L̂) ≈ [Var(Yt − θXt)/nt + Var(r·Yc − θXc)/nc] / μc²
+
+The treatment arm is the usual adjusted variance. In the control arm Y is scaled by r, because noise in Ȳc moves numerator and denominator together. The full derivation is in the docstring of the practice script, and θ is estimated too, which the formula ignores; the simulation below is the check. On the 40,000 users above, whose true effect of 0.12 on a control mean of 3.0 is a relative lift of 4.0%:
+
+```python
+def rel_lift(y, theta):
+    xc, xt, yc, yt = pre[arm == 0], pre[arm == 1], y[arm == 0], y[arm == 1]
+    mu_c, r = yc.mean(), yt.mean() / yc.mean()
+    est = ((yt.mean() - mu_c) - theta * (xt.mean() - xc.mean())) / mu_c
+    var = np.var(yt - theta * xt, ddof=1) / len(yt) + np.var(r * yc - theta * xc, ddof=1) / len(yc)
+    return est, np.sqrt(var) / mu_c
+
+for name, th in [("raw", 0.0), ("CUPED", theta)]:
+    est, se = rel_lift(post, th)
+    print(f"{name:<6} relative lift {est:+.1%}  SE {se:.2%}  95% CI [{est - 1.96 * se:+.1%}, {est + 1.96 * se:+.1%}]")
+```
+
+```text
+raw    relative lift +3.4%  SE 1.67%  95% CI [+0.1%, +6.7%]
+CUPED  relative lift +4.1%  SE 1.19%  95% CI [+1.8%, +6.5%]
+```
+
+The adjusted interval is about 30% narrower. One run proves little, so [`cuped_relative_lift.py`](../practice/cuped_relative_lift.py) repeats the experiment 10,000 times with a known true lift of 10% (seed 253, 2,000 users per arm, pre/post correlation about 0.70) and counts how often the nominal 95% interval covers it. It compares the unadjusted ratio, the CUPED formula above, and the CUPED SE divided by Ȳc with the covariance terms dropped:
+
+```text
+1. One experiment, 2,000 users per arm, true relative lift +10.0%
+   corr(pre, post) in control = 0.689
+   unadjusted lift +15.6%  SE 5.76%  95% CI [+4.3%, +26.9%]
+   CUPED      lift +11.6%  SE 4.05%  95% CI [+3.7%, +19.6%]
+
+2. 10,000 experiments, 2,000 users per arm, true relative lift +10.0%, nominal 95% interval
+   method                       mean est  sd of est  mean SE  coverage
+   unadjusted ratio               10.21%      5.62%    5.60%     95.3%
+   CUPED, covariance carried      10.09%      3.91%    3.93%     95.2%
+   CUPED, covariance dropped      10.09%      3.91%    3.73%     94.0%
+   variance of the estimate, CUPED / unadjusted: 0.483
+   Monte Carlo error on a coverage figure: +/-0.4%
+```
+
+The derived variance holds its level: coverage is 95.2% for CUPED and 95.3% for the unadjusted ratio, and the mean SE matches the spread of the estimates (3.93% against 3.91%). Dropping the covariance terms gives an SE about 5% too small and 94.0% coverage, outside the ±0.4-point Monte Carlo error. These figures hold for this setup only.
+
+At commit [4ec5b24dbf89](https://github.com/growthbook/growthbook/blob/4ec5b24dbf891c86e959e79a9dd8ac0299a09875/packages/stats/gbstats/models/tests.py), gbstats arranges the terms the same way in `frequentist_variance_relative_cuped`, as far as a read of the code shows (it was not run). It takes θ from the control arm's statistic for both arms, where the script pools the within-arm slopes. [`frequentist_diff`](https://github.com/growthbook/growthbook/blob/4ec5b24dbf891c86e959e79a9dd8ac0299a09875/packages/stats/gbstats/utils.py) divides by the absolute unadjusted baseline mean. Its [result schema](https://github.com/growthbook/growthbook/blob/4ec5b24dbf891c86e959e79a9dd8ac0299a09875/packages/stats/gbstats/models/results.py) has a `cupedUnadjusted` field, the right habit: show the unadjusted estimate beside the adjusted one.
+
+### Post-stratification
+
+CUPED removes noise explained by a continuous pre-period covariate. When the covariate is a category fixed before exposure, such as plan, country or platform, post-stratification estimates the effect inside each cell, then averages the cell effects weighted by each cell's share of the users actually observed. Only the within-cell variance is left. Here three segments have means of 1, 3 and 8, with the same true effect of 0.12 in each:
+
+```python
+g = np.random.default_rng(304)
+m = 40_000
+seg = g.choice(3, m, p=[0.5, 0.3, 0.2])             # known before exposure: plan, country, platform
+arm_s = (g.random(m) < 0.5).astype(int)
+y_s = np.array([1.0, 3.0, 8.0])[seg] + g.normal(0, 3.0, m) + 0.12 * arm_s   # true effect 0.12
+
+def diff_se(y, a):
+    t, c = y[a == 1], y[a == 0]
+    return t.mean() - c.mean(), np.sqrt(t.var(ddof=1) / len(t) + c.var(ddof=1) / len(c))
+
+d_raw, se_raw = diff_se(y_s, arm_s)
+share = np.bincount(seg) / m                         # realised share of users in each cell
+cells = [diff_se(y_s[seg == k], arm_s[seg == k]) for k in range(3)]
+d_ps = sum(share[k] * cells[k][0] for k in range(3))
+se_ps = np.sqrt(sum(share[k] ** 2 * cells[k][1] ** 2 for k in range(3)))
+print(f"raw              effect {d_raw:.3f}  SE {se_raw:.4f}")
+print(f"post-stratified  effect {d_ps:.3f}  SE {se_ps:.4f}")
+print(f"variance ratio {se_ps ** 2 / se_raw ** 2:.3f}")
+```
+
+```text
+raw              effect 0.137  SE 0.0400
+post-stratified  effect 0.123  SE 0.0300
+variance ratio 0.562
+```
+
+The variance falls to 56%, the within-segment share of the total in this setup (9 of 16). It helps only as far as the segments explain the outcome, and the strata must be fixed before exposure, as a CUPED covariate must be.
+
+At commit [4ec5b24dbf89](https://github.com/growthbook/growthbook/blob/4ec5b24dbf891c86e959e79a9dd8ac0299a09875/packages/stats/gbstats/models/tests.py), gbstats also counts the sampling variation of the shares: `PostStratificationSummary` adds a multinomial covariance term. It is opt-in (`post_stratify` defaults to `False`) and needs summable statistics. If the stratified computation returns an error, `compute_moments_result` falls back to the unstratified estimate, and cells with zero variance, or six or fewer users for regression-adjusted ratio metrics, are merged into the largest cell.
 
 ## Looking early, safely
 

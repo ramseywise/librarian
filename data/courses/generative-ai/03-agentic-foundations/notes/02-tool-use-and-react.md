@@ -34,6 +34,8 @@ sources:
 - Valmeekam et al. 2024, LLMs Still Can't Plan; Can LRMs? — https://arxiv.org/abs/2409.13373
 - Arsanjani & Bustos, Agentic Architectural Patterns for Building Multi-Agent Systems (Packt, 2026), ch. 9
 - 'Li et al. 2023, API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs — https://arxiv.org/abs/2304.08244'
+- https://arxiv.org/abs/2312.10003
+- https://arxiv.org/abs/2411.00412
 confidence: high
 cleaned: '2026-11-01'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/02-tool-use-and-react.md

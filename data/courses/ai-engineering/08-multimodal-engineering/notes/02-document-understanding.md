@@ -31,6 +31,8 @@ sources:
 - ../practice/drawing_extraction_lab.py
 - https://arxiv.org/abs/2007.00398
 - https://arxiv.org/abs/2203.10244
+- https://github.com/datalab-to/marker/blob/7695e4c5827a/marker/processors/llm/llm_table.py
+- https://github.com/datalab-to/marker/blob/7695e4c5827a/marker/processors/llm/llm_equation.py
 confidence: medium
 cleaned: 2026-11-02
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/02-document-understanding.md
@@ -138,6 +140,8 @@ dropped row    ['line items sum to 240.00, subtotal says 405.13']
 Both failure types are the ones a language model produces without warning: a misread digit and a skipped row. Neither would have been caught by validating the JSON against a schema, since both outputs are well-formed. When the arithmetic fails, the route is: retry with a crop of the table at higher resolution, try the second extraction route, and then send it to a person.
 
 Checks for documents without arithmetic are weaker but still useful. Compare two independent extractions, one from the text layer and one from vision, and flag where they disagree. Look up names and account numbers against your master data. Require each extracted value to appear in the OCR text of the page.
+
+The same rule applies when an LLM is asked to repair a parser's output: accept the rewrite only if a structural check passes, and otherwise keep the original and count the rejection. For a table, compare the rewrite's cell count with the original's, and keep the original on a mismatch, since a "corrected" table that lost a row is the dropped-row failure again. Marker's LLM processors apply this pattern with weaker checks. At commit 7695e4c5827a, `llm_table.py` accepts a rewrite only if the HTML ends in `</table>` and parses to more than one cell, and `llm_equation.py` only if the `<math` and `</math>` tags balance and the result is longer than 30% of the original text. On a failed check, or a response with no corrected field, both keep the original block and add one to its `llm_error_count` metadata. So a check like this one catches a truncated or malformed answer, not a lost row, and the cell-count comparison is ours to add. Keep the per-block rejection count, and roll it up per page, or a half-converted document looks the same as a clean one.
 
 ## Catch the loop
 
@@ -370,6 +374,7 @@ Whatever you start with, keep the route per page in your logs. When accuracy shi
 | Edit distance or field F1? | Both, for different decisions. Edit distance compares transcript engines. Field F1 reflects business correctness because one wrong character fails the field. |
 | What costs most in a document pipeline? | People. In our run review was thousands of times dearer than compute, so a retry that cut review from 25.6% to 1.1% of documents was the best value. |
 | Can a general VLM read an engineering drawing? | Numbers better than symbols. On [seven drawings](https://www.diva-portal.org/smash/get/diva2:1950437/FULLTEXT01.pdf), GPT-4o's dimension recall was 92.68 counting repeats as matches, and its recall on feature control frames, present in three of them, was 0. The evidence is small and dates fast, so test on your own drawings and score per field. |
+| What does a partly converted document need? | A per-page error record: which pages fell back to the original after a rejected LLM rewrite or a failed route, and how many rewrites were rejected on each. Without it, a document with a quarter of its tables unrepaired reads as clean. |
 | Why route per page? | Page cost varies by more than an order of magnitude. Skipping OCR and table models on simple pages saves most of the compute, and logging the route tells you what changed when accuracy moves. |
 
 ## Next

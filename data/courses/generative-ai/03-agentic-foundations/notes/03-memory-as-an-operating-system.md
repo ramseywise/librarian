@@ -20,6 +20,8 @@ sources:
 - Bulatov et al. 2022, Recurrent Memory Transformer — https://arxiv.org/abs/2207.06881
 - Wang et al. 2023, Enhancing Large Language Model with Self-Controlled Memory Framework — https://arxiv.org/abs/2304.13343
 - Fu et al. 2026, SoMem — https://arxiv.org/abs/2611.11929
+- https://arxiv.org/abs/2301.04589
+- https://arxiv.org/abs/2401.02777
 confidence: high
 cleaned: '2026-11-01'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/03-memory-as-an-operating-system.md

@@ -2,7 +2,7 @@
 title: Verification Loops
 tags: [llm, agents, eval, concept]
 summary: "Models stop at the first plausible solution and rate their own work generously — two distinct failures needing two distinct fixes: a forced verification pass, and an external evaluator that never generates — calibrated, thresholded per dimension, and bound by a written sprint contract."
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - data/raw/youtube/2026-12-15-aiengineer-warning-this-pull-request-contains-graphic-content-ab69e367-cleaned.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--05-verification-loops.md
@@ -313,7 +313,7 @@ One conference talk (Stephen Chin and Cassandra Chin, AI Engineer, 2026-12-15; a
 - [[Eval Ladder]] — prerequisite-for
 - [[LLM-as-Judge Evaluation]] — related
 - [[Loop Engineering]] — related (part of; capability level 2 is this loop)
-- [[Loop Autonomy Ladder]] — prerequisite-for (rung 2 is where the verifier stops being optional)
+- [[Loop Autonomy Ladder]] — related (rung 2 is where the verifier stops being optional)
 - [[Recursive Self-Improvement]] — extends (the write boundary enforces generator/evaluator separation structurally)
 - [[Knowledge Graph as Shared Agent Memory]] — extends (isolated verifier context as the structural fix for self-agreement bias)
 - [[Graph Engineering]] — related (generate-then-verify is the highest-yield first graph)

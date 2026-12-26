@@ -8,12 +8,11 @@ section: Notes
 tier: practitioner
 origin: synthesis
 sources:
-- ../practice/text-analytics-with-python/Ch09 - Sentiment Analysis/
+- https://github.com/dipanjanS/text-analytics-with-python
 - Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
 - Bird, Klein and Loper, Natural Language Processing with Python (O'Reilly, 2009)
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
-- ../practice/intro-to-nlp/tensorFlow/neural-network/ (CNN and RNN/LSTM sentiment)
-- ../practice/intro-to-nlp/word-cloud/world-cloud-pet-finder.ipynb
+- https://www.coursera.org/learn/natural-language-processing-tensorflow
 - https://github.com/cjhutto/vaderSentiment
 - https://doi.org/10.1093/pan/mpn018
 - https://arxiv.org/abs/1602.04938

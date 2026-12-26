@@ -2,7 +2,7 @@
 title: Wizard of Wikipedia
 tags: [eval, language-tasks, reference]
 summary: "A crowd-sourced dialogue dataset where a knowledgeable wizard grounds each reply in a retrieved Wikipedia sentence, used to test knowledge selection and knowledge-grounded generation; knowledge helped, but selection was weak and fluent wrong facts remained (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-dinan-2018-wizard-wikipedia.md
 ---
@@ -39,5 +39,5 @@ Self-reported. The extraction gives the direction of each result without the num
 - [[Open-Domain Dialogue Systems]] — prerequisite-for
 - [[PERSONA-CHAT]] — related (supplied the personas that seeded topics)
 - [[SQuAD]] — related (used as multi-task training data)
-- [[RAG Evaluation]] — prerequisite-for
+- [[RAG Evaluation]] — related
 - [[KILT Benchmark]] — related (includes this dataset as its dialogue task)

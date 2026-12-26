@@ -194,6 +194,15 @@ coverage = with_pi.assign(inside=lambda d: d.actual.between(d.low, d.high)).grou
 print("share of actuals inside the nominal 80% interval, 11 origins")
 print((coverage * 100).round(1).to_string())
 
+# %% interval score (Gneiting and Raftery 2007, eq. 43; alpha = 0.2 for an 80% interval)
+def interval_score(y, lo, hi, alpha=0.2):
+    return (hi - lo) + 2 / alpha * (lo - y).clip(lower=0) + 2 / alpha * (y - hi).clip(lower=0)
+
+with_pi = with_pi.assign(iscore=interval_score(with_pi.actual, with_pi.low, with_pi.high))
+by_model = with_pi.groupby("model")["iscore"].agg(["mean", "median"]).round(0)
+by_model["coverage"] = (coverage * 100).round(1)
+print(by_model.to_string())
+
 # %% plan
 best = table["MASE"].idxmin()
 print("selected on 11 origins:", best)

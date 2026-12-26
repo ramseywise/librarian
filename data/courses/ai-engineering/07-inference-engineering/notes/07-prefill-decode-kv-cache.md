@@ -42,6 +42,9 @@ sources:
 - https://arxiv.org/abs/2510.06557
 - https://arxiv.org/abs/2609.26368
 - https://arxiv.org/abs/2609.02737
+- https://arxiv.org/abs/2502.07776
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/design/prefix_caching.md
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/vllm/v1/core/kv_cache_utils.py
 - https://arxiv.org/abs/2007.14062
 - https://arxiv.org/abs/2003.05997
 - https://arxiv.org/abs/2009.14794
@@ -249,6 +252,8 @@ The same mechanism, sold as a feature. From Huyen (*AI Engineering*, ch. 9), wit
 | Multi-turn conversation (long system prompt) | ~10 s → ~2.5 s (−75%) | −53% |
 
 Lakshmanan and Hapke give the application-side view (*Generative AI Design Patterns*, ch. 8, Pattern 25). Server-side prefix caching generally needs a prompt over 1,024 tokens, mainly cuts TTFT rather than total latency, and has a default lifetime they put at 5 minutes. Their quoted vendor figures are uncited and set up unstated: Anthropic "up to 90% cost reduction and 85% latency improvement for long prompts" (Huyen's 75% latency above differs), OpenAI up to 80% latency and 50% cost. Client-side caches sit in front of the model instead: an exact-match cache keyed on a hash of the prompt, a canonical key after normalizing the query, a multi-key cache where an LLM writes about 10 rephrasings, or an embedding-similarity cache (GPTCache) that needs a tuned similarity threshold and loses nuance on near-hits. Two risks apply to both: **cross-tenant leakage** (put the user or tenant ID in the cache key or the cached prefix) and **stale entries** (flush on a model-version change). A cache hit skips the model call, so it needs no GPU at all; a prefix hit still pays for decode.
+
+A shared prefix cache is also a timing side channel: a hit skips prefill, so a tenant who times first tokens can test whether another tenant sent a given prefix. Gu et al. audited 17 commercial APIs in September and early October 2024 with 5,000-token prompts and found caching in 8 and global sharing across users in 7, though they did not manage a practical prompt-extraction attack; they say only per-user caching is a full fix ([arXiv:2502.07776](https://arxiv.org/abs/2502.07776)). At commit 0e94d321cae6, vLLM's `cache_salt` goes into the first block's hash only, so different salts never share blocks, and its design doc says this prevents timing-based attacks (self-reported) ([design doc](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/design/prefix_caching.md)). Use one salt per trust group; hits across groups are lost. Eviction there is not plain LRU: a finished request's blocks are freed in reverse order, so its last block goes first ([`kv_cache_utils.py`](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/vllm/v1/core/kv_cache_utils.py)).
 
 The trend holds in 2026; the prices don't. Check current pricing and minimum cacheable lengths before using these numbers.
 

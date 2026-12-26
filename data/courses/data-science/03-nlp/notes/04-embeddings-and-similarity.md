@@ -8,13 +8,10 @@ section: Notes
 tier: foundations
 origin: synthesis
 sources:
-- ../practice/text-analytics-with-python/Ch04 - Feature Engineering for Text Representation/Ch04b - Feature Engineering Text Data - Advanced Deep Learning Strategies.ipynb
-- ../practice/text-analytics-with-python/Ch07 - Text Similarity and Clustering/
-- ../../02-deep-learning/practice/ng-deep-learning/Sequence Models/Week2/
+- https://github.com/dipanjanS/text-analytics-with-python
+- https://www.coursera.org/specializations/deep-learning
 - Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
-- ../practice/intro-to-nlp/word2vec/word_embeddings_word2vec.ipynb
-- ../practice/intro-to-nlp/tensorFlow/encoding-embeddings/
-- ../practice/intro-to-nlp/tensorFlow/text-processing/text_preprocessing_and_word_embeddings.ipynb
+- https://www.coursera.org/learn/natural-language-processing-tensorflow
 - https://arxiv.org/abs/1301.3781
 - https://arxiv.org/abs/1908.10084
 - https://nlp.stanford.edu/projects/glove/

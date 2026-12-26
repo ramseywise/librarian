@@ -11,6 +11,7 @@ sources:
 - https://arxiv.org/abs/2005.14165
 - https://arxiv.org/abs/2001.08361
 - https://arxiv.org/abs/2203.15556
+- https://github.com/karpathy/nanochat/blob/92d63d4e8bb4/dev/LOG.md
 - https://arxiv.org/abs/2302.13971
 - https://arxiv.org/abs/2303.08774
 - Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1–5
@@ -142,6 +143,8 @@ Three results explain why "large" is in the name:
 | Scaling laws | Loss falls as a smooth power law in parameters, data and compute, over more than six orders of magnitude, while depth versus width matters little | Kaplan et al. [arXiv:2001.08361](https://arxiv.org/abs/2001.08361) (2020, preprint) |
 | In-context learning | At 175B parameters, GPT-3 does new tasks from a few examples in the prompt. Few-shot accuracy grows faster with size than zero-shot | Brown et al. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165) (NeurIPS 2020) |
 | Compute-optimal training | For a fixed compute budget, scale parameters and tokens equally, which works out to roughly 20 tokens per parameter. Chinchilla (70B, 1.4T tokens) beat the 280B Gopher on the same compute | Hoffmann et al. [arXiv:2203.15556](https://arxiv.org/abs/2203.15556) (NeurIPS 2022) |
+
+The 20 is not a constant of nature: a fitted ratio moves with which parameters are counted. One small training run (nanochat's 2026-01-27 log entry, a variant with bigram-hash embedding tables that was reverted the next day; four budgets from 1e18 to 1e19 FLOPs, quadratic fits, validation bits per byte) fitted 10.3 tokens per parameter at 1e19 FLOPs when counting transformer projections plus the output head but no embedding tables, and 4.0 at the same budget when counting all parameters (3.0 at 1e18, where the first rule gave 11.2). Each rule fitted its own exponents, and the author adopted a fixed ratio of about 10.5 under the first. Self-reported, single run ([`dev/LOG.md`, lines 505-542 at commit 92d63d4e8bb4](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4/dev/LOG.md)).
 
 ![Three log-log panels of test loss against compute in PF-days, dataset size in tokens and non-embedding parameters, each a straight line with a fitted power law](../assets/sources/images/kaplan-scaling-laws-fig1.png)
 *Image Source: Kaplan et al., [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) (2020), Fig. 1*

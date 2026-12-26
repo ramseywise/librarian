@@ -29,6 +29,8 @@ sources:
 - Raieli & Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 5, ch. 6
 - Iusztin & Labonne, *LLM Engineer's Handbook* (Packt, 2024), ch. 4, ch. 9
 - https://arxiv.org/abs/2310.04408
+- https://arxiv.org/abs/2409.04701
+- https://github.com/lancedb/vectordb-recipes/tree/6f71a97b6928/examples/Advanced_RAG_Late_Chunking
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/02-rag-retrieval/notes/05-chunking-query-parsing-and-reranking.md
@@ -252,6 +254,22 @@ returned: Monthly plans are not refunded. Refunds go back to the original card. 
 
 The search landed one sentence away from the answer. Returned alone, that sentence would tell the model nothing about timing. The window carries the neighbouring sentence with the answer in it, along with the pronoun's referent ("They" only makes sense after "Refunds go back"). The search needs the small unit for precision, and the model needs the larger one to know what it is reading.
 
+## Late chunking
+
+Contextual retrieval repairs a chunk by writing text onto it before embedding. Late chunking repairs it inside the embedding model. A long-context embedding model reads the whole document first and produces one vector per token, so each token's vector already reflects the rest of the text. Only then is the token sequence cut at the chunk boundaries, and each chunk's embedding is the mean of its own token vectors. The boundaries still come from whatever chunker you use (fixed, sentence, semantic), translated into token positions, and the query is embedded as usual. Naive chunking cuts first and embeds each piece alone, so "Its more than 3.85 million inhabitants" never sees the word "Berlin" ([arXiv:2409.04701](https://arxiv.org/abs/2409.04701) (Günther et al., Jina AI and Weaviate, 2024, preprint), Sec. 3). The method needs no training, but it needs a model that accepts long input and mean-pools its tokens. A document longer than the model's window is handled by encoding overlapping macro-chunks and keeping the non-overlapping token vectors (the paper's "long late chunking").
+
+What the paper measured, all by its authors, who also built two of the three embedders (self-reported):
+
+- **One example.** With `jina-embeddings-v2-small`, the cosine similarity between the query "Berlin" and the sentence "Its more than 3.85 million inhabitants ..." was 0.7084 with naive chunking and 0.8249 with late chunking. The sentence that names Berlin barely moved (0.8486 to 0.8495). One article, chosen to show the effect.
+- **Retrieval benchmarks.** On four small BEIR sets (SciFact, NFCorpus, FiQA, TRECCOVID), nDCG@10 averaged over three embedders (`jina-embeddings-v2-small`, `jina-embeddings-v3`, `nomic-embed-text-v1`) rose from 52.2 to 54.0 with 256-token fixed chunks, from 52.4 to 54.3 with 5-sentence chunks and from 52.4 to 53.8 with semantic sentence chunks. That is 1.4 to 1.9 points, about 3% relative, with non-overlapping chunks and no confidence intervals. The gain was uneven: `jina-embeddings-v2-small` on NFCorpus with fixed chunks went from 23.5 to 30.0, while Nomic's score was level on SciFact (70.7 to 70.6) and NFCorpus (35.3 to 35.3). The authors ran only the smaller BEIR sets, because chunking raises the cost of an evaluation.
+- **Chunk size and document type.** With `jina-embeddings-v2-small`, texts cut at 8,192 tokens and fixed-size chunks of several sizes, late chunking helped most at small chunk sizes. On some reading-comprehension sets naive chunking won at large chunks, and on two synthetic needle-in-a-haystack sets the extra context was irrelevant, so late chunking was not useful there. The effect is largest when a chunk depends on what came before it.
+- **Against LLM-written context.** On one fictional filing with five chunks, late chunking and a Claude 3 Haiku context-prepending run both put the relevant chunk on top, with similar scores (0.8516 against 0.8590 for that chunk), and naive chunking scored it 0.6343, below the chunk that only names the company (0.8505). One document, so it shows the mechanism and not a ranking of the two. Late chunking needs no LLM call.
+- **Training for it.** The paper fine-tunes with "span pooling", pooling only the annotated answer span during training. The gains over ordinary mean-pooling training were small and consistent but within a few tenths of a point on most sets (for example 77.59 against 77.21 on TRECCOVID for `jina-embeddings-v3`, trained on TriviaQA plus FEVER with 64-token chunks), on about 470,000 Wikipedia-sourced training pairs.
+
+Choose it when chunks lean on their surroundings (pronouns, "the company", a table's caption) and you control the embedding model. It does not fit a hosted embedding API that returns one vector per input, and it costs one long forward pass per document, so very long documents need the macro-chunk variant. Test it against your own contextual-retrieval or window baseline. [LanceDB's recipe repository](https://github.com/lancedb/vectordb-recipes/tree/6f71a97b6928/examples/Advanced_RAG_Late_Chunking) has a notebook on the method at commit 6f71a97b6928, listed here as a pointer only; this section rests on the paper.
+
+---
+
 ## The experiment: Pro Git, four strategies
 
 The lab chunks chapters of the *Pro Git* book four ways (20% overlap on the fixed ones) and runs the same queries against each, filtered by `chunking_strategy`:
@@ -278,7 +296,7 @@ Moved to [5b — Query parsing, conversational retrieval and reranking](05b-quer
 | Rule | Why |
 |---|---|
 | Start with fixed-size or recursive chunks; test 10–20% overlap against less | Good defaults; measure before getting clever. The overlap figure is a convention: book examples range from 1% to 20%, unmeasured. |
-| Try context-aware chunking first when recall is low | Index-time cost only; no query latency |
+| Try context-aware chunking first when recall is low | Index-time cost only; no query latency. If you run your own long-context embedder, [late chunking](#late-chunking) gets context without an LLM call |
 | Size `top_k` to chunk size | Many small or few large, same token budget |
 
 ---

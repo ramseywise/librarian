@@ -9,7 +9,7 @@ tier: practitioner
 origin: synthesis
 sources:
 - ../references.md
-- ../../01-classical-ml/practice/ng-machine-learning/ex8/ex8.ipynb
+- ../../01-classical-ml/practice/ng-machine-learning/ex8/ex8.md
 - MovieLens 100K (Harper & Konstan, 2015)
 - https://doi.org/10.1109/icdm.2008.22
 - https://doi.org/10.1109/mc.2009.263

@@ -21,12 +21,12 @@ sources:
 - Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 8, 12, 19
 - Hastie, Tibshirani and Friedman, The Elements of Statistical Learning, 2nd ed. (Springer, 2009), ch. 1, 2, 6, 9, 11, 12, 13
 - Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 6, 7, appendix E
-- ../practice/intro-to-ml-in-python/02-supervised-learning.ipynb
+- ../practice/intro-to-ml-in-python/02-supervised-learning.md
 - https://www.coursera.org/specializations/machine-learning-introduction
-- ../practice/ng-machine-learning/ex1/ex1.ipynb
-- ../practice/ng-machine-learning/ex2/ex2.ipynb
-- ../practice/ng-machine-learning/ex3/ex3.ipynb
-- ../practice/ng-machine-learning/ex6/ex6.ipynb
+- ../practice/ng-machine-learning/ex1/ex1.md
+- ../practice/ng-machine-learning/ex2/ex2.md
+- ../practice/ng-machine-learning/ex3/ex3.md
+- ../practice/ng-machine-learning/ex6/ex6.md
 - https://doi.org/10.1007/bf00994018
 - https://arxiv.org/abs/1201.0490
 - https://doi.org/10.1111/j.2517-6161.1996.tb02080.x

@@ -138,7 +138,7 @@ eval-gate:
 	uv run python -m evals.run_eval --live --arm multihop --verbose
 
 .PHONY: wiki-stats wiki-snapshot wiki-check wiki-gaps wiki-graph
-.PHONY: skills-check skills-sync chapter-check chapter-check-all link-check curriculum crosswalk crosswalk-check manifest-check import-courses drill-check review-findings signals smoke-labs
+.PHONY: skills-check skills-sync chapter-check chapter-check-all link-check curriculum crosswalk crosswalk-check manifest-check import-courses drill-check review-findings signals smoke-labs fences
 
 wiki-stats:
 	uv run librarian wiki stats
@@ -302,6 +302,9 @@ signals:  ## Weekly review signals (reviewer log, flashcards, drills, wiki searc
 smoke-labs:  ## Run a practice folder's labs headless: make smoke-labs FOLDER=<course>/<module>/practice
 	@test -n "$(FOLDER)" || { echo "usage: make smoke-labs FOLDER=<course>/<module>/practice"; exit 1; }
 	uv run librarian courses check smoke-labs $(FOLDER)
+
+fences:  ## Rerun note code fences marked `python run` and compare their output: make fences [FENCES_PATH=<note or folder>]
+	uv run librarian courses check fences $(FENCES_PATH)
 
 .PHONY: lab-image
 lab-image:  ## Build the image LIBRARIAN_LAB_RUNNER=container runs labs in

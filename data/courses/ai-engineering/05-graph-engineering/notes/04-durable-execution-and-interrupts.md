@@ -14,6 +14,10 @@ sources:
 - https://docs.langchain.com/langgraph
 - https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
 - https://www.truefoundry.com/blog/graph-engineering-enterprise-guide
+- https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b/libs/checkpoint/langgraph/checkpoint/serde/_msgpack.py
+- https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b/libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py
+- https://github.com/TracecatHQ/tracecat/blob/ad63718843dd/tracecat/agent/approvals/decisions.py#L127-L160
+- https://github.com/TracecatHQ/tracecat/blob/ad63718843dd/tracecat/agent/approvals/submission.py#L230-L236
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/05-graph-engineering/notes/04-durable-execution-and-interrupts.md
@@ -204,6 +208,8 @@ This matches a standing checkpoint rule: checkpoint after each plan step, and in
 - **A `thread_id` nobody can reconstruct.** Symptom: the run is saved, but no one can resume it because the ID was a random value in a lost log line. Fix: choose it deliberately, such as a ticket ID or `workflow-{id}-user-{id}`.
 - **A gate on every node.** Symptom: approvals take seconds and nobody reads them. Fix: gate only where consequence concentrates (send, pay, delete, deploy, cross a trust boundary), because a gate everywhere is worse than no gate.
 - **Resume state held outside the schema.** Symptom: the run resumes and then fails because a Python variable or an open connection is gone. Fix: put the plan, completed steps, intermediate outputs and attempt counts in state, and reopen connections inside the node.
+- **Trusting what the checkpoint store loads.** A saved checkpoint is data your process reads back and may decode into live objects. Check two things. First, what the loader may decode: at commit `2d0dc8c66c5b`, LangGraph's [`_msgpack.py`](https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b/libs/checkpoint/langgraph/checkpoint/serde/_msgpack.py) says that without `LANGGRAPH_STRICT_MSGPACK=true` any Python callable stored in checkpoint data is imported on load, and [`jsonplus.py`](https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b/libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py) shows the permissive mode is the default. Turn the strict setting on where it exists. It may reject your custom state types, so run your resume tests with it on. Second, who can write to the store: restrict write access as you would for code. See the [supply chain list](../../09-safety-and-security/notes/01-threat-model.md#supply-chain).
+- **A resubmitted approval that is not compared.** Symptom: a double click or a retried request writes a second decision over the first, or a late "deny" silently undoes an "approve" the run already used. Fix: compare outcomes, not payloads. At commit `ad63718843dd`, Tracecat reduces a decision to its outcome (approved, approved with overridden arguments, or denied; the deny message is ignored) in [`decisions.py`](https://github.com/TracecatHQ/tracecat/blob/ad63718843dd/tracecat/agent/approvals/decisions.py#L127-L160), and its [`submission.py`](https://github.com/TracecatHQ/tracecat/blob/ad63718843dd/tracecat/agent/approvals/submission.py#L230-L236) rejects a decision on an already-decided tool call as a conflict only when the outcome differs. The same outcome is not rejected. (One library's design; code read, not run.)
 - **Only offering yes or no.** Symptom: a reviewer rejects a nearly right draft and the run starts again. Fix: use `update_state` so the human can correct the work while it is paused.
 
 ## Try it

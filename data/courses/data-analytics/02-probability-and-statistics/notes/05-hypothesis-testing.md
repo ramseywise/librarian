@@ -8,7 +8,7 @@ section: Notes
 tier: practitioner
 origin: synthesis
 sources:
-- ../practice/5_Statistical_Analysis.ipynb
+- ../practice/5-statistical-analysis.md
 - ../practice/courses/wesleyan_inferential_statistics.py
 - ../practice/courses/umich_statistical_analysis.py
 - Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 1 to 6 and 9 to 12; figures not printed in the chapters are cited as reported by Reinhart)

@@ -142,7 +142,7 @@ Everything else is vocabulary. If you meet "attractor", "resonance" or "field" i
 - Agostino et al., *A Quantum Semantic Framework for Natural Language Processing* (2025). [arXiv:2506.10077](https://arxiv.org/abs/2506.10077)
 - Yang et al., *Emergent Symbolic Mechanisms Support Abstract Reasoning in LLMs* (ICML 2025). [arXiv:2502.20332](https://arxiv.org/abs/2502.20332) · [OpenReview](https://openreview.net/forum?id=y1SnRPDWx4)
 
-PDFs are in [../sources/](../sources/).
+PDFs are in `../sources/`.
 
 ## Pitfalls
 

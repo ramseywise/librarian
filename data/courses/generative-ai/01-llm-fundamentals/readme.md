@@ -166,7 +166,7 @@ Everything else: [references.md](references.md).
 - [05-RL](../05-rl/readme.md): the post-training stages of chapters 07–08 in depth (RLHF, DPO, Constitutional AI).
 - [04-agentic-frameworks](../04-agentic-frameworks/readme.md): LangGraph, the step after chapter 11.
 
-**Readings:** every book, course and paper in [references.md](references.md), with local PDFs in [sources/](sources/). Papers held here but owned by other pillars are listed under [Held here, used elsewhere](references.md#held-here-used-elsewhere).
+**Readings:** every book, course and paper in [references.md](references.md), with local PDFs in `sources/`. Papers held here but owned by other pillars are listed under [Held here, used elsewhere](references.md#held-here-used-elsewhere).
 
 **Interviewing:** [role map](../../interviewing/00-start-here/readme.md) to these checklists, and the rounds.
 

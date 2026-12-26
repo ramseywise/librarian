@@ -15,7 +15,7 @@ source: learn-ai-engineering/data-science/references.md
 
 # References: data science
 
-> The shared library: books and courses that serve more than one pillar. Papers live in each pillar's own `references.md`: [01](../01-classical-ml/references.md), [02](../02-deep-learning/references.md), [03](../03-nlp/references.md), [04](../../generative-ai/09-llms-from-scratch/references.md), [05](../05-time-series-and-recommenders/references.md). **★** = read first. Local PDFs live in [sources/](sources/) and figures in [sources/images/](sources/images/). Licence and size flags are in [Source quality](#source-quality).
+> The shared library: books and courses that serve more than one pillar. Papers live in each pillar's own `references.md`: [01](../01-classical-ml/references.md), [02](../02-deep-learning/references.md), [03](../03-nlp/references.md), [04](../../generative-ai/09-llms-from-scratch/references.md), [05](../05-time-series-and-recommenders/references.md). **★** = read first. Local PDFs live in `sources/` and figures in `sources/images/`. Licence and size flags are in [Source quality](#source-quality).
 
 ## Books
 
@@ -23,7 +23,7 @@ source: learn-ai-engineering/data-science/references.md
 |---|---|---|
 | ★ | Müller and Guido, *Introduction to Machine Learning with Python* (O'Reilly, 2016), [PDF](sources/mueller-guido-introduction-to-ml-with-python.pdf). Companion notebooks in [`intro-to-ml-in-python/`](../01-classical-ml/practice/intro-to-ml-in-python), from [amueller/introduction_to_ml_with_python](https://github.com/amueller/introduction_to_ml_with_python), with `mglearn` | [01](../01-classical-ml/references.md), [03](../03-nlp/references.md) |
 | ★ | Sarkar, *Text Analytics with Python*, 1st ed. (Apress, 2016, seven chapters), [PDF](sources/sarkar-text-analytics-with-python-2e.pdf), which is the 1st edition despite the `2e` in its file name. The companion notebooks in `text-analytics-with-python/` follow the 2nd ed. (Apress, 2019, not in the repo), from [dipanjanS/text-analytics-with-python](https://github.com/dipanjanS/text-analytics-with-python), Apache-2.0 | [03](../03-nlp/references.md), [02](../02-deep-learning/references.md) (ch. 10), [01](../01-classical-ml/references.md) (ch. 4) |
-| | James, Witten, Hastie, Tibshirani and Taylor, *An Introduction to Statistical Learning with Applications in Python* (2023). Held in [`../data-analytics/sources/`](../data-analytics/sources/). Ch. 2 to 6 pair with 01 notes 01 to 04, ch. 8 with note 06, and ch. 12 with note 05 | [01](../01-classical-ml/references.md) |
+| | James, Witten, Hastie, Tibshirani and Taylor, *An Introduction to Statistical Learning with Applications in Python* (2023). Held in `../data-analytics/sources/`. Ch. 2 to 6 pair with 01 notes 01 to 04, ch. 8 with note 06, and ch. 12 with note 05 | [01](../01-classical-ml/references.md) |
 | | Bird, Klein and Loper, *Natural Language Processing with Python* (the NLTK book, online edition CC BY-NC-ND 3.0), [PDF](sources/bird-klein-loper-nlp-with-python.pdf) | [03](../03-nlp/references.md) |
 | | Buduma, *Fundamentals of Deep Learning* (O'Reilly), [PDF](sources/buduma-fundamentals-of-deep-learning.pdf) | [02](../02-deep-learning/references.md) |
 | | Raieli and Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025), ch. 1 only, [PDF](sources/building-ai-agents-llms-rag-kgs/ch01-analyzing-text-data-deep-learning.pdf). The rest of the book lives under `ai-engineering/` | [02](../02-deep-learning/references.md), [03](../03-nlp/references.md) |

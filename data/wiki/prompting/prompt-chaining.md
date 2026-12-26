@@ -2,7 +2,7 @@
 title: Prompt Chaining
 tags: [prompting, llm, agents, concept]
 summary: Decomposing a complex task into simpler prompts with fixed I/O contracts — trading a general/weak prompt for strong single-job steps wired as a pipeline or (by default) a DAG; the boundary case between prompting and harness engineering.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--01-prompt--prompt-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--01-prompt-engineering--notes--06-chaining-and-workflows.md
@@ -132,7 +132,7 @@ For long documents, chapter 4 offers four chain strategies: stuff everything int
 - [[XML Prompt Structuring]] <!-- auto-linked -->
 - [[Prompt Engineering]] — related (part of)
 - [[Context Engineering]] — extends
-- [[DSPy]] — prerequisite-for
+- [[DSPy]] — extends
 - [[Stateful Objects of Discourse]] — extends
 - [[Prompting Reasoning Models]] — alternative-to
 - [[Stop Sequences and Completion Anatomy]] — prerequisite-for

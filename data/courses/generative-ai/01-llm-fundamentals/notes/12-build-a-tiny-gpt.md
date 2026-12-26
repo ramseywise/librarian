@@ -11,6 +11,7 @@ sources:
 - https://karpathy.ai/zero-to-hero.html
 - https://github.com/karpathy/nanoGPT
 - https://github.com/rasbt/LLMs-from-scratch
+- https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch04/test_cached_generation_context.py
 - Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 2–5, appendix A
 - https://arxiv.org/abs/2005.08025
 confidence: high
@@ -204,6 +205,7 @@ Each of these lines is evidence. A first loss near `ln(vocab)` says the model st
 | Samples during training | Gibberish → words → plausible lines | If samples stop improving while loss falls, check the sampling code |
 | Parameter count | Matches a hand calculation (embedding + 12·d² per block + head, roughly). For GPT-2 small: 163,009,536 with a separate output head, 124,412,160 with the head tied to the token embedding (*LLMs from Scratch*, ch. 4) | Weight tying or layer sizes are off |
 | Pretrained weights load | Every tensor shape matches and sampled text is fluent | For OpenAI's GPT-2 checkpoints, set `qkv_bias=True` and context 1,024: GPT-2 has bias terms on the Q/K/V projections. Raschka says biases are "not commonly used in LLMs anymore"; that is true of Llama, but not of every family (Qwen2 keeps a Q/K/V bias), so read the config of the model you load |
+| Cached generation | Greedy decoding with the cache gives the same tokens as without it, including a prompt that fills the context ([the repository's test](https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch04/test_cached_generation_context.py)) | Suspect the mask offset or the position index |
 
 ---
 

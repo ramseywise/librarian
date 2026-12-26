@@ -2,7 +2,7 @@
 title: Matching and Weighting Estimators
 tags: [data-analytics, experimentation-and-causality, comparison]
 summary: "Exact matching, coarsened exact matching, propensity matching, propensity weighting, entropy balancing and regression adjustment answer different questions (ATE, ATT, local ATT) and all landed 3 to 4 pounds above the truth because of an unlogged confounder; report who was kept and judge designs on balance before outcomes."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--03-experimentation-and-causality--notes--04-correlation-and-causation.md
   - data/raw/repos/learn-ai-engineering/data-analytics--03-experimentation-and-causality--notes--05-matching-and-weighting.md
@@ -36,7 +36,7 @@ ATE is the effect over everyone; ATT is the effect on those treated; a local ATT
 Choosing the design after reading the outcome lets you pick whichever confirms the answer; here the spread was 15 to 32.
 
 ## See Also
-- [[Covariate Balance and Overlap Checks]] — prerequisite-for
+- [[Covariate Balance and Overlap Checks]] — extends
 - [[Sensitivity Analysis for Unmeasured Confounding]] — extends
 - [[Backdoor and Front-Door Criteria]] — prerequisite-for
 - [[Potential Outcomes and Selection Bias]] — prerequisite-for

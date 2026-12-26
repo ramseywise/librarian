@@ -13,7 +13,7 @@ source: learn-ai-engineering/ai-engineering/09-safety-and-security/references.md
 
 # Safety and Security — Papers and Further Reading
 
-> The books and papers behind the [chapters](notes/). PDFs are in [sources/](sources/), or in the pillar that holds them. Course index: [README](readme.md). ★ changed a claim in the notes. ⚑ preprint only, or a vendor report. "Abstract read" means the notes rely on the abstract alone.
+> The books and papers behind the [chapters](notes/). PDFs are in `sources/`, or in the pillar that holds them. Course index: [README](readme.md). ★ changed a claim in the notes. ⚑ preprint only, or a vendor report. "Abstract read" means the notes rely on the abstract alone.
 
 ---
 
@@ -23,7 +23,7 @@ source: learn-ai-engineering/ai-engineering/09-safety-and-security/references.md
 |---|---|---|---|
 | Huyen, *AI Engineering* (O'Reilly, 2025) | Ch. 10 frames guardrails as input and output rails and describes masking PII before an external call. Ch. 5 covers defensive prompt engineering | [✓ ch05](../01-prompt-engineering/sources/huyen-ai-engineering/ch05-prompt-engineering.pdf) · [✓ ch10](../../generative-ai/08-eval/sources/huyen-ai-engineering/ch10-ai-engineering-architecture-user-feedback.pdf) | [03](notes/03-guardrail-models.md) |
 | Wilson & Yen, *The Developer's Playbook for Large Language Model Security* (O'Reilly). Wilson leads the OWASP Top 10 for LLM Applications project | Recommended for the threat model, data leakage, supply chain and trust boundaries. Not in the repo, and the notes don't rely on it | not held | — |
-| Albada, *Building Applications with AI Agents* (O'Reilly, 2025) | Ch. 12 reports the PINT scores in [03](notes/03-guardrail-models.md#measuring-a-guard-on-your-own-traffic) | [PDF](../03-harness-engineering/sources/building-applications-with-ai-agents/) | 03 |
+| Albada, *Building Applications with AI Agents* (O'Reilly, 2025) | Ch. 12 reports the PINT scores in [03](notes/03-guardrail-models.md#measuring-a-guard-on-your-own-traffic) | PDF (`../03-harness-engineering/sources/building-applications-with-ai-agents/`) | 03 |
 
 ## Core papers
 
@@ -68,6 +68,7 @@ source: learn-ai-engineering/ai-engineering/09-safety-and-security/references.md
 | ⚑ Baker et al., [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926) (2025) | Chain-of-thought monitors work, and training against them teaches hiding. Abstract read | not held | [06](notes/06-incident-response.md) |
 | ⚑ Peng et al., [Rapid Response: Mitigating LLM Jailbreaks with a Few Examples](https://arxiv.org/abs/2411.07494) (2024) | Blocking a class of jailbreak from one example of it. Abstract read | [✓ PDF](../01-prompt-engineering/sources/peng-2024-rapid-response.pdf) | [06](notes/06-incident-response.md) |
 | Vassilev, Oprea, Fordyce and Anderson, [*Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*](https://doi.org/10.6028/NIST.AI.100-2e2023) (NIST AI 100-2e2023, Jan 2024) | Taxonomy by AI system type, lifecycle stage, attacker goals (availability, integrity, privacy, abuse), capabilities and knowledge, with generative-AI classes (direct and indirect prompt injection, supply chain); states mitigations are "ad hoc and fallible". The [2025 edition](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) is the current one and is not held | [✓ PDF](sources/adversarial-machine-learning-nist-2024.pdf) | [01](notes/01-threat-model.md#shared-vocabularies) |
+| Hugging Face, [*Secure code execution*](https://github.com/huggingface/smolagents/blob/e31bf18292d5/docs/source/en/tutorials/secure_code_execution.md) (smolagents docs at `e31bf18292d5`) | Says no local Python sandbox can be completely secure and that remote execution is the robust option (self-reported) | not held | [04](notes/04-tool-and-execution-sandboxing.md) |
 
 <!-- citegraph:origins start -->
 ## Where the ideas come from: reading list, not citations
@@ -142,3 +143,4 @@ Recent papers picked up by the weekly [DAIR](https://github.com/dair-ai/AI-Paper
 | [HarmBench](https://github.com/centerforaisafety/HarmBench) | Code for the standardised red-teaming evaluation | [05](notes/05-red-teaming-tools.md) |
 | [NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails), [Guardrails AI](https://github.com/guardrails-ai/guardrails) | Programmable input and output rails, the two common open frameworks | [03](notes/03-guardrail-models.md) |
 | Simon Willison, [prompt-injection tag](https://simonwillison.net/tags/prompt-injection/) | The running practitioner record: the dual LLM pattern, the lethal trifecta, new exploits as they land | [01](notes/01-threat-model.md) · [02](notes/02-prompt-injection-and-jailbreaks.md) |
+| [Skyvern](https://github.com/Skyvern-AI/skyvern/blob/f72878c93844/skyvern/forge/sdk/protected_reference.py), [site policy](https://github.com/Skyvern-AI/skyvern/blob/f72878c93844/skyvern/forge/sdk/credential_site_policy.py); [onecli log-redaction test](https://github.com/onecli/onecli/blob/dfe3aa844b6a/apps/gateway-e2e/tests/log-redaction.test.ts); [Vercel AI SDK tool-approval-signature](https://github.com/vercel/ai/blob/731e76e439cc/packages/ai/src/generate-text/tool-approval-signature.ts) | Parts: opaque credential handles bound to run and consumer (`f72878c93844`), a log-redaction test on a failed send (`dfe3aa844b6a`), and an HMAC over approval id, tool call id, tool name and input digest (`731e76e439cc`). Library behaviour at those commits | [04](notes/04-tool-and-execution-sandboxing.md#an-approval-names-the-exact-call) |

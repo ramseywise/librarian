@@ -2,7 +2,7 @@
 title: Potential Outcomes and Selection Bias
 tags: [data-analytics, experimentation-and-causality, concept]
 summary: "Each unit has two potential outcomes but only one is seen, so a naive treated-minus-untreated comparison equals the effect on the treated plus selection bias; opt-in comparisons mostly measure selection (1.21 against a true 0.30), and controlling for the selection driver recovers it only if nothing unmeasured matters."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--03-experimentation-and-causality--notes--04-correlation-and-causation.md
 ---
@@ -26,6 +26,6 @@ That "if" is the assumption of no unmeasured confounders. Propensities near 0 or
 
 ## See Also
 - [[Matching and Weighting Estimators]] — extends
-- [[Covariate Balance and Overlap Checks]] — prerequisite-for
+- [[Covariate Balance and Overlap Checks]] — extends
 - [[Confounders, Mediators and Colliders]] — related
 - [[Explain vs Predict Modelling]] — related

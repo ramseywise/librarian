@@ -132,6 +132,54 @@ def test_sources_link_is_no_error_without_a_library(
     assert link_check.broken_links(lesson, lesson.read_text(), courses) == []
 
 
+def test_built_deck_link_resolves_through_its_spec(courses: Path) -> None:
+    slides = courses / "c" / "01-mod" / "slides"
+    write(slides / "deck.yaml", "deck:\n  output: mod.pptx\nparts: []\n")
+    write(slides / "lectures" / "02-lec.yaml", "deck:\n  title: L\nparts: []\n")
+    lesson = write(
+        courses / "c" / "01-mod" / "readme.md",
+        note(
+            "[d](slides/mod.pptx) [p](slides/mod.pdf) [l](slides/lectures/02-lec.pptx)\n"
+            "[none](slides/other.pptx) [nolec](slides/lectures/03-gone.pdf)\n"
+        ),
+    )
+    assert link_check.broken_links(lesson, lesson.read_text(), courses) == [
+        "slides/other.pptx",
+        "slides/lectures/03-gone.pdf",
+    ]
+
+
+def test_deck_output_matches_deck_stamp(courses: Path) -> None:
+    from librarian.tools.slides import deck_stamp
+
+    named = write(
+        courses / "c" / "01-mod" / "slides" / "deck.yaml", "deck:\n  output: x.pptx\nparts: []\n"
+    )
+    default = write(
+        courses / "c" / "02-two" / "slides" / "deck.yaml", "deck:\n  title: T\nparts: []\n"
+    )
+    lecture = write(courses / "c" / "02-two" / "slides" / "lectures" / "03-l.yaml", "parts: []\n")
+    for spec in (named, default, lecture):
+        assert link_check.deck_output(spec) == deck_stamp.pptx_for(spec)
+
+
+def test_asset_link_unverifiable_only_without_an_overlay(courses: Path) -> None:
+    lesson = write(
+        courses / "c" / "m" / "notes" / "01-a.md",
+        note(
+            "![f](../assets/sources/images/fig.png) ![g](../assets/practice/g.png) [n](02-gone.md)\n"
+        ),
+    )
+    # No private/ tree (a clean checkout): asset links cannot be checked; other links still are.
+    assert link_check.broken_links(lesson, lesson.read_text(), courses) == ["02-gone.md"]
+    # With an overlay, an asset must exist in the tree or the mirror.
+    write(courses / "private" / "c" / "m" / "assets" / "sources" / "images" / "fig.png", "png")
+    assert link_check.broken_links(lesson, lesson.read_text(), courses) == [
+        "../assets/practice/g.png",
+        "02-gone.md",
+    ]
+
+
 def test_links_real_tree_completes(capsys: pytest.CaptureFixture[str]) -> None:
     link_check.main([])
     out = capsys.readouterr().out

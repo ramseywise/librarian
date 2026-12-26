@@ -11,7 +11,7 @@ sources:
 - Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 1, Exploratory Data Analysis)
 - Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 1-3 and 9, statistical thinking, descriptive statistics, CDFs and the class size paradox, scatterplots and correlation)
 - Reinhart, Statistics Done Wrong (No Starch, 2015)
-- ../practice/5_Statistical_Analysis.ipynb
+- ../practice/5-statistical-analysis.md
 - ../practice/courses/wesleyan_data_cleaning.py
 confidence: high
 cleaned: 2026-11-01

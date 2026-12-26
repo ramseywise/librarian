@@ -23,6 +23,7 @@ sources:
 - https://genai.owasp.org/resource/genai-incident-response-guide/
 - https://incidentdatabase.ai/
 - https://gdpr-info.eu/art-33-gdpr/
+- https://arxiv.org/abs/2601.21112
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/06-incident-response.md

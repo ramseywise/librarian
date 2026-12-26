@@ -11,6 +11,7 @@ sources:
 - https://doi.org/10.1023/a:1007379606734
 - https://arxiv.org/abs/1703.03400
 - https://arxiv.org/abs/2501.09223
+- https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch06/01_main-chapter-code/gpt_class_finetune.py
 - Raschka, Build a Large Language Model (From Scratch) (Manning, 2024), ch. 1, 5–7
 - Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024), ch. 1, 5–8
 - Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
@@ -77,7 +78,7 @@ SFT continues training on curated examples of the behaviour you want. The exampl
 |---|---|---|
 | Change to the model | Replace the output head with a small one (e.g. 2 classes); usually train only the last block(s) and the head | None; keep the language-model head |
 | Data | Labeled examples (spam / not spam) | Instruction–response pairs in a fixed template (Alpaca-style) |
-| Loss | [Cross-entropy](06-pretraining-data-and-objectives.md#entropy-cross-entropy-kl-and-perplexity) on the last token's class logits | Next-token loss on the response; padding and usually the prompt tokens are masked out (*Foundations of LLMs*, ch. 4: log Pr(x,y) = log Pr(x) + log Pr(y|x), and SFT drops the first term) |
+| Loss | [Cross-entropy](06-pretraining-data-and-objectives.md#entropy-cross-entropy-kl-and-perplexity) on the last token's class logits. With right-padding, the last position is a pad for every text shorter than the longest, so read the last non-pad position (or left-pad so the last position is real); Raschka's script right-pads to the longest text and reads `[:, -1]` ([`gpt_class_finetune.py`](https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch06/01_main-chapter-code/gpt_class_finetune.py), lines 79-100 and 139 at commit 5c086406c49b), which works only while padding is the same in training and serving | Next-token loss on the response; padding and usually the prompt tokens are masked out (*Foundations of LLMs*, ch. 4: log Pr(x,y) = log Pr(x) + log Pr(y|x), and SFT drops the first term) |
 | Evaluation | Accuracy | Hard; Raschka scores responses with a larger LLM as judge |
 
 *Building AI Agents* (ch. 2) shows the classification route on a small decoder, with a linear head on the last token's hidden state; it is the same pattern as *LLMs from Scratch* ch. 6.
@@ -251,6 +252,28 @@ flowchart TD
 1. Change `collate` to grade the prompt too (delete the first mask line). How do the graded positions per row change, and why is it usually left out?
 2. In the head-swap block, also unfreeze the token embedding. How many parameters are now trainable, and what is the risk with a small dataset?
 3. For a dataset of 2,000 tickets, of which half are "billing", what is the accuracy of a model that always says "billing"? What does that imply for how you report a classification fine-tune?
+4. Two texts of different length are right-padded into one batch, and the classification head reads `[:, -1]`. Run this, say which position is read for each text, then fix it:
+
+   ```python
+   import torch
+
+   PAD = 0
+   texts = [[5, 6, 7, 8], [9, 10]]                       # token ids; the second text is shorter
+   L = max(map(len, texts))
+   lengths = torch.tensor([len(t) for t in texts])
+   rows = torch.arange(len(texts))
+
+   right = torch.tensor([t + [PAD] * (L - len(t)) for t in texts])
+   print("last real position per text:", (lengths - 1).tolist())
+   print("position [:, -1] reads, both texts:", L - 1)
+   print("token at [:, -1], right-padded:", right[:, -1].tolist(), "(0 is the pad)")
+
+   fixed = right[rows, lengths - 1]                       # fix 1: read the last non-pad position
+   print("fix 1, last real position:", (lengths - 1).tolist(), "-> tokens", fixed.tolist())
+
+   left = torch.tensor([[PAD] * (L - len(t)) + t for t in texts])
+   print("fix 2, left-padded, last real position:", [L - 1] * len(texts), "-> tokens", left[:, -1].tolist())
+   ```
 
 <details>
 <summary>Answers</summary>
@@ -258,6 +281,15 @@ flowchart TD
 1. Each row grades all of its prompt tokens as well. Usually you leave them out because the model can't choose the prompt, though Raschka's own version does grade the prompt by default and treats masking as an exercise, so both are in use.
 2. Add 50,257 × 768 = 38,597,376 to the head-plus-last-block count. Embeddings make up most of the model, and with little data they mostly overfit.
 3. 50%. Report against that baseline, and report per-class precision and recall.
+4. `[:, -1]` reads position 3 for both texts. That is the last real token (8) of the first text but a pad (0) for the second, whose last real token is at position 1. Reading position `lengths - 1` (fix 1) or left-padding (fix 2, where both texts end at position 3) gets token 10. Printed:
+
+   ```text
+   last real position per text: [3, 1]
+   position [:, -1] reads, both texts: 3
+   token at [:, -1], right-padded: [8, 0] (0 is the pad)
+   fix 1, last real position: [3, 1] -> tokens [8, 10]
+   fix 2, left-padded, last real position: [3, 3] -> tokens [8, 10]
+   ```
 
 </details>
 

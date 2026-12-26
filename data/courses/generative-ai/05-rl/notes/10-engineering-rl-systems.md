@@ -8,6 +8,7 @@ section: Notes
 tier: specialist
 origin: book-condensed
 sources:
+- https://github.com/DLR-RM/stable-baselines3/blob/928637704bac/stable_baselines3/common/evaluation.py
 - 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020)'
 - https://arxiv.org/abs/2503.14476
 - https://arxiv.org/abs/2605.02572
@@ -111,6 +112,8 @@ rest. Engineering features that solve the task is a sign the problem is supervis
 measurement can beat learning from pixels: in QT-Opt, adding a gripper-height reading improved
 grasping of unseen objects by 12% (*Reinforcement Learning*, ch. 9). Normalize observations to
 zero mean and unit variance, and watch for statistics that drift (ch. 11).
+
+**What to report at evaluation.** Reward clipping, reward normalisation and observation normalisation are for the learner. When you report how well the agent did, report the raw, unclipped episode return and episode length, measured with the observation-normalisation statistics frozen at their trained values so the evaluation does not move them. A wrapper that scales the reward or resets an episode early changes the number you read off. That is the stable-baselines3 guidance: at commit 928637704bac, the docstring of `evaluate_policy` in [`evaluation.py`](https://github.com/DLR-RM/stable-baselines3/blob/928637704bac/stable_baselines3/common/evaluation.py) says such wrappers (it names reward scaling and early episode reset) affect the reported reward and length, and advises wrapping the environment in its `Monitor` wrapper before anything else; the function warns if the evaluation environment has no `Monitor`. This is one library's guidance, not a measured effect.
 
 **Reward engineering** is "arguably the most important task in RL" (*Reinforcement Learning*,
 ch. 9). Agents optimize the reward you wrote, not the one you meant. Winder's example is a Unity

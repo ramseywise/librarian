@@ -9,7 +9,7 @@ tier: practitioner
 origin: synthesis
 sources:
 - https://github.com/amueller/introduction_to_ml_with_python
-- ../practice/intro-to-ml-in-python/05-model-evaluation-and-improvement.ipynb
+- ../practice/intro-to-ml-in-python/05-model-evaluation-and-improvement.md
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
 - James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 4
 - https://doi.org/10.1145/1143844.1143874

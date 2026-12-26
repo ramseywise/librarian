@@ -26,6 +26,8 @@ sources:
 - Ke et al. 2025, A Survey of Frontiers in LLM Reasoning — https://arxiv.org/abs/2504.09037
 - 'Li et al. 2023, CAMEL: Communicative Agents for Mind Exploration of Large Language Model Society — https://arxiv.org/abs/2303.17760'
 - 'Park et al. 2022, Social Simulacra: Creating Populated Prototypes for Social Computing Systems — https://arxiv.org/abs/2208.04024'
+- https://arxiv.org/abs/2303.17071
+- https://arxiv.org/abs/2304.07590
 confidence: high
 cleaned: '2026-11-01'
 source: learn-ai-engineering/generative-ai/03-agentic-foundations/notes/04-multi-agent-design-patterns.md

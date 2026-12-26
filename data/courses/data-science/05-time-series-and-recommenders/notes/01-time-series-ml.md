@@ -20,6 +20,10 @@ sources:
 - https://arxiv.org/abs/1803.01271
 - https://arxiv.org/abs/1905.10437
 - https://arxiv.org/abs/2205.13504
+- https://doi.org/10.1198/016214506000001437
+- https://arxiv.org/abs/2010.09107
+- https://github.com/Nixtla/statsforecast/blob/16c33ee2bf9a4699e7fb1b57902d396a1fd9c08d/python/statsforecast/utils.py
+- https://github.com/Nixtla/statsforecast/blob/16c33ee2bf9a4699e7fb1b57902d396a1fd9c08d/python/statsforecast/models.py
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/notes/01-time-series-ml.md
@@ -395,6 +399,50 @@ nominal 80% interval, covered 78.9%, mean width 158 bikes
 ```
 
 The overall figure of 78.9% looks close to the nominal 80%, and the monthly rows show what it conceals: 74.7% in July, 89.1% in August. A well calibrated average can be built from months that are too narrow and months that are too wide, so report coverage by fold, as with point error. Each quantile model is also fitted separately, which means the two curves can cross on a hard hour; sort them if a consumer needs a valid interval. DeepAR's probabilistic output is the deep learning analogue, and the same check applies to it.
+
+Coverage alone can be gamed by a very wide band, so report a score that charges for width as well. The interval score adds the width to a penalty of 2/α times the distance by which the outcome missed, where α = 0.2 for an 80% interval; Gneiting and Raftery give it as their equation 43 and show it is a proper scoring rule ([Gneiting and Raftery, JASA, 2007](https://doi.org/10.1198/016214506000001437), section 6.2). Lower is better. Misses are charged heavily, so the score is skewed, and the median beside the mean shows how much of the mean is a few bad hours (here 250 against 164).
+
+```python
+def interval_score(y, lo, hi, alpha):
+    return (hi - lo) + 2 / alpha * np.maximum(lo - y, 0) + 2 / alpha * np.maximum(y - hi, 0)
+
+iscore = interval_score(actual, qpred[0.1], qpred[0.9], alpha=0.2)
+print("coverage %.1f%%, mean width %.0f, interval score mean %.0f, median %.0f"
+      % (100 * inside.mean(), (qpred[0.9] - qpred[0.1]).mean(), iscore.mean(), iscore.median()))
+```
+
+```text
+coverage 78.9%, mean width 158, interval score mean 250, median 164
+```
+
+The score goes beside coverage and width, not in their place: two models with the same coverage can differ in score because one is narrower.
+
+### Conformal intervals from backtest errors
+
+Quantile models need a model per quantile. A cheaper route reuses the backtest you already ran: collect the absolute errors of the point forecast from each cross-validation window, per horizon step, and take their 90th percentile as the half-width around any new forecast. The finite-sample version takes the ceil((n + 1) × level)-th smallest of the n errors, not an interpolated percentile. At commit 16c33ee2bf9a, Nixtla's `statsforecast` does this in `_conformal_rank` and `_conformal_quantile` for its `conformal_error` method, and clips the rank to n because beyond that only an infinite bound would reach the level; its `_conformity_scores` refuses fewer than two windows.
+
+```python
+import math
+
+def rank(m, q):
+    """1-based rank of the conformal upper bound among m scores: ceil((m + 1) * q)."""
+    return math.ceil(round((m + 1) * q, 8))
+
+for windows in (2, 5, 9, 19):
+    k = rank(windows, 0.90)                    # 90% margin on the absolute residuals of one horizon step
+    print("%2d windows: rank %2d of %2d -> %s" % (windows, k, windows, "reaches 90%" if k <= windows else "cannot reach 90%"))
+print("fewest windows for 90%%: %d" % next(n for n in range(1, 100) if rank(n, 0.90) <= n))
+```
+
+```text
+ 2 windows: rank  3 of  2 -> cannot reach 90%
+ 5 windows: rank  6 of  5 -> cannot reach 90%
+ 9 windows: rank  9 of  9 -> reaches 90%
+19 windows: rank 18 of 19 -> reaches 90%
+fewest windows for 90%: 9
+```
+
+Two windows, `statsforecast`'s default, give two errors per horizon step, and the third smallest of two does not exist, so no interval built from them can promise 90% however the errors look. The library still returns one: at commit 16c33ee2bf9a it clips the rank to the number of scores, so you get the largest error as the margin and an interval that looks like a 90% one but carries no 90% guarantee. You need at least nine windows. The guarantee also assumes the errors are exchangeable, and a time series breaks that: Xu and Xie write that the assumption "is hardly reasonable for time series" and give an interval with an asymptotic, not finite-sample, coverage guarantee under their own assumptions on the error process ([Xu and Xie, ICML 2021](https://arxiv.org/abs/2010.09107), section 1.2 and 3.1). So check coverage per fold here too.
 
 ## Case: forecasting each segment's cash flow
 

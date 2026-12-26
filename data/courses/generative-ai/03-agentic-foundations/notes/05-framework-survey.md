@@ -324,7 +324,7 @@ agent = CodeAgent(tools=[DuckDuckGoSearchTool()], model=model)   # actions are P
 agent.run("How many seconds would it take for a leopard at full speed to run through Pont des Arts?")
 ```
 
-smolagents' `CodeAgent` is P22 Code Execution as the default action format: instead of one JSON tool call per step, the model writes a short program that may call several tools and compute on the results. Hugging Face's docs claim this takes fewer steps than JSON tool calling. The cost is a sandbox requirement.
+smolagents' `CodeAgent` is P22 Code Execution as the default action format: instead of one JSON tool call per step, the model writes a short program that may call several tools and compute on the results. Hugging Face's docs claim this takes fewer steps than JSON tool calling. The cost is a sandbox requirement: the default executor, `LocalPythonExecutor`, is an in-process allowlist interpreter, which is not confinement, so run it inside a container ([sandboxing note](../../../ai-engineering/09-safety-and-security/notes/04-tool-and-execution-sandboxing.md)).
 
 ---
 

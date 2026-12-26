@@ -11,6 +11,7 @@ sources:
 - Fregly, AI Systems Performance Engineering (O'Reilly, 2025), ch. 20 and appendix
 - https://arxiv.org/abs/2502.10517
 - https://arxiv.org/abs/2607.20466
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/notes/09-checklist-and-ai-assisted-tuning.md
@@ -32,7 +33,7 @@ Fregly's appendix is a checklist of roughly 175–180 items in 18 categories, co
 
 1. Define the SLO first: TTFT and TPOT targets at a percentile, and goodput against them ([01](01-why-inference-is-its-own-discipline.md#latency-ttft-tpot-and-the-tail)).
 2. Profile before changing anything, and re-profile after every change ([05](05-compilers-and-frameworks.md#profile-first)).
-3. Benchmark with realistic prompt and output length distributions, not one fixed shape.
+3. Benchmark with realistic prompt and output length distributions, not one fixed shape. On a server with prefix caching, reset the cache between runs or report the cache hit rate beside the number, because a repeated run can reuse the last run's prompts ([06](06-serving-at-scale.md#pitfalls); [vLLM benchmark docs](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md)).
 4. Keep a regression job on pinned versions that fails on a sustained slowdown of 5% or more ([05](05-compilers-and-frameworks.md#guarding-against-regressions)).
 
 ### 2. Host, OS and GPU

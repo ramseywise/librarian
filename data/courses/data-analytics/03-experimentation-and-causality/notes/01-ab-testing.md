@@ -9,8 +9,8 @@ tier: practitioner
 origin: synthesis
 sources:
 - McElreath, Statistical Rethinking (CRC Press, 2015) (ch. 15, Horoscopes)
-- ../practice/AB-Bayes/AB_Testing_with_Python.ipynb
-- ../../02-probability-and-statistics/practice/5_Statistical_Analysis.ipynb
+- ../practice/ab-bayes/ab-testing-with-python.md
+- ../../02-probability-and-statistics/practice/5-statistical-analysis.md
 - https://www.kaggle.com/datasets/zhangluyuan/ab-testing (ab_data.csv, not included)
 - https://www.statsmodels.org/stable/stats.html#power-and-sample-size-calculations
 - https://doi.org/10.1007/s10618-008-0114-1 (Kohavi et al., DMKD, 2009)
@@ -363,6 +363,8 @@ print(f"relative lift {rb / ra - 1:+.1%}, 95% CI [{lo - 1:+.1%}, {hi - 1:+.1%}]"
 ```text
 relative lift +13.1%, 95% CI [+6.7%, +19.8%]
 ```
+
+If the arms are CUPED-adjusted, the covariance terms enter the ratio's variance too. [Experimentation at scale](03-experimentation-at-scale.md#variance-reduction-cuped) derives it and checks the interval's coverage by simulation.
 
 ### Deciding from the interval
 
