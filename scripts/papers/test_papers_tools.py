@@ -51,6 +51,29 @@ class ReadingList(unittest.TestCase):
             self.assertTrue(citegraph.read_state({"in_repo": None}, {}, "a").startswith("not held"))
 
 
+class ParseYear(unittest.TestCase):
+    MD = (
+        "## Top AI Papers of the Week (January 5 - January 11) - 2026\n"
+        "| **Paper** | **Links** |\n"
+        "| ------------- | ------------- |\n"
+        "| 1) **Set Cover** - Search cost grows as O(2^|D|) in the worst case, "
+        "so pruning matters. | [Paper](https://arxiv.org/abs/2601.00001), "
+        "[Tweet](https://x.com/a/status/1) |\n"
+        "| 2) **Plain Row** - An ordinary blurb. | [Paper](https://arxiv.org/abs/2601.00002) |\n"
+    )
+
+    def test_a_pipe_inside_the_blurb_does_not_cut_it(self):
+        rows = list(potw.parse_year(self.MD, "2026"))
+        self.assertEqual(
+            [r["blurb"] for r in rows],
+            [
+                "Search cost grows as O(2^|D|) in the worst case, so pruning matters.",
+                "An ordinary blurb.",
+            ],
+        )
+        self.assertEqual([r["arxiv"] for r in rows], ["2601.00001", "2601.00002"])
+
+
 class FigureYield(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

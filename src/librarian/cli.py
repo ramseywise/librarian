@@ -305,8 +305,14 @@ def _resolve(target: str) -> Callable[[list[str]], Any]:
 
 
 def _run_nested(group: str, table: dict[str, str], argv: list[str]) -> int:
-    if not argv or argv[0] in ("-h", "--help"):
-        print(f"usage: librarian courses {group} <{'|'.join(table)}> [args...]")
+    usage = f"usage: librarian courses {group} <{'|'.join(table)}> [args...]"
+    if not argv:
+        # No name is a failure, not a pass: a workflow step `courses check` must not go green
+        # without running a check.
+        print(usage, file=sys.stderr)
+        return 2
+    if argv[0] in ("-h", "--help"):
+        print(usage)
         return 0
     target = table.get(argv[0])
     if target is None:

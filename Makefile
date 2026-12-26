@@ -2,7 +2,7 @@
 # repo targets below must keep working on a machine without ~/.claude set up.
 -include ~/.claude/Makefile.common
 
-.PHONY: slides slides-all flashcards deck-graph deck-graph-check deck-check app app-build dev deploy-content obsidian api voice ui mcp index-rebuild install-ui install-api setup-ollama test test-watch test-e2e install-browsers ingest scrape scrape-sessions scrape-docs scrape-repos lint lint-raw help codemap-reindex codemap-api install-codemap install-presenter eval eval-live eval-nofts eval-gate eval-chat eval-chat-dry eval-grounding eval-grounding-dry e2e-container e2e-compose
+.PHONY: slides slides-all flashcards deck-graph deck-graph-check deck-check app app-build dev deploy-content obsidian api voice ui mcp index-rebuild install-ui install-api setup-ollama test test-watch audit-injection test-e2e install-browsers ingest scrape scrape-sessions scrape-docs scrape-repos lint lint-raw help codemap-reindex codemap-api install-codemap install-presenter eval eval-live eval-nofts eval-gate eval-chat eval-chat-dry eval-grounding eval-grounding-dry e2e-container e2e-compose
 
 # The private tmpfs masks need their mountpoints on the host: the data mount is read-only.
 LOCAL_COMPOSE = docker compose -f docker-compose.yml -f docker-compose.local.yml
@@ -158,6 +158,10 @@ wiki-graph:
 
 test:
 	uv run pytest tests/ scripts/papers/test_papers_tools.py --ignore=tests/e2e -v
+
+# On demand, costs real agent runs (see docs/operations.md); never part of `make test`.
+audit-injection:
+	uv run python scripts/audit_injection.py
 
 test-watch:
 	uv run ptw tests/ --ignore=tests/e2e -- -v

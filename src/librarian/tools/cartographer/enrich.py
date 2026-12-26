@@ -20,7 +20,8 @@ import structlog
 from anthropic.types import TextBlock
 from dotenv import load_dotenv
 
-from librarian.config import get_settings
+from librarian.config import LLM_CLIENT_TIMEOUT_S, get_settings
+from librarian.pricing import PRICES, TokenUsage, cost_usd, price_for
 
 log = structlog.get_logger(__name__)
 
@@ -29,12 +30,9 @@ FACETS_DIR = CLAUDE_DIR / "usage-data" / "facets"
 SESSION_META_DIR = CLAUDE_DIR / "usage-data" / "session-meta"
 LIBRARIAN_RAW_SESSIONS = get_settings().raw_dir / "sessions"
 
-_MODEL_PRICING: dict[str, tuple[float, float, float, float]] = {
-    "claude-haiku-4-5": (0.80, 4.0, 1.0, 0.08),
-    "claude-sonnet-4-6": (3.0, 15.0, 3.75, 0.30),
-    "claude-opus-4-7": (15.0, 75.0, 18.75, 1.50),
-}
-_DEFAULT_PRICING = _MODEL_PRICING["claude-sonnet-4-6"]
+# Session notes record whatever model id Claude Code reported; one the price table does not know
+# (an empty field, a `[1m]` suffix) is costed as this model, as before.
+_FALLBACK_MODEL = "claude-sonnet-4-6"
 
 _WORK_TYPES = ["debug", "feature", "refactor", "review", "planning", "research", "config", "chat"]
 _OUTPUT_TYPES = [
@@ -90,11 +88,13 @@ key_output: one short phrase naming the specific file, PR, or decision (or "none
 Respond with JSON only: {{"work_type": "...", "output_type": "...", "key_output": "..."}}"""
 
 
-def _get_pricing(model: str) -> tuple[float, float, float, float]:
-    for prefix, pricing in _MODEL_PRICING.items():
-        if model.startswith(prefix):
-            return pricing
-    return _DEFAULT_PRICING
+def _pricing_model(model: str) -> str:
+    """The `librarian.pricing` key to cost `model` at: exact or snapshot id, else the longest
+    table key it starts with, else `_FALLBACK_MODEL`."""
+    if price_for(model) is not None:
+        return model
+    prefixes = [key for key in PRICES if model.startswith(key)]
+    return max(prefixes, key=len) if prefixes else _FALLBACK_MODEL
 
 
 def _build_meta_index(meta_dir: Path) -> dict[str, dict]:
@@ -137,8 +137,8 @@ def _find_meta_by_start_time(stem: str, meta_index: dict[str, dict]) -> dict | N
 
 
 def _compute_cost(inp: int, out: int, cw: int, cr: int, model: str) -> float:
-    inp_price, out_price, cw_price, cr_price = _get_pricing(model)
-    return (inp * inp_price + out * out_price + cw * cw_price + cr * cr_price) / 1_000_000
+    usage = TokenUsage(input=inp, output=out, cache_read=cr, cache_write=cw)
+    return cost_usd(_pricing_model(model), usage)
 
 
 def _find_transcript(session_id: str) -> Path | None:
@@ -200,7 +200,7 @@ def _classify_session(
         context["messages"] = "\n".join(f"- {m}" for m in msgs) or "none"
 
     try:
-        client = _anthropic.Anthropic(api_key=api_key)
+        client = _anthropic.Anthropic(api_key=api_key, timeout=LLM_CLIENT_TIMEOUT_S)
         msg = client.messages.create(
             model="claude-haiku-4-5-20251001",
             max_tokens=128,

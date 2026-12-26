@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 from librarian.accounts import User
 from librarian.agent.loop import _get_client
 from librarian.agent.support import _usage_of
-from librarian.api.security import SignedIn, chat_limiter, write_rate_limit
+from librarian.api.security import Reservation, SignedIn, chat_limiter, write_rate_limit
 from librarian.config import Settings, get_settings
 from librarian.courses import catalog, intake, path, progress
 from librarian.log_config import get_logger
@@ -67,8 +67,15 @@ async def _interpret(profile: dict[str, Any], settings: Settings, user: User) ->
     modules = await asyncio.to_thread(intake.interest_modules, settings)
     if not modules:
         return intake.NO_INTERESTS
+    held: Reservation | None = None
+    resp: Any = None
     try:
-        chat_limiter.admit(settings, user_id=user.id, user_cap=not user.is_admin)
+        held = chat_limiter.admit(
+            settings,
+            user_id=user.id,
+            user_cap=not user.is_admin,
+            max_output_tokens=INTERPRET_MAX_TOKENS,
+        )
         resp = await asyncio.wait_for(
             _get_client().messages.create(
                 model=settings.chat_model,
@@ -84,7 +91,12 @@ async def _interpret(profile: dict[str, Any], settings: Settings, user: User) ->
     except Exception as e:
         log.warning("intake.interpret_failed", error=type(e).__name__)
         return intake.NO_INTERESTS
-    chat_limiter.record_usage(settings, _usage_of(resp), user.id)
+    finally:
+        if held is not None and resp is None:
+            chat_limiter.release(held)
+    if held is None or resp is None:  # unreachable: every other path returned above
+        return intake.NO_INTERESTS
+    chat_limiter.settle(held, settings, _usage_of(resp))
     text = "".join(b.text for b in resp.content if b.type == "text")
     return intake.parse_interests(text, modules) or intake.NO_INTERESTS
 

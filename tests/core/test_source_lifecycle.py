@@ -8,6 +8,8 @@ content. The embeddings cache is written by hand in the cache's schema (no model
 
 from __future__ import annotations
 
+import contextlib
+import io
 from collections.abc import Iterator
 from pathlib import Path
 from unittest.mock import patch
@@ -214,6 +216,62 @@ def test_check_fails_while_served_and_on_an_unreadable_store(
     (root / "idx.duckdb").write_text("not a database")
     served = lc.trace(TAKEN, stores).still_served()
     assert "data/wiki/rag/only.md: could not read index (pages)" in served
+
+
+def test_marking_twice_keeps_the_replaced_entry_under_prior(tmp_path: Path) -> None:
+    rel = "data/raw/web/twice.md"
+    src = tmp_path / rel
+    src.parent.mkdir(parents=True)
+    with (
+        patch.object(m, "MANIFEST_PATH", tmp_path / "manifest.jsonl"),
+        patch.object(m, "REPO_ROOT", tmp_path),
+    ):
+        src.write_text("first version")
+        first_hash = m.file_hash(src)
+        m.mark(src, ["data/wiki/rag/a.md"], run_id="run-1")
+        src.write_text("second version")
+        m.mark(src, ["data/wiki/rag/b.md"], run_id="run-2")
+        with m.ManifestSession() as ms:
+            src.write_text("third version")
+            ms.mark(src, ["data/wiki/rag/c.md"])
+        entry = m._load()[rel]
+        assert entry["wiki_pages"] == ["data/wiki/rag/c.md"]
+        first, second = entry["prior"]
+        assert first["hash"] == first_hash
+        assert (first["run_id"], first["wiki_pages"]) == ("run-1", ["data/wiki/rag/a.md"])
+        assert second["run_id"] == "run-2"
+        assert "prior" not in first and "prior" not in second  # flat, not nested
+
+        # `ingest trace` lists them.
+        stores = lc.Stores(
+            wiki_dir=tmp_path / "wiki",
+            courses_dir=tmp_path / "courses",
+            indexes={},
+            embeddings_cache=tmp_path / "emb.duckdb",
+            release_wiki=tmp_path / "release",
+        )
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            lc._print(lc.trace(rel, stores))
+        assert f"prior\t{first_hash}" in out.getvalue()
+
+
+def test_prior_keeps_only_the_newest_entries(tmp_path: Path) -> None:
+    rel = "data/raw/web/often.md"
+    src = tmp_path / rel
+    src.parent.mkdir(parents=True)
+    with (
+        patch.object(m, "MANIFEST_PATH", tmp_path / "manifest.jsonl"),
+        patch.object(m, "REPO_ROOT", tmp_path),
+    ):
+        for i in range(m.PRIOR_KEEP + 3):
+            src.write_text(f"version {i}")
+            m.mark(src, ["data/wiki/rag/a.md"], run_id=f"run-{i}")
+        prior = m._load()[rel]["prior"]
+        assert len(prior) == m.PRIOR_KEEP
+        # The newest replaced entry is last; the three oldest dropped off.
+        assert prior[-1]["run_id"] == f"run-{m.PRIOR_KEEP + 1}"
+        assert prior[0]["run_id"] == "run-2"
 
 
 def test_verbs_are_registered() -> None:

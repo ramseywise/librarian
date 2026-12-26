@@ -99,3 +99,23 @@ def test_init_schema_on_fresh_db_gets_final_shape_directly(v1_db_path: Path) -> 
     assert "dst_symbol_id" in columns
 
     con.close()
+
+
+@pytest.mark.unit
+def test_v3_db_gains_a_nullable_resolution_column_and_keeps_its_edges(v1_db_path: Path) -> None:
+    """The v4 migration is expand-only: an existing edge survives with `resolution` NULL."""
+    con = duckdb.connect(str(v1_db_path))
+    _build_v1_schema(con)
+    con.execute("ALTER TABLE edges ADD COLUMN src_symbol_id TEXT")
+    con.execute("ALTER TABLE edges ADD COLUMN dst_symbol_id TEXT")
+    con.execute("UPDATE meta SET val = '3' WHERE key = 'schema_version'")
+    con.execute(
+        "INSERT INTO edges (src_file_id, dst_symbol, edge_type) VALUES ('r:a', 'f', 'call')"
+    )
+
+    codemap_db.init_schema(con)
+
+    assert con.execute("SELECT dst_symbol, resolution FROM edges").fetchall() == [("f", None)]
+    version = con.execute("SELECT val FROM meta WHERE key = 'schema_version'").fetchone()
+    assert version[0] == codemap_db.SCHEMA_VERSION
+    con.close()

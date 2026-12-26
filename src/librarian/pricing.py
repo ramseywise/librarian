@@ -1,8 +1,9 @@
 """Model price table and token-usage cost, in one place.
 
 USD per million tokens, keyed by model id. Source: the published pricing page
-(platform.claude.com/docs/en/about-claude/pricing, read 2026-11-19), every column taken from it.
-Cache reads are 0.1x input except Fable 5.1 / 5.2 (0.025x) and Opus 5.5 / Sonnet 5.5 (0.05x);
+(platform.claude.com/docs/en/about-claude/pricing, read 2026-12-26), every column taken from it.
+Cache reads are 0.1x input except Fable 5.1 / 5.2 (0.025x) and Opus 5.6 / 5.5 and Sonnet 5.6 / 5.5
+(0.05x);
 cache writes are the 5-minute TTL rate (1.25x input). The spend cap is an estimate, not a bill:
 Haiku 5.5 is priced at its up-to-100K-token rate (prompts above 100K cost $0.50 / $2.50), which a
 chat turn here does not reach, and the 1.1x US-only `inference_geo` multiplier is not applied.
@@ -25,7 +26,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 
 # Last time the table below was compared with the published prices.
-PRICES_REVIEWED = date(2026, 11, 19)
+PRICES_REVIEWED = date(2026, 12, 26)
 MAX_AGE_DAYS = 35  # a monthly review plus a few days' slack
 
 
@@ -59,11 +60,13 @@ PRICES: dict[str, ModelPrice] = {
     "claude-fable-5-2": ModelPrice(8.00, 40.00, 0.20, 10.00),
     "claude-fable-5-1": ModelPrice(10.00, 50.00, 0.25, 12.50),
     "claude-fable-5": ModelPrice(10.00, 50.00, 1.00, 12.50),
+    "claude-opus-5-6": ModelPrice(4.00, 20.00, 0.20, 5.00),
     "claude-opus-5-5": ModelPrice(4.00, 20.00, 0.20, 5.00),
     "claude-opus-5": ModelPrice(5.00, 25.00, 0.50, 6.25),
     "claude-opus-4-8": ModelPrice(5.00, 25.00, 0.50, 6.25),
     "claude-opus-4-7": ModelPrice(5.00, 25.00, 0.50, 6.25),
     "claude-opus-4-6": ModelPrice(5.00, 25.00, 0.50, 6.25),
+    "claude-sonnet-5-6": ModelPrice(2.00, 10.00, 0.10, 2.50),
     "claude-sonnet-5-5": ModelPrice(2.00, 10.00, 0.10, 2.50),
     "claude-sonnet-5": ModelPrice(2.00, 10.00, 0.20, 2.50),
     "claude-sonnet-4-6": ModelPrice(3.00, 15.00, 0.30, 3.75),
@@ -73,6 +76,8 @@ PRICES: dict[str, ModelPrice] = {
     # the free tier bills nothing, so the cap overestimates there. Gemini has no cache-write
     # charge, so that column is the input rate.
     "gemini-2.5-flash-lite": ModelPrice(0.10, 0.40, 0.01, 0.10),
+    # Not found on Google's pricing page on 2026-12-26 (2.5 Flash-Lite still is); kept from the
+    # 2026-11-19 read, unverified.
     "gemini-2.5-flash": ModelPrice(0.30, 2.50, 0.03, 0.30),
 }
 

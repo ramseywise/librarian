@@ -29,7 +29,7 @@ from starlette.types import Receive, Scope, Send
 
 from librarian.accounts import rate_limits
 from librarian.agent.mcp_adapter import register
-from librarian.agent.tools import CHAT, MCP, Tool, ToolContext, tools_for
+from librarian.agent.tools import CHAT, MCP, Tool, ToolContext, ToolResult, tools_for
 from librarian.api.security import authenticate_bearer
 from librarian.config import get_settings
 from librarian.db import get_engine
@@ -55,8 +55,8 @@ _INSTRUCTIONS = (
 
 
 def _runner(tool: Tool) -> Any:  # noqa: ANN401
-    def run(args: Mapping[str, Any]) -> str:
-        return tool.run(args, ToolContext(surface=MCP))
+    def run(args: Mapping[str, Any]) -> ToolResult:
+        return tool.call(args, ToolContext(surface=MCP))
 
     return run
 

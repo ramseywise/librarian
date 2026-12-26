@@ -26,6 +26,7 @@ import frontmatter
 import yaml
 
 from librarian.config import get_settings
+from librarian.sanitize import escape_invisible
 from librarian.wiki.common import WIKILINK_RE, fm, link_name, slugify
 from librarian.wiki.schema import frontmatter_problems, page_sources, tag_issues
 from librarian.wiki.stats import _STATUS_RE  # pyright: ignore[reportPrivateUsage]
@@ -58,6 +59,13 @@ class Finding:
     severity: str  # BLOCKER | WARN | NOTE
     page: str
     message: str
+
+    def __post_init__(self) -> None:
+        # `page` and `message` quote page text (a wikilink target, a frontmatter value, a file
+        # name). Whoever reads the report, a terminal or a model, must not be steered by a
+        # direction override or a hidden tag character in it: show those as escapes.
+        object.__setattr__(self, "page", escape_invisible(self.page))
+        object.__setattr__(self, "message", escape_invisible(self.message))
 
 
 def topics(wiki_dir: Path) -> dict[str, set[str]]:

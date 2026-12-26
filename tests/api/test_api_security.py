@@ -159,9 +159,11 @@ def test_chat_is_rate_limited_with_429(
 def test_chat_stops_at_the_daily_budget(
     monkeypatch: pytest.MonkeyPatch, fake_anthropic: type
 ) -> None:
-    # One reply bills 1000 in + 1000 out = $0.012 on Sonnet 5.5 ($2 / $10 per MTok).
+    # One reply bills 1000 in + 1000 out = $0.012 on Sonnet 5.5 ($2 / $10 per MTok). A request is
+    # held at its output limit first (8192 tokens = $0.082), so $0.09 admits one request, settles
+    # it to $0.012, and then has no room for another hold ($0.094).
     monkeypatch.setenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
-    monkeypatch.setenv("LIBRARIAN_CHAT_DAILY_BUDGET_USD", "0.01")
+    monkeypatch.setenv("LIBRARIAN_CHAT_DAILY_BUDGET_USD", "0.09")
     get_settings.cache_clear()
     _fake_model(monkeypatch, fake_anthropic)
     with TestClient(main_module.app) as client:

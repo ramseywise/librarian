@@ -72,6 +72,21 @@ chat_usage = Table(
     UniqueConstraint("user_key", "day", name="chat_usage_user_day"),
 )
 
+# One row per chat call whose estimated cost is held in `chat_usage` (`ChatLimiter.reserve`).
+# `request_id` is unique, so a hold is settled or released once; `state` is held, settled,
+# released or expired (a hold older than the TTL was given back). Finished rows are pruned.
+chat_reservations = Table(
+    "chat_reservations",
+    metadata,
+    Column("request_id", String(64), primary_key=True),
+    Column("user_key", String(64), nullable=False),
+    Column("day", Date, nullable=False),
+    Column("usd", Float, nullable=False),
+    Column("state", String(16), nullable=False, server_default="held"),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Index("chat_reservations_state_created", "state", "created_at"),
+)
+
 # Accounts. `email` is stored lowercased; `role` is "admin" or "member".
 users = Table(
     "users",

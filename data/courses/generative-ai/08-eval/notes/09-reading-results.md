@@ -359,7 +359,7 @@ Unscoreable outputs and unequal samples are the same fault in a model comparison
 
 ### A cautionary write-up
 
-The fine-tuning evaluation in *LLM Engineer's Handbook* (ch. 7) shows how many of these pitfalls fit in one table. Two fine-tuned 8B models and Llama-3.1-8B-Instruct answered 334 test prompts. A GPT-4o-mini judge scored each answer once, at temperature 0.8, on 1–3 scales for accuracy and style:
+The fine-tuning evaluation in *LLM Engineer's Handbook* (ch. 7) shows how many of these pitfalls fit in one table. Two fine-tuned 8B models and Llama-3.1-8B-Instruct answered 334 test prompts. A GPT-4o-mini judge scored each answer once, at temperature 0.9 (the released [`evaluate.py`](https://github.com/PacktPublishing/LLM-Engineers-Handbook/blob/28a1ca0cfaaa/llm_engineering/model/evaluation/evaluate.py) sets 0.9 on the judge call and 0.8 on the sampler that writes the answers; the chapter text was not read here), on 1–3 scales for accuracy and style:
 
 | Model | Accuracy | Style |
 |---|---|---|

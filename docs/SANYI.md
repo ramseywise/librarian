@@ -46,7 +46,7 @@ last-audit: 2026-07-20
      location. Verified: 15 private-exclusion tests pass, git ls-files
      data/wiki/private returns 0. -->
 
-- paths: data/wiki/private/, app/mcp_server/server.py, app/backend/agent.py
+- paths: data/wiki/private/, src/librarian/mcp/server.py, src/librarian/agent/tools.py
 - contract: Pages under data/wiki/private/ (proprietary context, client names,
   internal project detail) are (a) never committed to git, and (b) never
   returned by any read path that can reach a user — MCP tool or chat agent
@@ -74,7 +74,8 @@ last-audit: 2026-07-20
 
 ### Secrets never committed, never logged
 
-- paths: .env, .env.example, core/, app/, tools/
+- paths: .env, .env.example, src/librarian/log_config.py, src/librarian/ingest/,
+  src/librarian/api/, src/librarian/tools/
 - contract: API keys (Anthropic, Google, Notion, Linear) live only in .env
   (gitignored); .env.example carries names, never values; and no key value is
   ever passed to a log call, written to a wiki page, or embedded in data/raw/.
@@ -169,7 +170,7 @@ last-audit: 2026-07-20
 
 ### Model selection and thresholds
 
-- paths: app/backend/
+- paths: src/librarian/api/, src/librarian/config.py
 - contract: Model names and retrieval thresholds must come from env/config,
   never literals in handlers (BN-1 otherwise).
 - current: MODEL is env-driven (agent.py:14); one live BN-1 at main.py:86
@@ -190,6 +191,12 @@ last-audit: 2026-07-20
   MCP server was serving 5 real private pages, and wiki-lint's orphan
   check had been dead on macOS via an unsupported `grep -oP`.
   (author: ramsey)
+
+- 2026-12-26: `paths:` lines repointed at src/librarian/ (the package moved under
+  src/; app/ is now the frontend). tests/release/test_sanyi_paths.py fails when a
+  `paths:` entry matches nothing, so a rule cannot go on guarding a deleted path.
+  Prose and evidence lines still use the old names and are history; only the
+  `paths:` lines are checked. (author: ramsey)
 
 ## Pending
 

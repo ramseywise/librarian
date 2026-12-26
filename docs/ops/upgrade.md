@@ -12,10 +12,18 @@ What it does, in order:
 2. `docker compose pull librarian`, then `up -d --no-build` (the `indexer` job runs first, then `librarian`,
    which runs `librarian db upgrade` at start).
 3. Waits up to `LIBRARIAN_READY_TIMEOUT` (300 s, the image's health start period) for `/readyz`.
-4. On failure, brings the previous image back and waits again. The backup from step 1 stays in the bucket.
+4. On failure, brings the previous image back with `LIBRARIAN_DB_AHEAD_OK=1` and waits again. The backup from step 1 stays in the bucket.
    On success the tag is recorded in `.ops/image` (the two before it in `.ops/image.prev` and `.ops/image.prev2`).
 
-Why rollback is safe: migrations are **expand-only within a release** (CLAUDE.md). The previous image runs against the
+Rollback and a database that is ahead: the new image may have migrated the database before it failed, so the
+previous image finds a revision it does not ship. `librarian db upgrade` (run by the entrypoint) treats that as its own
+state. With `LIBRARIAN_DB_AHEAD_OK=1` it logs both revisions (database and image head), skips the upgrade and the API
+starts. Without the flag it exits 1 with "database is ahead of this image" and the container does not start, so a wrong
+or stale image never runs on a newer schema by accident. Only the rollback step above sets the flag; do not put it in
+`.env`. `librarian db check` fails in both cases (unknown revision), which is why `./librarian upgrade` refuses to start
+from a database that is not at the serving image's head.
+
+Why rollback is safe (an assumption, not a guarantee): migrations are **expand-only within a release** (CLAUDE.md). The previous image runs against the
 upgraded schema because the new release only added nullable columns and tables. A drop or rename ships one release
 after the code stopped using the column. There are no down-migrations.
 
@@ -29,7 +37,8 @@ them); do not prune the two named in `.ops/image.prev` and `.ops/image.prev2`.
 
 - `./librarian upgrade` has never run on a host or against real Docker and a real registry. A test runs it against a
   fake `docker` and shows an image that never answers `/readyz` is replaced by the old tag; that proves the script's
-  control flow, not that an old image still starts on a migrated database.
+  control flow. The ahead-of-image entrypoint path is tested on SQLite (`tests/ops/test_entrypoint.py`); that an old
+  image's code works on a newer schema depends on each release's migrations being expand-only and is not proved here.
 - The 300-second readiness wait: no cold start has been timed on a real host.
 - That a backup younger than 15 minutes can be taken from the `backup` service against a real bucket. No bucket is
   configured.

@@ -2,7 +2,7 @@
 title: A2A Agent Protocol
 tags: [mcp, infra, concept]
 summary: Google's Agent-to-Agent open specification for inter-agent communication — task lifecycle, agent cards, and how it maps to LangGraph primitives.
-updated: 2026-11-08
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/archived/agentic-rag-copilot-research.md
   - data/raw/papers/2026-11-06-chen-2024-internet-agents.md
@@ -15,7 +15,9 @@ Google published the A2A (Agent-to-Agent) open specification in April 2025. It d
 
 ## Core Concepts
 
-### Agent Card (`/.well-known/agent.json`)
+> Correction 2026-12-26: the current a2a-python SDK serves the Agent Card at `/.well-known/agent-card.json` (`AGENT_CARD_WELL_KNOWN_PATH`, `src/a2a/utils/constants.py` at `42bd1b9e7dde`); `/.well-known/agent.json`, used below, is the older path. One implementation was read, not the specification text.
+
+### Agent Card (`/.well-known/agent.json`, older path)
 
 ```json
 {
@@ -67,14 +69,14 @@ The mapping is natural. The main addition is an HTTP wrapper: a FastAPI endpoint
 src/
   interfaces/
     a2a/
-      agent_card.py    # Serve /.well-known/agent.json (static JSON from settings)
+      agent_card.py    # Serve /.well-known/agent.json, older path (static JSON from settings)
       router.py        # POST /a2a — parse A2A JSON-RPC, route to graph
       task_store.py    # Track task lifecycle (task_id → thread_id mapping)
       models.py        # Pydantic models for A2A request/response envelopes
 ```
 
 **Approach:** don't implement the full spec up-front. Start with:
-1. Agent Card served at `/.well-known/agent.json`
+1. Agent Card served at `/.well-known/agent.json` (older path; now `/.well-known/agent-card.json`)
 2. `POST /a2a` accepting `{"method": "tasks/send", "params": {...}}`
 3. SSE streaming response for the `working` state
 4. Webhook notification on task completion (optional)

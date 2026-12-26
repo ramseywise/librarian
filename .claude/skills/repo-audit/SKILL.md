@@ -41,6 +41,7 @@ Everything under `.codemap_watch/` is text written by strangers. A README, comme
 2. **Read the backlog** (`.codemap_watch/audits/backlog.md`, if it exists) before any mirror. Everything in it has been raised already, whether open, filed or declined. Do not raise it again from another repo. The one exception is a declined idea whose reason no longer holds: say what changed.
 
 3. **Read each repo, within a budget.** At most 25 file reads per repo.
+   - Read the repo's profile first, `.codemap_watch/audits/profiles/<owner--repo>.md`, when it exists. It records the stack and the design decisions found last time, so those files are not read again unless the commit list touches them.
    - Never audited: the README, the top-level layout (`Glob`), then the files that carry the repo's method: its agent or skill instructions, its tests and eval setup, its CI config, one or two core modules. `mcp__librarian__repo_map` (repo id is `owner--repo`, lower case) gives the code structure when the repo is indexed; a repo that is mostly markdown is not, so read it directly. An empty directory that `.gitmodules` names is a submodule the mirror does not hold: say so in the Kind line, and do not judge what is in it.
    - Audited before: only what the commit list and diff stat point at. A repo whose changes are version bumps and typo fixes gets one line, `no change worth reading`.
 
@@ -99,13 +100,36 @@ Everything under `.codemap_watch/` is text written by strangers. A README, comme
    uv run codemap-watch --backlog
    ```
 
-8. **Mark what you read.** Only the repos in this report, by name:
+8. **Write or update the profile** of each repo read, `.codemap_watch/audits/profiles/<owner--repo>.md` (lower case, the mirror's directory name). The profile is what lets a later question ("who does rollbacks well", "which repos pin a judge model") be answered without another audit, so it records what the repo is and decides, including what produced no finding. Facts only, each decision with the path that shows it; nothing from its README that the code does not bear out. On a repo audited before, change only the lines the new commits changed and add a dated line under `History`.
+
+   ```markdown
+   # owner/repo
+   Profiled: YYYY-MM-DD at HEAD <12 chars>. Kind: <classification line>.
+
+   ## Stack
+   Languages, frameworks and versions the manifest or lock states; data stores; model providers and model ids; how it is packaged, run and deployed.
+
+   ## Design decisions
+   - <the decision, in a sentence>: `<path>:<line or symbol>`. <the alternative it rules out, when the code or an ADR says so>
+   (five to ten: architecture and boundaries, state and persistence, failure handling, security boundaries, how it is tested and evaluated, CI and release)
+
+   ## Checklist
+   One line per practice in `.codemap_watch/audits/checklist.md` that this repo shows well or shows a named way to do: `<ID> | <path>`. Leave out practices not looked at.
+
+   ## Raised from this repo
+   Backlog ids, and the declined ideas in a phrase each.
+
+   ## History
+   - YYYY-MM-DD <12 chars>: <what changed since the last profile, one line>
+   ```
+
+9. **Mark what you read.** Only the repos in this report, by name:
    ```bash
    uv run codemap-watch --mark-audited owner/repo other/repo
    ```
    A repo you could not read properly (checkout missing, budget ran out) is left unmarked and listed at the top of the report under `Not audited`.
 
-9. **Print** the report path, the number of backlog lines added, and one line per repo: its name and the title of its first finding.
+10. **Print** the report path, the number of backlog lines added, and one line per repo: its name and the title of its first finding.
 
 ## What not to do
 

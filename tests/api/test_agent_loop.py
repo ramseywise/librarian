@@ -12,6 +12,7 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
 
+import anthropic
 import pytest
 from fastapi.testclient import TestClient
 
@@ -569,3 +570,38 @@ async def test_agent_dispatches_briefing_tool(wiki: Path, fake_anthropic: type) 
 
     assert _of(events, "token")
     assert "(id: `chunking`)" in str(client.stream_calls[-1]["messages"])
+
+
+def _provider_error(cls: type, status: int | None = None) -> Exception:
+    import httpx
+
+    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    if status is None:
+        return cls(request=req)
+    return cls("provider said no", response=httpx.Response(status, request=req), body=None)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("make", "reason", "notice"),
+    [
+        (lambda: _provider_error(anthropic.InternalServerError, 529), "provider_error", "error"),
+        (lambda: _provider_error(anthropic.RateLimitError, 429), "rate_limit", "error"),
+        (lambda: _provider_error(anthropic.APITimeoutError), "timeout", "timed out"),
+        (lambda: RuntimeError("our bug"), "error", "error"),
+    ],
+)
+async def test_provider_failure_is_told_apart_from_an_internal_bug(
+    wiki: Path,
+    fake_anthropic: type,
+    make: Any,  # noqa: ANN401
+    reason: str,
+    notice: str,
+) -> None:
+    client = fake_anthropic()
+    client.raise_on_stream = make()
+    events = await _collect(agent.run_agent_stream("q", client=client))
+    text = "".join(e["content"] for e in _of(events, "token"))
+    assert notice in text
+    line = _agent_log()[0]
+    assert line["stop_reason"] == reason and line["error"] is True

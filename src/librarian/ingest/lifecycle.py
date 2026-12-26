@@ -302,6 +302,12 @@ def _print(t: Trace) -> None:
     else:
         run = e.get("run_id") or "-"
         print(f"manifest\tcompiled {manifest.ingested_on(e)}\trun {run}\thash {e.get('hash')}")
+        for old in e.get("prior", []):
+            pages = ", ".join(old.get("wiki_pages", [])) or "-"
+            print(
+                f"prior\t{old.get('hash')}\tcompiled {manifest.ingested_on(old)}"
+                f"\trun {old.get('run_id') or '-'}\tpages {pages}"
+            )
         if e.get("withdrawn_at"):
             print(f"withdrawn\t{e['withdrawn_at']}\t{e.get('withdrawn_reason') or '-'}")
         cited = {p.page for p in t.pages}

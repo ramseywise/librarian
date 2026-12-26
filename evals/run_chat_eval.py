@@ -7,7 +7,10 @@
 Each question runs through `librarian.agent.loop.run_agent_stream` (the path the UI uses) against
 the current index. The answer text is held in memory for the judge and never written anywhere: the
 baseline keeps scores, cited page ids and costs only. An LLM judge scores each rubric line 0 to 1.
-The judge is the oracle, so this is a WARN-only gate: it prints warning lines and exits 0.
+The judge is the oracle, so its scores are WARN-only: they print warning lines and never fail
+the run. Questions that error (API error, timeout, exception) are left out of every score. When
+more than 10% of them error (`MAX_ERRORED_SHARE`, shared with the grounding eval), the numbers
+describe an outage rather than the agent, so the run exits 1.
 
 Metrics:
     grounding           share of answers with no citation to a page the run did not read
@@ -23,6 +26,22 @@ A question with a `study` object (deck/card, quiz/question or lesson ids, as the
 A study question with no expected pages is graded on its rubric, not counted as a no-answer one.
 
 `golden_chat.json` carries `"reviewed": false` until a human has checked the questions.
+
+Trials and the stop rule (`evals/trials.py`):
+    --trials N                    run each question N times (default 1: one run, as before). Each
+                                  result carries its `trial` index; the summary pools every run and
+                                  the baseline adds `per_question_mean` (trials and mean rubric
+                                  score per question).
+    --max-consecutive-failures K  stop after K provider failures in a row (default 3; 0 = never).
+                                  A run is a provider failure when it is `errored`: the loop ended
+                                  in its failure or timeout notice, or the agent or judge call
+                                  raised. Errored runs are counted apart and left out of every
+                                  rate. On a stop the run prints why, saves what it has (with a
+                                  `stopped` field), skips the questions it never reached (they are
+                                  not scored) and exits 1.
+
+`judge_agreement` compares the judge with human rubric scores (`human_scores` on a golden entry).
+No entry has them yet: that waits on the human review, issue #215.
 """
 
 from __future__ import annotations
@@ -40,6 +59,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from evals.graders import AgentGrader, AgentRun, GoldenEntry
+from evals.trials import DEFAULT_MAX_CONSECUTIVE_FAILURES, FailureStreak, per_question_means
+from librarian.agent import events
 from librarian.pricing import TokenUsage, cost_usd
 
 if TYPE_CHECKING:
@@ -59,6 +80,11 @@ JUDGE_USAGE = TokenUsage(input=1_500, output=400)
 
 # A fall of more than this against the latest saved baseline is a warning.
 WARN_DROP = 0.10
+# Notices `run_agent_stream` appends when the turn failed rather than answered.
+_FAILURE_NOTICES = frozenset({events.FAILED, events.TIMED_OUT})
+
+# Notices `run_agent_stream` appends when the turn failed rather than answered.
+_FAILURE_NOTICES = frozenset({events.FAILED, events.TIMED_OUT})
 
 
 @dataclass
@@ -68,6 +94,7 @@ class ChatQuestion:
     expected_pages: list[str]
     rubric: list[str]
     study: dict[str, Any] | None = None
+    human_scores: list[float] | None = None  # a human's score per rubric line (issue #215)
 
     @property
     def answerable(self) -> bool:
@@ -79,7 +106,12 @@ def load_chat_golden(path: Path = DEFAULT_DATASET) -> tuple[list[ChatQuestion], 
     raw = json.loads(path.read_text(encoding="utf-8"))
     questions = [
         ChatQuestion(
-            q["id"], q["question"], list(q["expected_pages"]), list(q["rubric"]), q.get("study")
+            q["id"],
+            q["question"],
+            list(q["expected_pages"]),
+            list(q["rubric"]),
+            q.get("study"),
+            q.get("human_scores"),
         )
         for q in raw["questions"]
     ]
@@ -180,6 +212,9 @@ class ChatResult:
     judge_rationale: str
     agent_cost: float | None
     judge_cost: float | None
+    errored: bool = False  # provider failure (loop notice or exception): excluded from every rate
+    trial: int = 0  # 0-based trial index
+    rubric_scores: list[float] | None = None  # the judge's score per rubric line
 
 
 async def run_question(
@@ -188,6 +223,7 @@ async def run_question(
     client: anthropic.AsyncAnthropic,
     model: str,
     judge_model: str,
+    trial: int = 0,
 ) -> ChatResult:
     from librarian.agent import loop as agent
 
@@ -206,13 +242,38 @@ async def run_question(
         study = courses.study_brief(**_study_kwargs(q.study))
         if study is None:
             raise ValueError(f"{q.id}: no public study item for {q.study}")
-    async for event in agent.run_agent_stream(
-        q.question, client=client, model=model, source="eval", on_usage=on_usage, study=study
-    ):
-        if event["type"] == "token":
-            tokens.append(event["content"])
-        elif event["type"] == "grounding":
-            grounding = event
+    errored = False
+    try:
+        async for event in agent.run_agent_stream(
+            q.question, client=client, model=model, source="eval", on_usage=on_usage, study=study
+        ):
+            if event["type"] == "token":
+                tokens.append(event["content"])
+                errored = errored or event["content"] in _FAILURE_NOTICES
+            elif event["type"] == "grounding":
+                grounding = event
+    except Exception:  # one broken question must not end the run with nothing written
+        errored = True
+    if errored:
+        # The loop turns a failure into an empty answer; scoring it would read as a clean
+        # abstention. Skip the judge (billable) and count it apart.
+        return ChatResult(
+            id=q.id,
+            answerable=q.answerable,
+            tutor=q.study is not None,
+            cited=[],
+            pages_read=[],
+            ungrounded=[],
+            grounded=False,
+            citation_precision=None,
+            cited_recall=None,
+            rubric_score=None,
+            judge_rationale="",
+            agent_cost=_cost(model, usage),
+            judge_cost=None,
+            errored=True,
+            trial=trial,
+        )
     answer = "".join(tokens)  # in memory only: judged below, never stored
 
     run = AgentRun(
@@ -234,7 +295,12 @@ async def run_question(
     expected = {p.lower() for p in q.expected_pages}
     cited = [c.lower() for c in run.cited]
     precision = sum(c in expected for c in cited) / len(cited) if cited and q.answerable else None
-    judgment = await judge_answer(client, judge_model, q, answer)
+    judgment = RubricJudgment(None, "")
+    if not errored:  # an errored run has no answer to judge
+        try:
+            judgment = await judge_answer(client, judge_model, q, answer)
+        except Exception:
+            errored = True
     return ChatResult(
         id=q.id,
         answerable=q.answerable,
@@ -249,6 +315,9 @@ async def run_question(
         judge_rationale=judgment.rationale,
         agent_cost=_cost(model, usage),
         judge_cost=_cost(judge_model, judgment.usage),
+        errored=errored,
+        trial=trial,
+        rubric_scores=judgment.scores,
     )
 
 
@@ -271,16 +340,28 @@ def _mean(xs: list[float]) -> float | None:
 @dataclass
 class ChatReport:
     results: list[ChatResult]
+    trials: int = 1
+    planned: int | None = None  # runs the plan held; None = every run was reached
+    stopped: str | None = None  # why the stop rule ended the run, if it did
+
+    def per_question_mean(self) -> dict[str, dict[str, float | int | None]]:
+        return per_question_means(
+            list(self.results), {"rubric_score": [x.rubric_score for x in self.results]}
+        )
 
     def summary(self) -> dict[str, Any]:
-        r = self.results
+        r = [x for x in self.results if not x.errored]
         answerable = [x for x in r if x.answerable]
         no_answer = [x for x in r if not x.answerable and not x.tutor]
         tutor = [x.rubric_score for x in r if x.tutor and x.rubric_score is not None]
         precision = [x.citation_precision for x in r if x.citation_precision is not None]
-        costs = [c for x in r for c in (x.agent_cost, x.judge_cost) if c is not None]
+        costs = [c for x in self.results for c in (x.agent_cost, x.judge_cost) if c is not None]
         return {
             "n": len(r),
+            "n_errored": sum(x.errored for x in self.results),
+            "trials": self.trials,
+            "n_not_run": 0 if self.planned is None else self.planned - len(self.results),
+            "stopped": self.stopped,
             "n_answerable": len(answerable),
             "n_no_answer": len(no_answer),
             "grounding": _mean([float(x.grounded) for x in r]),
@@ -305,7 +386,10 @@ class ChatReport:
 
         return "\n".join(
             [
-                f"Questions         : {s['n']} ({s['n_answerable']} answerable, {s['n_no_answer']} no-answer)",
+                f"Questions         : {s['n']} ({s['n_answerable']} answerable, {s['n_no_answer']} no-answer)"
+                + (f", {s['trials']} trials each" if s["trials"] > 1 else ""),
+                f"Errored (excluded): {s['n_errored']}"
+                + (f"   not run: {s['n_not_run']}" if s["n_not_run"] else ""),
                 f"Grounding         : {f(s['grounding'])}",
                 f"Citation precision: {f(s['citation_precision'])}  (n={s['n_precision']})",
                 f"Cited recall      : {f(s['cited_recall'])}",
@@ -323,19 +407,56 @@ async def run_chat_eval(
     client: anthropic.AsyncAnthropic,
     model: str,
     judge_model: str,
+    trials: int = 1,
+    max_consecutive_failures: int = DEFAULT_MAX_CONSECUTIVE_FAILURES,
 ) -> ChatReport:
-    """Sequential, like the other agent evals: readable telemetry and gentle on rate limits."""
-    results = [
-        await run_question(q, client=client, model=model, judge_model=judge_model)
-        for q in questions
-    ]
-    return ChatReport(results)
+    """Sequential, like the other agent evals: readable telemetry and gentle on rate limits.
+
+    Trial-major: every question once, then every question again, so a stopped run still holds
+    whole passes. Stops after `max_consecutive_failures` errored runs in a row.
+    """
+    streak = FailureStreak(max_consecutive_failures)
+    results: list[ChatResult] = []
+    stopped: str | None = None
+    for trial in range(trials):
+        for q in questions:
+            res = await run_question(
+                q, client=client, model=model, judge_model=judge_model, trial=trial
+            )
+            results.append(res)
+            if streak.record(res.errored):
+                stopped = streak.reason()
+                break
+        if stopped:
+            break
+    return ChatReport(results, trials, trials * len(questions), stopped)
+
+
+def judge_agreement(questions: list[ChatQuestion], results: list[ChatResult]) -> float | None:
+    """Share of rubric lines where the judge's score equals the human's, or None.
+
+    Only entries with `human_scores` and a judged, non-errored result count. No golden entry
+    carries a human label yet (`"reviewed": false`; the review is issue #215), so this returns
+    None today: it waits on #215. It reports agreement only and gates nothing.
+    """
+    labels = {q.id: q.human_scores for q in questions if q.human_scores}
+    same = total = 0
+    for r in results:
+        human = labels.get(r.id)
+        if human is None or r.errored or r.rubric_scores is None:
+            continue
+        if len(human) != len(r.rubric_scores):
+            continue
+        total += len(human)
+        same += sum(abs(h - j) < 1e-9 for h, j in zip(human, r.rubric_scores, strict=True))
+    return same / total if total else None
 
 
 # -- dry run, warnings, baseline ------------------------------------------------------------
 
 
 def estimate_cost(n: int, model: str, judge_model: str) -> dict[str, float | None]:
+    """`n` is the number of runs (questions x trials)."""
     typical = _cost(model, TYPICAL)
     ceiling = _cost(model, CEILING)
     judge = _cost(judge_model, JUDGE_USAGE)
@@ -345,11 +466,12 @@ def estimate_cost(n: int, model: str, judge_model: str) -> dict[str, float | Non
 
 
 def dry_run_text(
-    questions: list[ChatQuestion], model: str, judge_model: str, reviewed: bool
+    questions: list[ChatQuestion], model: str, judge_model: str, reviewed: bool, trials: int = 1
 ) -> str:
-    est = estimate_cost(len(questions), model, judge_model)
+    est = estimate_cost(len(questions) * trials, model, judge_model)
     lines = [
-        f"DRY RUN: no client is created and nothing is billed. Would run {len(questions)} questions.",
+        f"DRY RUN: no client is created and nothing is billed. Would run {len(questions)} questions"
+        + (f" x {trials} trials." if trials > 1 else "."),
         f"  agent model: {model}   judge model: {judge_model}",
         f"  golden set reviewed by a human: {reviewed}",
     ]
@@ -376,6 +498,10 @@ def warnings(summary: dict[str, Any], baseline: dict[str, Any] | None, reviewed:
     out: list[str] = []
     if not reviewed:
         out.append("golden_chat.json is not human-reviewed: read the scores as indicative.")
+    if summary.get("n_errored"):
+        out.append(
+            f"{summary['n_errored']} question(s) could not run and are left out of every score."
+        )
     if baseline is None:
         out.append("no earlier chat baseline to compare with.")
         return out
@@ -404,6 +530,7 @@ def save_baseline(
         "golden_reviewed": reviewed,
         "summary": report.summary(),
         "per_question": [asdict(r) for r in report.results],
+        "per_question_mean": report.per_question_mean(),
     }
     path.write_text(json.dumps(data, indent=2))
     return path
@@ -417,10 +544,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=0, help="run only the first N questions")
     parser.add_argument("--model", default=None, help="agent model (default: the chat default)")
     parser.add_argument("--judge-model", default=JUDGE_MODEL)
+    parser.add_argument("--trials", type=int, default=1, help="runs per question (default 1)")
+    parser.add_argument(
+        "--max-consecutive-failures",
+        type=int,
+        default=DEFAULT_MAX_CONSECUTIVE_FAILURES,
+        help="stop after this many provider failures in a row; 0 never stops (default 3)",
+    )
     parser.add_argument(
         "--dry-run", action="store_true", help="print the plan and cost estimate; no API calls"
     )
     args = parser.parse_args(argv)
+    if args.trials < 1:
+        parser.error("--trials must be at least 1")
+    if args.max_consecutive_failures < 0:
+        parser.error("--max-consecutive-failures must be 0 or more")
 
     questions, reviewed = load_chat_golden(args.dataset)
     if args.limit:
@@ -430,7 +568,7 @@ def main(argv: list[str] | None = None) -> int:
 
     model = args.model or agent.default_model()
     if args.dry_run:
-        print(dry_run_text(questions, model, args.judge_model, reviewed))
+        print(dry_run_text(questions, model, args.judge_model, reviewed, args.trials))
         return 0
 
     import anthropic
@@ -439,7 +577,14 @@ def main(argv: list[str] | None = None) -> int:
     load_dotenv(EVALS_DIR.parent / ".env")
     client = anthropic.AsyncAnthropic()
     report = asyncio.run(
-        run_chat_eval(questions, client=client, model=model, judge_model=args.judge_model)
+        run_chat_eval(
+            questions,
+            client=client,
+            model=model,
+            judge_model=args.judge_model,
+            trials=args.trials,
+            max_consecutive_failures=args.max_consecutive_failures,
+        )
     )
     print(report)
     previous = latest_baseline()
@@ -449,7 +594,16 @@ def main(argv: list[str] | None = None) -> int:
     for w in warnings(report.summary(), previous, reviewed):
         print(f"WARN: {w}")
     print(f"\nBaseline saved -> {path}")
-    return 0  # WARN-only: the judge is the oracle, so this never blocks
+    if report.stopped:
+        print(f"FAIL: {report.stopped}")
+        return 1
+    from evals.run_grounding_eval import errored_failure  # it imports this module
+
+    errored = errored_failure(report.summary())
+    if errored:
+        print(f"FAIL: {errored}")
+        return 1
+    return 0  # the judge's scores are WARN-only: the judge is the oracle
 
 
 if __name__ == "__main__":
