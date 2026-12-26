@@ -154,7 +154,7 @@ Compaction composes these; each is usable independently.
 
 ### Six strategies compared
 
-![Horizontal bar chart of tokens used by six compression strategies with iterations and outcome, where context-aware compression used the fewest.](../assets/images/compression-strategies-tokens.svg)
+![Bar chart of tokens used by six compression strategies.](../assets/images/compression-strategies-tokens.svg)
 *Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Fig. 2-16.*
 
 Li's Experiment 2-9 tracks OpenAI co-founders' current roles with Kimi K3 capped at a 128K window. Seven searches returned about 367k characters.
