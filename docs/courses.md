@@ -60,6 +60,9 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   (`app/src/components/intake/IntakeView.tsx`: profile, blocks, then the suggested tier per subject
   with the self-rating beside it, a tier switch and the reviewed questions) and `#/syllabus`
   (`SyllabusView.tsx`, "My syllabus" in the side navigation).
+  To calibrate the cut-offs, `librarian courses review intake-sittings [--pass-share X] [--fail-share Y]`
+  prints each completed sitting's block scores, bands and tier against the cut-offs (or trial ones; it
+  writes nothing and shows no user id or free text).
 - The course README in the source repo also sets what the course page shows, read by
   `course_outline` in `src/librarian/courses/importer.py`: the numbered list under `## Course outcomes`
   becomes `outcomes` in `_course.md`; module links under `## Core…` and `## Advanced…` headings set each

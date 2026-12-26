@@ -370,6 +370,28 @@ jobs:
         working-directory: app
         run: npm audit --omit=dev
 
+  secrets:
+    # gitleaks over the whole history and tree (same rules as the pre-commit hook; false positives are
+    # in .gitleaksignore). Scanned clean on 2026-12-26 (364 commits). The binary is pinned and its
+    # checksum is checked; the release's own checksums.txt gives the hash.
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tgz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+      - run: /tmp/gitleaks git . --no-banner --redact --exit-code 1
+      - run: /tmp/gitleaks dir . --no-banner --redact --exit-code 1
+
   infra:
     # Terraform in infra/: formatting and validity only. No AWS credentials here, no plan, no apply;
     # `init -backend=false` skips the S3 backend, and downloads only the public AWS provider.

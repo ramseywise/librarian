@@ -24,7 +24,7 @@ torch, fastapi) load only for the verbs that need them.
     librarian scrape sessions|docs|repos|feeds|arxiv|bookmarks
     librarian courses import                           one-off migration: mirror a course checkout into data/courses/
     librarian courses check chapters|curriculum|links|drills|quiz|manifest|crosswalk|smoke-labs|fences|tiers
-    librarian courses review findings|signals|score-eval|depth-classify|depth-score
+    librarian courses review findings|signals|score-eval|depth-classify|depth-score|intake-sittings
     librarian courses syllabus [--out FILE]           every module's objectives and notes, with wiki pages
     librarian db upgrade|check|import-attempts|import-drill-log   user-state database (DATABASE_URL)
     librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db  encrypted backups, fenced restore, upgrade gate
@@ -296,6 +296,7 @@ _REVIEWS: dict[str, str] = {
     "score-eval": "librarian.courses.review.score_eval:main",
     "depth-classify": "librarian.courses.review.depth_classify:main",
     "depth-score": "librarian.courses.review.depth_score:main",
+    "intake-sittings": "librarian.courses.review.intake_sittings:main",
 }
 
 
