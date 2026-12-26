@@ -1,6 +1,6 @@
 ---
 title: Bridge Suggestions
-updated: 2026-11-08
+updated: 2026-12-26
 ---
 
 # Bridge Suggestions
@@ -8,166 +8,174 @@ updated: 2026-11-08
 Domain pairs below have >5 pages each but fewer than 3 cross-domain links.
 Consider creating a bridge page or adding cross-references.
 
-## adk ↔ graph (0 cross-links)
-  - adk: 20 pages
-  - graph: 13 pages
+## context ↔ data-analytics (0 cross-links)
+  - context: 61 pages
+  - data-analytics: 208 pages
 
-## adk ↔ loop (0 cross-links)
-  - adk: 20 pages
-  - loop: 11 pages
+## context ↔ data-engineering (0 cross-links)
+  - context: 61 pages
+  - data-engineering: 137 pages
 
-## adk ↔ prompting (0 cross-links)
-  - adk: 20 pages
-  - prompting: 37 pages
+## context ↔ programming (0 cross-links)
+  - context: 61 pages
+  - programming: 67 pages
 
-## context ↔ langgraph (0 cross-links)
-  - context: 23 pages
-  - langgraph: 17 pages
+## data-analytics ↔ frameworks (0 cross-links)
+  - data-analytics: 208 pages
+  - frameworks: 40 pages
 
-## context ↔ projects (0 cross-links)
-  - context: 23 pages
-  - projects: 11 pages
+## data-analytics ↔ graph (0 cross-links)
+  - data-analytics: 208 pages
+  - graph: 57 pages
 
-## eval ↔ mcp (0 cross-links)
-  - eval: 124 pages
-  - mcp: 9 pages
+## data-analytics ↔ loop (0 cross-links)
+  - data-analytics: 208 pages
+  - loop: 29 pages
 
-## foundations ↔ graph (0 cross-links)
-  - foundations: 438 pages
-  - graph: 13 pages
+## data-analytics ↔ mcp (0 cross-links)
+  - data-analytics: 208 pages
+  - mcp: 22 pages
 
-## foundations ↔ mcp (0 cross-links)
-  - foundations: 438 pages
-  - mcp: 9 pages
+## data-analytics ↔ memory (0 cross-links)
+  - data-analytics: 208 pages
+  - memory: 56 pages
 
-## graph ↔ projects (0 cross-links)
-  - graph: 13 pages
-  - projects: 11 pages
+## data-analytics ↔ rag (0 cross-links)
+  - data-analytics: 208 pages
+  - rag: 135 pages
 
-## graph ↔ prompting (0 cross-links)
-  - graph: 13 pages
-  - prompting: 37 pages
+## data-engineering ↔ frameworks (0 cross-links)
+  - data-engineering: 137 pages
+  - frameworks: 40 pages
 
-## harness ↔ projects (0 cross-links)
-  - harness: 31 pages
-  - projects: 11 pages
+## data-engineering ↔ graph (0 cross-links)
+  - data-engineering: 137 pages
+  - graph: 57 pages
 
-## interview ↔ langgraph (0 cross-links)
-  - interview: 35 pages
-  - langgraph: 17 pages
+## data-engineering ↔ loop (0 cross-links)
+  - data-engineering: 137 pages
+  - loop: 29 pages
 
-## interview ↔ loop (0 cross-links)
-  - interview: 35 pages
-  - loop: 11 pages
+## data-engineering ↔ mcp (0 cross-links)
+  - data-engineering: 137 pages
+  - mcp: 22 pages
 
-## langgraph ↔ loop (0 cross-links)
-  - langgraph: 17 pages
-  - loop: 11 pages
+## data-engineering ↔ memory (0 cross-links)
+  - data-engineering: 137 pages
+  - memory: 56 pages
 
-## langgraph ↔ prompting (0 cross-links)
-  - langgraph: 17 pages
-  - prompting: 37 pages
+## data-engineering ↔ multimodal (0 cross-links)
+  - data-engineering: 137 pages
+  - multimodal: 172 pages
 
-## loop ↔ projects (0 cross-links)
-  - loop: 11 pages
-  - projects: 11 pages
+## data-engineering ↔ prompting (0 cross-links)
+  - data-engineering: 137 pages
+  - prompting: 141 pages
+
+## data-science ↔ graph (0 cross-links)
+  - data-science: 182 pages
+  - graph: 57 pages
+
+## frameworks ↔ loop (0 cross-links)
+  - frameworks: 40 pages
+  - loop: 29 pages
+
+## frameworks ↔ prompting (0 cross-links)
+  - frameworks: 40 pages
+  - prompting: 141 pages
+
+## graph ↔ multimodal (0 cross-links)
+  - graph: 57 pages
+  - multimodal: 172 pages
+
+## graph ↔ programming (0 cross-links)
+  - graph: 57 pages
+  - programming: 67 pages
+
+## llm ↔ mcp (0 cross-links)
+  - llm: 299 pages
+  - mcp: 22 pages
+
+## loop ↔ multimodal (0 cross-links)
+  - loop: 29 pages
+  - multimodal: 172 pages
+
+## loop ↔ programming (0 cross-links)
+  - loop: 29 pages
+  - programming: 67 pages
 
 ## loop ↔ rag (0 cross-links)
-  - loop: 11 pages
-  - rag: 34 pages
+  - loop: 29 pages
+  - rag: 135 pages
 
-## mcp ↔ memory (0 cross-links)
-  - mcp: 9 pages
-  - memory: 13 pages
+## mcp ↔ multimodal (0 cross-links)
+  - mcp: 22 pages
+  - multimodal: 172 pages
 
 ## mcp ↔ prompting (0 cross-links)
-  - mcp: 9 pages
-  - prompting: 37 pages
+  - mcp: 22 pages
+  - prompting: 141 pages
 
-## meta ↔ prompting (0 cross-links)
-  - meta: 41 pages
-  - prompting: 37 pages
+## memory ↔ multimodal (0 cross-links)
+  - memory: 56 pages
+  - multimodal: 172 pages
 
-## eval ↔ langgraph (1 cross-links)
-  - eval: 124 pages
-  - langgraph: 17 pages
+## memory ↔ programming (0 cross-links)
+  - memory: 56 pages
+  - programming: 67 pages
 
-## graph ↔ interview (1 cross-links)
-  - graph: 13 pages
-  - interview: 35 pages
+## multimodal ↔ programming (0 cross-links)
+  - multimodal: 172 pages
+  - programming: 67 pages
 
-## graph ↔ mcp (1 cross-links)
-  - graph: 13 pages
-  - mcp: 9 pages
+## multimodal ↔ rag (0 cross-links)
+  - multimodal: 172 pages
+  - rag: 135 pages
 
-## interview ↔ memory (1 cross-links)
-  - interview: 35 pages
-  - memory: 13 pages
+## data-analytics ↔ harness (1 cross-links)
+  - data-analytics: 208 pages
+  - harness: 191 pages
 
-## interview ↔ projects (1 cross-links)
-  - interview: 35 pages
-  - projects: 11 pages
+## data-engineering ↔ llm (1 cross-links)
+  - data-engineering: 137 pages
+  - llm: 299 pages
+
+## data-science ↔ frameworks (1 cross-links)
+  - data-science: 182 pages
+  - frameworks: 40 pages
+
+## data-science ↔ loop (1 cross-links)
+  - data-science: 182 pages
+  - loop: 29 pages
+
+## harness ↔ multimodal (1 cross-links)
+  - harness: 191 pages
+  - multimodal: 172 pages
 
 ## loop ↔ mcp (1 cross-links)
-  - loop: 11 pages
-  - mcp: 9 pages
+  - loop: 29 pages
+  - mcp: 22 pages
 
-## loop ↔ meta (1 cross-links)
-  - loop: 11 pages
-  - meta: 41 pages
+## context ↔ multimodal (2 cross-links)
+  - context: 61 pages
+  - multimodal: 172 pages
 
-## memory ↔ prompting (1 cross-links)
-  - memory: 13 pages
-  - prompting: 37 pages
+## data-analytics ↔ infra (2 cross-links)
+  - data-analytics: 208 pages
+  - infra: 150 pages
 
-## adk ↔ interview (2 cross-links)
-  - adk: 20 pages
-  - interview: 35 pages
-
-## adk ↔ memory (2 cross-links)
-  - adk: 20 pages
-  - memory: 13 pages
-
-## eval ↔ graph (2 cross-links)
-  - eval: 124 pages
-  - graph: 13 pages
-
-## foundations ↔ memory (2 cross-links)
-  - foundations: 438 pages
-  - memory: 13 pages
-
-## graph ↔ meta (2 cross-links)
-  - graph: 13 pages
-  - meta: 41 pages
-
-## harness ↔ meta (2 cross-links)
-  - harness: 31 pages
-  - meta: 41 pages
-
-## infra ↔ mcp (2 cross-links)
-  - infra: 67 pages
-  - mcp: 9 pages
-
-## interview ↔ mcp (2 cross-links)
-  - interview: 35 pages
-  - mcp: 9 pages
-
-## langgraph ↔ mcp (2 cross-links)
-  - langgraph: 17 pages
-  - mcp: 9 pages
-
-## langgraph ↔ meta (2 cross-links)
-  - langgraph: 17 pages
-  - meta: 41 pages
+## data-science ↔ mcp (2 cross-links)
+  - data-science: 182 pages
+  - mcp: 22 pages
 
 ## loop ↔ memory (2 cross-links)
-  - loop: 11 pages
-  - memory: 13 pages
+  - loop: 29 pages
+  - memory: 56 pages
 
-## loop ↔ prompting (2 cross-links)
-  - loop: 11 pages
-  - prompting: 37 pages
+## mcp ↔ memory (2 cross-links)
+  - mcp: 22 pages
+  - memory: 56 pages
 
-## projects ↔ prompting (2 cross-links)
-  - projects: 11 pages
-  - prompting: 37 pages
+## mcp ↔ programming (2 cross-links)
+  - mcp: 22 pages
+  - programming: 67 pages

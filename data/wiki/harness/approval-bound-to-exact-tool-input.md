@@ -19,3 +19,4 @@ An approval that only says "yes" can be replayed against changed arguments. Bind
 - [[approval-authorisation-and-idempotent-resubmission]] — related
 - [[execution-boundaries-and-guardrails]] — related
 - [[canary-testing-for-permission-boundaries]] — related
+- [[approval-outside-the-agents-arguments]] — related (confirmation out of band)

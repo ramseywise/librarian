@@ -21,3 +21,4 @@ So the held-out number was tuned on, by at most 3 of 450 rows. The inflation is 
 - [[Eyeball and Blackbox Sets and Fixes That Fit the Reading]] — related (the broader pattern of fixes that fit the reading)
 - [[Eval Contamination Defenses]] — related
 - [[Recall@k Saturates at Pool Size]] — related (same repo, another overstated number)
+- [[dev-and-holdout-query-split]] — related

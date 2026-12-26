@@ -17,3 +17,4 @@ Consequence if true: steps at the end of a long skill (manifest update, close-ou
 - [[progressive-disclosure-skill-packs]] — related
 - [[context-compaction]] — related
 - [[skill-authoring-discipline]] — related
+- [[skill-file-size-budget-test]] — related (line-count tiers)

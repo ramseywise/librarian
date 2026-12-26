@@ -33,3 +33,4 @@ caliper ADR 0007 argues for raw per-attempt success over pass@k because a skill 
 - [[eval-gate-contract]] — related
 - [[humaneval-and-pass-at-k]] — related (ADR 0007 argument against pass@k headlines)
 - [[small-n-reporting-floor]] — related
+- [[failed-grader-counted-as-a-score]] — related

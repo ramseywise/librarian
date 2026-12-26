@@ -24,3 +24,4 @@ Both apply the same function idea: strip category `Cc`/`Cf`, cap length, make th
 - [[Session Tainting]] — related
 - [[Lethal Triad]] — related
 - [[Execution Boundaries and Guardrails]] — related
+- [[untrusted-text-fence-with-random-id]] — related

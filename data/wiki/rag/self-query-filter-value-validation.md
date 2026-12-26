@@ -14,5 +14,5 @@ sources:
 Rules: validate against existing index values; on a miss, search unfiltered; never create a record from model output; log the filter used. This is a reading of the code, not a measured failure rate.
 
 ## See Also
-- [[Advanced RAG Retriever: Self-Query, Query Expansion and Rerank]] — extends
+- [[Advanced RAG Retriever: Self-Query, Query Expansion, Filtered Search and Rerank]] — extends
 - [[Chunk Enrichment Status Marker]] — related

@@ -20,3 +20,4 @@ The same script sets `old_model = model` and takes `exp(new_logps - old_logps)` 
 ## See Also
 - [[GRPO Group Relative Policy Optimization]] — extends
 - [[GSPO Group Sequence Policy Optimization]] — related
+- [[grpo-zero-variance-groups-and-trainable-share]] — related

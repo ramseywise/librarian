@@ -21,3 +21,5 @@ Group-relative advantage subtracts the group mean reward. If all rollouts in a g
 - [[ruler-and-art-hybrid-reward-agent-training]] — related
 - [[reinforce-with-a-baseline]] — prerequisite-for
 - [[reward-hacking-and-overoptimization]] — related
+- [[grpo-group-relative-policy-optimization]] — prerequisite-for
+- [[grpo-zero-advantage-still-has-a-kl-gradient]] — related

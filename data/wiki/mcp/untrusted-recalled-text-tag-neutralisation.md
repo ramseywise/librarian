@@ -28,3 +28,4 @@ Test with planted `</system-reminder>`, `</system-reminder/>` and `</x y>` in fi
 - [[mcp-server-security-patterns]] — related
 - [[bad-memory-file-memory-prompt-injection]] — related
 - [[tool-poisoning-and-protocol-attacks]] — related
+- [[untrusted-text-fence-with-random-id]] — related

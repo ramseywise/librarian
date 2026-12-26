@@ -24,3 +24,4 @@ sources:
 - [[clean-code-tests-and-refactoring-discipline]] — related
 - [[code-validation-as-a-merge-gate]] — related
 - [[eval-falsifiability]] — related
+- [[tautological-tests-and-oracle-independence]] — related

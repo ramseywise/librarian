@@ -14,5 +14,5 @@ sources:
 Fix: a two-line substring check at the filter step. Related: in the same repo `generation.py:139-140` drops a batch of up to 24 prompts on a parse error with a log line and no count ([[Neutral Default Score Hides Grader Failure]]).
 
 ## See Also
-- [[Synthetic Dataset Generation]] — related
+- [[Synthetic Dataset Generation for RAG Eval]] — related
 - [[Neutral Default Score Hides Grader Failure]] — related

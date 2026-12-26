@@ -80,4 +80,4 @@ check.
 
 ## See Also
 - [[Small-N Reporting Floor]] — prerequisite-for (the baseline step)
-- [[Re-Review With Prior Findings]] — contradicts
+- [[Re-Review With Prior Findings]] — related (in tension: it hands the reviewer earlier findings, while W3 concerns an upstream verdict and confidence, a different input)

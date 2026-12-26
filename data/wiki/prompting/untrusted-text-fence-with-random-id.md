@@ -20,3 +20,5 @@ A fixed delimiter tag (`<document>...</document>`) can be closed by the text ins
 ## See Also
 - [[prompt-injection]] — extends (defences)
 - [[input-guardrails-pipeline]] — related
+- [[untrusted-recalled-text-tag-neutralisation]] — related (neutralises tag-shaped tokens instead)
+- [[inert-untrusted-text-before-agent-input]] — related (strips control characters first)

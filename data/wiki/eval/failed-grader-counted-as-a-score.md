@@ -25,3 +25,5 @@ Evidence from audited repos (each cited at the audited commit):
 - [[Gate Third State: Unmeasurable, and One Retry for a Clean Miss]] — related (the gate-level version)
 - [[Eval Failure Taxonomy]] — related
 - [[Dead Target Looks Like a Clean Red-Team Scan]] — related (another way errors read as success)
+- [[neutral-default-score-hides-grader-failure]] — related (the same failure, seen in another repo)
+- [[eval-denominator-accounting]] — related (where unusable rows are counted)

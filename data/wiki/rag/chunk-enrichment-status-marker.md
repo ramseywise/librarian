@@ -18,4 +18,4 @@ Counter-example in the same file: `:842-849` deletes all of a document's chunks,
 ## See Also
 - [[Code Retrieval: Structural Index and Agentic Search]] — related
 - [[Empty Re-Parse Suspect Guard]] — related (do not erase old index rows on a bad result)
-- [[Graded Uncertainty Enrichment Contract]] — related
+- [[Graded-Uncertainty Enrichment Contract]] — related

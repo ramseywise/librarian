@@ -16,3 +16,4 @@ Caveats: line count is a crude stand-in for tokens. The test file carries an esc
 ## See Also
 - [[Skill Authoring Discipline]] — extends (a mechanical enforcement of body size)
 - [[Context Window Budgeting]] — related
+- [[skill-file-size-cut-at-compaction]] — related (pins the cap to the compaction cut)

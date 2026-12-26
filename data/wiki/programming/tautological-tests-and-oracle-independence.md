@@ -23,3 +23,4 @@ The eval analogue is a grader that cannot fail ([[Eval Falsifiability]]).
 - [[Clean Code: Tests and Refactoring Discipline]] — extends
 - [[Eval Falsifiability]] — related
 - [[SDK Learning Tests]] — related
+- [[oracle-independence-in-tests]] — related

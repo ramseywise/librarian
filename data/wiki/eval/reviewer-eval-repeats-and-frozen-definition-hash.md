@@ -26,3 +26,4 @@ Key results by reviewer-file hash and model, count "caught" as caught in every r
 - [[Judge Calibration TPR TNR]] — prerequisite-for
 - [[Eval Non-Determinism]] — related
 - [[Small-N Reporting Floor]] — related
+- [[judge-rows-with-code-derived-verdict]] — related

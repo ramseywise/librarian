@@ -38,3 +38,4 @@ Screen a new held-out entry by id and normalised text against all golden files; 
 - [[golden-set-mechanics]] — related
 - [[small-n-reporting-floor]] — related (why a small holdout is only an alarm)
 - [[ranker-weight-sensitivity-sweep]] — related
+- [[held-out-split-spent-by-error-analysis]] — related (how a holdout gets spent)

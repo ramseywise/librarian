@@ -16,9 +16,10 @@ Four watched repos each let a failed grading step pass as a real score:
 - `PacktPublishing/LLM-Engineers-Handbook` `llm_engineering/model/evaluation/evaluate.py:150-153,224` at `28a1ca0cfaaa`: a judge parse failure becomes `None` and the final sum then raises; `generation.py:139-140`: a parse error drops a batch of up to 24 prompts with one log line and no count.
 - `Future-House/paper-qa` `core.py:392-399`: a context that fails twice is dropped and logged, and the answer does not say evidence was lost.
 
-Remedy: a distinct "not graded" outcome, reported as a share of the run, never averaged with real scores. This is the [[Grader States]] idea applied to individual results.
+Remedy: a distinct "not graded" outcome, reported as a share of the run, never averaged with real scores. This is the [[Grader States (Heuristic, Calibrated, Experimental)]] idea applied to individual results.
 
 ## See Also
-- [[Grader States]] — related (state per grader; this is state per result)
+- [[Grader States (Heuristic, Calibrated, Experimental)]] — related (state per grader; this is state per result)
 - [[Eval Falsifiability]] — related (a broken grader that cannot fail)
 - [[Eval Metric Interpretation Pitfalls]] — related
+- [[failed-grader-counted-as-a-score]] — related (the same failure, seen in another repo)

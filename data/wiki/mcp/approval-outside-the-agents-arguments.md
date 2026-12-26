@@ -23,3 +23,4 @@ Rules: approval out-of-band, fail closed when the channel is absent, execute onl
 - [[proposal-with-base-hashes-stale-check]] — related
 - [[execution-boundaries-and-guardrails]] — related
 - [[mcp-server-security-patterns]] — related
+- [[approval-bound-to-exact-tool-input]] — related (approval bound to an input digest)
