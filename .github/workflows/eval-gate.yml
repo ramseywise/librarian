@@ -65,4 +65,4 @@ jobs:
           key: eval-index-${{ hashFiles('data/wiki/**', 'data/courses/**', 'src/librarian/retrieval/**') }}
           restore-keys: |
             eval-index-
-      - run: uv run python -m evals.run_eval --live --arm ${{ matrix.arm }} --verbose
+      - run: uv run python -m evals.run_eval --live --arm ${{ matrix.arm }} --verbose --lost-ids

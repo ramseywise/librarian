@@ -381,3 +381,33 @@ def test_diff_prints_one_mirrored_commit_and_refuses_anything_else(
     assert "add b" in capsys.readouterr().out
     assert watch.main([*base, "--diff", sha]) == 1
     assert watch.main([*base, "--diff", "0" * 40, "--only", "o/r"]) == 1
+
+
+def test_backlog_overview_glosses_checklist_codes_with_titles(tmp_path: Path) -> None:
+    audits = tmp_path / watch.AUDITS_DIRNAME
+    audits.mkdir()
+    (audits / watch.CHECKLIST_FILENAME).write_text(
+        "| id | Check | who |\n|---|---|---|\n"
+        "| S1 | Tenant scope is enforced at the boundary | R |\n"
+        "| S4 | Owner check on thread ids | R |\n"
+        "| C6 | CI never hides a failure with `\\|\\| true` | R |\n",
+        encoding="utf-8",
+    )
+    titles = watch.parse_checklist_titles((audits / watch.CHECKLIST_FILENAME).read_text())
+    assert titles["C6"] == "CI never hides a failure with `|| true`"
+    backlog = audits / watch.BACKLOG_FILENAME
+    backlog.write_text(
+        "## Open\n- [ ] B272 | P1 | atlas | ours/kiez | Tenancy | medium | "
+        "parity.md atlas S1 S4 ; filed atlas#135\n",
+        encoding="utf-8",
+    )
+    out, _ = watch.write_backlog_overview(tmp_path, date(2026, 12, 26)) or (None, 0)
+    assert out is not None
+    text = out.read_text(encoding="utf-8")
+    assert (
+        "[parity.md atlas S1 (Tenant scope is enforced at the boundary) "
+        "S4 (Owner check on thread ids) ; filed atlas#135]" in text
+    )
+    backlog.write_text(backlog.read_text().replace("S4", "S9"), encoding="utf-8")
+    with pytest.raises(ValueError, match="S9"):
+        watch.write_backlog_overview(tmp_path, date(2026, 12, 26))

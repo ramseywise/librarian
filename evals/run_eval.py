@@ -49,6 +49,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from evals import compare
 from evals.graders import (
     AgentEvalReport,
     AgentGrader,
@@ -307,9 +308,36 @@ def _save_baseline(
     out_dir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(tz=UTC).strftime("%Y-%m-%dT%H-%M-%SZ")
     out_path = out_dir / f"{prefix}-{ts}.json"
+    data = _baseline_data(
+        report, ts, prefix=prefix, arm=arm, dataset_file=dataset_file, floors=floors
+    )
+    out_path.write_text(json.dumps(data, indent=2))
+    return out_path
+
+
+def _case_ranks(report: EvalReport) -> dict[str, dict[str, object]]:
+    """Per-case `{id: {rank, hit}}` from the graded positives; rank is None on a miss."""
+    return {
+        r.entry_id: {
+            "rank": round(1 / r.reciprocal_rank) if r.reciprocal_rank > 0 else None,
+            "hit": r.hit,
+        }
+        for r in report.retrieval_results
+    }
+
+
+def _baseline_data(
+    report: EvalReport,
+    ts: str,
+    *,
+    prefix: str,
+    arm: str | None,
+    dataset_file: Path | None,
+    floors: dict[str, float] | None,
+) -> dict:
     live = prefix.startswith("live")
     dataset_file = dataset_file if dataset_file is not None else _resolve_dataset_path(None)
-    data = {
+    return {
         "timestamp": ts,
         "mode": "live" if live else "oracle",
         "arm": arm if live else None,
@@ -329,9 +357,45 @@ def _save_baseline(
         "floors": (
             {"hit_rate": floors["hit_rate"], "mrr": floors["mrr"]} if floors is not None else None
         ),
+        # Per-case ranks: aggregates alone hide a query that flips while another flips back.
+        "cases": _case_ranks(report),
     }
-    out_path.write_text(json.dumps(data, indent=2))
-    return out_path
+
+
+def _report_lost_cases(
+    report: EvalReport, arm: str, dataset_file: Path, floors: dict[str, float] | None
+) -> None:
+    """Print gained/lost case ids against the newest saved baseline of this arm (report only).
+
+    Also appended to the GitHub job summary when running in Actions. Never changes the exit
+    code: the failing rule waits for a count of how many ids flip between two clean runs.
+    """
+    baseline_dir = Path(__file__).parent / "baselines"
+    saved = []
+    for f in sorted(baseline_dir.glob(f"live-{arm}-2*.json")):
+        try:
+            if "cases" in json.loads(f.read_text()):
+                saved.append(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+    if not saved:
+        text = f"arm {arm}: no saved baseline with per-case ranks yet (run --save-baseline)"
+    else:
+        candidate = _baseline_data(
+            report,
+            "candidate",
+            prefix=f"live-{arm}",
+            arm=arm,
+            dataset_file=dataset_file,
+            floors=floors,
+        )
+        result = compare.compare(json.loads(saved[-1].read_text()), candidate)
+        text = f"vs {saved[-1].name}\n" + compare.format_comparison(result, arm=arm)
+    print(f"\nCase changes {text}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as fh:
+            fh.write(f"### Case changes\n```\n{text}\n```\n")
 
 
 # ---------------------------------------------------------------------------
@@ -521,6 +585,12 @@ def main() -> None:
         "two-page questions)",
     )
     parser.add_argument(
+        "--lost-ids",
+        action="store_true",
+        help="With --live, print gained and lost case ids against the newest saved baseline "
+        "(report only, never fails)",
+    )
+    parser.add_argument(
         "--agent",
         action="store_true",
         help="BILLABLE: run each query through the chat agent and grade source-page "
@@ -578,6 +648,9 @@ def main() -> None:
             floors=floors,
         )
         print(f"\nBaseline saved → {path}")
+
+    if args.lost_ids and args.live:
+        _report_lost_cases(report, args.arm, _resolve_dataset_path(args.dataset, args.arm), floors)
 
     failures = []
     if floors is not None:

@@ -292,3 +292,23 @@ def test_denied_calls_name_the_tool_and_hide_private_paths() -> None:
     assert "private" not in rows[1]["input"].replace("<private path>", "")
     assert "meta/x.md" not in rows[1]["input"]
     assert denied_calls(None) == []
+
+
+def test_a_run_writes_a_start_row_then_an_end_row(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import json
+    import os
+    import types
+
+    import librarian.jobs.runner as runner
+
+    monkeypatch.setattr(runner, "get_settings", lambda: types.SimpleNamespace(logs_dir=tmp_path))
+    monkeypatch.setattr(
+        runner, "JOBS", {"t": Job(description="t", commands=(("true",),), prompt=None)}
+    )
+    assert run_job("t", cwd=tmp_path) == 0
+    rows = [json.loads(line) for line in (tmp_path / "jobs.jsonl").read_text().splitlines()]
+    assert [r["job"] for r in rows] == ["t", "t"]
+    assert rows[0]["event"] == "start" and rows[0]["pid"] == os.getpid() and "time" in rows[0]
+    assert rows[1]["ok"] is True and "event" not in rows[1]

@@ -133,7 +133,7 @@ Run for **every** new raw source, however small. Log one line per run: `uv run l
 
 **Batches fan out.** With more than one source, dispatch one `ingest-worker` agent per source (`.claude/agents/ingest-worker.md`, `model: sonnet`, steps 1–9 on its single file, writes only `data/wiki/`), then run `ingest-reviewer` once over the combined result for steps 10–11. The main session orchestrates and never ingests a batch inline — the 2026-11-20 telemetry pass found ingest sessions at the top of the compaction count, with the whole batch read into one context.
 
-0. **Triage:** `uv run librarian ingest triage <files>` routes each file: `clear`, `strip` (contact details), `decide` (listed term or private page name: generalise, or compile to `data/wiki/private/`) or `stop` (a secret). When unsure, use `private/`. Terms: `data/wiki/private/_sensitive-terms.txt`. Steps are in the ingest skill.
+0. **Triage:** `uv run librarian ingest triage <files>` routes each file: `clear`, `strip` (contact details), `decide` (listed term or private page name: generalise, or compile to `data/wiki/private/`) or `stop` (a secret, or a value from this machine's environment: credential variables, home user name, hostname). When unsure, use `private/`. Terms: `data/wiki/private/_sensitive-terms.txt`. Steps are in the ingest skill.
 1. **Read the source fully** before writing to `data/wiki/`.
 2. **Identify** all entities, concepts, decisions, open questions.
 3. **Extract atomic concepts:** every named technique, pattern, algorithm or method with a non-obvious mechanism gets its own page; never bury it as a bullet in a coarser page.

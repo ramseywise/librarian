@@ -134,12 +134,12 @@ eval-review-status:
 	uv run python -m evals.review status
 
 eval-gate:
-	uv run python -m evals.run_eval --live --arm sem --verbose
-	uv run python -m evals.run_eval --live --arm nofts --verbose
-	uv run python -m evals.run_eval --live --arm uniform --verbose
-	uv run python -m evals.run_eval --live --arm course --verbose
-	uv run python -m evals.run_eval --live --arm graph --verbose
-	uv run python -m evals.run_eval --live --arm multihop --verbose
+	uv run python -m evals.run_eval --live --arm sem --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm nofts --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm uniform --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm course --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm graph --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm multihop --verbose --lost-ids
 
 .PHONY: wiki-stats wiki-snapshot wiki-check wiki-gaps wiki-graph
 .PHONY: skills-check skills-sync chapter-check chapter-check-all link-check curriculum crosswalk crosswalk-check manifest-check import-courses drill-check review-findings signals smoke-labs fences

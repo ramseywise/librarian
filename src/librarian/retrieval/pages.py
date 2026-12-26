@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Literal
 
 from librarian.retrieval import corpus, index, sections
+from librarian.retrieval.page_text import disputed_marker, neutralize_tags
 from librarian.wiki.common import parse_frontmatter, slugify, text_aliases
 
 # Courses are far bigger than wiki domains: a whole subject is megabytes of context. The
@@ -20,6 +21,10 @@ from librarian.wiki.common import parse_frontmatter, slugify, text_aliases
 COURSE_BRIEFING_MAX_CHARS = 1_000_000
 # About 20k tokens: MCP clients cut or refuse longer tool results (Claude Code at 25k tokens).
 LISTING_MAX_CHARS = 80_000
+# The most `get_domain_briefing` returns over MCP (about 25k tokens). Above the smallest public
+# domain (about 84k characters), so a small domain is still one call; a larger one becomes an
+# outline plus the best-linked pages that fit.
+MCP_BRIEFING_MAX_CHARS = 100_000
 
 
 def _fit(entries: list[str], narrow: str) -> str:
@@ -78,9 +83,28 @@ def _read_lesson(ref: str, not_found: PageRead) -> PageRead:
     return PageRead("found", target.read_text(encoding="utf-8", errors="replace"))
 
 
+def present(read: PageRead) -> str:
+    """What a model is shown of a lookup: tag-shaped text neutralised, a disputed page marked.
+
+    A lesson is served as written. A miss, an ambiguous match and a missing section are
+    sentences of ours, but they echo a page title or the caller's argument, so they are
+    neutralised too; only a found page is marked.
+    """
+    if read.found and read.path is None:
+        # A lesson is authored here, not compiled from scraped sources, and its code samples
+        # carry real tags (`<doc id=...>`), so it is served as written.
+        return read.text
+    text = neutralize_tags(read.text)
+    if not read.found:
+        return text
+    meta = _frontmatter_of(read.path)
+    mark = disputed_marker(meta.get("title", read.path.stem), meta.get("tags", []))
+    return f"{mark}\n\n{text}" if mark else text
+
+
 def read_page(path_or_title: str) -> str:
     """`lookup_page`, as text only: what the MCP tool returns, where a miss reads as a sentence."""
-    return lookup_page(path_or_title).text
+    return present(lookup_page(path_or_title))
 
 
 def lookup_page(path_or_title: str) -> PageRead:
@@ -407,23 +431,96 @@ def domain_briefing(domain: str) -> str:
         "reference": 4,
         "project": 5,
     }
+    bl_map = _backlink_counts()
     parsed = []
     for page in pages:
         text = page.read_text(encoding="utf-8", errors="ignore")
         meta = parse_frontmatter(text)
         tags = meta.get("tags", [])
         type_tag = next((t for t in tags if t in type_order), "concept")
-        parsed.append((type_order.get(type_tag, 3), meta.get("title", page.stem), text))
+        title = meta.get("title", page.stem)
+        ref = corpus.course_ref(page) if corpus.is_course_domain(domain) else corpus.wiki_ref(page)
+        full = f"{'=' * 60}\n# {neutralize_tags(title)}\n{'=' * 60}\n\n"
+        mark = disputed_marker(title, tags)
+        full += (f"{mark}\n\n" if mark else "") + neutralize_tags(text)
+        outline = (
+            f"- **{neutralize_tags(title)}** (`{ref}`) · ↑{bl_map.get(str(page), 0)}"
+            + (f" · {mark}" if mark else "")
+            + f"\n  {neutralize_tags(meta.get('summary', ''))}"
+        )
+        parsed.append(
+            {
+                "order": (type_order.get(type_tag, 3), title),
+                "bl": bl_map.get(str(page), 0),
+                "ref": ref,
+                "full": full,
+                "outline": outline,
+            }
+        )
 
-    parsed.sort(key=lambda x: (x[0], x[1]))
-
-    sections = []
-    for _, title, content in parsed:
-        sections.append(f"{'=' * 60}\n# {title}\n{'=' * 60}\n\n{content}")
-
+    parsed.sort(key=lambda x: x["order"])
     corpus.log_retrieval("get_domain_briefing", domain=domain, n_pages=len(parsed))
     header = (
         f"# Domain Briefing: {domain.upper()}\n"
         f"{len(parsed)} pages · use read_page for any individual page\n\n"
     )
-    return header + "\n\n".join(sections)
+    joined = "\n\n".join(p["full"] for p in parsed)
+    if len(header) + len(joined) <= MCP_BRIEFING_MAX_CHARS:
+        return header + joined
+    return _capped_briefing(domain, parsed)
+
+
+def _capped_briefing(domain: str, parsed: list[dict]) -> str:
+    """A domain too large for one result: the best-linked pages in full, an outline of the rest.
+
+    Every page is either in full or named under "not shown", with its title and summary while
+    they fit and by `read_page` path alone after that; the whole result stays under
+    MCP_BRIEFING_MAX_CHARS. Best linked means most backlinks, so a cut keeps the hubs.
+    """
+    cap = MCP_BRIEFING_MAX_CHARS
+    n = len(parsed)
+    footer_room = 600  # the closing line and the headings
+    ranked = sorted(parsed, key=lambda p: (-p["bl"], p["order"]))
+    outline_total = sum(len(p["outline"]) + 1 for p in ranked)
+    head = (
+        f"# Domain Briefing: {domain.upper()}\n"
+        f"{n} pages, too many to return in full: pages are in full below up to a size limit, "
+        f"the rest are listed with their path for read_page\n\n"
+    )
+    room = cap - len(head) - footer_room
+    full_refs: set[str] = set()
+    if outline_total <= room:
+        spare = room - outline_total
+        for p in ranked:
+            gain = len(p["full"]) + 2 - (len(p["outline"]) + 1)
+            if gain <= spare:
+                full_refs.add(p["ref"])
+                spare -= gain
+    shown = [p for p in sorted(parsed, key=lambda p: p["order"]) if p["ref"] in full_refs]
+    rest = [p for p in ranked if p["ref"] not in full_refs]
+
+    lines: list[str] = []
+    used = 0
+    for p in rest:
+        # Detailed outline lines while they fit, then bare paths, then a count.
+        line = p["outline"] if outline_total <= room else f"- `{p['ref']}`"
+        if outline_total > room and used + len(p["outline"]) + 1 <= room // 2:
+            line = p["outline"]
+        if used + len(line) + 1 > room:
+            break
+        lines.append(line)
+        used += len(line) + 1
+    unlisted = len(rest) - len(lines)
+
+    out = head
+    if shown:
+        out += "\n\n".join(p["full"] for p in shown) + "\n\n"
+    if rest:
+        out += f"## Not shown in full ({len(rest)} pages)\n\n" + "\n".join(lines) + "\n\n"
+        out += f"{len(rest)} pages not shown; read_page(<path>) for each."
+        if unlisted:
+            out += (
+                f" {unlisted} of them are not listed above for size: "
+                f"list_domain({domain!r}) lists them."
+            )
+    return out[:cap]

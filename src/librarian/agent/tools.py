@@ -225,13 +225,20 @@ def chat_search_wiki(query: str) -> str:
     top = [r[0] for r in rows[: retrieval.SECTION_RESULTS]] if on else []
     best = retrieval.best_sections(query, top)
     parts = []
-    for path, title, _tags, summary, content, _backlinks, _score in rows:
+    for path, title, tags, summary, content, _backlinks, _score in rows:
         page_id = Path(path).stem
-        head = f"**{title}** (id: `{page_id}`)\nSummary: {summary}"
+        mark = retrieval.disputed_marker(title, tags)
+        head = (
+            (f"{mark}\n" if mark else "")
+            + f"**{retrieval.neutralize_tags(title)}** (id: `{page_id}`)\n"
+            + f"Summary: {retrieval.neutralize_tags(summary)}"
+        )
         if path in best:
             parts.append(f"{head}\n{retrieval.best_section_block(page_id, best[path])}")
         elif not on or len(parts) < retrieval.SECTION_RESULTS:
-            excerpt = _strip_frontmatter(content)[:200].replace("\n", " ")
+            excerpt = retrieval.neutralize_tags(
+                _strip_frontmatter(content)[:200].replace("\n", " ")
+            )
             parts.append(f"{head}\nExcerpt: {excerpt}...")
         else:
             parts.append(head)
@@ -269,7 +276,9 @@ def chat_read_result(page_id: str) -> ToolResult:
     # Private pages are unreachable by ID and by title alike — the server core
     # applies the same predicate on every lookup path.
     page = retrieval.lookup_page(page_id)
-    return ToolResult.ok(page.text, miss=not page.found, ref=page.path.stem if page.path else "")
+    return ToolResult.ok(
+        retrieval.present(page), miss=not page.found, ref=page.path.stem if page.path else ""
+    )
 
 
 def chat_read_page(page_id: str) -> str:
@@ -280,8 +289,10 @@ def mcp_read_page(path_or_title: str) -> str:
     """read_page, plus where the course teaches a wiki page: the lowest tier among the notes
     linking it and their modules, from the curriculum snapshot (no catalog build)."""
     text = retrieval.read_page(path_or_title)
-    lines = text.splitlines()
-    title = parse_frontmatter(text).get("title") or (
+    # A disputed page leads with the marker, ahead of the frontmatter the title is read from.
+    body = text.partition("\n\n")[2] if text.startswith("DISPUTED:") else text
+    lines = body.splitlines()
+    title = parse_frontmatter(body).get("title") or (
         lines[0].removeprefix("# ") if lines and lines[0].startswith("# ") else None
     )
     if not title:  # a lesson, a miss or an ambiguous match
@@ -478,7 +489,8 @@ _MCP_BRIEFING_DOC = inspect.cleandoc("""
     Return a structured build briefing for a domain — all pages concatenated.
 
     Use this before starting work in a domain to load all accumulated patterns,
-    decisions, and tradeoffs into context.
+    decisions, and tradeoffs into context. A domain too large for one result comes back as
+    the best-linked pages in full plus a list of the rest, each to read with read_page.
     """)
 
 _CM_FIND_SYMBOL_DOC = "Find function/class/method symbols by name across indexed repos."

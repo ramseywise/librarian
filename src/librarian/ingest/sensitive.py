@@ -10,8 +10,10 @@ is gitignored with the rest of private/, since a public list of names would be i
 
 from __future__ import annotations
 
+import os
 import re
-from collections.abc import Iterable
+import socket
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -37,7 +39,9 @@ _FM_TITLE_RE = re.compile(r"^title:[ \t]*(.+)$", re.MULTILINE)
 @dataclass(frozen=True)
 class Finding:
     line: int
-    category: str  # secret | email | phone | iban | term | private-name
+    category: str  # secret | email | phone | iban | term | private-name | env
+    # For env: the variable's name, or "home user name" / "hostname". Never the value.
+    detail: str = ""
 
 
 def _valid_iban(candidate: str) -> bool:
@@ -53,8 +57,82 @@ def _harmless_email(match: re.Match[str]) -> bool:
     )
 
 
-def scan_line(number: int, line: str, names: re.Pattern[str] | None = None) -> list[Finding]:
+ENV_NAME_PARTS = ("key", "token", "secret", "password", "credential")
+ENV_MIN_VALUE = 12
+ENV_MIN_NAME = 6
+ENV_SKIP_NAMES = frozenset({"root", "ubuntu"})
+HOME_LABEL = "home user name"
+HOST_LABEL = "hostname"
+
+
+def _secret_variable(name: str) -> bool:
+    return any(part in name.lower() for part in ENV_NAME_PARTS)
+
+
+def _personal(name: str) -> bool:
+    return len(name) >= ENV_MIN_NAME and name.lower() not in ENV_SKIP_NAMES
+
+
+def environment_values(
+    environ: Mapping[str, str] | None = None,
+    hostname: str | None = None,
+    home: Path | None = None,
+) -> dict[str, str]:
+    """Label to value for what the triage scan searches. Labels are safe to print, values not.
+
+    Values of variables named like a credential (>= 12 characters, shorter ones are too
+    likely to match ordinary words), plus the home user name and the hostname.
+    """
+    environ = os.environ if environ is None else environ
+    found = {
+        name: value
+        for name, value in environ.items()
+        if _secret_variable(name) and len(value) >= ENV_MIN_VALUE
+    }
+    user = (home if home is not None else Path.home()).name
+    host = socket.gethostname() if hostname is None else hostname
+    for label, value in ((HOME_LABEL, user), (HOST_LABEL, host)):
+        if _personal(value):
+            found[label] = value
+    return found
+
+
+def unsearched_variables(environ: Mapping[str, str] | None = None) -> list[str]:
+    """Names of credential-like variables whose value is empty or too short to search."""
+    environ = os.environ if environ is None else environ
+    return sorted(
+        name
+        for name, value in environ.items()
+        if _secret_variable(name) and len(value) < ENV_MIN_VALUE
+    )
+
+
+def env_pattern(values: Mapping[str, str]) -> list[tuple[str, re.Pattern[str]]]:
+    # Credentials match anywhere; names of people and machines only as whole words.
+    return [
+        (
+            label,
+            re.compile(
+                rf"(?<![^\W_]){re.escape(v)}(?![^\W_])"
+                if label in (HOME_LABEL, HOST_LABEL)
+                else re.escape(v),
+                re.IGNORECASE if label in (HOME_LABEL, HOST_LABEL) else 0,
+            ),
+        )
+        for label, v in values.items()
+    ]
+
+
+def scan_line(
+    number: int,
+    line: str,
+    names: re.Pattern[str] | None = None,
+    env: list[tuple[str, re.Pattern[str]]] | None = None,
+) -> list[Finding]:
     found: list[Finding] = []
+    for label, pattern in env or []:
+        if pattern.search(line):
+            found.append(Finding(number, "env", label))
     if SECRET_RE.search(line):
         found.append(Finding(number, "secret"))
     if any(not _harmless_email(m) for m in EMAIL_RE.finditer(line)):
@@ -68,11 +146,16 @@ def scan_line(number: int, line: str, names: re.Pattern[str] | None = None) -> l
     return found
 
 
-def scan_text(text: str, names: re.Pattern[str] | None = None) -> list[Finding]:
+def scan_text(
+    text: str,
+    names: re.Pattern[str] | None = None,
+    env_values: Mapping[str, str] | None = None,
+) -> list[Finding]:
+    env = env_pattern(env_values) if env_values else None
     return [
         finding
         for number, line in enumerate(text.splitlines(), start=1)
-        for finding in scan_line(number, line, names)
+        for finding in scan_line(number, line, names, env)
     ]
 
 

@@ -13,7 +13,7 @@ export const originLinkSchema = z.object({ kind: z.enum(["arxiv", "pdf", "web"])
 export const pageOriginSchema = z.object({ title: z.string(), links: z.array(originLinkSchema) });
 export type PageOrigin = z.output<typeof pageOriginSchema>;
 
-export const wikiNodeDataSchema = z.looseObject({
+export const wikiNodeDataSchema = z.strictObject({
   title: z.string(),
   tags: z.array(z.string()),
   domain: z.array(z.string()),

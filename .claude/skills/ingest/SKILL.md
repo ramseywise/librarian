@@ -197,7 +197,7 @@ And on its **route** (`new` and `changed` only):
 
 | Route | Do this |
 |---|---|
-| `stop` | A live-looking secret. Exit code 1. Compile nothing from this file, tell the user the file and line, and don't print the value. It continues only after they've dealt with it. |
+| `stop` | A live-looking secret, or a value from this machine's environment (a credential variable's value, the home user name, the hostname; output names the variable, e.g. `env-match: MY_API_KEY`). Triage also prints `not searched: <variables>` for credential-like variables that are empty or under 12 characters. Exit code 1. Compile nothing from this file, tell the user the file and line, and don't print the value. It continues only after they've dealt with it. |
 | `decide` | A listed term or a private page's name. Go to the routing rule below. |
 | `strip` | Contact details. Leave them out of every page, then compile as public. Refer to people by role. |
 | `clear` | Nothing matched. Still apply the routing rule while reading. The scan only knows patterns and the listed terms. |

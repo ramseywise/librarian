@@ -9,7 +9,13 @@ from unittest.mock import patch
 import pytest
 
 from librarian.ingest import ingest_gate, manifest
-from librarian.ingest.sensitive import private_names, scan_text, terms_pattern
+from librarian.ingest.sensitive import (
+    environment_values,
+    private_names,
+    scan_text,
+    terms_pattern,
+    unsearched_variables,
+)
 
 PRIVATE_STEM = "acme-renewal-notes"
 # Assembled so this test file doesn't itself look like a leaked key.
@@ -39,8 +45,9 @@ def raw(repo: Path, name: str, text: str) -> Path:
     return path
 
 
-def run(repo: Path, *paths: Path) -> list[ingest_gate.Triage]:
-    return ingest_gate.triage(paths, repo / "data" / "wiki")
+def run(repo: Path, *paths: Path, env: dict[str, str] | None = None) -> list[ingest_gate.Triage]:
+    # Planted env only: the real environment must never decide a test.
+    return ingest_gate.triage(paths, repo / "data" / "wiki", env or {})
 
 
 class TestStatus:
@@ -227,3 +234,69 @@ def test_private_names_survive_broken_frontmatter(tmp_path: Path) -> None:
     private.mkdir()
     (private / "broken-page.md").write_text("---\ntitle: Broken: Page With Colon\n---\n\nbody\n")
     assert private_names(tmp_path) == {"broken-page", "Broken: Page With Colon"}
+
+
+PLANTED = "zq9-" + "x7Kp2mWv" * 3  # matches none of the secret patterns
+
+
+class TestEnvironmentValues:
+    def test_collects_credential_variables_user_and_host(self) -> None:
+        environ = {
+            "MY_API_KEY": PLANTED,
+            "DB_PASSWORD": "short",
+            "EDITOR": "a-long-editor-name-here",
+        }
+        found = environment_values(environ, hostname="buildbox-17", home=Path("/home/janedoe"))
+        assert found == {
+            "MY_API_KEY": PLANTED,
+            "home user name": "janedoe",
+            "hostname": "buildbox-17",
+        }
+
+    @pytest.mark.parametrize("name", ["root", "ubuntu", "bob", "abcde"])
+    def test_generic_or_short_names_are_skipped(self, name: str) -> None:
+        assert environment_values({}, hostname=name, home=Path("/home") / name) == {}
+
+    def test_lists_variables_that_cannot_be_searched(self) -> None:
+        environ = {"A_TOKEN": "", "B_SECRET": "tiny", "C_KEY": PLANTED, "PATH": "x"}
+        assert unsearched_variables(environ) == ["A_TOKEN", "B_SECRET"]
+
+    def test_scan_text_names_the_variable_not_the_value(self) -> None:
+        values = {"MY_API_KEY": PLANTED}
+        findings = scan_text(f"line one\nkey is {PLANTED}\n", env_values=values)
+        assert [(f.line, f.category, f.detail) for f in findings] == [(2, "env", "MY_API_KEY")]
+        assert PLANTED not in repr(findings)
+
+    def test_user_name_matches_whole_words_only(self) -> None:
+        values = {"home user name": "janedoe"}
+        assert scan_text("path /Users/JaneDoe/x", env_values=values)
+        assert not scan_text("janedoes and others", env_values=values)
+
+
+class TestTriageEnv:
+    def test_planted_env_value_in_a_transcript_stops_triage(
+        self, repo: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        path = raw(repo, "t.md", f"user: run it\nassistant: export X={PLANTED}\n")
+        result = run(repo, path, env={"MY_API_KEY": PLANTED})[0]
+
+        assert result.route == "stop"
+        assert result.env_sources == ["MY_API_KEY"]
+        line = ingest_gate._line(result)
+        assert "MY_API_KEY" in line and PLANTED not in line
+        assert PLANTED not in json.dumps(ingest_gate.asdict(result))
+
+    def test_without_the_value_the_same_text_is_clear(self, repo: Path) -> None:
+        path = raw(repo, "t.md", f"assistant: export X={PLANTED}\n")
+        assert run(repo, path)[0].route == "clear"
+
+    def test_main_reports_unsearched_variables(
+        self, repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        for name in list(__import__("os").environ):
+            monkeypatch.delenv(name)
+        monkeypatch.setenv("SHORT_TOKEN", "abc")
+        monkeypatch.setenv("HOME", "/home/root")
+        path = raw(repo, "t.md", "plain\n")
+        ingest_gate.main(["triage", str(path), "--wiki-dir", str(repo / "data" / "wiki")])
+        assert "not searched: SHORT_TOKEN" in capsys.readouterr().out

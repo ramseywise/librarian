@@ -163,7 +163,7 @@ no page. In the first test run, before that rule, the same command reported 2,10
 | Symptom | Cause | Fix |
 |---|---|---|
 | `no raw tree at ...` | No `data/raw/` folder | Step 2 |
-| `route=stop`, exit 1 | A secret in the file | Remove it, save as a new file, triage again |
+| `route=stop`, exit 1 | A secret, or an environment value from this machine, in the file (the output names the variable, never the value) | Remove it, save as a new file, triage again |
 | `terms: NONE LISTED` | No sensitive-terms file | Expected in a clone; see the table in step 4 |
 | Claude Code stops you with `data/raw/ is append-only` | You asked it to change an existing raw file | Add a new dated file instead |
 
