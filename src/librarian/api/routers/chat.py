@@ -103,7 +103,11 @@ async def chat_stream(req: ChatRequest, user: SignedIn, request: Request) -> Str
     # 429 before any model call. The estimate is held until the stream ends: whatever happens
     # after this line must settle or release it (the expiry sweep is only the backstop).
     held = chat_limiter.admit(
-        settings, user_id=user.id, user_cap=not user.is_admin, max_output_tokens=MAX_TOKENS
+        settings,
+        user_id=user.id,
+        user_cap=not user.is_admin,
+        max_output_tokens=MAX_TOKENS,
+        client=request.client.host if request.client else None,
     )
     try:
         return await _stream_response(req, user, request, settings, held, request_started)

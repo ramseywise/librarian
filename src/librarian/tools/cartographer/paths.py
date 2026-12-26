@@ -13,7 +13,13 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-DEFAULT_TELEMETRY_DIR = Path.home() / "workspace" / "guacamayo" / ".sounding" / "telemetry"
+
+def default_telemetry_dir() -> Path:
+    """The guacamayo checkout's telemetry dir, under ``$WORKSPACE_ROOT`` (default ``~/workspace``)."""
+    root = Path(os.environ.get("WORKSPACE_ROOT") or Path.home() / "workspace").expanduser()
+    return root / "guacamayo" / ".sounding" / "telemetry"
+
+
 FALLBACK_TELEMETRY_DIR = Path.home() / ".claude"
 
 HOOK_LOG_NAME = ".hook-log.jsonl"
@@ -29,8 +35,9 @@ def hook_telemetry_dir() -> Path:
     env = os.environ.get("CLAUDE_TELEMETRY_DIR")
     if env:
         return Path(env).expanduser()
-    if DEFAULT_TELEMETRY_DIR.is_dir():
-        return DEFAULT_TELEMETRY_DIR
+    default = default_telemetry_dir()
+    if default.is_dir():
+        return default
     return FALLBACK_TELEMETRY_DIR
 
 

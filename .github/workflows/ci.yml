@@ -172,6 +172,61 @@ jobs:
           uv run pytest tests/db/test_postgres.py -q -rs | tee /tmp/pg.txt
           ! grep -q skipped /tmp/pg.txt
 
+  test-extras:
+    # The suite again with what the image installs (Dockerfile: `--extra api --extra observability`).
+    # `ci / test` installs no extras, so every test behind `pytest.importorskip` (sentence_transformers,
+    # duckdb, pptx, sentry_sdk, uvicorn) skips there unseen. Here a skip must be on
+    # tests/known_skips.txt or the job fails, and a line of that list that matches nothing fails too.
+    # Torch comes from PyPI here and from the CPU index in the image; same version (the Dockerfile
+    # checks that), different build.
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --group dev --extra api --extra observability
+      # Same key as eval-gate.yml, so the two share one copy of the models.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2-ms-marco-MiniLM-L-6-v2
+      - name: Test with the image's extras
+        run: >-
+          uv run pytest tests/ scripts/papers/test_papers_tools.py --ignore=tests/e2e -q
+          --junitxml=/tmp/extras.xml
+      - name: No skip outside tests/known_skips.txt
+        # Runs after a test failure too, so one log shows both.
+        if: ${{ !cancelled() }}
+        run: uv run --no-project python scripts/check_skips.py /tmp/extras.xml
+
+  clean-clone:
+    # The README's first path, as a visitor gets it: tracked files only, a plain `uv sync` (no dev
+    # group, no extras, no key), then the local MCP server must list its tools and answer one search.
+    # Not gated by `changes`: a content-only PR can break the index build as easily as a code one.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Nothing but tracked files
+        run: test -z "$(git status --porcelain --ignored)"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --no-dev
+      - name: First search through the local MCP server
+        run: uv run --no-sync python scripts/smoke_clean_clone.py --min-tools 5 -- uv run --no-sync librarian mcp
+        env:
+          # No key and no hosted endpoint: the server must work alone.
+          ANTHROPIC_API_KEY: ""
+
   frontend:
     # The React graph/courses/chat UI. Separate job: the shared python-ci workflow
     # knows nothing about Node, and the two suites have no shared setup.

@@ -6,7 +6,8 @@ The host itself can be created with Terraform or OpenTofu from `infra/` (one ins
 applied): see [`infra/README.md`](../../infra/README.md). It stops at an empty `/srv/librarian`; the steps below start there.
 
 1. `git clone <repo> /srv/librarian && cd /srv/librarian`
-2. `cp .env.example .env` and set: `LIBRARIAN_DOMAIN`, `LIBRARIAN_PUBLIC_URL`, `POSTGRES_PASSWORD` (URL-safe),
+2. `cp .env.example .env` and set: `LIBRARIAN_DOMAIN`, `LIBRARIAN_PUBLIC_URL`, `POSTGRES_PASSWORD` (URL-safe), `GRAFANA_ADMIN_PASSWORD`
+   (the API refuses to start on a public URL while either still has its compose default, even when Grafana is not run),
    `LIBRARIAN_SESSION_SECRET`, `ANTHROPIC_API_KEY`, a login method (Google, GitHub, or `RESEND_API_KEY` +
    `EMAIL_FROM`), `LIBRARIAN_OWNER_EMAIL`, and `LIBRARIAN_IMAGE=ghcr.io/<owner>/librarian:sha-<short>`.
    For backups also set `LIBRARIAN_BACKUP_URL`, `LIBRARIAN_BACKUP_ENDPOINT_URL`, `LIBRARIAN_BACKUP_AGE_RECIPIENT` and

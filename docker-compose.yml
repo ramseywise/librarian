@@ -104,6 +104,8 @@ services:
       - LIBRARIAN_CONTENT_DIR=/app/content
       # User state (attempts, chat spend). POSTGRES_PASSWORD comes from .env or the shell.
       - DATABASE_URL=postgresql://librarian:${POSTGRES_PASSWORD:-librarian-dev}@postgres:5432/librarian
+      # Read by the startup check only: public mode refuses the default "admin" (Grafana gets it below).
+      - GRAFANA_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
       # The indexer service builds the index; the API only opens it.
       - LIBRARIAN_INDEX_AUTOBUILD=0
       # uvicorn workers per container. State is in Postgres and the index file, so 2+ is safe.

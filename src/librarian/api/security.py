@@ -241,11 +241,18 @@ class Reservation:
     held: bool
 
 
-class ChatLimiter:
-    """Per-process burst guard plus the shared per-UTC-day spend caps for the chat route.
+# Most users the chat burst guard tracks at once; it bounds the guard's memory.
+BURST_MAX_KEYS = 10_000
 
-    The requests-per-window limit (`_hits`) is per process on purpose: with N workers a client can
-    send up to N times the limit. The spend caps, which bound the cost, are the shared ones.
+
+class ChatLimiter:
+    """Per-process, per-user burst guard plus the shared per-UTC-day spend caps for the chat route.
+
+    The requests-per-window limit (`_hits`) is kept per user (the signed-in user's id, else the
+    client address), so one user cannot use up another's allowance. It is per process on purpose:
+    with N workers a client can send up to N times the limit. The state is bounded: keys idle for a
+    window are dropped, and past `BURST_MAX_KEYS` live keys the least recently active one goes.
+    The spend caps, which bound the cost, are the shared ones.
 
     Spend is a row per user and day; the global cap is their sum. The engine is looked up on
     each call unless one is given, so two limiters on one database behave as two workers.
@@ -253,10 +260,23 @@ class ChatLimiter:
 
     def __init__(self, engine: Engine | None = None) -> None:
         self._engine = engine
-        self._hits: deque[float] = deque()
+        self._hits: dict[str, deque[float]] = {}
 
     def _db(self) -> Engine:
         return self._engine or get_engine()
+
+    def _burst_window(self, key: str, now: float, window: float) -> deque[float]:
+        """The key's recent request times, with expired ones and idle keys dropped first."""
+        for k in [k for k, q in self._hits.items() if not q or now - q[-1] >= window]:
+            del self._hits[k]
+        hits = self._hits.get(key)
+        if hits is None:
+            while len(self._hits) >= BURST_MAX_KEYS:
+                del self._hits[min(self._hits, key=lambda k: self._hits[k][-1])]
+            hits = self._hits[key] = deque()
+        while hits and now - hits[0] >= window:
+            hits.popleft()
+        return hits
 
     @staticmethod
     def _today() -> date:
@@ -310,6 +330,7 @@ class ChatLimiter:
         user_id: str | None = None,
         user_cap: bool = False,
         max_output_tokens: int = 0,
+        client: str | None = None,
     ) -> Reservation:
         """Count one chat request and hold its estimated cost, or raise 429 saying which limit was hit.
 
@@ -322,15 +343,16 @@ class ChatLimiter:
         cannot be checked is not a cap). With both caps at 0 nothing is read or held.
 
         `user_cap` applies the per-user budget to `user_id` (members; admins have only the global cap).
+        The burst window is keyed by `user_id`, else `client` (an address), else one shared key.
         """
         now = time.monotonic() if now is None else now
         limit, window = settings.chat_rate_limit, settings.chat_rate_window_s
         wait = 0
+        hits: deque[float] | None = None
         if limit > 0:
-            while self._hits and now - self._hits[0] >= window:
-                self._hits.popleft()
-            if len(self._hits) >= limit:
-                wait = max(1, int(window - (now - self._hits[0])) + 1)
+            hits = self._burst_window(user_id or client or "", now, window)
+            if len(hits) >= limit:
+                wait = max(1, int(window - (now - hits[0])) + 1)
                 raise HTTPException(
                     status_code=429,
                     detail=f"Too many chat requests: {limit} per {window}s. Retry in {wait}s.",
@@ -342,8 +364,8 @@ class ChatLimiter:
             user_id=user_id,
             user_cap=user_cap,
         )
-        if limit > 0:
-            self._hits.append(now)
+        if hits is not None:
+            hits.append(now)
         return held
 
     def reserve(
