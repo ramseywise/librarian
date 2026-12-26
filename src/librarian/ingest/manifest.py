@@ -101,6 +101,35 @@ def _withdrawal(entry: dict | None) -> dict:
     return {k: v for k, v in (entry or {}).items() if k in ("withdrawn_at", "withdrawn_reason")}
 
 
+PRIOR_KEEP = 10  # replaced entries kept per source; older ones drop off the front
+
+
+def _prior(entry: dict | None) -> dict:
+    """The entry being replaced, appended to its own `prior` list (expand-only; flat, oldest first).
+
+    Keeps the newest `PRIOR_KEEP`, so a source recompiled often does not grow the manifest without
+    end. Readers that do not know `prior` ignore it. Empty when there was no earlier entry.
+    """
+    if not entry:
+        return {}
+    earlier = [dict(e) for e in entry.get("prior", [])]
+    kept = [*earlier, {k: v for k, v in entry.items() if k != "prior"}][-PRIOR_KEEP:]
+    return {"prior": kept}
+
+
+def withdrawn_sources() -> list[dict[str, str]]:
+    """Public raw sources marked withdrawn, as `{path, withdrawn_at}`, sorted by path.
+
+    A release manifest carries this list (#242) so a host can refuse to bring back a page that
+    cites one. Paths under a `private/` directory are left out: a release never names them.
+    """
+    return [
+        {"path": rel, "withdrawn_at": str(e["withdrawn_at"])}
+        for rel, e in sorted(_load().items())
+        if e.get("withdrawn_at") and "private" not in Path(rel).parts
+    ]
+
+
 def ingested_on(entry: dict) -> str:
     """The date an entry was compiled; the old key `ingested` is still read (see `migrate_keys`)."""
     return str(entry.get("ingested_at") or entry.get("ingested") or "unknown date")
@@ -168,6 +197,7 @@ def mark(path: str | Path, wiki_pages: list[str], run_id: str | None = None) -> 
             "wiki_pages": wiki_pages,
             "run_id": run_id or new_run_id(),
             **_withdrawal(entries.get(rel)),
+            **_prior(entries.get(rel)),
         }
         _save(entries)
 
@@ -231,6 +261,7 @@ class ManifestSession:
             "wiki_pages": wiki_pages,
             "run_id": self.run_id,
             **_withdrawal(self._entries.get(rel)),
+            **_prior(self._entries.get(rel)),
         }
         self._dirty = True
 

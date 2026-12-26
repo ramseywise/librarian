@@ -249,11 +249,18 @@ def find_references(symbol_or_path: str, repo: str = "") -> list[dict]:
 @app.get("/api/callers")
 def find_callers(symbol_name: str, repo: str = "") -> list[dict]:
     """Symbols that call a given symbol name, ranked by weight (fan-out for
-    ambiguous names — see codemap-code-index.md on the one-edge-per-match policy)."""
+    ambiguous names — see codemap-code-index.md on the one-edge-per-match policy).
+    `resolution` is 'exact', 'ambiguous' (the callee name has several definitions, so this edge
+    may be a guess) or null (resolved before the column existed: re-run the indexer)."""
     con = _con()
     try:
-        sql = """
-            SELECT caller.name, caller.kind, f.rel_path, f.repo_id, e.weight
+        # A read-only open does not migrate: an index built before the column reads as null.
+        has_resolution = any(
+            r[1] == "resolution" for r in con.execute("PRAGMA table_info(edges)").fetchall()
+        )
+        resolution_col = "e.resolution" if has_resolution else "NULL"
+        sql = f"""
+            SELECT caller.name, caller.kind, f.rel_path, f.repo_id, e.weight, {resolution_col}
             FROM edges e
             JOIN files f ON f.file_id = e.src_file_id
             LEFT JOIN symbols caller ON caller.symbol_id = e.src_symbol_id
@@ -274,6 +281,7 @@ def find_callers(symbol_name: str, repo: str = "") -> list[dict]:
             "rel_path": r[2],
             "repo_id": r[3],
             "weight": r[4],
+            "resolution": r[5],
         }
         for r in rows
     ]

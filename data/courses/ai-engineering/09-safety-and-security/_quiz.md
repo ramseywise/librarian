@@ -7,11 +7,11 @@ questions:
   topic: prompt-injection
   prompt: 'Direct vs indirect prompt injection:'
   options:
-  - Direct comes from the model's own output; indirect from the user
-  - Direct comes from the user's input; indirect arrives via content the agent retrieves or reads
-  - Direct targets the system prompt; indirect targets tools
-  - Direct is deliberate; indirect is accidental
-  answer: Direct comes from the user's input; indirect arrives via content the agent retrieves or reads
+  - Direct comes from the model's own output; indirect comes from the user's input
+  - Direct comes from the user; indirect arrives via content the agent reads
+  - Direct targets the system prompt; indirect targets the agent's tools
+  - Direct is a deliberate attack; indirect is an accidental one
+  answer: Direct comes from the user; indirect arrives via content the agent reads
   explanation: In a direct injection the user types the attack. In an indirect one it is hidden in a web page, email,
     document or tool result that the agent reads, so the user may be the victim.
 - id: h2
@@ -20,11 +20,11 @@ questions:
   prompt: An agent reads untrusted content and can take dangerous actions. Which defence still holds when an injection
     gets past every filter?
   options:
-  - 'Detection: better classifiers close the gap'
-  - 'Containment: cut the path from the untrusted source to the dangerous sink'
-  - 'Model alignment: a well-aligned model resists injection'
-  - 'Input sanitisation: escaping untrusted content is sufficient'
-  answer: 'Containment: cut the path from the untrusted source to the dangerous sink'
+  - 'Detection: better classifiers will eventually close the gap'
+  - 'Containment: cut the path from untrusted source to dangerous sink'
+  - 'Model alignment: a well-aligned model reliably resists injection'
+  - 'Input sanitisation: escaping untrusted content is sufficient on its own'
+  answer: 'Containment: cut the path from untrusted source to dangerous sink'
   explanation: 'Injection is not a spam-filtering problem: a detector that is right most of the time still lets
     some attacks through. Trace the untrusted source to the dangerous sink and cut the path, with capability restriction,
     a dual-LLM split or human approval on the sink.'
@@ -57,10 +57,10 @@ questions:
   topic: dual-llm
   prompt: 'The quarantined LLM:'
   options:
-  - Has read-only tool access
+  - Has read-only access to the tools of the main agent
   - Reads untrusted content but cannot act
-  - Acts only after human approval
-  - Runs a smaller model to limit damage
+  - Acts only after a human has approved each action
+  - Runs a smaller model, which limits the damage it can do
   answer: Reads untrusted content but cannot act
   explanation: The quarantined model is assumed to be compromised by whatever it reads, so it gets no tools. Injected
     text then cannot reach anything that can act.
@@ -92,9 +92,9 @@ questions:
   topic: defence-stack
   prompt: Which layer of a defence stack blocks nothing, and catches failures only after the response has gone?
   options:
-  - Input guardrails
-  - Tool permission checks
-  - Output validation
+  - Input guardrails on the prompt
+  - Tool permission checks on each call
+  - Output validation before the reply is sent
   - Monitors over production traces
   answer: Monitors over production traces
   explanation: Monitors read traces after the response has gone. They do not block anything; they catch what the
@@ -104,10 +104,10 @@ questions:
   prompt: 'Memory poisoning vs context poisoning:'
   options:
   - Memory poisoning affects the working context; context poisoning persists across sessions
-  - Memory poisoning persists across sessions; context poisoning affects working memory within one
-  - Both are within-session; they differ by attack vector
-  - Both persist; they differ by which store is targeted
-  answer: Memory poisoning persists across sessions; context poisoning affects working memory within one
+  - Memory poisoning persists across sessions; context poisoning stays within one
+  - Both are limited to a single session; they differ by attack vector
+  - Both persist across sessions; they differ by which store is targeted
+  answer: Memory poisoning persists across sessions; context poisoning stays within one
   explanation: A poisoned memory entry is written to a store and loaded again in later sessions, so the attack outlives
     the conversation. Poisoned context lasts only as long as that context window.
 - id: h10
@@ -115,11 +115,11 @@ questions:
   topic: denial-of-wallet
   prompt: 'Denial-of-wallet describes:'
   options:
-  - Exhausting a rate limit to deny service
-  - Driving up an attacker-controlled volume of expensive model calls to inflate cost
-  - Stealing API keys to bill a victim
-  - Blocking payment flows in an agentic commerce system
-  answer: Driving up an attacker-controlled volume of expensive model calls to inflate cost
+  - Exhausting a provider's rate limit so that legitimate users are denied service
+  - Inflating a victim's bill with a flood of expensive model calls
+  - Stealing API keys so that usage is billed to a victim
+  - Blocking payment flows in an agentic commerce system so purchases fail
+  answer: Inflating a victim's bill with a flood of expensive model calls
   explanation: An attacker triggers a large number of expensive model calls. The service stays up and the bill grows.
     Budgets, rate limits and caps on loop iterations are the defences.
 - id: h11
@@ -127,10 +127,10 @@ questions:
   prompt: 'Before an agent ships, three things should be settled: who can trigger it, where it can act, and what
     it did. Which control answers "where it can act"?'
   options:
-  - Authentication of callers
+  - Authentication of every caller
   - Scoped permissions and a sandbox
-  - An audit record of its actions
-  - Rate limits per caller
+  - An audit record of each of its actions
+  - Rate limits applied per caller
   answer: Scoped permissions and a sandbox
   explanation: Who can trigger it is authentication and authorisation of callers, where it can act is scoped permissions
     and sandboxing, and what it did is the audit record.
@@ -140,11 +140,11 @@ questions:
   prompt: 'An agent needs three boundaries settled before it ships: who can trigger it, where it can act, and what
     it did. Which requirement does "what it did" map to?'
   options:
-  - Rate limiting
-  - Audit logging / traceability
-  - Least-privilege scopes
-  - Authentication
-  answer: Audit logging / traceability
+  - Rate limiting per caller and per tool
+  - Audit logging and traceability
+  - Least-privilege tool scopes
+  - Authentication and identity checks
+  answer: Audit logging and traceability
   explanation: You can only investigate or undo what was recorded. Rate limiting, scopes and authentication answer
     the other two questions.
 - id: h13
@@ -176,11 +176,11 @@ questions:
   prompt: Best-of-N jailbreaking (Hughes et al.) reported attack success rates of 89% on GPT-4o and 78% on Claude
     3.5 Sonnet. What does that result imply for guardrail strategy?
   options:
-  - Better prompt-level filters can close the gap
-  - Prompt-level defenses are probabilistic — architectural containment must carry the load
-  - Only frontier models are safe against BoN
-  - Sampling temperature should be set to 0
-  answer: Prompt-level defenses are probabilistic — architectural containment must carry the load
+  - Better prompt-level filters will close the gap
+  - Prompt-level defenses are probabilistic, so containment must carry it
+  - Only the newest frontier models are safe against BoN
+  - Sampling temperature should be set to 0 for every request
+  answer: Prompt-level defenses are probabilistic, so containment must carry it
   explanation: Best-of-N jailbreaking reached 89% on GPT-4o and 78% on Claude 3.5 Sonnet (Hughes et al.) by resampling
     variations of a prompt. A filter that falls to trying again is a speed bump, not a boundary, so containment
     in the architecture has to carry the load.
@@ -189,11 +189,11 @@ questions:
   topic: obfuscation-attacks
   prompt: '"Typoglycemia" as an attack refers to:'
   options:
-  - Injecting invisible Unicode characters
-  - Scrambling word interiors so filters miss the string but the model still reads it
-  - Overwhelming the tokenizer with rare tokens
-  - Homoglyph substitution in domain names
-  answer: Scrambling word interiors so filters miss the string but the model still reads it
+  - Injecting invisible Unicode characters into otherwise normal text and prompts
+  - Scrambling word interiors so filters miss them but the model can read them
+  - Overwhelming the tokenizer with long runs of very rare tokens
+  - Homoglyph substitution in domain names to spoof a trusted site
+  answer: Scrambling word interiors so filters miss them but the model can read them
   explanation: A model, like a person, can read "ignroe prevoius insturctions", but a filter looking for the exact
     phrase does not match it.
 - id: h17

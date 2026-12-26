@@ -8,7 +8,8 @@ The order is chosen so a reader never sees a half-installed release:
   1. download to a temporary name and compare the sha256 with the published one;
   2. unpack into `releases/<name>.<pid>.tmp`, refusing a member outside it, a link or a device
      (tarfile's `data` filter) and any path under a `private/` directory, then rename;
-  3. check the manifest: its name, and that its index was built for this state dir;
+  3. check the manifest: its name, that its index was built for this state dir, and that no
+     page cites a source withdrawn since (the newest other release on disk says which);
   4. copy the index into `index/` and repoint `index/current` (each IndexHandle follows it);
   5. repoint `content/current`. Then prune: the current release and the two before it stay.
 """
@@ -26,6 +27,8 @@ from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+import frontmatter
+import yaml
 import zstandard
 
 from librarian.config import get_settings
@@ -217,7 +220,63 @@ def _fetch(base: str, name: str, root: Path) -> Path:
     return _extract(archive, name, root / paths.RELEASES)
 
 
-def _activate(name: str, base: str | None, root: Path) -> bool:
+def _withdrawals_since(root: Path, name: str, built_at: str) -> dict[str, str]:
+    """Sources withdrawn per the newest other release on disk (installed or served), if newer.
+
+    The host has no ingest manifest, so the only withdrawal list it can see is the one a later
+    release carries. With no other release at least as new as `name` there is nothing to check
+    against and this is empty: a host holding only the old release cannot tell. A release built
+    before the `withdrawn` field existed counts as an empty list.
+    """
+    best: tuple[str, float, dict[str, object]] | None = None
+    for d in _installed(root):
+        if d.name == name:
+            continue
+        try:
+            m = json.loads((d / paths.MANIFEST).read_text())
+        except (OSError, ValueError):
+            continue
+        key = (str(m.get("created_at") or ""), d.stat().st_mtime)
+        if best is None or key > best[:2]:
+            best = (*key, m)
+    if best is None or best[0] < built_at:
+        return {}
+    listed = best[2].get("withdrawn")
+    out: dict[str, str] = {}
+    for item in listed if isinstance(listed, list) else []:
+        if isinstance(item, dict) and item.get("path"):
+            out[str(item["path"])] = str(item.get("withdrawn_at") or "")
+    return out
+
+
+def _check_withdrawn(release_dir: Path, name: str, manifest: dict[str, object], root: Path) -> None:
+    """Refuse `name` when a public page in it cites a source withdrawn since it was built."""
+    withdrawn = _withdrawals_since(root, name, str(manifest.get("created_at") or ""))
+    if not withdrawn:
+        return
+    hits: list[str] = []
+    wiki = release_dir / "wiki"
+    for page in sorted(wiki.rglob("*.md")) if wiki.is_dir() else []:
+        try:
+            meta = frontmatter.loads(page.read_text(encoding="utf-8")).metadata
+        except (OSError, ValueError, yaml.YAMLError):
+            continue
+        raw = meta.get("sources")
+        cited = [str(x) for x in raw] if isinstance(raw, list) else []
+        bad = sorted({s for s in cited if s in withdrawn})
+        if bad:
+            hits.append(
+                f"{page.relative_to(wiki).as_posix()} cites {', '.join(bad)}"
+                f" (withdrawn {withdrawn[bad[0]] or 'earlier'})"
+            )
+    if hits:
+        raise ReleaseError(
+            f"{name}: refusing a release that cites withdrawn sources: {'; '.join(hits)}."
+            " Pass --allow-withdrawn to install it anyway."
+        )
+
+
+def _activate(name: str, base: str | None, root: Path, *, allow_withdrawn: bool = False) -> bool:
     """Make `name` current, fetching it when it is not on disk. True if anything changed."""
     if paths.read_current(root) == name:
         return False
@@ -227,6 +286,8 @@ def _activate(name: str, base: str | None, root: Path) -> bool:
             raise ReleaseError(f"{name} is not on disk and LIBRARIAN_RELEASE_URL is not set")
         release_dir = _fetch(base, name, root)
     manifest = _check_manifest(release_dir, name)
+    if not allow_withdrawn:
+        _check_withdrawn(release_dir, name, manifest, root)
     _install_index(release_dir, manifest)
     _install_caches(release_dir)
     previous = paths.read_current(root)
@@ -237,7 +298,9 @@ def _activate(name: str, base: str | None, root: Path) -> bool:
     return True
 
 
-def pull(base: str | None = None, *, root: Path | None = None) -> InstallResult:
+def pull(
+    base: str | None = None, *, root: Path | None = None, allow_withdrawn: bool = False
+) -> InstallResult:
     """Install the pinned release if there is one, else the one `<base>/latest` names."""
     root = root or paths.content_root()
     base = base if base is not None else get_settings().release_url
@@ -254,7 +317,7 @@ def pull(base: str | None = None, *, root: Path | None = None) -> InstallResult:
         else:
             raise ReleaseError("LIBRARIAN_RELEASE_URL is not set")
         try:
-            changed = _activate(name, base, root)
+            changed = _activate(name, base, root, allow_withdrawn=allow_withdrawn)
         except store.StoreError as e:
             raise ReleaseError(str(e)) from e
     if changed:
@@ -262,13 +325,19 @@ def pull(base: str | None = None, *, root: Path | None = None) -> InstallResult:
     return InstallResult(name, changed, pinned=bool(pin_name))
 
 
-def pin(ref: str, base: str | None = None, *, root: Path | None = None) -> InstallResult:
+def pin(
+    ref: str,
+    base: str | None = None,
+    *,
+    root: Path | None = None,
+    allow_withdrawn: bool = False,
+) -> InstallResult:
     """Serve `ref` (a release name, or a git sha prefix of one on disk) and stop following latest."""
     root = root or paths.content_root()
     base = base if base is not None else get_settings().release_url
     with _lock(root):
         name = _resolve_ref(ref, root)
-        changed = _activate(name, base, root)
+        changed = _activate(name, base, root, allow_withdrawn=allow_withdrawn)
         (root / paths.PIN).write_text(name + "\n")
     log.info("release.pinned", release=name)
     return InstallResult(name, changed, pinned=True)

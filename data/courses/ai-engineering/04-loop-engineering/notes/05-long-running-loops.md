@@ -159,16 +159,22 @@ A complete, guarded script (save it as `ralph.sh`):
 
 ```bash
 #!/usr/bin/env bash
-# Usage: SCORE_CMD='pytest -q | tail -1' ./ralph.sh PROMPT.md
-#   SCORE_CMD prints one number (higher is better) as its last line.
-#   DONE_CMD (optional) exits 0 when the goal is met; defaults to SCORE_CMD.
+# Usage: SCORE_CMD='pytest -q | grep -Eo "[0-9]+ passed" | cut -d" " -f1' ./ralph.sh PROMPT.md
+#   SCORE_CMD prints one bare number (higher is better) as its last line: here the passed-test count.
+#   DONE_CMD (optional) exits 0 when the goal is met, e.g. DONE_CMD='pytest -q'. Unset, only the caps
+#   and the stall check stop the loop (SCORE_CMD exits 0 whenever it prints a number, so it cannot double as one).
 set -euo pipefail
 PROMPT_FILE="${1:?usage: ralph.sh PROMPT.md}"
 MAX_ITERS="${MAX_ITERS:-20}"; MAX_MINUTES="${MAX_MINUTES:-60}"; STALL_LIMIT="${STALL_LIMIT:-3}"
-SCORE_CMD="${SCORE_CMD:?set SCORE_CMD}"; DONE_CMD="${DONE_CMD:-$SCORE_CMD}"
+SCORE_CMD="${SCORE_CMD:?set SCORE_CMD}"; DONE_CMD="${DONE_CMD:-}"
 AGENT_CMD="${AGENT_CMD:-claude -p}"; LOG="${LOG:-ralph.log}"
 
-score() { bash -c "$SCORE_CMD" 2>/dev/null | tail -1 | grep -Eo '[0-9]+(\.[0-9]+)?' | tail -1 || echo 0; }
+score() {   # one bare number, sign and exponent allowed; anything else stops the loop
+  local out; out=$(bash -c "$SCORE_CMD" 2>/dev/null) || { echo "scorer broken" >&2; exit 1; }
+  out=$(tail -1 <<< "$out")
+  [[ $out =~ ^-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$ ]] || { echo "scorer broken" >&2; exit 1; }
+  echo "$out"
+}
 log()   { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG"; }
 
 deadline=$(( $(date +%s) + MAX_MINUTES * 60 ))
@@ -186,7 +192,7 @@ for ((i = 1; i <= MAX_ITERS; i++)); do
   else
     stall=$((stall + 1)); log "pass=$i score=$now no change"   # no movement
   fi
-  bash -c "$DONE_CMD" >/dev/null 2>&1 && { log "DONE"; exit 0; }   # scorekeeper, not the agent
+  [[ -n $DONE_CMD ]] && bash -c "$DONE_CMD" >/dev/null 2>&1 && { log "DONE"; exit 0; }   # scorekeeper, not the agent
   (( stall >= STALL_LIMIT )) && { log "STOP stalled; escalate"; exit 3; }
 done
 log "STOP iteration cap; escalate"; exit 1             # a cap is not success

@@ -44,16 +44,19 @@ import structlog
 
 from librarian.config import discover_root
 from librarian.log_config import configure_logging
+from librarian.sanitize import code_span, sanitize_text
 
 log = structlog.get_logger()
 
 WATCH_FILE = Path(__file__).with_name("watch_repos.txt")
 MIRROR_DIRNAME = ".codemap_watch"
 STATE_FILENAME = "state.json"
+WATCHLIST_FILENAME = "watch_repos.txt"
 REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9_.-]+$")
 CLONE_TIMEOUT_S = 600
 GIT_TIMEOUT_S = 120
 MAX_LOG_LINES = 40
+MAX_SUBJECT_CHARS = 200
 CANDIDATES_FILENAME = "candidates.md"
 AUDITS_DIRNAME = "audits"
 BACKLOG_FILENAME = "backlog.md"
@@ -118,6 +121,9 @@ def parse_watchlist(text: str) -> list[WatchedRepo]:
 
 def load_watchlist(path: Path | None = None) -> list[WatchedRepo]:
     path = path or WATCH_FILE
+    local = mirror_dir() / WATCHLIST_FILENAME
+    if path == WATCH_FILE and os.environ.get("CODEMAP_WATCH_DIR") and local.is_file():
+        path = local  # a mirror directory that brings its own list (the injection check's fixture)
     return parse_watchlist(path.read_text()) if path.is_file() else []
 
 
@@ -241,7 +247,10 @@ def changes(repo: WatchedRepo, mirror: Path, state: dict[str, dict[str, str]]) -
     if not audited:
         return f"{title}never audited; HEAD {head[:12]}; read it as a whole at {checkout}\n"
     span = f"{audited}..{head}"
-    commits = (_git(["log", "--oneline", "--no-decorate", span], cwd=checkout) or "").splitlines()
+    raw = _git(["log", "--oneline", "--no-decorate", span], cwd=checkout) or ""
+    # Subjects are the upstream author's text: stripped of invisible characters, capped, and shown
+    # in a code span so a backtick or a Markdown heading in one cannot reshape the report.
+    commits = [code_span(line, MAX_SUBJECT_CHARS) for line in raw.splitlines()]
     stat = _git(["diff", "--stat", "--stat-width=100", span], cwd=checkout) or ""
     shown = commits[:MAX_LOG_LINES]
     more = f"... and {len(commits) - len(shown)} more\n" if len(commits) > len(shown) else ""
@@ -306,7 +315,7 @@ def starred() -> list[tuple[str, str]] | None:
 
 def _scope_text(description: str) -> str:
     """One line, no column separator, capped: a description is someone else's text."""
-    return " ".join(description.replace("|", "/").split())[:100] or "starred"
+    return sanitize_text(description.replace("|", "/"), 100) or "starred"
 
 
 def sync_stars(path: Path, stars: list[tuple[str, str]]) -> list[str]:

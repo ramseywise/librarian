@@ -223,6 +223,31 @@ def problems_in(path: Path, lessons: set[str], subjects: set[str] | None = None)
     return out
 
 
+LONGEST_MARGIN = 0.20  # the answer is a giveaway when it is this much longer than the next longest
+
+
+def warnings_in(path: Path) -> list[str]:
+    """Style warnings for one `_quiz.md` (they never fail the check): the length cue.
+
+    A question warns when its answer is the single longest option by more than `LONGEST_MARGIN`
+    (characters) over the next longest. Position is not checked: the quiz and intake views both
+    shuffle options, so the file's order never reaches a learner. Questions that do not parse,
+    and worked problems, are skipped.
+    """
+    out: list[str] = []
+    for i, item in enumerate(_raw_questions(path), 1):
+        q, found = parse_question(item)
+        if q is None or found or q.worked:
+            continue
+        others = sorted((len(o) for o in q.options if o != q.answer), reverse=True)
+        if len(q.answer) > others[0] * (1 + LONGEST_MARGIN):
+            out.append(
+                f"question {i}: answer is the longest option ({len(q.answer)} chars against "
+                f"{others[0]} for the next longest)"
+            )
+    return out
+
+
 def public_payload(q: Question, lesson_title: str | None) -> dict[str, Any]:
     """What a quiz sends the client: the question, never the key, the explanation or the hint."""
     return {

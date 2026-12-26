@@ -26,6 +26,7 @@ from pathlib import Path
 import zstandard
 
 from librarian.config import discover_root, get_release, get_settings
+from librarian.ingest.manifest import withdrawn_sources
 from librarian.log_config import get_logger
 from librarian.release import paths
 
@@ -211,6 +212,8 @@ def build(
         "serve_root": str(settings.var_dir.resolve()),
         "index": f"index/{index_file}" if index_file else None,
         "files": counts,
+        # Sources withdrawn when this was built; a host checks an older release against it (#242).
+        "withdrawn": withdrawn_sources(),
     }
     (stage / paths.MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n")
     assert_no_private(stage)

@@ -107,7 +107,7 @@ Deep Agents ships all four as defaults on top of the LangGraph runtime: a `write
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="anthropic:claude-sonnet-4-6",
+    model="anthropic:claude-sonnet-5-5",
     tools=[search, fetch_page],           # your domain tools
     memory=["./AGENTS.md"],               # always loaded, unlike skills
     system_prompt="You are a research analyst.",

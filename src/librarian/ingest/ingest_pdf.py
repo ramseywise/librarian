@@ -9,6 +9,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import pdfplumber
@@ -29,23 +30,49 @@ class Settings(BaseSettings):
     dropbox_pdf_path: Path = Path("~/Dropbox/research-pdfs").expanduser()
 
 
+class NoTextError(RuntimeError):
+    """The PDF has no extractable text on any page (a scan); nothing was written."""
+
+
 def extract_pdf(pdf_path: Path, out_dir: Path) -> Path:
-    """Extract text from a PDF and write to raw/pdfs/<stem>.md."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{pdf_path.stem}.md"
+    """Extract text from a PDF and write to raw/pdfs/<stem>.md.
 
-    log.info("extracting_pdf", source=str(pdf_path), dest=str(out_path))
+    Pages with no text are listed in the frontmatter (`empty_pages`). A PDF with no text at all
+    raises `NoTextError` and writes nothing.
+    """
+    log.info("extracting_pdf", source=str(pdf_path))
 
+    pages: list[str] = []
+    empty: list[int] = []
     with pdfplumber.open(pdf_path) as pdf:
-        pages = []
+        total = len(pdf.pages)
         for i, page in enumerate(pdf.pages, 1):
             text = page.extract_text() or ""
             if text.strip():
                 pages.append(f"<!-- Page {i} -->\n{text}")
+            else:
+                empty.append(i)
 
-    content = f"# {pdf_path.stem}\n\n**Source:** {pdf_path}\n\n---\n\n" + "\n\n---\n\n".join(pages)
+    if not pages:
+        log.error("pdf_has_no_text", source=str(pdf_path), total_pages=total, empty_pages=empty)
+        raise NoTextError(f"{pdf_path}: no extractable text on any of {total} pages (scanned?)")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"{pdf_path.stem}.md"
+    frontmatter = f"---\ntotal_pages: {total}\nempty_pages: {empty}\n---\n\n"
+    content = (
+        frontmatter
+        + f"# {pdf_path.stem}\n\n**Source:** {pdf_path}\n\n---\n\n"
+        + "\n\n---\n\n".join(pages)
+    )
     out_path.write_text(content, encoding="utf-8")
-    log.info("extracted_pdf", pages=len(pages), dest=str(out_path))
+    log.info(
+        "extracted_pdf",
+        total_pages=total,
+        kept_pages=len(pages),
+        empty_pages=empty,
+        dest=str(out_path),
+    )
     return out_path
 
 
@@ -65,6 +92,7 @@ class PdfScraper(ScraperBase):
             log.info("found_pdfs", count=len(pdfs), source=str(settings.dropbox_pdf_path))
 
         written: list[Path] = []
+        failed: list[Path] = []
         for pdf in pdfs:
             if dry_run:
                 out_path = self.output_dir / f"{pdf.stem}.md"
@@ -74,6 +102,10 @@ class PdfScraper(ScraperBase):
             try:
                 out = extract_pdf(pdf, self.output_dir)
                 written.append(out)
+            except NoTextError as exc:
+                log.error("pdf_has_no_text", path=str(pdf))
+                print(f"error: {exc}", file=sys.stderr)
+                failed.append(pdf)
             except Exception:
                 log.exception("pdf_extraction_failed", path=str(pdf))
 
@@ -82,6 +114,10 @@ class PdfScraper(ScraperBase):
             print(f"\nExtracted {len(written)} PDFs to {self.output_dir}/")
             print("Run /ingest raw/pdfs/ in Claude Code to compile into wiki.")
 
+        if failed:
+            names = ", ".join(str(p) for p in failed)
+            print(f"error: no text extracted from: {names}", file=sys.stderr)
+            sys.exit(1)
         return written
 
     @classmethod

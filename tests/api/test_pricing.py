@@ -101,3 +101,36 @@ def test_pricing_check_fails_for_a_model_missing_from_the_table(
     finally:
         monkeypatch.undo()
         get_settings.cache_clear()
+
+
+def test_pricing_check_passes_while_the_review_is_fresh(monkeypatch: pytest.MonkeyPatch) -> None:
+    import librarian.pricing as pricing
+
+    monkeypatch.setattr(pricing, "review_age_days", lambda today=None: 0)
+    assert pricing.main(["check"]) == 0
+
+
+def test_pricing_check_fails_once_the_review_is_stale(monkeypatch: pytest.MonkeyPatch) -> None:
+    import librarian.pricing as pricing
+
+    monkeypatch.setattr(pricing, "review_age_days", lambda today=None: pricing.MAX_AGE_DAYS + 1)
+    assert pricing.main(["check"]) == 1
+
+
+def test_cartographer_costs_sessions_from_the_one_price_table() -> None:
+    from librarian.tools.cartographer import enrich
+
+    # No second table: the module's cost comes from librarian.pricing.
+    assert not hasattr(enrich, "_MODEL_PRICING")
+    # Opus 4.7 is $5 / $25 / $0.50 read / $6.25 write; the old cartographer table said $15 / $75.
+    m = 1_000_000
+    assert enrich._compute_cost(m, m, m, m, "claude-opus-4-7") == pytest.approx(5 + 25 + 6.25 + 0.5)
+    assert enrich._compute_cost(m, 0, 0, 0, "claude-haiku-4-5-20251001") == pytest.approx(1.0)
+
+
+def test_cartographer_prices_unknown_ids_by_longest_prefix_then_fallback() -> None:
+    from librarian.tools.cartographer import enrich
+
+    assert enrich._pricing_model("claude-opus-5-5[1m]") == "claude-opus-5-5"
+    assert enrich._pricing_model("") == "claude-sonnet-4-6"
+    assert enrich._pricing_model("some-other-model") == "claude-sonnet-4-6"

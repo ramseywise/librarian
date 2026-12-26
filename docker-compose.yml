@@ -95,6 +95,9 @@ services:
         required: false
     environment:
       - SERVE_COURSE_SOURCES=false
+      # Set to 1 only by `./librarian upgrade` when it rolls back: the entrypoint then skips `db upgrade`
+      # for a database ahead of this image instead of refusing to start.
+      - LIBRARIAN_DB_AHEAD_OK
       # Also taken from the shell, so `LIBRARIAN_API_TOKEN=... docker compose up` works without .env.
       - LIBRARIAN_API_TOKEN
       # Prebuilt decks shipped by `make deploy-content` (content/slides/); the API never builds them.

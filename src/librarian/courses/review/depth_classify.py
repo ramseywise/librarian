@@ -30,7 +30,7 @@ from typing import Any
 import anthropic
 import yaml
 
-from librarian.config import get_settings
+from librarian.config import LLM_CLIENT_TIMEOUT_S, get_settings
 from librarian.courses import depth
 from librarian.courses.checks.common import is_private, split_front
 from librarian.courses.review.depth_score import headings_of, read_predictions
@@ -199,7 +199,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     out = args.out or settings.review_dir / "depth" / f"{date.today().isoformat()}-{model}.jsonl"
     done = read_predictions(out) if out.exists() else {}
     todo = [p for p in paths if not depth.depth_of(done.get(p, {}).get("depth"))]
-    client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
+    client = anthropic.Anthropic(api_key=settings.anthropic_api_key, timeout=LLM_CLIENT_TIMEOUT_S)
     system = system_prompt(settings.root)
 
     def one(path: str) -> dict[str, Any]:

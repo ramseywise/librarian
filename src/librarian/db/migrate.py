@@ -57,3 +57,13 @@ def pending(engine: Engine) -> list[str]:
     applied = {r.revision for c in current for r in script.iterate_revisions(c, "base")}
     ordered = [r.revision for r in script.walk_revisions()][::-1]  # base first
     return [rev for rev in ordered if rev not in applied]
+
+
+def revisions(engine: Engine) -> tuple[list[str], list[str]]:
+    """(the database's current revisions, this code's head revisions). Read-only."""
+    cfg = Config()
+    cfg.set_main_option("script_location", str(_HERE / "migrations"))
+    heads = list(ScriptDirectory.from_config(cfg).get_heads())
+    with engine.connect() as conn:
+        current = list(MigrationContext.configure(conn).get_current_heads())
+    return current, heads

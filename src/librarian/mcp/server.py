@@ -36,7 +36,7 @@ from fastmcp import FastMCP
 
 from librarian import retrieval
 from librarian.agent.mcp_adapter import register
-from librarian.agent.tools import MCP, Tool, ToolContext, tools_for
+from librarian.agent.tools import INVALID_ARGUMENTS, MCP, Tool, ToolContext, ToolResult, tools_for
 from librarian.config import get_settings
 from librarian.log_config import configure_logging, get_logger
 from librarian.mcp import remote
@@ -55,16 +55,19 @@ FIRST_BUILD_WAIT_S = 45.0
 def _register(tool: Tool) -> None:
     """Expose a registry tool: run here, or by the API in remote mode."""
 
-    def run(args: Mapping[str, Any]) -> str:
+    def run(args: Mapping[str, Any]) -> str | ToolResult:
         settings = get_settings()
         if settings.remote_api_key and tool.remote_proxy:
-            return tool.refusal(args) or remote.call(settings, tool.name, args)
+            refused = tool.refusal(args)
+            if refused:
+                return ToolResult.error(INVALID_ARGUMENTS, refused, retryable=True)
+            return remote.call(settings, tool.name, args)
         try:
-            return tool.run(args, ToolContext(surface=MCP))
+            return tool.call(args, ToolContext(surface=MCP))
         except retrieval.IndexNotReadyError as exc:
             handle = retrieval.get_handle()
             if handle is not None and handle.wait_ready(FIRST_BUILD_WAIT_S):
-                return tool.run(args, ToolContext(surface=MCP))
+                return tool.call(args, ToolContext(surface=MCP))
             if handle is not None and handle.state == "building":
                 return (
                     "The search index is being built for the first time, which takes a few minutes. "

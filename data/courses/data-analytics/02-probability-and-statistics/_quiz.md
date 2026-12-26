@@ -53,11 +53,11 @@ questions:
   topic: central-limit-theorem
   prompt: What does the Central Limit Theorem state?
   options:
-  - Any large dataset is approximately Normally distributed
-  - The sample mean equals the population mean once n exceeds 30
-  - The variance of the data shrinks as n grows
-  - The mean of a large sample is approximately Normal even when the data are not
-  answer: The mean of a large sample is approximately Normal even when the data are not
+  - Any large dataset is approximately Normally distributed, whatever the source
+  - The sample mean equals the population mean once n exceeds 30 observations
+  - The variance of the data itself shrinks as n grows
+  - A large sample's mean is approximately Normal, whatever the data
+  answer: A large sample's mean is approximately Normal, whatever the data
   explanation: The theorem is about the distribution of the sample mean, not of the data. The raw data keep
     their shape.
 - id: l6
@@ -112,11 +112,11 @@ questions:
   topic: expectation
   prompt: 'E[X + Y] = E[X] + E[Y] holds when:'
   options:
-  - X and Y are independent
-  - X and Y have the same distribution
-  - Always, as long as both expectations exist
-  - X and Y are both Normal
-  answer: Always, as long as both expectations exist
+  - Only when X and Y are independent of each other
+  - Only when X and Y have the same distribution
+  - Always, if both expectations exist
+  - Only when X and Y are both Normal
+  answer: Always, if both expectations exist
   explanation: Linearity of expectation needs no independence. It is variances that need zero correlation to
     add.
 - id: l11
@@ -181,21 +181,21 @@ questions:
   topic: probability-density
   prompt: Can the value of a probability density function be greater than 1?
   options:
-  - 'Yes: only the area under the density must equal 1'
-  - 'No: probabilities cannot exceed 1'
-  - Only for discrete variables
-  - Only at the mean
-  answer: 'Yes: only the area under the density must equal 1'
+  - 'Yes: only the total area must equal 1'
+  - 'No: probabilities cannot exceed 1, so neither can a density'
+  - Only for discrete variables, where it is a mass
+  - Only at the mean of a Normal distribution
+  answer: 'Yes: only the total area must equal 1'
   explanation: A density is not a probability. Uniform(0, 0.5) has density 2 everywhere on its interval.
 - id: m1
   depth: core
   topic: p-value
   prompt: A test returns p = 0.03. What does that mean?
   options:
-  - There is a 3% chance the null hypothesis is true
-  - There is a 97% chance the effect is real
+  - There is a 3% chance that the null hypothesis is true, given the data we saw
+  - There is a 97% chance that the effect we measured is real
   - If the null were true, data this extreme or more would occur 3% of the time
-  - The effect size is 3%
+  - The effect size is 3% of the baseline value
   answer: If the null were true, data this extreme or more would occur 3% of the time
   explanation: A p-value is computed assuming the null is true. It is not the probability that the null is
     true, and it carries no information about effect size.
@@ -204,22 +204,22 @@ questions:
   topic: hypothesis-testing-errors
   prompt: What is a Type II error?
   options:
-  - Rejecting a null hypothesis that is true
-  - Failing to reject a null hypothesis that is false
-  - Using a one-sided test on two-sided data
-  - Running a test without a power calculation
-  answer: Failing to reject a null hypothesis that is false
+  - Rejecting a null hypothesis that is actually true
+  - Failing to reject a false null hypothesis
+  - Using a one-sided test on data that needs a two-sided test
+  - Running a test without a prior power calculation
+  answer: Failing to reject a false null hypothesis
   explanation: Type II is a missed effect, with rate β. Answer A is a Type I error.
 - id: m3
   depth: core
   topic: confidence-interval
   prompt: The 95% confidence interval for a lift is 0.2 to 1.8 points. Which statement is correct?
   options:
-  - There is a 95% probability the true lift is between 0.2 and 1.8
-  - 95% of users saw a lift between 0.2 and 1.8
-  - The result is not significant because the interval is wide
-  - Intervals built this way cover the true lift 95% of the time, and this one excludes zero
-  answer: Intervals built this way cover the true lift 95% of the time, and this one excludes zero
+  - There is a 95% probability that the true lift lies within this interval
+  - 95% of users saw a lift between 0.2 and 1.8 points each
+  - The result is not significant, because the interval is so wide
+  - Such intervals cover the true lift 95% of the time; this one excludes zero
+  answer: Such intervals cover the true lift 95% of the time; this one excludes zero
   explanation: The 95% describes the procedure over repeated experiments. Because the interval excludes zero,
     the result is significant at 5%.
 - id: m4
@@ -394,11 +394,11 @@ questions:
   prompt: A low-powered test of a real but small effect comes out significant. Why is the estimated effect likely
     to be larger than the true one?
   options:
-  - Low power raises the type I error rate above the chosen alpha
-  - Small samples bias the sample mean upwards
-  - The standard error is underestimated when power is low
-  - Only estimates far from zero clear the threshold, so the significant ones are a selection of the overestimates
-  answer: Only estimates far from zero clear the threshold, so the significant ones are a selection of the overestimates
+  - Low power raises the type I error rate above the chosen alpha level
+  - Small samples bias the sample mean upwards in every case
+  - The standard error is underestimated whenever the power is low
+  - Only estimates far from zero clear the threshold, so significant ones overestimate
+  answer: Only estimates far from zero clear the threshold, so significant ones overestimate
   explanation: The estimator is unbiased over all runs, but with low power the threshold sits well above the true
     effect, so only runs where noise pushed the estimate up reach significance. Conditioning on significance keeps
     those. It is the winner's curse, and the reason a replication often shows a smaller effect with nothing else

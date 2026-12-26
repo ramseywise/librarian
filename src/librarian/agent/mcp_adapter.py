@@ -15,9 +15,11 @@ from fastmcp.tools import Tool as FastMCPTool
 from fastmcp.tools import ToolResult as FastMCPToolResult
 from pydantic import PrivateAttr
 
-from librarian.agent.tools import Tool
+from librarian.agent.tools import Tool, ToolResult
 
-Runner = Callable[[Mapping[str, Any]], str]
+# Text, or a `ToolResult` when the call may fail: a failed one is served with the protocol's
+# error flag (`isError`) set, so a client can tell it from an answer.
+Runner = Callable[[Mapping[str, Any]], str | ToolResult]
 
 
 class _RegistryTool(FastMCPTool):
@@ -33,8 +35,12 @@ class _RegistryTool(FastMCPTool):
 
     async def run(self, arguments: dict[str, Any]) -> FastMCPToolResult:
         # Registry tools are synchronous (file and DuckDB reads): keep them off the event loop.
-        text = await asyncio.to_thread(self._runner, arguments)
-        return self.convert_result(text)
+        out = await asyncio.to_thread(self._runner, arguments)
+        if isinstance(out, ToolResult):
+            # fastmcp's `ToolResult.is_error` becomes `CallToolResult.isError` on the wire
+            # (fastmcp/tools/base.py, `ToolResult.to_mcp_result`).
+            return FastMCPToolResult(content=out.content, is_error=out.is_error)
+        return self.convert_result(out)
 
 
 def register(server: FastMCP, tool: Tool, run: Runner) -> None:

@@ -24,6 +24,7 @@ from librarian.db.attempt_rows import import_sqlite_attempts
 from librarian.db.cli import main as db_main
 from librarian.db.migrate import upgrade
 from librarian.pricing import TokenUsage
+from tests.db import spend_reservation_cases as spend_cases
 
 TS = "2026-01-01T12:00:00+00:00"
 
@@ -55,10 +56,11 @@ def test_migrations_upgrade_from_empty_and_are_idempotent(raw_engine: Engine) ->
         "intakes",
         "intake_responses",
         "placements",
+        "chat_reservations",
         "alembic_version",
     } <= names
     with raw_engine.connect() as conn:
-        assert conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar() == "0010"
+        assert conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar() == "0011"
     assert "last_seen_at" in {c["name"] for c in inspect(raw_engine).get_columns("users")}
     cols = {c["name"]: c for c in inspect(raw_engine).get_columns("attempts")}
     assert {"user_id", "ts", "event_key"} <= set(cols)
@@ -345,3 +347,11 @@ def test_db_check_exits_nonzero_when_the_database_cannot_be_read(
     monkeypatch.setattr(db_engine, "database_url", lambda: "sqlite:////nonexistent-dir/x.sqlite3")
     assert db_main(["check"]) == 1
     assert "cannot read the database" in capsys.readouterr().err
+
+
+# The reservation lifecycle (shared with tests/db/test_postgres.py, which runs the same checks there).
+
+
+@pytest.mark.parametrize("name", [n for n in dir(spend_cases) if n.startswith("check_")])
+def test_spend_reservation(name: str, tmp_path: Path) -> None:
+    getattr(spend_cases, name)(get_engine())

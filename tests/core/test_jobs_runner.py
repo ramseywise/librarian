@@ -7,7 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from librarian.jobs.runner import ALWAYS_DENIED, JOBS, Job, build_options, main, run_job
+from librarian.jobs.runner import (
+    ALWAYS_DENIED,
+    JOBS,
+    Job,
+    build_options,
+    main,
+    run_job,
+    without_session_marker,
+)
 
 
 def _glob(pattern: str) -> re.Pattern[str]:
@@ -232,3 +240,21 @@ def test_list_and_unknown(capsys: pytest.CaptureFixture[str]) -> None:
     assert "wiki-weekly" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         main(["nope"])
+
+
+def test_agent_runs_without_the_session_marker(monkeypatch: pytest.MonkeyPatch) -> None:
+    import os
+
+    monkeypatch.setenv("CLAUDECODE", "1")
+    with without_session_marker():
+        assert "CLAUDECODE" not in os.environ
+    assert os.environ["CLAUDECODE"] == "1"  # put back for the caller
+
+
+def test_session_marker_helper_is_harmless_when_unset(monkeypatch: pytest.MonkeyPatch) -> None:
+    import os
+
+    monkeypatch.delenv("CLAUDECODE", raising=False)
+    with without_session_marker():
+        assert "CLAUDECODE" not in os.environ
+    assert "CLAUDECODE" not in os.environ

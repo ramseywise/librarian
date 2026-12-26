@@ -351,7 +351,8 @@ def _resolve_call_edges(con: duckdb.DuckDBPyConnection) -> None:
     same repo. One edge is written per matching symbol — ambiguous names
     (e.g. multiple classes each defining __init__) fan out to multiple edges
     rather than being dropped, since silently losing a real call relationship
-    is worse than mild over-linking."""
+    is worse than mild over-linking. Each resolved edge says which it was in `resolution`:
+    'exact' for a single match, 'ambiguous' for one of several."""
     by_name: dict[tuple[str, str], list[tuple[str, str]]] = {}
     for symbol_id, file_id, repo_id, name in con.execute(
         "SELECT symbol_id, file_id, repo_id, name FROM symbols"
@@ -368,20 +369,28 @@ def _resolve_call_edges(con: duckdb.DuckDBPyConnection) -> None:
         if not matches:
             continue
 
+        resolution = "exact" if len(matches) == 1 else "ambiguous"
         target_symbol_id, target_file_id = matches[0]
         con.execute(
-            "UPDATE edges SET dst_symbol_id = ?, dst_file_id = ? WHERE rowid = ?",
-            [target_symbol_id, target_file_id, rowid],
+            "UPDATE edges SET dst_symbol_id = ?, dst_file_id = ?, resolution = ? WHERE rowid = ?",
+            [target_symbol_id, target_file_id, resolution, rowid],
         )
         for extra_symbol_id, extra_file_id in matches[1:]:
             con.execute(
                 """
                 INSERT INTO edges
                 (src_file_id, dst_file_id, dst_symbol, dst_symbol_id, src_symbol_id,
-                 edge_type, weight)
-                VALUES (?, ?, ?, ?, ?, 'call', 1)
+                 edge_type, weight, resolution)
+                VALUES (?, ?, ?, ?, ?, 'call', 1, ?)
                 """,
-                [src_file_id, extra_file_id, callee_name, extra_symbol_id, src_symbol_id],
+                [
+                    src_file_id,
+                    extra_file_id,
+                    callee_name,
+                    extra_symbol_id,
+                    src_symbol_id,
+                    resolution,
+                ],
             )
 
 

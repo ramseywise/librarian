@@ -4,6 +4,7 @@ import {
   type IntakeBlock, type IntakeState, type Placement, type Placements, type Tier,
 } from "../../schemas/intake";
 import { apiJson, postJson } from "../../utils/api";
+import { shuffled } from "../../utils/shuffle";
 import { pageTitle, useDocumentTitle } from "../courses/useDocumentTitle";
 import { EXPERIENCE_LABEL, GOAL_LABEL, ROLE_LABEL, TIER_LABEL, TIER_PATH, TIERS, label } from "./labels";
 import "./intake.css";
@@ -184,6 +185,8 @@ function Block({ block, title, onSubmit }: {
 }) {
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [started] = useState(() => Date.now());
+  // Shuffled once per block, as the quiz view does: the file's option order is not a hint.
+  const [order] = useState(() => Object.fromEntries(block.questions.map((q) => [q.key, shuffled(q.options)])));
   const ready = block.questions.every((q) => q.key in picked);
   return (
     <form
@@ -200,7 +203,7 @@ function Block({ block, title, onSubmit }: {
       {block.questions.map((q, i) => (
         <fieldset key={q.key}>
           <legend>{i + 1}. {q.prompt}</legend>
-          {[...q.options, DONT_KNOW].map((o) => (
+          {[...(order[q.key] ?? q.options), DONT_KNOW].map((o) => (
             <label key={o} className="intake-option">
               <input
                 type="radio"

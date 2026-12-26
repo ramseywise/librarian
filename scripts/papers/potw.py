@@ -266,7 +266,10 @@ STOPWORDS = {
 week_re = re.compile(
     r"^## Top AI Papers of the Week \((\w+) (\d+)\s*[-–]\s*(\w+).*?\)(?:\s*-\s*(\d{4}))?"
 )
-row_re = re.compile(r"^\|\s*\d+\)\s*\*\*(.+?)\*\*\s*[-–:]?\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$")
+# the last cell is the one holding link markup, so a "|" inside the blurb (O(2^|D|)) stays in it
+row_re = re.compile(
+    r"^\|\s*\d+\)\s*\*\*(.+?)\*\*\s*[-–:]?\s*(.*?)\s*\|\s*([^|]*\]\(https?://[^|]*?)\s*\|\s*$"
+)
 link_re = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 # arxiv.org/abs/<id>, or DAIR academy pages whose slug ends in the arXiv id
 arxiv_re = re.compile(

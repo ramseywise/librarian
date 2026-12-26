@@ -170,6 +170,18 @@ class Surfaces:
 
         return asyncio.run(go())
 
+    def stdio_is_error(self, name: str, args: dict[str, Any]) -> bool:
+        async def go() -> bool:
+            async with Client(stdio.mcp) as c:
+                result = await c.call_tool(name, args, raise_on_error=False)
+                return bool(result.is_error)
+
+        return asyncio.run(go())
+
+    def hosted_is_error(self, name: str, args: dict[str, Any]) -> bool:
+        body = self._rpc("tools/call", {"name": name, "arguments": args})
+        return "error" in body or bool(body["result"].get("isError"))
+
     def hosted(self, name: str, args: dict[str, Any]) -> str:
         body = self._rpc("tools/call", {"name": name, "arguments": args})
         if "error" in body:
@@ -463,6 +475,33 @@ def test_invalid_arguments_read_the_same_on_every_surface(
         "remote": surfaces.remote(name, args),
     }
     assert set(texts.values()) == {expected}, texts
+
+
+@pytest.mark.parametrize(("name", "args", "field"), BAD_CALLS)
+def test_invalid_arguments_set_the_protocol_error_flag_on_both_mcp_surfaces(
+    name: str, args: dict[str, Any], field: str, surfaces: Surfaces
+) -> None:
+    assert surfaces.stdio_is_error(name, args), "stdio"
+    if name in hosted.HOSTED_TOOLS:
+        assert surfaces.hosted_is_error(name, args), "hosted"
+    # ...and a good call is not flagged.
+    assert not surfaces.stdio_is_error("read_page", {"path_or_title": "chunking"})
+    assert not surfaces.hosted_is_error("read_page", {"path_or_title": "chunking"})
+
+
+def test_a_failed_tool_result_is_logged_once_without_the_argument_values() -> None:
+    from structlog.testing import capture_logs
+
+    tool = _mcp_tools()["search_wiki"]
+    with capture_logs() as logs:
+        result = asyncio.run(
+            call_tool(tool, "search_wiki", {"query": "SECRET-USER-TEXT", "limit": 0}, ToolContext())
+        )
+    assert result.is_error
+    lines = [e for e in logs if e["event"] == "agent.tool.error_result"]
+    assert len(lines) == 1
+    assert lines[0]["tool"] == "search_wiki" and lines[0]["error_code"] == "invalid_arguments"
+    assert "SECRET-USER-TEXT" not in str(lines[0])
 
 
 def test_an_unknown_key_is_ignored_on_every_surface_and_never_reaches_the_tool(

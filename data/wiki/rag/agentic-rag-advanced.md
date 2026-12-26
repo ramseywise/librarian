@@ -2,7 +2,7 @@
 title: Agentic RAG — Advanced Patterns
 tags: [rag, pattern]
 summary: Self-RAG vs CRAG distinction, Adaptive RAG complexity tiers, GraphRAG for relationship traversal, HyDE for lexical gap, Multi-Query RAG-Fusion, agentic latency budgets, A2A protocol mapping to LangGraph, and the production-readiness gate.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/research/rag/agentic-rag-patterns.md
   - data/raw/agent-skills/advanced-rag-patterns/SKILL.md
@@ -122,7 +122,7 @@ Google's Agent-to-Agent (A2A) spec (April 2025) for inter-agent communication.
 
 | A2A concept | LangGraph equivalent |
 |---|---|
-| Agent Card (`/.well-known/agent.json`) | FastAPI metadata endpoint |
+| Agent Card (`/.well-known/agent.json`, the older path; current a2a-python serves `/.well-known/agent-card.json`, correction 2026-12-26) | FastAPI metadata endpoint |
 | Task ID | `thread_id` in checkpointer |
 | Task state (submitted/working/completed) | Checkpointer state |
 | `input-required` state | `interrupt()` |

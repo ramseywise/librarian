@@ -9,6 +9,8 @@ from pathlib import Path
 
 from librarian.log_config import configure_logging
 
+_ALLOW_HELP = "install even if a page cites a source withdrawn since the release was built"
+
 
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="librarian release", description="Content releases.")
@@ -20,11 +22,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     build.add_argument("--no-index", action="store_true", help="skip the search index")
     pull = verbs.add_parser("pull", help="install the pinned release, else the latest one")
     pull.add_argument("--url", help="default: LIBRARIAN_RELEASE_URL")
+    pull.add_argument("--allow-withdrawn", action="store_true", help=_ALLOW_HELP)
     pin = verbs.add_parser(
         "pin", help="serve a release (a name or git sha) and stop following latest"
     )
     pin.add_argument("ref")
     pin.add_argument("--url", help="default: LIBRARIAN_RELEASE_URL")
+    pin.add_argument("--allow-withdrawn", action="store_true", help=_ALLOW_HELP)
     verbs.add_parser("unpin", help="follow latest again from the next pull")
     verbs.add_parser("list", help="releases on disk")
 
@@ -42,9 +46,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             print(f"{built.archive}\n{built.checksum}")
         elif args.verb == "pull":
-            print(json.dumps(release.pull(args.url).as_dict()))
+            print(
+                json.dumps(release.pull(args.url, allow_withdrawn=args.allow_withdrawn).as_dict())
+            )
         elif args.verb == "pin":
-            print(json.dumps(release.pin(args.ref, args.url).as_dict()))
+            print(
+                json.dumps(
+                    release.pin(args.ref, args.url, allow_withdrawn=args.allow_withdrawn).as_dict()
+                )
+            )
         elif args.verb == "unpin":
             release.unpin()
             print("unpinned: the next pull installs latest")

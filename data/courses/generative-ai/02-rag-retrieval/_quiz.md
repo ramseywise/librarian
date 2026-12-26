@@ -7,10 +7,10 @@ questions:
   topic: rag-pipeline
   prompt: 'The canonical pipeline, with optional stages in parentheses:'
   options:
-  - Ingest → embed → chunk → index; query → retrieve → generate
+  - Ingest → embed → chunk → index; query → (rewrite) → retrieve → (rerank) → generate → (verify)
   - Ingest → chunk → embed → index; query → (rewrite) → retrieve → (rerank) → generate → (verify)
-  - Chunk → ingest → index → embed; query → rerank → retrieve → generate
-  - Ingest → chunk → index → embed; query → retrieve → (verify) → generate
+  - Chunk → ingest → index → embed; query → (rewrite) → rerank → retrieve → generate → (verify)
+  - Ingest → chunk → index → embed; query → (rewrite) → retrieve → (verify) → (rerank) → generate
   answer: Ingest → chunk → embed → index; query → (rewrite) → retrieve → (rerank) → generate → (verify)
   explanation: 'Text has to be chunked before it can be embedded, and embedded before it can be indexed. Each optional
     stage sits where it acts: rewrite before retrieval, rerank after it, verify after generation.'
@@ -19,23 +19,22 @@ questions:
   topic: chunking
   prompt: 'Chunking priority order:'
   options:
-  - Fixed-size windows, then semantic splitting as a refinement
-  - Document structure (headings) first, then recursive paragraph/sentence boundaries, to a token budget
-  - Semantic chunking first, falling back to fixed windows
-  - Sentence-level always, merged upward to fill the budget
-  answer: Document structure (headings) first, then recursive paragraph/sentence boundaries, to a token
-    budget
+  - Fixed-size windows first, then semantic splitting as a later refinement
+  - Headings first, then paragraph/sentence boundaries, to a token budget
+  - Semantic chunking first, falling back to fixed windows when it fails
+  - Sentence-level always, with sentences merged upward to fill the token budget
+  answer: Headings first, then paragraph/sentence boundaries, to a token budget
   explanation: Headings mark where the author changed topic, which is the cheapest reliable boundary. A section
     over the budget is then split at paragraphs and sentences, so no chunk breaks in the middle of a thought.
 - id: d3
   topic: chunking
   prompt: Why is semantic chunking usually not the default chunking strategy?
   options:
-  - It only works on documents that have headings
-  - It costs an embedding per sentence at ingest and has not beaten fixed-size chunks on real long documents
-  - It gives the same cuts as recursive splitting
-  - It needs a fine-tuned embedding model
-  answer: It costs an embedding per sentence at ingest and has not beaten fixed-size chunks on real long documents
+  - It only works on documents that have clear headings, which most real long documents lack
+  - It costs an embedding per sentence and has not beaten fixed-size chunks on real long documents
+  - It gives exactly the same cuts as recursive splitting, so it adds nothing on real documents
+  - It needs a separately fine-tuned embedding model for each domain, which is rarely available
+  answer: It costs an embedding per sentence and has not beaten fixed-size chunks on real long documents
   explanation: 'Semantic chunking embeds every sentence to find topic shifts. In Qu et al. (2024, stella-1.5B embedder)
     fixed-size chunks retrieved the right document best on the real long-document sets (HotpotQA F1@5 90.59 against
     87.37 for breakpoint chunking). Semantic chunking won clearly only on synthetic documents stitched from unrelated
@@ -68,21 +67,21 @@ questions:
   topic: chunking
   prompt: A `min_tokens` filter at ingest can cause which silent failure?
   options:
-  - Oversized chunks are truncated mid-sentence
-  - Short-but-valid sections (one-line FAQ answers) are dropped from the index entirely
-  - Embeddings drift toward the corpus mean
-  - BM25 scores become incomparable with cosine
-  answer: Short-but-valid sections (one-line FAQ answers) are dropped from the index entirely
+  - Oversized chunks are truncated mid-sentence at the embedding limit
+  - Short but valid sections (one-line FAQ answers) are dropped
+  - Embeddings drift toward the corpus mean as chunks get shorter
+  - BM25 scores become incomparable with cosine scores on short chunks
+  answer: Short but valid sections (one-line FAQ answers) are dropped
   explanation: 'A minimum length meant to drop stray headers also drops a complete one-line answer, and nothing
     raises an error: the question simply never retrieves it.'
 - id: d7
   topic: embeddings
   prompt: 'E5-family embedding models require:'
   options:
-  - L2-normalized inputs
+  - L2-normalized inputs and unit-length vectors
   - '`"query: "` / `"passage: "` prefixes'
-  - Lowercased text
-  - A fixed 512-token pad
+  - Lowercased text with punctuation stripped
+  - A fixed 512-token padding on every input
   answer: '`"query: "` / `"passage: "` prefixes'
   explanation: E5 models were trained with those prefixes on each side, so leaving them out at inference quietly
     lowers retrieval quality.
@@ -90,11 +89,11 @@ questions:
   topic: hybrid-search
   prompt: Vector-only search and BM25-only search fail in which way?
   options:
-  - Vector misses paraphrases; BM25 misses exact tokens
-  - Vector misses exact tokens (product names, error codes); BM25 misses paraphrases
-  - Both miss exact tokens; only reranking recovers them
-  - Vector misses short queries; BM25 misses long ones
-  answer: Vector misses exact tokens (product names, error codes); BM25 misses paraphrases
+  - Vector misses paraphrases of the query; BM25 misses exact tokens in it
+  - Vector misses exact tokens such as error codes; BM25 misses paraphrases
+  - Both miss exact tokens, and only a reranking stage can recover them
+  - Vector misses short queries entirely; BM25 misses long queries entirely
+  answer: Vector misses exact tokens such as error codes; BM25 misses paraphrases
   explanation: Embeddings capture meaning, so they match paraphrases but blur a rare exact string such as an error
     code. BM25 matches tokens, so it does the opposite. This is the case for hybrid search.
 - id: d10
@@ -113,33 +112,32 @@ questions:
   topic: rank-fusion
   prompt: Why RRF instead of a weighted sum of BM25 and cosine scores?
   options:
-  - RRF is provably optimal for hit rate
-  - BM25 and cosine scores have incomparable distributions; rank fusion needs no score normalization
-  - RRF is faster to compute
-  - Weighted sums require normalized embeddings
-  answer: BM25 and cosine scores have incomparable distributions; rank fusion needs no score normalization
+  - RRF is provably optimal for hit rate on every retrieval benchmark
+  - BM25 and cosine scores are on different scales; ranks need no scaling
+  - RRF is much faster to compute than a weighted sum of the two scores on large corpora
+  - Weighted sums require embeddings that are normalized to unit length
+  answer: BM25 and cosine scores are on different scales; ranks need no scaling
   explanation: BM25 scores are unbounded and change with query length, while cosine similarities sit in a narrow
     band. A weighted sum needs a normalisation tuned per corpus; ranks can be compared as they are.
 - id: d13
   topic: agentic-rag
   prompt: 'CRAG vs Self-RAG, in one line:'
   options:
-  - CRAG decides inside the LLM during generation; Self-RAG decides in the graph topology
-  - CRAG decides in the graph topology before generation; Self-RAG decides inside the LLM during generation
-  - Both decide before generation; CRAG adds a retry
-  - Both decide during generation; Self-RAG adds a grader
-  answer: CRAG decides in the graph topology before generation; Self-RAG decides inside the LLM during
-    generation
+  - CRAG decides inside the LLM during generation; Self-RAG decides in the graph topology before it
+  - CRAG decides in the graph before generation; Self-RAG decides inside the LLM during it
+  - Both decide before generation, and CRAG adds a retry step on top
+  - Both decide during generation, and Self-RAG adds a separate grader
+  answer: CRAG decides in the graph before generation; Self-RAG decides inside the LLM during it
   explanation: CRAG grades the retrieved documents in a separate step and routes on the grade before generating,
     which is control flow you write. Self-RAG trains the model to make those decisions itself while it generates.
 - id: d14
   topic: agentic-rag
   prompt: 'Self-RAG''s canonical mechanism (Asai et al.):'
   options:
-  - LLM-driven query expansion into N paraphrases
+  - LLM-driven query expansion into several paraphrases, merged by rank fusion before search
   - Reflection tokens (`[Retrieve]`, `[IsRel]`, `[IsSup]`) emitted mid-generation
-  - A confidence gate on retrieved chunks with fallback
-  - Entity-graph traversal alongside vector search
+  - A confidence gate on retrieved chunks, with a fallback web search if they score low
+  - Entity-graph traversal run alongside the vector search, with the results merged
   answer: Reflection tokens (`[Retrieve]`, `[IsRel]`, `[IsSup]`) emitted mid-generation
   explanation: The model is fine-tuned to emit special tokens that say whether to retrieve, whether a passage is
     relevant and whether the output is supported. The other options describe multi-query expansion, a CRAG-style
@@ -149,11 +147,11 @@ questions:
   topic: hyde
   prompt: 'HyDE works by:'
   options:
-  - Embedding the question and expanding with synonyms
-  - Generating a hypothetical answer and embedding *that* for search
-  - Retrieving twice and fusing the ranks
-  - Reranking with a cross-encoder on hypothetical pairs
-  answer: Generating a hypothetical answer and embedding *that* for search
+  - Embedding the question and expanding it with synonyms
+  - Generating a hypothetical answer and embedding *that*
+  - Retrieving twice, once per query variant, and fusing the ranks
+  - Reranking with a cross-encoder on hypothetical query pairs
+  answer: Generating a hypothetical answer and embedding *that*
   explanation: A question and its answer are worded differently. A made-up answer, even with the facts wrong, is
     written like the documents, so its embedding lands nearer to them than the question's does.
 - id: d17
@@ -161,11 +159,11 @@ questions:
   topic: hyde
   prompt: What does HyDE add to the cost of a retrieval pipeline?
   options:
-  - 'Nothing: it reuses the main generation call'
-  - At least one extra short generation call before the search
-  - One extra embedding call only
-  - A second full pass over the index
-  answer: At least one extra short generation call before the search
+  - 'Nothing: it reuses the main generation call afterwards'
+  - At least one extra generation call before the search
+  - One extra embedding call and nothing else
+  - A second full pass over the whole index
+  answer: At least one extra generation call before the search
   explanation: The hypothetical answer is a short generation, usually by a small model, before the search; one call
     at the least, more if several samples are averaged. It cannot reuse the main call, which runs after retrieval.
     How much latency that adds depends on the model and the stack; measure it on your own.
@@ -175,11 +173,11 @@ questions:
   prompt: Multi-query retrieval (RAG-Fusion) searches with several rewrites of the question. Why do the gains shrink
     as more rewrites are added?
   options:
-  - The embedding model gets less accurate with each query
-  - Rank fusion can only merge three result lists
-  - Later rewrites mostly find documents the earlier ones already found, while each still costs a retrieval
-  - Each rewrite has to be longer than the one before
-  answer: Later rewrites mostly find documents the earlier ones already found, while each still costs a retrieval
+  - The embedding model gets less accurate with each added query
+  - Rank fusion can only merge up to three result lists at a time
+  - Later rewrites mostly retrieve what earlier ones already found
+  - Each rewrite has to be longer than the one before it
+  answer: Later rewrites mostly retrieve what earlier ones already found
   explanation: Each rewrite reaches documents the original wording missed, but later variants overlap with earlier
     ones while each still costs a retrieval. Where the gain stops paying depends on the corpus; measure it on your
     own.
@@ -187,13 +185,11 @@ questions:
   topic: graphrag
   prompt: 'GraphRAG restraint — the course''s caution:'
   options:
-  - GraphRAG is always preferable for enterprise corpora
-  - It is overkill for factual lookup; for wiki-shaped corpora existing link structure already gives a
-    traversable graph
-  - It should replace vector search once entity extraction is available
-  - It only works with proprietary graph databases
-  answer: It is overkill for factual lookup; for wiki-shaped corpora existing link structure already gives
-    a traversable graph
+  - GraphRAG is always preferable for large enterprise document corpora
+  - It is overkill for factual lookup; a wiki's links already give a graph
+  - It should replace vector search as soon as entity extraction is available
+  - It only works with proprietary graph databases and their query languages
+  answer: It is overkill for factual lookup; a wiki's links already give a graph
   explanation: Building an entity graph costs model calls over the whole corpus and pays off for questions that
     connect many documents. A single fact is answered by one chunk, and a wiki's links are already a graph.
 - id: d20
@@ -213,10 +209,10 @@ questions:
   topic: rag-evaluation
   prompt: 'RAGAS''s four standard metrics:'
   options:
-  - precision, recall, F1, accuracy
+  - answer_precision, answer_recall, answer_f1, answer_accuracy, answer_bleu
   - faithfulness, answer_relevancy, context_precision, context_recall
-  - groundedness, hallucination rate, MRR, nDCG
-  - hit rate, coverage, calibration, naturalness
+  - groundedness, hallucination_rate, mrr, ndcg, latency_p95
+  - hit_rate, coverage, calibration, naturalness, fluency_score
   answer: faithfulness, answer_relevancy, context_precision, context_recall
   explanation: Faithfulness asks whether the answer is supported by the context, and answer relevancy whether it
     addresses the question. Context precision asks whether the relevant chunks rank high, and context recall whether
@@ -237,11 +233,11 @@ questions:
   topic: inverted-index
   prompt: What does an inverted index map?
   options:
-  - Each document to the terms it contains
-  - Each term to the documents that contain it
-  - Each query to its cached results
-  - Each document to its embedding
-  answer: Each term to the documents that contain it
+  - Each document to the list of terms it contains
+  - Each term to the documents containing it
+  - Each query to the cached results it returned
+  - Each document to its embedding vector
+  answer: Each term to the documents containing it
   explanation: A query looks up the posting list of each of its terms, so the search touches only documents that
     share a term with it.
 - id: r2
@@ -260,11 +256,11 @@ questions:
   topic: embedding-search
   prompt: When does embedding search beat keyword search?
   options:
-  - The query and the document express the same meaning in different words
-  - The query is an exact product code
-  - The corpus is small
-  - The query contains a rare name
-  answer: The query and the document express the same meaning in different words
+  - The same meaning is expressed in different words
+  - The query is an exact product code or part number
+  - The corpus is small enough to scan
+  - The query contains a rare proper name
+  answer: The same meaning is expressed in different words
   explanation: Embeddings match on meaning. Keyword search wins on exact identifiers and rare names, which is why
     hybrid search runs both.
 - id: r4
@@ -308,13 +304,11 @@ questions:
   prompt: A cross-encoder judges query–document relevance better than a bi-encoder. Why is it still used only to rerank
     the top 20–50 candidates and not to search the whole corpus?
   options:
-  - Its scores cannot be compared across documents
-  - It stores one vector per token, so the index grows too large
-  - It reads the query and the document together, so no document vector can be computed ahead of time and every pair
-    costs a forward pass at query time
-  - It can only score documents shorter than the query
-  answer: It reads the query and the document together, so no document vector can be computed ahead of time and every pair
-    costs a forward pass at query time
+  - Its scores cannot be compared across documents, so it cannot rank a whole corpus
+  - It stores one vector per token, so the index grows too large to hold in memory
+  - It reads query and document together, so nothing is precomputed
+  - It can only score documents that are shorter than the query itself, which excludes most
+  answer: It reads query and document together, so nothing is precomputed
   explanation: A bi-encoder embeds documents once, at ingest, and a query is one embedding plus a nearest-neighbour
     search. A cross-encoder has nothing to precompute, so its cost grows with the number of documents scored. Running
     it on a short candidate list keeps most of its quality at a bounded cost. One vector per token is ColBERT's cost,
@@ -325,13 +319,11 @@ questions:
   topic: ann-search
   prompt: Raising `ef` at query time makes an HNSW search slower and its recall higher. What is the mechanism?
   options:
-  - '`ef` adds layers to the graph, so the search starts from further away'
-  - '`ef` is the number of links each node gets when the index is built'
-  - '`ef` is how many candidates the search keeps while it walks the bottom layer: a wider beam is less likely to
-    stop at a local optimum, and it computes more distances'
-  - '`ef` re-embeds the query at a higher precision'
-  answer: '`ef` is how many candidates the search keeps while it walks the bottom layer: a wider beam is less likely
-    to stop at a local optimum, and it computes more distances'
+  - '`ef` adds layers to the graph, so the search starts from further away and covers more of it'
+  - '`ef` is the number of links each node gets when the index is built, so changing it needs a rebuild'
+  - '`ef` is how many candidates the search keeps: a wider beam avoids local optima but computes more distances'
+  - '`ef` re-embeds the query at a higher numeric precision before searching the graph'
+  answer: '`ef` is how many candidates the search keeps: a wider beam avoids local optima but computes more distances'
   explanation: A graph walk misses the true nearest neighbours when it stops at a local optimum. Keeping more
     candidates gives it more ways around one, and each candidate kept costs distance computations. `ef` therefore
     buys recall with latency, and the right value is one you measure on your own vectors.

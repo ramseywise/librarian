@@ -364,3 +364,28 @@ def test_local_repos_file_wins_and_env_overrides_both(
 
     monkeypatch.setenv("CODEMAP_REPOS_FILE", str(tmp_path / "elsewhere.txt"))
     assert indexer.default_repos_file() == tmp_path / "elsewhere.txt"
+
+
+@pytest.mark.unit
+def test_call_edges_say_whether_the_callee_name_was_ambiguous(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo_dir = tmp_path / "amb_repo"
+    repo_dir.mkdir()
+    (repo_dir / "a.py").write_text("def run():\n    return 1\n\n\ndef only_one():\n    return 2\n")
+    (repo_dir / "b.py").write_text(
+        "def run():\n    return 3\n\n\ndef caller():\n    only_one()\n    return run()\n"
+    )
+    monkeypatch.setattr(codemap_db, "DB_PATH", tmp_path / "amb.duckdb")
+    con = codemap_db.get_con(read_only=False)
+    index_repo(con, RepoConfig(repo_id="amb", root_path=repo_dir))
+    _resolve_call_edges(con)
+
+    rows = con.execute(
+        "SELECT dst_symbol, resolution, count(*) FROM edges "
+        "WHERE edge_type = 'call' AND dst_symbol IN ('run', 'only_one') "
+        "GROUP BY ALL ORDER BY dst_symbol"
+    ).fetchall()
+    # `run` has two definitions: both edges are marked ambiguous; `only_one` has one: exact.
+    assert rows == [("only_one", "exact", 1), ("run", "ambiguous", 2)]
+    con.close()

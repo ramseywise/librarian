@@ -293,12 +293,15 @@ def _save_baseline(
     *,
     arm: str | None = None,
     dataset_file: Path | None = None,
+    floors: dict[str, float] | None = None,
 ) -> Path:
     """Persist baseline scores + run provenance as JSON for regression tracking.
 
     Provenance pins what the numbers were measured against — a baseline whose
     golden set, embedding model, or edge count has since changed is not
-    comparable, and without the hash that drift is invisible.
+    comparable, and without the hash that drift is invisible. ``floors`` are the
+    floors the run was gated on (the arm's own in live mode); report-only arms
+    pass None and record null rather than a bar they were not held to.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(tz=UTC).strftime("%Y-%m-%dT%H-%M-%SZ")
@@ -321,10 +324,9 @@ def _save_baseline(
         "mean_expected_set_recall": report.mean_expected_set_recall,
         "mean_token_overlap": report.mean_token_overlap,
         "mean_semantic_similarity": report.mean_semantic_similarity,
-        "floors": {
-            "hit_rate": HIT_RATE_FLOOR,
-            "mrr": MRR_FLOOR,
-        },
+        "floors": (
+            {"hit_rate": floors["hit_rate"], "mrr": floors["mrr"]} if floors is not None else None
+        ),
     }
     out_path.write_text(json.dumps(data, indent=2))
     return out_path
@@ -534,6 +536,16 @@ def main() -> None:
     report = run(dataset_path=args.dataset, verbose=args.verbose, live=args.live, arm=args.arm)
     print(report)
 
+    # Gate on floors. Oracle mode uses the global floors. Live mode gates only
+    # the arms with a committed baseline (see LIVE_ARM_FLOORS) — `lex` and `graph` are
+    # ablations with no regression contract, so they stay report-only.
+    if args.live:
+        floors = LIVE_ARM_FLOORS.get(args.arm)
+        gating = floors is not None
+    else:
+        floors = {"hit_rate": HIT_RATE_FLOOR, "mrr": MRR_FLOOR}
+        gating = True
+
     if args.save_baseline:
         baseline_dir = Path(__file__).parent / "baselines"
         dataset_file = _resolve_dataset_path(args.dataset, args.arm)
@@ -544,19 +556,14 @@ def main() -> None:
         else:
             prefix = "baseline"
         path = _save_baseline(
-            report, baseline_dir, prefix=prefix, arm=args.arm, dataset_file=dataset_file
+            report,
+            baseline_dir,
+            prefix=prefix,
+            arm=args.arm,
+            dataset_file=dataset_file,
+            floors=floors,
         )
         print(f"\nBaseline saved → {path}")
-
-    # Gate on floors. Oracle mode uses the global floors. Live mode gates only
-    # the arms with a committed baseline (see LIVE_ARM_FLOORS) — `lex` and `graph` are
-    # ablations with no regression contract, so they stay report-only.
-    if args.live:
-        floors = LIVE_ARM_FLOORS.get(args.arm)
-        gating = floors is not None
-    else:
-        floors = {"hit_rate": HIT_RATE_FLOOR, "mrr": MRR_FLOOR}
-        gating = True
 
     failures = []
     if floors is not None:

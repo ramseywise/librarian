@@ -146,7 +146,7 @@ Declarative permissions are the cheapest way to implement the never-do bucket. L
 
 ```python
 agent = create_deep_agent(
-    model="anthropic:claude-sonnet-4-6",
+    model="anthropic:claude-sonnet-5-5",
     permissions=[  # top to bottom, first match wins; no match = allow
         {"operations": ["write"], "paths": ["/workspace/**"], "mode": "allow"},
         {"operations": ["read", "write"], "paths": ["**/.env", "**/secrets/**"], "mode": "deny"},
@@ -164,7 +164,7 @@ from deepagents.middleware import FilesystemMiddleware
 
 # Read-only agent: write_file, edit_file, delete and execute are never shown.
 agent = create_deep_agent(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-5",
     middleware=[FilesystemMiddleware(backend=backend, tools=["read_file", "ls", "glob", "grep"])],
 )
 ```
@@ -180,7 +180,7 @@ from deepagents import HarnessProfile, register_harness_profile
 
 # This model gets no filesystem tools at all.
 register_harness_profile(
-    "anthropic:claude-sonnet-4-6",
+    "anthropic:claude-sonnet-5-5",
     HarnessProfile(excluded_tools=frozenset(
         {"ls", "read_file", "write_file", "edit_file", "delete", "glob", "grep"})),
 )

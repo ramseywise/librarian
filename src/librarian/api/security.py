@@ -18,15 +18,30 @@ import hmac
 import os
 import re
 import time
+import uuid
 from collections import deque
 from collections.abc import Callable
-from datetime import UTC, date, datetime
+from dataclasses import dataclass
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Any, NoReturn
 from urllib.parse import urlsplit
 
 from fastapi import Depends, HTTPException, WebSocketException
-from sqlalchemy import Engine, Select, func, select
+from sqlalchemy import (
+    ColumnElement,
+    Connection,
+    Engine,
+    Select,
+    and_,
+    case,
+    delete,
+    func,
+    insert,
+    literal,
+    select,
+    update,
+)
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.requests import HTTPConnection, Request
 from starlette.responses import JSONResponse
@@ -206,6 +221,26 @@ SignedIn = Annotated[User, Depends(require_user)]
 Admin = Annotated[User, Depends(require_admin)]
 
 
+# A hold whose process died before settle or release stops counting after this. Longer than a
+# stream's own timeout (agent.loop.STREAM_TIMEOUT_S, 300 s) so a live call is never swept.
+RESERVATION_TTL_S = 900
+_KEEP_FINISHED = timedelta(days=2)
+_SPEND_LOCK = 257_001  # Postgres advisory-lock key serialising reservations
+_EPSILON = 1e-9  # float slack so a call that fits exactly is admitted
+
+
+@dataclass(frozen=True)
+class Reservation:
+    """An estimate held in today's spend until `ChatLimiter.settle` or `release`. `held` is False
+    when no spend cap is on (nothing was held); settle then only records the usage."""
+
+    request_id: str
+    user_id: str | None
+    day: date
+    usd: float
+    held: bool
+
+
 class ChatLimiter:
     """Per-process burst guard plus the shared per-UTC-day spend caps for the chat route.
 
@@ -254,6 +289,19 @@ class ChatLimiter:
         t = tables.chat_usage
         return self._read(select(func.sum(t.c.usd)).where(t.c.day == self._today()), strict=strict)
 
+    def _priced_model(self, settings: Settings) -> str:
+        """The configured model, or the dearest one in the table when it is unknown, so the cap
+        errs towards stopping early (an unknown model is refused at startup; this is the backstop)."""
+        model = settings.chat_model
+        return (
+            model if price_for(model) is not None else max(PRICES, key=lambda m: PRICES[m].output)
+        )
+
+    def estimate_usd(self, settings: Settings, max_output_tokens: int) -> float:
+        """What a call is held at before it is made: its output limit at the model's output rate.
+        Not a price (input is not counted): `settle` replaces it with the real cost."""
+        return cost_usd(self._priced_model(settings), TokenUsage(output=max_output_tokens))
+
     def admit(
         self,
         settings: Settings,
@@ -261,34 +309,23 @@ class ChatLimiter:
         *,
         user_id: str | None = None,
         user_cap: bool = False,
-    ) -> None:
-        """Count one chat request, or raise 429 saying which limit was hit.
+        max_output_tokens: int = 0,
+    ) -> Reservation:
+        """Count one chat request and hold its estimated cost, or raise 429 saying which limit was hit.
+
+        The hold is `reserve`: one conditional statement that adds the estimate to today's spend
+        only if the day and the user stay within their caps, so requests that arrive together are
+        admitted one after another. The caller must `settle` the returned reservation when the call
+        has run, or `release` it when it did not run or failed.
 
         Fails closed: when a spend cap is on and the day's spend cannot be read, 503 (a cap that
-        cannot be checked is not a cap). With both caps at 0 nothing is read.
+        cannot be checked is not a cap). With both caps at 0 nothing is read or held.
 
         `user_cap` applies the per-user budget to `user_id` (members; admins have only the global cap).
         """
         now = time.monotonic() if now is None else now
-        budget = settings.chat_daily_budget_usd
-        if budget > 0 and self.total_spent_usd(strict=True) >= budget:
-            raise HTTPException(
-                status_code=429,
-                detail=(
-                    f"Daily chat budget of ${budget:.2f} is spent (estimated). "
-                    "It resets at 00:00 UTC."
-                ),
-            )
-        mine = settings.chat_user_daily_budget_usd
-        if user_cap and mine > 0 and self.spent_usd(user_id, strict=True) >= mine:
-            raise HTTPException(
-                status_code=429,
-                detail=(
-                    f"Your daily chat budget of ${mine:.2f} is spent (estimated). "
-                    "It resets at 00:00 UTC."
-                ),
-            )
         limit, window = settings.chat_rate_limit, settings.chat_rate_window_s
+        wait = 0
         if limit > 0:
             while self._hits and now - self._hits[0] >= window:
                 self._hits.popleft()
@@ -299,48 +336,220 @@ class ChatLimiter:
                     detail=f"Too many chat requests: {limit} per {window}s. Retry in {wait}s.",
                     headers={"Retry-After": str(wait)},
                 )
+        held = self.reserve(
+            settings,
+            self.estimate_usd(settings, max_output_tokens),
+            user_id=user_id,
+            user_cap=user_cap,
+        )
+        if limit > 0:
             self._hits.append(now)
+        return held
 
-    def record_usage(
-        self, settings: Settings, usage: TokenUsage, user_id: str | None = None
-    ) -> None:
-        """Add one model call's cost to today's row, each token class at its own rate.
+    def reserve(
+        self,
+        settings: Settings,
+        usd: float,
+        *,
+        user_id: str | None = None,
+        user_cap: bool = False,
+        request_id: str | None = None,
+        now: datetime | None = None,
+    ) -> Reservation:
+        """Hold `usd` against today's global total and, with `user_cap`, the user's row, but only
+        while each stays within its cap. 429 when it would not; 503 when the ledger cannot be read.
 
-        An unknown model is refused at startup; if one gets here anyway the dearest price in the
-        table is used, so the cap errs towards stopping early. The write is an upsert, so
-        concurrent workers do not lose adds.
+        The check and the hold are one INSERT ... SELECT ... WHERE statement inside one transaction,
+        taken under a Postgres advisory lock (the global cap spans every user's row, so row locks
+        alone would let two requests read the same total). The hold is a row in `chat_reservations`
+        with a unique `request_id`, and its amount is added to `chat_usage`, so every reader of the
+        day's spend sees it. A hold older than `RESERVATION_TTL_S` (a process died between reserve
+        and settle) is given back when the next reservation is made.
         """
-        model = settings.chat_model
-        if price_for(model) is None:
-            model = max(PRICES, key=lambda m: PRICES[m].output)
-        usd = cost_usd(model, usage)
-        engine, t = self._db(), tables.chat_usage
-        stmt = upsert(engine, t).values(
+        request_id = request_id or uuid.uuid4().hex
+        budget = settings.chat_daily_budget_usd
+        mine = settings.chat_user_daily_budget_usd if user_cap else 0.0
+        day = self._today()
+        if budget <= 0 and mine <= 0:
+            return Reservation(request_id, user_id, day, 0.0, held=False)
+        now = now or datetime.now(UTC)
+        engine, t, r = self._db(), tables.chat_usage, tables.chat_reservations
+        key = user_id or ""
+        total_now = (
+            select(func.coalesce(func.sum(t.c.usd), 0.0)).where(t.c.day == day).scalar_subquery()
+        )
+        mine_now = (
+            select(func.coalesce(func.sum(t.c.usd), 0.0))
+            .where(t.c.day == day, t.c.user_key == key)
+            .scalar_subquery()
+        )
+        fits: list[ColumnElement[bool]] = [literal(True)]
+        if budget > 0:
+            fits.append(total_now + usd <= budget + _EPSILON)
+        if mine > 0:
+            fits.append(mine_now + usd <= mine + _EPSILON)
+        claim = insert(r).from_select(
+            ["request_id", "user_key", "day", "usd", "state", "created_at"],
+            select(
+                literal(request_id),
+                literal(key),
+                literal(day),
+                literal(usd),
+                literal("held"),
+                literal(now, type_=r.c.created_at.type),
+            ).where(and_(*fits)),
+        )
+        try:
+            with engine.begin() as conn:
+                if engine.dialect.name == "postgresql":
+                    conn.execute(select(func.pg_advisory_xact_lock(_SPEND_LOCK)))
+                self._sweep(conn, now)
+                if conn.execute(claim.returning(r.c.request_id)).first() is not None:
+                    self._apply(conn, user_id, day, usd, 0, 0, 0)
+                    return Reservation(request_id, user_id, day, usd, held=True)
+                spent = float(conn.execute(select(total_now)).scalar() or 0.0)
+        except SQLAlchemyError as e:
+            log.error("chat.spend_read_failed", error=str(e), fail="closed")
+            raise HTTPException(
+                status_code=503, detail="Chat is unavailable right now. Try again shortly."
+            ) from e
+        if budget > 0 and spent + usd > budget + _EPSILON:
+            raise HTTPException(
+                status_code=429,
+                detail=(
+                    f"Daily chat budget of ${budget:.2f} is spent (estimated). "
+                    "It resets at 00:00 UTC."
+                ),
+            )
+        raise HTTPException(
+            status_code=429,
+            detail=(
+                f"Your daily chat budget of ${mine:.2f} is spent (estimated). "
+                "It resets at 00:00 UTC."
+            ),
+        )
+
+    def _sweep(self, conn: Connection, now: datetime) -> None:
+        """Give back holds older than the TTL (marked `expired`), and drop settled, released and
+        expired rows a couple of days old. Runs inside `reserve`'s transaction, under its lock."""
+        r = tables.chat_reservations
+        stale = conn.execute(
+            update(r)
+            .where(r.c.state == "held", r.c.created_at < now - timedelta(seconds=RESERVATION_TTL_S))
+            .values(state="expired")
+            .returning(r.c.user_key, r.c.day, r.c.usd)
+        ).all()
+        for key, day, usd in stale:
+            self._apply(conn, key or None, day, -usd, 0, 0, 0)
+        if stale:
+            log.warning("chat.reservations_expired", count=len(stale))
+        conn.execute(delete(r).where(r.c.state != "held", r.c.created_at < now - _KEEP_FINISHED))
+
+    @staticmethod
+    def _apply(
+        conn: Connection,
+        user_id: str | None,
+        day: date,
+        usd: float,
+        requests: int,
+        input_tokens: int,
+        output_tokens: int,
+    ) -> None:
+        """Add to one user's row for `day` (created if missing). `usd` may be negative; the row
+        never goes below zero. An upsert, so concurrent workers do not lose adds."""
+        t = tables.chat_usage
+        stmt = upsert(conn.engine, t).values(
             user_id=user_id,
             user_key=user_id or "",
-            day=self._today(),
-            requests=1,
-            input_tokens=usage.input + usage.cache_read + usage.cache_write,
-            output_tokens=usage.output,
-            usd=usd,
+            day=day,
+            requests=requests,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            usd=max(usd, 0.0),
         )
+        grown = t.c.usd + usd
         stmt = stmt.on_conflict_do_update(
             index_elements=["user_key", "day"],
             set_={
                 "requests": t.c.requests + stmt.excluded.requests,
                 "input_tokens": t.c.input_tokens + stmt.excluded.input_tokens,
                 "output_tokens": t.c.output_tokens + stmt.excluded.output_tokens,
-                "usd": t.c.usd + stmt.excluded.usd,
+                "usd": case((grown < 0, 0.0), else_=grown),
             },
         )
-        try:
-            with engine.begin() as conn:
-                conn.execute(stmt)
-        except SQLAlchemyError as e:
-            from librarian.api import prom  # prom imports this module
+        conn.execute(stmt)
 
-            log.error("chat.spend_write_failed", error=str(e), usd=round(usd, 4))
-            prom.note_spend_write_failed()
+    def settle(self, held: Reservation, settings: Settings, usage: TokenUsage) -> None:
+        """The call ran: count it and its tokens, and replace the estimate with its real cost.
+
+        Once per reservation: a second `settle` or a `release` after it does nothing. A hold the
+        sweep already gave back (the call outlived `RESERVATION_TTL_S`) is not held any more, so
+        the whole cost is added instead of the difference. Never raises: a call that was made is not
+        undone by a ledger that failed to record it (the estimate then stays until it expires).
+        """
+        usd = cost_usd(self._priced_model(settings), usage)
+        r = tables.chat_reservations
+        tokens = (usage.input + usage.cache_read + usage.cache_write, usage.output)
+        try:
+            with self._db().begin() as conn:
+                day, delta = held.day, usd
+                if held.held:
+                    claim = (
+                        update(r).where(r.c.request_id == held.request_id).values(state="settled")
+                    )
+                    if conn.execute(claim.where(r.c.state == "held")).rowcount:
+                        delta = usd - held.usd
+                    elif conn.execute(claim.where(r.c.state == "expired")).rowcount:
+                        day = self._today()  # the sweep gave the hold back: add the whole cost
+                    else:
+                        return  # already settled or released: nothing to add twice
+                self._apply(conn, held.user_id, day, delta, 1, *tokens)
+        except SQLAlchemyError as e:
+            self._note_write_failed(e, usd)
+
+    def release(self, held: Reservation) -> None:
+        """The call did not run or failed: take the estimate back. Once only, never raises."""
+        if not held.held:
+            return
+        r = tables.chat_reservations
+        try:
+            with self._db().begin() as conn:
+                won = conn.execute(
+                    update(r)
+                    .where(r.c.request_id == held.request_id, r.c.state == "held")
+                    .values(state="released")
+                ).rowcount
+                if won:
+                    self._apply(conn, held.user_id, held.day, -held.usd, 0, 0, 0)
+        except SQLAlchemyError as e:
+            self._note_write_failed(e, held.usd)
+
+    @staticmethod
+    def _note_write_failed(e: SQLAlchemyError, usd: float) -> None:
+        from librarian.api import prom  # prom imports this module
+
+        log.error("chat.spend_write_failed", error=str(e), usd=round(usd, 4))
+        prom.note_spend_write_failed()
+
+    def record_usage(
+        self, settings: Settings, usage: TokenUsage, user_id: str | None = None
+    ) -> None:
+        """Add one model call's cost to today's row without a reservation, each token class at its
+        own rate (an unknown model is priced as the dearest, as in `estimate_usd`)."""
+        usd = cost_usd(self._priced_model(settings), usage)
+        try:
+            with self._db().begin() as conn:
+                self._apply(
+                    conn,
+                    user_id,
+                    self._today(),
+                    usd,
+                    1,
+                    usage.input + usage.cache_read + usage.cache_write,
+                    usage.output,
+                )
+        except SQLAlchemyError as e:
+            self._note_write_failed(e, usd)
 
     def reset(self) -> None:
         """Forget the burst window. The day's spend is in the database and is not touched."""

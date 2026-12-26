@@ -9,11 +9,11 @@ questions:
   prompt: A Python service runs four threads doing pure CPU-bound numeric work on an 8-core machine. Throughput
     is no better than single-threaded. Why?
   options:
-  - The threads are deadlocking on a shared lock
-  - The GIL allows only one thread to execute Python bytecode at a time
-  - Four threads is too few to saturate 8 cores
-  - Thread creation overhead dominates the workload
-  answer: The GIL allows only one thread to execute Python bytecode at a time
+  - The threads are deadlocking on a shared lock inside the numeric library
+  - The GIL lets only one thread run bytecode at a time
+  - Four threads is too few to saturate all 8 cores of the machine
+  - Thread creation and teardown overhead dominates the workload
+  answer: The GIL lets only one thread run bytecode at a time
   explanation: CPython's global interpreter lock (GIL) lets one thread run Python bytecode at a time, so CPU-bound
     threads take turns instead of using the eight cores. Nothing is deadlocked, and more threads would only add
     switching.
@@ -69,11 +69,11 @@ questions:
   topic: race-conditions
   prompt: 'A race condition arises when:'
   options:
-  - Two processes read the same immutable tuple
-  - Multiple threads modify shared data simultaneously
-  - An async task is awaited twice
-  - A thread is starved by the scheduler
-  answer: Multiple threads modify shared data simultaneously
+  - Two processes read the same immutable tuple at once
+  - Several threads modify shared data at the same time
+  - An async task is awaited twice by different callers
+  - A thread is starved of CPU time by the scheduler
+  answer: Several threads modify shared data at the same time
   explanation: The result depends on the order in which threads interleave their reads and writes of the same data.
     Immutable data cannot race, and starvation is a scheduling problem, not a data one.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -97,11 +97,11 @@ questions:
   topic: data-structures
   prompt: You need `popleft()` in a BFS inner loop. Why `collections.deque` over a list?
   options:
-  - '`deque` uses less memory per element'
-  - '`deque` popleft is O(1); list popleft is O(n)'
-  - '`deque` is thread-safe and lists are not'
-  - Lists cannot pop from the front
-  answer: '`deque` popleft is O(1); list popleft is O(n)'
+  - '`deque` uses less memory per element than a list does'
+  - '`deque` popleft is O(1); a list''s is O(n)'
+  - '`deque` is thread-safe and a list is not, even for appends'
+  - Lists cannot pop from the front, only from the back
+  answer: '`deque` popleft is O(1); a list''s is O(n)'
   explanation: A deque removes from the left in constant time. `list.pop(0)` shifts every remaining element, which
     is O(n) per pop and turns a BFS quadratic. Lists can pop from the front; it is the cost that rules them out.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -111,10 +111,10 @@ questions:
   topic: complexity-analysis
   prompt: 'Sorting an array first, then applying two pointers, typically changes brute force from:'
   options:
-  - O(n log n) → O(n)
+  - O(n log n) → O(n) (sorted input only)
   - O(n²) → O(n log n)
-  - O(n³) → O(n²)
-  - O(2ⁿ) → O(n²)
+  - O(n³) → O(n²) (three nested loops)
+  - O(2ⁿ) → O(n²) (exhaustive search)
   answer: O(n²) → O(n log n)
   explanation: Brute force checks every pair, O(n²). After an O(n log n) sort the two pointers cross the array once
     in O(n), so the sort dominates the total.
@@ -181,11 +181,11 @@ questions:
   topic: dynamic-programming
   prompt: Which pair of conditions signals a dynamic-programming problem?
   options:
-  - Sorted input + a monotonic predicate
-  - Optimal substructure + overlapping subproblems
-  - A recursive definition + a base case
-  - Greedy choice property + matroid structure
-  answer: Optimal substructure + overlapping subproblems
+  - Sorted input and a monotonic predicate to search on
+  - Optimal substructure and overlapping subproblems
+  - A recursive definition and a base case to stop at
+  - Greedy choice property and matroid structure
+  answer: Optimal substructure and overlapping subproblems
   explanation: Optimal substructure lets you build the answer from answers to subproblems, and overlapping subproblems
     are what make storing them pay. Sorted input with a monotonic predicate signals binary search, and the greedy-choice
     property signals a greedy algorithm.
@@ -195,11 +195,11 @@ questions:
   topic: dynamic-programming
   prompt: 'Top-down memoization vs bottom-up tabulation:'
   options:
-  - Top-down is better for large inputs; bottom-up is easier to reason about
-  - Top-down is easier to reason about; bottom-up is better for large inputs and space optimization
-  - They have identical time and space profiles
-  - Bottom-up always uses less time; top-down always uses less space
-  answer: Top-down is easier to reason about; bottom-up is better for large inputs and space optimization
+  - Top-down scales better to large inputs; bottom-up is easier to reason about
+  - Top-down is easier to reason about; bottom-up scales better and saves space
+  - They have identical time and space profiles in every case
+  - Bottom-up always uses less time, and top-down always uses less space
+  answer: Top-down is easier to reason about; bottom-up scales better and saves space
   explanation: Top-down follows the recurrence as written and computes only the states it needs, but deep recursion
     and call overhead hurt on large inputs. Bottom-up has no recursion and lets you keep only the last row or two
     of the table.
@@ -209,11 +209,11 @@ questions:
   topic: sql-aggregation
   prompt: '`WHERE` and `HAVING` differ how?'
   options:
-  - '`WHERE` filters groups after aggregation; `HAVING` filters rows before'
-  - '`WHERE` filters rows before grouping; `HAVING` filters groups after aggregating'
-  - They are interchangeable in a `GROUP BY` query
-  - '`HAVING` works only with `COUNT`'
-  answer: '`WHERE` filters rows before grouping; `HAVING` filters groups after aggregating'
+  - '`WHERE` filters groups after aggregation; `HAVING` filters rows before grouping'
+  - '`WHERE` filters rows before grouping; `HAVING` filters groups after it'
+  - They are interchangeable in any `GROUP BY` query, only the syntax differs
+  - '`HAVING` works only with `COUNT`, not with `SUM` or `AVG`'
+  answer: '`WHERE` filters rows before grouping; `HAVING` filters groups after it'
   explanation: '`WHERE` runs before `GROUP BY`, so it sees rows and cannot use an aggregate. `HAVING` runs after,
     so it sees groups and can filter on any aggregate, not only `COUNT`.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -223,11 +223,11 @@ questions:
   topic: sql-window-functions
   prompt: '`ROW_NUMBER`, `RANK`, `DENSE_RANK` on tied values:'
   options:
-  - All three assign the same rank to ties
-  - '`ROW_NUMBER` no ties; `RANK` ties then skips; `DENSE_RANK` ties then does not skip'
-  - '`ROW_NUMBER` ties then skips; `RANK` no ties; `DENSE_RANK` ties without skipping'
-  - '`RANK` and `DENSE_RANK` are aliases; only `ROW_NUMBER` differs'
-  answer: '`ROW_NUMBER` no ties; `RANK` ties then skips; `DENSE_RANK` ties then does not skip'
+  - All three assign the same rank to tied values
+  - '`ROW_NUMBER` never ties; `RANK` ties then skips; `DENSE_RANK` ties, no skip'
+  - '`ROW_NUMBER` ties then skips; `RANK` never ties; `DENSE_RANK` ties, no skip'
+  - '`RANK` and `DENSE_RANK` are aliases, and only `ROW_NUMBER` differs'
+  answer: '`ROW_NUMBER` never ties; `RANK` ties then skips; `DENSE_RANK` ties, no skip'
   explanation: 'For the values 10, 10, 20: `ROW_NUMBER` gives 1, 2, 3; `RANK` gives 1, 1, 3; `DENSE_RANK` gives
     1, 1, 2.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -237,11 +237,11 @@ questions:
   topic: sql-window-functions
   prompt: 'The canonical "keep the latest row per user" idiom is:'
   options:
-  - '`SELECT DISTINCT ON (user_id) ... ORDER BY created_at`'
-  - '`GROUP BY user_id HAVING created_at = MAX(created_at)`'
-  - '`ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC)` then `WHERE rn = 1`'
-  - '`SELECT user_id, MAX(created_at)` joined back on both columns'
-  answer: '`ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC)` then `WHERE rn = 1`'
+  - '`SELECT DISTINCT ON (user_id) * FROM events ORDER BY created_at DESC`'
+  - '`SELECT * FROM events GROUP BY user_id HAVING created_at = MAX(created_at)` per user'
+  - '`ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC)`, `rn = 1`'
+  - '`SELECT user_id, MAX(created_at)` joined back to the table on both user_id and created_at'
+  answer: '`ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC)`, `rn = 1`'
   explanation: It numbers each user's rows newest first and keeps the whole row. `DISTINCT ON` is PostgreSQL only,
     the `HAVING` form is invalid because `created_at` is not grouped, and joining back on `MAX(created_at)` returns
     two rows when timestamps tie.
@@ -266,11 +266,11 @@ questions:
   topic: python-gil
   prompt: 'State the effect of Python''s global interpreter lock (GIL) directly: what does it constrain?'
   options:
-  - It prevents a process from spawning child processes
-  - It allows threads to execute Python bytecode in true parallel
-  - It limits execution of Python bytecode to one thread at a time
-  - It improves CPU-bound performance by pinning threads to cores
-  answer: It limits execution of Python bytecode to one thread at a time
+  - It prevents a process from spawning more than one child process
+  - It lets threads run Python bytecode in true parallel on many cores
+  - It lets only one thread run Python bytecode at a time
+  - It improves CPU-bound performance by pinning each thread to a core
+  answer: It lets only one thread run Python bytecode at a time
   explanation: 'The GIL constrains *bytecode execution*, not the interpreter as a whole, which is why threads still
     help for I/O: a blocking socket or file read releases the GIL while it waits, so other threads run. CPU work
     never yields it, so CPU-bound threads run one at a time and `multiprocessing` is the fix.'
@@ -326,11 +326,11 @@ questions:
   topic: imbalanced-metrics
   prompt: Under heavy class imbalance, which is more informative?
   options:
-  - ROC-AUC, because it is threshold-independent
-  - PR-AUC, because it focuses on the positive class
-  - Accuracy, with a tuned threshold
-  - R², because it handles skew
-  answer: PR-AUC, because it focuses on the positive class
+  - ROC-AUC, because it is independent of the threshold
+  - PR-AUC, because it focuses on the positives
+  - Accuracy, once the threshold has been tuned
+  - "R\xB2, because it handles skewed classes"
+  answer: PR-AUC, because it focuses on the positives
   explanation: Precision and recall ignore true negatives, so PR-AUC shows how well the rare class is found. ROC-AUC
     divides false positives by the huge number of negatives and keeps looking good, and accuracy rewards predicting
     the majority class.
@@ -341,11 +341,11 @@ questions:
   topic: baselines
   prompt: A classifier reaches 95% accuracy. What do you need to know before calling that good?
   options:
-  - How long training took
-  - What a naive baseline scores, such as always predicting the majority class
-  - The model family and its hyperparameters
-  - The number of features
-  answer: What a naive baseline scores, such as always predicting the majority class
+  - How long training took and what hardware it used
+  - What a naive baseline scores, such as predicting the majority class
+  - The model family and the hyperparameters it was tuned with
+  - The number of features the model was trained on
+  answer: What a naive baseline scores, such as predicting the majority class
   explanation: 'A score means nothing until you know what a trivial predictor gets: 95% accuracy is no achievement
     when 95% of the rows are one class.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -354,11 +354,11 @@ questions:
   topic: regularization
   prompt: 'L1 vs L2 regularization:'
   options:
-  - L1 shrinkage, L2 sparsity
-  - L1 sparsity (feature selection), L2 shrinkage
-  - Both produce sparsity; L2 is just faster
-  - L1 applies to trees, L2 to linear models
-  answer: L1 sparsity (feature selection), L2 shrinkage
+  - L1 gives shrinkage; L2 gives sparsity (feature selection)
+  - L1 gives sparsity (feature selection); L2 gives shrinkage
+  - Both produce sparsity, and L2 is just faster to compute
+  - L1 applies only to trees, and L2 only to linear models
+  answer: L1 gives sparsity (feature selection); L2 gives shrinkage
   explanation: The L1 penalty has a corner at zero, so it pushes some weights exactly to zero and removes those
     features. L2 penalises squared weights, which shrinks all of them smoothly and almost never to zero.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -382,11 +382,11 @@ questions:
   topic: dimensionality-reduction
   prompt: 'PCA vs UMAP:'
   options:
-  - PCA preserves neighborhood structure; UMAP preserves linear variance
-  - 'PCA is linear variance; UMAP is neighborhood structure, and is "for looking, not for downstream features without care"'
-  - Both are linear; UMAP is just faster
-  - UMAP is deterministic; PCA is stochastic
-  answer: 'PCA is linear variance; UMAP is neighborhood structure, and is "for looking, not for downstream features without care"'
+  - PCA preserves neighborhood structure; UMAP preserves linear variance, so it suits features
+  - PCA keeps linear variance; UMAP keeps neighborhood structure, "for looking" more than for features
+  - Both are linear projections, and UMAP is just faster to compute
+  - UMAP is deterministic, whereas PCA is stochastic and depends on the seed
+  answer: PCA keeps linear variance; UMAP keeps neighborhood structure, "for looking" more than for features
   explanation: PCA finds the linear directions of greatest variance and can transform new data. UMAP keeps near
     neighbours near, but the sizes of clusters and the distances between them in its plot are not reliable, so its
     output needs care before it is used as model features.
@@ -397,11 +397,11 @@ questions:
   topic: data-drift
   prompt: 'Covariate drift vs concept drift:'
   options:
-  - Covariate = the input distribution shifts; concept = the input→target relationship shifts
-  - Covariate = the target relationship shifts; concept = the inputs shift
-  - Both describe label noise increasing over time
-  - Covariate applies to classification, concept to regression
-  answer: Covariate = the input distribution shifts; concept = the input→target relationship shifts
+  - 'Covariate: the input distribution shifts; concept: the input→target mapping shifts'
+  - 'Covariate: the input→target mapping shifts; concept: the input distribution shifts'
+  - Both describe label noise that increases over time
+  - Covariate applies to classification only, and concept to regression only
+  answer: 'Covariate: the input distribution shifts; concept: the input→target mapping shifts'
   explanation: In covariate drift the inputs change while the rule from input to target holds, for example a new
     mix of customers. In concept drift the rule itself changes, so the same input now means a different outcome.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -483,10 +483,10 @@ questions:
   topic: ml-technical-debt
   prompt: '"Hidden Technical Debt in Machine Learning Systems" (NIPS 2015) names which failure modes?'
   options:
-  - Overfitting, underfitting, and leakage
+  - Overfitting, underfitting, leakage and class imbalance
   - Entanglement, feedback loops, pipeline jungles
-  - Drift, staleness, and skew
-  - Bias, variance, and irreducible error
+  - Concept drift, stale features, and train-serve skew
+  - Bias, variance, noise and irreducible error
   answer: Entanglement, feedback loops, pipeline jungles
   explanation: 'Sculley et al. describe debt that is specific to ML systems: entanglement (changing anything changes
     everything), hidden feedback loops where a model shapes its own future training data, and pipeline jungles of
@@ -511,11 +511,11 @@ questions:
   topic: k-means
   prompt: Choosing K in k-means, the honest senior answer adds what to elbow/silhouette?
   options:
-  - The Bayesian information criterion
-  - That K encodes a product decision — how many segments can ops actually act on
-  - That K should equal the number of features
-  - That K should be tuned against downstream AUC only
-  answer: That K encodes a product decision — how many segments can ops actually act on
+  - The Bayesian information criterion computed on a mixture model
+  - 'That K is a product decision: how many segments ops can act on'
+  - That K should equal the number of features in the data
+  - That K should be tuned against downstream AUC and nothing else
+  answer: 'That K is a product decision: how many segments ops can act on'
   explanation: Elbow and silhouette say how well separated the clusters are, not whether anyone can use them. If
     the operations team can run four campaigns, seven segments are no use to them.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -538,11 +538,11 @@ questions:
   topic: attention
   prompt: Why divide by √d?
   options:
-  - To normalize the output to unit length
-  - To prevent softmax saturating in high dimensions
-  - To make the operation numerically invertible
-  - To match the residual stream scale
-  answer: To prevent softmax saturating in high dimensions
+  - To normalize each output vector to unit length afterwards
+  - To stop softmax saturating at high dimension
+  - To make the attention operation numerically invertible
+  - To match the scale of the residual stream
+  answer: To stop softmax saturating at high dimension
   explanation: Dot products of d-dimensional vectors spread out more as d grows. Large scores push softmax towards
     putting all the weight on one token, where gradients vanish; dividing by √d keeps the spread roughly constant.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -552,11 +552,11 @@ questions:
   prompt: 'Self-attention compares every token with every earlier one. That quadratic cost most directly
     explains:'
   options:
-  - Why models hallucinate
-  - Why long contexts are expensive to process
-  - Why token counts vary between languages
-  - Why training can forget earlier data
-  answer: Why long contexts are expensive to process
+  - Why models hallucinate more on long inputs
+  - Why long contexts are costly
+  - Why token counts differ between languages
+  - Why training can forget data it saw earlier
+  answer: Why long contexts are costly
   explanation: With n tokens there are about n² comparisons, so doubling the context roughly quadruples the attention
     work. Hallucination, tokenisation and forgetting have other causes.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -608,11 +608,11 @@ questions:
   topic: llm-nondeterminism
   prompt: 'Even at temperature 0, production output isn''t fully deterministic. Named causes:'
   options:
-  - Tokenizer drift, prompt truncation, retry logic
-  - Batching, floating point, hardware and version differences
-  - Sampling seeds, top-p, top-k
-  - Load balancing, caching, streaming
-  answer: Batching, floating point, hardware and version differences
+  - Tokenizer drift, prompt truncation, and retry logic
+  - Batching, floating point, and hardware or version changes
+  - Sampling seeds, top-p and top-k settings
+  - Load balancing, caching and streaming behaviour
+  answer: Batching, floating point, and hardware or version changes
   explanation: 'Temperature 0 removes sampling, but the arithmetic still varies: floating-point sums come out slightly
     differently depending on batch, hardware and library version, and a tiny difference can flip the choice between
     two near-tied tokens. Seeds, top-p and top-k do not apply at temperature 0.'
@@ -678,11 +678,11 @@ questions:
   topic: dpo-vs-rlhf
   prompt: DPO differs from RLHF how?
   options:
-  - It uses different data — ratings instead of preference pairs
-  - It skips the reward model and optimizes preference pairs directly
-  - It requires an on-policy RL loop with PPO
-  - It only works on models under 7B parameters
-  answer: It skips the reward model and optimizes preference pairs directly
+  - 'It uses different data: ratings instead of preference pairs'
+  - It skips the reward model and optimizes on the pairs directly
+  - It requires an on-policy RL loop with PPO and a value model
+  - It only works on models smaller than 7B parameters
+  answer: It skips the reward model and optimizes on the pairs directly
   explanation: DPO and RLHF consume the *same* preference data. The difference is no reward model and
     no RL loop — "the common industry default now."
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -692,11 +692,11 @@ questions:
   prompt: DPO skips the reward model and optimises preference pairs directly, where RLHF trains a reward model and
     runs an RL loop. What is DPO's stated trade-off?
   options:
-  - Trades stability for controllability
-  - Trades some controllability for stability
-  - Trades cost for alignment quality
-  - Trades data efficiency for compute
-  answer: Trades some controllability for stability
+  - Gives up some stability for controllability
+  - Gives up some controllability for stability
+  - Gives up some cost savings for alignment quality
+  - Gives up some data efficiency for compute
+  answer: Gives up some controllability for stability
   explanation: DPO drops the reward model and the RL loop and trains on the preference pairs directly, so training
     is steadier. What it gives up is the separate reward model, and with it some direct control over what is rewarded.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -706,11 +706,11 @@ questions:
   topic: constitutional-ai
   prompt: 'Constitutional AI / RLAIF replaces human labels with:'
   options:
-  - Synthetic preference pairs sampled at random
-  - AI feedback guided by principles, via a critique-and-revise loop
-  - A larger reward model
-  - Rule-based filters at inference time
-  answer: AI feedback guided by principles, via a critique-and-revise loop
+  - Synthetic preference pairs sampled at random from the model
+  - AI feedback guided by principles, via critique and revision
+  - A larger reward model trained on more human labels
+  - Rule-based filters applied at inference time
+  answer: AI feedback guided by principles, via critique and revision
   explanation: The model critiques and revises its own responses against a written set of principles, and preferences
     produced by a model replace those of human raters in training. This happens during training, not as a filter
     at inference time.
@@ -775,11 +775,11 @@ questions:
   topic: long-context
   prompt: '"Lost in the middle" describes:'
   options:
-  - Truncation of the middle of a long prompt by the tokenizer
-  - Models using information at the start and end of a long context better than the middle
-  - Retrieval returning mid-ranked documents
-  - Positional embeddings failing past their trained length
-  answer: Models using information at the start and end of a long context better than the middle
+  - The tokenizer truncating the middle of a long prompt silently
+  - Models use the start and end of a long context better than its middle
+  - Retrieval returning only mid-ranked documents for a query
+  - Positional embeddings failing beyond the length they were trained on
+  answer: Models use the start and end of a long context better than its middle
   explanation: Liu et al. (2023) found accuracy highest when the relevant passage sat at the start or the end of
     a long context and lowest when it sat in the middle. It concerns how the model uses its context, not truncation
     or retrieval.
@@ -789,10 +789,10 @@ questions:
   topic: long-context
   prompt: 'The course''s stated mitigation for long-context degradation:'
   options:
-  - Bigger context windows
+  - Bigger context windows with more attention capacity
   - Context engineering, not bigger windows
-  - Lower temperature
-  - More attention heads
+  - Lowering the sampling temperature further
+  - Adding more attention heads per layer
   answer: Context engineering, not bigger windows
   explanation: A bigger window only gives more middle to lose things in. The fix is to put less, more relevant material
     in the context and to place what matters at the start or the end.
@@ -819,11 +819,11 @@ questions:
   topic: chain-of-thought
   prompt: 'The main benefit of chain-of-thought prompting is that it:'
   options:
-  - Reduces token usage
-  - Eliminates hallucination completely
-  - Improves reasoning by breaking a problem into intermediate steps
-  - Speeds up inference
-  answer: Improves reasoning by breaking a problem into intermediate steps
+  - Reduces token usage by shortening the answer
+  - Eliminates hallucination completely in the answer
+  - Improves reasoning through intermediate steps
+  - Speeds up inference by skipping layers
+  answer: Improves reasoning through intermediate steps
   explanation: CoT buys reasoning quality by spending intermediate tokens — so it *raises* token usage and latency,
     which is why the token-usage and speed options are inverted traps. It reduces reasoning errors; it does not
     eliminate hallucination, since a fluent wrong chain is still wrong. It is a prompting-tier move, tried before
@@ -850,11 +850,11 @@ questions:
   topic: agents-vs-workflows
   prompt: 'Anthropic''s distinction between workflows and agents:'
   options:
-  - Workflows use one model call; agents use many
-  - In a workflow your code fixes the order of steps; in an agent the model picks the next step and the tool
-  - Workflows are stateless; agents are stateful
-  - Workflows run locally; agents run as services
-  answer: In a workflow your code fixes the order of steps; in an agent the model picks the next step and the tool
+  - Workflows use one model call in total; agents use many calls
+  - A workflow's code fixes the step order; an agent's model picks the next step
+  - Workflows are stateless, whereas agents always keep state
+  - Workflows run locally, whereas agents run as hosted services
+  answer: A workflow's code fixes the step order; an agent's model picks the next step
   explanation: 'From Anthropic''s "Building effective agents": in a workflow your code decides the steps, and in
     an agent the model does. The number of calls and whether state is kept are not the distinction.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -864,11 +864,11 @@ questions:
   topic: agents-vs-workflows
   prompt: A task's steps are known in advance. Which design is the better default, and why?
   options:
-  - An agent, because it generalises better
-  - A workflow, because it is cheaper, faster and easier to debug
-  - An agent, because any task that calls tools needs one
-  - Either, because only the model matters
-  answer: A workflow, because it is cheaper, faster and easier to debug
+  - An agent, because it generalises better to new inputs
+  - 'A workflow: cheaper, faster and easier to debug'
+  - An agent, because any task that calls tools needs an agent
+  - Either one, because only the model matters here
+  answer: 'A workflow: cheaper, faster and easier to debug'
   explanation: A task whose steps are known is cheaper, faster and easier to debug as a workflow. An agent earns
     its cost only when the steps cannot be known in advance.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -877,11 +877,11 @@ questions:
   topic: workflow-patterns
   prompt: Which is *not* one of the five workflow patterns?
   options:
-  - Prompt chaining
-  - Routing
-  - Retrieval augmentation
-  - Evaluator–optimizer
-  answer: Retrieval augmentation
+  - Prompt chaining with gates
+  - Routing to specialised handlers
+  - Retrieval augmentation of the prompt
+  - Evaluator–optimizer loops
+  answer: Retrieval augmentation of the prompt
   explanation: The five are prompt chaining, routing, parallelization, orchestrator–workers and evaluator–optimizer.
     Retrieval is something you add to the model as a building block, not a workflow pattern.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -904,11 +904,11 @@ questions:
   topic: workflow-patterns
   prompt: 'Orchestrator–workers differs from sectioning because:'
   options:
-  - It runs workers sequentially
-  - Subtasks are determined dynamically by the orchestrator, not fixed in advance
-  - Workers share a single context window
-  - It requires a human in the loop
-  answer: Subtasks are determined dynamically by the orchestrator, not fixed in advance
+  - It runs the workers one after another in sequence
+  - Subtasks are chosen dynamically by the orchestrator, not fixed
+  - Workers all share a single context window
+  - It requires a human in the loop at every step
+  answer: Subtasks are chosen dynamically by the orchestrator, not fixed
   explanation: In sectioning you write the split into the code. An orchestrator reads the task and decides the subtasks
     at run time, for example which files a code change has to touch.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -917,11 +917,11 @@ questions:
   topic: agent-harness
   prompt: '"Agent = Model + Harness" — the harness contributes:'
   options:
-  - The system prompt and tool definitions
-  - Acceptance baseline, execution boundary, feedback signals, rollback mechanism
-  - Retry logic, caching, logging, and metrics
-  - Memory, planning, tools, and reflection
-  answer: Acceptance baseline, execution boundary, feedback signals, rollback mechanism
+  - The system prompt, tool definitions and output format
+  - Acceptance baseline, execution boundary, feedback signals, rollback
+  - Retry logic, caching, logging, metrics and cost tracking
+  - Memory, planning, tools, reflection and self-critique
+  answer: Acceptance baseline, execution boundary, feedback signals, rollback
   explanation: 'The harness is what makes the model''s work checkable and safe: what counts as done, what it may
     touch, the signals that tell it whether it is right, and a way to undo. The other lists are features of a framework
     or abilities of an agent.'
@@ -988,11 +988,11 @@ questions:
   topic: agent-memory
   prompt: For agent memory, why favour precision over recall?
   options:
-  - Recall cannot be measured for a memory store, so precision is the only thing left to optimise
-  - A wrong memory is acted on with confidence and is hard to trace; a missing one only costs a second look
+  - Recall cannot be measured for a memory store, so precision is all that is left to optimise
+  - A wrong memory is acted on confidently and is hard to trace; a missing one costs a second look
   - Precise memories take fewer tokens, so more of them fit in the context window at once
   - Retrieval ranks precise memories higher, so they are the ones that get used anyway
-  answer: A wrong memory is acted on with confidence and is hard to trace; a missing one only costs a second look
+  answer: A wrong memory is acted on confidently and is hard to trace; a missing one costs a second look
   explanation: A missing memory makes the agent ask or look again. A wrong one is acted on with confidence and is
     hard to trace, so store less and check it.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1002,11 +1002,11 @@ questions:
   topic: subagents
   prompt: 'Subagents'' primary architectural value:'
   options:
-  - Parallel speedup
-  - Acting as a context firewall — the parent sees only the summary
-  - Model diversity
-  - Cost reduction through smaller models
-  answer: Acting as a context firewall — the parent sees only the summary
+  - Parallel speedup on independent subtasks
+  - 'A context firewall: the parent sees only the summary'
+  - Model diversity across the agent team
+  - Cost reduction by running smaller models
+  answer: 'A context firewall: the parent sees only the summary'
   explanation: A subagent's searching and tool output stay in its own context, and the parent receives only the
     result, which keeps the parent's window small. Speed and cost are side benefits.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1030,13 +1030,11 @@ questions:
   topic: agent-evaluation
   prompt: 'pass@k vs pass^k:'
   options:
-  - pass@k is deployment reliability; pass^k is the capability ceiling
-  - pass@k is the capability ceiling (succeeds at least once in k); pass^k is deployment reliability (succeeds
-    all k times)
-  - They are the same metric under different notation
-  - pass@k applies to code; pass^k applies to tool use
-  answer: pass@k is the capability ceiling (succeeds at least once in k); pass^k is deployment reliability
-    (succeeds all k times)
+  - pass@k is deployment reliability (all k succeed); pass^k is the capability ceiling (one in k)
+  - pass@k is the capability ceiling (one success in k); pass^k is reliability (all k succeed)
+  - They are the same metric, written with different notation
+  - pass@k applies only to code tasks; pass^k applies only to tool use
+  answer: pass@k is the capability ceiling (one success in k); pass^k is reliability (all k succeed)
   explanation: At a 70% success rate per trial and k = 3, pass@k is 1 − 0.3³ ≈ 97% and pass^k is 0.7³ ≈ 34%. The
     same agent looks nearly perfect on one and unreliable on the other.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1074,11 +1072,11 @@ questions:
   topic: workflow-patterns
   prompt: 'Evaluator–optimizer is the right pattern when:'
   options:
-  - Subtasks are independent and can run concurrently
-  - There are clear evaluation criteria and iterative refinement adds measurable value
-  - Input classification determines which specialized path to take
-  - The task decomposes into fixed sequential steps
-  answer: There are clear evaluation criteria and iterative refinement adds measurable value
+  - Subtasks are independent and can run concurrently on separate workers
+  - There are clear criteria and refinement adds measurable value
+  - Input classification decides which specialized path to take next
+  - The task decomposes into fixed sequential steps with gates between them
+  answer: There are clear criteria and refinement adds measurable value
   explanation: A second call can only improve a draft if it can say what is wrong with it, which takes clear criteria.
     The other options describe parallelization, routing and prompt chaining.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1102,11 +1100,11 @@ questions:
   topic: agent-evaluation
   prompt: 'Grading agents on trajectory as well as outcome matters because:'
   options:
-  - Trajectory grading is cheaper
-  - An agent can reach the right answer by an unsafe or non-reproducible path
-  - Outcome grading requires human labels
-  - Trajectory is the only observable signal in production
-  answer: An agent can reach the right answer by an unsafe or non-reproducible path
+  - Trajectory grading is cheaper than checking the outcome
+  - An agent can reach the right answer by an unsafe path
+  - Outcome grading always requires human labels
+  - Trajectory is the only observable signal available in production
+  answer: An agent can reach the right answer by an unsafe path
   explanation: A right final answer may have come from deleting a test, skipping a check or luck. Only the path
     shows which.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1172,13 +1170,11 @@ questions:
   topic: semantic-caching
   prompt: 'Prefix caching and semantic caching are:'
   options:
-  - The same mechanism at different layers
-  - Different — prefix caching reuses exact-prefix computation; semantic caching returns a stored response
-    for a similar query
-  - Different — prefix caching is client-side, semantic caching is provider-side
-  - Sequential stages of the same optimization
-  answer: Different — prefix caching reuses exact-prefix computation; semantic caching returns a stored
-    response for a similar query
+  - The same mechanism, applied at different layers of the stack
+  - 'Different: prefix caching reuses exact-prefix computation; semantic caching returns a stored reply'
+  - 'Different: prefix caching runs client-side, and semantic caching runs provider-side'
+  - Sequential stages of one and the same optimization
+  answer: 'Different: prefix caching reuses exact-prefix computation; semantic caching returns a stored reply'
   explanation: Prefix caching still runs the model and generates a fresh answer; it only skips re-reading the prefix.
     Semantic caching skips the model and returns an answer given earlier to a similar query.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1259,13 +1255,11 @@ questions:
   prompt: The course insists cost be reported per successful task rather than per API call. Why does that framing
     matter?
   options:
-  - It is easier to compute
-  - A cheaper model that fails and retries can cost more per successful task than an expensive one that
-    succeeds first time
-  - It aligns with provider billing
-  - It removes the need to track token counts
-  answer: A cheaper model that fails and retries can cost more per successful task than an expensive one
-    that succeeds first time
+  - It is easier to compute from the billing data
+  - A cheap model that fails and retries can cost more per task than a dear one that succeeds
+  - It aligns with how providers bill
+  - It removes the need to track token counts per call
+  answer: A cheap model that fails and retries can cost more per task than a dear one that succeeds
   explanation: A model at a third of the price that needs four attempts costs a third more per finished task than
     the expensive model that succeeds first time.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1332,11 +1326,11 @@ questions:
   topic: tool-descriptions
   prompt: The course keeps skill and tool descriptions to a small token budget. Why does that budget matter at all?
   options:
-  - Long descriptions confuse the tokenizer
-  - Every description sits in the prefix of every call — it is a fixed tax per request
-  - Providers cap tool schema length
-  - Shorter descriptions improve tool-selection accuracy monotonically
-  answer: Every description sits in the prefix of every call — it is a fixed tax per request
+  - Long descriptions confuse the tokenizer and break parsing
+  - Every description sits in the prefix of every call, a fixed tax per request
+  - Providers cap the length of a tool schema
+  - Shorter descriptions always improve tool-selection accuracy, without limit
+  answer: Every description sits in the prefix of every call, a fixed tax per request
   explanation: 'Descriptions are sent with every request whether or not the tool is used, so fifty tools cost fifty
     descriptions on each call. Shorter is not always more accurate: the description still has to say when to use
     the tool.'
@@ -1372,11 +1366,11 @@ questions:
   topic: eval-tiers
   prompt: 'Tier 1 (unit) evals are characterized by:'
   options:
-  - Full end-to-end runs against production dependencies
-  - No LLM calls, and cheap enough to run on every commit
-  - Mocked tools with trajectory assertions
-  - Human review of sampled traces
-  answer: No LLM calls, and cheap enough to run on every commit
+  - Full end-to-end runs against production dependencies and data
+  - No LLM calls, so cheap enough for every commit
+  - Mocked tools with assertions on the agent's trajectory
+  - Human review of a sample of production traces
+  answer: No LLM calls, so cheap enough for every commit
   explanation: These are deterministic checks on parsing, schemas and how tool arguments are built. With no model
     call they are fast and free, so they can run on every commit.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1412,11 +1406,11 @@ questions:
   topic: agent-reliability
   prompt: Why does `0.75³ ≈ 42%` appear in the eval notes?
   options:
-  - It is the expected pass rate across three eval tiers
-  - It shows how per-step reliability compounds across a multi-step agent
-  - It is the observed accuracy of LLM judges
-  - It is the sampling rate for trace review
-  answer: It shows how per-step reliability compounds across a multi-step agent
+  - It is the expected pass rate across the three eval tiers combined
+  - It shows per-step reliability compounding across an agent's steps
+  - It is the observed accuracy of LLM judges on the eval set
+  - It is the sampling rate used for production trace review
+  answer: It shows per-step reliability compounding across an agent's steps
   explanation: Three steps at 75% each gives 42% end-to-end. This is the arithmetic behind "agents fail
     at the seams" — and the argument for per-step reliability targets rather than a single end-to-end
     number.
@@ -1426,11 +1420,11 @@ questions:
   topic: eval-types
   prompt: 'Capability evals vs regression evals:'
   options:
-  - Both should sit near 100% before shipping
-  - Capability evals may have a low pass rate (that's fine); regression evals should be near 100%
-  - Regression evals may fail; capability evals must pass
-  - They differ only in how often they run
-  answer: Capability evals may have a low pass rate (that's fine); regression evals should be near 100%
+  - Both should sit near a 100% pass rate before shipping
+  - Capability evals may pass rarely (fine); regression evals should pass nearly always
+  - Regression evals may fail often; capability evals must always pass
+  - They differ only in how often they are run
+  answer: Capability evals may pass rarely (fine); regression evals should pass nearly always
   explanation: A capability eval measures what the agent cannot yet do, so a low pass rate is room to improve. A
     regression eval protects what already works, so any drop is a signal.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1453,11 +1447,11 @@ questions:
   topic: eval-sets
   prompt: The course starts an eval set with 20–50 real failures. Why real failures rather than synthetic cases?
   options:
-  - Synthetic data is more expensive to produce
-  - Real failures encode the distribution you actually fail on; synthetic cases encode your assumptions
-  - Synthetic cases cannot be graded by code
-  - Real failures are already labeled
-  answer: Real failures encode the distribution you actually fail on; synthetic cases encode your assumptions
+  - Synthetic data is more expensive to produce at this size
+  - Real failures show where you actually fail; synthetic cases show your assumptions
+  - Synthetic cases cannot be graded by code, only by hand
+  - Real failures come already labeled with the right answer
+  answer: Real failures show where you actually fail; synthetic cases show your assumptions
   explanation: Cases you invent test what you already thought of. Failures from real use show where the system actually
     breaks.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1481,11 +1475,11 @@ questions:
   topic: eval-practice
   prompt: An eval and the agent it measures both look broken. Which do you fix first, and why?
   options:
-  - The agent, because the eval is a measurement and not a product
-  - The eval, because tuning the agent against a broken measurement optimises toward noise
-  - Both in one change, because they depend on each other
-  - Neither, because human review should decide
-  answer: The eval, because tuning the agent against a broken measurement optimises toward noise
+  - The agent, because the eval is only a measurement and not the product
+  - The eval, because tuning against a broken measurement chases noise
+  - Both in one change, because the two depend on each other
+  - Neither, because human review should decide what is broken
+  answer: The eval, because tuning against a broken measurement chases noise
   explanation: If you tune the agent against a broken eval you optimise toward noise. Fix the measurement first.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g14
@@ -1494,11 +1488,11 @@ questions:
   topic: production-evals
   prompt: Why step up the review of production traces for a short period after a model or prompt change?
   options:
-  - Sampling is switched off after a deploy
-  - The change can shift behaviour in ways the offline evals do not cover
-  - Caches need time to warm up
-  - Offline evals cannot be rerun on the new version
-  answer: The change can shift behaviour in ways the offline evals do not cover
+  - Sampling is switched off automatically after a deploy
+  - The change can shift behaviour in ways offline evals miss
+  - Caches need time to warm up after the change
+  - Offline evals cannot be rerun against the new version
+  answer: The change can shift behaviour in ways offline evals miss
   explanation: A change can shift behaviour in ways the offline evals do not cover, so review is elevated or full
     for roughly the first 48 hours, and the usual sampling resumes after that.
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1547,11 +1541,11 @@ questions:
   topic: mlops-maturity
   prompt: 'The MLOps maturity ladder, in order:'
   options:
-  - Notebook → automated pipeline → scripted + tracked → CI/CD-gated → monitored
-  - Notebook → scripted + tracked → automated pipeline → CI/CD-gated → monitored/self-healing
-  - Scripted → notebook → CI/CD-gated → automated pipeline → monitored
-  - Notebook → CI/CD-gated → scripted + tracked → automated → self-healing
-  answer: Notebook → scripted + tracked → automated pipeline → CI/CD-gated → monitored/self-healing
+  - Notebook → automated pipeline → scripted + tracked → CI/CD-gated → self-healing
+  - Notebook → scripted + tracked → automated pipeline → CI/CD-gated → monitored
+  - Scripted → notebook → CI/CD-gated → automated pipeline → monitored/self-healing
+  - Notebook → CI/CD-gated → scripted + tracked → automated pipeline → self-healing
+  answer: Notebook → scripted + tracked → automated pipeline → CI/CD-gated → monitored
   explanation: 'Each rung adds what the one before lacked: scripts and tracked experiments make work reproducible,
     a pipeline automates it, CI/CD gates what ships, and monitoring closes the loop.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1587,11 +1581,11 @@ questions:
   topic: training-pipeline
   prompt: 'The training pipeline DAG, in order:'
   options:
-  - Featurize → validate corpus → train → register → evaluate
-  - Validate corpus → featurize → train → evaluate against baseline → register on pass
-  - Validate → train → featurize → evaluate → register
-  - Featurize → train → evaluate → validate → register
-  answer: Validate corpus → featurize → train → evaluate against baseline → register on pass
+  - Featurize → validate corpus → train → register → evaluate vs baseline
+  - Validate corpus → featurize → train → evaluate vs baseline → register on pass
+  - Validate → train → featurize → evaluate vs baseline → register on pass
+  - Featurize → train → evaluate vs baseline → validate corpus → register
+  answer: Validate corpus → featurize → train → evaluate vs baseline → register on pass
   explanation: '"Evaluate against baseline → register *on pass*" is the load-bearing part. A registry
     that accepts unevaluated models is a filing cabinet, not a gate.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1600,11 +1594,11 @@ questions:
   topic: ml-monitoring
   prompt: 'The four monitoring layers:'
   options:
-  - Logs, metrics, traces, alerts
-  - Service metrics, data drift, concept drift, model quality against delayed labels
-  - Latency, throughput, accuracy, cost
-  - Ingest, transform, serve, audit
-  answer: Service metrics, data drift, concept drift, model quality against delayed labels
+  - Logs, metrics, traces, alerts and dashboards
+  - Service metrics, data drift, concept drift, quality on delayed labels
+  - Latency, throughput, accuracy, cost per request
+  - Ingest, transform, serve, audit and archive
+  answer: Service metrics, data drift, concept drift, quality on delayed labels
   explanation: 'The layers run from outside in: is the service up and fast, have the inputs changed, has the relationship
     changed, and, once labels arrive, was the model right. Labels come late, so the first three are the early warnings.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1627,10 +1621,10 @@ questions:
   prompt: 'Debugging "the dashboard number is wrong", the ordered lineage walk is:'
   options:
   - Metric definition → join fan-out → ingest dedup → source freshness
-  - Source freshness → ingest dedup → join fan-out → metric definition drift
+  - Source freshness → ingest dedup → join fan-out → metric definition
   - Join fan-out → source freshness → metric definition → ingest dedup
   - Ingest dedup → metric definition → source freshness → join fan-out
-  answer: Source freshness → ingest dedup → join fan-out → metric definition drift
+  answer: Source freshness → ingest dedup → join fan-out → metric definition
   explanation: 'Each check costs more than the one before: freshness is one timestamp, dedup is a count, fan-out
     means comparing row counts across a join, and definition drift means reading the logic and asking people.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
@@ -1654,11 +1648,11 @@ questions:
   topic: feature-store
   prompt: A feature store is justified by which two conditions?
   options:
-  - Data volume above 1TB and more than 10 models
-  - Online/offline consistency (train/serve skew) and feature reuse across teams
-  - Streaming ingestion and sub-second serving
-  - Regulatory lineage and PII classification
-  answer: Online/offline consistency (train/serve skew) and feature reuse across teams
+  - Data volume above 1TB and more than 10 models in production
+  - Online/offline consistency (train/serve skew) and reuse across teams
+  - Streaming ingestion and sub-second serving latency
+  - Regulatory lineage and PII classification of every feature
+  answer: Online/offline consistency (train/serve skew) and reuse across teams
   explanation: 'A feature store solves two problems: the same feature computed one way in training and another in
     serving, and several teams rebuilding the same features. Data volume or streaming alone does not call for one.'
   lesson: interviewing/rounds/technical-questions/mcq-bank

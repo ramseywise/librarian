@@ -62,6 +62,9 @@ def _env(*names: str) -> AliasChoices:
     return AliasChoices(*names)
 
 
+# Seconds before a model-provider request is abandoned. Without it the SDK waits 10 minutes.
+LLM_CLIENT_TIMEOUT_S = 120.0
+
 # Settings that hold a secret. Each can be given as `<NAME>` or `<NAME>_FILE` (a path to a file
 # holding the value, as docker/compose `secrets:` mount them at /run/secrets/<name>), so the
 # value need not sit in `.env` or in `docker inspect` output.

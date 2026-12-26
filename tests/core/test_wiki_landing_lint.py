@@ -96,6 +96,17 @@ def test_lint_ranks_findings(tmp_path: Path) -> None:
     assert findings[0].severity == "BLOCKER"
 
 
+def test_lint_findings_escape_invisible_characters(tmp_path: Path) -> None:
+    wiki = _wiki(tmp_path)
+    # A direction override and a tag-block character hidden in a link target.
+    _page(wiki, "rag/rtl.md", "Rtl", "see [[Gone\u202e\U000e0041 page]]")
+    findings = [f for f in lint(wiki, date(2026, 11, 7)) if f.page == "rag/rtl.md"]
+    dead = [f.message for f in findings if f.message.startswith("dead")]
+    assert dead == ["dead wikilink: [[Gone\\u202e\\U000e0041 page]]"]
+    for f in findings:
+        assert "\u202e" not in f.message and "\U000e0041" not in f.message
+
+
 def test_lint_ignores_links_inside_code(tmp_path: Path) -> None:
     wiki = _wiki(tmp_path)
     body = (

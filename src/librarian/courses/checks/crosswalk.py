@@ -82,6 +82,20 @@ def link_targets(text: str) -> list[str]:
     return out
 
 
+def exists_exact(root: Path, rel: str) -> bool:
+    """Whether `rel` exists under `root` with exactly this case, on any filesystem.
+
+    macOS matches `05-RL` to `05-rl`; the Linux CI runner does not, so a plain `exists()`
+    passes locally and fails in CI.
+    """
+    here = root
+    for part in Path(rel).parts:
+        if not here.is_dir() or part not in {p.name for p in here.iterdir()}:
+            return False
+        here = here / part
+    return True
+
+
 def validate(files: dict[str, str], root: Path) -> tuple[list[str], dict[str, list[str]]]:
     """(problem lines, units per file) for `files` (root-relative name -> text)."""
     problems: list[str] = []
@@ -93,7 +107,7 @@ def validate(files: dict[str, str], root: Path) -> tuple[list[str], dict[str, li
             units[name] = found
         for unit in found:
             unit = unit.rstrip("/")
-            if not (root / unit).exists():
+            if not exists_exact(root, unit):
                 problems.append(f"{name}: unit does not exist: {unit}")
             else:
                 pending.append((name, unit))
