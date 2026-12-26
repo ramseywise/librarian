@@ -193,7 +193,7 @@ Labels: **offline** = runs on a laptop with no account once data is downloaded Â
 
 ### Readings
 
-[sources/](sources/) holds the shared PDFs and [references.md](references.md) maps each to its chapters. Run `/papers` or `/chapter` to fold in what the `/readings` router files here.
+`sources/` holds the shared PDFs and [references.md](references.md) maps each to its chapters. Run `/papers` or `/chapter` to fold in what the `/readings` router files here.
 
 ### Previous and next layer
 

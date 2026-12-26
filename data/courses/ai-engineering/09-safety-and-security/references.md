@@ -13,7 +13,7 @@ source: learn-ai-engineering/ai-engineering/09-safety-and-security/references.md
 
 # Safety and Security — Papers and Further Reading
 
-> The books and papers behind the [chapters](notes/). PDFs are in [sources/](sources/), or in the pillar that holds them. Course index: [README](readme.md). ★ changed a claim in the notes. ⚑ preprint only, or a vendor report. "Abstract read" means the notes rely on the abstract alone.
+> The books and papers behind the [chapters](notes/). PDFs are in `sources/`, or in the pillar that holds them. Course index: [README](readme.md). ★ changed a claim in the notes. ⚑ preprint only, or a vendor report. "Abstract read" means the notes rely on the abstract alone.
 
 ---
 
@@ -23,7 +23,7 @@ source: learn-ai-engineering/ai-engineering/09-safety-and-security/references.md
 |---|---|---|---|
 | Huyen, *AI Engineering* (O'Reilly, 2025) | Ch. 10 frames guardrails as input and output rails and describes masking PII before an external call. Ch. 5 covers defensive prompt engineering | [✓ ch05](../01-prompt-engineering/sources/huyen-ai-engineering/ch05-prompt-engineering.pdf) · [✓ ch10](../../generative-ai/08-eval/sources/huyen-ai-engineering/ch10-ai-engineering-architecture-user-feedback.pdf) | [03](notes/03-guardrail-models.md) |
 | Wilson & Yen, *The Developer's Playbook for Large Language Model Security* (O'Reilly). Wilson leads the OWASP Top 10 for LLM Applications project | Recommended for the threat model, data leakage, supply chain and trust boundaries. Not in the repo, and the notes don't rely on it | not held | — |
-| Albada, *Building Applications with AI Agents* (O'Reilly, 2025) | Ch. 12 reports the PINT scores in [03](notes/03-guardrail-models.md#measuring-a-guard-on-your-own-traffic) | [PDF](../03-harness-engineering/sources/building-applications-with-ai-agents/) | 03 |
+| Albada, *Building Applications with AI Agents* (O'Reilly, 2025) | Ch. 12 reports the PINT scores in [03](notes/03-guardrail-models.md#measuring-a-guard-on-your-own-traffic) | PDF (`../03-harness-engineering/sources/building-applications-with-ai-agents/`) | 03 |
 
 ## Core papers
 

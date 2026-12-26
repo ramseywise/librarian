@@ -369,7 +369,7 @@ plt.savefig("images/03-face_decomposition.png")
 plt.close()
 ```
 
-![decomposition](images/03-face_decomposition.png)
+*Figure omitted: `images/03-face_decomposition.png` is not in this repo.*
 
 ```python
 mglearn.plots.plot_pca_faces(X_train, X_test, image_shape)

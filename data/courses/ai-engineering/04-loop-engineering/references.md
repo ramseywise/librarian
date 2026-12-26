@@ -15,7 +15,7 @@ source: learn-ai-engineering/ai-engineering/04-loop-engineering/references.md
 
 # Loop Engineering — Papers and Further Reading
 
-> The papers behind the chapters in [notes/](notes/). PDFs of the arXiv papers are in [sources/](sources/). Course index: [README](readme.md).
+> The papers behind the chapters in [notes/](notes/). PDFs of the arXiv papers are in `sources/`. Course index: [README](readme.md).
 
 ---
 
@@ -23,8 +23,8 @@ source: learn-ai-engineering/ai-engineering/04-loop-engineering/references.md
 
 | | Source | Notes |
 |---|---|---|
-| ★ | Michael Albada, *Building Applications with AI Agents* (O'Reilly, 2025). Chapter PDFs in [sources/building-applications-with-ai-agents/](sources/building-applications-with-ai-agents/) (ch. 11, 13); ch. 3 is in [harness engineering's sources](../03-harness-engineering/sources/building-applications-with-ai-agents/). Folded in as: ch. 3 → [07](notes/07-autonomy-ladder.md#who-chooses-the-rung); ch. 11 → [08](notes/08-self-improving-loops.md), [08b](notes/08b-releasing-self-edits.md); ch. 13 → [07](notes/07-autonomy-ladder.md#the-human-side-of-the-ladder). Ch. 11's escalation thresholds and bandit numbers are the author's rules of thumb, and its first DSPy snippet uses a retired API. Notes cite it as `(*Building Applications with AI Agents*, ch. N)` | 07, 08 |
-| ★ | Mayo Oshin and Nuno Campos, *Learning LangChain* (O'Reilly, 2025). Chapter PDFs in [generative-ai/01-llm-fundamentals/sources/learning-langchain/](../../generative-ai/01-llm-fundamentals/sources/learning-langchain/). Folded in as: ch. 8 → [07](notes/07-autonomy-ladder.md#why-each-rung-costs-reliability), [10](notes/10-framework-bindings.md#langchain--langgraph). Its `interrupt_before` and `gpt-3.5-turbo` code is dated. Notes cite it as `(*Learning LangChain*, ch. N)` | 07, 10 |
+| ★ | Michael Albada, *Building Applications with AI Agents* (O'Reilly, 2025). Chapter PDFs in `sources/building-applications-with-ai-agents/` (ch. 11, 13); ch. 3 is in harness engineering's sources (`../03-harness-engineering/sources/building-applications-with-ai-agents/`). Folded in as: ch. 3 → [07](notes/07-autonomy-ladder.md#who-chooses-the-rung); ch. 11 → [08](notes/08-self-improving-loops.md), [08b](notes/08b-releasing-self-edits.md); ch. 13 → [07](notes/07-autonomy-ladder.md#the-human-side-of-the-ladder). Ch. 11's escalation thresholds and bandit numbers are the author's rules of thumb, and its first DSPy snippet uses a retired API. Notes cite it as `(*Building Applications with AI Agents*, ch. N)` | 07, 08 |
+| ★ | Mayo Oshin and Nuno Campos, *Learning LangChain* (O'Reilly, 2025). Chapter PDFs in `generative-ai/01-llm-fundamentals/sources/learning-langchain/`. Folded in as: ch. 8 → [07](notes/07-autonomy-ladder.md#why-each-rung-costs-reliability), [10](notes/10-framework-bindings.md#langchain--langgraph). Its `interrupt_before` and `gpt-3.5-turbo` code is dated. Notes cite it as `(*Learning LangChain*, ch. N)` | 07, 10 |
 
 ## Courses and videos
 

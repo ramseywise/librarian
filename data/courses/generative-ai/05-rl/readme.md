@@ -148,7 +148,7 @@ Deck: [slides/rl-and-alignment.pptx](slides/rl-and-alignment.pptx) and [.pdf](sl
 |---|---|---|
 | [01-q-learning-treasure-hunt](practice/01-q-learning-treasure-hunt/) | Tabular Q-learning on a text adventure with hidden rules: 0% wins at 1k episodes, 100% at 10k | offline; from the lab folder, `uv run --no-project --with numpy python test_rl_learning.py --episodes 1000 10000` (~10 s) |
 
-**Readings:** local PDFs in [sources/](sources/), indexed with arXiv ids in [references.md](references.md#core-papers). Open gaps (TRL notebook, reward-model architecture note) are in [references.md § Gaps](references.md#gaps).
+**Readings:** local PDFs in `sources/`, indexed with arXiv ids in [references.md](references.md#core-papers). Open gaps (TRL notebook, reward-model architecture note) are in [references.md § Gaps](references.md#gaps).
 
 **Interviewing:** [role map](../../interviewing/00-start-here/readme.md) to these checklists, and the rounds.
 

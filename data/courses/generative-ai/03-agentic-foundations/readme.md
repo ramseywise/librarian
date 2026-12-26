@@ -166,7 +166,7 @@ Everything else: [references.md](references.md).
 
 ### Books and courses
 - Bojie Li, *AI Agents in Depth* (2026, [upstream](https://github.com/bojieli/ai-agent-book), Apache-2.0): ch. 1 → note 01.
-- Lakshmanan & Hapke, *Generative AI Design Patterns* (O'Reilly, 2025): chapter PDFs in [sources/](sources/); ch. 1, 5–10 → notes 01–05, 07.
+- Lakshmanan & Hapke, *Generative AI Design Patterns* (O'Reilly, 2025): chapter PDFs in `sources/`; ch. 1, 5–10 → notes 01–05, 07.
 - DeepLearning.AI, *LLMs as Operating Systems: Agent Memory* → notes 02–04.
 - DeepLearning.AI, *AI Agentic Design Patterns with AutoGen* → notes 02, 04.
 - Google × Kaggle, *5-Day AI Agents Intensive* → note 06.
@@ -190,7 +190,7 @@ Everything else: [references.md](references.md).
 | Framework POCs (AutoGen, CrewAI, LangGraph, ADK, smolagents, MCP, A2A, MLflow) | [adv-11/AgenticAIFrameworks](https://github.com/adv-11/AgenticAIFrameworks) | needs provider keys (OpenAI, Anthropic, Gemini, Mistral, Serper, Tavily, HF) per script; the MCP server runs offline except for arXiv search |
 
 ### Readings
-- [sources/](sources/): *Generative AI Design Patterns* ch. 1–10, *AI Agents: The Definitive Guide* ch. 1, 2, 4, *Building Applications with AI Agents* ch. 1–2, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* ch. 4, 11 PDFs; *Learning LangChain* and *Prompt Engineering for Generative AI* live in [01-llm-fundamentals/sources/](../01-llm-fundamentals/sources/); [the Letta lab handbook](sources/packer-wooders-agent-memory-handbook.pdf).
+- `sources/`: *Generative AI Design Patterns* ch. 1–10, *AI Agents: The Definitive Guide* ch. 1, 2, 4, *Building Applications with AI Agents* ch. 1–2, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* ch. 4, 11 PDFs; *Learning LangChain* and *Prompt Engineering for Generative AI* live in `01-llm-fundamentals/sources/`; [the Letta lab handbook](sources/packer-wooders-agent-memory-handbook.pdf).
 - Papers (ReAct, MemGPT, Toolformer, prompt-injection patterns, multi-agent failures, Mem0, Tree of Thoughts, the planning survey, CoT limits) and the curated guides: [references.md](references.md).
 
 ### Interviewing guide

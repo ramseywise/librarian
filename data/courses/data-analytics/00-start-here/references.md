@@ -13,7 +13,7 @@ source: learn-ai-engineering/data-analytics/references.md
 
 # References: data analytics
 
-> The shared book library for all six pillars, with free courses and videos. **★** means read first. Each pillar's own `references.md` maps books and papers to chapters; this file maps them to pillars. PDFs are in [sources/](sources/), figures in [sources/images/](sources/images/).
+> The shared book library for all six pillars, with free courses and videos. **★** means read first. Each pillar's own `references.md` maps books and papers to chapters; this file maps them to pillars. PDFs are in `sources/`, figures in `sources/images/`.
 
 ---
 
