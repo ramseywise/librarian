@@ -2,7 +2,7 @@
 title: Synthetic Dataset Generation for RAG Eval
 tags: [eval, datasets-and-contamination, rag, pattern]
 summary: Four-mode pipeline for generating and maintaining a versioned synthetic test dataset from a knowledge base — article fingerprinting drives incremental refresh, stable content-derived IDs make Langfuse upserts idempotent, and four query categories cover the full quality surface.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/chat-agent/docs/kb-analysis/intercom_kb_analysis.md
   - data/raw/claude-docs/chat-agent/docs/eval/pipeline.md
@@ -13,6 +13,7 @@ sources:
   - data/raw/papers/2026-11-05-gandhi-2023-understanding-social-reasoning-language-models.md
   - data/raw/papers/2026-11-06-driouich-2025-diverse-private-synthetic-datasets-generation.md
   - data/raw/papers/2026-11-06-zhang-2025-can-llms-ask-good-questions.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Synthetic Dataset Generation for RAG Eval
@@ -280,3 +281,4 @@ Zhang et al.: the human and model question sets come from different contexts (Ho
 - [[ARES Automated RAG Evaluation]] — related
 - [[Model-Written Evaluations]] — related (another model-generated test set pipeline)
 - [[Impossible Distillation]] — instance-of (synthetic paraphrase data from a small model plus critic filtering)
+- [[Generation Instruction Is Not a Data Property]] — related

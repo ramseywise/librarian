@@ -2,9 +2,11 @@
 title: Python Packaging and Tooling
 tags: [programming, reference]
 summary: "A modern Python project is a `pyproject.toml`, a `src/` layout and `tests/`, run with uv (envs, deps, lockfile), ruff (lint + format) and pytest (plain asserts, parametrize, fixtures) — and most import bugs come from `sys.path` and stdlib-shadowing filenames, fixed by installing the project rather than editing paths."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/programming--python--03-language-for-engineers--notes--06-modules-packaging-tooling.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Python Packaging and Tooling
@@ -93,3 +95,7 @@ def test_writes_file(tmp_path):            # fixtures are injected by parameter 
 - [[Python Type Hints and Dataclasses]] — related (mypy/pyright run as a dev-group tool)
 - [[Python Exceptions and Context Managers]] — related (testing error paths with `pytest.raises`)
 - [[Programming Curriculum]] — related (course map)
+- [[Python Default-Encoding Warnings as Errors]] — related
+- [[Direct Imports Must Be Base Dependencies]] — related
+- [[Suppression Count Ratchet]] — related
+- [[Executing Notebooks in CI and Scheduled Unpinned Runs]] — related

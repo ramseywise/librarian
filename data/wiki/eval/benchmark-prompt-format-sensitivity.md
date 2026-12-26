@@ -2,7 +2,7 @@
 title: Benchmark Prompt Format Sensitivity
 tags: [eval, datasets-and-contamination, concept]
 summary: "The same model on the same benchmark can move by more than 20 accuracy points, and swap ranks with its rivals, when only the prompt template, answer format or scoring choice changes; report the exact prompt, keep per-item outputs and never mix numbers from different harnesses."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch04-evaluate-ai-systems.md
   - data/raw/papers/2026-11-05-biderman-2024-lessons-trenches-reproducible-evaluation-language.md
@@ -12,6 +12,7 @@ sources:
   - data/raw/papers/2026-11-08-bommasani-2023-holistic-evaluation-language-models.md
   - data/raw/papers/2026-11-06-he-2024-does-prompt-formatting-have-any.md
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch01-introduction-building-ai-applications-foundation-model.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Benchmark Prompt Format Sensitivity
@@ -118,3 +119,4 @@ numbers are not comparable to Google's. HELM's format results (see [[HELM Holist
 - [[FormatSpread]] — related (measures format spread with a bandit)
 - [[PromptBench]] — related (adversarial prompts as sensitivity probes)
 - [[MMLU, C-Eval and CMMLU Knowledge Exams]] — related
+- [[Option-Position Consistency for Multiple-Choice Evals]] — related

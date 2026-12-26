@@ -2,11 +2,14 @@
 title: Agent Retry Taxonomy
 tags: [llm, agents, infra, reference]
 summary: "Not all failures are retryable — a per-failure-mode response table, retry at both call and node level, and the move that makes a retry a re-plan: feed the error back as context — plus the layered failure/recovery/termination taxonomy with data-set ceilings."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--05-verification-loops.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--05-verification-loops.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Agent Retry Taxonomy
@@ -136,3 +139,9 @@ The control-flow row has a multi-agent form with no error in it. In a market-dat
 - [[Python Closures and Decorators]] — related (the retry decorator-factory shape)
 - [[TypeScript Async Patterns]] — related (retry with backoff, timeouts and AbortSignal in TS)
 - [[Idempotent Retries and Request IDs]] — prerequisite-for
+- [[Own-Code Errors Skip Retry and Fallback]] — extends
+- [[Single Deadline Over the Retry and Fallback Chain]] — extends
+- [[CI Watch by Head Commit With Failure Classes]] — related
+- [[Failed Attempt Shown for the Retry Only]] — related
+- [[Process-Wide Fallback Model State]] — extends
+- [[Duplicate Paid Job Guard]] — related

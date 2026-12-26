@@ -2,10 +2,11 @@
 title: Instruction Fidelity Auditing
 tags: [harness, agents, pattern]
 summary: "An auditor agent compares a handoff's output with the original instruction and returns pass or fail, with persistent anchors and a fractal reflection template as companions; a design from a pattern book with no measurements."
-updated: 2026-11-08
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-08-agentic-architectural-patterns-ch06-explainability-compliance-agentic-patterns.md
   - data/raw/papers/2026-11-08-agentic-architectural-patterns-ch13-use-case-single-agent-loan-processing.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Instruction Fidelity Auditing
@@ -29,3 +30,4 @@ The book advises combining two or three patterns rather than all of them. Chapte
 - [[Verification Loops]] — related
 - [[Self-Refine]] — related (a single-agent critique loop)
 - [[Agentic Coordination Patterns Catalog]] — prerequisite-for
+- [[Generated Copy Tics Catalogue]] — related

@@ -2,7 +2,7 @@
 title: Single-Call LLM Gate Weakness Audit
 tags: [eval, safety-and-bias, pattern]
 summary: "Seven recurring defect classes in a one-LLM-call publish gate: silent sanitizer repairs, self-reported approval, anchoring on the prior verdict, one verdict answering two questions, computable checks asked in prose, unbounded undelimited input, and decorative confidence. Fix order: baseline against human labels first, deterministic fixes next, and spend-backed experiments last, where a measured 'keep it as is' counts as a finished outcome."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/akira/docs/plans/2026-09-21-dis357-qc-baseline-fixes.md
   - data/raw/claude-docs/kiez-archive/docs/plans/2026-09-21-dis357-qc-baseline-fixes.md
@@ -19,6 +19,7 @@ sources:
   - data/raw/claude-docs/kiez-archive/docs/plans/2026-09-21-qc-eval-loop.md
   - data/raw/repos/akira/.claude--docs--plans--2026-09-21-qc-eval-loop.md
   - data/raw/repos/diskoe/.claude--docs--plans--2026-09-21-qc-eval-loop.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Single-Call LLM Gate Weakness Audit
@@ -79,3 +80,4 @@ check.
 
 ## See Also
 - [[Small-N Reporting Floor]] — prerequisite-for (the baseline step)
+- [[Re-Review With Prior Findings]] — related (in tension: it hands the reviewer earlier findings, while W3 concerns an upstream verdict and confidence, a different input)

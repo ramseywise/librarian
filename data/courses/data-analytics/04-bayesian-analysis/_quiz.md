@@ -1,6 +1,6 @@
 ---
 title: '04 — Bayesian Analysis: multiple choice and worked problems'
-summary: Interview-style questions on this module, 5 multiple choice and 1 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 6 multiple choice and 1 worked problem with a numeric answer.
 questions:
 - id: o1
   depth: core
@@ -79,4 +79,22 @@ questions:
     differ, τ². Pulling the estimate towards the overall mean biases it a little and removes much of that noise,
     so squared error falls. For a large market σ²/n is small, the weight is close to 1 and the estimate barely moves.
   lesson: data-analytics/04-bayesian-analysis/notes/07-multilevel-models-and-partial-pooling
+- id: x10
+  depth: deep
+  topic: bandit-prior
+  prompt: A Thompson-sampling bandit for two checkout variants starts with a Beta prior putting variant B's
+    conversion near 1%, though its true rate is 5%. Variant A truly converts at 3% and has plenty of data. After
+    a month B has been shown to very few visitors. Why might B never recover, when a bad prior in an ordinary
+    Bayesian analysis would wash out?
+  options:
+  - B rarely wins the posterior draw, so it gets almost no data and the prior is never corrected
+  - Thompson sampling never updates an arm's posterior once another arm has more observations
+  - A has the narrower posterior, and the rule always plays the arm whose posterior is narrowest
+  - A Beta prior is not conjugate to conversion data, so B's posterior update stays biased
+  answer: B rarely wins the posterior draw, so it gets almost no data and the prior is never corrected
+  explanation: In a bandit the data an arm receives depends on the current belief about it. A prior that
+    underestimates B means B's draws seldom beat A's, so few visitors see B and the evidence that would raise
+    its posterior never arrives. Ordinary analysis gets its data whatever the prior says. The check is the arm
+    counts, not only the posterior means. The Beta is conjugate to Bernoulli data, and every pulled arm is updated.
+  lesson: data-analytics/04-bayesian-analysis/notes/03b-bandits-and-thompson-sampling
 ---

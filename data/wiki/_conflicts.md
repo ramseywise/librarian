@@ -85,6 +85,17 @@ Fan's maximum (15%) is below Liu's minimum (19.3%), so the different model count
 
 *Conflicts that have been reviewed and resolved.*
 
+## Conflict: A2A task states — 2026-12-26
+
+**Claim A** (from `[[A2A Agent Protocol]]`, sourced from `data/raw/claude-docs/playground/docs/archived/agentic-rag-copilot-research.md`):
+> Task lifecycle: submitted → working → (input-required ↔ working) → completed | failed | cancelled.
+
+**Claim B** (from new source `data/raw/web/2026-12-26-repo-audits-part-1.md`, reading `a2aproject/a2a-python` at `42bd1b9e7dde`):
+> Eight states: submitted, working, completed, failed, canceled, input-required, rejected, auth-required (`src/a2a/types/a2a_pb2.pyi:21-28`); completed, canceled, failed and rejected are terminal (`src/a2a/utils/constants.py:47-54`).
+
+**Status:** Resolved — 2026-12-26
+**Resolution:** Claim B is taken as current: it reads the official SDK at a pinned commit, while Claim A is an archived secondary write-up from early in the protocol's life. Claim A is dated, not invented: the SDK keeps a `compat/v0_3/` layer, so the smaller state set probably matches the 0.x spec. Updated [[A2A Agent Protocol]] to give the SDK's states and terminal set, keep the older diagram labelled as the earlier version, and cite both sources. Only one implementation was read, not the specification text; reading the spec would settle it fully.
+
 ## Conflict: CRAG Confidence Threshold — 2026-04-25
 
 **Claim A** (from [[LangGraph CRAG Pipeline]], sourced from `raw/playground-docs/librarian-stack-audit.md`):

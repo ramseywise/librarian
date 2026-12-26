@@ -2,11 +2,12 @@
 title: Rejection Sampling Fine-Tuning
 tags: [llm, fine-tuning, pattern]
 summary: "Sample several candidates per prompt, keep only those a rule, test or reference answer verifies, deduplicate and cap per prompt, SFT on the survivors, and repeat as the model improves — the STaR/RFT loop that sits between SFT and RL with no reward model and no policy gradient."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/generative-ai--05-RL--post-training-for-agents.md
   - data/raw/papers/2026-11-06-chen-2023-fireact.md
   - data/raw/papers/2026-11-08-xiao-foundations-llms-ch04-alignment.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Rejection Sampling Fine-Tuning
@@ -56,3 +57,4 @@ Xiao and Zhu define Best-of-N as using a reward model to pick the best of N samp
 - [[Interpreter-Verified Self-Generated Programming Puzzles]] — instance-of
 - [[Synthetic Instruction Data: Curation and Verification]] — related
 - [[STaR Self-Taught Reasoner]] — instance-of (the loop with rationalization of failures)
+- [[Reward Model Rejection Sampling with a Random Control]] — extends

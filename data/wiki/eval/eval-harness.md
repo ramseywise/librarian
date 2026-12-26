@@ -2,7 +2,7 @@
 title: Eval Harness
 tags: [eval, harness-and-ci, langgraph, adk, pattern]
 summary: "Agent evaluation harness for assistant agents — four eval suites (routing, quality, behavioral, error handling), JSON evalset schema, tool_trajectory_avg_score metric, LLM-as-judge, Makefile flow, and CI regression gate. Production golden dataset: ~100 questions from 700-question Intercom set, Langfuse pipeline live, CS agent validated."
-updated: 2026-12-24
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/skills/eval-creation/va-eval/SKILL.md
   - data/raw/claude-docs/playground/docs/evals/eval-harness-patterns.md
@@ -275,3 +275,4 @@ From a cleanup session (2026-04-18) that consolidated a sprawling `evals/` root,
 - [[ADK Eval Guide]]
 - [[ADK User Simulation Eval]]
 - [[Benchmark Prompt Format Sensitivity]] — related (the prompt and scoring choices a harness must fix and log)
+- [[routing-recall-of-injected-index]] — related

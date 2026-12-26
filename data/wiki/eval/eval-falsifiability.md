@@ -2,7 +2,7 @@
 title: Eval Falsifiability
 tags: [eval, defining-correct, pattern]
 summary: An eval that cannot fail measures nothing and fails green — test both directions (the negative case is load-bearing), make scripted providers derive output from their actual inputs, run eval at production config, validate fixture tables at load, and keep eval fakes conformant to the port.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/galactus/skills/review-safeguards/SKILL.md
   - data/raw/claude-docs/galactus/skills/proto-harden/SKILL.md
@@ -11,6 +11,9 @@ sources:
   - data/raw/repos/akira/.claude--docs--plans--2026-09-16-dis290-frozen-ranking-baseline.md
   - data/raw/claude-docs/diskoe/docs/plans/2026-09-16-dis290-frozen-ranking-baseline.md
   - data/raw/repos/diskoe/.claude--docs--plans--2026-09-16-dis290-frozen-ranking-baseline.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Eval Falsifiability
@@ -63,3 +66,9 @@ in place (see SANYI Change-Contract System).
 - [[Eval Suite Maintenance]] — extends
 - [[Eval Ladder]] — extends
 - [[Generation-Under-Contract Eval Harness]] — extends (scripted provider whose results must vary across cases)
+- [[Verifier Seeded-Defect Drill]] — extends
+- [[Neutral Default Score Hides Grader Failure]] — extends
+- [[Pinned Oracle Test with a Must-Fail Arm]] — related
+- [[A Quality Gate the Model Writes Is Not a Gate]] — related
+- [[Sabotage Test for Eval Gates]] — extends
+- [[Task Fairness Controls Before Agent Runs]] — related

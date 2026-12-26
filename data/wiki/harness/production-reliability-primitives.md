@@ -2,7 +2,7 @@
 title: Production Reliability Primitives
 tags: [llm, agents, infra, pattern]
 summary: "Four unglamorous mechanisms that keep a Stage 2–3 harness running under real traffic — per-step checkpointing, cross-provider fallback, fail-fast on ambiguity, and confidence-routed quarantine."
-updated: 2026-11-09
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--08-maturity-and-failure-modes.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--08-maturity-and-failure-modes.md
@@ -10,6 +10,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--reliable-agents.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--reliable-agents.md
   - data/raw/papers/2026-11-07-context-engineering-multi-agent-systems-ch08-architecting-reality-moderation-lat.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Production Reliability Primitives
@@ -102,3 +103,4 @@ The chapter wraps a pre-flight check on the goal and a post-flight check on the 
 - [[Team of Rivals Critic-Veto Orchestration]] — related
 - [[Stochastic-Deterministic Boundary Runtime Patterns]] — related
 - [[Robustness and Fault-Tolerance Pattern Ladder]] — extends
+- [[Duplicate Paid Job Guard]] — extends

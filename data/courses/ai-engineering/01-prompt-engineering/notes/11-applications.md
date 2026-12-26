@@ -112,7 +112,7 @@ Retrieval itself belongs to [02-context](../../02-context-engineering/notes/04-r
 | Explain code | Code first, then "Explain the above" | A narrow system prompt ("Python only") can make the model refuse adjacent tasks |
 
 ![Instruction → code in chat mode](../assets/sources/images/dair-code-generation-chat-mode.png)
-*The system prompt fixes the language and "code only," and the user turn is the task. DAIR, Code generation.*
+*The system prompt fixes the language and "code only," and the user turn is the task. Source: DAIR.AI, Prompt Engineering Guide, "Code generation".*
 
 A debugging prompt from the Code Llama notebook. The system role sets the job, and the user turn gives the code, the observed output and the expected output:
 

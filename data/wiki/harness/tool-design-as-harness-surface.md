@@ -2,7 +2,7 @@
 title: Tool Design as Harness Surface
 tags: [llm, agents, mcp, concept]
 summary: "Tools are designed for a reader with no docs and no follow-up question — capability form and granularity, the five-section contract whose negative sections do the work, parameter fidelity, output discipline, and the four gating questions that decide confirmation, retry, and serialization."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--03-tool-design.md
@@ -13,6 +13,7 @@ sources:
   - data/raw/papers/2026-11-06-zhang-2023-igniting-language-intelligence.md
   - data/raw/papers/2026-11-08-prompt-engineering-for-generative-ai-ch06-autonomous-agents-memory-tools.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Tool Design as Harness Surface
@@ -341,3 +342,4 @@ For narrowing the fields a tool shows, see [[Tool Masking]].
 - [[ZenML LLMOps Database]] — related (source of the production naming, count and task-shaped tool accounts)
 - [[Agent-Oriented Error Messages]] — related (recoverable tool errors)
 - [[Layered Action Space]] — related (fixed function set, capability via sandbox)
+- [[Refusal Names the Exact Next Call]] — related

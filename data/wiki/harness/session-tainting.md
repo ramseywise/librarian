@@ -2,10 +2,11 @@
 title: Session Tainting
 tags: [harness, agents, pattern]
 summary: "Once a session has touched both untrusted content and sensitive data, code blocks every external-communication tool for the rest of that session; a runtime, per-session version of cutting a leg of the lethal triad (Oso, self-reported)."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-llmops-database-production-ready-agent-behavior-637812a1.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Session Tainting
@@ -39,3 +40,5 @@ A product-management agent has three tools: query feature requests, run SQL, pos
 - [[Execution Boundaries and Guardrails]] — related (session tainting is one code-enforced guardrail)
 - [[Tool Poisoning and Protocol-Level Attacks on Agents]] — related (a source of untrusted content)
 - [[Bounding Agents Rather Than Trusting Them]] — related (constrain rather than trust)
+- [[redact-environment-values-before-publishing-traces]] — related
+- [[Inert Untrusted Text Before Agent Input]] — related

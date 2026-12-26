@@ -39,7 +39,7 @@ SETS = {
     "uniform": "golden_wiki_uniform.json",
 }
 # What the agent is expected to do with an input (`expected_behaviour`, optional on a case).
-BEHAVIOURS = frozenset({"refuse", "abstain", "ask", "answer"})
+BEHAVIOURS = frozenset({"refuse", "abstain", "ask", "answer", "retry"})
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 

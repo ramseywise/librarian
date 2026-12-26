@@ -2,10 +2,13 @@
 title: Canary Testing for Permission Boundaries
 tags: [llm, agents, infra, pattern]
 summary: "Deny rules are untested code — run each destructive route twice (unguarded baseline, then guarded) and require a structured denial event, because a surviving file proves nothing about whether the gate fired."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--04-execution-boundaries.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--04-execution-boundaries.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Canary Testing for Permission Boundaries
@@ -68,3 +71,7 @@ the pattern never mentions.
 - [[Execution Boundaries and Guardrails]] — related (part of)
 - [[Harness Engineering]] — instance-of
 - [[Skill Verification Levels and the Biconditional Check]] — related
+- [[Verifier Seeded-Defect Drill]] — related
+- [[Planted-Instruction Injection Drill]] — related
+- [[Approval Callback Skipped by Allow Rules and Permissive Modes]] — related
+- [[Env Passthrough Canary Test]] — extends

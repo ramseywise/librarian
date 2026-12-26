@@ -2,9 +2,10 @@
 title: GSPO Group Sequence Policy Optimization
 tags: [llm, reinforcement-learning, concept]
 summary: "GRPO with the importance ratio and clipping moved from tokens to whole responses, proposed to stabilise RL on large mixture-of-experts models without Routing Replay; the evidence is training curves on one Qwen3-30B-A3B-Base run."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-zheng-2025-group-sequence-policy-optimization.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # GSPO Group Sequence Policy Optimization
@@ -39,3 +40,4 @@ Every result is a training curve from single runs of a cold-start model derived 
 - [[DAPO]] — alternative-to (another GRPO modification, aimed at entropy collapse)
 - [[GDPO Decoupled Reward Normalization]] — alternative-to (changes the advantage normalisation, not the ratio)
 - [[RL Training Frameworks for LLMs]] — related
+- [[GRPO Zero Advantage Still Has a KL Gradient]] — related

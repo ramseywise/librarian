@@ -3,7 +3,7 @@ title: '05 — Time series and recommenders: multiple choice and worked problems
 summary: Interview-style questions on this module, 3 multiple choice and 2 worked problems with a numeric answer.
 questions:
 - id: r6
-  depth: intro
+  depth: core
   topic: cold-start
   prompt: A new item has just been added to the catalogue. Why does collaborative filtering struggle with it?
   options:

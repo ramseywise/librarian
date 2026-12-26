@@ -2,13 +2,14 @@
 title: MCP Server Security Patterns
 tags: [mcp, infra, pattern]
 summary: Security patterns for MCP servers — read-only invariant, sandbox isolation, secrets handling, and what to never expose over MCP.
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/sessions/2026-04-24T1048.md
   - data/raw/sessions/claude-2026-04-24-qq-do-i-need-to-push-playground-infrastr-108c3f61.md
   - data/raw/claude-docs/guacamayo/docs/research/2026-08-20_tencentdb-memory_parity.md
   - data/raw/repos/librarian/SANYI.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--03-tool-design.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # MCP Server Security Patterns
@@ -100,3 +101,8 @@ exclusion rule fails open, and it fails silently.
 - [[Lethal Triad]] — related (MCP supply-chain risks and the structural defence)
 - [[Tool Poisoning and Protocol-Level Attacks on Agents]] — instance-of (tool-description poisoning and chained calls)
 - [[MCP Server Architecture Patterns]] — related
+- [[untrusted-recalled-text-tag-neutralisation]] — extends
+- [[approval-outside-the-agents-arguments]] — extends
+- [[proposal-with-base-hashes-stale-check]] — related
+- [[Path Guard Tested as a Rule over Many Spellings]] — related
+- [[The Checkpoint Store Is a Code-Execution Boundary]] — related

@@ -2,9 +2,11 @@
 title: Forecast Baselines and Rolling-Origin Backtest
 tags: [data-analytics, applied-analyses, pattern]
 summary: A forecasting model earns trust only by beating free baselines (seasonal naive above all) across many rolling origins, scored with a scaled error plus bias, with the final origin held back as an untouched exam.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--06-applied-analyses--notes--01-forecasting.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Forecast Baselines and Rolling-Origin Backtest
@@ -51,3 +53,5 @@ Keep the seasonal naive running beside the chosen model; if the model's rolling 
 - [[Confidence Interval Coverage and Wilson]] — related (coverage as a testable claim)
 - [[Label Horizon vs Sampling Window]] — related
 - [[Forecast Issue Time and Measured Leakage]] — extends (issue time, horizon and measured leak sizes)
+- [[conformal-intervals-for-forecasts-finite-sample-rank]] — related
+- [[A Quality Gate the Model Writes Is Not a Gate]] — related (one window cannot choose a model)

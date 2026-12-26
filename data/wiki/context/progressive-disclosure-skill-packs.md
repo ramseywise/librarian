@@ -2,7 +2,7 @@
 title: Progressive Disclosure and Skill Packs at Library Scale
 tags: [context, concept]
 summary: He et al. (2026) turn long books into skill packs an agent harness reads on demand; a flat pack (one SKILL.md with a chunk index) usually beat raw text, a hierarchical pack and hybrid RAG, but gains depend on task, language and harness (self-reported).
-updated: 2026-11-09
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-06-he-2026-progressive-disclosure-all-you-need.md
   - data/raw/papers/2026-11-06-yin-2026-skills.md
@@ -56,3 +56,5 @@ Limits: synthetic training data, small margins over retrieval, and the extractio
 - [[Context Window Budgeting]] — related
 - [[Codified Context Three-Tier Infrastructure]] — related
 - [[HeavySkill Heavy Thinking Skill File]] — related
+- [[skill-file-size-cut-at-compaction]] — related
+- [[session-start-convention-index]] — related

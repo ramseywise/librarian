@@ -1,6 +1,6 @@
 ---
 title: 'Applied analyses: multiple choice and worked problems'
-summary: Interview-style questions on this module, 4 multiple choice and 4 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 5 multiple choice and 4 worked problems with a numeric answer.
 questions:
 - id: o5
   depth: intro
@@ -74,6 +74,7 @@ questions:
   answer: '4.5'
   explanation: 'Multiply the factors: 1.10 × 0.95 × 1.00 = 1.045, a rise of 4.5%. Adding the percentages would give
     5%, which is close only because the changes are small.'
+  lesson: data-analytics/06-applied-analyses/notes/11-metric-trees
 - id: x4
   depth: deep
   topic: censoring
@@ -90,8 +91,23 @@ questions:
     is too low and the curve sits too high. Nothing in the observed durations distinguishes this from independent
     censoring, so the case is argued from how the data were collected.
   lesson: data-analytics/06-applied-analyses/notes/07-survival-and-event-history
+- id: x9
+  depth: deep
+  topic: cohort-retention
+  prompt: Blended monthly retention, the share of last month's active customers still active, falls from 80% to
+    72% in the quarter after a campaign triples new sign-ups. Each cohort's retention at each age is unchanged
+    from last year. What explains the fall, and what should the report do?
+  options:
+  - The base now holds more young customers, who churn fastest, so compare cohorts at the same age
+  - The new cohorts are lower quality, and the cohort table averages that away, so report the blended rate
+  - A calendar shock hit every cohort at once, so regress out age, period and cohort together
+  - The older cohorts began churning more, so read down the diagonal to find the month it started
+  answer: The base now holds more young customers, who churn fastest, so compare cohorts at the same age
+  explanation: A blended rate is a weighted average of the cohorts' rates at their current ages, and the weights
+    moved towards young customers whose retention is lowest. No customer behaves differently, so the fall is
+    mix, not behaviour. The cohort triangle holds age fixed and shows that. A regression of age, period and cohort
+    is not identified, because they are linked by an identity.
+  lesson: data-analytics/06-applied-analyses/notes/03-cohort-and-retention
 ---
 
 Seeded once from `technical-questions/mcq-bank.md` and, for the worked problems (`w1` on), `technical-questions/stats-ml-problems.md`; edit this file directly. Studied at `#/quiz/interviewing/rounds`.
-  lesson: data-analytics/06-applied-analyses/notes/11-metric-trees
----

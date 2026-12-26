@@ -2,7 +2,7 @@
 title: RAG Evaluation
 tags: [rag, eval, concept]
 summary: Three-tier evaluation architecture for RAG pipelines — golden datasets, LLM-as-judge, failure clustering, ragas vs deepeval, and retrieval lift measurement.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/archived/librarian-stack-audit.md
   - data/raw/claude-docs/playground/docs/archived/rag-agent-template-research.md
@@ -10,6 +10,7 @@ sources:
   - data/raw/claude-docs/listen-wiseer/docs/research/eval-harness.md
   - data/raw/linear/2026-04-24-evaluation-and-improvement.md
   - data/raw/papers/2026-11-08-llm-engineers-handbook-ch07-evaluating-llms.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # RAG Evaluation
@@ -302,3 +303,6 @@ Iusztin and Labonne judge RAG on three axes (retrieval accuracy, how well the co
 - [[ALCUNA New Knowledge Benchmark]] — instance-of
 - [[HotpotQA]] — related (multi-hop question answering with supporting-fact scoring)
 - [[WikiQA]] — related (answer selection with unanswerable questions)
+- [[quote-check-returns-original-span]] — related
+- [[per-page-status-for-pdf-extraction]] — related
+- [[text-diff-alignment-by-content-and-bracket-fates]] — related (comparing document versions)

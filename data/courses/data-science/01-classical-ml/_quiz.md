@@ -232,7 +232,7 @@ questions:
   explanation: The silhouette compares the mean distance to the point's own cluster with that to the nearest other
     one. Near 0 is a border point, and negative suggests a wrong assignment.
 - id: s1
-  depth: deep
+  depth: intro
   topic: kernel-trick
   prompt: What does the kernel trick let a support vector machine do?
   options:

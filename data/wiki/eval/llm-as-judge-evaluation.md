@@ -2,7 +2,7 @@
 title: LLM-as-Judge Evaluation
 tags: [eval, judges, llm, pattern]
 summary: A separate LLM scoring outputs against a rubric — the approach for subjective quality where exact matching fails, requiring calibration against human grades and recommended as a complement to golden-set grading rather than a replacement.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-05-luong-2025-towards-robust-mathematical-reasoning.md
   - data/raw/claude-docs/ai-project-template/skills/project-discovery/reference/eval-approaches.md
@@ -25,6 +25,7 @@ sources:
   - data/raw/papers/2026-11-07-yuan-2024-self-rewarding-language-models.md
   - data/raw/papers/2026-11-08-cui-2023-ultrafeedback.md
   - data/raw/papers/2026-11-08-llm-engineers-handbook-ch07-evaluating-llms.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # LLM-as-Judge Evaluation
@@ -221,3 +222,5 @@ Iusztin and Labonne generate one sampled answer per prompt (temperature 0.8) fro
 - [[MT-Bench and Chatbot Arena Judge Agreement]] — extends
 - [[IFEval Verifiable Instruction Following]] — alternative-to
 - [[Self-Rewarding Language Models]] — related (the judge reused as the reward in iterative DPO)
+- [[judge-acceptance-rule-with-support-floor]] — related
+- [[deterministic-anchor-gate-before-judge]] — related

@@ -2,7 +2,7 @@
 title: LangGraph Advanced Patterns
 tags: [frameworks, langgraph, pattern]
 summary: Advanced LangGraph patterns beyond the basics — subgraphs, Send API fan-out, streaming modes, time-travel, breakpoints/interrupts, error handling, and Plan-and-Execute.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--04-durable-execution-and-interrupts.md
   - data/raw/claude-docs/playground/docs/archived/agentic-rag-copilot-research.md
@@ -23,6 +23,7 @@ sources:
   - data/raw/papers/2026-11-07-learning-langchain-ch06-agent-architecture.md
   - data/raw/papers/2026-11-07-learning-langchain-ch07-agents-ii.md
   - data/raw/papers/2026-11-08-learning-langchain-ch08-patterns-to-make-the-most-of-llms.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # LangGraph Advanced Patterns
@@ -376,3 +377,4 @@ Chapter 2 compares supervisor (suits small teams, but with one coordinator that 
 - [[LangChain Agent Middleware]]
 - [[Graph Topology Primitives]] — extends (node kinds, `Command`, back-edge bounds, gate placement)
 - [[LangGraph Platform Data Model and Double-Texting]] — extends (hosted runtime and the double-texting strategies)
+- [[The Checkpoint Store Is a Code-Execution Boundary]] — related

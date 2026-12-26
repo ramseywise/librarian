@@ -7,6 +7,7 @@ sources:
   - data/raw/claude-docs/playground/docs/archived/agentic-rag-copilot-research.md
   - data/raw/papers/2026-11-06-chen-2024-internet-agents.md
   - data/raw/papers/2026-11-06-ren-2025-anemoi.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # A2A Agent Protocol
@@ -43,9 +44,9 @@ Google published the A2A (Agent-to-Agent) open specification in April 2025. It d
 
 ### Task Lifecycle
 
-```
-submitted → working → (input-required ←→ working) → completed | failed | cancelled
-```
+The current official Python SDK (`a2aproject/a2a-python` at `42bd1b9e7dde`) defines eight task states: `submitted`, `working`, `input-required`, `auth-required`, `completed`, `failed`, `canceled` and `rejected` (`src/a2a/types/a2a_pb2.pyi:21-28`). Four of them are terminal: `completed`, `canceled`, `failed` and `rejected` (`src/a2a/utils/constants.py:47-54`).
+
+Earlier write-ups, including this page's original source, give a smaller set (`submitted → working → (input-required ←→ working) → completed | failed | cancelled`). It probably matches the 0.x spec, which the SDK still supports through `src/a2a/compat/v0_3/`. Only the SDK was read, not the specification text. See [[Conflicts]] (A2A task states, resolved 2026-12-26).
 
 Tasks are long-lived. The caller can poll or receive a webhook. For SSE-streaming agents, `working` emits incremental updates.
 
@@ -57,8 +58,7 @@ Tasks are long-lived. The caller can poll or receive a webhook. For SSE-streamin
 |---|---|
 | Task ID | `thread_id` (checkpointer key) |
 | Task state | Checkpointer state at latest checkpoint |
-| `input-required` | `interrupt()` (human-in-the-loop) |
-| Streaming updates | `.astream_events()` → SSE |
+| `input-required` | `interrupt()` (human-in-the-loop) || Streaming updates | `.astream_events()` → SSE |
 | Push notification | Webhook callback after `END` node |
 
 The mapping is natural. The main addition is an HTTP wrapper: a FastAPI endpoint that accepts A2A JSON-RPC requests and translates them into `graph.ainvoke()` or `graph.astream_events()` calls.

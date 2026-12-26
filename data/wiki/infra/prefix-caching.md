@@ -2,7 +2,7 @@
 title: Prefix Caching
 tags: [llm, context-management, infra, concept]
 summary: Claude's automatic KV cache reuse for repeated prompt prefixes — cuts latency and cost by 90% for static system prompts and long tool schemas.
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/support-agents/invocation-flow.md
   - data/raw/claude-docs/playground/docs/archived/librarian-stack-audit.md
@@ -23,6 +23,7 @@ sources:
   - data/raw/repos/playground/.claude--docs--plans--2026-08-27-b63-spend-observability.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--context-management.md
   - data/raw/papers/2026-11-08-xiao-foundations-llms-ch05-inference.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Prefix Caching
@@ -128,3 +129,4 @@ Xiao and Zhu advise caching the KV states of common prefixes, keyed by a hash of
 - [[KV Cache Reduction Methods]] — related (other ways to shrink the KV cache)
 - [[Multi-Head Latent Attention]] — related (smaller key-value cache per token)
 - [[Layered Action Space]] — related (keeping tool definitions fixed to keep the prefix)
+- [[prefix-cache-timing-side-channel-and-cache-salt]] — related (side channel when the cache is shared, and benchmark cache reset)

@@ -2,7 +2,7 @@
 title: Context Compaction
 tags: [context, context-management, llm, agents, concept]
 summary: Transforming a large interaction history into a smaller continuation state — the technique that separates an agent that dies at the window limit from one that runs for hours.
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--05-compression-compaction.md
   - data/raw/claude-docs/playground/docs/support-agents/invocation-flow.md
@@ -11,6 +11,9 @@ sources:
   - data/raw/repos/learn-ai-engineering/interviewing--notes--context-management.md
   - data/raw/papers/2026-11-02-zhang-2026-autocompact.md
   - data/raw/web/2026-12-18-www-zenml-io-llmops-database-context-engineering-for-product-6b3599e7.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Context Compaction
@@ -237,3 +240,9 @@ Manus (self-reported, via a ZenML summary of a webinar) orders reduction by reve
 - [[LightThinker Gist-Token Compression]] — instance-of (compressing reasoning)
 - [[Codified Context Three-Tier Infrastructure]] — related
 - [[Confucius Code Agent]] — related
+- [[compaction-retrigger-loop]] — extends (what goes wrong when the trigger fires again)
+- [[segmented-compaction-windows-for-sft]] — related
+- [[handover-state-regenerated-from-git]] — related
+- [[Context Warning Hook, Debounced and Advisory]] — related
+- [[Compaction Must Not Split a Tool Call from Its Result]] — extends
+- [[Step-Windowed Observation Clearing]] — extends

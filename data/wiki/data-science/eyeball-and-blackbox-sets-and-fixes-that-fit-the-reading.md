@@ -2,9 +2,10 @@
 title: "Eyeball and Blackbox Sets and Fixes That Fit the Reading"
 tags: [data-science, classical-ml, pattern]
 summary: "Reading errors overfits the rows read: keep a read set apart from a score set, fix classes not rows, count rounds, and expect even a well-argued mechanism fix to vanish on unread data."
-updated: 2026-11-20
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-science--01-classical-ml--notes--12-reading-the-errors.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Eyeball and Blackbox Sets and Fixes That Fit the Reading
@@ -47,3 +48,4 @@ Reading traces of a retrieval pipeline or LLM judge is this procedure on text: s
 - [[Train, Validation and Test Discipline]] — related
 - [[Hyperparameter Search Budgets and Selection Optimism]] — related
 - [[Tabular ML Leakage Taxonomy]] — related
+- [[Held-Out Split Spent by Error Analysis]] — extends

@@ -257,7 +257,7 @@ These are the same shapes the graph pillar builds as stateful graphs. The topolo
 | Good for | Well-defined, repeatable tasks; production reliability; cost control | Open-ended tasks where the steps can't be known up front |
 
 ![Task-planner agent](../assets/sources/images/dair-task-planner-agent.png)
-*An agent: the model, memory and tools hang off one node, and the model decides the order. DAIR.*
+*An agent: the model, memory and tools hang off one node, and the model decides the order. Source: DAIR.AI, Prompt Engineering Guide.*
 
 **Start with a workflow.** Move to agentic routing only when fixed topologies can't express the problem. Most production systems are hybrids: a workflow routes requests to agents that handle the open-ended subtasks.
 

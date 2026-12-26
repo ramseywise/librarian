@@ -2,7 +2,7 @@
 title: Loop Termination Design
 tags: [llm, agents, infra, pattern]
 summary: "Stop rules are layered and independent — success verifier, iteration cap, budget cap, stall detector, escalation path — and the cap is the backstop, never the primary exit."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop--loop-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop--README.md
@@ -12,6 +12,7 @@ sources:
   - data/raw/claude-docs/galactus/docs/plans/2026-08-14-pipeline-orchestration.md
   - data/raw/repos/galactus/.claude--docs--plans--2026-08-14-pipeline-orchestration.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Loop Termination Design
@@ -132,3 +133,5 @@ The cost breaker in the first account is a stall-free exit: it fires on spend al
 - [[Aegean Stability-Horizon Consensus]] — instance-of (quorum plus stability horizon as a stopping rule)
 - [[Strategy Lock-In in Post-Training Agents]] — related
 - [[Forgetting Reset for Discovery Teams]] — related
+- [[Re-Review With Prior Findings]] — related
+- [[Single Deadline Over the Retry and Fallback Chain]] — related

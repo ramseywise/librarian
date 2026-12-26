@@ -2,11 +2,12 @@
 title: Text-to-Cypher
 tags: [graph, rag, pattern]
 summary: "LLM-generated Cypher over a knowledge graph is reliable only as a generate-then-verify loop: an annotated LLM-ready schema, relationships-before-query output ordering, intent detection, a pre-execution EXPLAIN validator and a bounded retry edge — and it belongs last in the retrieval order, after vector search and canned traversals."
-updated: 2026-11-09
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--11-kg-rag-and-text-to-cypher.md
   - data/raw/papers/2026-11-08-kg-and-llms-in-action-ch14-natural-language-kg-questions.md
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-ch15-qa-agent-with-langgraph.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Text-to-Cypher
@@ -125,6 +126,11 @@ The Manning book *Knowledge Graphs and LLMs in Action* devotes chapters 14 and 1
 - The extraction notes that chapter 15's listings are inconsistent (a state key named `output_reason` against `output_type_reason`, a misspelt `summary_analisys`, an undefined `self.memory`), and that the code catches only `ClientError`, which means an empty result never triggers a retry.
 - The reference list is not in the chapter 14 extraction.
 
+## Guard by planner-reported query type
+
+Refuse a generated query by the query type the planner reports (read-only versus write), not by parsing the text. `neo4j/neo4j-graphrag-python` `src/neo4j_graphrag/retrievers/text2cypher.py:47-49,215-232`, test `tests/unit/retrievers/test_text2cypher.py:180-205`. It is a second layer beside a read-only database user; do not claim it catches procedure calls with side effects. Counter-example in the same library: a truthiness test on alpha makes 0.0 fall to the other ranker (`retrievers/hybrid.py:219-220`).
+
+
 ## See Also
 - [[Knowledge Graph Retrieval]] — extends
 - [[Text-to-SQL as a Retrieval Strategy]] — alternative-to
@@ -134,3 +140,4 @@ The Manning book *Knowledge Graphs and LLMs in Action* devotes chapters 14 and 1
 - [[Knowledge Graph Entity Resolution]] — prerequisite-for
 - [[Degree-Weighted Path Count (DWPC)]] — related (LLM-drafted metapath Cypher)
 - [[GrailQA Three Levels of KBQA Generalization]] — related
+- [[kg-entity-resolution]] — related

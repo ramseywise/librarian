@@ -2,12 +2,13 @@
 title: Observability and Runtime Patterns
 tags: [infra, concept]
 summary: Observability tool choice (LangSmith vs Langfuse), tracing architecture, runtime topology and checkpointer alignment rules, trigger patterns, and key signals to monitor for assistant agents.
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/research/evaluation-and-learning/observability-and-runtime.md
   - data/raw/agent-skills/observability/SKILL.md
   - data/raw/papers/2026-11-07-building-applications-with-ai-agents-ch10-monitoring-production.md
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch10-ai-engineering-architecture-user-feedback.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Observability and Runtime Patterns
@@ -176,3 +177,4 @@ Limits: neither chapter reports data; Albada's alert thresholds are illustrative
 - [[Memory Store Operations]] — instance-of (tracing the memory lookup span)
 - [[Online Eval Sampling]] — related (the drift tests and failure-or-variation rule that sit on top of these traces)
 - [[User Feedback Loops]] — related (implicit and explicit feedback logged as metrics)
+- [[Metric Labels by Route Template]] — extends

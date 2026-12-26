@@ -557,7 +557,7 @@ questions:
     putting all the weight on one token, where gradients vanish; dividing by √d keeps the spread roughly constant.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: c3
-  depth: deep
+  depth: core
   subject: generative-ai
   topic: attention
   prompt: 'Self-attention compares every token with every earlier one. That quadratic cost most directly
@@ -1376,7 +1376,7 @@ questions:
     vary), and a grader is the logic that scores an attempt.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: g2
-  depth: core
+  depth: intro
   subject: generative-ai
   topic: graders
   prompt: 'The grader ladder, cheapest first:'

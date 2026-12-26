@@ -2,12 +2,15 @@
 title: Eval Non-Determinism
 tags: [eval, reading-results, llm, agents, concept]
 summary: "A single trial is an anecdote — run k trials and report pass@k when one success suffices, pass^k when consistency is the product, because a 75% agent passes three consecutive trials only 42% of the time."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--eval-harness.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--eval-harness.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--06-evaluating-agents.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--09-reading-results.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Eval Non-Determinism
@@ -92,3 +95,8 @@ sampling ([[Eval Error Bars and Sample Size]]).
 - [[E-Commerce Operation Benchmarks]] — related (MerchantBench uses 3 runs per configuration)
 - [[Forecasting Rare Model Behaviours]] — related (forecasts a rare behaviour from per-query elicitation probabilities)
 - [[Connect Four AlphaZero Build Task]] — related (8 trials per agent against a fixed solver anchor)
+- [[pass-hat-k-estimator-from-n-trials]] — related
+- [[eval-cache-key-includes-trial-index]] — related
+- [[Agent-Setup Comparison Run Hygiene]] — related
+- [[Property-Test Catch Rate over Seeds]] — related
+- [[Define a Flake by Evidence, and Say Which Causes May Be Retried]] — related

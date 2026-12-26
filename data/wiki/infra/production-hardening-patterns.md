@@ -2,7 +2,7 @@
 title: Production Hardening Patterns
 tags: [infra, rag, langgraph, pattern]
 summary: Checklist of production hardening fixes for the Librarian service — P0/P1/P2 issues, async I/O safety, SQL injection prevention, CORS, and Docker packaging.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/archived/librarian-prod-hardening/plan.md
   - data/raw/claude-docs/playground/docs/archived/retrieval-pipeline-prod/plan.md
@@ -13,6 +13,7 @@ sources:
   - data/raw/repos/ai-project-template/.claude--docs--plans--2026-08-01-49-llm-starter-kit.md
   - data/raw/repos/learn-ai-engineering/interviewing--rounds--project-deep-dive--examples--incident-story.md
   - data/raw/repos/sisyphus/interviewing--rounds--project-deep-dive--examples--incident-story.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Production Hardening Patterns
@@ -303,3 +304,4 @@ Use `checkpointer=False` when the subgraph needs neither; `None` for interrupt s
 - [[Service Surface Defect Checklist]] — extends (ten concrete surface defects)
 - [[SQL from Python]] — prerequisite-for (parameters cover values only; identifiers need an allow-list)
 - [[Operational Reinforcement Learning]] — related (canary and shadow rollout of RL policies)
+- [[A Cost Cap Counts Only the Usage a Provider Reports]] — related

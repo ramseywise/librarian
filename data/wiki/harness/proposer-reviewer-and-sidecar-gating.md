@@ -2,10 +2,12 @@
 title: Proposer-Reviewer and Sidecar Gating
 tags: [llm, agents, infra, comparison]
 summary: "Two shapes for putting a second model in front of risky tool calls when no human can be in the loop — a serial proposer–reviewer that sees intent, and a parallel sidecar that sees only structured call fields — plus the design rules both need."
-updated: 2026-11-08
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--04-execution-boundaries.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--03-tool-design.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Proposer-Reviewer and Sidecar Gating
@@ -60,3 +62,9 @@ can write down; a reviewer covers the judgement calls you cannot.
 - [[CodeScientist Semi-Automated Discovery]] — related
 - [[VeriHarness Agentic Verification]] — related
 - [[ChatTester Intention Prompt and Compile Repair]] — related
+- [[review-round-finding-carry-over]] — related
+- [[Review Round Designs Compared]] — related
+- [[Fresh Independent Check per Blocker Hypothesis]] — extends
+- [[Review Round Policy as a Script]] — extends
+- [[Blocker Must Name What It Protects]] — extends
+- [[Reviewer Criteria Receipt and Drift Test]] — extends

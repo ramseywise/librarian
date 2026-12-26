@@ -181,4 +181,6 @@ Allow 10 minutes the first time, and longer for step 6, which depends on the mod
 | 2026-12-26 | Agent run from a tracked-files-only clone (does not count as the human record the issue needs) | Whole page, steps 1 to 5 and the `check` and `status` commands of step 7 | Steps 1 to 5 ran as written. Step 6 not run (needs Claude Code). A fresh clone has no `data/raw/`, so `ingest lint-raw` failed until step 2. After step 2, `wiki lint` reported 2,102 blockers about sources not on disk. |
 |  |  |  |  |
 
+Last agent run: 2026-12-26, tracked-files-only clone (a fresh `git clone --no-hardlinks` of main plus `uv sync`). Ran: steps 1 to 5, the `stop` route check at the end of step 4 (exit 1, `secret:1`), and `wiki check` and `wiki lint` from step 7 (`0 blocker(s)`; lint 9 blockers, all open conflicts, with the dead-source note). Not run: step 6 (needs Claude Code), and the `Pending: 0` and `wiki verify` parts of step 7 (they depend on step 6).
+
 Back to the [index](README.md). The owner's view of the same pipeline is in [ingest-workflow.md](../ingest-workflow.md).

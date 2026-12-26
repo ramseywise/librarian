@@ -2,7 +2,7 @@
 title: Prompt Injection
 tags: [prompting, llm, agents, concept]
 summary: Manipulating model behaviour via adversarial input, exploiting the fact that LLMs process instructions and data in the same channel — mitigated by separation, least privilege, and HITL, never fully solved.
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/interviewing--notes--prompt-injection.md
   - data/raw/repos/learn-ai-engineering/interviewing--guides--7-security-safety--prompt-injection.md
@@ -15,6 +15,7 @@ sources:
   - data/raw/papers/2026-11-08-bethany-2024-jailbreaking-large-language-models-symbolic.md
   - data/raw/papers/2026-11-08-pelrine-2023-exploiting-novel-gpt-4-apis.md
   - data/raw/papers/2026-11-08-deshpande-2023-toxicity-chatgpt.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Prompt Injection
@@ -254,3 +255,4 @@ Limits of this section:
 - [[Knowledge Conflicts Taxonomy]] — related (context-memory conflict as a related failure)
 - [[NIST Adversarial ML Taxonomy]] — related (classifies direct and indirect prompt injection)
 - [[Session Tainting]] — related (deterministic defence: block external communication once a session is tainted)
+- [[untrusted-text-fence-with-random-id]] — related (fence and invisible-character bypass)

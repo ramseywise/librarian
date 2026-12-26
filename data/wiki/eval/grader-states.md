@@ -2,11 +2,14 @@
 title: Grader States (Heuristic, Calibrated, Experimental)
 tags: [eval, graders-and-metrics, llm, pattern]
 summary: "Give every grader an explicit state — heuristic (deterministic code), calibrated (judge with human-agreement evidence), experimental (new or uncalibrated) — and let only the first two gate a release; behind it sits one grader interface with a requires field and a grader_version."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--04-graders.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--10-evals-in-ci.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--README.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Grader States (Heuristic, Calibrated, Experimental)
@@ -77,3 +80,7 @@ extra resolution changes a decision.
 - [[UNGATED Metric Convention]] — related (metric-level counterpart)
 - [[Judge Calibration (TPR, TNR and Corrected Pass Rate)]] — prerequisite-for (how a judge becomes calibrated)
 - [[Veto Rubric Items]] — related (how graders combine into a task score)
+- [[Neutral Default Score Hides Grader Failure]] — extends
+- [[Failed Grader Counted as a Score (Fail-Open Judges)]] — related (a failed grader needs its own state)
+- [[Gate Third State: Unmeasurable, and One Retry for a Clean Miss]] — related
+- [[Judge Rows with a Code-Derived Verdict]] — related

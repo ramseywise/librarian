@@ -2,10 +2,13 @@
 title: Execution Boundaries and Guardrails
 tags: [llm, agents, infra, concept]
 summary: "Sandboxes (the isolation ladder and identity sandbox), hooks, and permission gates with declared timeouts — the controls that cannot be argued with, governed by one rule: encode constraints rather than documenting them, and constrain the process as well as the outcome."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--04-execution-boundaries.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--04-execution-boundaries.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Execution Boundaries and Guardrails
@@ -262,3 +265,9 @@ discipline — see [[Canary Testing for Permission Boundaries]].
 - [[Session Tainting]] — instance-of (code-enforced runtime guardrail)
 - [[Agent Identity Model: User, Agent, Session]] — related (permission identity for agents)
 - [[Central AI Gateway and Use-Case Governance]] — related (a bank's no-life-changing-decision human line)
+- [[approval-bound-to-exact-tool-input]] — related
+- [[credential-handles-bound-to-run-and-destination]] — related
+- [[An In-Process Allowlist Interpreter Is Not a Sandbox]] — extends
+- [[Approval Callback Skipped by Allow Rules and Permissive Modes]] — extends
+- [[Writable Git Mount Control Files]] — extends
+- [[Env Passthrough Canary Test]] — extends

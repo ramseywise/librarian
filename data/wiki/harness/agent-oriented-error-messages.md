@@ -2,11 +2,12 @@
 title: Agent-Oriented Error Messages
 tags: [llm, agents, infra, pattern]
 summary: "Write every check's failure message for the agent — WHAT failed, WHY the rule exists, HOW to fix it — and promote review comments you keep repeating into such checks, so each category of mistake stops needing a human."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--05-verification-loops.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--references.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Agent-Oriented Error Messages
@@ -64,3 +65,5 @@ enforce it continuously."
 - [[Harness Engineering]] — instance-of (the ratchet applied to review)
 - [[Play2Prompt]] — related (tool instructions as an optimisation target)
 - [[Tool Design as Harness Surface]] — related (tool output exposes error detail)
+- [[Refusal Names the Exact Next Call]] — extends
+- [[Quiet-on-Pass Check Wrapper]] — related

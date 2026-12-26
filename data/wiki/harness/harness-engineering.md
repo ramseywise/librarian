@@ -2,7 +2,7 @@
 title: Harness Engineering
 tags: [llm, agents, infra, concept]
 summary: "Agent = Model + Harness — the discipline of building everything between request and output except the weights (context, tools, constrain, verify, correct), why reliability compounding makes the harness dominate the model, and why coding agents matured first."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--README.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--README.md
@@ -14,6 +14,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--harness-engineering.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--agent-harness.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--references.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Harness Engineering
@@ -327,3 +328,9 @@ Atomic pages: [[Harness Subsystem Attribution]] · [[Dynamic Tool Discovery]] ·
 - [[CORAL LLM-Native Recommender Harness]] — instance-of
 - [[DeepCode Information-Flow Management]] — instance-of
 - [[AI Assistance Skill Formation RCT]] — related
+- [[handover-state-regenerated-from-git]] — related
+- [[session-start-convention-index]] — related
+- [[path-scoped-rule-files]] — related
+- [[hook-fail-open-contract-test]] — related
+- [[skill-file-size-cut-at-compaction]] — related
+- [[Plan State Door File]] — extends

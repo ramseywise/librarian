@@ -2,10 +2,11 @@
 title: SWE-agent Agent-Computer Interface
 tags: [harness, pattern]
 summary: SWE-agent gives a language model a purpose-built command interface (windowed file viewer, linted edit, capped search, collapsed history) over a shell; ablations show interface design moves SWE-bench scores without changing weights.
-updated: 2026-11-09
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-yang-2024-swe-agent.md
   - data/raw/papers/2026-11-08-meng-2024-empirical-study-llm-based-agents.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # SWE-agent Agent-Computer Interface
@@ -49,3 +50,5 @@ Meng et al. (2024) compared six leaderboard systems on the 500-instance SWE-benc
 - [[Coding-Agent Search and Edit Schemes]] — related
 - [[OpenHands Generalist Agent Platform]] — extends
 - [[Verification Loops]] — related
+- [[Failed Attempt Shown for the Retry Only]] — extends
+- [[Step-Windowed Observation Clearing]] — extends

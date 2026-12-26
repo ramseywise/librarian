@@ -2,7 +2,7 @@
 title: Tool Design as Context Engineering
 tags: [mcp, llm, agents, concept]
 summary: Tools consume context twice — definitions sit in the window permanently, results enter per call — so token-efficient results, unambiguous boundaries, and terse routing descriptions are context decisions, not API aesthetics.
-updated: 2026-11-09
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--10-tools-and-multi-agent.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context--notes--06-multi-agent-context.md
@@ -145,3 +145,6 @@ The chapter's two numbers are illustrative: five sequential tool choices at 95% 
 - [[MCP Server Architecture Patterns]] — related (tool-count study)
 - [[AsyncLM Asynchronous Function Calling]] — related
 - [[TURA Tool-Augmented Unified Retrieval Agent]] — related
+- [[tool-result-byte-budget-with-outline-preview]] — extends
+- [[empty-result-fallback-with-diagnostic]] — extends
+- [[mcp-selftest-handshake]] — related

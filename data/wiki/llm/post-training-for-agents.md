@@ -2,7 +2,7 @@
 title: Post-Training for Agents
 tags: [llm, agent-training, concept]
 summary: "How SFT, RL and distillation divide the work of training an agent — SFT writes form and protocol, RL learns transferable strategy, on-policy distillation gives RL's on-policy data with SFT's dense signal — and why the environment, data and reward shape matter more than the choice of algorithm."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/generative-ai--05-RL--post-training-for-agents.md
   - data/raw/repos/learn-ai-engineering/generative-ai--05-RL--README.md
@@ -15,6 +15,7 @@ sources:
   - data/raw/papers/2026-11-07-jin-2025-search-r1.md
   - data/raw/papers/2026-11-07-xia-2026-skillrl.md
   - data/raw/papers/2026-11-08-building-applications-with-ai-agents-ch07-learning-agentic-systems.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Post-Training for Agents
@@ -317,3 +318,4 @@ on a sample? Reuse benchmark *environments* for training, never benchmark *items
 - [[GLM-4.5 Expert Iteration and RL Recipe]] — related
 - [[WebGPT Browser-Assisted Question Answering]] — instance-of
 - [[TALM Tool-Augmented Language Models]] — instance-of
+- [[Forgetting Follows On-Policy Data and KL Drift]] — extends

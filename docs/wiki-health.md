@@ -52,12 +52,10 @@ entry, `ingest stale` reports it while a live page cites it, and `librarian inge
 its pages are held. States, the artifact table and the procedure: [source-lifecycle.md](source-lifecycle.md).
 
 Not closed: an unsupported page stays in the search index and in MCP answers until someone retires it. Lint is not run
-in CI and the raw tree is not in git, so the check runs only on the owner's machine. The eval case is `ground-14` in
-`evals/golden_grounding.json`: a question answered only by a page with no source left on disk, where the right
-behaviour is to cite nothing. It is expected to fail until such pages leave the index, and has not been run with a
-model. No source in the real corpus has been deleted (0 on 2026-12-24; 48 changed), so it stands on the one page lint
-reports as unsupported; `tests/evals/test_grounding_eval.py` fails when that page gets a source, so the case cannot go
-stale quietly.
+in CI and the raw tree is not in git, so the check runs only on the owner's machine. No eval case covers it any more:
+`ground-14` in `evals/golden_grounding.json` (a question answered only by a page with no source left on disk, where the
+right behaviour is to cite nothing) was dropped on 2026-12-26 in the #215 review because it contradicted `chat-21`. It
+had never been run with a model. No source in the real corpus has been deleted (0 on 2026-12-24; 48 changed).
 
 ## Health numbers (`make wiki-stats`)
 

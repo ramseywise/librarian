@@ -2,10 +2,11 @@
 title: RULER and ART Hybrid Reward Agent Training
 tags: [llm, agent-training, pattern]
 summary: "RULER uses an LLM judge to rank an agent's trajectories relative to one another, and ART trains on those scores with GRPO-style group-normalised rewards; for verifiable tasks the chapter gates a RULER quality term behind a binary correctness check."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-ai-agents-definitive-guide-ch03-advanced-planning-reasoning-scalable-execution-a.md
   - data/raw/web/2026-12-18-www-zenml-io-llmops-database-building-art-e-reinforcement-le-63ab9012.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # RULER and ART Hybrid Reward Agent Training
@@ -62,3 +63,4 @@ OpenPipe's ART·E email-search agent is a published run of the same ART library,
 - [[Adaptive Branching MCTS]] — related (the test-time search half of the chapter)
 - [[Reward Hacking and Overoptimization]] — related (the turn-padding hack in ART·E)
 - [[GRPO Group Relative Policy Optimization]] — prerequisite-for (the algorithm ART·E trains with)
+- [[grpo-zero-variance-groups-and-trainable-share]] — related

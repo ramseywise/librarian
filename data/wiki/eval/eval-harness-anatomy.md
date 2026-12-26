@@ -2,13 +2,14 @@
 title: Eval Harness Anatomy
 tags: [eval, harness-and-ci, llm, agents, reference]
 summary: "Task, trial, grader, trajectory, outcome — and the separation that makes the whole thing work: the evaluation harness treats the agent harness as the system under test."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--eval-harness.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--README.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--eval-harness.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--01-what-an-eval-is.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--eval-engineering.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Eval Harness Anatomy
@@ -163,3 +164,4 @@ hard-fail items ([[Veto Rubric Items]]).
 - [[LLM-as-Judge Evaluation]] — instance-of (one of the three grader types)
 - [[Simulated User Evaluation]] — extends
 - [[Eval Contamination Defenses]] — extends
+- [[eval-prompt-imported-from-shipped-module]] — related

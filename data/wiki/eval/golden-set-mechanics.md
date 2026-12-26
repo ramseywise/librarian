@@ -2,7 +2,7 @@
 title: Golden Set Mechanics
 tags: [eval, datasets-and-contamination, llm, reference]
 summary: The shape of a golden case (input/expected/metadata), sizing by purpose (20–50 at spec time, 100–1000 for CI), sourcing priority, and the anti-staleness practices that keep a set measuring.
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
@@ -12,6 +12,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--03-eval-datasets.md
   - data/raw/papers/2026-11-07-building-applications-with-ai-agents-ch09-validation-measurement.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Golden Set Mechanics
@@ -167,3 +168,6 @@ The chapter has no experiments or measured results, and the chapter concedes tha
 - [[Trajectory Over Outcome]] — related (tool-call recall and precision over the expected calls in such rows)
 - [[ZenML LLMOps Database]] — related (source of the independent-labelling and regression-case account)
 - [[LLM-as-Judge Evaluation]] — related (judge anchored to the human golden set)
+- [[query-form-tagging-for-retrieval-goldens]] — extends
+- [[code-search-benchmark-with-line-range-ground-truth]] — related
+- [[Replay the First Attempt Against a New Check]] — extends

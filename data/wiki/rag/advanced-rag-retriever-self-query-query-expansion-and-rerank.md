@@ -2,11 +2,12 @@
 title: "Advanced RAG Retriever: Self-Query, Query Expansion, Filtered Search and Rerank"
 tags: [rag, pattern]
 summary: "The LLM Engineer's Handbook builds its retrieval step as a chain of self-querying for metadata filters, query expansion, filtered vector search per data category, deduplication and cross-encoder reranking; this page records that chain and the pre- and post-retrieval options it was picked from."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-llm-engineers-handbook-ch04-rag-feature-pipeline.md
   - data/raw/papers/2026-11-07-llm-engineers-handbook-ch09-rag-inference-pipeline.md
   - data/raw/papers/2026-11-07-prompt-engineering-for-generative-ai-ch05-vector-databases-faiss-pinecone.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Advanced RAG Retriever: Self-Query, Query Expansion, Filtered Search and Rerank
@@ -52,3 +53,4 @@ One run of the LLM Twin feature pipeline turned 76 documents from three authors 
 - [[HyDE Hypothetical Document Embeddings]] — related (one of the pre-retrieval options)
 - [[Vector Database Comparison]] — related
 - [[FTI Pipelines and the Logical Feature Store]] — related (the feature pipeline that fills the index)
+- [[Self-Query Filter Value Validation]] — extends

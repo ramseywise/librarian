@@ -11,6 +11,9 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--reliable-agents.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--reliable-agents.md
   - data/raw/papers/2026-11-05-kwok-2026-llm-as-verifier.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Verification Loops
@@ -349,3 +352,10 @@ One conference talk (Stephen Chin and Cassandra Chin, AI Engineer, 2026-12-15; a
 - [[SPoC Pseudocode-to-Code]] — related (compiler feedback inside a search loop)
 - [[Signal-to-Pull-Request Pipeline with Follow-Up Checks]] — instance-of
 - [[Code Validation as a Merge Gate]] — instance-of (reviewer/fixer loop on a pull request)
+- [[done-check-before-accepting-final-answer]] — related
+- [[done-marks-are-claims]] — related
+- [[requirements-quality-checklist]] — related
+- [[Verdict From the Final Message Only]] — extends
+- [[Failing Command Before Hypotheses]] — related
+- [[Gate the Next Step on Repo State]] — extends
+- [[Approval Record with Guarded Override]] — extends

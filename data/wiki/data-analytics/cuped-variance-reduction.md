@@ -2,9 +2,10 @@
 title: CUPED Variance Reduction
 tags: [data-analytics, experimentation-and-causality, pattern]
 summary: "CUPED subtracts theta times the centred pre-experiment value of the same metric from each outcome, cutting variance by rho squared without bias because the covariate predates assignment; it equals regression adjustment and fails for new users or weak predictors."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--03-experimentation-and-causality--notes--03-experimentation-at-scale.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # CUPED Variance Reduction
@@ -32,7 +33,13 @@ Simulation (40,000 users, true effect 0.12, rho = 0.702): raw effect 0.101, SE 0
 
 Variance reduction lets small effects become affordable ([[Minimum Detectable Effect and Sample Size]]).
 
+## Relative lift (growthbook)
+
+For a relative lift, divide the adjusted difference by the unadjusted control mean and carry the covariance terms in the variance; report the unadjusted estimate beside the adjusted one. `growthbook/growthbook` `packages/stats` `gbstats/models/tests.py:59-79`, `utils.py:22-28`, `tests/test_utils.py:22-35`, `models/results.py:148-152` at `4ec5b24dbf89`. Post-stratification is a second variance-reduction route (`tests.py:268-290`). A counter-example: `utils.py:23` treats a mean of exactly zero as missing, and `check_srm` (`utils.py:70-85`) has no test. The variance formula should be derived and checked by simulation, not copied.
+
+
 ## See Also
 - [[Regression Covariate Adjustment]] — related (same estimator)
 - [[A/B Test Lifecycle and Interval Decisions]] — related
 - [[OEC, Guardrails and North Star Metrics]] — related (revenue metrics are noisy)
+- [[interval-score-winkler-beside-coverage]] — related (same stats-library audit)

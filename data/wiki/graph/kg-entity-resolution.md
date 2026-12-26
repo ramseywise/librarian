@@ -10,6 +10,7 @@ sources:
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-ch07-named-entity-disambiguation.md
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-ch08-ned-open-llms-ontologies.md
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-appendix-c-kgs-from-structured-sources.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Knowledge Graph Entity Resolution
@@ -149,6 +150,11 @@ Reading extractions of chapters 5 to 8 and appendix C of *Knowledge Graphs and L
 - Chapter 7 results vary slightly by environment, indexing, ingestion order and scispaCy nondeterminism.
 - Appendix C covers construction and exploration only: LLM-based normalisation is discussed, not run, and the all-pairs shortest path algorithm was still alpha-tier in Neo4j GDS when the book was written.
 
+## Connected components chain merges
+
+Resolving entities by connected components of pairwise matches is single-linkage: A~B and B~C merge A and C even if nothing links them directly. `neo4j/neo4j-graphrag-python` `src/neo4j_graphrag/components/resolver.py:206,265-272,298-311` at `1d8441e71f39` (vendor library, claims self-reported; design shown, no incident). Post-extraction schema pruning should count a reason for every drop (`components/graph_pruning.py:40-47,59-128,158-190`); without a schema the component passes through silently.
+
+
 ## See Also
 - [[Knowledge Graph Fundamentals and Cypher]] — extends
 - [[Knowledge Graph Retrieval]] — prerequisite-for
@@ -156,3 +162,4 @@ Reading extractions of chapters 5 to 8 and appendix C of *Knowledge Graphs and L
 - [[Memory Lifecycle]] — extends
 - [[Text-to-Cypher]] — related
 - [[Degree-Weighted Path Count (DWPC)]] — related (hub-damped path scoring on integrated graphs)
+- [[text-to-cypher]] — related

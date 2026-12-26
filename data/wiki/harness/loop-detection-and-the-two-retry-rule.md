@@ -2,13 +2,14 @@
 title: Loop Detection and the Two-Retry Rule
 tags: [llm, agents, infra, pattern]
 summary: "The doom loop produces ten mutations of a broken solution — detection tracks per-file edit counts and forces re-planning rather than repair, because past two failures the problem is the spec, not the execution."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/skills/workflow-triage/SKILL.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--05-verification-loops.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--05-verification-loops.md
   - data/raw/repos/nonprofit-success-ai/.claude--skills--workflow-triage--SKILL.md
   - data/raw/papers/2026-11-08-prompt-engineering-for-generative-ai-ch06-autonomous-agents-memory-tools.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Loop Detection and the Two-Retry Rule
@@ -90,3 +91,4 @@ Phoenix and Taylor (*Prompt Engineering for Generative AI*, chapter 6) let a ReA
 - [[Trajectory Over Outcome]] — instance-of (the stopping-point decision, mechanically)
 - [[Budget Tracker and BATS]] — related (budget awareness as a stopping signal)
 - [[OpenDev Terminal Coding Agent]] — related (doom-loop fingerprint)
+- [[Normalised Error Line Repeat Detection]] — extends

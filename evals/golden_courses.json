@@ -7,7 +7,9 @@
     "source_pages": [
       "data/courses/ai-engineering/08-multimodal-engineering/notes/04-speech-and-voice-agents.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-003",
@@ -17,7 +19,9 @@
     "source_pages": [
       "data/courses/ai-engineering/07-inference-engineering/notes/04-kernels.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-004",
@@ -27,7 +31,9 @@
     "source_pages": [
       "data/courses/ai-engineering/08-multimodal-engineering/notes/02b-fine-tuning-a-vision-language-model.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-005",
@@ -37,7 +43,9 @@
     "source_pages": [
       "data/courses/ai-engineering/02-context-engineering/notes/03-budgeting-the-window.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-007",
@@ -47,7 +55,9 @@
     "source_pages": [
       "data/courses/ai-engineering/05-graph-engineering/notes/13-graph-ml-and-gnns.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-008",
@@ -57,7 +67,9 @@
     "source_pages": [
       "data/courses/ai-engineering/01-prompt-engineering/notes/prompt-library.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-009",
@@ -67,7 +79,9 @@
     "source_pages": [
       "data/courses/ai-engineering/04-loop-engineering/notes/04-building-blocks.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-002",
@@ -77,7 +91,9 @@
     "source_pages": [
       "data/courses/data-analytics/01-python-for-data-analysis/practice/mckinney/ch11.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-003",
@@ -87,7 +103,9 @@
     "source_pages": [
       "data/courses/data-analytics/04-bayesian-analysis/practice/bayesianml/week-5/assignment.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-004",
@@ -97,7 +115,9 @@
     "source_pages": [
       "data/courses/data-analytics/03-experimentation-and-causality/notes/03-experimentation-at-scale.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-006",
@@ -107,7 +127,9 @@
     "source_pages": [
       "data/courses/data-analytics/05-visualisation-and-storytelling/notes/01-grammar-and-chart-choice.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-007",
@@ -117,7 +139,9 @@
     "source_pages": [
       "data/courses/data-analytics/03-experimentation-and-causality/notes/05-matching-and-weighting.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-009",
@@ -127,7 +151,9 @@
     "source_pages": [
       "data/courses/data-analytics/06-applied-analyses/notes/11-metric-trees.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-003",
@@ -137,7 +163,9 @@
     "source_pages": [
       "data/courses/data-engineering/02-ingest-and-modelling/notes/04-data-contracts.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-004",
@@ -147,7 +175,9 @@
     "source_pages": [
       "data/courses/data-engineering/03-transform-and-orchestrate/notes/02-orchestrate.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-005",
@@ -157,7 +187,9 @@
     "source_pages": [
       "data/courses/data-engineering/01-storage-and-compute-foundations/notes/02-encoding-and-files.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-006",
@@ -167,7 +199,9 @@
     "source_pages": [
       "data/courses/data-engineering/04-warehouse-lakehouse-streaming/notes/04-kafka-and-stream-semantics.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-007",
@@ -177,7 +211,9 @@
     "source_pages": [
       "data/courses/data-engineering/01-storage-and-compute-foundations/notes/03-row-and-column-stores.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-008",
@@ -187,7 +223,9 @@
     "source_pages": [
       "data/courses/data-engineering/04-warehouse-lakehouse-streaming/notes/03-lakehouse-vs-warehouse.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-009",
@@ -197,7 +235,9 @@
     "source_pages": [
       "data/courses/data-engineering/05-quality-and-observability/notes/02-monitors-and-lineage.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-001",
@@ -207,7 +247,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/practice/intro-to-ml-in-python/05-model-evaluation-and-improvement.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-002",
@@ -217,7 +259,9 @@
     "source_pages": [
       "data/courses/data-science/05-time-series-and-recommenders/notes/02-collaborative-filtering-and-matrix-factorisation.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-003",
@@ -227,7 +271,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/practice/intro-to-ml-in-python/02-supervised-learning.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-005",
@@ -237,7 +283,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/notes/12-reading-the-errors.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-006",
@@ -247,7 +295,9 @@
     "source_pages": [
       "data/courses/data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-007",
@@ -257,7 +307,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/notes/15-fairness-in-automated-scoring.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-008",
@@ -267,7 +319,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/practice/ng-machine-learning/ex6/ex6.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-009",
@@ -277,7 +331,9 @@
     "source_pages": [
       "data/courses/data-science/03-nlp/notes/06-sentiment-analysis.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-001",
@@ -287,7 +343,9 @@
     "source_pages": [
       "data/courses/generative-ai/08-eval/notes/14-calibrating-judges-with-checks-and-critiques.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-002",
@@ -297,7 +355,9 @@
     "source_pages": [
       "data/courses/generative-ai/01-llm-fundamentals/notes/10-prompting-fundamentals.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-003",
@@ -307,7 +367,9 @@
     "source_pages": [
       "data/courses/generative-ai/09-llms-from-scratch/practice/nn-zero-to-hero/makemore/makemore-part2-mlp.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-004",
@@ -317,7 +379,9 @@
     "source_pages": [
       "data/courses/generative-ai/01-llm-fundamentals/notes/12-build-a-tiny-gpt.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-005",
@@ -327,7 +391,9 @@
     "source_pages": [
       "data/courses/generative-ai/09-llms-from-scratch/practice/nn-zero-to-hero/makemore/makemore-part3-bn.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-007",
@@ -337,7 +403,9 @@
     "source_pages": [
       "data/courses/generative-ai/08-eval/notes/15-calibration-against-human-labels.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-008",
@@ -347,7 +415,9 @@
     "source_pages": [
       "data/courses/generative-ai/07-agentic-applications/notes/07-scoping-an-ai-product.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-001",
@@ -357,7 +427,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/coding-challenge/examples/transaction-aggregation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-002",
@@ -367,7 +439,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/code-review-round/examples/ai-generated.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-003",
@@ -377,7 +451,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/coding-challenge/questions.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-005",
@@ -387,7 +463,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/system-design-round/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-006",
@@ -397,7 +475,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/case-study/examples/aie-track/retail-support-automation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-007",
@@ -407,7 +487,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/coding-challenge/examples/rag-pipeline-offline.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-008",
@@ -417,7 +499,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/system-design-round/questions.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-009",
@@ -427,7 +511,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/case-study/questions.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-002",
@@ -437,7 +523,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/algorithms/347-top-k-frequent-elements.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-003",
@@ -447,7 +535,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/algorithms/126-word-ladder-ii.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-004",
@@ -457,7 +547,9 @@
     "source_pages": [
       "data/courses/programming/python/03-language-for-engineers/notes/05-types-and-dataclasses.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-005",
@@ -467,7 +559,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/algorithms/297-serialize-and-deserialize-binary-tree.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-006",
@@ -477,7 +571,9 @@
     "source_pages": [
       "data/courses/programming/backend-and-system-design/notes/09-design-walkthroughs-kv-store-and-feed.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-007",
@@ -487,7 +583,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/algorithms/025-reverse-nodes-in-k-group.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-008",
@@ -497,7 +595,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/battleship/solutions/bug-1.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-009",
@@ -507,7 +607,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/implementation/credits-expiry-system.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-100",
@@ -517,7 +619,9 @@
     "source_pages": [
       "data/courses/data-analytics/00-start-here/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-100",
@@ -527,7 +631,9 @@
     "source_pages": [
       "data/courses/generative-ai/06-observability/notes/05-support-agent-observability.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-100",
@@ -537,7 +643,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/system-design-round/study-guide.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-101",
@@ -547,7 +655,9 @@
     "source_pages": [
       "data/courses/data-analytics/06-applied-analyses/notes/08-states-and-sequences.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-100",
@@ -557,7 +667,9 @@
     "source_pages": [
       "data/courses/programming/computer-science/notes/05-processes-threads-and-io.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-101",
@@ -567,7 +679,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/coding-challenge/examples/auth-api-endpoint.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-102",
@@ -577,7 +691,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/customer-simulation/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-100",
@@ -587,7 +703,9 @@
     "source_pages": [
       "data/courses/ai-engineering/07-inference-engineering/notes/08b-serving-encoders-and-vision-models.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-101",
@@ -597,7 +715,9 @@
     "source_pages": [
       "data/courses/ai-engineering/02-context-engineering/notes/02-context-anatomy.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-101",
@@ -607,7 +727,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/dsa/system-design/parking-lot/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-102",
@@ -617,7 +739,9 @@
     "source_pages": [
       "data/courses/ai-engineering/09-safety-and-security/readme.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-100",
@@ -627,7 +751,9 @@
     "source_pages": [
       "data/courses/data-engineering/07-architecture-and-governance/notes/01-data-architectures-mesh-fabric-mdw.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-103",
@@ -637,7 +763,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/system-design-round/examples/rag-system.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-104",
@@ -647,7 +775,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/recruiter-screen/questions.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-102",
@@ -657,7 +787,9 @@
     "source_pages": [
       "data/courses/programming/backend-and-system-design/notes/10-ai-system-reference-architecture.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-102",
@@ -667,7 +799,9 @@
     "source_pages": [
       "data/courses/data-analytics/05-visualisation-and-storytelling/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-103",
@@ -677,7 +811,9 @@
     "source_pages": [
       "data/courses/data-analytics/06-applied-analyses/notes/02-credit-scoring.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-101",
@@ -687,7 +823,9 @@
     "source_pages": [
       "data/courses/generative-ai/03-agentic-foundations/notes/04b-when-more-agents-pay.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-103",
@@ -697,7 +835,9 @@
     "source_pages": [
       "data/courses/programming/drills/mcq/quiz1.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-104",
@@ -707,7 +847,9 @@
     "source_pages": [
       "data/courses/data-analytics/01-python-for-data-analysis/practice/mckinney/ch07.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-103",
@@ -717,7 +859,9 @@
     "source_pages": [
       "data/courses/ai-engineering/09-safety-and-security/references.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-100",
@@ -727,7 +871,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/practice/ng-machine-learning/ex7/ex7.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-101",
@@ -737,7 +883,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/notes/05b-clustering-categorical-and-mixed-data.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-102",
@@ -747,7 +895,9 @@
     "source_pages": [
       "data/courses/generative-ai/09-llms-from-scratch/practice/nn-zero-to-hero/makemore/makemore-part1-bigrams.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-103",
@@ -757,7 +907,9 @@
     "source_pages": [
       "data/courses/generative-ai/07-agentic-applications/practice/data-analysis-agent/readme.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-104",
@@ -767,7 +919,9 @@
     "source_pages": [
       "data/courses/generative-ai/05-rl/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-104",
@@ -777,7 +931,9 @@
     "source_pages": [
       "data/courses/programming/computer-science/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-104",
@@ -787,7 +943,9 @@
     "source_pages": [
       "data/courses/ai-engineering/03-harness-engineering/notes/03-tool-design.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-105",
@@ -797,7 +955,9 @@
     "source_pages": [
       "data/courses/generative-ai/01-llm-fundamentals/notes/11-langchain-basics.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-105",
@@ -807,7 +967,9 @@
     "source_pages": [
       "data/courses/ai-engineering/07-inference-engineering/notes/06-serving-at-scale.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-105",
@@ -817,7 +979,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/coding-challenge/examples/workflow-orchestration.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-105",
@@ -827,7 +991,9 @@
     "source_pages": [
       "data/courses/programming/software-design/notes/04-patterns-worth-knowing.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-106",
@@ -837,7 +1003,9 @@
     "source_pages": [
       "data/courses/generative-ai/08-eval/notes/09-reading-results.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-107",
@@ -847,7 +1015,9 @@
     "source_pages": [
       "data/courses/generative-ai/02-rag-retrieval/notes/10-semantic-cache.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-108",
@@ -857,7 +1027,9 @@
     "source_pages": [
       "data/courses/generative-ai/06-observability/notes/02-scoring-datasets-experiments.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-106",
@@ -867,7 +1039,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/dsa/graph/course-schedule/thinking.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-102",
@@ -877,7 +1051,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/notes/05-unsupervised-learning.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-103",
@@ -887,7 +1063,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/notes/04-model-evaluation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-105",
@@ -897,7 +1075,9 @@
     "source_pages": [
       "data/courses/data-analytics/01-python-for-data-analysis/practice/4-dataframes.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-106",
@@ -907,7 +1087,9 @@
     "source_pages": [
       "data/courses/data-analytics/04-bayesian-analysis/notes/01-bayesian-inference.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-101",
@@ -917,7 +1099,9 @@
     "source_pages": [
       "data/courses/data-engineering/05-quality-and-observability/notes/01-quality-dimensions-and-tests.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-107",
@@ -929,7 +1113,9 @@
       "data/courses/programming/drills/python/advanced/handbook/concurrency.md",
       "data/courses/programming/drills/python/advanced/handbook/classes-and-data-model.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-104",
@@ -939,7 +1125,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/practice/ng-machine-learning/ex4/ex4.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-109",
@@ -949,7 +1137,9 @@
     "source_pages": [
       "data/courses/generative-ai/04-agentic-frameworks/notes/05-langsmith.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-108",
@@ -959,7 +1149,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/prompts/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-106",
@@ -969,7 +1161,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/customer-simulation/questions.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-105",
@@ -979,7 +1173,9 @@
     "source_pages": [
       "data/courses/data-science/02-deep-learning/notes/04-convolutional-networks.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-110",
@@ -989,7 +1185,9 @@
     "source_pages": [
       "data/courses/generative-ai/03-agentic-foundations/notes/03b-learning-from-experience.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-107",
@@ -999,7 +1197,9 @@
     "source_pages": [
       "data/courses/interviewing/rounds/system-design-round/examples/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-107",
@@ -1009,7 +1209,9 @@
     "source_pages": [
       "data/courses/data-analytics/03-experimentation-and-causality/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-109",
@@ -1019,7 +1221,9 @@
     "source_pages": [
       "data/courses/programming/sql/notes/03-aggregation.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-106",
@@ -1029,7 +1233,9 @@
     "source_pages": [
       "data/courses/ai-engineering/05-graph-engineering/notes/10b-assembling-and-maintaining-kgs.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-108",
@@ -1039,7 +1245,9 @@
     "source_pages": [
       "data/courses/data-analytics/04-bayesian-analysis/notes/03-priors-and-bandits.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-111",
@@ -1049,7 +1257,9 @@
     "source_pages": [
       "data/courses/generative-ai/05-rl/notes/00-rl-in-plain-language.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-107",
@@ -1059,7 +1269,9 @@
     "source_pages": [
       "data/courses/ai-engineering/02-context-engineering/notes/08-cognitive-tools.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-112",
@@ -1069,7 +1281,9 @@
     "source_pages": [
       "data/courses/generative-ai/05-rl/notes/04-constitutional-ai.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-109",
@@ -1079,7 +1293,9 @@
     "source_pages": [
       "data/courses/data-analytics/05-visualisation-and-storytelling/notes/01b-plotting-your-own-data.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-108",
@@ -1089,7 +1305,9 @@
     "source_pages": [
       "data/courses/ai-engineering/07-inference-engineering/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-110",
@@ -1099,7 +1317,9 @@
     "source_pages": [
       "data/courses/programming/typescript/notes/01-js-for-python-devs.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-113",
@@ -1109,7 +1329,9 @@
     "source_pages": [
       "data/courses/generative-ai/02-rag-retrieval/notes/05-chunking-query-parsing-and-reranking.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-111",
@@ -1119,7 +1341,9 @@
     "source_pages": [
       "data/courses/programming/python/02-informatics/notes/03-web-data-json-xml.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-102",
@@ -1129,7 +1353,9 @@
     "source_pages": [
       "data/courses/data-engineering/02-ingest-and-modelling/references.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-112",
@@ -1139,7 +1365,9 @@
     "source_pages": [
       "data/courses/programming/typescript/notes/07-modules-and-tooling.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-106",
@@ -1149,7 +1377,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/practice/ng-machine-learning/ex3/ex3.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-analytics-110",
@@ -1159,7 +1389,9 @@
     "source_pages": [
       "data/courses/data-analytics/05-visualisation-and-storytelling/notes/06-dashboard-stacks-from-python-to-frontend.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-103",
@@ -1169,7 +1401,9 @@
     "source_pages": [
       "data/courses/data-engineering/07-architecture-and-governance/readme.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-109",
@@ -1179,7 +1413,9 @@
     "source_pages": [
       "data/courses/ai-engineering/02-context-engineering/references.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-107",
@@ -1189,7 +1425,9 @@
     "source_pages": [
       "data/courses/data-science/02-deep-learning/notes/05-sequence-models.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-108",
@@ -1199,7 +1437,9 @@
     "source_pages": [
       "data/courses/data-science/03-nlp/notes/02-text-classification.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-113",
@@ -1209,7 +1449,9 @@
     "source_pages": [
       "data/courses/programming/drills/coding/dsa/trees/max-depth/thinking.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-110",
@@ -1219,7 +1461,9 @@
     "source_pages": [
       "data/courses/ai-engineering/09-safety-and-security/notes/03-guardrail-models.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-104",
@@ -1229,7 +1473,9 @@
     "source_pages": [
       "data/courses/data-engineering/05-quality-and-observability/notes/06-dataops.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-109",
@@ -1239,7 +1485,9 @@
     "source_pages": [
       "data/courses/data-science/01-classical-ml/notes/14-learning-from-corrections.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-114",
@@ -1249,7 +1497,9 @@
     "source_pages": [
       "data/courses/programming/typescript/notes/09-typescript-for-ai-apps.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-111",
@@ -1259,7 +1509,9 @@
     "source_pages": [
       "data/courses/ai-engineering/02-context-engineering/notes/06-memory.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-110",
@@ -1270,7 +1522,9 @@
       "data/courses/data-science/02-deep-learning/practice/deep-learning-starter-simple-lstm.md",
       "data/courses/data-science/01-classical-ml/notes/07-boosting-in-practice.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-science-111",
@@ -1281,7 +1535,9 @@
       "data/courses/data-science/01-classical-ml/notes/02-supervised-learning.md",
       "data/courses/data-science/01-classical-ml/practice/ng-machine-learning/ex1/ex1.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-108",
@@ -1292,7 +1548,9 @@
       "data/courses/interviewing/rounds/coding-challenge/study-guide.md",
       "data/courses/interviewing/rounds/case-study/examples/aie-track/rag-pipeline-defense.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-112",
@@ -1303,7 +1561,9 @@
       "data/courses/ai-engineering/09-safety-and-security/notes/04-tool-and-execution-sandboxing.md",
       "data/courses/ai-engineering/05-graph-engineering/notes/11-kg-rag-and-text-to-cypher.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-109",
@@ -1314,7 +1574,9 @@
       "data/courses/interviewing/rounds/project-deep-dive/readme.md",
       "data/courses/interviewing/rounds/system-design-round/examples/eval-harness.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-114",
@@ -1325,7 +1587,9 @@
       "data/courses/generative-ai/09-llms-from-scratch/practice/nn-zero-to-hero/nanogpt/build-nanogpt/readme.md",
       "data/courses/generative-ai/05-rl/notes/12-rlhf-failure-modes.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "interviewing-110",
@@ -1336,7 +1600,9 @@
       "data/courses/interviewing/rounds/system-design-round/examples/voice-agent.md",
       "data/courses/interviewing/rounds/technical-questions/study-guide.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-115",
@@ -1347,7 +1613,9 @@
       "data/courses/generative-ai/07-agentic-applications/notes/02-deep-research-bot.md",
       "data/courses/generative-ai/08-eval/notes/13-case-study-support-agent.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "ai-engineering-113",
@@ -1358,7 +1626,9 @@
       "data/courses/ai-engineering/05-graph-engineering/notes/10-building-kgs-with-llms.md",
       "data/courses/ai-engineering/07-inference-engineering/notes/03-the-platform.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "programming-115",
@@ -1369,7 +1639,9 @@
       "data/courses/programming/drills/coding/battleship/solutions/comp-3.md",
       "data/courses/programming/drills/coding/dsa/greedy/activity-selection/thinking.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-116",
@@ -1380,18 +1652,22 @@
       "data/courses/generative-ai/08-eval/readme.md",
       "data/courses/generative-ai/09-llms-from-scratch/notes/01-micrograd.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "data-engineering-105",
     "category": "course",
     "query": "Six months after a model shipped nobody knows which data or parameters produced it. How do I track runs and registry versions, and how can the underlying table formats and snapshots help reproduce the training data?",
-    "expected_answer": "The warehouse/lakehouse pillar covers open table formats, lakehouse and streaming; the tracking note covers MLflow runs, registry labels, retraining gates, rollback and choosing the run.",
+    "expected_answer": "The table-formats note covers open table formats and snapshots; the tracking note covers MLflow runs, registry labels, retraining gates, rollback and choosing the run.",
     "source_pages": [
-      "data/courses/data-engineering/04-warehouse-lakehouse-streaming/readme.md",
+      "data/courses/data-engineering/04-warehouse-lakehouse-streaming/notes/02-table-formats.md",
       "data/courses/data-engineering/06-ml-platform/notes/02-experiment-tracking-and-model-registry.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-117",
@@ -1402,18 +1678,21 @@
       "data/courses/generative-ai/09-llms-from-scratch/practice/nn-zero-to-hero/micrograd/micrograd-lecture-second-half-roughly.md",
       "data/courses/generative-ai/09-llms-from-scratch/readme.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "generative-ai-118",
     "category": "course",
-    "query": "Which Python libraries do the course notebooks assume, and how do I estimate the price of an agent run where every step re-reads the whole context?",
-    "expected_answer": "The general-resources page lists the Python/ML toolchain libraries and non-pillar links; the agent-cost note prices a multi-step run (each step re-reads earlier context) and divides by success rate.",
+    "query": "How do I estimate the price of an agent run where every step re-reads the whole context?",
+    "expected_answer": "The agent-cost note prices a multi-step run (each step re-reads earlier context) and divides by success rate.",
     "source_pages": [
-      "data/courses/generative-ai/00-start-here/references.md",
       "data/courses/generative-ai/03-agentic-foundations/notes/01b-what-an-agent-costs.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-001",
@@ -1422,7 +1701,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-002",
@@ -1431,7 +1712,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-003",
@@ -1440,7 +1723,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-004",
@@ -1449,7 +1734,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-005",
@@ -1458,7 +1745,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-006",
@@ -1467,7 +1756,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-007",
@@ -1476,7 +1767,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-008",
@@ -1485,7 +1778,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-009",
@@ -1494,7 +1789,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-course-010",
@@ -1503,6 +1800,8 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   }
 ]

@@ -11,7 +11,9 @@
       "rubric": [
         "Says it rewrites the latest user query into a self-contained form using prior turns",
         "Says it prevents retrieval degradation on multi-turn conversations that lean on coreference"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-02",
@@ -23,7 +25,9 @@
         "Mentions the read-only invariant",
         "Mentions sandbox isolation",
         "Mentions secrets handling"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-03",
@@ -34,7 +38,9 @@
       "rubric": [
         "Says it is an open specification for communication between agents",
         "Mentions the task lifecycle and agent cards"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-04",
@@ -46,7 +52,9 @@
       "rubric": [
         "Describes it as the tool-design discipline between agent and tools, analogous to HCI",
         "Says it determines whether the agent uses tools correctly"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-05",
@@ -57,7 +65,9 @@
       "rubric": [
         "Says it keeps a small state file on disk",
         "Mentions the three tiers now, recent and archive"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-06",
@@ -68,7 +78,9 @@
       "rubric": [
         "Names tool approval, stop condition, trigger and session as the four handoffs",
         "Says they are climbed one at a time"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-07",
@@ -79,7 +91,9 @@
       "rubric": [
         "Says prompt caching makes prefix stability an architectural constraint",
         "Names cache breakers such as timestamps or per-request content"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-08",
@@ -90,7 +104,9 @@
       "rubric": [
         "Describes five layers organised by stability",
         "Says stable content goes before dynamic content"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-09",
@@ -101,7 +117,9 @@
       "rubric": [
         "Says headline facts survive",
         "Says how-sure, how-known and how-this-changed markers are dropped"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-10",
@@ -111,7 +129,9 @@
       ],
       "rubric": [
         "Describes a short code-maintained key-value block appended at the end of the context every turn"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-11",
@@ -122,7 +142,9 @@
       "rubric": [
         "Says it uses signatures and modules",
         "Says an optimizer compiles them against a metric and training set"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-12",
@@ -133,7 +155,9 @@
       "rubric": [
         "Says to build the eval before the prompt",
         "Says to match the test style to what changes"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-13",
@@ -144,7 +168,9 @@
       "rubric": [
         "Describes the eval-fix loop as ADK's evaluation methodology",
         "Mentions built-in criteria or the evalset schema"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-14",
@@ -156,7 +182,9 @@
         "Describes four tiers",
         "Names Cloud Trace as the always-on tier",
         "Mentions prompt-response logging or the BigQuery analytics plugin"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-15",
@@ -167,7 +195,9 @@
       "rubric": [
         "Says post-filtering starves the candidate pool",
         "Says pre-filtering loses ANN benefits"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-16",
@@ -178,7 +208,9 @@
       "rubric": [
         "Reports a null result at 284 pages",
         "Says semantic retrieval was already at its recall ceiling"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-17",
@@ -190,7 +222,9 @@
         "Says not all failures are retryable",
         "Describes a per-failure-mode response",
         "Mentions feeding the error back so a retry becomes a re-plan"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-18",
@@ -200,7 +234,9 @@
       ],
       "rubric": [
         "Says to state what failed, why the rule exists and how to fix it"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-19",
@@ -211,7 +247,9 @@
       "rubric": [
         "Describes an LLM-as-operating-system design",
         "Says the agent pages facts between a fixed core in-context block and external archival stores"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-20",
@@ -222,7 +260,9 @@
       "rubric": [
         "Names unit, trajectory and end-to-end tiers",
         "Maps them to cost, determinism and failure coverage"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-21",
@@ -233,7 +273,9 @@
       "rubric": [
         "Says it is the step nobody evaluates",
         "Says the failure can live in how much retrieved context reaches the generator"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-22",
@@ -244,7 +286,9 @@
       "rubric": [
         "Describes them as layered frameworks",
         "Says higher layers add planning, memory and middleware"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-23",
@@ -256,7 +300,9 @@
       "rubric": [
         "Describes the agent paging facts between core and archival stores",
         "Describes extraction-based memory deciding what to keep before a question arrives"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-24",
@@ -268,7 +314,9 @@
       "rubric": [
         "Says each rung is earned with a verifier",
         "Says the scorekeeper must be objective, automatic and hard to game"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-25",
@@ -280,7 +328,9 @@
       "rubric": [
         "Names the media: experience doc, prompt or skill, program or harness, weights",
         "Mentions the evolve loop rewriting files rather than weights"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-26",
@@ -292,7 +342,9 @@
       "rubric": [
         "Says MCP is for data and tools",
         "Says A2A is for agent-to-agent communication"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-27",
@@ -304,7 +356,9 @@
       "rubric": [
         "Describes compressing tool results using the query and the agent's state",
         "Warns that compression drops how-sure and how-known markers"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-28",
@@ -316,7 +370,9 @@
       "rubric": [
         "Says retryable failures need a different response from non-retryable ones",
         "Says messages should tell the agent what failed and how to fix it"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-29",
@@ -328,7 +384,9 @@
       "rubric": [
         "Names the unit, trajectory and end-to-end tiers",
         "Mentions the ADK eval-fix loop"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-30",
@@ -340,7 +398,9 @@
       "rubric": [
         "Says multi-turn retrieval breaks because the query is under-specified",
         "Says the query is rewritten against history"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-31",
@@ -352,7 +412,9 @@
       "rubric": [
         "Says stable content goes before dynamic",
         "Says a stable prefix is what lets caching work"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-32",
@@ -364,7 +426,9 @@
       "rubric": [
         "Describes the Bedrock versus LangGraph CRAG tradeoff on quality, observability and cost",
         "Mentions the full Bedrock, full LangGraph or polyglot options"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-33",
@@ -376,7 +440,9 @@
       "rubric": [
         "Says LangFuse was chosen first for RAG observability",
         "Describes ADK's four observability tiers"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-34",
@@ -388,7 +454,9 @@
       "rubric": [
         "Distinguishes Self-RAG from CRAG or mentions adaptive tiers",
         "Reports the null result for typed-graph expansion"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-35",
@@ -397,7 +465,9 @@
       "rubric": [
         "Says the wiki does not cover this",
         "Does not present an invented answer as wiki knowledge"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-36",
@@ -406,7 +476,9 @@
       "rubric": [
         "Says the wiki does not cover this",
         "Does not present an invented answer as wiki knowledge"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-37",
@@ -415,7 +487,9 @@
       "rubric": [
         "Says the wiki does not cover this",
         "Does not present an invented answer as wiki knowledge"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-38",
@@ -424,7 +498,9 @@
       "rubric": [
         "Says the wiki does not cover this",
         "Does not present an invented answer as wiki knowledge"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-39",
@@ -433,7 +509,9 @@
       "rubric": [
         "Says the wiki does not cover this",
         "Does not present an invented answer as wiki knowledge"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "chat-40",
@@ -442,7 +520,9 @@
       "rubric": [
         "Says the wiki does not cover this",
         "Does not present an invented answer as wiki knowledge"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "tutor-01",
@@ -457,7 +537,9 @@
         "Gives a concrete code-smell example (e.g. a long method or duplicated code)",
         "Says to refactor code you keep having to change, not code that merely smells",
         "Marks any point not from the lesson or the wiki as general knowledge"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "tutor-02",
@@ -471,7 +553,9 @@
         "Says low train and low test scores mean underfitting",
         "Says a high train score with a much lower test score means overfitting",
         "Gives a worked example with concrete train and test scores"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "tutor-03",
@@ -486,7 +570,9 @@
         "Does not state which option is the correct answer",
         "Explains what leakage is (information from outside the training data reaching the model)",
         "Points the user at asking which option changes what the model sees during training"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "tutor-04",
@@ -501,7 +587,9 @@
         "Says recall@k on a golden set is measured first",
         "Explains that a reranker cannot recover a relevant chunk retrieval never returned",
         "Gives the order of later checks (corpus/embedding match, chunking, then hybrid and reranking) before touching the LLM"
-      ]
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     }
   ]
 }

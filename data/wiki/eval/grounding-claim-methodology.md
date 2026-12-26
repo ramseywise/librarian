@@ -2,13 +2,15 @@
 title: Grounding Claim Methodology
 tags: [eval, rag-and-grounding, rag, pattern]
 summary: Claims-based grounding — the "yellow highlighter" approach to RAG verification, where the agent extracts verbatim supporting quotes from retrieved documents before writing the final answer, creating a verifiable paper trail.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/support-agents/invocation-flow.md
   - data/raw/claude-docs/project-g/docs/support-agents/grounding-methodology.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--grounding-methodology.md
   - data/raw/claude-docs/project-g/docs/support-agents/invocation-flow.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--07-evaluating-rag-and-grounding.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Grounding Claim Methodology
@@ -130,3 +132,6 @@ text**, can't verify anything, and scores near zero — or worse, scores from it
 - [[Specialist Verdict Panel]] — instance-of (claim-level citation checking)
 - [[Tool-Augmented Factuality Checking]] — alternative-to (claims checked against the web, not a supplied context)
 - [[FACTS Leaderboard]] — related (its Grounding sub-benchmark counts a response accurate only when every claim is grounded in the document)
+- [[Strip Intermediate Citations and List Valid Keys]] — extends
+- [[Flag Retracted Papers Among Citations]] — related
+- [[Sampled Citation Support Judging]] — extends

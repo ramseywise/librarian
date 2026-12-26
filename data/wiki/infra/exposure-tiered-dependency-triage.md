@@ -2,7 +2,7 @@
 title: Exposure-Tiered Dependency Triage
 tags: [infra, pattern]
 summary: "Route dependency updates by CI result and semver bump type, not by repo. Non-major bumps that pass CI auto-merge. Major bumps, CI failures and PRs stuck more than 7 days go to a weekly read-only triage report. Vulnerability alerts are a separate stream, decided by exposure (is this code path actually deployed?) rather than severity alone."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/guacamayo/docs/plans/2026-07-22-dependabot-vuln-workflow.md
   - data/raw/repos/guacamayo/.claude--docs--plans--2026-07-22-dependabot-vuln-workflow.md
@@ -13,6 +13,8 @@ sources:
   - data/raw/repos/akira/.claude--docs--reviews--2026-09-14-dependabot-extract-zip-nltk.md
   - data/raw/repos/diskoe/.claude--docs--reviews--2026-09-14-dependabot-extract-zip-nltk.md
   - data/raw/repos/playground/.claude--docs--reviews--2026-09-14-dependabot-extract-zip-nltk.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Exposure-Tiered Dependency Triage
@@ -94,3 +96,5 @@ Two alerts had no upstream fix to bump to, and each was handled differently:
 ## See Also
 - [[Gate Dependabot Auto-Merge on Branch Protection]] — extends (where the Tier 1 gate eventually moved)
 - [[Silent Failure Catalogue]] — related (silently diverged workflow copies)
+- [[Pin CI Actions to a Commit Hash]] — related
+- [[Dependency Cooldown Window]] — related

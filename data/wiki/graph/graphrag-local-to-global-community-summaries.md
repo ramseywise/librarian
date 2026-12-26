@@ -2,9 +2,10 @@
 title: GraphRAG Local-to-Global Community Summaries
 tags: [graph, concept]
 summary: "GraphRAG builds an LLM-extracted entity graph, partitions it hierarchically with Leiden, writes community summaries ahead of time and answers global sensemaking questions by map-reduce over them; LLM judges preferred it to vector RAG on comprehensiveness and diversity, not on directness (self-reported)."
-updated: 2026-11-08
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-edge-2024-local-global.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # GraphRAG Local-to-Global Community Summaries
@@ -38,3 +39,4 @@ Setup for all results unless noted: GPT-4-turbo; for each dataset (podcast trans
 - [[Graph-R1 Agentic GraphRAG]] — alternative-to (agentic traversal rather than pre-built summaries)
 - [[RAG Survey Taxonomies]] — related
 - [[GraphReader]] — related
+- [[Graph Extraction Gleaning Loop]] — related (build-side cost and recall)

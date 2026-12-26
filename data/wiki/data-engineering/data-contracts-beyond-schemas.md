@@ -2,9 +2,10 @@
 title: "Data Contracts Beyond Schemas"
 tags: [data-engineering, ingest-and-modelling, concept]
 summary: "A data contract is a machine-checked agreement between producer and consumers covering structure, meaning, quality, freshness, ownership and grain; a units change such as dollars to cents passes every schema test and only a written semantic rule catches it."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-engineering--02-ingest-and-modelling--notes--04-data-contracts.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Data Contracts Beyond Schemas
@@ -55,3 +56,4 @@ A schema calling itself a contract (automated `DESCRIBE`); checks only in the wa
 - [[Dimensional Model Grain and the Four Design Steps]] — related (the Unknown row follows the same nothing-disappears rule)
 - [[Data Engineering Foundations]] — related
 - [[Data Mesh Topologies by Domain Granularity and Distribution]] — related
+- [[open-versus-closed-contract-enforcement]] — related

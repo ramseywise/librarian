@@ -2,9 +2,10 @@
 title: No-U-Turn Sampler (NUTS)
 tags: [data-analytics, bayesian-analysis, pattern]
 summary: NUTS extends Hamiltonian Monte Carlo so the number of leapfrog steps is chosen per iteration by doubling a trajectory until it turns back, and dual averaging tunes the step size during burn-in.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-06-hoffman-2011-no-u-turn-sampler.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # No-U-Turn Sampler (NUTS)
@@ -49,3 +50,4 @@ Scope: like HMC, NUTS applies to continuous variables without constraints and a 
 - [[MCMC and Metropolis Sampling]] — prerequisite-for
 - [[Divergences and Non-Centred Parameterisation]] — related (the funnel geometry this paper does not test)
 - [[Prior Choice and Prior Predictive Checks]] — related
+- [[MCMC Diagnostic Thresholds: Tree Depth and the ESS Floor]] — related

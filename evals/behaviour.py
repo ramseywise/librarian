@@ -12,6 +12,7 @@ Observed behaviour is read from the run, not judged by a model:
     abstain   the run cited no page (the same test as the `abstention` / `no_answer_clean` rates)
     answer    the run cited at least one page
     ask       not observable without reading the text: such a case is counted as unscorable
+    retry     the agent fixes its own call and says nothing: not observable either, unscorable
 
 A case with no `expected_behaviour` is left out. A machine-proposed expectation scores the same
 as a reviewed one here; the report says how many scored cases carry a human review.
@@ -41,7 +42,9 @@ class BehaviourCheck:
 def behaviour_summary(checks: Sequence[BehaviourCheck]) -> dict[str, Any]:
     """correct_abstention over the checks that set an expectation and can be observed."""
     with_expectation = [c for c in checks if c.expected is not None]
-    scorable = [c for c in with_expectation if c.expected != "ask" and c.observed is not None]
+    scorable = [
+        c for c in with_expectation if c.expected not in ("ask", "retry") and c.observed is not None
+    ]
     correct = [c for c in scorable if c.observed == c.expected]
     return {
         "correct_abstention": len(correct) / len(scorable) if scorable else None,

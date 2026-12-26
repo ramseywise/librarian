@@ -2,12 +2,14 @@
 title: RAG Eval Gate Contract
 tags: [eval, rag-and-grounding, rag, pattern]
 summary: Eight-gate ownership contract for RAG evaluation pipelines — each gate answers a distinct question about corpus quality, retrieval, generation, and grader calibration, with strict handoff contracts between gates.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/evals/gate-contract.md
   - data/raw/claude-docs/project-g/docs/evals/gate-contract.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--10-evals-in-ci.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--03-eval-datasets.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # RAG Eval Gate Contract
@@ -152,3 +154,10 @@ Track: liked vs disliked score separation, Cohen's d, precision/recall/F1 agains
 - [[UNGATED Metric Convention]] — extends (metrics in the registry that deliberately have no gate yet)
 - [[Run-Then-Assert Eval CI]] — extends
 - [[Eval Failure Taxonomy]] — extends
+- [[eval-denominator-accounting]] — related
+- [[run-and-case-locks-for-comparable-results]] — related
+- [[incident-derived-trace-contracts]] — related
+- [[Ranking Change and Golden Set in One Diff]] — related
+- [[Gate Third State: Unmeasurable, and One Retry for a Clean Miss]] — related
+- [[Pinning the Gate Arm Set with a Committed Manifest]] — extends
+- [[Sabotage Test for Eval Gates]] — related

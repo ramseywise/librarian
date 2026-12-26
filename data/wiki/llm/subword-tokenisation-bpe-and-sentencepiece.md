@@ -2,10 +2,11 @@
 title: "Subword Tokenisation: BPE and SentencePiece"
 tags: [llm, pretraining-and-data, concept]
 summary: "BPE learns a fixed vocabulary of variable-length character sequences by repeated merges so an NMT model needs no back-off dictionary; SentencePiece trains BPE or a unigram LM directly from raw text and makes tokenisation lossless."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-sennrich-2016-neural-machine-translation-rare-words.md
   - data/raw/papers/2026-11-07-kudo-2018-sentencepiece.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Subword Tokenisation: BPE and SentencePiece
@@ -44,3 +45,4 @@ The question is whether a subword tokenizer and detokenizer can train directly f
 ## See Also
 - [[Back-Translation with Monolingual Data]] — related (uses BPE with 89 500 merges)
 - [[Neural Probabilistic Language Model]] — related
+- [[Last Token in a Padded Batch and the KV-Cache Equivalence Test]] — related

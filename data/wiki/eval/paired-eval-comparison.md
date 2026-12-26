@@ -2,10 +2,12 @@
 title: Paired Eval Comparison
 tags: [eval, reading-results, llm, pattern]
 summary: "Compare two versions on identical tasks via per-task differences (McNemar for binary outcomes) — only discordant tasks carry information, so pairing shrinks the error bar for free; gate on the CI of the difference, read the flipped transcripts, and treat each fix as a tiered, cost-weighted hypothesis."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--09-reading-results.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--10-evals-in-ci.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Paired Eval Comparison
@@ -79,3 +81,7 @@ dominant label, and an explicit decision line.
 - [[Offline Prompt Experiment Runner]] — related (prompt variants on a frozen sample)
 - [[Frozen Ranking Baseline from a Pure Ranker]] — related (a stored baseline to pair against)
 - [[Eval Non-Determinism]] — prerequisite-for
+- [[lost-case-regression-comparison]] — extends
+- [[finality-clause-and-variance-cut-preregistration]] — related
+- [[Agent-Setup Comparison Run Hygiene]] — extends
+- [[Confirmed Verdict Needs an Interval and a Fresh Estimate]] — extends

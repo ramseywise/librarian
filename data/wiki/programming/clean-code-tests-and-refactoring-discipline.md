@@ -2,7 +2,7 @@
 title: "Clean Code: Tests and Refactoring Discipline"
 tags: [programming, pattern]
 summary: "Martin's guidance that tests are held to the same cleanliness as production code and that messy first drafts are cleaned in many tiny test-protected steps, with the case studies (Args, ComparisonCompactor, SerialDate) as single-author worked examples."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-17-martin-clean-code-ch09-unit-tests.md
   - data/raw/papers/2026-11-17-martin-clean-code-ch12-emergence.md
@@ -10,6 +10,8 @@ sources:
   - data/raw/papers/2026-11-17-martin-clean-code-ch15-junit-internals.md
   - data/raw/papers/2026-11-17-martin-clean-code-ch16-refactoring-serialdate.md
   - data/raw/papers/2026-11-17-martin-clean-code-ch17-smells-heuristics.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Clean Code: Tests and Refactoring Discipline
@@ -59,3 +61,10 @@ The ethos running through these chapters is the Boy Scout Rule and Martin's clai
 - [[Clean Code: Objects, Classes and Systems]] — related
 - [[Clean Code: Error Handling and Boundaries]] — related (learning tests)
 - [[Programming Curriculum]] — related (course map)
+- [[oracle-independence-in-tests]] — related
+- [[frozen-real-page-goldens]] — related
+- [[Tautological Tests and Oracle Independence]] — extends
+- [[SDK Learning Tests]] — extends
+- [[Documentation Listings Tested Against Real Code]] — extends
+- [[Mutation Score Pitfalls]] — extends
+- [[Golden Truth Table for State Machines]] — extends
