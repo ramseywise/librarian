@@ -1,7 +1,8 @@
 """Labs: the runnable practice examples each pillar lists in `practice/manifest.yaml`.
 
 A lab is one manifest entry, a file or a folder under `<course>/<module>/practice/`, with what it is
-for (`purpose`), the notes it backs (`demonstrates`) and, when one was run and passed, the command
+for (`purpose`), the notes it backs (`demonstrates`), optionally the depth it works at (`depth`:
+intro, core or deep; the syllabus offers a lab to the tiers whose `PRACTICE` lists that depth) and, when one was run and passed, the command
 that checks it (`verified_by`, relative to the practice folder). Its id is its path under the
 courses dir: `data-science/01-classical-ml/practice/importance_noise.py`.
 
@@ -28,6 +29,7 @@ from typing import Any
 import yaml
 
 from librarian.config import get_settings
+from librarian.courses.depth import DEPTHS
 from librarian.log_config import get_logger
 
 log = get_logger(__name__)
@@ -80,6 +82,7 @@ class Lab:
     run: Command | None = None
     check: Command | None = None
     is_folder: bool = False
+    depth: str = ""  # intro, core or deep; "" until the manifest entry is labelled
 
     @property
     def practice_dir(self) -> str:
@@ -228,9 +231,21 @@ def _load_manifest(manifest: Path, courses_dir: Path) -> list[Lab]:
                 run=_run_command(practice, rel, language),
                 check=parse_check(verified_by, rel) if language == "python" else None,
                 is_folder=(practice / rel).is_dir(),
+                depth=_depth(manifest, entry),
             )
         )
     return labs
+
+
+def _depth(manifest: Path, entry: dict[str, Any]) -> str:
+    """The entry's `depth`, or "" when absent; an unknown value is logged and ignored."""
+    depth = entry.get("depth")
+    if depth is None:
+        return ""
+    if depth in DEPTHS:
+        return str(depth)
+    log.warning("labs.bad_depth", path=str(manifest), entry=entry.get("path"), depth=str(depth))
+    return ""
 
 
 def _manifests(courses_dir: Path) -> list[Path]:

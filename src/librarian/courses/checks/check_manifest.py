@@ -18,6 +18,7 @@ Each entry under `examples:` has these keys, one per line:
     verified_by        a command, written relative to the pillar's practice/ folder, that was run and passed, or none
     verification_note  required when verified_by is none and the example ships a test
     licence            course, unrecorded, or a licence named in THIRD_PARTY.md (the path must appear there)
+    depth              optional: intro, core or deep, the depth the lab works at (courses/path.py PRACTICE)
 
 Checks, one line per problem, exit 1 on any:
 - the schema and the enum values;
@@ -47,6 +48,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from librarian.courses.checks.common import default_root, public_files
+from librarian.courses.depth import DEPTHS
 
 SUBJECTS = ("ai-engineering", "generative-ai", "data-analytics", "data-science", "data-engineering")
 PATTERNS = {
@@ -73,7 +75,7 @@ REQUIRED = (
     "verified_by",
     "licence",
 )
-OPTIONAL = ("verification_note",)
+OPTIONAL = ("verification_note", "depth")
 EXEMPT = {
     "README.md",
     "readme.md",  # the librarian mirror lower-cases README.md
@@ -254,6 +256,8 @@ def check_pillar(
             problems.append(f"{tag}: pattern {e['pattern']!r} not in {sorted(PATTERNS)}")
         if "language" in e and e["language"] not in LANGUAGES:
             problems.append(f"{tag}: language {e['language']!r} not in {sorted(LANGUAGES)}")
+        if "depth" in e and e["depth"] not in DEPTHS:
+            problems.append(f"{tag}: depth {e['depth']!r} not in {list(DEPTHS)}")
         if "runs_offline" in e and not isinstance(e["runs_offline"], bool):
             problems.append(f"{tag}: runs_offline must be true or false")
         vb = e.get("verified_by")

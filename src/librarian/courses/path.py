@@ -48,6 +48,8 @@ OPEN: dict[str, tuple[str, ...]] = {
 }
 
 # What a learner on each tier practises with. Drill difficulties are in the order they are served.
+# `labs` are the lab depths a tier is offered (a manifest entry's `depth`). A lab with no depth yet is
+# offered to every tier that gets labs at all, so labelling narrows the list and never hides a lab.
 PRACTICE: dict[str, dict[str, Any]] = {
     FOUNDATIONS: {
         "flashcards": [INTRO],

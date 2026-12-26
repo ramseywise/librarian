@@ -6,6 +6,7 @@ import type { LabChatContext } from "../../../hooks/useChatStream";
 import { LabsView } from "../LabsView";
 import { LabWorkspace } from "../LabWorkspace";
 import type { LabDetail, LabsList } from "../types";
+import { subject } from "./myPath.test";
 
 const ID = "data-science/01-classical-ml/practice/importance_noise.py";
 const note = { id: "data-science/01-classical-ml/notes/importance", title: "Feature Importance", section: "", kind: "reading", summary: "S" };
@@ -65,6 +66,44 @@ describe("LabsView", () => {
     await userEvent.click(screen.getByRole("button", { name: "gen-ai" }));
     expect(screen.queryByRole("button", { name: "Importance noise" })).toBeNull();
     expect(screen.getByRole("button", { name: "Widget" })).toBeInTheDocument();
+  });
+
+  it("lists only the labs on the learner's path until Everything is chosen, and remembers the choice", async () => {
+    const labs: LabsList = {
+      canRun: true,
+      labs: [
+        { ...outline, title: "Core lab", depth: "core", notes: [] },
+        { ...outline, id: `${ID}-deep`, title: "Deep lab", depth: "deep", notes: [] },
+        { ...outline, id: `${ID}-plain`, title: "Unlabelled lab", notes: [] },
+        { ...outline, id: "gen-ai/01-rag/practice/w.py", title: "Other subject lab", course: "gen-ai", module: "01-rag", notes: [] },
+      ],
+    };
+    const syllabus = { intake: "done", subjects: [{ ...subject("practitioner", ["core"]), subject: "data-science" }], gaps: [] };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+      new Response(JSON.stringify(url === "/api/syllabus" ? syllabus : labs), { status: 200 })));
+    render(<LabsView onOpenLab={vi.fn()} onOpenLesson={vi.fn()} onOpenDrills={vi.fn()} />);
+
+    const myPath = await screen.findByRole("button", { name: "My path" });
+    expect(myPath).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Core lab" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Unlabelled lab" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Deep lab" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Other subject lab" })).toBeNull();
+    expect(screen.getAllByText("core").length).toBeGreaterThan(0);
+
+    await userEvent.click(screen.getByRole("button", { name: "Everything" }));
+    expect(screen.getByRole("button", { name: "Deep lab" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Other subject lab" })).toBeInTheDocument();
+    expect(localStorage.getItem("librarian.courses.view")).toBe("all");
+  });
+
+  it("shows no switch, and every lab, without a syllabus", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+      url === "/api/syllabus" ? new Response("{}", { status: 401 }) : new Response(JSON.stringify(list), { status: 200 })));
+    render(<LabsView onOpenLab={vi.fn()} onOpenLesson={vi.fn()} onOpenDrills={vi.fn()} />);
+    expect(await screen.findByRole("button", { name: "Widget" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Importance noise" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "My path" })).toBeNull();
   });
 
   it("says runs are local only when the server cannot run them", async () => {

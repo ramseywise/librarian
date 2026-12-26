@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { z } from "zod";
 import { coursesSchema, labsListSchema, practiceDrillsSchema, studyProgressSchema } from "../schemas/courses";
+import { syllabusSchema } from "../schemas/intake";
 import { apiFetch, parseJson } from "../utils/api";
 import { errorText, type Resource as ResourceState } from "./resource";
 
@@ -76,6 +77,7 @@ const courses = createResource("/api/courses", coursesSchema);
 const practice = createResource("/api/courses/practice", practiceDrillsSchema);
 const labs = createResource("/api/courses/labs", labsListSchema);
 const studyProgress = createResource("/api/courses/study-progress", studyProgressSchema);
+const syllabus = createResource("/api/syllabus", syllabusSchema);
 
 /** The course catalog (~290 KB), fetched once per page load. */
 export const useCourses = () => courses.useResource();
@@ -89,9 +91,13 @@ export const useLabs = () => labs.useResource();
 /** The caller's right and to-redo counts per module and level; refetched on mount, as answers change it. */
 export const useStudyProgress = () => studyProgress.useResource({ revalidate: true });
 
+/** The caller's syllabus; refetched on mount, as finishing the intake or a note changes it. Signed out: an error. */
+export const useSyllabus = () => syllabus.useResource({ revalidate: true });
+
 export function resetCourseCachesForTests() {
   courses.reset();
   practice.reset();
   labs.reset();
   studyProgress.reset();
+  syllabus.reset();
 }

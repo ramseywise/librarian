@@ -35,8 +35,14 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   courses, modules and lessons are left out. A note on the path that `requires` a note not on it gets
   that note as a `background` unit (transitively; from any subject, inserted before the note that needs
   it). The lesson view folds a `##` section whose depth the learner's tier does not open (signed out or
-  not placed: nothing folds). Not built: bridging modules across subjects, lab depth and a "My path /
-  Everything" switch (#266).
+  not placed: nothing folds). A lab may carry an optional `depth` in its `practice/manifest.yaml` entry
+  (`intro`, `core`, `deep`; anything else is ignored with a warning and fails the manifest check). It is
+  on the path when that depth is in the tier's practice labs (foundations: none; practitioner: `core`;
+  specialist: `deep`); an unlabelled lab is on the path for every tier that gets labs, so a label only
+  narrows. The module page and the Labs view have a "My path / Everything" switch (remembered in
+  `localStorage`, default My path) that lists only path notes (assigned and background) and path labs;
+  with no syllabus there is no switch and everything is listed. Not built: bridging modules across
+  subjects; no existing lab is labelled yet.
 - **Intake and placement:** `src/librarian/courses/placement.py` holds the rule and
   `src/librarian/courses/intake.py` the store (`intakes`, `intake_responses`, `placements`; migration
   `0009_intake`). A learner gives a profile, then per chosen subject answers two blocks of

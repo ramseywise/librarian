@@ -17,6 +17,9 @@ import { mapPath } from "../../utils/mapRoute";
 import { splitOverview } from "./courseLogic";
 import { MasteryBar, SourceList } from "./courseBits";
 import { useOverview } from "./useOverview";
+import { usePathView } from "../../hooks/usePathView";
+import { labOnPath, pathNotes } from "./myPath";
+import { PathSwitch } from "./PathSwitch";
 
 /** A lecture as a card: its first slide as a preview, and one button that opens it. */
 function DeckCard({ deck, course, kind }: { deck: Deck; course: string; kind: string }) {
@@ -114,6 +117,12 @@ export function ModulePage({ course, module: m, done, onOpen, onOpenConcept }: {
   const { data: learning } = useLearning();
   const id = `${course.id}/${m.id}`;
   const labs = (labsData?.labs ?? []).filter((l) => l.course === course.id && l.module === m.id);
+  // "My path": only the notes and labs the learner's syllabus gives them in this subject.
+  const { subjects, view, setView } = usePathView();
+  const subject = subjects.get(course.id);
+  const mine = subject && view === "path" ? pathNotes(subject) : null;
+  const onPath = (ls: LessonOutline[]) => (mine ? ls.filter((l) => mine.has(l.id)) : ls);
+  const shownLabs = subject && view === "path" ? labs.filter((l) => labOnPath(l, subject)) : labs;
   const readme = m.lessons.find((l) => l.id === `${id}/readme`);
   const overview = useOverview(readme?.id ?? null);
   const references = m.lessons.find((l) => l.id === `${id}/references`);
@@ -131,10 +140,12 @@ export function ModulePage({ course, module: m, done, onOpen, onOpenConcept }: {
     <Markdown body={body} lessonId={overview.id} onOpenLesson={onOpen} onOpenConcept={onOpenConcept} sourceLinks={overview.sourceLinks} />
   );
   const hasSyllabus = overview ? /^## Syllabus\s*$/m.test(overview.body) : !!readme;
-  const next = notes.find((l) => !done.has(l.id));
+  const shown = onPath(notes);
+  const hidden = notes.length - shown.length;
+  const next = shown.find((l) => !done.has(l.id));
   // The deck's parts are the module's submodules; a note none of them teaches is listed after them.
-  const subs = submodules(id, m).filter((s) => s.lessons.length > 0);
-  const loose = notes.filter((l) => !subs.some((s) => s.lessons.includes(l)));
+  const subs = submodules(id, m).map((s) => ({ ...s, lessons: onPath(s.lessons) })).filter((s) => s.lessons.length > 0);
+  const loose = shown.filter((l) => !subs.some((s) => s.lessons.includes(l)));
   const step = next ? subs.find((s) => s.lessons.includes(next)) : undefined;
   const wiki = m.wiki ?? [];
   const moreWiki = Math.max((m.wikiCount ?? wiki.length) - wiki.length, 0);
@@ -194,7 +205,15 @@ export function ModulePage({ course, module: m, done, onOpen, onOpenConcept }: {
         <QuestionBanks lessons={m.lessons} />
 
         <h2 className="section-label course-module-label">Notes</h2>
+        {subject && notes.length > 0 && <PathSwitch view={view} onChange={setView} />}
+        {mine && hidden > 0 && (
+          <p className="course-none">
+            {shown.length ? `${hidden} more ${hidden === 1 ? "note is" : "notes are"} in Everything.`
+              : "None of this module's notes are on your path."}
+          </p>
+        )}
         {notes.length === 0 ? <p className="course-none">No notes yet.</p>
+          : shown.length === 0 ? null
           : subs.length ? (
             <>
               {subs.map((sub) => (
@@ -215,23 +234,23 @@ export function ModulePage({ course, module: m, done, onOpen, onOpenConcept }: {
               )}
             </>
           )
-          : sections.length ? sections.map((sec) => (
+          : sections.length ? sections.filter((sec) => onPath(sec.lessons).length > 0).map((sec) => (
             <section key={sec.title} aria-label={sec.title}>
               <h3 className="course-section-title">
                 <a href={`#/courses/${sec.first.id}`}>{sec.title}</a>
               </h3>
-              <div className="course-module-list">{sec.lessons.map(noteRow)}</div>
+              <div className="course-module-list">{onPath(sec.lessons).map(noteRow)}</div>
             </section>
           ))
-          : <div className="course-module-list">{notes.map(noteRow)}</div>}
+          : <div className="course-module-list">{shown.map(noteRow)}</div>}
 
         {/* A syllabus links each step's labs and sources, so the page does not list them again. */}
         {!hasSyllabus && (
           <>
           <h2 className="section-label course-module-label">Hands-on</h2>
-          {labs.length > 0 || practice.length > 0 || drills.length > 0 ? (
+          {shownLabs.length > 0 || practice.length > 0 || drills.length > 0 ? (
             <div className="course-module-list">
-              {labs.map((lab) => (
+              {shownLabs.map((lab) => (
                 <div key={lab.id} className="course-row course-row--stack">
                   <a href={`#/labs/${lab.id}`} className="course-row-title">{lab.title}</a>
                   <span className="course-row-section">{lab.purpose}</span>

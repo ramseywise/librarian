@@ -131,6 +131,8 @@ export const labOutlineSchema = z.object({
   /** It has an entry script (`run`) / a `verified_by` this app can run (`check`). */
   hasRun: z.boolean(),
   hasCheck: z.boolean(),
+  /** intro, core or deep, from the manifest entry; absent until the lab is labelled. */
+  depth: z.string().optional(),
 });
 
 export const labRowSchema = labOutlineSchema.extend({ notes: z.array(lessonOutlineSchema) });
