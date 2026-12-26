@@ -38,6 +38,12 @@ sources:
 - https://arxiv.org/abs/2512.07921
 - https://arxiv.org/abs/2611.05306
 - https://arxiv.org/abs/2611.34147
+- https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand
+- https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+- https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6/tool_use/automatic-context-compaction.ipynb
+- https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6/misc/session_memory_compaction.ipynb
+- https://github.com/google/adk-python/blob/229e79b64a74/src/google/adk/apps/compaction.py
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/02-context-engineering/notes/05-compression-compaction.md
@@ -111,6 +117,8 @@ Both papers fix it the same way: take the rules out of the summary's hands.
 - Before spawning subagents that will re-derive context
 - After large reads that won't be needed again
 - **Per input, before the call.** Count an input's tokens before it reaches a generation agent. Above a set budget, route it through the summarizer first (*Context Engineering for Multi-Agent Systems*, ch. 10). This compresses the payload rather than the history, so nothing overflows in the first place
+
+Measure occupancy as the sum of the three input fields: cache-read, cache-creation and plain `input_tokens`. The prompt caching docs say `input_tokens` counts only the tokens after the last cache breakpoint ([prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)), so `input_tokens` alone under-reads a cached agent. The [cost and latency dashboards note](../../../generative-ai/06-observability/notes/06-cost-and-latency-dashboards.md) teaches the sum; so does the cookbook's `misc/session_memory_compaction.ipynb` at `6456e20168a6` and the [compaction on demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) docs.
 
 Phase boundaries are the better trigger. Compacting at a natural seam produces a clean summary; compacting mid-edit at 95% occupancy forces a summary of an incoherent state.
 
@@ -223,6 +231,8 @@ OpenAI's Responses API exposes compaction directly: after appending output items
 
 The general pattern: **the compaction item is a checkpoint**, and everything before a checkpoint is discardable.
 
+On Anthropic's API, a custom compaction instruction replaces the default one. The docs: "A non-blank `instructions` string (up to 16,384 characters) replaces that prompt entirely" ([compaction on demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand)). So restate the task and answer format, say what to retain, and say not to call tools. The cookbook's `tool_use/automatic-context-compaction.ipynb` at `6456e20168a6` does this (vendor example, self-reported).
+
 ---
 
 ## Crash recovery
@@ -301,6 +311,7 @@ The upstream processing module describes self-refinement (generate → critique 
 - **Trusting a reported retention score.** Symptom: a configuration reports 1.00 recall while silently dropping a mean 57% of its constraints, as Zerhoudi et al. found. Fix: check retention with a deterministic test, not the compressor's own report.
 - **Paraphrasing identifiers.** Symptom: after compaction the agent edits the wrong file or queries an ID that doesn't exist. Fix: keep paths, IDs, numbers and error strings verbatim in the summary template.
 - **Compacting only at overflow.** Symptom: quality falls late in a run, then a hard failure; with no compression, Li's agent overflowed at iteration 5. Fix: trigger near ~80% occupancy or at phase boundaries, whichever comes first.
+- **Cutting between a tool call and its result.** Symptom: a fixed-count cut keeps a tool result whose call was summarised away. The Claude API requires a tool result to immediately follow its `tool_use` block ([handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)). Google ADK's `_safe_token_compaction_split_index` moves the split earlier until no retained result lacks its call; otherwise "contents assembly can fail" ([`compaction.py`](https://github.com/google/adk-python/blob/229e79b64a74/src/google/adk/apps/compaction.py), commit `229e79b64a74`). Fix: cut at a boundary with no orphaned result; test tail sizes 1 to 5.
 - **Rolling trim on every turn.** Symptom: fewer tokens yet a higher bill. Keeping the last 12 tool responses cost 1.85× full context on 100 BrowseComp-Plus tasks with GPT-OSS-120B, because each turn re-prefilled. Fix: compact in batches.
 - **Summarizing tool results you could clear.** Symptom: compaction costs a model call to condense data the agent can read again. Fix: clear old tool results first, keeping a pointer, and summarize only what can't be re-fetched.
 - **No crash-recovery story.** Symptom: a process dies and hours of work are gone, because state lived only in the window. Fix: use the 30-minute rule in this chapter and persist state outside the window.

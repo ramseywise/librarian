@@ -41,6 +41,7 @@ source: learn-ai-engineering/ai-engineering/05-graph-engineering/references.md
 | | Source | Notes |
 |---|---|---|
 | ★ | LangGraph [docs](https://docs.langchain.com/langgraph) and [GitHub](https://github.com/langchain-ai/langgraph) | 02, 03, 04, 05, 07, 08 |
+| | LangGraph checkpoint serde at `2d0dc8c66c5b`: [`_msgpack.py`](https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b/libs/checkpoint/langgraph/checkpoint/serde/_msgpack.py), [`jsonplus.py`](https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b/libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py) | 04 |
 | ★ | LangChain, [*3 years of graph engineering with LangGraph*](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph): production agents need cycles; loops are simplified graphs | 01–06 |
 | ★ | Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents) | 01, 06, 12 |
 | ★ | Anthropic, [*How we built our multi-agent research system*](https://www.anthropic.com/engineering/multi-agent-research-system): source of the ~15× token figure | 06, 07, 12 |

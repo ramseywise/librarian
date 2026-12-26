@@ -2,7 +2,7 @@
 title: Protocol Shells
 tags: [context, llm, reference]
 summary: "Pseudo-code prompt structure (name, intent, input, process, output) from a no-code context-engineering track — the explicit four parts measurably improve consistency, but the syntax itself has no special power; a markdown prompt with the same sections performs about the same."
-updated: 2026-10-30
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--09-protocols.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--99-speculative-field-track.md
@@ -74,4 +74,4 @@ structure belongs in a prompt template with variables ([[Prompt Templates and Va
 - [[Cognitive Tools]] — alternative-to (prompt programs, in code)
 - [[Structured Context and Schemas]] — extends
 - [[Prompt Templates and Variables]] — alternative-to
-- [[Context Field Theory (Speculative)]] — prerequisite-for
+- [[Context Field Theory (Speculative)]] — related

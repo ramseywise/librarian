@@ -16,7 +16,9 @@ sources:
 - https://python.arviz.org/
 - Downey, Think Bayes (Green Tea Press, 2012), https://greenteapress.com/wp/think-bayes/ (ch. 10)
 - https://www.pymc.io/
-- ../practice/BayesianML/week_4/
+- https://github.com/pymc-devs/pymc/blob/4ad59ad26e0b/pymc/stats/convergence.py
+- https://github.com/pymc-devs/pymc/blob/4ad59ad26e0b/pymc/step_methods/hmc/nuts.py
+- ../practice/bayesianml/week-4/
 - McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 8)
 confidence: high
 cleaned: 2026-11-01
@@ -344,10 +346,13 @@ r_hat: [1. 1.]
 |---|---|---|
 | Trace plot | `az.plot_trace(idata)` | "fuzzy caterpillar": no trends, chains overlap |
 | R-hat | `az.summary(idata)["r_hat"]` | ≤ 1.01 |
-| Effective sample size | `ess_bulk`, `ess_tail` in `az.summary` | hundreds or more per parameter |
+| Effective sample size | `ess_bulk`, `ess_tail` in `az.summary` | at least 100 per chain (PyMC's built-in check: its lowest ESS across parameters, divided by the number of chains) |
 | Autocorrelation | `az.plot_autocorr(idata)` | drops to near zero within a few lags |
 | Divergences (NUTS) | `idata.sample_stats["diverging"].sum()` | zero; otherwise reparameterise |
+| Tree depth (NUTS) | `idata.sample_stats["reached_max_treedepth"].mean("draw")` | share of draws that hit the maximum tree depth is 5% or less in every chain; otherwise raise `max_treedepth` or `target_accept`, or reparameterise |
 | Posterior | `az.plot_dist(idata)` | shows the shape and an interval |
+
+The two numeric rows come from PyMC's own convergence warnings: at commit 4ad59ad26e0b, [`pymc/stats/convergence.py`](https://github.com/pymc-devs/pymc/blob/4ad59ad26e0b/pymc/stats/convergence.py) warns when R-hat exceeds 1.01, when the minimum ESS divided by the number of chains is under 100, and when the mean of `reached_max_treedepth` exceeds 0.05 in any chain. The statistic is emitted by NUTS ([`nuts.py`](https://github.com/pymc-devs/pymc/blob/4ad59ad26e0b/pymc/step_methods/hmc/nuts.py)), and a short run on PyMC 6.4 with ArviZ 1.3 listed `reached_max_treedepth` among its `sample_stats` variables.
 
 **Burn-in.** Early samples reflect the starting point, not the posterior. PyMC handles this with `tune=` and discards tuning draws by default. PyMC3-era code sliced `trace[1000:]` by hand.
 
@@ -439,7 +444,7 @@ The book's weak-prior fit gives a mean of -0.01 with 1,121 effective samples. Th
 
 *Image Source: McElreath, *Statistical Rethinking* (CRC Press), Fig. 8.5*
 
-Two further numbers from the chapter. About 200 effective samples is enough for a posterior mean, with roughly an order of magnitude more for a variance when the posterior is near Gaussian. On the ruggedness-and-GDP regression (170 nations, interaction slope), HMC and the quadratic approximation agree (0.40 against 0.39), because that posterior is almost multivariate Gaussian, and four parallel chains raised the effective sample size about fourfold over one. The chapter predates divergences and bulk and tail ESS, so use the diagnostics table above, not its R-hat alone.
+Two further numbers from the chapter. For a near-Gaussian posterior, about 200 effective samples is enough for a posterior mean, with roughly an order of magnitude more for a variance. That bar is about the precision of one summary; the table's 100 per chain is a different bar, the floor below which PyMC says the R-hat and ESS estimates themselves cannot be trusted (with four chains, 400 in total). On the ruggedness-and-GDP regression (170 nations, interaction slope), HMC and the quadratic approximation agree (0.40 against 0.39), because that posterior is almost multivariate Gaussian, and four parallel chains raised the effective sample size about fourfold over one. The chapter predates divergences and bulk and tail ESS, so use the diagnostics table above, not its R-hat alone.
 
 ## PyMC3 to current PyMC
 

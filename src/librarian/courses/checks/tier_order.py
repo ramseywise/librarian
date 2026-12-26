@@ -3,7 +3,9 @@
 
     librarian courses check tiers
 
-A page's tier is the lowest tier among the notes linking it (`courses.curriculum.placements`).
+A page's tier is the lowest tier among the notes linking it (`courses.curriculum.placements`),
+counting only links a note makes itself (`linked_placements`): embedding neighbours and the
+saved snapshot would make the answer depend on the machine and on when the cache was built.
 `- [[X]] — prerequisite-for` on page P says X comes before P, so X at a higher tier than P is an
 inversion: either the link is wrong or a note teaching X is tiered too high. Pages no tiered note
 links are skipped. Private pages are never read. Exit 1 on any inversion.
@@ -38,7 +40,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     ).parse_args(argv)
-    places = curriculum.placements(curriculum.snapshot())
+    places = curriculum.linked_placements()
     pages = _public_pages(WIKI_DIR)
     lines = inversions(places, pages, PageLinks(pages))
     tiered = sum(1 for p in places.values() if "tier" in p)

@@ -33,6 +33,13 @@ source: learn-ai-engineering/ai-engineering/04-loop-engineering/references.md
 | *Agentic AI* (Andrew Ng) | DeepLearning.AI, self-paced, free to audit; graded assessments and certificate need Pro | [course](https://www.deeplearning.ai/courses/agentic-ai/) | Module 2 (reflection) with [02](notes/02-loop-shapes.md), module 5 (highly autonomous agents) with [07](notes/07-autonomy-ladder.md) |
 | *AI Agents Course* | Hugging Face, free, including the certificate | [course](https://huggingface.co/learn/agents-course/unit0/introduction) | Unit 1's think, act, observe cycle with [the canonical skeleton](notes/02-loop-shapes.md#the-canonical-skeleton) |
 
+## Public repositories
+
+| Source | Why read it | Maps to |
+|---|---|---|
+| TimeCopilot, [`agent.py`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/agent.py#L113) and [`forecaster.py`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/forecaster.py#L372) at `829a1293bf3f` | A model-written `is_better_than_seasonal_naive` boolean is the retry gate, and the cross-validation tool runs one window by default | [03](notes/03-the-scorekeeper.md) |
+| cobusgreyling, [`loop-engineering` `canary.ts`](https://github.com/cobusgreyling/loop-engineering/blob/f10a68d4488b/tools/loop-drill/src/canary.ts#L1-L19) at `f10a68d4488b` | A clean tree must be accepted and each one-bug mutant rejected; a setup failure is not scored as a catch | [03](notes/03-the-scorekeeper.md#test-the-scorekeeper-itself) |
+
 ## AI Papers of the Week
 
 Recent papers picked up by the weekly [DAIR](https://github.com/dair-ai/AI-Papers-of-the-Week) sync (`make papers`, then `/papers`).

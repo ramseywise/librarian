@@ -12,6 +12,7 @@ sources:
 - 'Phil Winder, "Reinforcement Learning: Industrial Applications of Intelligent Agents" (O''Reilly, 2020)'
 - https://arxiv.org/abs/2412.05265 (Murphy, RL overview, 2024 preprint, ch. 5)
 - https://arxiv.org/abs/2112.09332
+- https://github.com/huggingface/deep-rl-class/blob/dbc53d835828/units/en/unit7/self-play.mdx
 - https://arxiv.org/abs/2503.09516
 - https://arxiv.org/abs/2503.23513
 - https://arxiv.org/abs/2505.04588
@@ -153,6 +154,39 @@ agent value functions that sum (or combine) to give the global Q-value.
   (AlphaGo, AlphaStar) and increasingly for LLM red-teaming
 
 **Equilibria are a vocabulary, not a goal.** Murphy's chapter (after Albrecht et al.) makes the point with two payoff tables (*RL: A Comprehensive Overview*, ch. 5, Sec. 5.2). In Prisoner's Dilemma the only Nash equilibrium (defect, defect) returns (−3, −3), worse than the (−1, −1) of cooperating, which is not an equilibrium. In Chicken (stay/leave, payoffs 0,0 / 7,2 / 2,7 / 6,6) the mixed Nash equilibrium returns 4.66 to each agent, and a *correlated* equilibrium, where a coordinator picks (L,L), (S,L) or (L,S) with probability 1/3 each, returns 5 because it never recommends the crash (S,S). Fig. 5.4 plots every joint policy: the mixed equilibrium sits inside the Pareto frontier, and the only welfare- and fairness-optimal point, (6,6), is not an equilibrium at all. Two limits follow for MARL training: equilibria can be many and differ in value, and an ε-Nash equilibrium can be far from a true one (his 2×2 example with ε = 1 admits two very different outcomes). Self-play converges to Nash only for perfect-information zero-sum games and can cycle otherwise. His own LLM red-team self-play example (Sec. 6.2.5.4) scores both sides with a frozen reward model.
+
+**Opponent pool and Elo.** Self-play needs an opponent at the agent's own level: too strong and the agent never wins and learns nothing, too weak and it overlearns behaviour that fails against a stronger player. The Hugging Face Deep RL course, describing Unity ML-Agents' self-play, frames the choice as stability against generality ([self-play unit](https://github.com/huggingface/deep-rl-class/blob/dbc53d835828/units/en/unit7/self-play.mdx), commit dbc53d835828). Opponents that change slowly or rarely give more stable training but risk overfitting if they change too slowly. Playing only the latest copy gives the most current opponent but makes cycling more likely (rock beats scissors, paper beats rock, and the policy chases its own tail). Keeping a pool of saved checkpoints and sampling old ones as well forces the agent to stay good against past behaviour, at the price of slower learning against the current best. Three settings control this: how often the opponent is swapped, how many saved checkpoints the pool holds, and what share of games is played against the latest copy. Treat the values as game-specific and tune them; this note does not give ML-Agents' defaults.
+
+Reward is a poor progress measure here, because an agent's return depends on how strong its opponent happens to be. The course uses an **Elo rating** instead. Each policy has a rating (1200 is a common start). The expected score of A against B is `E_A = 1 / (1 + 10^((R_B - R_A) / 400))`, and after a game with score `S_A` (1 win, 0.5 draw, 0 loss) the rating moves by `K * (S_A - E_A)`. The K factor caps the adjustment per game; the course quotes K = 16 for stronger players and 32 for weaker ones. A win against a much weaker opponent barely moves the rating, and an upset moves it a lot. The expected score is the [Bradley-Terry](02-rlhf-pipeline.md#stage-2--reward-model-training) win probability of an RLHF reward model, a sigmoid of a rating difference, with the base-10 scale (400 points is a factor of 10 in odds) in place of the natural-log one. One worked update, run in code, for a current policy rated 1200 against an older checkpoint rated 1000 with K = 32:
+
+```python
+import math
+
+def expected(r_a, r_b):
+    return 1 / (1 + 10 ** ((r_b - r_a) / 400))
+
+def elo_update(r_a, r_b, score_a, k=32):
+    e_a = expected(r_a, r_b)
+    return r_a + k * (score_a - e_a), r_b + k * ((1 - score_a) - (1 - e_a))
+
+# Current policy (1200) against an older checkpoint from the pool (1000), K = 32
+print(f"expected score of current policy: {expected(1200, 1000):.3f}")
+for name, score in [("win", 1), ("loss", 0)]:
+    a, b = elo_update(1200, 1000, score)
+    print(f"{name}: current {a:.1f}, old checkpoint {b:.1f}")
+
+# The same expected score as a Bradley-Terry probability: sigmoid(diff * ln(10) / 400)
+print(f"Bradley-Terry: {1 / (1 + math.exp(-(1200 - 1000) * math.log(10) / 400)):.3f}")
+```
+
+```text
+expected score of current policy: 0.760
+win: current 1207.7, old checkpoint 992.3
+loss: current 1175.7, old checkpoint 1024.3
+Bradley-Terry: 0.760
+```
+
+The expected 0.76 means a win is the likely result and earns only 7.7 points, while a loss costs 24.3. Track Elo of the latest policy against the fixed pool over training: the course says it can dip early and should climb. Its listed drawbacks: Elo gives no credit to individual team members, ratings are not comparable across eras, and a rating drifts down if the player stops winning.
 
 ![Chicken: the discretized joint-return space with Pareto-optimal points and the deterministic and mixed Nash equilibria; the mixed equilibrium is interior.](../assets/sources/images/murphy-rl-fig5-4.png)
 *Image Source: Murphy, [*Reinforcement Learning: A Comprehensive Overview*](https://arxiv.org/abs/2412.05265) (2024), Fig. 5.4, from Albrecht et al. (2024), used with permission*

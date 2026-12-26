@@ -345,7 +345,7 @@ RAG:    Refunds reach the original card in 5 to 10 working days. [kb-04]
 
 A real model would phrase this better, and it would also answer the no-RAG line with a confident guess. That is worse than the honest "I don't know" the stand-in gives, and it is why you build the baseline: you need to see what the model says when it has nothing.
 
-`top_k` is the first knob you get. Raising it buys recall and costs context. Here is that trade-off measured on the 20 labelled questions, counting words as a rough proxy for tokens:
+`top_k` is the first knob you get. Raising it buys recall and costs context. Here is that trade-off measured on the 20 labelled questions, counting words as a rough proxy for tokens. The corpus has 18 documents and each retriever is asked for up to 18 (`pool=18`), so k never reaches the pool, and recall at k=10 is still a real measurement:
 
 ```python
 from ragkit import DOC_BY_ID, QUERIES, Retriever, recall_at_k

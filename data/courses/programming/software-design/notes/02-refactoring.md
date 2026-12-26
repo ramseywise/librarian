@@ -88,7 +88,7 @@ The lab's module has no tests and its header says `Don't touch unless you have t
 
 His method fits in one line: "Start with a test named 'x'", with a dummy expected value, then copy in the actual result from the failure message and give the test a name that records what you learned.
 
-```python
+```python run
 def cost(model: str, prompt_tokens: int) -> float:
     if model == "atlas-large":
         return prompt_tokens / 1000 * 0.015
@@ -134,7 +134,7 @@ A small vocabulary covers most of the lab: extract function, split phase, replac
 
 **Split phase** is the most useful of these for data code. When one body of code does several things in sequence, make them separate stages that pass data along. The original mixes parsing, deduplication, pricing, aggregation and two copies of formatting. Here's the same shape in miniature, a log summariser:
 
-```python
+```python run
 import json
 
 LOG = """\
@@ -195,7 +195,7 @@ The last line is the point. You can now test the arithmetic with a literal, whic
 
 **Replace a conditional.** The lab's pricing `if/elif` chain becomes a table in step 2, not a class per model, since the models only differ in data. This is where it's easy to overshoot. Fowler's catalogue entry is called *Replace Conditional with Polymorphism*, and it's the right move when branches differ in *behaviour* and the same switch shows up in several places. Here, three levels of the same decision:
 
-```python
+```python run
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -277,7 +277,7 @@ Caveats: this is one small module, I wrote both versions and I knew the feature 
 
 Everything so far could change all callers in one commit. Once other teams or a released package call your code, you can't. [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html) (Danilo Sato's write-up, also called expand and contract) splits it into three phases: expand, adding the new alongside the old; migrate, moving callers over; contract, removing the old. Here's the shape, for a function moving from a positional dict to a typed request:
 
-```python
+```python run
 import warnings
 from dataclasses import dataclass
 
@@ -313,7 +313,7 @@ The same three phases apply to a database column, a JSON field or an event schem
 
 [Branch by Abstraction](https://martinfowler.com/bliki/BranchByAbstraction.html) applies when the thing you're replacing is a large component and you want to work on mainline, not a long-lived branch. Introduce an abstraction over the part of the old component a client uses, move clients to it gradually, build the replacement behind it, then remove the old one. Fowler credits the term to Paul Hammant. In an LLM stack, that's how you move retrieval from one vector store to another:
 
-```python
+```python run
 from typing import Protocol
 
 class Retriever(Protocol):

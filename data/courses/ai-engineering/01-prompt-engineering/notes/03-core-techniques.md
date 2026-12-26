@@ -25,6 +25,15 @@ sources:
 - https://arxiv.org/abs/2307.07164
 - https://arxiv.org/abs/2311.00871
 - https://arxiv.org/abs/2308.03028
+- https://doi.org/10.18653/v1/2022.findings-emnlp.38
+- https://arxiv.org/abs/1911.12543
+- https://arxiv.org/abs/2001.07676
+- https://arxiv.org/abs/2102.07350
+- https://arxiv.org/abs/2102.09690
+- https://arxiv.org/abs/2105.11447
+- https://arxiv.org/abs/2109.01247
+- https://arxiv.org/abs/2211.15661
+- https://arxiv.org/abs/2212.09196
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/01-prompt-engineering/notes/03-core-techniques.md

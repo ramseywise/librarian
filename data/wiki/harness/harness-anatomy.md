@@ -2,7 +2,7 @@
 title: Harness Anatomy
 tags: [llm, agents, infra, concept]
 summary: "The nine harness components and the five subsystems they serve, why the filesystem is the foundational primitive (including state for sessionless agents), code as a meta-capability, the layered mental model, and the causal build order."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--02-harness-anatomy.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--02-harness-anatomy.md
@@ -228,7 +228,7 @@ Six items. Everything else here is elaboration on those.
 - [[Harness Engineering]] — related (part of)
 - [[Tool Design as Harness Surface]] — extends
 - [[Execution Boundaries and Guardrails]] — extends
-- [[Long-Horizon Execution]] — prerequisite-for
+- [[Long-Horizon Execution]] — extends
 - [[Harness Subsystem Attribution]] — extends (the five-subsystem diagnostic cut)
 - [[Coding-Agent Search and Edit Schemes]] — extends (the minimal coding kit's search and edit tools)
 - [[DeepCode Information-Flow Management]] — related

@@ -6,6 +6,8 @@ order: 2
 kind: reading
 section: Notes
 tier: foundations
+wiki:
+- positional-encoding
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2005.14165
@@ -14,6 +16,7 @@ sources:
 - Huyen, AI Engineering (O'Reilly, 2025), ch. 1–2
 - https://arxiv.org/abs/2303.12712
 - https://arxiv.org/abs/1508.07909
+- https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch02/05_bpe-from-scratch/bpe-from-scratch.ipynb
 - https://arxiv.org/abs/1609.08144
 - https://arxiv.org/abs/1808.06226
 - https://arxiv.org/abs/2405.07883
@@ -283,6 +286,8 @@ print(sorted(vocab, key=len))
 
 After eight merges `refund` is one symbol, while the rarer `status` and `please` are still single characters. Real tokenizers do this over gigabytes of text until they reach the target vocabulary, 50,257 entries for GPT-2.
 
+Encoding a new text uses the learned merges, not new counts: start from the text's symbols and apply the merges in the order they were learned (lowest rank first), whatever the pair frequencies in the new text. Real tokenizers start from bytes rather than this toy's characters; a byte has 256 possible values, so a 256-symbol base can encode any input, and the vocabulary is the 256 base symbols plus one entry per merge plus the special tokens ([`bpe-from-scratch.ipynb`](https://github.com/rasbt/LLMs-from-scratch/blob/5c086406c49b/ch02/05_bpe-from-scratch/bpe-from-scratch.ipynb), at commit 5c086406c49b, builds on a 256-byte base; it applies merges lowest rank first for the loaded GPT-2 vocabulary, while its from-scratch path merges any learned pair it finds, left to right).
+
 **Step 2: why position has to be added.** An embedding table maps each id to the same vector wherever it appears. Attention, as the next chapter shows, is a weighted average, and an average does not care about order. So without a position signal, `order refund` and `refund order` are the same bag of vectors:
 
 ```python
@@ -363,6 +368,7 @@ The three pairs three apart score the same, wherever they sit in the document, a
 1. Tokenize `A1B2`, `a1b2` and ` A1B2` (leading space) with GPT-2's encoding. Do they share tokens? What does that say about normalising case in a retrieval key?
 2. In the BPE example, add `"status"` ten more times to the corpus and rerun it. Which merges appear first now?
 3. In the RoPE example, change `theta` to `0.5` and check that equal offsets still score equally. What changes?
+4. Encode `refund` with the eight merges printed above, applying them in order. Which merges fire, and what do you get?
 
 <details>
 <summary>Answers</summary>
@@ -370,6 +376,7 @@ The three pairs three apart score the same, wherever they sit in the document, a
 1. They produce different ids, and the leading space changes the first token, because a token's identity includes its case and its leading space. A retrieval key or cache key normalised after tokenizing will miss, so normalise the text first.
 2. Pairs inside `status` now have the highest counts, so they merge first and `status` collapses to one symbol. Merge order follows frequency, which is why common words end up as single tokens.
 3. Equal offsets still match, since the score depends on the offset alone. A larger `theta` makes the score change faster with offset, so it encodes fine distance over a shorter range before the angle wraps around.
+4. Start from `r e f u n d </w>`. Merges 1 to 6 fire in order (`un`, `und`, `und</w>`, `re`, `ref`, then `ref` + `und</w>`), merges 7 and 8 find no pair left, and the result is the single symbol `refund</w>`.
 
 </details>
 

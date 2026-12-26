@@ -18,6 +18,12 @@ sources:
 - https://mlsys.org/Conferences/2019/doc/2019/167.pdf
 - https://sre.google/sre-book/monitoring-distributed-systems/
 - https://arxiv.org/abs/1810.11953
+- https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/elementary/monitor/data_monitoring/alerts/data_monitoring_alerts.py
+- https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/elementary/monitor/fetchers/alerts/schema/alert_data.py
+- https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/docs/data-tests/anomaly-detection-configuration/detection-delay.mdx
+- https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/docs/data-tests/data-anomaly-detection.mdx
+- https://github.com/apache/hamilton/blob/b4c278e5c83313c2e5119c9671fd0dceaf189d23/hamilton/driver.py
+- https://github.com/apache/hamilton/blob/b4c278e5c83313c2e5119c9671fd0dceaf189d23/hamilton/node.py
 confidence: high
 cleaned: 2026-11-02
 source: learn-ai-engineering/data-engineering/05-quality-and-observability/notes/02-monitors-and-lineage.md
@@ -286,6 +292,8 @@ share of normal days flagged as anomalous when the day loses X% of its rows
 ```
 
 This is the table to remember. Neither monitor fires on any normal day in this short sample, so they tie on false alarms at the thresholds used. But the naive monitor misses a quarter of the data almost every time, and it only starts to notice at half. Weekday and weekend counts differ by 30% in this feed, so a mixed window has a huge standard deviation that any modest loss fits inside. Comparing like with like shrinks the noise. The real gain comes from the seasonal comparison and the robust estimate together, not from anything clever about the threshold. These percentages describe this synthetic feed, with its 46 scored days. Run the same test on your own history, by injecting losses, before you trust a threshold.
+
+Replay a threshold over stored history before it goes live, and compare its alerts with the known incidents. Elementary's docs describe an `anomaly_sensitivity` model for this on the last run's metrics ([self-reported](https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/docs/data-tests/data-anomaly-detection.mdx), read, not run).
 
 ## Distribution: the only monitor that sees the unit change
 
@@ -558,6 +566,15 @@ Before a drift alert triggers retraining, rule out the cheap explanations: is th
 
 Google's SRE book states the same discipline for paging: every page should be actionable and should call for intelligence rather than a robotic response ([Beyer et al., Site Reliability Engineering, ch. 6](https://sre.google/sre-book/monitoring-distributed-systems/)). It also separates the symptom (what is broken) from the cause (why). Data monitors should alert on symptoms that users would notice, and lineage helps with the cause. [Breck et al. (2017)](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/), in the ML Test Score's second monitoring test, say the same about data invariants: thresholds need careful tuning, so that alerts stay useful and actionable.
 
+## Suppressing and grouping alerts
+
+A multi-day fault makes a monitor fire every run until it is muted. At commit [9589721e16fd](https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/elementary/monitor/data_monitoring/alerts/data_monitoring_alerts.py), Elementary's alert sender does two things (this implementation; read, not run):
+
+- **Suppress per alert class for an interval.** An alert is skipped if its class was last sent within the interval, in hours. The interval comes from the alert's own setting unless a command-line value overrides it ([`get_suppression_interval`](https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/elementary/monitor/fetchers/alerts/schema/alert_data.py)). Only the latest pending alert of a class is sent; the rest go to a `skip` list.
+- **Group above a threshold.** At `group_alerts_threshold` pending alerts or more, they become one message. Below it they go singly or grouped by table, per a configured strategy.
+
+Suppression hides a different failure in the same class inside the interval: with 24 hours on `n_rows`, a duplicated load the morning after a dropped day is skipped. Grouping hides which alert needs a page.
+
 ## Debugging with test suites (5.9)
 
 When the dashboard shows drift, `debugging_nyc_taxi_data.ipynb` drills in with a `TestSuite`. It is the same comparison as a report, with a pass or fail per condition:
@@ -673,6 +690,7 @@ Three answers. **Blast radius**: five datasets sit downstream of `raw.trips`, in
 
 Table-level lineage says `daily_revenue` read `staging.trips`, but not whether it used `distance`, and revenue here does not. Column lineage, available as an [OpenLineage dataset facet](https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet), would remove that from the rebuild list. It is more work to collect, and most teams start with tables.
 
+Emitted lineage is one of two sources. **Declared** lineage is read from the code before anything runs. At commit [b4c278e5c833](https://github.com/apache/hamilton/blob/b4c278e5c83313c2e5119c9671fd0dceaf189d23/hamilton/node.py), Hamilton builds each node's inputs from the parameter names and type hints of its function, and `Driver.what_is_downstream_of` and `what_is_upstream_of` walk that graph without executing a node ([driver.py](https://github.com/apache/hamilton/blob/b4c278e5c83313c2e5119c9671fd0dceaf189d23/hamilton/driver.py)). It answers "what would this touch?" before a merge; emitted lineage answers "what did it touch?", including undeclared reads.
 ## Pipeline-side monitoring, from earlier notes
 
 | Check | Where | Note |
@@ -705,6 +723,7 @@ The code uses Evidently's pre-0.7 API (`evidently.report.Report`, `evidently.met
 - **Mean and standard deviation on seasonal, spiky counts.** A single bad day and a weekly cycle inflate the band until a 25% loss fits inside. Compare like with like, with a robust estimate.
 - **A p-value threshold at scale.** Big samples make trivial differences significant. Threshold on an effect size such as KS `D`.
 - **A rolling reference for a permanent shift.** The monitor learns the bug as the new normal. Keep an approved reference.
+- **Scoring the bucket that is still filling.** A partial count reads as a drop, so leave the newest bucket out. Elementary's `detection_delay` does this ([self-reported](https://github.com/elementary-data/elementary/blob/9589721e16fd1c64e52021c0315344e07327d680/docs/data-tests/anomaly-detection-configuration/detection-delay.mdx): the latest data is excluded from the test; the detection SQL is in another repo and was not read).
 - **Metrics keyed by `now()`.** A backfill then adds rows or loses the link to the data's date. Key by logical date.
 - **Monitoring every column equally.** Alert on what consumers act on. Everything else can be charted with no page attached.
 - **Dropping the metrics table each run.** The course's loop does, which is fine for a demo and loses history in production.
@@ -716,6 +735,7 @@ The code uses Evidently's pre-0.7 API (`evidently.report.Report`, `evidently.met
 2. Change the reference in the KS block to a rolling last 14 days, and compute *D* for 7 April assuming the feed continued. What happens to the alert?
 3. Add a `FAIL` run for `trip_features` on 25 March. How would you exclude it from the rebuild list, and should you?
 4. The dashboard owner asks whether `fare` nulls on 5 March affected them. Use `walk` and the run history to answer, and say what column lineage would add.
+5. Replay `alerts('n_rows', 60)` with the multiplier 5 changed to 3, 8 and 12. Which known faults does each catch, and which days does it add?
 
 <details><summary>Answers</summary>
 
@@ -723,6 +743,7 @@ The code uses Evidently's pre-0.7 API (`evidently.report.Report`, `evidently.met
 2. With 14 days of history, by 7 April every value in the window is from after the change, so *D* is small and the alert has gone although every distance is still wrong. That is why an approved fixed reference matters.
 3. The code filters on `COMPLETE`, so it would drop the failed run. You probably should include it, or at least check it. A failed run may have written partial output, and its day needs a rerun anyway.
 4. `walk(up, 'bi.zone_dashboard')` includes `raw.trips`, and `daily_revenue` ran for 5 March, so table lineage says yes, possibly. Column lineage would show whether `fare` feeds that dashboard, and so turn "possibly" into yes or no.
+5. At 3 it also fires on 16 February and 7 March, which have no planted fault. At 5, 8 and 12 it fires on the two real faults only (synthetic feed, seed 11, six same-weekday values per baseline).
 
 </details>
 

@@ -12,6 +12,11 @@ sources:
 - Iusztin & Labonne, LLM Engineer's Handbook (Packt, 2024)
 - Lakshmanan & Hapke, Generative AI Design Patterns (O'Reilly, 2025), ch. 8
 - Xiao & Zhu, Foundations of Large Language Models (2025), ch. 5
+- https://arxiv.org/abs/2502.07776
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/sweeps.md
+- https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/design/prefix_caching.md
+- https://github.com/giltene/wrk2/blob/44a94c17d8e6a0bac8559b53da76848e430cb7a7/README.md
 confidence: medium
 cleaned: 2026-10-31
 source: learn-ai-engineering/ai-engineering/07-inference-engineering/references.md
@@ -66,6 +71,9 @@ source: learn-ai-engineering/ai-engineering/07-inference-engineering/references.
 | Pope et al., [*Efficiently Scaling Transformer Inference*](https://arxiv.org/abs/2211.05102) (Nov 2022) | Partitioning layouts for PaLM 540B on 64 TPU v4: prefill MFU 76% at batch 512, decode 33%; int8 weights cut low-batch latency (28.5 vs 36.9 ms/token at batch 64); MQA with batch-sharded attention fits 32× longer context | [2211.05102](sources/pope-2022-efficiently-scaling-transformer-inference.pdf) MLSys 2023 | [01](notes/01-why-inference-is-its-own-discipline.md#utilization-why-gpu-util-lies), [07](notes/07-prefill-decode-kv-cache.md#sizing-the-cache), [08c](notes/08c-quantization-and-low-precision.md#quantization) |
 | Peng et al., [*RWKV*](https://arxiv.org/abs/2305.13048) (May 2023) | RNN with transformer-parallel training: constant memory and compute per token at inference, trained to 14B and on par with same-size transformers; one state vector means it cannot look back, so it is more prompt-sensitive | [2305.13048](sources/peng-2023-rwkv.pdf) Findings of EMNLP 2023 | [07](notes/07-prefill-decode-kv-cache.md#shrinking-the-cache) |
 | Ainslie et al., [*GQA*](https://arxiv.org/abs/2305.13245) (May 2023) | Mean-pool K/V heads and uptrain with 5% of pre-training compute: on T5-XXL, GQA-8 scores 47.1 at 0.28 s/sample vs MHA 47.2 at 1.51 s and MQA 46.6 at 0.24 s. Encoder-decoder only | [2305.13245](sources/ainslie-2023-gqa.pdf) EMNLP 2023 | [07](notes/07-prefill-decode-kv-cache.md#shrinking-the-cache) |
+| Gu et al., [*Auditing Prompt Caching in Language Model APIs*](https://arxiv.org/abs/2502.07776) (Feb 2025) | Timing test on first-token latency across 17 APIs: caching in 8, global cache sharing across users in 7. No practical prompt-extraction attack; per-user caching is the recommended fix. Read from the arXiv HTML version | not saved | [07](notes/07-prefill-decode-kv-cache.md#prompt-caching-in-provider-apis) |
+| vLLM docs, [*Benchmark CLI*](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/cli.md), [*sweeps*](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/benchmarking/sweeps.md) and [*prefix caching design*](https://github.com/vllm-project/vllm/blob/0e94d321cae600b177156c72d74fcf8dc887780a/docs/design/prefix_caching.md) (commit 0e94d321cae6) | Repeated `vllm bench serve` runs can reuse the prefix cache; sweeps reset caches between runs; ITL and TPOT differ under speculative decoding; `cache_salt` isolates prefix reuse (self-reported). Vendor docs for one engine at one commit | not saved | [06](notes/06-serving-at-scale.md#pitfalls), [01](notes/01-why-inference-is-its-own-discipline.md#latency-ttft-tpot-and-the-tail), [07](notes/07-prefill-decode-kv-cache.md#prompt-caching-in-provider-apis) |
+| Tene, [*wrk2 README*](https://github.com/giltene/wrk2/blob/44a94c17d8e6a0bac8559b53da76848e430cb7a7/README.md) (commit 44a94c17d8e6) | Defines coordinated omission in closed-loop load generators and times requests from their scheduled send. HTTP load tool, not LLM-specific | not saved | [06](notes/06-serving-at-scale.md#pitfalls) |
 
 <!-- citegraph:origins start -->
 ## Where the ideas come from: reading list, not citations

@@ -8,8 +8,7 @@ section: Notes
 tier: practitioner
 origin: synthesis
 sources:
-- ../practice/intro-to-ml-in-python/data/adult.data
-- ../practice/intro-to-ml-in-python/data/citibike.csv
+- https://github.com/amueller/introduction_to_ml_with_python
 - https://jmlr.org/papers/v13/bergstra12a.html
 - https://papers.nips.cc/paper_files/paper/2011/file/86e8f7ab32cfd12577bc2619bc635690-Paper.pdf
 - https://arxiv.org/abs/1907.10902

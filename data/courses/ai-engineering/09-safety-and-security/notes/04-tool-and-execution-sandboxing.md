@@ -13,6 +13,7 @@ sources:
 - https://genai.owasp.org/llm-top-10/
 - https://arxiv.org/abs/2608.25776
 - https://arxiv.org/abs/2406.13352
+- https://github.com/huggingface/smolagents/blob/e31bf18292d5/docs/source/en/tutorials/secure_code_execution.md
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/09-safety-and-security/notes/04-tool-and-execution-sandboxing.md
@@ -171,13 +172,16 @@ file outside dir  exit 0: synthetic customer export
 
 The runaway loop's exit code of -24 is the signal `SIGXCPU`, meaning the CPU limit fired before the wall-clock timeout. The last line is the lesson. Clearing the environment, limiting CPU and limiting file size stop the accidents, and the child can still read any file the parent's user can read, and it can still open a network connection. Resource limits aren't confinement. Real confinement comes from the operating system or a virtual machine: a container with a read-only filesystem and no network, or better, a microVM or a hosted sandbox when the code comes from anywhere you don't trust. Pick by asking which failure would hurt.
 
-| Threat | Rlimits, clean env | Container, no network | MicroVM or hosted sandbox |
-|---|---|---|---|
-| Runaway CPU, disk filling | Yes | Yes | Yes |
-| Reading service secrets in the environment | Yes | Yes | Yes |
-| Reading other files on the host | No | Yes | Yes |
-| Calling the network | No | Yes | Yes, if configured |
-| Kernel escape from a malicious program | No | Partly: shares the host kernel | Strongest of these |
+| Threat | Rlimits, clean env | In-process allowlist interpreter | Container, no network | MicroVM or hosted sandbox |
+|---|---|---|---|---|
+| Runaway CPU, disk filling | Yes | Partly: an operation cap stops loops, and an allowed package can still fill a disk | Yes | Yes |
+| Reading service secrets in the environment | Yes | No boundary: it runs in your process, so check what the allowed imports expose | Yes | Yes |
+| Reading other files on the host | No | Only the import allowlist stands in the way | Yes | Yes |
+| Calling the network | No | Only the import allowlist stands in the way | Yes | Yes, if configured |
+| Kernel escape from a malicious program | No | No: same process, same kernel | Partly: shares the host kernel | Strongest of these |
+
+The in-process column is a language-level interpreter that runs the model's code operation by operation and refuses what is not on a list, such as smolagents' `LocalPythonExecutor`. It stops runaway loops and obvious imports. It is not confinement, so it goes in front of a container, never in place of one. Its own docs say "no local python sandbox can ever be completely secure" and name remote execution as the robust option (self-reported, [secure code execution](https://github.com/huggingface/smolagents/blob/e31bf18292d5/docs/source/en/tutorials/secure_code_execution.md), commit `e31bf18292d5`). The executor's source file has been patched repeatedly.
+
 
 ## Egress: the third leg of the trifecta
 

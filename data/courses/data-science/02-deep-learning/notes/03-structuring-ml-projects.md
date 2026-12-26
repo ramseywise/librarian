@@ -12,7 +12,6 @@ tier: practitioner
 depth: core
 origin: synthesis
 sources:
-- ../practice/ng-deep-learning/Structuring Machine Learning Projects/
 - https://www.coursera.org/specializations/deep-learning
 - https://doi.org/10.1023/A:1007379606734
 - https://arxiv.org/abs/1411.1792

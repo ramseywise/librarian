@@ -9,12 +9,10 @@ tier: practitioner
 origin: synthesis
 sources:
 - https://arxiv.org/abs/2203.05794
-- ../practice/text-analytics-with-python/Ch06 - Text Summarization and Topic Models/
-- ../practice/text-analytics-with-python/Ch07 - Text Similarity and Clustering/Ch07c - Document Clustering.ipynb
-- ../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.ipynb
+- https://github.com/dipanjanS/text-analytics-with-python
+- ../../01-classical-ml/practice/intro-to-ml-in-python/07-working-with-text-data.md
 - Sarkar, Text Analytics with Python, 1st ed. (Apress, 2016)
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
-- ../practice/intro-to-nlp/nltk/text_summarization_nltk.ipynb
 confidence: high
 cleaned: 2026-11-01
 source: learn-ai-engineering/data-science/03-nlp/notes/03-topic-models-and-summarization.md

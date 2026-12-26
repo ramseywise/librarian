@@ -12,8 +12,8 @@ origin: synthesis
 sources:
 - Manning, Raghavan and Schütze, *Introduction to Information Retrieval* (Cambridge University Press, 2008; online edition), ch. 13
 - https://github.com/amueller/introduction_to_ml_with_python
-- ../practice/intro-to-ml-in-python/04-representing-data-feature-engineering.ipynb
-- ../practice/intro-to-ml-in-python/06-algorithm-chains-and-pipelines.ipynb
+- ../practice/intro-to-ml-in-python/04-representing-data-feature-engineering.md
+- ../practice/intro-to-ml-in-python/06-algorithm-chains-and-pipelines.md
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
 - https://arxiv.org/abs/1201.0490
 - James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 6-7

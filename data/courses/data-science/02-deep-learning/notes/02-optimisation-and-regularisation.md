@@ -11,7 +11,6 @@ tier: practitioner
 depth: core
 origin: synthesis
 sources:
-- ../practice/ng-deep-learning/Improving Deep Neural Networks Hyperparameter tuning, Regularization and Optimization/
 - https://www.coursera.org/specializations/deep-learning
 - Buduma, Fundamentals of Deep Learning (O'Reilly, 2017)
 - James et al., An Introduction to Statistical Learning with Applications in Python (Springer, 2023), ch. 10

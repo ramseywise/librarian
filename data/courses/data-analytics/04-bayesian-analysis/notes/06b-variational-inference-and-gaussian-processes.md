@@ -13,7 +13,7 @@ depth_sections:
 origin: synthesis
 sources:
 - Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 10
-- ../practice/BayesianML/
+- ../practice/bayesianml/
 - Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/
 - https://arxiv.org/abs/1601.00670 (Blei, Kucukelbir and McAuliffe, JASA, 2017)
 - https://arxiv.org/abs/1312.6114

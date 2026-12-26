@@ -2,7 +2,7 @@
 title: Knowledge Graph Entity Resolution
 tags: [graph, rag, pattern]
 summary: "Building a KG from text with LLMs: extraction is the easy part — the graph is only as good as entity resolution, so keep raw mentions in a reversible metagraph, resolve with relational evidence (WCC, LLM clustering with descriptions, ontology NED), and gate loads on false-merge rate weighted above false-split."
-updated: 2026-11-09
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--10-building-kgs-with-llms.md
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-ch05-extracting-domain-knowledge.md
@@ -152,7 +152,7 @@ Reading extractions of chapters 5 to 8 and appendix C of *Knowledge Graphs and L
 ## See Also
 - [[Knowledge Graph Fundamentals and Cypher]] — extends
 - [[Knowledge Graph Retrieval]] — prerequisite-for
-- [[Knowledge Graph as Shared Agent Memory]] — prerequisite-for
+- [[Knowledge Graph as Shared Agent Memory]] — extends
 - [[Memory Lifecycle]] — extends
 - [[Text-to-Cypher]] — related
 - [[Degree-Weighted Path Count (DWPC)]] — related (hub-damped path scoring on integrated graphs)

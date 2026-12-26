@@ -22,6 +22,7 @@ sources:
 - Michael Albada, Building Applications with AI Agents (O'Reilly, 2025), ch. 12
 - Denis Rothman, Context Engineering for Multi-Agent Systems (Packt, 2025), ch. 8
 - https://arxiv.org/abs/2402.06664
+- https://github.com/anthropics/claude-agent-sdk-python/blob/6194733ee06e/src/claude_agent_sdk/types.py
 - https://arxiv.org/abs/2407.16741
 - https://arxiv.org/abs/2604.25850
 - https://www.microsoft.com/en-us/research/uploads/prod/2024/12/HCAI_Agents.pdf
@@ -210,6 +211,8 @@ The human gate has failure modes of its own (*Building Applications with AI Agen
 - **Alert fatigue.** A stream of low-priority asks trains people to click through the one that matters.
 - **Skill decay.** Once the agent does the routine work, the humans lose the skill they need to judge it.
 - **Misaligned incentives.** A reviewer measured on throughput approves fast.
+
+A gate can be skipped by accident. In the Claude Agent SDK for Python, at commit `6194733ee06e`, a source warning ([`types.py`](https://github.com/anthropics/claude-agent-sdk-python/blob/6194733ee06e/src/claude_agent_sdk/types.py#L2521-L2551)) says the callback `can_use_tool` is not invoked under `bypassPermissions` (it approves everything but explicit denies), nor for a tool an `allowed_tools` entry allows whole. It names a `PreToolUse` hook for every-call gating. So a gate that must see every call belongs in a hook; test that it fires on a call the allowlist excludes.
 
 Albada's mitigations are clear escalation paths, adaptive alerting and ongoing operator training. Gating only irreversible actions is what keeps alert fatigue down in the first place.
 

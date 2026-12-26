@@ -8,7 +8,7 @@ section: Notes
 tier: foundations
 origin: synthesis
 sources:
-- ../practice/5_Statistical_Analysis.ipynb
+- ../practice/5-statistical-analysis.md
 - https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers (ch. 4, The Greatest Theorem Never Told)
 - Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 2, Data and Sampling Distributions)
 - Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 4, Continuous distributions; ch. 6, Operations on distributions)

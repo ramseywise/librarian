@@ -70,7 +70,7 @@ flowchart TD
 
 The behaviour varies and the caller picks. In this retriever, the reranking choice is an argument:
 
-```python
+```python run
 from typing import Callable
 
 Scored = tuple[str, float]
@@ -102,7 +102,7 @@ When the strategy needs configuration, `functools.partial` or a closure usually 
 
 An adapter makes one interface look like another. Fowler's [gateway](https://martinfowler.com/articles/gateway-pattern.html) is close kin, and he says what separates them: an adapter assumes both interfaces already exist, whereas you design a gateway's interface as you wrap the external system. It's a single place to confront the foreign code, working in your system's terms, and containing only the translation. Logic built on top belongs in its clients. Two provider SDKs returning different shapes are a typical case. These dicts are made up for the example; they imitate no real vendor:
 
-```python
+```python run
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -154,7 +154,7 @@ James Grenning's chapter in *Clean Code* gives two more reasons, with no vendor 
 
 [Rhodes](https://python-patterns.guide/gang-of-four/decorator-pattern/) separates what Python's `@` syntax does from the Decorator Pattern. He notes the term was reused for an unrelated language feature in Python 2.4, and he says "decorator class" for the pattern. The two look alike from a distance: a function decorator wraps one call when the function is defined, while a decorator class wraps an object at runtime. Here are both, with a retry:
 
-```python
+```python run
 import functools
 import time
 
@@ -219,7 +219,7 @@ Rhodes's reason for a decorator class is specific: it helps when you need to adj
 
 Rhodes's [example](https://python-patterns.guide/gang-of-four/abstract-factory/) is the standard library's `json.loads(text, parse_float=Decimal)`: the caller supplies what to build, and the type itself is a perfectly good factory. In config-driven systems, the usual form is a registry that maps a name to a constructor:
 
-```python
+```python run
 import json
 from decimal import Decimal
 from functools import partial
@@ -260,7 +260,7 @@ The mapping is greppable and a typo in config gets a real message. A self-regist
 
 [Hieatt and Mee's definition](https://martinfowler.com/eaaCatalog/repository.html) has it mediating between domain and data mapping layers, "acting like an in-memory domain object collection", and they say it becomes more important with many domain classes or heavy querying.
 
-```python
+```python run
 import sqlite3
 from dataclasses import dataclass
 from typing import Protocol
@@ -311,7 +311,7 @@ InMemoryTraces ['r2']
 
 Observers let one event notify many listeners that the emitter doesn't know about. This is how [LLM tracing](../../../generative-ai/06-observability/notes/01-tracing-with-langfuse.md) and most framework callbacks work:
 
-```python
+```python run
 from collections import defaultdict
 from typing import Callable
 
@@ -358,7 +358,7 @@ atlas-small cost 0.002
 
 Unix pipes, in [North's words](https://dannorth.net/blog/cupid-for-joyful-coding/), let you compose a handful of commands that each do one thing. In Python, [generators](../../python/03-language-for-engineers/notes/02-generators-and-iteration.md) give you the same thing lazily:
 
-```python
+```python run
 import json
 from typing import Iterable, Iterator
 
@@ -405,7 +405,7 @@ Each stage is testable with a list literal, and laziness means a big file isn't 
 
 An agent run or an ingestion job has a lifecycle. Booleans like `is_running`, `is_done` and `has_failed` allow combinations that mean nothing. An enum and a transition table don't:
 
-```python
+```python run
 from enum import Enum, auto
 
 class Run(Enum):
@@ -455,7 +455,7 @@ The table is the design: you can read it, draw it, and test it exhaustively. The
 
 Template method: a base class fixes the skeleton, and subclasses fill in steps. Rhodes's [composition chapter](https://python-patterns.guide/gang-of-four/composition-over-inheritance/) has the classic problem with it: when you specialise along two axes at once (filter *and* destination, in his logging example), subclasses multiply, whereas composed objects don't.
 
-```python
+```python run
 from abc import ABC, abstractmethod
 
 class Evaluator(ABC):                                 # template method
@@ -500,7 +500,7 @@ Rhodes also takes on the objection that a single class with `if` statements is s
 
 Rhodes's [verdict](https://python-patterns.guide/gang-of-four/singleton/): the Gang of Four's form is a poor fit for Python, and a `__new__`-based version has three problems. It's hard to read, `Logger()` misleadingly looks as though it makes a new object, and it forces a commitment that a [global object](https://python-patterns.guide/python/module-globals/) doesn't, since a global still lets a test create its own separate instance.
 
-```python
+```python run
 import functools
 
 class ModelClient:
@@ -542,7 +542,7 @@ test-model
 
 Here's every level of wrapping in this chapter, timed:
 
-```python
+```python run nocompare
 import functools
 import timeit
 

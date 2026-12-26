@@ -90,5 +90,6 @@ The Coursera course behind `practice/BayesianML/` (HSE, Bayesian Methods for Mac
 
 - [PyMC](https://www.pymc.io/) and its [examples gallery](https://www.pymc.io/projects/examples/en/latest/gallery.html). The chapters run on PyMC 6.4.
 - [ArviZ](https://python.arviz.org/), for diagnostics and summaries. The chapters run on ArviZ 1.3.
+- PyMC source at commit 4ad59ad26e0b: [`pymc/stats/convergence.py`](https://github.com/pymc-devs/pymc/blob/4ad59ad26e0b/pymc/stats/convergence.py) (the R-hat, ESS-per-chain and tree-depth warnings) and [`nuts.py`](https://github.com/pymc-devs/pymc/blob/4ad59ad26e0b/pymc/step_methods/hmc/nuts.py) (the `reached_max_treedepth` statistic). Read for the diagnostics table in [chapter 2](notes/02-mcmc-and-pymc.md).
 - [bambi](https://bambinos.github.io/bambi/), a formula interface over PyMC. Linked from the chapters but not run in them.
 - [statsmodels MixedLM](https://www.statsmodels.org/stable/mixed_linear.html), for random intercepts and slopes with `re_formula`, linear outcomes only, and its limits on crossed effects. Run in [chapter 7](notes/07-multilevel-models-and-partial-pooling.md).

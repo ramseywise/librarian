@@ -27,6 +27,10 @@ sources:
 - https://doi.org/10.18653/v1/2023.emnlp-demo.49
 - https://arxiv.org/abs/2211.12561
 - https://arxiv.org/abs/2610.37364
+- https://github.com/illuin-tech/colpali/blob/97487f8871ff/colpali_engine/utils/maxsim.py
+- https://github.com/illuin-tech/colpali/blob/97487f8871ff/colpali_engine/collators/visual_retriever_collator.py
+- https://github.com/illuin-tech/colpali/blob/97487f8871ff/colpali_engine/loss/late_interaction_losses.py
+- https://github.com/illuin-tech/colpali/blob/97487f8871ff/CHANGELOG.md
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/ai-engineering/08-multimodal-engineering/notes/03-multimodal-rag.md
@@ -134,6 +138,8 @@ B (vague page)    MaxSim  0.88   single-vector  0.99
 
 
 The single vector prefers the vague page, because averaging over a thousand patches washes out the two sharp regions on the answer page. MaxSim prefers the answer page, because it asks only whether each query token has a strong match somewhere. It also gives you evidence for free. The patch that won for each query token shows where on the page the match came from, which the ColPali authors use for interpretability and which you can show users.
+
+Padding can change a MaxSim score. Pages in a batch have different patch counts, and the batch is padded to the longest. If a pad slot holds a vector that is not zero, it can win a query token's max, and by how much depends on how much padding that page got. So either zero the pad vectors or mask them out of the max. At commit 97487f8871ff, ColPali takes the first route: `colpali_engine/utils/maxsim.py` states that pad tokens must be exactly zero because both its scoring paths rely on zero-padding and not an explicit mask, and its collator forces the tokenizer's padding side to right for `ColPaliProcessor`. The same side and the same query-augmentation tokens (pad tokens appended to each query as reasoning buffers) must be used at training and at serving. Its changelog records a fix for misaligned query lengths within a batch by setting the padding side to right, and a fix of the query-augmentation token for one processor (self-reported). The [lab](../practice/multimodal_rag_lab.py) runs MaxSim on a ragged, padded batch both ways. With pad slots holding the corpus-mean vector, unmasked scores ran up to 0.578 above masked ones (mean 0.052), though recall@5 and MRR did not move on that fixture, so a shift can be invisible in ranking and still break a score threshold. The lab uses the masked version. The same problem, a padded position read as if it were real, appears in a classification fine-tune that reads the last token of a right-padded batch: see [the SFT note](../../../generative-ai/01-llm-fundamentals/notes/07-sft-and-instruction-tuning.md#supervised-fine-tuning).
 
 ## The bill for keeping every patch
 
@@ -251,7 +257,7 @@ Retrieval can also feed a generator. RA-CM3 retrieves two documents with a froze
 |---|---|
 | What is the first thing to check when a chart's answer is never retrieved? | Whether ingestion kept it. Parsers often reduce charts to stray labels, so no retriever can find them. Inspect the indexed text for known answers. |
 | Summaries or image embeddings? | Summaries reuse text infrastructure and beat single CLIP vectors in Riedler and Langer's test, at a per-element vision cost. Patch-level embeddings beat summaries on visually rich pages in ColPali's benchmark, at a storage cost. |
-| What is MaxSim? | For each query token, take the highest similarity across all document vectors, then sum over query tokens. It rewards a sharp local match, and averaging can't erase it. |
+| What is MaxSim? | For each query token, take the highest similarity across all document vectors, then sum over query tokens. It rewards a sharp local match, and averaging can't erase it. The sum grows with the number of query tokens, so divide by query length before applying a temperature or a threshold: at commit 97487f8871ff, ColPali's late-interaction losses do this by default (`normalize_scores=True`, dividing by the count of non-zero query tokens). |
 | How do you make late interaction affordable? | Pool neighbouring patches, quantise values, and use a cheap first stage so that late interaction only reranks a few hundred candidates. |
 | How do you tell if retrieval or reading is the problem? | Hand the reader the gold page. Its score is an upper bound. The gap to your full system is retrieval's cost, and the gap from there to perfect is the reader's. |
 | Why did swapping BM25 for a neural embedder barely help in ColPali's baselines? | The ingestion step had already lost the visual information, so a better text embedder only reads the same incomplete text better. |

@@ -12,7 +12,7 @@ depth_sections:
   The backdoor and front-door criteria: deep
 origin: synthesis
 sources:
-- ../../02-probability-and-statistics/practice/5_Statistical_Analysis.ipynb
+- ../../02-probability-and-statistics/practice/5-statistical-analysis.md
 - Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017)
 - https://mixtape.scunning.com/
 - https://doi.org/10.1126/science.187.4175.398 (Bickel, Hammel and O'Connell, Science, 1975; not held)

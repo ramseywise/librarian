@@ -10,7 +10,7 @@ origin: curated
 sources:
 - https://www.statlearning.com/
 - https://github.com/amueller/introduction_to_ml_with_python
-- ../practice/intro-to-ml-in-python/01-introduction.ipynb
+- ../practice/intro-to-ml-in-python/01-introduction.md
 - Müller and Guido, Introduction to Machine Learning with Python (O'Reilly, 2016)
 - Bishop, Pattern Recognition and Machine Learning (Springer, 2006), ch. 1, 2, 3, appendix B
 - https://arxiv.org/abs/1201.0490

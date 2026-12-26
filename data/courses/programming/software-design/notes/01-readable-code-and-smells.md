@@ -47,7 +47,7 @@ Use that as the test for every rule in this chapter. A rule is good when, in thi
 
 A name is the cheapest documentation you have, and the only kind certain to be seen at every use. The [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html#316-naming) asks for descriptive names and warns against abbreviations that are ambiguous to readers outside your project. Here's the same function twice:
 
-```python
+```python run
 def f(ms, n):
     o, t = [], 0
     for m in reversed(ms):
@@ -112,7 +112,7 @@ The book itself is blunter than the debate. Functions "should hardly ever be 20 
 
 Both authors agree that over-decomposition exists and that the first edition of *Clean Code* says little about how to recognise it, as Martin concedes. Where they part is on weighting. Martin values decomposition more; Ousterhout counts entanglement as the worse failure: if understanding one method requires reading another, flipping between them is a red flag, and they may be better combined. Here is what that looks like:
 
-```python
+```python run
 # Over-decomposed: each piece is short, and none can be understood alone.
 def build_prompt(question, chunks):
     return _join(_header(), _body(chunks), _footer(question))
@@ -163,7 +163,7 @@ Read in context, the book's line is less absolute than the quotation. The same p
 
 Their shared ground gives you a usable rule: **comment what the code can't say, not what it already says.** PEP 8 adds the failure mode: [comments that contradict the code are worse than no comments](https://peps.python.org/pep-0008/#comments).
 
-```python
+```python run
 import random
 
 # Restates the code: delete it.
@@ -242,7 +242,7 @@ Two entries need care. Martin writes that names are "90 percent of what make sof
 
 The flag argument is the easiest of these to see from the outside, because the damage is at the call site. [Fowler](https://martinfowler.com/bliki/FlagArgument.html) prefers separate methods, so that the call states the intent, and keeps a hidden flagged implementation behind them when the logic is too tangled to split. Martin reaches the same remedy from his "one thing" rule: a boolean argument announces that the function does two things, so write two functions (*Clean Code*, ch. 3, p. 41). He leaves a flag in his own final listing in that chapter to limit the refactoring, which is Fowler's tangled case in practice:
 
-```python
+```python run
 def report(path, mode="full", show_cost=True, write=False, dedupe=True):
     return f"{path} mode={mode} cost={show_cost} write={write} dedupe={dedupe}"
 
