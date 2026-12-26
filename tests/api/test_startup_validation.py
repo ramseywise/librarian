@@ -122,3 +122,37 @@ def test_the_disabled_chat_route_is_404(fresh_settings: pytest.MonkeyPatch) -> N
     fresh_settings.setenv("LIBRARIAN_CHAT_ENABLED", "false")
     with TestClient(main_module.app) as client:
         assert client.post("/api/chat/stream", json={"query": "hi"}).status_code == 404
+
+
+def _public(tmp_path: Path, **overrides: object) -> Settings:
+    base: dict[str, object] = {
+        "public_mode": True,
+        "public_url": "https://librarian.example.com",
+        "api_token": "t",
+        "database_url": "postgresql://librarian:s3cret@postgres:5432/librarian",
+        "grafana_admin_password": "s3cret",
+    }
+    return _settings(tmp_path, **{**base, **overrides})
+
+
+def test_public_deployment_with_own_passwords_starts(tmp_path: Path) -> None:
+    assert find_problems(_public(tmp_path)) == ([], [])
+
+
+def test_public_deployment_refuses_the_default_postgres_password(tmp_path: Path) -> None:
+    url = "postgresql://librarian:librarian-dev@postgres:5432/librarian"
+    errors, _ = find_problems(_public(tmp_path, database_url=url))
+    assert len(errors) == 1 and "POSTGRES_PASSWORD" in errors[0]
+
+
+def test_public_deployment_refuses_the_default_grafana_password(tmp_path: Path) -> None:
+    errors, _ = find_problems(_public(tmp_path, grafana_admin_password="admin"))
+    assert len(errors) == 1 and "GRAFANA_ADMIN_PASSWORD" in errors[0]
+
+
+def test_local_starts_keep_the_default_passwords(tmp_path: Path) -> None:
+    url = "postgresql://librarian:librarian-dev@postgres:5432/librarian"
+    laptop = {"database_url": url, "grafana_admin_password": "admin"}
+    # Not public mode, and the image's public mode on a laptop (compose's https://localhost).
+    assert find_problems(_public(tmp_path, public_mode=False, **laptop)) == ([], [])
+    assert find_problems(_public(tmp_path, public_url="https://localhost", **laptop)) == ([], [])

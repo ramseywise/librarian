@@ -19,6 +19,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 from pathlib import Path
 
@@ -32,7 +33,8 @@ load_dotenv()
 log = structlog.get_logger()
 
 DEFAULT_OUTPUT_DIR = get_settings().raw_dir / "claude-docs"
-WORKSPACE_DIR = Path.home() / "workspace"
+# Override with $WORKSPACE_ROOT (the same variable the cartographer reads).
+WORKSPACE_DIR = Path(os.environ.get("WORKSPACE_ROOT") or Path.home() / "workspace").expanduser()
 USER_CLAUDE_DIR = Path.home() / ".claude"
 
 # Subdirs worth capturing from each project's .claude/

@@ -355,3 +355,29 @@ def test_db_check_exits_nonzero_when_the_database_cannot_be_read(
 @pytest.mark.parametrize("name", [n for n in dir(spend_cases) if n.startswith("check_")])
 def test_spend_reservation(name: str, tmp_path: Path) -> None:
     getattr(spend_cases, name)(get_engine())
+
+
+def test_burst_limit_is_per_user_and_bounded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from librarian.api import security
+
+    get_engine()
+    settings = _settings(budget=0, rate=1)
+    limiter = _worker(tmp_path)
+    limiter.admit(settings, user_id="alice")
+    limiter.admit(settings, user_id="bob")  # alice's use does not touch bob's allowance
+    for who in ({"user_id": "alice"}, {"user_id": "bob"}):
+        with pytest.raises(HTTPException) as e:
+            limiter.admit(settings, **who)
+        assert e.value.status_code == 429
+    limiter.admit(settings, client="10.0.0.1")  # no user: keyed by address
+    with pytest.raises(HTTPException):
+        limiter.admit(settings, client="10.0.0.1")
+    # Idle keys are dropped, and the table never passes its cap.
+    monkeypatch.setattr(security, "BURST_MAX_KEYS", 3)
+    for i in range(10):
+        limiter.admit(settings, user_id=f"u{i}", now=1e9 + i)
+    assert len(limiter._hits) <= 3
+    limiter.admit(settings, user_id="late", now=2e9)
+    assert list(limiter._hits) == ["late"]

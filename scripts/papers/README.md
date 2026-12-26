@@ -272,3 +272,13 @@ Drop the PDF in `inbox/`, then run `make papers` (or
 `python3 scripts/papers/potw.py scan --deep` followed by `triage --source repo`). Then
 `route --apply`. If triage finds a body of readings with no home, that is the signal to
 discuss a new pillar, as happened with `07-inference-engineering` on 2026-10-31.
+
+## Scheduling (macOS launchd)
+
+`com.wiseer.potw.plist`, `com.wiseer.papers-nightly.plist` and (in `scripts/youtube/`)
+`com.wiseer.youtube-scrape.plist` are templates: they hold the placeholder `__REPO__` where
+the checkout path goes and no home directory. `make papers-install`, `make papers-nightly-install`
+and `make youtube-install` fill it in with `sed` and load the result from
+`~/Library/LaunchAgents/`. The `com.wiseer.*` labels are just identifiers; change them in the
+template and the Makefile together if you want your own namespace. The youtube template runs
+`/opt/homebrew/bin/uv`; edit that line if `uv` lives elsewhere on your machine.

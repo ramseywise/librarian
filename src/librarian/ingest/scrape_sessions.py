@@ -45,10 +45,12 @@ CODEX_DIRS = [
 
 
 def _project_name_from_slug(slug: str) -> str:
-    """Convert -Users-ramsey-wise-Workspace-playground → playground."""
+    """Convert -Users-<user>-Workspace-playground → playground."""
     parts = slug.replace("-Users-", "").replace("-", "/").split("/")
     # drop home path segments, keep last meaningful part
-    skip = {"ramsey", "wise", "Workspace", "workspace", "Downloads", "home"}
+    # Generic home-path segments plus the current user's own name parts, so the slug of any
+    # user's home reduces to the project name.
+    skip = {"Workspace", "workspace", "Downloads", "home", *Path.home().name.split("-")}
     meaningful = [p for p in parts if p and p not in skip]
     return meaningful[-1] if meaningful else slug
 

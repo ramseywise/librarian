@@ -79,6 +79,19 @@ of 5 MB). Lines older than the window are also dropped: the same daily task prun
 `librarian ops prune-logs [--retrieval-days N]` does it on demand. `/compact-wiki`, the gap list and the weekly signals
 read this history as evidence, so they see at most the last 90 days unless the window is raised.
 
+Privacy note: on a public `/mcp`, the retrieval log records the query text of strangers, without a user id, an account or a
+key. Each line is kept for 90 days by default (`LIBRARIAN_RETRIEVAL_LOG_RETENTION_DAYS`) and then deleted; the log is never
+published. An operator who changes the window (0 keeps everything) should state the value they run.
+
+Default passwords: the API refuses to start on a public deployment (`LIBRARIAN_PUBLIC` with a `LIBRARIAN_PUBLIC_URL` that is
+not localhost) while Postgres still has the compose default password (named in the error as `POSTGRES_PASSWORD`) or Grafana
+still has `admin` (`GRAFANA_ADMIN_PASSWORD`; compose passes it to the API for this check, so set it even without the
+`observability` profile). A laptop start is unchanged.
+
+Chat burst limit (`LIBRARIAN_CHAT_RATE_LIMIT` per `LIBRARIAN_CHAT_RATE_WINDOW_S`): counted per signed-in user (per client
+address when there is no user) and per process, so one user cannot use up another's allowance. The tracked keys are bounded
+(10,000; idle ones drop after a window). The daily spend caps stay global and per user.
+
 Provider keys and labs: the local runner passes no provider key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`,
 `GEMINI_API_KEY`) to a lab unless `LIBRARIAN_LAB_FORWARD_KEYS=1`, and then only to labs marked `runs_offline: false`. With it
 off, an online lab still runs and its output starts with a note naming the keys withheld. The container runner never passes one.

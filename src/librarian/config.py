@@ -252,6 +252,9 @@ class Settings(BaseSettings):
     # Public mode (the deployed container): private/ trees are never read, indexed or served,
     # whatever is on disk. Local use leaves it off. The compose tmpfs masks are the second lock.
     public_mode: bool = Field(default=False, validation_alias=_env("LIBRARIAN_PUBLIC"))
+    # Passed through by compose (the value Grafana will use) so public mode can refuse its
+    # default, "admin". Empty outside compose: nothing to check.
+    grafana_admin_password: str = Field(default="", validation_alias=_env("GRAFANA_ADMIN_PASSWORD"))
 
     # API access. With no token the API is open (local dev); with one, every /api route and the
     # websocket require `Authorization: Bearer <token>`. /healthz and /readyz are always open.
