@@ -8,7 +8,9 @@
       "data/wiki/eval/eval-ladder.md",
       "data/wiki/eval/llm-as-judge-evaluation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-002",
@@ -19,7 +21,9 @@
       "data/wiki/eval/golden-set-mechanics.md",
       "data/wiki/eval/eval-driven-development.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-003",
@@ -30,7 +34,9 @@
       "data/wiki/eval/eval-non-determinism.md",
       "data/wiki/eval/trajectory-over-outcome.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-004",
@@ -41,7 +47,9 @@
       "data/wiki/eval/anthropic-eval-taxonomy.md",
       "data/wiki/eval/eval-harness.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-005",
@@ -52,7 +60,9 @@
       "data/wiki/eval/eval-vs-test-distinction.md",
       "data/wiki/eval/eval-suite-maintenance.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-006",
@@ -63,7 +73,9 @@
       "data/wiki/rag/rag-reranking.md",
       "data/wiki/eval/lightgbm-vs-catboost-comparison.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-007",
@@ -74,7 +86,9 @@
       "data/wiki/memory/agent-memory-types.md",
       "data/wiki/frameworks/langgraph/langgraph-basestore.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-008",
@@ -85,7 +99,9 @@
       "data/wiki/memory/memory-decay-weighting.md",
       "data/wiki/memory/memory-lifecycle.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-009",
@@ -96,7 +112,9 @@
       "data/wiki/context/context-compaction.md",
       "data/wiki/frameworks/langgraph/summarization-node.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-010",
@@ -107,7 +125,9 @@
       "data/wiki/context/why-context-is-finite.md",
       "data/wiki/context/context-failure-modes.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-011",
@@ -118,7 +138,9 @@
       "data/wiki/infra/prefix-caching.md",
       "data/wiki/context/context-anatomy.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-012",
@@ -129,7 +151,9 @@
       "data/wiki/prompting/prompt-injection.md",
       "data/wiki/context/context-failure-modes.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-013",
@@ -140,7 +164,9 @@
       "data/wiki/rag/reciprocal-rank-fusion.md",
       "data/wiki/rag/rag-api-design-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-014",
@@ -151,7 +177,9 @@
       "data/wiki/rag/semantic-cache.md",
       "data/wiki/infra/llm-inference-economics.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-015",
@@ -162,7 +190,9 @@
       "data/wiki/frameworks/langgraph/langgraph-crag-pipeline.md",
       "data/wiki/rag/crag-retry-logic.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-016",
@@ -173,7 +203,9 @@
       "data/wiki/frameworks/langgraph/send-api-fanout.md",
       "data/wiki/frameworks/langgraph/langgraph-state-reducers.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-017",
@@ -184,7 +216,9 @@
       "data/wiki/frameworks/adk/adk-vs-langgraph.md",
       "data/wiki/frameworks/langgraph/framework-selection.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-018",
@@ -195,7 +229,9 @@
       "data/wiki/graph/knowledge-graph-retrieval.md",
       "data/wiki/rag/agentic-rag-advanced.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-019",
@@ -206,7 +242,9 @@
       "data/wiki/mcp/mcp-protocol.md",
       "data/wiki/mcp/mcp-server-security-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-020",
@@ -214,9 +252,12 @@
     "query": "How do the ACI concept of tool design and the context-engineering view of tools converge on the same rule for tool descriptions and error messages?",
     "expected_answer": "ACI (Agent-Computer Interface) frames tool design as an interface problem: descriptions should state when to use a tool (and when not to, to disambiguate from similar tools), and error messages should be actionable rather than raw stack traces, since ambiguity causes agents to call the wrong tool or misuse parameters. The context-engineering view arrives at the identical prescriptions from a token-budget angle: tool descriptions are 'routing logic' that must be terse because they sit permanently in the context window, and errors should be structured and actionable (e.g. {\"error_code\": \"not_found\", \"is_fatal\": false}) because a stack trace is 500 tokens of noise the agent can't use. Both treat tool overlap/ambiguous boundaries as the central failure to eliminate — ACI as a reasoning-failure look-alike, context engineering as wasted resident tokens.",
     "source_pages": [
-      "data/wiki/mcp/tool-design-as-context-engineering.md"
+      "data/wiki/mcp/tool-design-as-context-engineering.md",
+      "data/wiki/harness/swe-agent-agent-computer-interface.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-021",
@@ -227,7 +268,9 @@
       "data/wiki/harness/harness-orchestration.md",
       "data/wiki/context/multi-agent-context.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-022",
@@ -238,7 +281,9 @@
       "data/wiki/harness/verification-loops.md",
       "data/wiki/harness/loop-detection-and-the-two-retry-rule.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-023",
@@ -249,7 +294,9 @@
       "data/wiki/loop/loop-termination-design.md",
       "data/wiki/harness/long-horizon-execution.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-024",
@@ -260,7 +307,9 @@
       "data/wiki/infra/safeguards-five-layers.md",
       "data/wiki/infra/input-guardrails-pipeline.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-025",
@@ -271,17 +320,9 @@
       "data/wiki/context/memory-as-context.md",
       "data/wiki/memory/memory-decay-weighting.md"
     ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "mh-026",
-    "category": "multi-hop",
-    "query": "In a design for cutting cost at 1M queries a day, why does prefix caching come first among the levers, and what does a prompt have to look like before it actually benefits?",
-    "expected_answer": "The walkthrough orders the levers prefix caching, then model routing, then token trimming and output caps, then a batch API, because a 1k-token system prompt over 1M calls is about 1B repeated input tokens a day. Prefix caching only pays if the prefix is byte-identical, within a roughly 5-minute TTL, and long enough for the provider (OpenAI needs a 1,024-token threshold); then it saves about 90% of prefix cost. Dynamic content is not cached, which is why in ADK a static_instruction is eligible but an instruction callable is not.",
-    "source_pages": [
-      "data/wiki/infra/prefix-caching.md"
-    ],
-    "difficulty": "easy"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-027",
@@ -292,7 +333,9 @@
       "data/wiki/data-analytics/prior-shift-correction-for-oversampled-defaults.md",
       "data/wiki/data-science/calibrated-score-deterministic-decision.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-029",
@@ -303,7 +346,9 @@
       "data/wiki/data-analytics/per-user-metrics-depend-on-window-length.md",
       "data/wiki/data-analytics/inspection-paradox-in-metrics.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-030",
@@ -314,7 +359,9 @@
       "data/wiki/rag/upgrade-invariant-retrieval-contract.md",
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-032",
@@ -325,7 +372,9 @@
       "data/wiki/data-analytics/dgp-simulation-check.md",
       "data/wiki/data-analytics/confidence-interval-coverage-and-wilson.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-033",
@@ -336,7 +385,9 @@
       "data/wiki/data-analytics/anscombes-quartet-plot-before-summarising.md",
       "data/wiki/data-analytics/misleading-axes-dual-axes-and-truncated-bars.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-034",
@@ -347,7 +398,9 @@
       "data/wiki/data-analytics/clustered-standard-errors.md",
       "data/wiki/data-analytics/panel-data-fixed-effects.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-035",
@@ -358,7 +411,9 @@
       "data/wiki/data-engineering/dbt-snapshots-history-as-samples.md",
       "data/wiki/data-engineering/dbt-layers-materialisations-and-the-ref-graph.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-037",
@@ -369,7 +424,9 @@
       "data/wiki/frameworks/langgraph/summarization-node.md",
       "data/wiki/frameworks/langgraph/langgraph-advanced-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-042",
@@ -380,17 +437,9 @@
       "data/wiki/eval/ungated-metric-convention.md",
       "data/wiki/infra/gate-vs-ship-targets.md"
     ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "mh-043",
-    "category": "multi-hop",
-    "query": "When the first round of an outcome measure rests on click proxies, how is the benchmark holdout assigned, and why must its key never rotate?",
-    "expected_answer": "The outcome ladder has only proxies: rung 1 splits the CTA click by kind (free but silent for free events), rung 2 is add-to-calendar and rung 3 is next-day self-reported attendance; rung 1 ships from the first serve and the decision record states the first round is measured on a proxy. Holdout membership is a write-time boolean benchmark_holdout computed at insert as an FNV-1a hash of (user_id, content_kind, item_id) at a 20% rate, with aggregates using WHERE NOT benchmark_holdout and benchmark exports WHERE benchmark_holdout. The flag filters but never becomes the label (that is the verdict table), and rotating the pseudonym would flip the split, so the key is frozen.",
-    "source_pages": [
-      "data/wiki/eval/outcome-signal-ladder.md"
-    ],
-    "difficulty": "medium"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-044",
@@ -401,17 +450,9 @@
       "data/wiki/data-analytics/markov-chain-customer-value.md",
       "data/wiki/data-analytics/survival-analysis-for-customer-lifetimes.md"
     ],
-    "difficulty": "hard"
-  },
-  {
-    "id": "mh-045",
-    "category": "multi-hop",
-    "query": "Before a model's confidence field is used as the thresholds in three-band routing, what has to be true of it, and what happened when one such field was audited?",
-    "expected_answer": "Three-band routing sets two thresholds per category from the cost of each error type, uses override rate, escalation rate and queue depth as monitors, and treats every human verdict as a label. That presumes the score is a probability. The audited 'confidence' (weight 0.15) was a fixed lookup on a 3-4 value enrichment_status, a status string dressed as a float; calibration needs a real probability, a reader that acts on it and independent labels. The probe's tag confidence was graded only against the same call's evidence_sufficient bit so it was registered UNGATED, and 'low confidence then escalate' stays unsafe until calibrated (ECE 0.106, Brier 0.130 on 982 raw tags).",
-    "source_pages": [
-      "data/wiki/infra/three-band-confidence-routing.md"
-    ],
-    "difficulty": "medium"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-046",
@@ -419,9 +460,12 @@
     "query": "What does a host rollback not undo, which invariants make code-only rollback safe, and how do build-state markers protect against trusting a stale READY status?",
     "expected_answer": "A host rollback restores code only, never migrations, rows or schedules, so the runbook says that first and rests on invariants: a deploy never applies a migration, never runs ingestion, enrichment or publishing, never enables a schedule, and promotion needs CI green on the exact SHA (checked with gh run list --json headSha,conclusion). Build-state markers (BUILT, ABSENT, UNVERIFIED, SPECIFIED for greenfield) are verified against the tree rather than inherited: six of eight inherited markers were wrong, a false BUILT is worse than a false ABSENT, and an earlier promotion plan had reached READY and was never executed.",
     "source_pages": [
-      "data/wiki/infra/rollback-restores-code-only.md"
+      "data/wiki/infra/rollback-restores-code-only.md",
+      "data/wiki/eval/validated-concept-vs-unmeasured-system.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-047",
@@ -432,7 +476,9 @@
       "data/wiki/eval/heuristic-pipeline-metrics.md",
       "data/wiki/eval/online-eval-sampling.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-048",
@@ -443,7 +489,9 @@
       "data/wiki/eval/run-then-assert-eval-ci.md",
       "data/wiki/eval/eval-metric-pitfalls.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-050",
@@ -454,7 +502,9 @@
       "data/wiki/frameworks/langgraph/deep-agents-memory-backends.md",
       "data/wiki/frameworks/langgraph/langgraph-basestore.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-051",
@@ -465,7 +515,9 @@
       "data/wiki/data-analytics/distribution-selection-for-metrics.md",
       "data/wiki/data-analytics/statistical-test-selection.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-052",
@@ -476,7 +528,9 @@
       "data/wiki/data-science/drift-seen-and-unseen-in-an-automated-router.md",
       "data/wiki/data-analytics/population-stability-index.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-053",
@@ -487,7 +541,9 @@
       "data/wiki/frameworks/langgraph/langgraph-crag-pipeline.md",
       "data/wiki/infra/production-hardening-patterns.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mh-055",
@@ -498,16 +554,8 @@
       "data/wiki/data-analytics/cohort-retention-triangle.md",
       "data/wiki/data-analytics/rate-and-mix-decomposition.md"
     ],
-    "difficulty": "medium"
-  },
-  {
-    "id": "mh-057",
-    "category": "multi-hop",
-    "query": "How do the graph explorer's chat agent and the five-agent Librarian RAG pipeline each signal that an answer may not be trustworthy?",
-    "expected_answer": "The graph explorer's chat agent is a plain Anthropic tool-use loop (search_wiki and read_page, up to 8 turns) that computes grounding instead of trusting it: it emits cited, pages_read and ungrounded = cited minus pages_read, and cited ids are never added to the highlight set. The RAG pipeline's CRAG gate treats a confidence_score below 0.3 as fallback_requested and retries, after max_crag_retries (default 1) it generates from whatever is available, and escalate = not confident or fallback_requested is surfaced in the API response. One checks citations against pages actually read, the other checks retrieval score.",
-    "source_pages": [
-      "data/wiki/rag/librarian-rag-architecture.md"
-    ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   }
 ]

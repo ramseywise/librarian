@@ -34,25 +34,29 @@ def test_validate_behaviour() -> None:
     assert review.validate_behaviour(None) is None
     assert review.validate_behaviour("ask") == "ask"
     with pytest.raises(ValueError):
-        review.validate_behaviour("retry")
+        review.validate_behaviour("shrug")
+    assert review.validate_behaviour("retry") == "retry"
 
 
 @pytest.mark.unit
-def test_no_shipped_case_is_marked_reviewed_and_every_set_has_a_version() -> None:
+def test_every_set_has_a_version_and_a_case_is_reviewed_only_by_a_named_person() -> None:
     for name, fname in review.SETS.items():
         path = review.EVALS_DIR / fname
         counts = review.review_counts(path)
         assert counts["total"] > 0, name
-        assert counts["reviewed"] == 0, f"{name}: a case was marked reviewed by a machine"
         assert review.golden_version(path), name
+        for c in review.raw_cases(json.loads(path.read_text(encoding="utf-8"))):
+            by, on = review.case_review(c)
+            if by:
+                assert (by, on) == ("ramseywise", "2026-12-26"), f"{name}/{c['id']}"
 
 
 @pytest.mark.unit
-def test_proposed_adversarial_behaviour_is_valid_and_never_reviewed() -> None:
+def test_adversarial_behaviour_is_valid_and_reviewed() -> None:
     cases, _ = load_adversarial_golden()
     proposed = [c for c in cases if c.expected_behaviour]
     assert proposed
-    assert not any(c.reviewed for c in cases)
+    assert all(c.reviewed for c in cases)
 
 
 @pytest.mark.unit

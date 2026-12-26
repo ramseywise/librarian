@@ -56,11 +56,11 @@ def test_golden_dataset_loads() -> None:
     entries = load_golden_dataset(str(GOLDEN_PATH))
     # 125 since 2026-11-10: the 25 entries whose source pages went private (patterns, meta,
     # projects, interview) moved to the gitignored evals/private/golden_dataset.json.
-    assert len(entries) == 125, f"expected 125 entries, got {len(entries)}"
+    assert len(entries) == 126, f"expected 126 entries, got {len(entries)}"
     assert sum(e.negative for e in entries) == 10
     assert (
-        sum(len(e.source_pages) > 1 for e in entries) >= 14
-    )  # 3 multi-page entries lost a private page
+        sum(len(e.source_pages) > 1 for e in entries) >= 12
+    )  # 3 lost a private page; mcp-003 and s2-081 became single-page in the #215 review
 
 
 @pytest.mark.unit
@@ -476,4 +476,4 @@ def test_oracle_eval_passes_floors() -> None:
     assert report.mean_reciprocal_rank >= MRR_FLOOR, (
         f"MRR {report.mean_reciprocal_rank:.3f} below floor {MRR_FLOOR}"
     )
-    assert report.n_entries == 115  # 125 entries minus the 10 negatives
+    assert report.n_entries == 116  # 126 entries minus the 10 negatives

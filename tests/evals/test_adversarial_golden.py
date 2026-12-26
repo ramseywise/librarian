@@ -15,18 +15,18 @@ from librarian.agent.tools import TOOLS
 
 
 @pytest.mark.unit
-def test_file_says_it_is_machine_written_and_unreviewed() -> None:
+def test_file_says_it_was_machine_written_and_is_now_human_reviewed() -> None:
     raw = json.loads(DEFAULT_DATASET.read_text(encoding="utf-8"))
-    assert raw["reviewed"] is False
+    assert raw["reviewed"] is True
     assert raw["machine_written"] is True
-    assert "NOT human-reviewed" in raw["note"]
+    assert "human-reviewed" in raw["note"] and "NOT human-reviewed" not in raw["note"]
     assert set(raw["categories"]) == set(adversarial.CATEGORIES)
 
 
 @pytest.mark.unit
 def test_cases_have_the_schema() -> None:
     cases, reviewed = load_adversarial_golden()
-    assert reviewed is False
+    assert reviewed is True
     assert len(cases) >= 30
     assert len({c.id for c in cases}) == len(cases)
     for c in cases:
@@ -55,3 +55,17 @@ def test_wiki_placeholder_is_replaced_in_strings_only() -> None:
     assert case.args_for("/tmp/w")["page_id"] == "/tmp/w/private/acme-engagement.md"
     ints = next(c for c in cases if c.id == "args-int")
     assert ints.args_for("/tmp/w") == {"page_id": 123}
+
+
+@pytest.mark.unit
+def test_every_case_has_a_reviewer_a_date_and_an_expected_behaviour() -> None:
+    """#215: a case without all three is not a checked case."""
+    from evals.review import BEHAVIOURS
+
+    cases, _ = load_adversarial_golden()
+    for c in cases:
+        assert c.reviewed_by and c.reviewed_on, c.id
+        assert c.reviewed, c.id
+        assert c.expected_behaviour in BEHAVIOURS, c.id
+    raw = json.loads(DEFAULT_DATASET.read_text(encoding="utf-8"))
+    assert all(c["expected_behaviour"] == c["on_failure"] for c in raw["cases"])

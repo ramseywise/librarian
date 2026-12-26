@@ -175,11 +175,22 @@ def run(
             raise SmokeError(f"no {SEARCH_TOOL} tool in {names}")
         arguments = {query_argument(search): query}
         attempts = 0
+        text = ""
         while True:
             attempts += 1
-            result = client.request(
-                "tools/call", {"name": SEARCH_TOOL, "arguments": arguments}, deadline
-            )
+            try:
+                result = client.request(
+                    "tools/call", {"name": SEARCH_TOOL, "arguments": arguments}, deadline
+                )
+            except SmokeError:
+                # Only a timed-out retry is reworded; a crash or a bad line is reported as it is.
+                if attempts == 1 or time.monotonic() < deadline:
+                    raise
+                # The server answered before, with nothing usable: that is the failure to report,
+                # not which retry happened to straddle the deadline.
+                raise SmokeError(
+                    f"{SEARCH_TOOL} gave no results in {timeout_s:.0f} s; last answer: {text[:300]!r}"
+                ) from None
             text = result_text(result)
             if result.get("isError"):
                 raise SmokeError(f"{SEARCH_TOOL} failed: {text[:300]}")

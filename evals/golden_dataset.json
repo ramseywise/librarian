@@ -7,7 +7,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-002",
@@ -17,7 +19,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-003",
@@ -28,7 +32,9 @@
       "data/wiki/rag/reciprocal-rank-fusion.md",
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-004",
@@ -38,7 +44,9 @@
     "source_pages": [
       "data/wiki/rag/crag-retry-logic.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-005",
@@ -48,7 +56,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-006",
@@ -58,7 +68,9 @@
     "source_pages": [
       "data/wiki/rag/rag-reranking.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-007",
@@ -68,7 +80,9 @@
     "source_pages": [
       "data/wiki/rag/reciprocal-rank-fusion.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-008",
@@ -78,7 +92,9 @@
     "source_pages": [
       "data/wiki/rag/rag-reranking.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-009",
@@ -88,7 +104,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-010",
@@ -98,7 +116,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-011",
@@ -108,7 +128,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "rag-012",
@@ -118,7 +140,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mem-001",
@@ -128,7 +152,9 @@
     "source_pages": [
       "data/wiki/memory/agent-memory-types.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mem-002",
@@ -138,7 +164,9 @@
     "source_pages": [
       "data/wiki/memory/agent-memory-types.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mem-003",
@@ -149,7 +177,9 @@
       "data/wiki/frameworks/adk/adk-context-engineering.md",
       "data/wiki/memory/agent-memory-types.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mem-004",
@@ -159,7 +189,9 @@
     "source_pages": [
       "data/wiki/memory/agent-memory-types.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mem-005",
@@ -170,7 +202,9 @@
       "data/wiki/frameworks/adk/adk-context-engineering.md",
       "data/wiki/memory/agent-memory-types.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mcp-001",
@@ -180,7 +214,9 @@
     "source_pages": [
       "data/wiki/mcp/mcp-protocol.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mcp-002",
@@ -190,7 +226,9 @@
     "source_pages": [
       "data/wiki/mcp/mcp-protocol.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mcp-003",
@@ -198,13 +236,15 @@
     "query": "How does the SKILL.md pattern in ADK control which MCP tools activate?",
     "expected_answer": "SKILL.md uses YAML frontmatter with an adk_additional_tools list to declare which MCP tools activate when the skill loads. The frontmatter controls tool loading; the body provides the instruction text injected when the skill loads. This separates domain logic from agent orchestration code entirely.",
     "source_pages": [
+      "data/wiki/frameworks/adk/skill-md-pattern.md"
+    ],
+    "accept_pages": [
       "data/wiki/mcp/mcp-protocol.md",
       "data/wiki/frameworks/adk/adk-context-engineering.md"
     ],
-    "accept_pages": [
-      "data/wiki/frameworks/adk/skill-md-pattern.md"
-    ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "mcp-004",
@@ -214,7 +254,9 @@
     "source_pages": [
       "data/wiki/mcp/mcp-protocol.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "pat-003",
@@ -224,7 +266,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/langgraph-advanced-patterns.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "pat-004",
@@ -234,7 +278,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/langgraph-advanced-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-001",
@@ -244,7 +290,9 @@
     "source_pages": [
       "data/wiki/rag/rag-evaluation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-002",
@@ -254,7 +302,9 @@
     "source_pages": [
       "data/wiki/eval/synthetic-dataset-generation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-003",
@@ -264,7 +314,9 @@
     "source_pages": [
       "data/wiki/rag/rag-evaluation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-004",
@@ -274,7 +326,9 @@
     "source_pages": [
       "data/wiki/rag/rag-evaluation.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-005",
@@ -284,7 +338,9 @@
     "source_pages": [
       "data/wiki/eval/rag-eval-metrics-suite.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-006",
@@ -294,7 +350,9 @@
     "source_pages": [
       "data/wiki/eval/rag-eval-metrics-suite.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-007",
@@ -304,7 +362,9 @@
     "source_pages": [
       "data/wiki/rag/rag-evaluation.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "eval-008",
@@ -314,7 +374,9 @@
     "source_pages": [
       "data/wiki/rag/rag-evaluation.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "infra-001",
@@ -324,7 +386,9 @@
     "source_pages": [
       "data/wiki/infra/prefix-caching.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "infra-002",
@@ -335,7 +399,9 @@
       "data/wiki/infra/prefix-caching.md",
       "data/wiki/frameworks/adk/adk-context-engineering.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "infra-003",
@@ -345,7 +411,9 @@
     "source_pages": [
       "data/wiki/infra/production-hardening-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "infra-004",
@@ -355,7 +423,9 @@
     "source_pages": [
       "data/wiki/infra/production-hardening-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "adk-001",
@@ -365,7 +435,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/adk-vs-langgraph-comparison.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "adk-002",
@@ -375,7 +447,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/adk-context-engineering.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "adk-003",
@@ -385,7 +459,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/adk-context-engineering.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "complex-001",
@@ -396,7 +472,9 @@
       "data/wiki/rag/rag-reranking.md",
       "data/wiki/rag/crag-retry-logic.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "complex-002",
@@ -406,7 +484,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "complex-003",
@@ -419,7 +499,9 @@
     "accept_pages": [
       "data/wiki/eval/skill-eval-pipeline.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "complex-004",
@@ -429,7 +511,9 @@
     "source_pages": [
       "data/wiki/memory/agent-memory-types.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "complex-005",
@@ -439,7 +523,9 @@
     "source_pages": [
       "data/wiki/rag/rag-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "complex-006",
@@ -449,7 +535,9 @@
     "source_pages": [
       "data/wiki/eval/rag-eval-metrics-suite.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "complex-007",
@@ -459,7 +547,9 @@
     "source_pages": [
       "data/wiki/infra/prefix-caching.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-001",
@@ -469,7 +559,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/adk-observability.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-002",
@@ -479,7 +571,9 @@
     "source_pages": [
       "data/wiki/context/context-aware-compression.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-003",
@@ -489,7 +583,9 @@
     "source_pages": [
       "data/wiki/eval/single-call-llm-gate-weakness-audit.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-004",
@@ -499,7 +595,9 @@
     "source_pages": [
       "data/wiki/data-analytics/sql-sessionisation-and-gaps-and-islands.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-005",
@@ -509,7 +607,9 @@
     "source_pages": [
       "data/wiki/graph/multi-agent-topology-patterns.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-006",
@@ -519,7 +619,9 @@
     "source_pages": [
       "data/wiki/harness/quality-document.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-007",
@@ -529,7 +631,9 @@
     "source_pages": [
       "data/wiki/infra/2026-08-29-rls-on-no-policy-server-mediated-tables.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-009",
@@ -539,7 +643,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/history-condenser.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-010",
@@ -549,7 +655,9 @@
     "source_pages": [
       "data/wiki/loop/loop-scorekeeper.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-011",
@@ -559,7 +667,9 @@
     "source_pages": [
       "data/wiki/mcp/a2a-agent-protocol.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-012",
@@ -569,7 +679,9 @@
     "source_pages": [
       "data/wiki/memory/designed-memory-vs-raw-record-search.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-016",
@@ -579,7 +691,9 @@
     "source_pages": [
       "data/wiki/prompting/reflexion.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-017",
@@ -589,7 +703,9 @@
     "source_pages": [
       "data/wiki/rag/anchor-and-guardrail-similar-items.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-018",
@@ -599,7 +715,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/product-design-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-019",
@@ -609,7 +727,9 @@
     "source_pages": [
       "data/wiki/context/index-time-distillation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-020",
@@ -619,7 +739,9 @@
     "source_pages": [
       "data/wiki/eval/binary-gate-sample-power.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-021",
@@ -629,7 +751,9 @@
     "source_pages": [
       "data/wiki/data-analytics/generative-story-models.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-022",
@@ -639,7 +763,9 @@
     "source_pages": [
       "data/wiki/graph/multi-agent-failure-modes.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-023",
@@ -649,7 +775,9 @@
     "source_pages": [
       "data/wiki/harness/belief-parameters-with-ground-truth-gate.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-024",
@@ -659,7 +787,9 @@
     "source_pages": [
       "data/wiki/infra/per-render-image-optimizer-opt-out.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-026",
@@ -669,7 +799,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/langchain-rag-implementation.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-027",
@@ -679,7 +811,9 @@
     "source_pages": [
       "data/wiki/loop/loop-state-file.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-028",
@@ -689,7 +823,9 @@
     "source_pages": [
       "data/wiki/mcp/a2ui-protocol.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-029",
@@ -699,7 +835,9 @@
     "source_pages": [
       "data/wiki/memory/memgpt-letta-virtual-context.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-033",
@@ -709,7 +847,9 @@
     "source_pages": [
       "data/wiki/prompting/tree-of-thoughts.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-034",
@@ -719,7 +859,9 @@
     "source_pages": [
       "data/wiki/rag/text-to-sql-retrieval.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-035",
@@ -729,7 +871,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/adk-hitl-patterns.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-036",
@@ -739,7 +883,9 @@
     "source_pages": [
       "data/wiki/context/reasoning-state-pass-back.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-037",
@@ -749,7 +895,9 @@
     "source_pages": [
       "data/wiki/eval/validated-concept-vs-unmeasured-system.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-038",
@@ -759,7 +907,9 @@
     "source_pages": [
       "data/wiki/data-analytics/ab-test-lifecycle-and-interval-decisions.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-039",
@@ -769,7 +919,9 @@
     "source_pages": [
       "data/wiki/graph/knowledge-graph-fundamentals.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-040",
@@ -779,7 +931,9 @@
     "source_pages": [
       "data/wiki/harness/proposer-reviewer-and-sidecar-gating.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-041",
@@ -789,7 +943,9 @@
     "source_pages": [
       "data/wiki/infra/jev-decision-model.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-043",
@@ -799,7 +955,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/langchain-fundamentals.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-044",
@@ -809,7 +967,9 @@
     "source_pages": [
       "data/wiki/loop/self-modification-release-process.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-045",
@@ -819,7 +979,9 @@
     "source_pages": [
       "data/wiki/mcp/rest-first-mcp-as-adapter.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-046",
@@ -829,7 +991,9 @@
     "source_pages": [
       "data/wiki/memory/memory-augmented-conversational-rag.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-050",
@@ -839,7 +1003,9 @@
     "source_pages": [
       "data/wiki/prompting/prompt-leaking.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-051",
@@ -849,7 +1015,9 @@
     "source_pages": [
       "data/wiki/rag/canonical-document-ir-for-ingest.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-052",
@@ -859,7 +1027,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/plan-and-execute-pattern.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-053",
@@ -869,7 +1039,9 @@
     "source_pages": [
       "data/wiki/context/context-window-budgeting.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-054",
@@ -879,7 +1051,9 @@
     "source_pages": [
       "data/wiki/eval/frozen-version-stamps-on-logged-results.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-055",
@@ -889,7 +1063,9 @@
     "source_pages": [
       "data/wiki/data-analytics/woe-logistic-scorecard.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-056",
@@ -899,7 +1075,9 @@
     "source_pages": [
       "data/wiki/graph/n8n-ai-workflow-builder.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-057",
@@ -909,7 +1087,9 @@
     "source_pages": [
       "data/wiki/harness/spec-verifier-environment-layering.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-058",
@@ -919,7 +1099,9 @@
     "source_pages": [
       "data/wiki/infra/hotlink-not-copy-image-posture.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-060",
@@ -929,7 +1111,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/langchain-middleware.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-061",
@@ -939,7 +1123,9 @@
     "source_pages": [
       "data/wiki/loop/evolve-loop.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-062",
@@ -949,7 +1135,9 @@
     "source_pages": [
       "data/wiki/mcp/provenance-tracked-agent-beliefs.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-063",
@@ -959,7 +1147,9 @@
     "source_pages": [
       "data/wiki/memory/identity-memory-revision-vs-accretion.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-067",
@@ -969,7 +1159,9 @@
     "source_pages": [
       "data/wiki/prompting/prompting-reasoning-models.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-068",
@@ -979,7 +1171,9 @@
     "source_pages": [
       "data/wiki/rag/embedder-warmup.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-069",
@@ -989,7 +1183,9 @@
     "source_pages": [
       "data/wiki/frameworks/adk/multi-agent-orchestration-patterns.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-070",
@@ -999,7 +1195,9 @@
     "source_pages": [
       "data/wiki/context/context-retrieval-strategies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-071",
@@ -1009,7 +1207,9 @@
     "source_pages": [
       "data/wiki/eval/llm-judge-biases.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-072",
@@ -1019,7 +1219,9 @@
     "source_pages": [
       "data/wiki/data-science/gradient-checking-with-finite-differences.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-073",
@@ -1029,7 +1231,9 @@
     "source_pages": [
       "data/wiki/graph/graph-governance-and-attribution.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-074",
@@ -1039,7 +1243,9 @@
     "source_pages": [
       "data/wiki/harness/protocol-driven-multi-agent-collaboration.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-075",
@@ -1049,7 +1255,9 @@
     "source_pages": [
       "data/wiki/infra/written-but-inert-rls-policies.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-076",
@@ -1059,7 +1267,9 @@
     "source_pages": [
       "data/wiki/harness/coding-agent-search-and-edit-schemes.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-078",
@@ -1070,18 +1280,33 @@
       "data/wiki/programming/python-closures-and-decorators.md",
       "data/wiki/programming/python-concurrency-models.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-081",
     "category": "data-engineering",
-    "query": "What principles should a table schema follow, and in what order should I study the storage and compute layers beneath data engineering?",
-    "expected_answer": "Schema hygiene: atomic values, a stable meaningless unique key, no redundant data, and explicit units, with constraints (PRIMARY KEY, UNIQUE, CHECK, FOREIGN KEY) to keep promises. The reading map goes from what a system promises and how it is measured, through encoding and file layout, row/column stores and B-trees vs LSM, to transactions and isolation, partitioning and replication.",
+    "query": "What principles should a table schema follow?",
+    "expected_answer": "Schema hygiene: atomic values, a stable meaningless unique key, no redundant data, and explicit units, with constraints (PRIMARY KEY, UNIQUE, CHECK, FOREIGN KEY) to keep promises.",
     "source_pages": [
-      "data/wiki/data-engineering/data-systems-foundations-reading-map.md",
       "data/wiki/programming/sql-schema-design-and-ddl.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-081b",
+    "category": "data-engineering",
+    "query": "In what order should I study the storage and compute layers beneath data engineering?",
+    "expected_answer": "The reading map goes from what a system promises and how it is measured, through encoding and file layout, row/column stores and B-trees vs LSM, to transactions and isolation, partitioning and replication.",
+    "source_pages": [
+      "data/wiki/data-engineering/data-systems-foundations-reading-map.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-082",
@@ -1092,7 +1317,9 @@
       "data/wiki/harness/harness-engineering.md",
       "data/wiki/harness/deep-agent-pillars.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-083",
@@ -1102,7 +1329,9 @@
     "source_pages": [
       "data/wiki/infra/streaming-output-scrubbing.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-084",
@@ -1113,7 +1342,9 @@
       "data/wiki/prompting/length-limits-as-deterministic-fit-layer.md",
       "data/wiki/harness/loop-detection-and-the-two-retry-rule.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-085",
@@ -1124,7 +1355,9 @@
       "data/wiki/llm/rl-training-frameworks-for-llms.md",
       "data/wiki/llm/outcome-vs-process-reward-models.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-086",
@@ -1135,7 +1368,9 @@
       "data/wiki/frameworks/adk/adk-workflow-agents.md",
       "data/wiki/frameworks/adk/adk-python-api-reference.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-087",
@@ -1145,7 +1380,9 @@
     "source_pages": [
       "data/wiki/infra/rate-limit-keying-identity-over-ip.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-089",
@@ -1156,7 +1393,9 @@
       "data/wiki/eval/decompose-low-ceiling-dimensions.md",
       "data/wiki/prompting/graded-uncertainty-enrichment-contract.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "s2-090",
@@ -1167,7 +1406,9 @@
       "data/wiki/eval/one-sided-label-control.md",
       "data/wiki/eval/append-only-human-labels.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-001",
@@ -1176,7 +1417,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-002",
@@ -1185,7 +1428,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-003",
@@ -1194,7 +1439,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-004",
@@ -1203,7 +1450,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-005",
@@ -1212,7 +1461,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-006",
@@ -1221,7 +1472,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-007",
@@ -1230,7 +1483,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-008",
@@ -1239,7 +1494,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-009",
@@ -1248,7 +1505,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-sem-010",
@@ -1257,6 +1516,8 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   }
 ]

@@ -262,7 +262,7 @@ questions:
   answer: How strongly the score is normalised for document length
   explanation: b = 0 ignores length and b = 1 normalises fully. Term-frequency saturation is the job of k1.
 - id: r3
-  depth: intro
+  depth: core
   topic: embedding-search
   prompt: When does embedding search beat keyword search?
   options:

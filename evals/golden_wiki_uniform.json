@@ -7,7 +7,9 @@
     "source_pages": [
       "data/wiki/data-science/frozen-vs-fine-tuned-sentence-encoders.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-002",
@@ -17,7 +19,9 @@
     "source_pages": [
       "data/wiki/data-science/latent-class-analysis-for-mixed-data.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-003",
@@ -27,7 +31,9 @@
     "source_pages": [
       "data/wiki/data-analytics/dashboard-design-paired-metrics-and-context.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-005",
@@ -37,7 +43,9 @@
     "source_pages": [
       "data/wiki/data-analytics/newsvendor-critical-ratio.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-007",
@@ -47,7 +55,9 @@
     "source_pages": [
       "data/wiki/infra/confidence-gated-escalation.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-008",
@@ -57,7 +67,9 @@
     "source_pages": [
       "data/wiki/data-science/notebook-dependency-staleness.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-010",
@@ -67,7 +79,9 @@
     "source_pages": [
       "data/wiki/infra/serverless-deployment.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-011",
@@ -77,7 +91,9 @@
     "source_pages": [
       "data/wiki/data-analytics/peeking-under-bayesian-stopping-rules.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-012",
@@ -87,7 +103,9 @@
     "source_pages": [
       "data/wiki/eval/error-analysis-open-axial-coding.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-013",
@@ -97,7 +115,9 @@
     "source_pages": [
       "data/wiki/infra/presidio-pii-redaction.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-014",
@@ -107,7 +127,9 @@
     "source_pages": [
       "data/wiki/graph/knowledge-graph-as-shared-agent-memory.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-015",
@@ -117,7 +139,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/2026-04-12-orchestration-architecture.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-016",
@@ -127,7 +151,9 @@
     "source_pages": [
       "data/wiki/eval/parameterised-benchmark-instances.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-018",
@@ -137,7 +163,9 @@
     "source_pages": [
       "data/wiki/data-analytics/basel-irb-capital-vocabulary.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-021",
@@ -147,7 +175,9 @@
     "source_pages": [
       "data/wiki/data-science/pipelines-prevent-preprocessing-leakage.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-023",
@@ -157,7 +187,9 @@
     "source_pages": [
       "data/wiki/data-science/ml-stage-layering.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-026",
@@ -167,7 +199,9 @@
     "source_pages": [
       "data/wiki/data-science/dilated-causal-convolutions.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-030",
@@ -177,7 +211,9 @@
     "source_pages": [
       "data/wiki/eval/own-oracle-fixtures-blind-relabel.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-032",
@@ -187,7 +223,9 @@
     "source_pages": [
       "data/wiki/prompting/evidence-labelled-generation-with-deterministic-qc.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-034",
@@ -197,7 +235,9 @@
     "source_pages": [
       "data/wiki/eval/small-n-reporting-floor.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-038",
@@ -207,7 +247,9 @@
     "source_pages": [
       "data/wiki/loop/loop-engineering.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-039",
@@ -217,7 +259,9 @@
     "source_pages": [
       "data/wiki/rag/rl-for-retrieval-policies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-040",
@@ -227,7 +271,9 @@
     "source_pages": [
       "data/wiki/data-analytics/forecast-baselines-and-rolling-origin-backtest.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-041",
@@ -237,7 +283,9 @@
     "source_pages": [
       "data/wiki/data-science/slicing-errors-with-correction-and-the-rate-identity.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-042",
@@ -247,7 +295,9 @@
     "source_pages": [
       "data/wiki/data-analytics/delta-method-for-ratio-metrics.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-043",
@@ -257,7 +307,9 @@
     "source_pages": [
       "data/wiki/data-science/text-classification-metrics-macro-f1-log-loss-and-calibration.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-044",
@@ -267,7 +319,9 @@
     "source_pages": [
       "data/wiki/eval/eval-harness-anatomy.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-046",
@@ -277,7 +331,9 @@
     "source_pages": [
       "data/wiki/eval/stratified-judgment-pool-for-ranker-benchmark.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-047",
@@ -287,7 +343,9 @@
     "source_pages": [
       "data/wiki/data-analytics/rate-and-mix-decomposition.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-049",
@@ -297,7 +355,9 @@
     "source_pages": [
       "data/wiki/data-analytics/bayesian-ab-testing-with-expected-loss.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-051",
@@ -307,7 +367,9 @@
     "source_pages": [
       "data/wiki/infra/cloud-service-deployment.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-053",
@@ -317,7 +379,9 @@
     "source_pages": [
       "data/wiki/eval/llm-as-judge-evaluation.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-054",
@@ -327,7 +391,9 @@
     "source_pages": [
       "data/wiki/data-analytics/markov-chain-customer-value.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-057",
@@ -337,7 +403,9 @@
     "source_pages": [
       "data/wiki/data-science/transformer-encoder-silent-shape-bugs.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-059",
@@ -347,7 +415,9 @@
     "source_pages": [
       "data/wiki/harness/agent-oriented-error-messages.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-061",
@@ -357,7 +427,9 @@
     "source_pages": [
       "data/wiki/data-analytics/groupby-split-apply-combine-and-result-shapes.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-063",
@@ -367,7 +439,9 @@
     "source_pages": [
       "data/wiki/infra/migration-done-means-pushed-and-probed.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-064",
@@ -377,7 +451,9 @@
     "source_pages": [
       "data/wiki/data-science/gradient-boosted-forecasting-relative-to-level.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-065",
@@ -387,7 +463,9 @@
     "source_pages": [
       "data/wiki/llm/semantic-turn-detection.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-069",
@@ -397,7 +475,9 @@
     "source_pages": [
       "data/wiki/data-engineering/mapreduce-the-shuffle-and-spark-lineage.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-070",
@@ -407,7 +487,9 @@
     "source_pages": [
       "data/wiki/rag/2026-04-11-bedrock-vs-langgraph.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-072",
@@ -417,7 +499,9 @@
     "source_pages": [
       "data/wiki/data-analytics/clustering-categorical-and-mixed-data.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-075",
@@ -427,7 +511,9 @@
     "source_pages": [
       "data/wiki/data-science/linear-text-classifiers-and-the-tf-idf-baseline.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-076",
@@ -437,7 +523,9 @@
     "source_pages": [
       "data/wiki/programming/typescript-any-escapes.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-077",
@@ -447,7 +535,9 @@
     "source_pages": [
       "data/wiki/data-engineering/replication-backups-and-the-durability-ladder-above-the-disk.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-078",
@@ -457,7 +547,9 @@
     "source_pages": [
       "data/wiki/data-science/entity-disjoint-splits-and-group-scores-for-pair-matchers.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-080",
@@ -467,7 +559,9 @@
     "source_pages": [
       "data/wiki/harness/production-reliability-primitives.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-082",
@@ -477,7 +571,9 @@
     "source_pages": [
       "data/wiki/data-analytics/grammar-of-graphics.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-083",
@@ -487,7 +583,9 @@
     "source_pages": [
       "data/wiki/rag/conversation-repository-pattern.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-084",
@@ -497,7 +595,9 @@
     "source_pages": [
       "data/wiki/data-engineering/kafka-ingest-model-delivery-semantics-and-stream-windows.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-085",
@@ -507,7 +607,9 @@
     "source_pages": [
       "data/wiki/infra/cheap-first-gating-and-model-cascades.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-086",
@@ -517,7 +619,9 @@
     "source_pages": [
       "data/wiki/data-science/tree-ensemble-interpretation-beyond-impurity-importance.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-087",
@@ -527,7 +631,9 @@
     "source_pages": [
       "data/wiki/programming/typescript-discriminated-unions-and-narrowing.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-088",
@@ -537,7 +643,9 @@
     "source_pages": [
       "data/wiki/eval/conversational-test-fixture-design.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-089",
@@ -547,7 +655,9 @@
     "source_pages": [
       "data/wiki/infra/split-service-deployment.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-090",
@@ -557,7 +667,9 @@
     "source_pages": [
       "data/wiki/data-science/penalised-linear-models-ridge-lasso-elastic-net.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-091",
@@ -567,7 +679,9 @@
     "source_pages": [
       "data/wiki/data-engineering/blue-green-view-swap-for-data-deploys.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-092",
@@ -577,7 +691,9 @@
     "source_pages": [
       "data/wiki/infra/uptime-probe-asserts-the-journey.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-097",
@@ -587,7 +703,9 @@
     "source_pages": [
       "data/wiki/data-science/collocations-and-pointwise-mutual-information.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-098",
@@ -597,7 +715,9 @@
     "source_pages": [
       "data/wiki/data-engineering/re-embedding-a-vector-store-with-a-second-index.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-102",
@@ -607,7 +727,9 @@
     "source_pages": [
       "data/wiki/prompting/program-aided-language-models.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-104",
@@ -617,7 +739,9 @@
     "source_pages": [
       "data/wiki/context/measuring-fixed-context-overhead.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-105",
@@ -627,7 +751,9 @@
     "source_pages": [
       "data/wiki/data-engineering/choosing-batch-stream-or-online-serving.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-107",
@@ -637,7 +763,9 @@
     "source_pages": [
       "data/wiki/programming/python-exceptions-and-context-managers.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-108",
@@ -647,7 +775,9 @@
     "source_pages": [
       "data/wiki/rag/embedding-side-table.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-110",
@@ -657,7 +787,9 @@
     "source_pages": [
       "data/wiki/data-analytics/external-validity-and-transportability.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-111",
@@ -667,7 +799,9 @@
     "source_pages": [
       "data/wiki/data-analytics/survey-error-sources-and-nonresponse-bias.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-112",
@@ -677,7 +811,9 @@
     "source_pages": [
       "data/wiki/data-analytics/sample-ratio-mismatch.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-113",
@@ -687,7 +823,9 @@
     "source_pages": [
       "data/wiki/data-engineering/parallel-run-and-reconcile-at-the-grain-people-read.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-114",
@@ -697,7 +835,9 @@
     "source_pages": [
       "data/wiki/eval/offline-prompt-experiment-runner.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-115",
@@ -707,7 +847,9 @@
     "source_pages": [
       "data/wiki/eval/paired-eval-comparison.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-119",
@@ -717,7 +859,9 @@
     "source_pages": [
       "data/wiki/rag/acl-aware-retrieval.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-121",
@@ -727,7 +871,9 @@
     "source_pages": [
       "data/wiki/data-engineering/object-store-guarantees-and-the-partial-write-problem.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-122",
@@ -737,7 +883,9 @@
     "source_pages": [
       "data/wiki/data-science/ease-and-item-based-neighbourhood-recommenders.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-123",
@@ -747,7 +895,9 @@
     "source_pages": [
       "data/wiki/eval/veto-rubric-items.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-124",
@@ -757,7 +907,9 @@
     "source_pages": [
       "data/wiki/programming/git-branch-triage.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-126",
@@ -767,7 +919,9 @@
     "source_pages": [
       "data/wiki/frameworks/langgraph/langchain-dependencies.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-128",
@@ -777,7 +931,9 @@
     "source_pages": [
       "data/wiki/data-science/auditing-selection-rates-with-intervals-and-intersections.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-129",
@@ -788,7 +944,9 @@
       "data/wiki/frameworks/langgraph/runtime-topology.md",
       "data/wiki/infra/deployment-topology-ladder.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-130",
@@ -799,7 +957,9 @@
       "data/wiki/data-analytics/covariate-balance-and-overlap-checks.md",
       "data/wiki/data-analytics/potential-outcomes-and-selection-bias.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-131",
@@ -810,7 +970,9 @@
       "data/wiki/data-engineering/table-format-as-a-commit-log-over-parquet.md",
       "data/wiki/data-engineering/lakehouse-vs-warehouse-decision.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-132",
@@ -821,7 +983,9 @@
       "data/wiki/data-analytics/cost-based-decisions-from-a-posterior.md",
       "data/wiki/data-analytics/peeking-under-bayesian-stopping-rules.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-133",
@@ -832,7 +996,9 @@
       "data/wiki/graph/text-to-cypher.md",
       "data/wiki/graph/graph-topology-primitives.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-135",
@@ -843,7 +1009,9 @@
       "data/wiki/eval/paired-input-perturbation-eval.md",
       "data/wiki/eval/ranker-weight-sensitivity-sweep.md"
     ],
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-137",
@@ -854,17 +1022,21 @@
       "data/wiki/llm/transformer-architecture.md",
       "data/wiki/llm/batch-normalization.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-138",
     "category": "retrieval",
-    "query": "We are documenting a pile of agent capabilities across several frameworks and a table of per-framework equivalents looks silly for some. How should we classify them, and what shapes of output does a UI-embedded assistant need beyond plain text?",
-    "expected_answer": "Tier them: runtime-coupled, runtime-adjacent (needs a parity table) and runtime-independent library code, which gets a host-language statement rather than a parity table. A UI assistant can return structured text, charts and tables, buttons and dropdowns, action cards or full forms, populated through a structured-output schema.",
+    "query": "What shapes of output does a UI-embedded assistant need beyond plain text?",
+    "expected_answer": "A UI assistant can return structured text, charts and tables, buttons and dropdowns, action cards or full forms, populated through a structured-output schema.",
     "source_pages": [
       "data/wiki/frameworks/adk/multi-modal-agent-response.md"
     ],
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "uniform-139",
@@ -875,7 +1047,9 @@
       "data/wiki/data-analytics/sql-fan-out-and-source-reconciliation.md",
       "data/wiki/programming/sql-null-three-valued-logic.md"
     ],
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-001",
@@ -884,7 +1058,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-002",
@@ -893,7 +1069,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-003",
@@ -902,7 +1080,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-004",
@@ -911,7 +1091,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-005",
@@ -920,7 +1102,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-006",
@@ -929,7 +1113,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-007",
@@ -938,7 +1124,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-008",
@@ -947,7 +1135,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-009",
@@ -956,7 +1146,9 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   },
   {
     "id": "neg-uniform-010",
@@ -965,6 +1157,8 @@
     "expected_answer": "",
     "source_pages": [],
     "difficulty": "hard",
-    "negative": true
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
   }
 ]

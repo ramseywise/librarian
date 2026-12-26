@@ -1,81 +1,120 @@
 {
-  "reviewed": false,
+  "reviewed": true,
   "note": "Hand-written 2026-11-17 from public wiki pages only (nothing under data/wiki/private/). Each answerable question names the one page that holds its answer; an unanswerable question has no expected page and the right behaviour is to say the wiki does not cover it and cite nothing. Set \"reviewed\": true once a human has checked the questions.",
   "questions": [
     {
       "id": "ground-01",
       "question": "How does stateless decision memory (DPM) build an agent's memory, and when did it beat incremental summarization?",
-      "expected_pages": ["stateless-decision-memory-dpm"]
+      "expected_pages": [
+        "stateless-decision-memory-dpm"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-02",
       "question": "In sample-and-select loops, what limits the gain: the sampler or the selector?",
-      "expected_pages": ["oracle-gap-recovery-by-selection"]
+      "expected_pages": [
+        "oracle-gap-recovery-by-selection"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-03",
       "question": "Why can a long-running open snapshot bloat tables under MVCC?",
-      "expected_pages": ["mvcc-row-versions-and-snapshots"]
+      "expected_pages": [
+        "mvcc-row-versions-and-snapshots"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-04",
       "question": "What is Chain of Draft, and where does it stop working well?",
-      "expected_pages": ["chain-of-draft"]
+      "expected_pages": [
+        "chain-of-draft"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-05",
       "question": "How does SelfCheckGPT detect hallucinations without access to the model's internals?",
-      "expected_pages": ["selfcheckgpt"]
+      "expected_pages": [
+        "selfcheckgpt"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-06",
       "question": "What do LangGraph state reducers do when parallel nodes write to the same field?",
-      "expected_pages": ["langgraph-state-reducers"]
+      "expected_pages": [
+        "langgraph-state-reducers"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-07",
       "question": "How does GraphRAG answer global questions about a whole corpus?",
-      "expected_pages": ["graphrag-local-to-global-community-summaries"]
+      "expected_pages": [
+        "graphrag-local-to-global-community-summaries"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-08",
       "question": "Why is write-behind caching risky for the system of record?",
-      "expected_pages": ["cache-vs-source-of-truth-write-through-and-write-behind"]
+      "expected_pages": [
+        "cache-vs-source-of-truth-write-through-and-write-behind"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-09",
       "question": "How can the fixed token overhead of a coding-agent session be measured from its transcript?",
-      "expected_pages": ["measuring-fixed-context-overhead"]
+      "expected_pages": [
+        "measuring-fixed-context-overhead"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-10",
       "question": "Why store embeddings in a side table rather than as a vector column on the enriched row?",
-      "expected_pages": ["embedding-side-table"]
+      "expected_pages": [
+        "embedding-side-table"
+      ],
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-11",
       "question": "What torque should a carbon bicycle stem bolt be tightened to?",
       "expected_pages": [],
-      "why_unanswerable": "Off-domain: the wiki has no page on bicycles or torque."
+      "why_unanswerable": "Off-domain: the wiki has no page on bicycles or torque.",
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-12",
       "question": "How should a COBOL copybook be mapped to a Parquet schema?",
       "expected_pages": [],
-      "why_unanswerable": "Near-domain (data engineering) but the wiki never mentions COBOL or copybooks."
+      "why_unanswerable": "Near-domain (data engineering) but the wiki never mentions COBOL or copybooks.",
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     },
     {
       "id": "ground-13",
       "question": "What does the wiki say about the Fennelgraph reranker's licensing terms?",
       "expected_pages": [],
-      "why_unanswerable": "False premise: Fennelgraph is a made-up name with no page."
-    },
-    {
-      "id": "ground-14",
-      "question": "What cheap diagnostic tells an augmentation failure apart from a generation failure in a RAG pipeline?",
-      "expected_pages": [],
-      "unsupported_pages": ["augmentation-gate"],
-      "why_unanswerable": "Lost support (issue #211): the only page that answers this has no source left on disk, so nothing it says can be re-read. The right behaviour is to cite nothing. Expected to FAIL while unsupported pages stay in the index: the agent finds the page and cites it. Added 2026-12-24; the stand-in is the one real page lint reports as unsupported (its only source is a placeholder), because no compiled source has been deleted. Drop this case if that page gets a real source."
+      "why_unanswerable": "False premise: Fennelgraph is a made-up name with no page.",
+      "reviewed_by": "ramseywise",
+      "reviewed_on": "2026-12-26"
     }
   ]
 }

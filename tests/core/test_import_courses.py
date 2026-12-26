@@ -545,6 +545,24 @@ def test_importer_does_not_write_or_remove_flashcards(pillar: tuple[Path, Path])
     assert cards.exists()
 
 
+def test_a_lesson_moved_to_the_private_mirror_is_not_imported_again(
+    pillar: tuple[Path, Path],
+) -> None:
+    """A note moved into data/courses/private/ here stays out of the public tree on re-import."""
+    source, dest = pillar
+    kept = dest / "private" / "data-analytics" / "02-statistics" / "notes" / "01-estimation.md"
+    kept.parent.mkdir(parents=True)
+    kept.write_text("# Estimation\n\nKept private.\n")
+
+    mod = {m.name: m for m in ic.discover(source, "data-analytics")}["02-statistics"]
+    assert "01-estimation.md" not in [lesson.src.name for lesson in mod.lessons]
+    assert [lesson.order for lesson in mod.lessons] == list(range(1, len(mod.lessons) + 1))
+
+    _sync_analytics(source)
+    assert not (dest / "data-analytics" / "02-statistics" / "notes" / "01-estimation.md").exists()
+    assert kept.read_text() == "# Estimation\n\nKept private.\n"
+
+
 def test_pillar_layout_modules_sections_and_references(pillar: tuple[Path, Path]) -> None:
     source, dest = pillar
     modules = {m.name: m for m in ic.discover(source, "data-analytics")}

@@ -471,6 +471,17 @@ def discover(source: Path, subject: str, subject_dir: Path | None = None) -> lis
             segs = [_dest_segment(s) for s in lesson.rel_dir]
             lesson.dest = Path(subject, mod.name, *segs, f"{_dest_segment(lesson.src.name)}.md")
         _dedupe_dests(mod.lessons)
+        # A lesson moved into the private mirror here stays private: a re-import must not
+        # bring a public copy back just because the sibling repo still has it.
+        kept = [
+            lesson
+            for lesson in mod.lessons
+            if not (COURSES_DIR / overlay.PRIVATE / lesson.dest).exists()
+        ]
+        if len(kept) != len(mod.lessons):
+            mod.lessons = kept
+            for i, lesson in enumerate(mod.lessons):
+                lesson.order = i + 1
     return [m for m in modules.values() if m.lessons or m.readings or m.references]
 
 

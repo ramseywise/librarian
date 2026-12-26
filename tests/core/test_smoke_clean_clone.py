@@ -21,7 +21,7 @@ _spec.loader.exec_module(smoke)
 # replies given on the command line (one per call; the last one repeats).
 FAKE_SERVER = textwrap.dedent(
     """
-    import json, sys
+    import json, sys, time
 
     replies = json.loads(sys.argv[1])
     tools = json.loads(sys.argv[2])
@@ -42,6 +42,8 @@ FAKE_SERVER = textwrap.dedent(
             calls += 1
             if reply == "EXIT":
                 sys.exit(3)
+            if reply == "SLOW":
+                time.sleep(30)
             if reply == "GARBAGE":
                 print("loading model...", flush=True)
                 continue
@@ -109,6 +111,13 @@ def test_an_index_that_never_finishes_fails(tmp_path: Path) -> None:
 def test_an_empty_answer_fails(tmp_path: Path) -> None:
     with pytest.raises(smoke.SmokeError, match="no results"):
         _run(tmp_path, [""], timeout_s=3.0)
+
+
+def test_a_retry_that_runs_past_the_deadline_still_reports_no_results(tmp_path: Path) -> None:
+    # Under load the last retry can straddle the deadline: the failure is the empty answer the
+    # server already gave, not which call happened to be in flight when time ran out.
+    with pytest.raises(smoke.SmokeError, match=r"no results.*still building"):
+        _run(tmp_path, ["The index is still building.", "SLOW"], timeout_s=3.0)
 
 
 def test_a_tool_error_fails(tmp_path: Path) -> None:
