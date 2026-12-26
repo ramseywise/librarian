@@ -1,7 +1,7 @@
 # Status: what is built, and what has been checked
 
 As of 2026-12-17 (`main` as of 2026-12-15); rows were last read one by one on 2026-11-17. Commit ids were
-replaced by their dates on 2026-12-26, before the history was rewritten to one commit; a CI run number still
+replaced by their dates on 2026-12-26, ahead of the planned rewrite of the history to one commit; a CI run number still
 identifies its run. Plan:
 `.claude/docs/plans/2026-11-07-multi-user-production.md`.
 
