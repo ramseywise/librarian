@@ -95,7 +95,7 @@ jobs:
     # fails the PR and not the release. Not gated by `changes`: a content-only PR touches no src/.
     # No `api` extra: links, chapters and tiers read only what notes link themselves (tiers drops
     # embedding neighbours), so the result does not depend on a model or a cached vector store.
-    # crosswalk is left out until it passes on main.
+    # The same checks content-release.yml gates on run here too (drills, quiz, manifest, crosswalk).
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -106,6 +106,7 @@ jobs:
       - run: uv run librarian courses check drills
       - run: uv run librarian courses check quiz
       - run: uv run librarian courses check manifest
+      - run: uv run librarian courses check crosswalk
       - run: uv run librarian courses check links
       - run: uv run librarian courses check chapters --all --strict
       - run: uv run librarian courses check tiers

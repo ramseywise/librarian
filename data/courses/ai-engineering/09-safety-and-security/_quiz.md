@@ -30,15 +30,15 @@ questions:
     a dual-LLM split or human approval on the sink.'
 - id: h3
   topic: prompt-injection
-  prompt: The course frames prompt injection as a source-to-sink problem, where you contain it and do not detect it.
-    Which answer to an interview question on injection is explicitly called wrong?
+  prompt: Prompt injection is a source-to-sink problem, so you contain it and do not merely detect it.
+    Which answer to an interview question on injection is wrong?
   options:
   - Any answer proposing capability restriction
   - Detection-only answers
   - Answers naming the dual-LLM pattern
   - Answers that mention human approval gates
   answer: Detection-only answers
-  explanation: 'The course''s framing is that injection is contained, not detected, so an answer that only detects
+  explanation: 'The framing is that injection is contained, not detected, so an answer that only detects
     is the one called wrong. Trace the untrusted *source* to the dangerous *sink* and cut the path: capability restriction,
     dual-LLM, human approval on the sink.'
 - id: h4

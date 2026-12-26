@@ -153,6 +153,9 @@ cards:
 - front: Can a general VLM read an engineering drawing?
   back: Numbers better than symbols. On seven drawings, GPT-4o's dimension recall was 92.68 counting repeats as matches, and its recall on feature control frames, present in three of them, was 0. The evidence is small and dates fast, so test on your own drawings and score per field.
   lesson: ai-engineering/08-multimodal-engineering/notes/02-document-understanding
+- front: What does a partly converted document need?
+  back: 'A per-page error record: which pages fell back to the original after a rejected LLM rewrite or a failed route, and how many rewrites were rejected on each. Without it, a document with a quarter of its tables unrepaired reads as clean.'
+  lesson: ai-engineering/08-multimodal-engineering/notes/02-document-understanding
 - front: Why route per page?
   back: Page cost varies by more than an order of magnitude. Skipping OCR and table models on simple pages saves most of the compute, and logging the route tells you what changed when accuracy moves.
   lesson: ai-engineering/08-multimodal-engineering/notes/02-document-understanding
@@ -187,7 +190,7 @@ cards:
   back: Summaries reuse text infrastructure and beat single CLIP vectors in Riedler and Langer's test, at a per-element vision cost. Patch-level embeddings beat summaries on visually rich pages in ColPali's benchmark, at a storage cost.
   lesson: ai-engineering/08-multimodal-engineering/notes/03-multimodal-rag
 - front: What is MaxSim?
-  back: For each query token, take the highest similarity across all document vectors, then sum over query tokens. It rewards a sharp local match, and averaging can't erase it.
+  back: 'For each query token, take the highest similarity across all document vectors, then sum over query tokens. It rewards a sharp local match, and averaging can''t erase it. The sum grows with the number of query tokens, so divide by query length before applying a temperature or a threshold: at commit 97487f8871ff, ColPali''s late-interaction losses do this by default (`normalize_scores=True`, dividing by the count of non-zero query tokens).'
   lesson: ai-engineering/08-multimodal-engineering/notes/03-multimodal-rag
 - front: How do you make late interaction affordable?
   back: Pool neighbouring patches, quantise values, and use a cheap first stage so that late interaction only reranks a few hundred candidates.

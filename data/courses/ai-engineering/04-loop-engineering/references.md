@@ -38,6 +38,7 @@ source: learn-ai-engineering/ai-engineering/04-loop-engineering/references.md
 | Source | Why read it | Maps to |
 |---|---|---|
 | TimeCopilot, [`agent.py`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/agent.py#L113) and [`forecaster.py`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3f/timecopilot/forecaster.py#L372) at `829a1293bf3f` | A model-written `is_better_than_seasonal_naive` boolean is the retry gate, and the cross-validation tool runs one window by default | [03](notes/03-the-scorekeeper.md) |
+| browser-use, [`loop.py` `check_delivery`](https://github.com/browser-use/browser-use/blob/9eee74e3a830/browser_use/agent/loop.py#L265-L301) at `9eee74e3a830` | A deterministic check on the final answer (placeholder, links to files that do not exist) that sends the model back once; the incident its comment cites is self-reported | [09](notes/09-failure-modes-and-guardrails.md#check-the-final-answer-once) |
 | cobusgreyling, [`loop-engineering` `canary.ts`](https://github.com/cobusgreyling/loop-engineering/blob/f10a68d4488b/tools/loop-drill/src/canary.ts#L1-L19) at `f10a68d4488b` | A clean tree must be accepted and each one-bug mutant rejected; a setup failure is not scored as a catch | [03](notes/03-the-scorekeeper.md#test-the-scorekeeper-itself) |
 
 ## AI Papers of the Week

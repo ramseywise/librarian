@@ -50,6 +50,7 @@ sources:
 - MDN, aria-busy — https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy
 - 'W3C, Understanding WCAG 2.2: Pause, Stop, Hide — https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html'
 - 'W3C, Understanding WCAG 2.2: Status Messages — https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html'
+- assistant-ui, ApprovalCard tests at 1a44e898326d — https://github.com/assistant-ui/assistant-ui/blob/1a44e898326d/packages/ui/src/components/react/assistant-ui/elements/approval-card.test.tsx
 confidence: medium
 cleaned: 2026-11-02
 source: learn-ai-engineering/programming/frontend-and-ux/notes/05-ai-interfaces.md
@@ -411,6 +412,8 @@ The lab's own limit: its chat doesn't parse Markdown, so people see literal aste
 ## Feedback and control
 
 [PAIR on feedback](https://pair.withgoogle.com/chapter/feedback-controls/) separates implicit signals from explicit ones, and says to tell people what their feedback is for. A thumbs-down with no visible effect teaches people that it's decoration. An abandoned answer, a retry, a handoff and a copy are also signals, available without asking anyone for anything. Connect them to your [evaluation](../../../generative-ai/08-eval/notes/06-evaluating-agents.md) and [observability](../../../generative-ai/06-observability/notes/05-support-agent-observability.md). The lab has no feedback control, which is a gap you could fill.
+
+For an approval card, a related question is what closing it means. G8 asks for efficient dismissal, and an approval is the place where dismissal must not be read as an answer. In assistant-ui's `ApprovalCard` (`assistant-ui/assistant-ui` at `1a44e898326d`, [`approval-card.test.tsx`](https://github.com/assistant-ui/assistant-ui/blob/1a44e898326d/packages/ui/src/components/react/assistant-ui/elements/approval-card.test.tsx)), a test named "never denies on Escape" asserts that the deny handler isn't called when Escape is pressed on an open request. Another asserts that after the person clicks "Allow once", focus moves to the status element that announces the receipt. That is one library's design stance, checked by its own tests, and it comes with no outcome data. The approval stays pending until a person chooses, and the receipt tells them, and a screen reader, what was decided. See [application patterns](../../../generative-ai/07-agentic-applications/notes/06-application-patterns.md#pitfalls).
 
 ## The guidelines as a review
 

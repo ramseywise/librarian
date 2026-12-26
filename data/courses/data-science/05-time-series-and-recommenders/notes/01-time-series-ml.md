@@ -442,7 +442,7 @@ print("fewest windows for 90%%: %d" % next(n for n in range(1, 100) if rank(n, 0
 fewest windows for 90%: 9
 ```
 
-Two windows, `statsforecast`'s default, give two errors per horizon step, and the third smallest of two does not exist, so a 90% interval is not available however the errors look. You need at least nine windows. The guarantee also assumes the errors are exchangeable, and a time series breaks that: Xu and Xie write that the assumption "is hardly reasonable for time series" and give an interval with an asymptotic, not finite-sample, coverage guarantee under their own assumptions on the error process ([Xu and Xie, ICML 2021](https://arxiv.org/abs/2010.09107), section 1.2 and 3.1). So check coverage per fold here too.
+Two windows, `statsforecast`'s default, give two errors per horizon step, and the third smallest of two does not exist, so no interval built from them can promise 90% however the errors look. The library still returns one: at commit 16c33ee2bf9a it clips the rank to the number of scores, so you get the largest error as the margin and an interval that looks like a 90% one but carries no 90% guarantee. You need at least nine windows. The guarantee also assumes the errors are exchangeable, and a time series breaks that: Xu and Xie write that the assumption "is hardly reasonable for time series" and give an interval with an asymptotic, not finite-sample, coverage guarantee under their own assumptions on the error process ([Xu and Xie, ICML 2021](https://arxiv.org/abs/2010.09107), section 1.2 and 3.1). So check coverage per fold here too.
 
 ## Case: forecasting each segment's cash flow
 

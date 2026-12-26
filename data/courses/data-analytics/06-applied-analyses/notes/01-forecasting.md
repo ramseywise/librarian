@@ -348,10 +348,14 @@ print(by_model.to_string())
 ```
 
 ```text
-INTERVAL_OUTPUT
+                       mean  median  coverage
+model
+Harmonic regression   637.0   511.0      93.0
+Prophet               604.0   343.0      74.8
+STL + ETS            1259.0   556.0      47.6
 ```
 
-Report the score beside coverage, not instead of it. A model can post a good score on a wide band that covers too much, and coverage is what tells you so.
+STL plus ETS has the worst mean by a factor of two, and its median is close to the harmonic model's, so its score comes from the weeks it missed. Report the score beside coverage, not instead of it. A model can post a good score on a wide band that covers too much, and coverage is what tells you so.
 
 We will not use the model's interval for the staffing decision, as it turns out. We can do better with the backtest errors directly, which is also the idea behind conformal intervals: see [Conformal intervals from backtest errors](../../../data-science/05-time-series-and-recommenders/notes/01-time-series-ml.md#conformal-intervals-from-backtest-errors) for how many backtest windows a given level needs.
 

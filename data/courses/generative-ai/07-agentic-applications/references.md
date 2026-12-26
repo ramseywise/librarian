@@ -147,6 +147,7 @@ Links and prices were checked on 2026-11-01. Prices change, so confirm before yo
 | | OpenAI, [*Harness engineering*](https://openai.com/index/harness-engineering/): a field report on software built by agents | — |
 | | [FunASR](https://github.com/modelscope/FunASR): open ASR toolkit for the cascaded voice pipeline in 03 | 03 |
 | | [500 AI/ML/DL/CV/NLP projects with code](https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code): project idea bank | — |
+| | assistant-ui, [ApprovalCard tests](https://github.com/assistant-ui/assistant-ui/blob/1a44e898326d/packages/ui/src/components/react/assistant-ui/elements/approval-card.test.tsx) at `1a44e898326d`: Escape never denies an open approval; one library's stance, no outcome data | 06 |
 
 ---
 

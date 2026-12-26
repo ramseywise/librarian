@@ -261,6 +261,7 @@ Prices are as the course pages stated them on 2026-11-01. DeepLearning.AI's word
 | | [Model Context Protocol](https://modelcontextprotocol.io/) | 02, 05 |
 | | [A2A protocol](https://a2a-protocol.org/) | 05 |
 | | Andrew Ng, [*Agentic design patterns*](https://www.deeplearning.ai/the-batch/how-agents-can-improve-llm-performance/) (The Batch, 2024) | 04 |
+| | [OneCLI README](https://github.com/onecli/onecli/blob/dfe3aa844b6a/README.md) at `dfe3aa844b6a`: credential-proxy guarantees, all self-reported | 07 |
 
 ## From the curated list
 
