@@ -173,8 +173,8 @@ Li's *AI Agents in Depth* ([ch. 10](https://github.com/bojieli/ai-agent-book/blo
 
 ### Shared vs. isolated context
 
-![Shared Context vs. Non-Shared Context](../assets/sources/images/li-ai-agents-in-depth-fig10-1.svg)
-*Image Source: Li, AI Agents in Depth, ch. 10, Fig. 10-1 (Apache-2.0)*
+![Three phases share one conversation history, while three isolated agents each keep their own window and pass only files.](../assets/images/shared-vs-isolated-context.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter10.md) (2026), Fig. 10-1.*
 
 The analogy is threads vs. processes. Agents with shared context see one trajectory, like threads sharing memory; nothing is lost in transfer, but everything accumulates. Isolated agents each have their own window, like processes, and communicate only through what they explicitly pass.
 

@@ -51,8 +51,8 @@ The framing comes from OpenAI's GPT-Live launch (2026). It matches the three gen
 
 ### Paradigm 1: the cascaded pipeline
 
-![Latency waterfall for a serial response](../assets/sources/images/li-ai-agents-in-depth-fig6-7.svg)
-*Figure 6-7, Latency waterfall for a serial response. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (Apache-2.0).*
+![Two stacked bars showing five serial voice-pipeline stages adding up to 950 ms at best and 2300 ms at worst, with a line at 2 s.](../assets/images/serial-latency-best-vs-worst.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (2026), Fig. 6-7.*
 
 **The latency budget (fully serial, short reply, no reasoning):**
 
@@ -164,8 +164,8 @@ The arc: VAD guesses turns from silence → streaming perception guesses them fr
 
 ## Thinking architectures: real-time vs. deep thought
 
-![Fast/slow thinking architecture and design alternatives](../assets/sources/images/li-ai-agents-in-depth-fig6-10.svg)
-*Figure 6-10, Fast/slow thinking architecture and design alternatives. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (Apache-2.0).*
+![A three-row comparison of independent fast and slow models, a fast model advised by a slow one, and a single unified model, each with its failure mode.](../assets/images/fast-slow-thinking-options.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (2026), Fig. 6-10.*
 
 Users want millisecond responses. Hard questions need seconds. Cascaded and end-to-end systems face this equally. Three solutions coexist. **Solutions 1 and 2 use two independent models and can sit on top of a cascade. Only Solution 3 internalizes reasoning.**
 
@@ -213,8 +213,8 @@ There are two ways to build it:
 
 ## Computer Use
 
-![Set-of-Mark vs. Structured Element Indexing (browser-use implementation)](../assets/sources/images/li-ai-agents-in-depth-fig6-13.svg)
-*Figure 6-13, Set-of-Mark vs. Structured Element Indexing (browser-use implementation). From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (Apache-2.0).*
+![Flow from reading the page structure to numbering elements, sending a marked screenshot and element list, and clicking the element the model names.](../assets/images/structured-element-indexing.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (2026), Fig. 6-13.*
 
 The **perceive-think-act loop**:
 1. Screenshot.

@@ -1,7 +1,7 @@
 """Presenter settings — replaces the missing core.config.agent_settings module.
 
 Same reason as etl/researcher/_settings.py: src/librarian/tools/presenter/ was copied in from
-another repo (commit 7a3a174) that had a core/ package; core/ has never existed
+another repo (2026-04-25) that had a core/ package; core/ has never existed
 here, so every presenter entry point died at import. Defaults below are taken
 from the call sites, which read these attributes and nothing else.
 """

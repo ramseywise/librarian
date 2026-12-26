@@ -342,8 +342,8 @@ parts:
         beat: problem
         kicker: A design dimension
         title: Should the agents share a context?
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig10-1.svg
-        caption: Li, AI Agents in Depth, ch. 10, Fig. 10-1 (Apache-2.0)
+        image: ../assets/images/shared-vs-isolated-context.svg
+        caption: "Drawn for this course, after Li, AI Agents in Depth, ch. 10, Fig. 10-1"
         bullets:
           - "**Shared:** one trajectory, like threads; nothing lost, everything accumulates"
           - "**Isolated:** own window, like processes; only what is passed"

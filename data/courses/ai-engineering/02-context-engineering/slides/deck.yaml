@@ -160,8 +160,8 @@ parts:
         beat: fundamentals
         kicker: The anatomy
         title: Six kinds of content compete for one window
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig2-1.svg
-        caption: "Li, AI Agents in Depth (2026), Fig. 2-1 (Apache-2.0)"
+        image: ../assets/images/context-window-stack.svg
+        caption: "Drawn for this course, after Li, AI Agents in Depth (2026), Fig. 2-1"
         bullets:
           - "**System prompt:** role, framing, constraints"
           - "**Tool definitions:** resident on every call"
@@ -233,8 +233,8 @@ parts:
         beat: fundamentals
         kicker: Ordering
         title: The cache is a prefix match, so stable goes first
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig2-10.svg
-        caption: "Li, AI Agents in Depth (2026), Fig. 2-10 (Apache-2.0)"
+        image: ../assets/images/prompt-cache-prefix.svg
+        caption: "Drawn for this course, after Li, AI Agents in Depth (2026), Fig. 2-10"
         bullets:
           - "The first differing token invalidates **everything after it**"
           - "Order: system, tools, stable memory, then retrieved, history, state, query"
@@ -460,8 +460,8 @@ parts:
         beat: pitfalls
         kicker: The evidence
         title: A chunk out of context does not know what it says
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig3-14.svg
-        caption: "Li, AI Agents in Depth (2026), Fig. 3-14 (Apache-2.0)"
+        image: ../assets/images/contextual-retrieval-index-time.svg
+        caption: "Drawn for this course, after Li, AI Agents in Depth (2026), Fig. 3-14"
         bullets:
           - "\"Q2 revenue grew 3%\": which company, which year?"
           - An LLM writes a short prefix per chunk; index prefix and chunk
@@ -616,8 +616,8 @@ parts:
         beat: problem
         kicker: Memory
         title: Memory only matters once it enters a window
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig3-3.svg
-        caption: "Li, AI Agents in Depth (2026), Fig. 3-3 (Apache-2.0)"
+        image: ../assets/images/mem0-write-time-vs-read-time.svg
+        caption: "Drawn for this course, after Li, AI Agents in Depth (2026), Fig. 3-3"
         bullets:
           - Extract candidate facts; match against existing memories
           - "An LLM picks **ADD, UPDATE, DELETE or NOOP**"

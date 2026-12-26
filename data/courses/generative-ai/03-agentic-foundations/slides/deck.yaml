@@ -119,8 +119,8 @@ parts:
         beat: fundamentals
         title: "Agent = Model + Context + Tools, run in a loop"
         recall: What are the parts of an agent?
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig1-1.svg
-        caption: The agent-environment loop and the model-harness structure (Bojie Li, AI Agents in Depth, 2026, Fig. 1)
+        image: ../assets/images/agent-environment-loop.svg
+        caption: "The agent-environment loop inside the harness (drawn for this course, after Li, AI Agents in Depth, 2026, Fig. 1-1)"
         bullets:
           - "**Model:** decides what to do next."
           - "**Context:** everything it can see when it decides."
@@ -252,8 +252,8 @@ parts:
         beat: fundamentals
         title: An agent can change itself at three timescales
         recall: In what three ways does an agent learn?
-        image: ../assets/sources/images/li-ai-agents-in-depth-fig1-2.svg
-        caption: Three levels of agent capability updates (Bojie Li, AI Agents in Depth, 2026, Fig. 1-2)
+        image: ../assets/images/update-paths-timescale.svg
+        caption: "Three paths for updating an agent (drawn for this course, after Li, AI Agents in Depth, 2026, Fig. 1-2)"
         bullets:
           - "**Context:** this task only. Fast and cheap."
           - "**External artifacts:** prompts, skills and code. Across tasks and auditable."

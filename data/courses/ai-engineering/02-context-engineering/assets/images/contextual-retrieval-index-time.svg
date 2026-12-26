@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440"><title>Contextual retrieval at index time</title><desc>An LLM adds a short context prefix to each chunk before indexing, so an ambiguous chunk becomes matchable.</desc><rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14" text-anchor="middle">
+<g stroke="#3e4c59" stroke-width="1.5">
+<rect x="30" y="30" width="170" height="80" rx="8" fill="#f5f7fa"/>
+<rect x="240" y="30" width="230" height="80" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="510" y="30" width="180" height="80" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="730" y="30" width="200" height="80" rx="8" fill="#f5f7fa"/>
+<rect x="30" y="180" width="430" height="150" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+<rect x="500" y="180" width="430" height="150" rx="8" fill="#dcfce7" stroke="#15803d"/>
+<rect x="30" y="370" width="900" height="50" rx="8" fill="#f5f7fa"/>
+<g fill="none" marker-end="url(#a)"><path d="M200,70 H238"/><path d="M470,70 H508"/><path d="M690,70 H728"/></g></g>
+<text x="115" y="64">One chunk</text><text x="115" y="84" fill="#52606d">cut from a document</text>
+<text x="355" y="64">LLM writes a prefix</text><text x="355" y="84" fill="#52606d">document is a cached prefix</text>
+<text x="600" y="64">Prefix + chunk</text><text x="600" y="84" fill="#52606d">stored as one text</text>
+<text x="830" y="64">Index</text><text x="830" y="84" fill="#52606d">BM25 and embeddings</text>
+<text x="30" y="156" fill="#52606d" text-anchor="start">What the index holds for the same chunk</text>
+<text x="245" y="212" font-weight="bold" font-size="18">Chunk alone</text>
+<text x="245" y="246">"Q2 revenue grew 3%, driven by</text><text x="245" y="266">new product lines"</text>
+<text x="245" y="300" fill="#52606d">Which company? Which year? Matches many reports.</text>
+<text x="715" y="212" font-weight="bold" font-size="18">With the prefix</text>
+<text x="715" y="238">"From ACME Corp's 2025 Q2 report, KPI section:"</text><text x="715" y="258">"Q2 revenue grew 3%, driven by new product lines"</text>
+<text x="715" y="292" fill="#52606d">BM25 matches ACME and 2025 Q2;</text><text x="715" y="312" fill="#52606d">the embedding carries the context.</text>
+<text x="480" y="400">Top-20 retrieval failures fall 49% (contextual embeddings + BM25), 67% with a reranker added (Anthropic).</text>
+</g></svg>

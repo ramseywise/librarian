@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560">
+<title>Roles linked by the documents they hand on</title>
+<desc>Five software roles each write a fixed-format document that the next role reads, with no manager; failed tests send a bug report back to the engineers.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<g fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"><rect x="60" y="30" width="240" height="64" rx="8"/><rect x="60" y="136" width="240" height="64" rx="8"/><rect x="60" y="242" width="240" height="64" rx="8"/><rect x="60" y="348" width="240" height="64" rx="8"/><rect x="60" y="454" width="240" height="64" rx="8"/></g>
+<g fill="#dcfce7" stroke="#15803d" stroke-width="1.5"><rect x="380" y="30" width="230" height="64" rx="8"/><rect x="380" y="136" width="230" height="64" rx="8"/><rect x="380" y="242" width="230" height="64" rx="8"/><rect x="380" y="348" width="230" height="64" rx="8"/><rect x="380" y="454" width="230" height="64" rx="8"/></g>
+<g font-size="18" font-weight="bold"><text x="80" y="58">Product manager</text><text x="80" y="164">Architect</text><text x="80" y="270">Project manager</text><text x="80" y="376">Engineers (several)</text><text x="80" y="482">QA engineer</text></g>
+<g fill="#52606d"><text x="80" y="80">turns the request into a spec</text><text x="80" y="186">chooses stack and interfaces</text><text x="80" y="292">splits work by file and module</text><text x="80" y="398">one module each</text><text x="80" y="504">writes and runs tests</text></g>
+<g font-weight="bold"><text x="400" y="58">PRD</text><text x="400" y="164">Design</text><text x="400" y="270">Task list</text><text x="400" y="376">Source code</text><text x="400" y="482">Test report</text></g>
+<g fill="#52606d"><text x="400" y="80">features, stories, criteria</text><text x="400" y="186">API, schema, stack</text><text x="400" y="292">order and owners</text><text x="400" y="398">src/</text><text x="400" y="504">pass or fail</text></g>
+<g stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M300 62 L378 62"/><path d="M300 168 L378 168"/><path d="M300 274 L378 274"/><path d="M300 380 L378 380"/><path d="M300 486 L378 486"/>
+<path d="M495 94 L495 115 L180 115 L180 134"/><path d="M495 200 L495 221 L180 221 L180 240"/><path d="M495 306 L495 327 L180 327 L180 346"/><path d="M495 412 L495 433 L180 433 L180 452"/>
+</g>
+<path d="M60 486 L30 486 L30 380 L58 380" stroke="#b91c1c" stroke-width="1.5" fill="none" marker-end="url(#r)"/>
+<rect x="670" y="30" width="260" height="250" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="690" y="60" font-size="18" font-weight="bold">Why it holds together</text>
+<g fill="#52606d"><text x="690" y="90">No manager: the order is the</text><text x="690" y="110">chain itself.</text>
+<text x="690" y="145">Each role writes one fixed</text><text x="690" y="165">format; the next reads the</text><text x="690" y="185">document, not the reasoning.</text>
+<text x="690" y="220">A role can be swapped if its</text><text x="690" y="240">output format stays the same.</text></g>
+<g fill="#b91c1c"><text x="670" y="330">Red path: a failed test sends a</text><text x="670" y="350">bug report back to the engineer</text><text x="670" y="370">who owns that module.</text></g>
+</g></svg>

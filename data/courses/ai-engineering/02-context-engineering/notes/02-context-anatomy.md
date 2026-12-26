@@ -30,8 +30,8 @@ An agent can have the right facts and still fail because they sit in the wrong p
 
 ## The components
 
-![Overview of the Context Window Composition](../assets/sources/images/li-ai-agents-in-depth-fig2-1.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Figure 2-1: Overview of the Context Window Composition (Apache-2.0)*
+![Seven context components stacked from the start of the window to the current turn, coloured by whether they are prepared in advance, pulled from stores or change every turn.](../assets/images/context-window-stack.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Fig. 2-1.*
 
 A context window at inference time is composed of, roughly in order:
 
@@ -75,8 +75,8 @@ Test for this layer: *if it isn't true in nearly every task, it doesn't belong h
 
 ### Layer 2 — On-demand knowledge
 
-![Skills Progressive Disclosure Mechanism](../assets/sources/images/li-ai-agents-in-depth-fig2-11.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Figure 2-11: Skills Progressive Disclosure Mechanism (Apache-2.0)*
+![Three boxes left to right showing skill metadata always resident, the main skill file loaded on a task match, and sub-documents loaded one step at a time.](../assets/images/skill-disclosure-steps.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Fig. 2-11.*
 
 Reusable procedures and domain knowledge relevant only to certain tasks: skills, playbooks, deployment procedures, evaluation methodologies, debugging checklists, API-specific instructions, long reference docs.
 
@@ -124,8 +124,8 @@ This layer is the answer to prompt-altitude drift. "The agent keeps doing X" is 
 
 ## Ordering: stable before dynamic
 
-![Prompt Cache: Reusing the Prefix KV Cache Across Requests](../assets/sources/images/li-ai-agents-in-depth-fig2-10.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Figure 2-10: Prompt Cache: Reusing the Prefix KV Cache Across Requests (Apache-2.0)*
+![Three request strips where the second reuses the cached prefix and the third, with a timestamp added at the start, recomputes everything, with hit and miss costs below.](../assets/images/prompt-cache-prefix.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Fig. 2-10.*
 
 Ordering is not cosmetic — it determines cache economics and attention placement.
 
@@ -181,8 +181,8 @@ Position bias, the attention sink on the first token, and the "triangle" pattern
 
 ## Runtime state: the agent status bar
 
-![Agent Status Bar Architecture](../assets/sources/images/li-ai-agents-in-depth-fig2-14.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Figure 2-14: Agent Status Bar Architecture (Apache-2.0)*
+![Two columns with the same trajectory, where the model without a status block must count calls itself and the one with a status block reads the count at the end.](../assets/images/status-block-before-after.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) (2026), Fig. 2-14.*
 
 The **status bar** is a short, structured block that the *harness* appends at the end of the context each turn, much like a phone's clock, battery and signal row. It is distinct from the system prompt, which is the fixed manual. The status bar is the live dashboard.
 

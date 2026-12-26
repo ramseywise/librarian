@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400">
+<title>SFT first, then RL</title>
+<desc>SFT fixes the output form, a switch point follows, and RL then improves strategy; skipping SFT leaves RL with no reward to compute.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3e4c59"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<rect x="30" y="30" width="300" height="150" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="50" y="62" font-size="18" font-weight="bold">1. SFT: learn the form</text>
+<text x="50" y="94">Imitates good demonstrations</text>
+<text x="50" y="116">Output becomes valid JSON / tool calls</text>
+<text x="50" y="150" fill="#52606d">Too much: model sticks to its demos</text>
+<rect x="380" y="55" width="200" height="100" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="480" y="86" font-size="18" font-weight="bold" text-anchor="middle">Switch when</text>
+<text x="480" y="110" text-anchor="middle">format is stable and more</text>
+<text x="480" y="130" text-anchor="middle">demos stop helping</text>
+<rect x="630" y="30" width="300" height="150" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="650" y="62" font-size="18" font-weight="bold">2. RL: learn the strategy</text>
+<text x="650" y="94">Optimizes a task reward on its</text>
+<text x="650" y="116">own outputs, so it can find moves</text>
+<text x="650" y="138">no demo showed</text>
+<line x1="330" y1="105" x2="378" y2="105" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="580" y1="105" x2="628" y2="105" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="30" y="226" font-size="18" font-weight="bold">What if we skip SFT?</text>
+<rect x="30" y="246" width="190" height="64" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="125" y="284" text-anchor="middle">Base model, loose text</text>
+<rect x="265" y="246" width="190" height="64" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="360" y="284" text-anchor="middle">Output can't be parsed</text>
+<rect x="500" y="246" width="190" height="64" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="595" y="284" text-anchor="middle">No reward to compute</text>
+<rect x="735" y="246" width="195" height="64" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="832" y="284" text-anchor="middle">RL learns from noise</text>
+<line x1="220" y1="278" x2="263" y2="278" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#r)"/>
+<line x1="455" y1="278" x2="498" y2="278" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#r)"/>
+<line x1="690" y1="278" x2="733" y2="278" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#r)"/>
+<text x="30" y="355" fill="#52606d">Rule of thumb: SFT memorizes the demo distribution, RL generalizes the strategy.</text>
+</g></svg>

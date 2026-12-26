@@ -42,8 +42,8 @@ Upstream labs: [1-2 web-search-agent](https://github.com/bojieli/ai-agent-book/t
 
 ### How agents learn
 
-![Three Levels of Agent Capability Updates](../assets/sources/images/li-ai-agents-in-depth-fig1-2.svg)
-*Figure 1-2, Three Levels of Agent Capability Updates. From Li, [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter1.md) (Apache-2.0).*
+![A table of three ways an agent learns, contextual adaptation, external artifacts and parameters, compared by where the update lives, how long it lasts and what it suits.](../assets/images/update-paths-timescale.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter1.md) (2026), Fig. 1-2.*
 
 Agents learn in three ways, which differ in where the update lives and how long it lasts:
 

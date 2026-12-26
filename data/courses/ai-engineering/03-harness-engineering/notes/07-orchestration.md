@@ -262,8 +262,8 @@ Collaboration tools reduce to a small set of primitives: `spawn` and `cancel`, `
 
 ## Asynchronous agents: events and safe points
 
-![Three ways to handle an event that arrives mid-task: cancel and restart, queue until a safe point, or run in parallel](../assets/sources/images/li-ai-agents-in-depth-fig6-2.svg)
-*Image Source: Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (2026), Fig. 6-2 (Apache-2.0)*
+![Three timelines: an interrupt aborts the current step and triggers a new call, a routine message waits for the next safe point, an independent query is answered in a side session while the main task runs](../assets/images/mid-task-event-handling.svg)
+*Figure drawn for this course, after Li, [AI Agents in Depth](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter6.md) (2026), Fig. 6-2.*
 
 A resident agent receives user messages, tool results, timers, webhooks and messages from other agents, all at unpredictable times. Li's model (ch. 4) is an **event loop**: each iteration drains a batch of events from the queue, appends them to the trajectory, calls the LLM once, and runs the tools it chose. Events are consumed **only at safe points**, meaning the end of a reasoning stretch or a tool return, never mid-step. Cancellation is checked at safe points too, the same discipline as Go's `ctx.Done()`.
 

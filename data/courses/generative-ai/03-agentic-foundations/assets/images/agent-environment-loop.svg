@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>Agent and environment loop</title>
+<desc>An environment sends observations into the context of an agent, whose harness wraps context, model and tools, and the tools send actions back.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<rect x="30" y="100" width="200" height="190" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="130" y="135" text-anchor="middle" font-size="18" font-weight="bold">Environment</text>
+<text x="130" y="170" text-anchor="middle">files, databases</text>
+<text x="130" y="192" text-anchor="middle">web, APIs, apps</text>
+<text x="130" y="214" text-anchor="middle">users, other agents</text>
+<text x="130" y="252" text-anchor="middle" fill="#52606d">changes state when</text>
+<text x="130" y="272" text-anchor="middle" fill="#52606d">an action lands</text>
+
+<rect x="350" y="50" width="580" height="290" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="370" y="82" font-size="18" font-weight="bold">Harness</text>
+<text x="370" y="104" fill="#52606d">runs the loop, tracks state, checks permissions,</text>
+<text x="370" y="124" fill="#52606d">verifies results and corrects</text>
+<text x="370" y="316" fill="#52606d">agent = model + context + tools, run inside the harness</text>
+
+<rect x="370" y="160" width="160" height="110" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="450" y="205" text-anchor="middle" font-size="18" font-weight="bold">Context</text>
+<text x="450" y="232" text-anchor="middle">what the model</text>
+<text x="450" y="251" text-anchor="middle">can see</text>
+<rect x="570" y="160" width="160" height="110" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="650" y="205" text-anchor="middle" font-size="18" font-weight="bold">Model</text>
+<text x="650" y="232" text-anchor="middle">decides the</text>
+<text x="650" y="251" text-anchor="middle">next step</text>
+<rect x="770" y="160" width="140" height="110" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="840" y="205" text-anchor="middle" font-size="18" font-weight="bold">Tools</text>
+<text x="840" y="232" text-anchor="middle">what it can</text>
+<text x="840" y="251" text-anchor="middle">do</text>
+<g stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M230 215 H370"/>
+<path d="M530 215 H570"/>
+<path d="M730 215 H770"/>
+<path d="M840 270 V385 H130 V290"/>
+</g>
+<text x="300" y="203" text-anchor="middle">observation</text>
+<text x="500" y="377" text-anchor="middle">action</text>
+</g>
+</svg>
