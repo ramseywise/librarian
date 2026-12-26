@@ -1,5 +1,4 @@
-{"date": "2026-11-05", "op": "ingest", "detail": "data/raw/web/ (8 files) -> 6 new, 15 updated, 74 links, 0 conflicts"}
-{"date": "2026-11-08", "op": "ingest", "detail": "data/raw/papers/ (10 files) -> 11 new, 18 updated, 75 links, 0 conflicts"}
+{"month": "2026-11", "count": 2, "ops": {"ingest": 2}}
 {"date": "2026-11-08", "op": "ingest", "detail": "data/raw/papers/ (50 files) -> 37 new, 35 updated, 256 links, 0 conflicts"}
 {"date": "2026-11-08", "op": "ingest", "detail": "data/raw/papers/ (50 files) -> 2 new, 59 updated, 34 links, 0 conflicts"}
 {"date": "2026-11-08", "op": "ingest", "detail": "data/raw/papers/ (50 files) -> 31 new, 57 updated, 234 links, 0 conflicts"}
@@ -25,3 +24,8 @@
 {"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 3 new, 12 updated, 29 links, 0 conflicts"}
 {"date": "2026-12-25", "op": "ingest", "detail": "data/raw/youtube/ -> 1 new, 5 updated, 19 links, 0 conflicts"}
 {"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-mem0-add-only-algorithm.md -> 0 new, 1 updated"}
+{"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-repo-audits-part-5.md -> 47 new, 29 updated"}
+{"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-repo-audits-part-3.md -> 29 new, 23 updated"}
+{"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-repo-audits-part-2.md -> 36 new, 41 updated"}
+{"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-repo-audits-part-1.md -> 37 new, 39 updated"}
+{"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-repo-audits-part-4.md -> 46 new, 39 updated"}

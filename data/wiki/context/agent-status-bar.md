@@ -7,6 +7,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--02-context-anatomy.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--05-compression-compaction.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--04-retrieval.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Agent Status Bar
@@ -106,3 +107,4 @@ reasoning or more samples.
 - [[Index-Time Distillation]] — extends (the same idea applied to a corpus)
 - [[Context Failure Modes]] — related (a writable status bar is an injection channel)
 - [[Fast-Slow Thinking Architecture]] — extends (a rolling state line as the text channel between a fast and a slow model)
+- [[Context Warning Hook, Debounced and Advisory]] — extends

@@ -2,7 +2,7 @@
 title: Memory Lifecycle
 tags: [memory, llm, agents, concept]
 summary: "Five stages — represent, store, retrieve, use, update/forget — with the fifth being the one production systems skip, and consolidation designed so a failed merge can roll back instead of losing history."
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--memory.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--memory.md
@@ -10,6 +10,7 @@ sources:
   - data/raw/papers/2026-11-06-ding-2026-always-onagents.md
   - data/raw/papers/2026-11-06-piskala-2026-maple.md
   - data/raw/papers/2026-11-06-xiao-2026-recurrent-harness-agentic-continual-learning.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Memory Lifecycle
@@ -137,3 +138,7 @@ The 2026 papers above:
 - [[AtomMem Atomic-Fact Memory]] — related
 - [[Zero-Mem Zero-Token Memory Operations]] — related
 - [[Persistent Agent Pillars]] — related (seed, feedback and a background "dreaming" job that distils runs into memory; self-reported)
+- [[decay-recomputed-from-undecayed-value]] — related
+- [[disputed-flag-on-retrieved-memory]] — related
+- [[Agent Answer Write-Back Quarantine]] — extends
+- [[Rebuild a Shared Page from Its Surviving Sources]] — extends

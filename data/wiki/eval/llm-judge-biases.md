@@ -2,7 +2,7 @@
 title: LLM Judge Biases
 tags: [eval, judges, llm, concept]
 summary: "Position, verbosity, self-preference, leniency, format/authority and capability limits — the documented ways LLM judges go wrong, each with a mitigation (both-order pairwise, different model family, binary criteria with tricky-FAIL examples), plus the pairwise-vs-pointwise and Elo/Bradley–Terry choices."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--05-llm-as-judge.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--12-failure-modes.md
@@ -14,6 +14,7 @@ sources:
   - data/raw/papers/2026-11-08-gu-2024-survey-llm-as-judge.md
   - data/raw/papers/2026-11-08-llm-engineers-handbook-ch07-evaluating-llms.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # LLM Judge Biases
@@ -127,3 +128,4 @@ Iusztin and Labonne state, with no measurements, three judge faults: a preferenc
 - [[Arena-Hard-Auto and BenchBuilder]] — related (measures self-preference and style effects)
 - [[MT-Bench and Chatbot Arena Judge Agreement]] — extends
 - [[ZenML LLMOps Database]] — related (a production instance of a different-family judge)
+- [[Judge Flip Rate Split into Rerun Noise and Presentation Effect]] — related

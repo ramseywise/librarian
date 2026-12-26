@@ -2,9 +2,10 @@
 title: Cloud Service Deployment
 tags: [infra, pattern]
 summary: A long-running 24/7 hosted service — the same container as single-service plus monitoring, health checks, and env management, chosen when the system must be available without anyone starting it.
-updated: 2026-10-30
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/ai-project-template/skills/project-discovery/reference/deployment-topology.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Cloud Service Deployment
@@ -73,3 +74,4 @@ understates.
 - [[Split Service Deployment]] — extends (when external users need auth)
 - [[Production Hardening Patterns]] — extends (what 24/7 availability actually requires)
 - [[Observability and Runtime Patterns]] — related (the monitoring this rung introduces)
+- [[CI Proves Default Secret Refusal]] — extends

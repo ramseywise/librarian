@@ -2,9 +2,10 @@
 title: Survey Weighting, Raking and Effective Sample Size
 tags: [data-analytics, applied-analyses, pattern]
 summary: Weighting respondents to known population totals (post-stratification or raking) removes only bias carried by the auxiliary variables; it inflates variance by Kish's 1 + L, and the margin must be multiplied by deft and still ignores leftover bias.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--06-applied-analyses--notes--12-surveys-and-sampling-design.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Survey Weighting, Raking and Effective Sample Size
@@ -31,3 +32,4 @@ Deff is the variance ratio to simple random sampling, deft its root. Margin = 1.
 - [[Stratified and Cluster Survey Design]] — prerequisite-for
 - [[Entropy Balancing]] — related
 - [[Matching and Weighting Estimators]] — related
+- [[Weighted Bootstrap by Survey Cycle]] — extends

@@ -2,7 +2,7 @@
 title: Eval Contamination Defenses
 tags: [eval, datasets-and-contamination, llm, pattern]
 summary: "If eval rows reach a model's training data, prompts or index, the score measures memory — public benchmarks fight it with unique multi-source answers, parameterized task templates refilled every run, temporal freshness and canary GUIDs, and each tactic transfers to a private suite."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--03-eval-datasets.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--12-failure-modes.md
@@ -17,6 +17,9 @@ sources:
   - data/raw/papers/2026-11-06-albayaydh-2026-beyond-leaderboard.md
   - data/raw/papers/2026-11-05-shevlane-2023-model-evaluation-extreme-risks.md
   - data/raw/papers/2026-11-08-llm-engineers-handbook-ch07-evaluating-llms.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Eval Contamination Defenses
@@ -136,3 +139,8 @@ Iusztin and Labonne say, with no data, that fine-tuning a base model is unlikely
 - [[GPT-4 Technical Report and Predictable Scaling]] — related
 - [[Deduplicating Training Data (ExactSubstr and NearDup)]] — related (train-test overlap in C4, RealNews and released models)
 - [[Dolma Open Pretraining Corpus]] — related (whole benchmark test sets found inside a pretraining corpus)
+- [[screen-tool-trace-for-answer-lookups]] — related
+- [[dev-and-holdout-query-split]] — extends
+- [[benchmark-self-audit-unchecked-is-not-pass]] — related
+- [[Held-Out Split Spent by Error Analysis]] — related
+- [[Keep the Fix Out of the Workspace]] — extends

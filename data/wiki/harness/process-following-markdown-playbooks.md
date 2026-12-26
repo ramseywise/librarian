@@ -2,7 +2,7 @@
 title: Process-Following with Markdown Playbooks
 tags: [harness, agents, pattern]
 summary: "Monzo's Ops Agent handles operational workflows by pulling a human-readable Markdown process into context, planning from it and updating the plan as tasks finish, and was tested against a simulated environment whose tool calls change state (self-reported)."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
 ---
@@ -45,3 +45,4 @@ The post reports no resolution rate, error rate or comparison against a baseline
 - [[Simulated User Evaluation]] — prerequisite-for (the test method used with it)
 - [[Bounding Agents Rather Than Trusting Them]] — prerequisite-for (escalation and deterministic fallback around the agent)
 - [[Intent-Gated Customer Context]] — related (the same system's context-selection step)
+- [[spec-delta-merge-restates-whole-requirement]] — related

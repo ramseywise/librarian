@@ -2,7 +2,7 @@
 title: Eval Suite Maintenance
 tags: [eval, harness-and-ci, llm, agents, pattern]
 summary: "Fix the evaluation system before changing the agent — a dropped score is a claim about the eval as much as about the agent, and a suite everyone passes is saturated rather than solved."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/claude-docs/akira/docs/product-feasibility.md
@@ -10,6 +10,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--eval-harness.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--eval-harness.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--12-failure-modes.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Eval Suite Maintenance
@@ -165,3 +166,5 @@ prune dead rows, re-calibrate judges, retire metrics nobody acts on.
 - [[Eval Contamination Defenses]] — extends
 - [[Eval Metric Interpretation Pitfalls]] — extends
 - [[Langfuse Platform]] — instance-of (add-from-trace as the regression-fixture path)
+- [[Number Claims Consistency Gate]] — extends
+- [[Executing Notebooks in CI and Scheduled Unpinned Runs]] — related

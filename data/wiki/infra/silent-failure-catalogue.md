@@ -2,7 +2,7 @@
 title: Silent Failure Catalogue
 tags: [infra, llm, reference]
 summary: "A code-review checklist of the ways errors disappear — swallowed exceptions, fallbacks indistinguishable from empty, un-awaited promises, retries that exhaust without surfacing, default values filling absent data — organised around one question for every handler: who finds out, and how?"
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/galactus/docs/sources/dotclaude-silent-failure-hunter.md
   - data/raw/claude-docs/galactus/skills/review-silent-failure/SKILL.md
@@ -350,6 +350,8 @@ sources:
   - data/raw/repos/akira/.claude--docs--reviews--2026-09-15-dis265-activity-date-range.md
   - data/raw/repos/diskoe/.claude--docs--reviews--2026-09-15-dis265-activity-date-range.md
   - data/raw/repos/librarian/.claude--docs--CHANGELOG.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Silent Failure Catalogue
@@ -771,3 +773,6 @@ Defect classes from the earlier review wave that the section above does not alre
 - [[Positive-Only Judge Fixtures Measure Recall]] — related (null-on-error judge contract)
 - [[Transactional Email Sender Setup]] — related (DKIM misalignment and auth-mail throttling fail into the spam folder, not an error)
 - [[Fallback Chain With a Silently Dead Model]] — instance-of (fallback chain hiding a dead model)
+- [[main-branch-failure-single-self-closing-issue]] — related
+- [[compaction-retrigger-loop]] — related
+- [[CI Guards That Cannot Fail]] — related

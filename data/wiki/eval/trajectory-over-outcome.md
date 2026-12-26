@@ -2,7 +2,7 @@
 title: Trajectory Over Outcome
 tags: [eval, agent-eval, agents, concept]
 summary: "Why an agent has to be scored on the path and not just the answer — a correct output from a lucky trajectory is a latent failure, and routing and stopping point are the two decisions an outcome score cannot see."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/articles/2026-07-19-evaluating-ai-agents-deeplearning.md
   - own-prose
@@ -204,3 +204,4 @@ The chapter runs no experiments and all its numbers are illustrative. Its code l
 - [[Golden Set Mechanics]] — related (how the evaluation rows carrying these expected calls are grown and kept)
 - [[MACHIAVELLI Benchmark]] — related (scores trajectories of harms, not only reward)
 - [[MAG-V Trajectory Verification]] — related
+- [[evidence-grade-for-agent-sessions]] — related

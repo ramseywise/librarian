@@ -2,11 +2,12 @@
 title: Direct Preference Optimization
 tags: [llm, concept]
 summary: Training-time technique that fine-tunes a model on human preference pairs (preferred vs rejected responses) without a reward model — replaces PPO/RLHF for preference alignment. Not applicable to API-only models.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/research/evaluation-and-learning/self-learning-agents.md
   - data/raw/papers/2026-11-05-whitehouse-2025-j1.md
   - data/raw/papers/2026-11-07-llm-engineers-handbook-ch06-preference-alignment.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Direct Preference Optimization (DPO)
@@ -83,3 +84,4 @@ DPO belongs at the "Scaled" stage — after the operational learning loop has ac
 - [[J1 Reinforcement-Learned Judge]] — alternative-to (online RL on the same pairs versus offline DPO, for training a judge)
 - [[Chain of Hindsight]] — related
 - [[DPO Loss and Implicit Reward]] — extends (the loss, implicit reward and measured results)
+- [[Preference Optimisation Anchor Regularisers]] — extends

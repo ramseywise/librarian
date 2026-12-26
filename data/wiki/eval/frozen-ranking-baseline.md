@@ -2,7 +2,7 @@
 title: Frozen Ranking Baseline from a Pure Ranker
 tags: [eval, harness-and-ci, foundations, pattern]
 summary: Because the ranker and composer are pure functions, an offline "snapshot in, ranked slate out" baseline is a composition of three things the tree already has — not new infrastructure — and the genuinely missing pieces are an export that keeps excluded candidates with their reason, a slice-breakdown layer over the per-case grade file, and a version stamp for every rule table.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/diskoe/docs/research/2026-09-16-dis290-frozen-ranking-baseline.md
   - data/raw/claude-docs/diskoe/docs/research/2026-09-16-dis289-relevance-benchmark-corpus.md
@@ -25,6 +25,7 @@ sources:
   - data/raw/repos/akira/.claude--docs--plans--2026-09-16-dis289-relevance-benchmark-corpus.md
   - data/raw/claude-docs/diskoe/docs/plans/2026-09-16-dis289-relevance-benchmark-corpus.md
   - data/raw/repos/diskoe/.claude--docs--plans--2026-09-16-dis289-relevance-benchmark-corpus.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Frozen Ranking Baseline from a Pure Ranker
@@ -137,3 +138,4 @@ was the same entry-point guard its sibling scripts already used.
 - [[Append-Only Human Labels]] — prerequisite-for (the judgment rows this baseline is scored against)
 - [[Offline Prompt Experiment Runner]] — extends (the manifest → run → JSONL → report skeleton reused here)
 - [[Stratified Judgment Pool for a Ranker Benchmark]] — extends (how the judged corpus was actually built and what its first real run broke)
+- [[Ranking Change and Golden Set in One Diff]] — related

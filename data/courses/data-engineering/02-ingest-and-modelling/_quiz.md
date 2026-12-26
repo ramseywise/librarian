@@ -1,6 +1,6 @@
 ---
 title: 'Ingest and modelling: multiple choice'
-summary: Placement and practice questions on this module, 6 multiple choice.
+summary: Placement and practice questions on this module, 7 multiple choice.
 questions:
 - id: im1
   depth: intro
@@ -68,4 +68,16 @@ questions:
   - 'Queries get slower because they now join across many more tables'
   answer: 'A zone label change rewrites every row carrying it, and history freezes at build time'
   explanation: 'A label change touches every row that repeats the label, where the star changes one row, and the wide table records attributes as they were at build time. Columnar storage compresses the repeated values well, which is why the wide table is viable at all.'
+- id: x11
+  depth: deep
+  topic: cdc-replay-tombstones
+  prompt: 'A CDC consumer is at-least-once. It stores with each row the log position of the last change applied, and skips events that are not newer. But when it applies a delete it removes the key completely. After a crash it replays the log from an earlier offset. What goes wrong, and what fixes it?'
+  options:
+  - 'An old update for a deleted key is applied again and the row returns, so keep each deleted key with its position'
+  - 'Replayed deletes fail on keys that are missing and halt the load, so make a delete of an absent key a no-op'
+  - 'Rows updated twice have their fares counted twice, so switch the merge to add up the value from each event'
+  - 'Events arrive out of order across partitions, so switch to a watermark query on the updated_at column'
+  answer: 'An old update for a deleted key is applied again and the row returns, so keep each deleted key with its position'
+  explanation: 'With the key and its position gone, nothing says a newer change removed the row, so a replayed older update looks new and inserts it again. Keeping a tombstone with the delete position makes the replay a no-op. A watermark query cannot see deletes at all.'
+  lesson: data-engineering/02-ingest-and-modelling/notes/01-ingest
 ---

@@ -2,11 +2,12 @@
 title: Degree-Weighted Path Count (DWPC)
 tags: [graph, concept]
 summary: "DWPC scores how strongly two nodes are linked along a typed path pattern while damping paths that run through high-degree hubs; a Neo4j book's worked examples use it to rank disease-linked gene processes and miRNA targets."
-updated: 2026-11-09
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-ch04-multisource-integration.md
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-ch10-graph-feature-engineering.md
   - data/raw/papers/2026-11-07-kg-and-llms-in-action-appendix-c-kgs-from-structured-sources.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Degree-Weighted Path Count (DWPC)
@@ -40,3 +41,4 @@ The book's chapter 4 adapts the measure from PathPredict, which came from social
 - [[Knowledge Graph Fundamentals and Cypher]] — prerequisite-for
 - [[Knowledge Graph Entity Resolution]] — related (hub-aware metrics used to check integrated graphs)
 - [[Text-to-Cypher]] — related (LLM-drafted Cypher needs the same verification)
+- [[Degree-Damped Link Expansion]] — related

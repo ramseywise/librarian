@@ -2,10 +2,12 @@
 title: Loop Scorekeeper
 tags: [loop, eval, pattern]
 summary: "The scorekeeper (verifier/grader) decides whether a loop's cheap repeated motion becomes value or slop — it must be objective, automatic, fast, clear and hard to fake, live outside the loop's write scope, anchor on deterministic checks, and be written before the loop's first pass."
-updated: 2026-11-08
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop-engineering--notes--03-the-scorekeeper.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop-engineering--notes--09-failure-modes-and-guardrails.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Loop Scorekeeper
@@ -99,3 +101,5 @@ is in [[Verification Loops]]; this page is *what* to measure.
 - [[Train-Test Ablation Audit]] — related
 - [[Evaluator Exploits in Discovery Loops]] — related
 - [[Red Queen Gödel Machine]] — related
+- [[Verifier Seeded-Defect Drill]] — extends
+- [[A Quality Gate the Model Writes Is Not a Gate]] — related

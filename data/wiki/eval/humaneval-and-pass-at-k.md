@@ -2,7 +2,7 @@
 title: HumanEval and pass@k
 tags: [eval, code, reference]
 summary: "HumanEval is 164 hand-written Python function problems scored by unit tests, and pass@k is an unbiased estimator of the chance that at least one of k samples passes; Codex introduced HumanEval and the unbiased estimator, and later code models report against them."
-updated: 2026-12-24
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-chen-2021-evaluating-large-language-models-trained.md
   - data/raw/papers/2026-11-07-nijkamp-2022-codegen.md
@@ -12,6 +12,7 @@ sources:
   - data/raw/papers/2026-11-08-fan-2023-large-language-models-software-engineering.md
   - data/raw/papers/2026-11-08-xiao-foundations-llms-ch06-reasoning.md
   - data/raw/papers/2026-11-08-xu-2022-systematic-evaluation-large-language-models.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # HumanEval and pass@k
@@ -80,3 +81,4 @@ Xiao and Zhu's chapter on reasoning writes the estimator as the mean over N item
 - [[Textbook-Quality Data: phi-1 and phi-3]] — related (phi-1 headline result)
 - [[Early GPT-4 Probing and Planning Limits (Sparks of AGI)]] — related
 - [[PolyCoder Open Multilingual Code Model]] — related (evaluated with Pass@k)
+- [[Bootstrap Interval for the Judge-Corrected Rate]] — related (pass@k with fewer than k samples)

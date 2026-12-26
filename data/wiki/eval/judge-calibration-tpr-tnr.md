@@ -2,11 +2,13 @@
 title: Judge Calibration (TPR, TNR and Corrected Pass Rate)
 tags: [eval, judges, llm, pattern]
 summary: "Calibrate an LLM judge against 100–200 human labels split train/dev/test, report TPR and TNR separately (TNR usually matters most), benchmark against human–human agreement, and correct the observed pass rate with (p̂ + TNR − 1) / (TPR + TNR − 1)."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--05-llm-as-judge.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--11-production-and-the-maturity-ladder.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--README.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Judge Calibration (TPR, TNR and Corrected Pass Rate)
@@ -88,3 +90,7 @@ TPR + TNR is well above 1.
 - [[Human Verdicts as Judge Fixtures]] — related (human labels exported as fixtures)
 - [[LLM Grader Calibration Insights]] — instance-of (calibration results from one pipeline)
 - [[Judge Lifecycle with RART and a Drift Band]] — extends (a drift test and weekly human sample after calibration)
+- [[Bootstrap Interval for the Judge-Corrected Rate]] — extends
+- [[Judge Flip Rate Split into Rerun Noise and Presentation Effect]] — related
+- [[Reviewer Eval Repeats and Frozen Definition Hash]] — extends
+- [[Calibrate a Reviewer on Merged Pull Request Outcomes]] — extends

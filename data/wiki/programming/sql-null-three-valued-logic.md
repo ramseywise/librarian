@@ -2,10 +2,11 @@
 title: SQL NULL and Three-Valued Logic
 tags: [programming, concept]
 summary: "NULL means unknown, so any comparison with it is unknown and WHERE drops it — which silently breaks `!=` filters, `= NULL`, and `NOT IN` over a nullable subquery; plus the related expression traps: half-open date ranges, integer division, and dialect-specific string/date functions."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/programming--sql--notes--02-nulls-and-expressions.md
   - data/raw/repos/learn-ai-engineering/programming--sql--README.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # SQL NULL and Three-Valued Logic
@@ -80,6 +81,8 @@ SELECT 7 / 2, 7 / 2.0, CAST(7 AS REAL) / 2;    -- 3, 3.5, 3.5
 ```
 
 Integer division catches people in every dialect. Make one side decimal (`* 1.0`, `100.0 *`, `CAST`) before computing a ratio.
+
+**Guard a rate's denominator.** A rate query such as conversions over clicks per ad fails on an ad with no clicks: `alexeygrigorev/data-science-interviews` `technical.md:160-169` at `919f44547ef5` (a community question bank with no review gate) has no guard, and no SQL was run by the audit. `conversions * 1.0 / NULLIF(clicks, 0)` gives `NULL` for the empty group instead of an error or a divide-by-zero row.
 
 ## See Also
 - [[SQL Query Fundamentals]] — prerequisite-for (filters and aggregates the NULL rules act on)

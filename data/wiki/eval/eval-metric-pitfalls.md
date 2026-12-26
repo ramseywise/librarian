@@ -2,12 +2,14 @@
 title: Eval Metric Interpretation Pitfalls
 tags: [eval, graders-and-metrics, llm, concept]
 summary: "Ways a correct-looking eval number misleads — flat headlines hiding cancelling slice moves (Simpson's paradox), dropped errored rows shrinking the denominator, ratio metrics whose denominator moves, novelty effects — and the rule: count errors and refusals as failures or report them separately."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--09-reading-results.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--12-failure-modes.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--03-eval-datasets.md
   - data/raw/papers/2026-11-05-zhang-2023-benchmarking-large-language-models-news.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Eval Metric Interpretation Pitfalls
@@ -89,3 +91,8 @@ Optimize the target; test several doses, not just on/off, to see the dose–resp
 - [[Perplexity and Bits-per-Byte]] — related (the intrinsic language-model metric and its units)
 - [[WikiQA]] — related (question-level scoring when no answer exists)
 - [[BLEU, Brevity Penalty and SacreBLEU]] — related
+- [[empty-denominator-metric-score-per-metric]] — related
+- [[did-not-run-versus-ran-and-differed]] — related
+- [[benchmark-ranking-flips-with-cutoff-and-metric]] — related
+- [[Recall@k Saturates at Pool Size]] — extends
+- [[Headline Figures That Fail Recomputation]] — related

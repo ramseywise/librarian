@@ -2,9 +2,10 @@
 title: "Blocking and Fellegi-Sunter Match Weights"
 tags: [data-science, time-series-and-recommenders, pattern]
 summary: "Entity matching first cuts candidate pairs with cheap blocking keys, whose recall caps everything downstream, then scores each pair by summed log(m/u) evidence with a three-way link, review, reject decision."
-updated: 2026-11-20
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-science--05-time-series-and-recommenders--notes--04-entity-matching-and-learning-to-rank.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Blocking and Fellegi-Sunter Match Weights
@@ -43,3 +44,5 @@ A language-model pair scorer (serialise each record, classify the pair as a cros
 - [[Match Errors Are Not Classification Errors]] — extends
 - [[Three-Level Duplicate Classification]] — instance-of (a deterministic three-route variant)
 - [[Bayes Rule and the Base Rate Fallacy]] — prerequisite-for (the odds form behind the weights)
+- [[Golden Record Survivorship Rules]] — extends
+- [[Blocking Pass Pruning by Weak-Positive Yield]] — extends

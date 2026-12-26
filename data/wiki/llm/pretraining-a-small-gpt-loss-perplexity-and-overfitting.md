@@ -2,12 +2,13 @@
 title: "Pretraining a Small GPT: Loss, Perplexity and Overfitting"
 tags: [llm, pretraining-and-data, concept]
 summary: "Raschka's worked pretraining of a GPT-2-small-config model on one short story: cross-entropy and perplexity as the quality measure, a training loop that overfits and memorises, loading OpenAI GPT-2 weights, PyTorch loop conventions, and the compute-cost figures the books quote."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-08-build-a-large-language-model-from-scratch-ch05-pretraining-on-unlabeled-data.md
   - data/raw/papers/2026-11-07-build-a-large-language-model-from-scratch-appendix-a-intro-to-pytorch.md
   - data/raw/papers/2026-11-07-build-a-large-language-model-from-scratch-ch01-understanding-llms.md
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch02-understanding-foundation-models.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Pretraining a Small GPT: Loss, Perplexity and Overfitting
@@ -63,3 +64,4 @@ The appendix is a primer, not full coverage. Its advice: have the model return l
 - [[Scaling Laws: Kaplan, Chinchilla and Error Landscapes]] — related (the compute-optimal token budget for pretraining)
 - [[Classification Fine-Tuning a GPT: Replace the Output Head]] — extends
 - [[Supervised Instruction Fine-Tuning of GPT-2 with an LLM Judge]] — extends
+- [[Tokens per Parameter Depends on the Counting Rule]] — related

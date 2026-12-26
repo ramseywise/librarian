@@ -2,11 +2,12 @@
 title: RAG Eval Metrics Suite
 tags: [eval, rag-and-grounding, rag, pattern]
 summary: Eight-metric RAG evaluation framework covering stakeholder quality (faithfulness, naturalness, completeness, relevance), retrieval quality (contextual relevance, recall, document precision), and system calibration — split between runtime-compatible and offline-only metrics.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/chat-agent/docs/eval/eval_metrics.md
   - data/raw/claude-docs/project-g/docs/stakeholders/agent-comparison-findings.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--07-evaluating-rag-and-grounding.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # RAG Eval Metrics Suite
@@ -251,3 +252,5 @@ TruLens / Phoenix** (ready-made RAG judges with tracing). All need calibration b
 - [[ARES Automated RAG Evaluation]] — instance-of
 - [[RAGEval and DragonBall]] — related
 - [[LongCite and LongBench-Cite]] — related
+- [[Recall@k Saturates at Pool Size]] — extends
+- [[Per-Case vs Whole-Corpus Retrieval Scoring]] — related

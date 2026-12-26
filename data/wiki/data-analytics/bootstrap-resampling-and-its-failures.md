@@ -2,7 +2,7 @@
 title: Bootstrap Resampling and Its Failures
 tags: [data-analytics, probability-and-statistics, pattern]
 summary: "The bootstrap resamples the independent unit with replacement to get a standard error or interval without a formula, but it fails for extremes, tails that the sample never saw, and dependent rows resampled one at a time."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--02-probability-and-statistics--notes--04-estimation.md
   - data/raw/papers/2026-11-08-practical-statistics-for-data-scientists-ch02-data-sampling-distributions.md
@@ -11,6 +11,8 @@ sources:
   - data/raw/papers/2026-11-08-computer-age-statistical-inference-ch02-frequentist-inference.md
   - data/raw/papers/2026-11-08-islp-ch05-resampling-methods.md
   - data/raw/papers/2026-11-08-computer-age-statistical-inference-ch14-statistical-inference-methodology-postwa.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Bootstrap Resampling and Its Failures
@@ -75,3 +77,5 @@ Efron and Hastie arrange fifteen postwar methods on a Bayesian, frequentist and 
 - [[Independence Pitfalls]] — related
 - [[BCa Bootstrap Confidence Intervals]] — extends
 - [[Jackknife Standard Error]] — alternative-to
+- [[Bootstrap Interval for the Judge-Corrected Rate]] — related
+- [[Weighted Bootstrap by Survey Cycle]] — extends

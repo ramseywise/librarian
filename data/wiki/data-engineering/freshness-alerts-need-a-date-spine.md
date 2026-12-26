@@ -2,10 +2,11 @@
 title: "Freshness Alerts Need a Date Spine"
 tags: [data-engineering, quality-and-observability, pattern]
 summary: "An age check on max(loaded_at) clears the moment a newer partition lands, with the hole still behind it; pairing it with a list of expected dates keeps firing until the gap is repaired."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-engineering--05-quality-and-observability--notes--02-monitors-and-lineage.md
   - data/raw/repos/learn-ai-engineering/data-engineering--05-quality-and-observability--notes--03-incident-playbooks.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Freshness Alerts Need a Date Spine
@@ -30,3 +31,4 @@ A mart row built before its late input landed ran green over nothing. The trigge
 - [[Data Quality Dimensions and Tests as Failing-Row Queries]] — prerequisite-for
 - [[Same-Weekday Median and MAD Volume Monitor]] — related
 - [[Data Incident Playbook: Contain Before Diagnosing]] — related
+- [[alert-suppression-and-grouping]] — related

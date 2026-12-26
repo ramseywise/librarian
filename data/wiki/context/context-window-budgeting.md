@@ -8,6 +8,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--02-context-anatomy.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--README.md
   - data/raw/papers/2026-11-06-shen-2026-efficiency-frontier.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Context Window Budgeting
@@ -111,3 +112,5 @@ Limits: one dataset and one model; the extraction notes that Table II disagrees 
 - [[SheetCompressor Spreadsheet Encoding]] — related (serialization that cuts tokens for tables)
 - [[KnowledGPT Unsupervised Knowledge Selection]] — related
 - [[Query-Conditioned Extractive Highlights]] — related (cutting tool-result tokens)
+- [[recalled-result-dedupe-by-token-containment]] — related
+- [[Fail Over Budget with a Per-File Token Table]] — extends

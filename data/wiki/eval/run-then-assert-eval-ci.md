@@ -2,11 +2,12 @@
 title: Run-Then-Assert Eval CI
 tags: [eval, harness-and-ci, infra, pattern]
 summary: "Split an eval job into a slow, costly RUN phase that writes results.jsonl and a fast deterministic ASSERT phase that computes CIs per slice against a stored baseline — tiered by trigger (smoke per PR, regression on prompt/tool paths, full nightly), with every gate emitting metrics, labels, worst slices and a next action."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--10-evals-in-ci.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--09-reading-results.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--README.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Run-Then-Assert Eval CI
@@ -93,3 +94,4 @@ a half-day hunt.
 - [[Eval-Driven Development (EDD)]] — related
 - [[Frozen Version Stamps on Logged Results]] — related (versions on every result row)
 - [[UNGATED Metric Convention]] — related (metrics that run but don't yet assert)
+- [[Fork Pull Requests Without Eval Secrets]] — extends

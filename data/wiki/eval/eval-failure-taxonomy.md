@@ -2,13 +2,14 @@
 title: Eval Failure Taxonomy
 tags: [eval, production-and-failures, llm, pattern]
 summary: "A fixed set of stable failure labels, ordered by pipeline stage, one label per fix, including the eval's own failures (context_missing) — the shared vocabulary for graders, dashboards, gate reports and bug tickets."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--02-defining-correct.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--04-graders.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--12-failure-modes.md
   - data/raw/papers/2026-11-05-borji-2023-categorical-archive-chatgpt-failures.md
   - data/raw/papers/2026-11-06-albayaydh-2026-beyond-leaderboard.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Eval Failure Taxonomy
@@ -82,3 +83,5 @@ were not peer reviewed and reproduced no experiments.
 - [[Trajectory Over Outcome]] — related (label the earliest wrong decision in the path)
 - [[One Check Shape for Quality Verdicts]] — related (one verdict shape so labels join across a pipeline)
 - [[AgentBench]] — related (four outcome categories for failed runs)
+- [[Failed Grader Counted as a Score (Fail-Open Judges)]] — related
+- [[Dead Target Looks Like a Clean Red-Team Scan]] — related

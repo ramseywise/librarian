@@ -2,7 +2,7 @@
 title: Runtime vs Process Observability
 tags: [llm, agents, infra, concept]
 summary: "Harness observability has two layers — runtime signals (logs, traces, lifecycle) answer what the system did; process artifacts (plans, contracts, rubrics, scored verdicts) answer why a change should be accepted — and the harness, not the agent, must collect both."
-updated: 2026-10-30
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--08-maturity-and-failure-modes.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--references.md
@@ -49,3 +49,5 @@ Process artifacts are the sprint contracts and rubrics of [[Verification Loops]]
 - [[Quality Document]] — related
 - [[Iterative Harness Simplification]] — related
 - [[Harness Subsystem Attribution]] — related
+- [[active-time-with-idle-gap-cap]] — related
+- [[transcript-schema-drift-canary]] — related

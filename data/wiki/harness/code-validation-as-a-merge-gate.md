@@ -2,9 +2,11 @@
 title: Code Validation as a Merge Gate
 tags: [harness, pattern]
 summary: When agents write most of the code, the code reviewer becomes the gate that decides merge, so its precision, independence and measured recall matter more than the coder's; covers a three-part definition of a valid change, the reviewer/fixer loop and risk-tiered auto-approve.
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - data/raw/youtube/2026-12-24-latentspace-the-death-of-human-code-review-greptile-ceo-daksh-dd9fdc8e.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Code Validation as a Merge Gate
@@ -65,3 +67,8 @@ Context was first built as per-function and per-file docs embedded in a vector i
 - [[Verification Loops]] — extends
 - [[Learned Comment Ranker with a Behavioural Label]] — related (using reactions to findings as a label)
 - [[Proposer-Reviewer and Sidecar Gating]] — related
+- [[review-verdict-bound-to-reviewed-head]] — related
+- [[review-scope-by-changed-paths]] — related
+- [[Quiet-on-Pass Check Wrapper]] — related
+- [[Declared File Scope Diff Check]] — extends
+- [[Approval Record with Guarded Override]] — extends

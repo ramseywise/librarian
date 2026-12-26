@@ -2,7 +2,7 @@
 title: Migration Done Means Pushed and Probed
 tags: [infra, pattern]
 summary: A migration file existing is not evidence it ran — twice a migration was marked done while its column did not exist, and one unique index took three migrations to actually exist because `create unique index if not exists` guards on the name, not the definition — so "done" means pushed, then probed with a query that cannot be intercepted by triggers or policies, and a derived drift check runs in the gate.
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/skills/design-system/SKILL.md
   - data/raw/claude-docs/playground/docs/research/2026-08-28-data-stack-map.md
@@ -100,6 +100,7 @@ sources:
   - data/raw/repos/playground/.claude--docs--reviews--2026-09-07-dis35-rls-behaviour-tests.md
   - data/raw/repos/playground/CLAUDE.md
   - data/raw/repos/playground/README.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Migration Done Means Pushed and Probed
@@ -266,3 +267,4 @@ touches, and state in the handoff that the migration must be pushed before merge
 - [[Split Service Deployment]] — related (Supabase Postgres as the shared store these rules govern)
 - [[RLS Gates Rows, Not Columns]] — related (a pushed migration that leaked audit columns)
 - [[Item Lifecycle Ledger as a New Table]] — related (validated with begin/rollback before push)
+- [[Release Rehearsal and No-Downgrade Publish]] — related

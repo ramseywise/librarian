@@ -2,11 +2,12 @@
 title: KV Cache Reduction Methods
 tags: [infra, concept]
 summary: "The KV cache grows with batch, sequence length, hidden size and layers, so reduction methods cut it along different axes (tokens, precision, channels, layers, sparsity); this page maps the axes and records the survey's reported numbers and its caution that sparse attention does not by itself shrink KV memory."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-06-xu-2024-survey-resource-efficient-llm-multimodal.md
   - data/raw/papers/2026-11-07-ai-agents-definitive-guide-ch04-models-behind-agents-capabilities-optimization.md
   - data/raw/papers/2026-11-07-llm-engineers-handbook-ch08-inference-optimization.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # KV Cache Reduction Methods
@@ -52,3 +53,4 @@ Iusztin and Labonne say that for a typical 7B model in 16-bit, the KV cache pass
 - [[Speculative Decoding]] — related (the survey's other decode-side lever)
 - [[PagedAttention and vLLM KV Cache Paging]] — extends
 - [[Sliding Window Attention and Rolling Buffer Cache (Mistral 7B)]] — related
+- [[Last Token in a Padded Batch and the KV-Cache Equivalence Test]] — related

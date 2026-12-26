@@ -2,9 +2,10 @@
 title: "Point-in-Time As-Of Join for Features"
 tags: [data-engineering, ml-platform, pattern]
 summary: "A feature row has a window it describes and a moment it became knowable; joining a training row to the latest feature known at its event time, not the same-hour window, keeps the offline metric honest even though it makes it look worse."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-engineering--06-ml-platform--notes--01-feature-stores.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # Point-in-Time As-Of Join for Features
@@ -51,3 +52,4 @@ The leaky model reports the better offline number and is the worse model in prod
 - [[Feature Stores: Parts and When You Need One]] — extends
 - [[Time-Series Leakage: Shift and Rolling Windows]] — related
 - [[Forecast Issue Time and Measured Leakage]] — related
+- [[incremental-overlap-lag-unit-depends-on-cursor-type]] — related (created-timestamp cutoff and backfill leaks)

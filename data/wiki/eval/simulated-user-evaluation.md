@@ -2,12 +2,13 @@
 title: Simulated User Evaluation
 tags: [eval, agent-eval, llm, agents, pattern]
 summary: "Evaluate multi-turn agents with an LLM playing the user toward a goal — realistic only with progressive information disclosure (known facts plus rules for when to reveal them), optionally dual-control where the user acts on shared state — graded per turn and per conversation, versus canned conversations that cannot see compounding errors."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/web/2026-12-18-monzo-com-blog-engineering-the-future-of-customer-operations-487ff739.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--06-evaluating-agents.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--references.md
   - data/raw/papers/2026-11-06-levi-2025-intellagent.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Simulated User Evaluation
@@ -81,3 +82,5 @@ Monzo's engineering post on its customer-operations agent reports that once the 
 - [[MIMESIS User Simulator Training]] — related (simulator realism against real users, and simulators as training environments)
 - [[Lost in Conversation (Sharded Multi-Turn Simulation)]] — related
 - [[Generative Agents Memory Stream]] — related (simulated social behaviour)
+- [[Simulated-User Adherence Audit]] — extends
+- [[Driver and Grader Role Split]] — extends

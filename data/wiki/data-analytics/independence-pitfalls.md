@@ -2,7 +2,7 @@
 title: Independence Pitfalls
 tags: [data-analytics, probability-and-statistics, concept]
 summary: "Pairwise independence does not give mutual independence, and two correlated events can be independent given a third; checking variables two at a time cannot prove there is no joint structure, and a shared cause creates correlation that vanishes when conditioned on."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--02-probability-and-statistics--notes--02-probability-foundations.md
 ---
@@ -29,3 +29,4 @@ If 30% of users are "engaged" and open emails with probability 0.6 against 0.1 f
 - [[Pseudoreplication and Intraclass Correlation]] — related
 - [[Bayes Rule and the Base Rate Fallacy]] — related (evidence accumulation assumes independence)
 - [[Regression Covariate Adjustment]] — related (conditioning on a cause removes spurious correlation)
+- [[dag-testable-implications-refute-never-confirm]] — related

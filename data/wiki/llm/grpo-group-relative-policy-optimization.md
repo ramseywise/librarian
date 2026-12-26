@@ -2,11 +2,12 @@
 title: GRPO Group Relative Policy Optimization
 tags: [llm, reinforcement-learning, concept]
 summary: "A PPO variant with no value model: sample a group of outputs per question and use group-normalised rewards as advantages, with KL added to the loss; the DeepSeekMath paper's RL algorithm, with its reported MATH and GSM8K gains and its Maj@K versus Pass@K finding."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-shao-2024-deepseekmath.md
   - data/raw/papers/2026-11-08-murphy-rl-ch06-llms-rl.md
   - data/raw/papers/2026-11-08-xiao-foundations-llms-ch06-reasoning.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # GRPO Group Relative Policy Optimization
@@ -72,3 +73,5 @@ Xiao and Zhu list GRPO group standardisation next to the temporal-difference err
 - [[Outcome vs Process Reward Models]] — related
 - [[Qwen and Qwen2.5 Technical Reports]] — related (GRPO as the online RL stage)
 - [[GLM-4.5 Expert Iteration and RL Recipe]] — related
+- [[GRPO Collapsed Run Symptoms]] — extends
+- [[GRPO Zero Advantage Still Has a KL Gradient]] — extends

@@ -2,12 +2,13 @@
 title: Gate Dependabot Auto-Merge on Branch Protection
 tags: [infra, decision]
 summary: "`gh pr merge --auto` already honors branch protection, so a `wait-for-ci` job inside the auto-merge workflow is either a placeholder that gates nothing or a second copy of CI that runs twice per PR — delete it and let the required status check be the gate, accepting that the gate is invisible in the workflow YAML."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/ai-project-template/docs/plans/AIT-22-research.md
   - data/raw/repos/ai-project-template/.claude--docs--plans--AIT-22-research.md
   - data/raw/claude-docs/ai-project-template/docs/plans/AIT-22-plan.md
   - data/raw/repos/ai-project-template/.claude--docs--plans--AIT-22-plan.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Gate Dependabot Auto-Merge on Branch Protection
@@ -65,3 +66,5 @@ what the diff looks like.
 ## See Also
 - [[Silent Failure Catalogue]] — related (the `workflow_call` actor-gate trap in the same workflow)
 - [[Exposure-Tiered Dependency Triage]] — related (the three-tier routing rule from the earlier audit)
+- [[Workflow Permissions and Credential Persistence]] — related
+- [[Dependency Cooldown Window]] — related

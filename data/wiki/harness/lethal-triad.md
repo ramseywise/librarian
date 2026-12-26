@@ -2,11 +2,14 @@
 title: Lethal Triad
 tags: [llm, agents, infra, concept]
 summary: "Private data plus untrusted content plus an external communication channel makes prompt injection an exfiltration path — persistent memory is a fourth amplifier — and the reliable defence is to cut a leg deterministically in the sandbox, not to filter the injection."
-updated: 2026-12-18
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--04-execution-boundaries.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--03-tool-design.md
   - data/raw/papers/2026-11-08-building-applications-with-ai-agents-ch12-protecting-agentic-systems.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Lethal Triad
@@ -73,3 +76,7 @@ The chapter lists scoped roles and permissions, a policy-enforcement layer that 
 - [[Muses-Bench Multi-User Agent Benchmark]] — related
 - [[Stochastic-Deterministic Boundary Runtime Patterns]] — related
 - [[Session Tainting]] — extends (runtime per-session variant of cutting a leg)
+- [[Inert Untrusted Text Before Agent Input]] — related
+- [[Planted-Instruction Injection Drill]] — related
+- [[Client-Held History Can Carry System-Role Messages]] — related
+- [[Writable Git Mount Control Files]] — related

@@ -2,7 +2,7 @@
 title: RAG Reranking
 tags: [rag, concept]
 summary: Reranking strategies for RAG pipelines — cross-encoder vs LLM listwise, confidence scoring, and when each is appropriate.
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/playground/docs/archived/rag-tradeoffs.md
   - data/raw/claude-docs/playground/docs/archived/librarian-stack-audit.md
@@ -11,6 +11,7 @@ sources:
   - data/raw/papers/2026-11-08-lakshmanan-hapke-genai-design-patterns-ch04-adding-knowledge-syncopation.md
   - data/raw/papers/2026-11-07-llm-engineers-handbook-ch04-rag-feature-pipeline.md
   - data/raw/papers/2026-11-07-llm-engineers-handbook-ch09-rag-inference-pipeline.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
 ---
 
 # RAG Reranking
@@ -109,3 +110,4 @@ Iusztin and Labonne (*LLM Engineer's Handbook*, ch. 4 and 9) retrieve with a bi-
 - [[RankRAG]] — instance-of (generator also reranks)
 - [[FollowIR Instruction-Following Retrieval Benchmark]] — related (benchmark for instruction-following in rankers)
 - [[HtmlRAG HTML as Retrieval Format]] — related (prunes HTML blocks by embedding and generative scores)
+- [[maxsim-padding-and-query-length-sensitivity]] — related

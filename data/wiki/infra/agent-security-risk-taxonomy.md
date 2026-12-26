@@ -2,11 +2,12 @@
 title: Agent Security Risk Taxonomy
 tags: [infra, agents, reference]
 summary: "The sixteen agentic security risks grouped into five families — behavioral, security, operational resilience, multi-agent collusion, and human oversight — plus the architectural claim that mitigations belong in the component that owns the risk rather than in a central supervisory layer."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--agents-guardrails.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--agents-guardrails.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--agents-guardrails.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Agent Security Risk Taxonomy
@@ -138,3 +139,5 @@ wherever the property being checked is mechanically decidable.
 - [[Tool Poisoning and Protocol-Level Attacks on Agents]] — instance-of (protocol-layer attacks)
 - [[NIST Adversarial ML Taxonomy]] — alternative-to (a general adversarial-ML taxonomy)
 - [[Diffusion Model Training-Data Extraction]] — related (privacy attack)
+- [[Bounded Web Fetch Deadline and Decoded Size Cap]] — extends
+- [[Private Address Exceptions as Exact Origins]] — extends

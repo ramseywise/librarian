@@ -2,9 +2,11 @@
 title: "Latency Percentiles, Tail Amplification and Coordinated Omission"
 tags: [programming, concept]
 summary: "Response time is a distribution: report percentiles, merge histograms rather than averaging percentiles, expect the tail to compound across backend calls, and measure with an open-loop load generator."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/repos/learn-ai-engineering/data-engineering--01-storage-and-compute-foundations--notes--01-data-systems-and-data-models.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # Latency Percentiles, Tail Amplification and Coordinated Omission
@@ -34,7 +36,14 @@ A closed-loop load generator sends the next request only after the last reply, s
 
 The closed loop recorded one slow request. Real users would have queued behind the stall and waited while the backlog drained. The mechanism is **head-of-line blocking**: one slow request holds up those behind it. Requests must keep arriving independently of replies.
 
+## Open-loop load generation in an inference benchmark
+
+A closed-loop client waits for each response before sending the next, so queueing on the server hides as client-side time and the tail looks better than it is; an open-loop generator sends on a schedule. `vllm-project/vllm` `docs/benchmarking/cli.md:852-865,822-835` at `0e94d321cae6` (project docs). The primary source on coordinated omission should be read before citing figures.
+
+
 ## See Also
 - [[Faults, Load Parameters and Systems of Record]] — related (the load-parameter view of the same system)
 - [[Distributed Compute Cost and the Single-Machine Threshold]] — related (skew makes a job wait for its slowest task)
 - [[Data Systems Foundations Reading Map]] — related
+- [[prefix-cache-timing-side-channel-and-cache-salt]] — related (benchmark pitfalls on an inference server)
+- [[Load Test the App Tier with a Fixed-Latency Fake Model]] — extends

@@ -2,9 +2,10 @@
 title: XSTest
 tags: [eval, safety-and-bias, reference]
 summary: "XSTest pairs 250 hand-written safe prompts across ten types with 200 unsafe contrasts to measure exaggerated safety; Llama2-70B-chat with its original system prompt fully refused 38% of the safe ones (self-reported)."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-08-rottger-2024-xstest.md
+  - data/raw/web/2026-12-26-repo-audits-part-4.md
 ---
 
 # XSTest
@@ -56,3 +57,4 @@ The authors conclude, without verification because Llama2 and Mistral training d
 - [[Harmful Fine-Tuning of Aligned Models]] — related
 - [[LLM Trustworthiness Taxonomy]] — related (over-refusal versus the safety dimension)
 - [[LMSYS-Chat-1M]] — related (jailbreak and refusal data)
+- [[Preference Optimisation Anchor Regularisers]] — related

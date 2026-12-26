@@ -7,6 +7,7 @@ sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--01-what-a-harness-is.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--02-harness-anatomy.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--references.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Harness Subsystem Attribution
@@ -83,3 +84,4 @@ strips anything.
 - [[Meta-Harness End-to-End Optimization]] — related
 - [[Agentic Harness Engineering]] — related
 - [[Stagewise Recoverability Harness Granularity]] — related
+- [[Agent-Setup Comparison Run Hygiene]] — related

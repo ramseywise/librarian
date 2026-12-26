@@ -2,7 +2,7 @@
 title: Rollback Restores Code Only
 tags: [infra, pattern]
 summary: "A host rollback restores code, never migrations, rows or schedules. So the promotion runbook states that scope before anyone needs it, sits on deploy invariants (a deploy never migrates, never runs the pipeline, never enables a schedule; promotion needs CI green on the exact SHA), invents no auto-promote threshold, and is authored before the host exists so its first read is not mid-incident."
-updated: 2026-11-10
+updated: 2026-12-26
 sources:
   - data/raw/claude-docs/akira/docs/plans/2026-09-29-dis268-deploy-promotion-path.md
   - data/raw/claude-docs/kiez-archive/docs/plans/2026-09-29-dis268-deploy-promotion-path.md
@@ -14,6 +14,8 @@ sources:
   - data/raw/repos/akira/.claude--docs--plans--2026-09-29-dis36-production-smoke.md
   - data/raw/claude-docs/diskoe/docs/plans/2026-09-29-dis36-production-smoke.md
   - data/raw/repos/diskoe/.claude--docs--plans--2026-09-29-dis36-production-smoke.md
+  - data/raw/web/2026-12-26-repo-audits-part-3.md
+  - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
 
 # Rollback Restores Code Only
@@ -96,9 +98,16 @@ The production smoke check follows the same honesty rules:
   code, so the check became a regression guard expected to pass. An earlier version of the
   plan had reached READY and never been executed. See Path-Verified Build State Markers.
 
+## Code older than stored metadata
+
+Treat "code older than the stored schema or metadata" as a named state with its own handling, rather than letting an unconditional upgrade step fail at start. `SQLMesh/sqlmesh` `docs/guides/migrations.md:16-22,49-54` at `20c398943a8f`. A row-count check around the migration run (`sqlmesh/core/state_sync/db/migrator.py:189-210`) is another guard; its tests mock the backup and assert only that it was called (`tests/core/state_sync/test_state_sync.py:2823-2845`), and with the backup skipped there is no rollback at all (`migrator.py:120-121`). Down-migrations are weaker than a tested backup.
+
+
 ## See Also
 - [[Migration Done Means Pushed and Probed]] — prerequisite-for (the invariant that keeps a rollback code-only-safe)
 - [[Gate vs Ship Make Targets]] — related (the gate that must be green on the promoted SHA)
 - [[Paid Tiers Start at the Beta, Not the Alpha]] — related (the host decision the rehearsal waits on)
 - [[Blue-Green View Swap for Data Deploys]] — related (data deploy with a real rollback)
 - [[Model Rollout: Shadow, Canary and A/B]] — related (rolling a model out rather than back)
+- [[expand-migrate-contract]] — related
+- [[Rollback Must Recheck Withdrawn Sources]] — extends

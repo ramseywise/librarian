@@ -2,10 +2,11 @@
 title: Perplexity and Bits-per-Byte
 tags: [eval, graders-and-metrics, concept]
 summary: "Language-modeling metrics measure how well a model predicts text: entropy and cross entropy in bits, perplexity as their exponential, bits-per-byte as the tokenizer-independent version; useful for contamination checks and deduplication, a poor proxy once a model is post-trained or quantized."
-updated: 2026-11-19
+updated: 2026-12-26
 sources:
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch03-evaluation-methodology.md
   - data/raw/papers/2026-11-08-build-a-large-language-model-from-scratch-ch05-pretraining-on-unlabeled-data.md
+  - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
 
 # Perplexity and Bits-per-Byte
@@ -22,6 +23,10 @@ Raschka (*Build a Large Language Model (From Scratch)*, chapter 5) defines perpl
 
 The chapter lists three uses beyond ranking base models: detecting data contamination, deduplicating training data, and spotting abnormal text. For contamination more broadly see [[Eval Contamination Defenses]]. For choosing a model for an application, see [[Evaluation-Driven Model Selection]].
 
+## Computing it across tokenizers
+
+`karpathy/nanochat` `nanochat/loss_eval.py:10-31` (commit `92d63d4e8bb4`) computes bits per byte as the total loss over the total number of bytes of the target tokens, with special tokens excluded from both, so the number does not depend on how the tokenizer splits text. That is the remedy for the fact that perplexity is not comparable across tokenizers. Switching data loaders can also make earlier validation losses "not comparable" (the repo's log, self-reported; see [[Tokens per Parameter Depends on the Counting Rule]]).
+
 ## Limits
 
 The author says perplexity is a poor proxy for models that have been post-trained (SFT, RLHF) or quantized. Many figures in the chapter date from 2023 and 2024.
@@ -31,3 +36,4 @@ The author says perplexity is a poor proxy for models that have been post-traine
 - [[Neural Probabilistic Language Model]] — related (a paper whose headline result is stated in perplexity)
 - [[MAUVE]] — related
 - [[Pretraining a Small GPT: Loss, Perplexity and Overfitting]] — instance-of (worked untrained and trained numbers)
+- [[Tokens per Parameter Depends on the Counting Rule]] — related
