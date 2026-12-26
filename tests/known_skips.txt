@@ -1,0 +1,13 @@
+# Skips the `test-extras` CI job accepts (scripts/check_skips.py). That job installs what the image
+# installs: `uv sync --group dev --extra api --extra observability`. One regular expression per
+# line, searched in `<classname::name> | <skip reason>`; text after ` # ` says why it is accepted.
+# A line that matches no skip fails the job, so delete a line when its skip is fixed.
+# Measured 2026-12-26 on a tracked-files-only clone with those extras: 22 skips, all listed here.
+
+^tests\.db\.test_postgres::.* \| LIBRARIAN_TEST_DATABASE_URL is not set # the `postgres` job runs these and fails on a skip
+^tests\.core\.test_lab_container_docker:: # no lab image on this runner; the `lab-container` job runs these with LIBRARIAN_REQUIRE_DOCKER_TESTS=1
+^tests\.slides\.test_\w+ \| could not import 'pptx' # python-pptx is in the `presenter` extra, which the image does not install
+^tests\.codemap\.test_presenter_imports::.* \| needs the presenter extra # same: the image has no `presenter` extra
+^tests\.voice\.test_voice_pipeline \| could not import 'pipecat' # the `voice` extra is not in the image; the API loads neither librarian.voice nor pipecat
+^tests\.codemap\.test_codemap_symbol_embeddings::.* \| sentence-transformers is installed # tests of the no-extras fallback; `ci / test` runs them
+^tests\.api\.test_mcp_contract::test_invalid_arguments_read_the_same_on_every_surface\[.*\| no query-string form # a list argument cannot be sent in a query string

@@ -215,11 +215,14 @@ def dead_sources(wiki_dir: Path, root: Path) -> list[Finding]:
     and none left (no URL, no path that exists) also gets a BLOCKER: nothing it says can be
     re-read, which is what a deleted source leaves behind (`librarian ingest stale`). Without a
     raw tree under `root` (a clone: the raw tree is not in git) nothing can be judged, so
-    nothing is reported.
+    nothing is reported. The same holds for a raw tree that is not the one the wiki was compiled
+    from (a clone whose owner has just added a first source): when fewer than half of the local
+    paths the pages name are on disk, the result is one NOTE saying so, not a finding per page.
     """
     if not (root / "data" / "raw").is_dir():
         return []
     out: list[Finding] = []
+    named = on_disk = 0
     for page in _public_pages(wiki_dir):
         if not page.scored or not page.parsed:
             continue
@@ -230,8 +233,13 @@ def dead_sources(wiki_dir: Path, root: Path) -> list[Finding]:
             text = entry.strip()
             if not text:
                 continue
-            if text.startswith(("http://", "https://")) or (root / text).exists():
+            if text.startswith(("http://", "https://")):
                 live += 1
+                continue
+            named += 1
+            if (root / text).exists():
+                live += 1
+                on_disk += 1
             else:
                 dead.append(text)
         out += [Finding("WARN", page.rel, f"source not on disk: {text}") for text in dead]
@@ -239,6 +247,15 @@ def dead_sources(wiki_dir: Path, root: Path) -> list[Finding]:
             out.append(
                 Finding("BLOCKER", page.rel, "unsupported: no `sources:` entry is left on disk")
             )
+    if on_disk * 2 < named:
+        return [
+            Finding(
+                "NOTE",
+                "raw tree",
+                f"dead-source check skipped: {on_disk} of the {named} local `sources:` paths are "
+                "on disk, so this is not the raw tree the wiki was compiled from",
+            )
+        ]
     return out
 
 

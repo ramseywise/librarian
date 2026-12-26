@@ -171,11 +171,13 @@ class TestMain:
         # No non-exempt directories with errors — should be clean
         assert result == 0
 
-    def test_missing_raw_dir_returns_1(self, tmp_path: Path) -> None:
+    def test_missing_raw_dir_is_not_an_error(self, tmp_path: Path, capsys) -> None:  # noqa: ANN001
+        # A clone has no raw tree: nothing to check, and the message says how to start one.
         nonexistent = tmp_path / "does-not-exist"
         with patch.object(lint_module, "ROOT", nonexistent):
             result = main()
-        assert result == 1
+        assert result == 0
+        assert "nothing to check" in capsys.readouterr().out
 
     def test_mixed_exempt_and_non_exempt(self, tmp_path: Path) -> None:
         raw = tmp_path / "raw"

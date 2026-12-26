@@ -11,6 +11,8 @@ Written by `librarian.wiki.telemetry`, never by hand. Outside `data/wiki/`, so t
 
 ## Lint checks
 
+`uv run librarian wiki lint` runs these checks from a shell with no API key and no Claude Code (the `/lint` skill wraps it; `make lint` is the code linter, not this). It exits 1 while any BLOCKER is left. The output is long, so filter it: `uv run librarian wiki lint | grep BLOCKER`.
+
 Run lint to find health issues. Check each of the following:
 
 - **Orphan pages** — pages with no backlinks from any other wiki page
@@ -20,7 +22,7 @@ Run lint to find health issues. Check each of the following:
 - **Dead wikilinks** — `[[Page]]` references that don't correspond to an existing file
 - **Missing summaries** — `summary:` field is empty or generic
 - **Orphan raw files** — files in `data/raw/` with no corresponding wiki coverage
-- **Dead sources** — a `sources:` entry that is not a URL and is not on disk (WARN); a page with a dead entry and no live one is **unsupported** (BLOCKER). Skipped where there is no `data/raw/` tree (a clone, CI, a host)
+- **Dead sources** — a `sources:` entry that is not a URL and is not on disk (WARN); a page with a dead entry and no live one is **unsupported** (BLOCKER). Skipped where there is no `data/raw/` tree (a clone, CI, a host), and reduced to one NOTE where fewer than half of the local paths the pages name are on disk (a clone whose owner has added a first source of their own)
 - **Untyped links** — `## See Also` entries without a `— type` annotation (>50% untyped = WARN)
 - **Unrecognized link types** — typed-syntax annotations whose type is not canonical (WARN)
 - **Ontology** — `librarian wiki check` WARNs (never the exit code) on `prerequisite-for` cycles (`ONT001`), `instance-of` declared both ways (`ONT002`) or with a `project` page as the general side (`ONT003`), and near-duplicate pages by title+summary token overlap (`ONT004`, threshold 0.35); public non-tombstone pages only

@@ -41,9 +41,12 @@ each line of `logs/retrieval.jsonl`, so you can see which repo asked what.
 }
 ```
 
-The first search builds the index, and later starts reuse it. On a laptop that took about 15 seconds for text search and
-under two minutes with semantic search, plus a one-time model download. If a search says the index is still building, try
-again shortly.
+The first search builds the index, and later starts reuse it. Measured on 2026-12-26 on a MacBook (Apple M4 Pro, 24 GB,
+macOS 26.6) with empty uv and Hugging Face caches (connection speed not measured), from a clean clone: `uv sync` took
+about 2 minutes, `uv sync --extra api` about 5 minutes, and the first text-only search through the MCP server took about
+37 seconds from process start to the answer. With `--extra api` the first search took about 2.5 minutes, including the
+one-time 175 MB model download and the index build; early calls answer that the index is still building, so try again
+shortly.
 
 Then ask your agent something like "search the librarian wiki for how to evaluate a RAG pipeline".
 

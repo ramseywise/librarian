@@ -13,7 +13,9 @@ UNCLEARED_ROW = re.compile(
     r"^\| `(?P<path>[^`]+)` \| (?P<files>\d+) \| (?P<upstream>[^|]+) \|.*\| not cleared \|$", re.M
 )
 REWRITTEN_ROW = re.compile(r"^\| `(?P<path>[^`]+)` \| (?P<upstream>https://[^|]+) \| [^|]*→", re.M)
+KEPT_ROW = re.compile(r"^\| `(?P<path>[^`]+)` \| (?P<files>\d+) \| ", re.M)
 LICENSED_ROW = re.compile(r"^\| `(?P<path>[^`]+)` \| http", re.M)
+LICENCE_PREFIXES = ("LICENSE", "LICENCE", "NOTICE")
 
 
 def _tracked() -> list[str]:
@@ -66,11 +68,68 @@ def test_lessons_never_copy_from_unlicensed_upstreams() -> None:
     assert not stray, f"taken from an unlicensed upstream but not in THIRD_PARTY.md: {stray}"
 
 
-def test_every_vendored_licence_is_registered() -> None:
-    licensed = tuple(m["path"] for m in LICENSED_ROW.finditer(REGISTER.read_text(encoding="utf-8")))
-    licences = [
-        path for path in _tracked() if Path(path).name.upper().startswith(("LICENSE", "LICENCE"))
+def _licence_files(tracked: list[str]) -> list[str]:
+    """Tracked licence or notice files outside any `private/` directory, never opened."""
+    return [
+        path
+        for path in tracked
+        if "private" not in Path(path).parts[:-1]
+        and Path(path).name.upper().startswith(LICENCE_PREFIXES)
     ]
-    assert licences
-    stray = [path for path in licences if not path.startswith(licensed)]
+
+
+def unregistered_licence_folders(tracked: list[str], register: str) -> list[str]:
+    """Folders holding a LICENSE, LICENSE.*, LICENCE or NOTICE file that no register row covers."""
+    rows = [m["path"].rstrip("/") for m in LICENSED_ROW.finditer(register)]
+    missing = set()
+    for path in _licence_files(tracked):
+        folder = str(Path(path).parent)
+        if not any(folder == row or folder.startswith(f"{row}/") for row in rows):
+            missing.add(folder)
+    return sorted(missing)
+
+
+def test_every_vendored_licence_is_registered() -> None:
+    tracked = _tracked()
+    assert _licence_files(tracked)
+    stray = unregistered_licence_folders(tracked, REGISTER.read_text(encoding="utf-8"))
     assert not stray, f"vendored folder missing from THIRD_PARTY.md: {stray}"
+
+
+def test_planted_licence_folder_without_a_row_fails() -> None:
+    register = REGISTER.read_text(encoding="utf-8")
+    tracked = [
+        "programming/typescript/practice/type-challenges/LICENSE",
+        "ai-engineering/09-new/assets/images/some-upstream/LICENSE",
+        "ai-engineering/09-new/assets/images/other-upstream/NOTICE",
+        "ai-engineering/09-new/assets/images/third-upstream/LICENSE.txt",
+        "ai-engineering/09-new/private/assets/LICENSE",
+    ]
+    assert unregistered_licence_folders(tracked, register) == [
+        "ai-engineering/09-new/assets/images/other-upstream",
+        "ai-engineering/09-new/assets/images/some-upstream",
+        "ai-engineering/09-new/assets/images/third-upstream",
+    ]
+
+
+def test_licence_row_covers_its_subfolders_but_not_a_sibling_prefix() -> None:
+    register = "| `a/lab/` | https://example.org/lab | MIT | x |\n"
+    assert unregistered_licence_folders(["a/lab/sub/LICENSE", "a/lab/NOTICE"], register) == []
+    assert unregistered_licence_folders(["a/lab2/LICENSE"], register) == ["a/lab2"]
+
+
+def _kept() -> dict[str, int]:
+    text = REGISTER.read_text(encoding="utf-8")
+    section = text.split("## Kept for now", 1)[1].split("\n## ", 1)[0]
+    return {m["path"]: int(m["files"]) for m in KEPT_ROW.finditer(section)}
+
+
+def test_figures_kept_for_redrawing_never_grow() -> None:
+    """A row of "Kept for now" counts the tracked files it covers; the count only goes down."""
+    tracked = _tracked()
+    kept = _kept()
+    assert kept, "THIRD_PARTY.md lists no kept figures: delete the section and this test"
+    for fragment, recorded in kept.items():
+        count = sum(fragment in f"/{path}" for path in tracked)
+        assert count, f"{fragment} has no tracked files left: remove its row from THIRD_PARTY.md"
+        assert count <= recorded, f"{fragment}: {count} tracked files, {recorded} recorded"

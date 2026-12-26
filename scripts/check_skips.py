@@ -51,8 +51,22 @@ def read_skips(report: Path) -> tuple[list[Skip], int]:
         # never ran, so it is not this check's business.
         if skipped.get("type") == "pytest.xfail":
             continue
-        skips.append(Skip(test_id, " ".join((skipped.get("message") or "").split())))
+        skips.append(Skip(test_id, _reason(skipped)))
     return skips, total
+
+
+def _reason(skipped: ET.Element) -> str:
+    """The skip reason on one line.
+
+    A module skipped while it was being collected (a module-level `importorskip`) has the message
+    "collection skipped" and its real reason, `Skipped: ...`, only in the element's text.
+    """
+    message = " ".join((skipped.get("message") or "").split())
+    if message == "collection skipped":
+        found = re.search(r"Skipped: (.*?)[\"']?\)?\s*$", skipped.text or "", re.DOTALL)
+        if found:
+            return " ".join(found.group(1).split())
+    return message
 
 
 def read_known(path: Path) -> list[tuple[int, re.Pattern[str]]]:

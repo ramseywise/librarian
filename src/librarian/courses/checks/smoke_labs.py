@@ -26,6 +26,8 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+import yaml
+
 from librarian.config import get_settings
 from librarian.courses.checks.common import default_root, is_private, resolve_arg
 
@@ -73,6 +75,28 @@ def find_folder(arg: str, root: Path, sources: Path | None) -> Path | None:
     return None
 
 
+def helpers(folder: Path) -> set[str]:
+    """Files the module's manifest marks as helper modules, which are imported and never run.
+
+    The rule is the lab catalogue's (`librarian.courses.labs`): `pattern: other` with nothing in
+    `demonstrates`, e.g. a `chartstyle.py` with no script header of its own. A folder with no
+    readable `manifest.yaml` in it has no helpers.
+    """
+    try:
+        data = yaml.safe_load((folder / "manifest.yaml").read_text())
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return set()
+    out: set[str] = set()
+    for entry in (data.get("examples") if isinstance(data, dict) else None) or []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            continue
+        if entry.get("pattern") == "other" and not entry.get("demonstrates"):
+            parts = Path(entry["path"]).parts
+            if len(parts) == 2 and parts[0] == folder.name:
+                out.add(parts[1])
+    return out
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="librarian courses check smoke-labs", description=(__doc__ or "").splitlines()[0]
@@ -92,7 +116,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if folder is None:
         print(f"no such practice folder: {args.folder}")
         return 2
-    labs = sorted(p.name for p in folder.glob(args.pattern))
+    skipped = helpers(folder)
+    labs = sorted(p.name for p in folder.glob(args.pattern) if p.name not in skipped)
     if not labs:
         print(f"no labs match {args.pattern} in {args.folder}")
         return 2
