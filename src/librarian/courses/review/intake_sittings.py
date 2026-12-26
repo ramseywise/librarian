@@ -133,9 +133,11 @@ def load(
     """Completed sittings, their answers by sitting, and the stored suggested tier per (sitting, subject)."""
     t, r, p = tables.intakes, tables.intake_responses, tables.placements
     with (engine or get_engine()).connect() as conn:
-        sittings = conn.execute(
-            select(t).where(t.c.completed_at.is_not(None)).order_by(t.c.started_at)
-        ).all()
+        sittings = list(
+            conn.execute(
+                select(t).where(t.c.completed_at.is_not(None)).order_by(t.c.started_at)
+            ).all()
+        )
         ids = [s.id for s in sittings]
         answers: dict[str, list[Any]] = {i: [] for i in ids}
         for row in conn.execute(select(r).where(r.c.intake_id.in_(ids)).order_by(r.c.id)):
