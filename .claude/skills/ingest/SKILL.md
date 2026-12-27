@@ -27,38 +27,9 @@ Parse `$ARGUMENTS`:
 
 ### Full Pipeline Mode (no args)
 
-#### Phase 1a — Pull Notion
+#### Phases 1a and 1b — Pull Notion and Google Drive
 
-Use the `mcp__claude_ai_Notion__notion-search`, `mcp__claude_ai_Notion__notion-fetch`, and `mcp__claude_ai_Notion__notion-query-meeting-notes` tools.
-
-**Step 1 — Search for recent content** (run the searches in parallel). Read the search terms, one query per line, from `.claude/skills/ingest/queries.local.txt` (gitignored, personal). If it does not exist, copy `queries.example.txt` to it and tell the user to edit it before continuing. For each line:
-- `notion-search(query="<line>", filters={created_date_range: {start_date: 90 days ago}}, page_size=10, max_highlight_length=0)`
-
-**Step 2 — Fetch recent meeting notes**:
-- `notion-query-meeting-notes` with a `created_time` filter for the last 30 days
-- For each result, call `notion-fetch(id=<id>, include_transcript=false)` to get full content
-
-**Step 3 — Fetch full content** for each search result:
-- Call `notion-fetch(id=<page-id>)` for each unique result
-- Deduplicate by page ID across all search results before fetching
-
-**Step 4 — Save to data/raw/notion/**:
-- Derive filename from page title: `data/raw/notion/YYYY-MM-DD-<title-slugified>.md` using the page's `last_edited_time` date
-- If a file with that name already exists and content is identical → skip
-- Otherwise write the fetched markdown content to the file
-
----
-
-#### Phase 1b — Pull Google Drive
-
-Use the `mcp__claude_ai_Google_Drive__*` tools.
-
-1. Call `mcp__claude_ai_Google_Drive__list_recent_files(pageSize=25, orderBy="lastModified")`
-2. For each file where `mimeType` contains `google-apps.document` or `google-apps.presentation`:
-   - Call `mcp__claude_ai_Google_Drive__read_file_content(fileId=<id>)`
-   - Save to `data/raw/gdrive/YYYY-MM-DD-<title-slugified>.md` using the file's modifiedTime date
-   - If file exists with identical content → skip
-3. Report: N files written, N skipped
+Follow [references/mcp-pulls.md](references/mcp-pulls.md): recent Notion pages and meeting notes, then recent Google Docs and Slides, each saved under its own raw source directory and skipped when identical.
 
 ---
 
@@ -109,60 +80,11 @@ The manifest IS the resume pointer: `data/raw/manifest.jsonl` records every inge
 
 ---
 
-### Figma Mode (`figma:<url>`)
+### Other modes
 
-For a user-provided Figma URL:
-
-- **FigJam board** (URL path `/board/`): extract `fileKey` from URL, then call `mcp__claude_ai_Figma__get_figjam(fileKey=..., nodeId="0:1")` for the root board
-- **Design file** (URL path `/design/`): call `mcp__claude_ai_Figma__get_metadata(fileKey=...)` to list pages, then `mcp__claude_ai_Figma__get_design_context(fileKey=..., nodeId=<page-id>)` for relevant pages
-
-Save extracted content to `data/raw/figma/YYYY-MM-DD-<file-slug>.md`, then compile that file into wiki.
-
-> Figma files are **not auto-discovered** in full pipeline mode — they must be passed explicitly as `figma:<url>`. This is intentional: design files need targeted extraction, not bulk scraping.
+Read the file when the mode applies: [Figma](references/figma-mode.md), [resolve](references/conflict-resolution.md), [Bulk](references/bulk-mode.md), [transcript cleaning](references/transcript-cleaning.md) (before Step 1).
 
 ---
-
-### Conflict Resolution Mode (`resolve`)
-
-When invoked as `/ingest resolve`:
-
-1. Read `data/wiki/_conflicts.md` in full.
-2. List all **Unresolved** conflicts (Status: Unresolved).
-3. For each conflict in turn:
-   a. Display both claims with their source citations.
-   b. Read the affected wiki page and both raw source files.
-   c. Ask: *Which claim is correct, or should both be preserved with context?*
-   d. On human answer:
-      - Update the affected wiki page with the resolution (correct claim + context from both sources if needed).
-      - Mark the conflict entry resolved in `_conflicts.md` with today's date and a one-sentence explanation.
-      - Remove the `conflict` tag from the page frontmatter.
-   e. Continue to the next conflict.
-4. Run `/lint` to confirm all conflicts are resolved.
-
----
-
-### Bulk Mode (an archive, or more than about 20 sources)
-
-Adapted from second-brain-os (MIT). Later sources should update the pages earlier ones created, so:
-
-1. Triage first (Step 0b), then sort what is left by date, **oldest first**. Newest first makes every old source look like a contradiction. Paper extractions (`data/raw/papers/`) are the exception: their date is the day the course read them, not when they were written, so batch them **by topic** instead (shared `course_home`, then title and lineage), so that ten papers on one subject land on the same few pages.
-2. Over about 200 sources, propose a filter before starting.
-3. **Before the first batch, and every five batches after it,** run `uv run librarian wiki graph` and read the "Directories over 20% of pages" lines. A directory flagged as a split candidate is filling up as a bucket: route the batch's new pages to the subject directory they belong in, and if none exists, say so in the report instead of adding to the bucket. Splitting a directory is the human's decision, because it touches the frontend colour map, domain tags and the eval gate.
-4. Ingest **ten sources per batch** unless the human sets another size. Over ten, split the batch into topic groups and give each group to one agent that writes only its own pages; the coordinator (you) owns the shared files (`_index.md`, `_conflicts.md`) and resolves two groups wanting the same page. A group writes its own backlinks on pages outside it with `uv run librarian wiki see-also <page> --line "- [[New Page]] — instance-of"` (locks the page, checks the target and type, skips a target already linked), and before handing back runs `ingest overlap --since HEAD` and `ingest precheck --since HEAD` on its pages and fixes every hit. Start each group's reviewer as soon as that group hands back, not after the last one. Then close the batch:
-   1. `uv run librarian ingest closeout --from <batch paths file> --pages-out <pages file>` prints `source -> pages`. A `NO PAGES` source was not compiled: compile it or list it under `Not ingested`. An `INCONSISTENT` source has an internal-inconsistencies line in its extraction: check that every page relying on the affected number says so in `## Limits`.
-   2. The close-out below (overlap check and reviewer included), with **one reviewer per topic group**, given that group's sources and pages. **Fix every defect the reviewer reports.**
-   3. Re-run `ingest overlap` on every page you touched, **your own fixes and backlinks included**: coordinator text is copied as easily as group text. Then `wiki verify` on the new pages.
-   4. `uv run librarian ingest closeout --from <batch paths file> --mark` records the manifest, then stage the batch, report its range and counts, and stop for a go-ahead. A defect left in a staged batch is one the human has to find again.
-5. Read every page the first batch produced. A flaw that passes in batch one is in every later batch too.
-6. Run `/lint` at the end. Large imports leave orphans and duplicates.
-
-### Transcript Cleaning (auto-captions, subtitle files, unpunctuated meeting text)
-
-Adapted from second-brain-os (MIT). Do this before Step 1, because pages compiled from caption dumps are noticeably worse.
-
-Clean, never summarise: nothing is cut. Add punctuation and paragraphs, label speakers, fix mangled technical terms, keep a timestamp every few minutes, and propose split points when the recording covers separate topics. Keep filler that carries meaning, such as hedging or a speaker correcting themselves. List anything you could not resolve rather than guessing. If it is too garbled to clean reliably, say so and do not produce a plausible reconstruction.
-
-Write the cleaned copy as a **new** dated file in the same `data/raw/` subdirectory and leave the original alone. Compile the cleaned file.
 
 ### Step 0a — Filename Lint (pre-ingest gate)
 
@@ -268,23 +190,9 @@ For `data/raw/books/` and `data/raw/articles/` sources, apply the same ingest pr
 - Add a `source_type: quote` attribution in the page's `sources:` frontmatter when knowledge comes primarily from a book/article quote.
 - Cross-reference with existing wiki pages that the quote validates or challenges.
 
-#### Paper extractions (`data/raw/papers/`)
+#### Paper extractions
 
-Each file is a reading extraction written by `librarian scrape extractions`: Question, Method, Results (each with its Setup), Limits, Terms, Lineage. The extraction is already a summary of the paper, so the risk is not missing content but saying more than it does.
-
-- **Claims only.** Write what the extraction states, nothing more. Do not add a cause, mechanism or consequence ("because…", "which means…", "so teams should…") that the extraction does not state; an explanation you supply is inference, and a page is not the place for it. If an explanation is needed and the extraction has none, leave the result unexplained.
-- **Self-reported by default.** A paper's numbers about its own method, model or benchmark are self-reported: write "(self-reported)" straight after each one unless the extraction cites an independent check. Numbers it reports about other people's systems, measured in its own setup, are not. Two sources count as one source when they share an author or vendor, when one repeats the other, or when they are the README and the docs page of one repository.
-- **Setup next to every number.** Each number keeps the setup the extraction gives it (model, dataset, budget, number of runs, metric). A number with no setup is not written.
-- **Limits are required.** Every page built mainly from a paper has a `## Limits` section (before `## See Also`) holding the extraction's Limits that apply to the page's claim. A page with no limits reads as settled when its source is not. When the extraction has an internal-inconsistencies line (two numbers or descriptions in the paper that disagree), it goes into `## Limits` too, on every page that uses the affected number; `ingest closeout` flags these sources.
-- **Known overreach.** The batch-2 reviewers found 31 defects on 37 pages, almost all of these kinds. Check each page for them before the reviewer does:
-  - framing in the opening sentence that the extraction does not give ("the first…", "a landmark…", "shows that agents cannot…");
-  - a gloss or acronym expansion the extraction does not state (leave an unexpanded acronym unexpanded);
-  - a superlative or ranking word ("best", "strongest", "far") the numbers do not support;
-  - an observation the extractor made (a gap it noticed, a count it took) written as the authors' claim; attribute it ("the extraction notes…", "by the extraction's estimate");
-  - a number beside the wrong setup (another model, split or run count), or with part of its setup missing.
-- **Lineage gives candidate links, not facts.** Each Lineage entry is a work the paper builds on or argues with. If the wiki has a page for that work or idea, it is a candidate typed link (`extends`, `alternative-to`, `contradicts`); add it only when the relation is clear from the extraction. Do not describe the earlier work from the lineage note alone.
-- **Page rules.** A paper gets a **new page** only for (a) a named mechanism or method with a non-obvious mechanism, or (b) a named benchmark or dataset that other pages will cite. Everything else (a result on a known technique, an ablation, a confirmation or a counter-example) goes into the existing concept page as a sentence or a row, with the paper in its `sources:`. Expect fewer new pages than papers; batch 1's 11 new pages from 10 papers was too many.
-- **Map the fields.** Question and Method give the opening paragraph; Results give the body, one claim per sentence with its setup; Limits give `## Limits`; Terms give inline definitions, never a glossary section; Lineage gives See Also candidates; Code, if present, is quoted only when it is short and the page is about it.
+Files from `librarian scrape extractions` follow their own rules (claims only, setup next to every number, `## Limits`, page rules): read [references/paper-extractions.md](references/paper-extractions.md) before compiling one.
 
 ---
 

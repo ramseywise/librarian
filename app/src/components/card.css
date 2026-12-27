@@ -134,7 +134,7 @@
   padding: 3px var(--space-4);
   font-size: var(--fs-sm);
   font-family: inherit;
-  transition: all var(--dur-fast);
+  transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
 }
 .detail-subhead {
   font-size: var(--fs-xs);

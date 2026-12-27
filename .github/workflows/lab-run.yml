@@ -1,0 +1,114 @@
+name: Lab run
+
+# The data pillars' practice labs, run headless once a month (issue #308, decision B300/B330).
+# The labs declare unpinned inline dependencies, so a library release can break one with no
+# change in this repo; nothing else in CI runs them.
+#
+# One job per practice folder: `librarian courses check smoke-labs` runs every `*.py` lab and
+# every `.md` notebook in a scratch copy (notebooks marked `runs_offline: false` are skipped).
+# The `report` job then keeps one open issue labelled `lab-run`: a failed run opens it (or adds
+# a comment to the one already open), and the next green run closes it.
+#
+# Run it by hand with `result: failure` and then `result: success` to see the issue open and
+# close without breaking a lab.
+#
+# Caveat recorded with the decision: no past lab breakage was on record when this was added. If
+# the first three monthly runs are green, reconsider whether the workflow earns its upkeep.
+on:
+  schedule:
+    - cron: "23 4 1 * *"
+  workflow_dispatch:
+    inputs:
+      result:
+        description: "Report this result whatever the labs do (to test the issue open/close)"
+        type: choice
+        options: ["", failure, success]
+        default: ""
+
+concurrency:
+  group: lab-run
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      # Every folder reports, so one broken lab does not hide another.
+      fail-fast: false
+      matrix:
+        folder:
+          - data-analytics/01-python-for-data-analysis/practice
+          - data-analytics/02-probability-and-statistics/practice
+          - data-analytics/03-experimentation-and-causality/practice
+          - data-analytics/04-bayesian-analysis/practice
+          - data-analytics/05-visualisation-and-storytelling/practice
+          - data-analytics/06-applied-analyses/practice
+          - data-science/01-classical-ml/practice
+          - data-science/02-deep-learning/practice
+          - data-science/03-nlp/practice
+          - data-science/05-time-series-and-recommenders/practice
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --group dev
+      - name: Run the labs
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: |
+          set -o pipefail
+          uv run librarian courses check smoke-labs "$FOLDER" --timeout 900 --jobs 2 | tee labs.txt
+      - name: Summary
+        if: always()
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: |
+          {
+            echo "### $FOLDER"
+            echo '```'
+            # One line per lab plus the count; the tracebacks stay in the step log.
+            grep -E '^(ok|FAILED|TIMEOUT|skipped) |labs passed' labs.txt || echo "no result lines"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  report:
+    needs: labs
+    # Not on a cancelled run: a run nobody let finish says nothing about the labs.
+    if: always() && needs.labs.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ inputs.result || needs.labs.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open, update or close the lab-run issue
+        run: |
+          gh label create lab-run --color B60205 \
+            --description "Opened and closed by the monthly lab run" 2>/dev/null || true
+          open=$(gh issue list --label lab-run --state open --json number --jq '.[0].number // empty')
+          echo "result: $RESULT, open issue: ${open:-none}"
+          if [ "$RESULT" = "failure" ]; then
+            body="The monthly lab run failed: $RUN_URL
+
+          Each folder's job summary lists its labs as ok, FAILED, TIMEOUT or skipped, and the step log has the traceback. Reproduce one folder with \`make smoke-labs FOLDER=<course>/<module>/practice\`.
+
+          This issue closes itself on the next green run (\`.github/workflows/lab-run.yml\`)."
+            if [ -n "$open" ]; then
+              gh issue comment "$open" --body "Still failing: $RUN_URL"
+            else
+              gh issue create --title "Lab run failed on the data pillars" --label lab-run --body "$body"
+            fi
+          elif [ "$RESULT" = "success" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Green again: $RUN_URL"
+          fi

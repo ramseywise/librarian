@@ -64,6 +64,17 @@ def test_description_ends_with_use_when_and_do_not_use(skill: str) -> None:
     assert len(front["description"]) <= 1024
 
 
+ALL_SKILL_FILES = sorted(SKILLS_DIR.glob("*/SKILL.md"))
+# Claude Code truncates a skill past this after compaction (self-reported, superpowers).
+SKILL_BYTE_LIMIT = 20000
+
+
+@pytest.mark.parametrize("path", ALL_SKILL_FILES, ids=lambda p: p.parent.name)
+def test_skill_is_under_the_size_limit(path: Path) -> None:
+    """Rare modes belong in the skill's references/, linked from SKILL.md."""
+    assert len(path.read_bytes()) < SKILL_BYTE_LIMIT
+
+
 @pytest.mark.parametrize("skill", CONTRACT_SKILLS)
 def test_core_rule_is_one_sentence(skill: str) -> None:
     _, body = _split(skill)
