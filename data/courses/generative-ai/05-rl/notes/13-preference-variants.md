@@ -18,6 +18,9 @@ sources:
 - https://arxiv.org/abs/2405.00675 (SPPO)
 - https://arxiv.org/abs/2406.00888 (DITTO)
 - https://arxiv.org/abs/2509.25137 (RLHI, DPO from real user conversations)
+- https://arxiv.org/abs/2203.02155 (InstructGPT, PPO-ptx)
+- https://arxiv.org/abs/2307.09288 (Llama 2, reward-model margin loss)
+- https://arxiv.org/abs/2404.19733 (Iterative RPO, DPO plus NLL)
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/13-preference-variants.md
@@ -251,6 +254,18 @@ replies, the user evaluation covers 100 users, and the math version uses simulat
 point to the wrong step.
 
 ---
+
+## Anchoring regularisers: three ways to keep a policy from drifting
+
+The KL penalty is not the only anchor. Three other terms, each from its own paper, tie the policy to something it should not lose. The table names the term, what it anchors to and the source; each paper's own setup applies, and none of them reports a number that transfers to your run.
+
+| Anchor | What it adds | Primary source |
+|---|---|---|
+| Pretraining-gradient mix (PPO-ptx) | A term gamma times the log-likelihood of text from the pretraining distribution, added to the PPO objective next to the KL penalty to the SFT model. Aimed at the regressions on public NLP datasets that RLHF caused. | Ouyang et al. 2022, Eq. 2 in Section 3.5 ([arXiv:2203.02155](https://arxiv.org/abs/2203.02155)) |
+| DPO plus a length-normalised NLL term | The DPO loss plus alpha times the negative log-likelihood of the chosen response, divided by the total prompt-plus-response length. In their GSM8K runs (Llama-2-70B-Chat) the chosen-sequence log probability fell under plain DPO and did not fall with the NLL term, and they report the NLL term as necessary for their method. | Pang et al. 2024, Iterative RPO, Eq. 1 and Figure 3 ([arXiv:2404.19733](https://arxiv.org/abs/2404.19733)) |
+| Reward-model margin loss | The ranking loss with a margin m(r) that grows with the annotators' preference rating, so pairs rated "significantly better" must be separated by more. It anchors the reward model's score scale to the strength of the label rather than the policy to a reference. | Touvron et al. 2023, Llama 2, Section 3.2.2 and Appendix A.3.3 ([arXiv:2307.09288](https://arxiv.org/abs/2307.09288)) |
+
+The first two keep the policy near behaviour it already had (pretraining text; the chosen answer's likelihood). The third acts on the reward model, one stage earlier. The RLHF book's regularisation chapter (`15-regularization.md`) lists these together; read it as a map and the papers for what each one did. The pipeline view is in [02](02-rlhf-pipeline.md).
 
 ## Pitfalls
 

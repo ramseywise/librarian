@@ -367,6 +367,63 @@ def test_smoke_labs_does_not_run_a_helper_module(
     assert "1 of 1 labs passed" in out and "style.py" not in out
 
 
+def test_extract_python_strips_ipython_lines() -> None:
+    md = (
+        "# T\n\n```python\n%matplotlib inline\nx = 1\n```\ntext\n"
+        "```python\n%%timeit\n!pip install foo\nls\nls -l data\nhead = 3\n"
+        "for i in range(2):\n    %time print(i)\nobj?\n```\n```bash\nls\n```\n"
+    )
+    code = smoke_labs.extract_python(md)
+    lines = code.splitlines()
+    assert "x = 1" in lines and "head = 3" in lines
+    assert "    pass" in lines and lines.count("pass") == 6
+    assert "%" not in code and "!" not in code and "bash" not in code
+    compile(code, "nb", "exec")
+
+
+def test_packages_for_maps_imports() -> None:
+    code = "import os\nimport numpy as np\nfrom sklearn.x import y\n"
+    assert smoke_labs.packages_for(code) == ["numpy", "scikit-learn"]
+
+
+def test_smoke_labs_notebooks_run_and_skip(
+    courses: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    folder = courses / "c" / "m" / "practice"
+    write(folder / "good.md", "```python\n%time\nls\nprint(1)\n```\n")
+    write(folder / "bad.md", "```python\nraise SystemExit(3)\n```\n")
+    write(folder / "net.md", "```python\nraise SystemExit(4)\n```\n")
+    write(
+        folder / "manifest.yaml",
+        "examples:\n"
+        "  - {path: practice/good.md, language: jupyter, runs_offline: true}\n"
+        "  - {path: practice/bad.md, language: jupyter}\n"
+        "  - {path: practice/net.md, language: jupyter, runs_offline: false}\n"
+        "  - {path: practice/dir, language: jupyter}\n",
+    )
+    assert smoke_labs.notebook_labs(folder) == {"good.md": True, "bad.md": True, "net.md": False}
+    assert smoke_labs.main([str(folder), "--timeout", "60"]) == 1
+    out = capsys.readouterr().out
+    assert "ok" in out and "FAILED" in out and "skipped" in out
+    assert "1 of 2 labs passed, 1 skipped" in out
+    assert list(folder.iterdir()) and not list(
+        folder.glob("*.py")
+    )  # nothing written beside the labs
+
+
+def test_smoke_labs_include_online_runs_skipped_notebook(
+    courses: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    folder = courses / "c" / "m" / "practice"
+    write(folder / "net.md", "```python\nprint(1)\n```\n")
+    write(
+        folder / "manifest.yaml",
+        "examples:\n  - {path: practice/net.md, language: jupyter, runs_offline: false}\n",
+    )
+    assert smoke_labs.main([str(folder), "--include-online"]) == 0
+    assert "1 of 1 labs passed" in capsys.readouterr().out
+
+
 def test_smoke_labs_real_tree_completes() -> None:
     assert smoke_labs.main(["no-such-folder"]) == 2
 

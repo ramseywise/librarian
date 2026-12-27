@@ -42,11 +42,34 @@ The tell is that **lines of code written goes up while verified features stay fl
 
 ## Before the list: the spec
 
-A feature list is only as good as the understanding behind it. Karpathy (as relayed from his AISN 2026 talk) puts the spec first: it is how your understanding reaches the model. He finds plan mode too high-level: *"you have to work with your agent to design a spec that is very detailed."* Three disciplines:
+A feature list is only as good as the understanding behind it. Karpathy (as relayed from his AISN 2026 talk) puts the spec first: it is how your understanding reaches the model. He finds plan mode too high-level: *"you have to work with your agent to design a spec that is very detailed."* Three disciplines from the talk, and a fourth from one tool:
 
 1. **Uncover the goal, not the task.** "Create an end-of-month report" is a task. The goal is the decision the report drives, and it is the one thing the model can never infer. Extract it on purpose, for example: *"interview me to identify the goal of this project."*
 2. **Agile specs, not waterfall.** People hand an agent everything at once because delegation feels efficient. Bias toward smaller, compartmentalized specs with a checkpoint, a review and an adjustment each round. This is WIP = 1 below, applied to the spec.
 3. **Precision with explicit sign-off.** Every assumption the model makes is a chance to drift. When the model drafts the spec, have it ask: *"make me verify key decisions explicitly."*
+4. **Test the spec itself, with a checklist the human ticks.** Karpathy's list stops at sign-off. One toolkit goes further: GitHub's spec-kit generates a checklist with its `checklist` command (`templates/commands/checklist.md`) and calls the items "unit tests for English". They are questions about the requirements, not checks on the code. The `checklist` command must not tick any item, and `[x]` means the reviewer judged the criterion met. The `implement` command (`templates/commands/implement.md`) reads the markers as a read-only gate: with any `- [ ]` open it stops and asks before it goes on. The checklist is itself model-generated, and the repo holds no measurement of whether this raises spec quality (self-reported). Take the shape as an illustration, not as a recommendation.
+
+Here is one check rewritten, from a code test into a requirement test:
+
+```markdown
+Code test (about the code):  - [ ] Search returns results quickly
+Requirement test (about the spec):
+- [ ] Is "quickly" quantified, for example a p95 latency on a stated corpus size?
+- [ ] Is the empty-query case defined?
+```
+
+The code test can only be answered once the code exists. Both requirement tests can be answered from the spec alone, and a "no" sends the spec back to be fixed before any code is written.
+
+### When the spec changes
+
+The spec so far is a document written once. A spec that outlives its first feature changes, and OpenSpec (Fission-AI) writes each change as a delta file with `ADDED`, `MODIFIED` and `REMOVED` sections instead of editing the spec in place. A `MODIFIED` block must carry the whole requirement, "MUST include full updated content" (`schemas/spec-driven/schema.yaml:98`). The schema's own warning is that partial content "loses detail at archive time" (`schema.yaml:133`). The reason is that the block replaces the current one, so whatever it omits is gone. OpenSpec therefore compares the scenario names of the two blocks, and `src/core/specs-apply.ts:571` raises an error when the current block has a scenario the modified one lacks. `src/core/validation/validator.ts:797` runs the same check at validation time, before the archive step. Whether the benefit shows up in practice is the project's own word (self-reported), with no measurement in the repo. A spec short enough to read in one pass does not need any of this.
+
+```markdown
+## MODIFIED Requirements
+### Requirement: Session expiry      (restated with one scenario: "Idle timeout")
+Current spec also has the scenario "Remember-me".
+-> error: current spec contains scenario(s) not present in the modified block: "Remember-me"
+```
 
 The feature list below is that spec in a form the harness can check.
 
@@ -310,6 +333,7 @@ Every "what's left to do" lives in the feature list, not in chat history, TODO c
 | What's in a feature entry? | The triple: behavior as user-visible behavior, verification as executable steps or a command, and state. Evidence such as a commit or test output is added once it passes. |
 | How does a feature get to `passing`? | Only by a successful run of its own verification, ideally through a script that flips the state. The agent requests verification rather than editing the status. |
 | Your team wants faster delivery and proposes WIP = 3 for the agent. What's your response? | The cost is half-done code that raises complexity and invites more overreach. Keep WIP = 1 per agent, and if you need parallelism, use isolated agents with their own worktrees and progress files. |
+| What is a requirements-quality checklist? | A list of questions about the spec, not the code ("Is 'fast' quantified?", "Is the empty-input case defined?"). The human ticks each item, and a spec-kit-style implement step stops and asks while any is open. It is one project's design with no measurement behind it (self-reported). |
 
 ## Next
 

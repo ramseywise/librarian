@@ -1,0 +1,198 @@
+{
+  "_comment": [
+    "Source of truth for numbers repeated across surfaces.",
+    "scripts/check_number_claims.py: every mention of a claim's context (a regex, groups joined with '/') on every",
+    "surface must equal 'value', else exit 1 naming the claim, the declaring surface (the first one listed) and the",
+    "disagreeing file. A surface with no mention also fails (stale claim). Put the date in the context where a dated",
+    "history row legitimately differs. 'setup' is the condition the number holds under. A surface may be a",
+    "string (path) or {\"file\", \"context\"} to override the context for that file. Changing a value follows a re-measurement."
+  ],
+  "claims": [
+    {
+      "id": "eval_gate_arm_count",
+      "value": "six",
+      "setup": "make eval-gate runs six gated arms (the previous gate had four)",
+      "context": "(?i)\\b(six|four|five|seven)\\b(?: `(?:make )?eval-gate`)? arms",
+      "surfaces": [
+        "CLAUDE.md",
+        "docs/code-layout.md",
+        "docs/adr/0004-ranking-is-steps-over-modules.md",
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "eval_gate_arm_names",
+      "value": "`sem`, `nofts`, `uniform`, `course`, `graph`, `multihop`",
+      "setup": "the six make eval-gate arms, in gate order",
+      "context": "(`sem`(?:, `\\w+`)+)",
+      "surfaces": [
+        "CLAUDE.md",
+        "docs/code-layout.md",
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "golden_entries_per_set",
+      "value": "150",
+      "setup": "make eval-gate, golden sets, floors re-measured 2026-11-08 on a tracked-files-only checkout; 150 entries per wiki or lesson set, 60 multihop",
+      "context": "(\\d+) entries per (?:wiki/lesson )?set",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "golden_set_negatives",
+      "value": "10",
+      "setup": "make eval-gate, golden sets, floors re-measured 2026-11-08 on a tracked-files-only checkout; negatives are report-only",
+      "context": "entries per set with (\\d+) negatives",
+      "surfaces": [
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "section_row_counts",
+      "value": "7,223/13,422",
+      "setup": "schema 10 sections and course_sections tables, measured 2026-11-16 on the working tree",
+      "context": "\\(([\\d,]+) \\+ ([\\d,]+) rows",
+      "surfaces": [
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "rerank20_sem_2026-12-25",
+      "value": "0.991/0.884",
+      "setup": "reranker reads the first 20 of 30 candidates (LIBRARIAN_RERANKER_CANDIDATES), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "with 20(?::| the arms score).{0,300}?\\bsem (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank20_nofts_2026-12-25",
+      "value": "0.765/0.645",
+      "setup": "reranker reads the first 20 of 30 candidates (LIBRARIAN_RERANKER_CANDIDATES), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "with 20(?::| the arms score).{0,300}?\\bnofts (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank20_uniform_2026-12-25",
+      "value": "0.989/0.888",
+      "setup": "reranker reads the first 20 of 30 candidates (LIBRARIAN_RERANKER_CANDIDATES), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "with 20(?::| the arms score).{0,300}?\\buniform (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank20_course_2026-12-25",
+      "value": "0.971/0.866",
+      "setup": "reranker reads the first 20 of 30 candidates (LIBRARIAN_RERANKER_CANDIDATES), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "with 20(?::| the arms score).{0,300}?\\bcourse (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank20_graph_2026-12-25",
+      "value": "0.983/0.883",
+      "setup": "reranker reads the first 20 of 30 candidates (LIBRARIAN_RERANKER_CANDIDATES), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "with 20(?::| the arms score).{0,300}?\\bgraph (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank20_multihop_2026-12-25",
+      "value": "0.979/0.943",
+      "setup": "reranker reads the first 20 of 30 candidates (LIBRARIAN_RERANKER_CANDIDATES), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "with 20(?::| the arms score).{0,300}?\\bmultihop (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank_none_nofts_2026-12-25",
+      "value": "0.696/0.519",
+      "setup": "blend alone (LIBRARIAN_RERANKER=none, no cross-encoder), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "(?:blend alone \\(`LIBRARIAN_RERANKER=none`\\)|`LIBRARIAN_RERANKER=none`:).{0,600}?\\bnofts (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank_none_uniform_2026-12-25",
+      "value": "0.977/0.818",
+      "setup": "blend alone (LIBRARIAN_RERANKER=none, no cross-encoder), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "(?:blend alone \\(`LIBRARIAN_RERANKER=none`\\)|`LIBRARIAN_RERANKER=none`:).{0,600}?\\buniform (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "rerank_none_course_2026-12-25",
+      "value": "0.964/0.825",
+      "setup": "blend alone (LIBRARIAN_RERANKER=none, no cross-encoder), measured 2026-12-25 on the working tree, hit rate/MRR",
+      "context": "(?:blend alone \\(`LIBRARIAN_RERANKER=none`\\)|`LIBRARIAN_RERANKER=none`:).{0,600}?\\bcourse (\\d\\.\\d+/\\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md",
+        "evals/run_eval.py"
+      ]
+    },
+    {
+      "id": "ranking_split_course_2026-12-23",
+      "value": "0.964 / 0.818",
+      "setup": "make eval-gate on the dev Mac 2026-12-23 (hit rate / MRR); a dated history row, differs from other dates on purpose",
+      "context": "2026-12-23 on the dev Mac.{0,500}?`course` (\\d\\.\\d+ / \\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "ranking_split_course_2026-12-26",
+      "value": "0.971 / 0.870",
+      "setup": "make eval-gate on the dev Mac 2026-12-26 (hit rate / MRR); a dated history row, differs from other dates on purpose",
+      "context": "2026-12-26 on the dev Mac.{0,500}?`course` (\\d\\.\\d+ / \\d\\.\\d+)",
+      "surfaces": [
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "depth_counts_2026-12-26_ai-engineering",
+      "value": "24 / 24 / 9",
+      "setup": "question depth tags (intro / core / deep) after the 2026-12-26 spot-check (#261)",
+      "context": "Counts after \\(intro / core / deep\\): ai-engineering (\\d+ / \\d+ / \\d+)",
+      "surfaces": [
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "depth_counts_2026-12-25_ai-engineering",
+      "value": "17 / 20 / 8",
+      "setup": "question depth tags (intro / core / deep) as written 2026-12-25, before the spot-check",
+      "context": "Counts \\(intro / core / deep\\): ai-engineering (\\d+ / \\d+ / \\d+)",
+      "surfaces": [
+        "docs/status.md"
+      ]
+    },
+    {
+      "id": "depth_tags_model_written_2026-12-24",
+      "value": "275 of 312",
+      "setup": "depth tags written by model 2026-12-24, no person checked",
+      "context": "\\((\\d+ of \\d+); two passes",
+      "surfaces": [
+        "docs/status.md"
+      ]
+    }
+  ]
+}

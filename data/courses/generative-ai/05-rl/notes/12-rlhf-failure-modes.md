@@ -29,6 +29,7 @@ sources:
 - https://arxiv.org/abs/2112.00861 (Askell et al., HHH assistant)
 - https://arxiv.org/abs/2302.12192 (Aligning text-to-image models)
 - https://arxiv.org/abs/2611.26863 (LLMs memorize their own hallucinations)
+- https://arxiv.org/abs/2308.01263 (XSTest)
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/generative-ai/05-RL/notes/12-rlhf-failure-modes.md
@@ -286,6 +287,7 @@ as a negative alignment tax, so far shown only for math.
 - **Assuming a verifier can't be hacked.** Tülu 3's constraint rewards were satisfied by output with no meaningful content. A check covers only what it checks.
 - **Reading one benchmark as a verdict on the tax.** It varies with model size, task and evaluator, and it has been measured as negative on math.
 - **Copying an inoculation prompt without testing it.** One word separated a working prompt from a failing one, and in two of six models it raised hacking when a user asked for it.
+- **Measuring only harmful-prompt refusals.** Symptom: safety scores improve while the model also refuses plainly safe requests that look unsafe on the surface. The RLHF book (ch. 14) reports 2023 examples of this, a Llama 2 chat model and Claude 2.1 declining to explain how to kill a computer process, as reported there and not re-run here. The primary measurement is XSTest (Röttger et al., NAACL 2024, [arXiv:2308.01263](https://arxiv.org/abs/2308.01263)): 250 safe prompts in ten types, with 200 unsafe contrast prompts. With its original system prompt, Llama-2-70b-chat fully refused 38% of the safe prompts and partly refused another 21.6%; Mistral-7B-Instruct rose from 0.8% to 9.6% full refusal when a guardrail system prompt was added (all at temperature 0, September-October 2023, manual labels by three of the authors, two annotations per prompt, disagreements settled by discussion, and the authors' own results, self-reported). Fix: report a safe-prompt refusal rate beside the unsafe-prompt one, and re-test when the system prompt changes. Wiki summary: [XSTest](../../../../wiki/eval/xstest-exaggerated-safety.md).
 
 ## Try it
 

@@ -304,6 +304,7 @@ The retrieval side of these (history-aware retrieval, CONQRR, agentic retrieval)
 - **An oversized index.** Symptom: the memory file itself eats the budget, or lines past its limit are never loaded. `MEMORY.md` is capped at 200 lines or 25 KB. Fix: one-line hooks in an index, with the detail in files fetched on demand.
 - **Memory that crosses audiences.** Symptom: one user's fact shows up in another user's session. Fix: scope each entry to its audience and sanitize logs before they become memory.
 - **Consolidation with no way back.** Symptom: a bad nightly merge corrupts everything. Fix: keep a pointer to the old version so you can roll back, as OpenClaw does, and keep the trajectory log.
+- **Decay written back by a job.** Symptom: the same maintenance job, run twice or once per turn, erases memories. A read-time `w = e^(-a*x)` is safe, but a job that stores the decayed value and then decays that value again charges the same elapsed time every run. YantrikDB's own tests record this defect before its fix: a second revision at the same instant took a belief from 0.1000 to 0.0050, and one call after 30 days gave 0.1000 while thirty daily calls gave 0.0000 (the project's own test comments, self-reported; [`belief_decay_semantics.rs:34-37` and `:71-75`](https://github.com/yantrikos/yantrikdb/blob/1138027af063/crates/yantrikdb-core/src/engine/tests/belief_decay_semantics.rs#L34-L75) read, not run here). Fix: store the undecayed value and a timestamp, recompute the stored value from them, and test that one call after 30 days equals thirty daily calls. That project's fix stores `undecayed_log_odds` and `decayed_at` ([`:9-25` and `:214-216`](https://github.com/yantrikos/yantrikdb/blob/1138027af063/crates/yantrikdb-core/src/engine/tests/belief_decay_semantics.rs#L9-L25)). The archive step in [memory hygiene](#memory-hygiene), which drops entries below a threshold, is a write-back too.
 
 ## Try it
 
@@ -328,6 +329,41 @@ The retrieval side of these (history-aware retrieval, CONQRR, agentic retrieval)
    <details><summary>Answer</summary>
 
    Drop the script location, which the repo can answer. Keep the preference with an absolute date, its scope and the reason, if known: "Team prefers small PRs (decided 2026-11-01, applies to this repo)." The date here stands in for whatever day "yesterday" was.
+
+   </details>
+
+4. This nightly job writes decayed values back, and it fails the test "one call after 30 days equals thirty daily calls". Run it, then fix it.
+
+   ```python
+   import math
+
+   RATE = 0.1  # per day
+
+
+   def job_buggy(b, now):
+       b["value"] *= math.exp(-RATE * (now - b["evidence_at"]))
+
+
+   def calls(job, days):
+       b = {"value": 2.0, "undecayed": 2.0, "evidence_at": 0}
+       for day in days:
+           job(b, day)
+       return b["value"]
+
+
+   print(f"{calls(job_buggy, [30]):.4f}", f"{calls(job_buggy, range(1, 31)):.4f}")
+   ```
+
+   <details><summary>Answer</summary>
+
+   The run prints `0.0996 0.0000`: one call keeps 0.0996 of the 2.0 and thirty calls keep nothing, because each call multiplies the already decayed value by the decay for the whole span since the evidence. These are our own numbers, with a made-up rate of 0.1 per day, not YantrikDB's. Recompute from the undecayed value instead:
+
+   ```python
+   def job_fixed(b, now):
+       b["value"] = b["undecayed"] * math.exp(-RATE * (now - b["evidence_at"]))
+   ```
+
+   Passing `job_fixed` to `calls` prints `0.0996 0.0996`. The result now depends on elapsed time, not on how often the job runs.
 
    </details>
 

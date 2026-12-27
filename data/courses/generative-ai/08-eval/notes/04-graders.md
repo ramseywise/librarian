@@ -232,6 +232,8 @@ A grader that fails reports **not graded**. A crash, a timeout, a judge reply th
 
 Four public repos show the failure and the fix, each read at the commit linked (code read, not run). Context-Engineering's scoring functions [return 0.5 when they have no reference and when they raise](https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L435) ([on failure](https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L529), [again](https://github.com/jasontang-ai/Context-Engineering/blob/6158def66a2d/20_templates/scoring_functions.py#L582)). DSPy's `Evaluate` [gives an example that raises a `failure_score` (default 0.0), adds it into the headline average](https://github.com/stanfordnlp/dspy/blob/79269142cddf/dspy/evaluate/evaluate.py#L195-L199) and returns a score and the rows, with no count of failed rows. SWE-agent's reviewer [sets the score to -100.0 when no judge sample parses](https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f3/sweagent/agent/reviewer.py#L440-L442), which sorts as an ordinary low score, and skips failed samples without counting them. promptfoo's RAG assertions are the fix: [a grader failure is returned unchanged when the check is inverted](https://github.com/promptfoo/promptfoo/blob/19fdf9b23c26/src/assertions/ragDefaults.ts#L29-L31), with the comment "Grader failures must remain failures under negation".
 
+The benchmark-level form of this is in the [06c checklist](06c-agent-suites-and-environment-hygiene.md#checklist), and a judge whose overall contradicts its rows is in [05](05-llm-as-judge.md#decompose-hard-criteria).
+
 ---
 
 ## Combining graders: scoring design

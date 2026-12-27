@@ -32,6 +32,7 @@ An operator needs tomorrow's bike demand by midnight. A copy of last week is the
 | 3 | [Two-tower retrieval and evaluation](notes/03-two-tower-and-evaluation.md) | How do you serve millions of items and new items, and how do you know it works? |
 | 4 | [Entity matching and learning to rank](notes/04-entity-matching-and-learning-to-rank.md) | Which record does this one match, if any, and how do you train on the order of a list? |
 | 4b | [Matching order lines to a catalogue](notes/04b-matching-order-lines-to-a-catalogue.md) | Which product did this customer mean, how many, and when should you ask? |
+| 4c | [After the match: golden records and leak-free splits](notes/04c-after-the-match-golden-records-and-leak-free-splits.md) | Which value does the merged record keep, and how do you split pairs without leaking the answer? |
 | 5 | [Learning a similarity function](notes/05-learning-a-similarity-function.md) | When is an encoder worth tuning, how many pairs does it take, and what does hard-negative mining buy? |
 
 Comes after [classical ML](../01-classical-ml/readme.md) and [deep learning](../02-deep-learning/readme.md). Chapter 3 points at [LLM embeddings as features](../03-nlp/notes/07-llm-embeddings-as-features.md) for content features.

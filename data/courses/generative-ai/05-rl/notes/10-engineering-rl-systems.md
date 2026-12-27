@@ -78,7 +78,7 @@ in a preference pair play exactly that role.
   learning works only when the gap between knowing and not knowing is small. RLVR uses the same
   idea when it keeps only prompts the current model solves sometimes but not always (DAPO's
   dynamic sampling, [arXiv:2503.14476](https://arxiv.org/abs/2503.14476)). A prompt solved by
-  every sample in a group, or by none, gives GRPO zero advantage and no gradient.
+  every sample in a group, or by none, gives GRPO zero advantage and no policy-gradient signal (a KL term, if the loss has one, still acts).
 
 **Horizon length alone can break LLM RL, and shortening it is the fix.** Kim et al.
 ([arXiv:2605.02572](https://arxiv.org/abs/2605.02572), ICML 2026) built Sudoku and Rush Hour tasks in
@@ -153,7 +153,8 @@ fixed states over time, watching for oscillation or a stall. Monitor action entr
 shows whether the agent is still exploring, and the KL between successive policies, which shows
 whether updates are too large or too small. Start with a linear model, a fixed seed and a single
 thread. RLHF and GRPO runs are watched through the same kind of dashboard: reward, KL to the
-reference model, entropy and response length.
+reference model, entropy and response length. [Try it 4](#try-it) reads one such log from a
+run that collapsed.
 
 **That dashboard-watching can itself be automated.** Tang et al.
 ([arXiv:2611.17790](https://arxiv.org/abs/2611.17790), 2026-11, preprint) built AutoRL, a
@@ -440,12 +441,14 @@ Winder's book predates LLM RL. The foundations hold; the defaults have moved:
 1. Add another check to `check_transition`: rewards must lie within the range you defined for the problem. Feed it a reward of `1e6`.
 2. In the seed block, double the noise while keeping the true gap at zero. Does the false-positive rate of `|t| > 2.1` change? Why not?
 3. Pick an RL or post-training idea of your own and fill in the three lives: what is the feedback loop in development, what do you need to rebuild the model in hardening, and which single signal would you alert on in production?
+4. Read a real collapsed run. The [slice](../practice/03-grpo-collapsed-log/data/7_5_plus_kl_metrics_steps_1-110.csv) holds steps 1 to 110 of one GRPO run's metrics, copied unchanged from Raschka's *Build a Reasoning Model (From Scratch)*, ch. 7 (`ch07/02_logs/7_5_plus_kl_metrics.csv`, commit `4a4323645967`, Apache-2.0; [lab](../practice/03-grpo-collapsed-log/readme.md)). The setup is a Qwen3 base model trained by the book's own GRPO script with a KL term, one seed, one run. The run's flags are not stored beside the log. Open it, or run `uv run --script read_log.py` in that folder, and answer: (a) after which step does `reward_avg` stay at 0? (b) what do `adv_std` and `entropy_avg` do over the same steps, and how does the entropy compare with ln(151,936), the entropy of a uniform guess over the model's vocabulary? (c) what is `loss` once the reward is 0, compared with `kl_loss`? (d) what does `avg_response_len` do?
 
 <details><summary>Answers</summary>
 
 1. Add `if abs(t["reward"]) > 100: problems.append("reward out of range")`, inside the same guard as the `logp` check. A range check is often the first thing to catch a reward-function bug.
 2. It stays about the same: the t-statistic divides by the noise, so scale cancels. The typical *gap* doubles, though. A raw gap looks like progress even if the test says otherwise.
 3. There's no single answer. A good production signal measures the goal and is independent of the training reward, such as a held-out human-graded sample.
+4. These are the symptoms in this slice, not a diagnosis. (a) Step 57 is the last step with a positive `reward_avg` (0.125, one correct answer in eight); every step from 58 on is 0. (b) `adv_std` is 0 from step 58 on (it was also 0 at some earlier all-zero steps, first at step 7), because a group of equal rewards has nothing to rank. `entropy_avg` rises from 3.47 at step 57 to 11.89 at step 100 and stays at 11.89 to 11.90 through step 110. ln(151,936) = 11.931, so the next-token distribution is close to uniform. (c) `loss` equals `kl_loss` to six decimals on each of those steps (25.35 at step 100): with zero advantage, the KL term is the whole loss. It is not the reward that is moving the weights then. (d) `avg_response_len` first reaches 1024 at step 71 and sits at 1024 on most later steps (35 of the 110 in the slice). The repo's chapter 6 README says training allowed up to 512 new tokens, and the script's default is 512, so the log's 1024 disagrees with it; the repo does not say why. The repo gives no cause for the collapse and has one seed per arm, so do not read "the KL term caused it" off this log. In the whole 500-step CSV (not in the slice), `reward_avg` is 0 on 459 steps and never positive after step 57. That README's table lists a "GRPO original (chapter 7)" run at MATH-500 accuracy 33.4% at step 50 and 0.4% at step 100 (512 training tokens, 8 rollouts, evaluated with up to 2048 tokens); it does not say that run is this log. The CSV's own `eval_acc` column reads 40.8 at step 50 and 0.0 at step 100, so the two do not match and this note does not reconcile them.
 
 </details>
 

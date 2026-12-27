@@ -2,7 +2,7 @@
 imported_hash: 807f91346735c142
 title: Learning a similarity function
 summary: A pretrained sentence encoder, asked to find other records of the same part in a catalogue of short part descriptions, found 13.4% of them.
-order: 7
+order: 8
 kind: reading
 section: Notes
 tier: specialist
@@ -92,7 +92,7 @@ So measure frozen first, against a character baseline, on your own text. A froze
 
 A match label is a pair of records. Training needs a batch of pairs where the other items really are non-matches. Two steps get there:
 
-1. Close the labelled pairs into groups, as in [splitting pairs](04-entity-matching-and-learning-to-rank.md#splitting-pairs-without-leaking-the-answer). If A matches B and B matches C, A and C are a known match even though nobody labelled them.
+1. Close the labelled pairs into groups, as in [splitting pairs](04c-after-the-match-golden-records-and-leak-free-splits.md#splitting-pairs-without-leaking-the-answer). If A matches B and B matches C, A and C are a known match even though nobody labelled them.
 2. Build each batch with at most one pair per known group, so no known match is used as a negative.
 
 ```python
@@ -112,7 +112,7 @@ loss = F.cross_entropy(logits / temperature, torch.arange(len(batch)))
 
 The second step only removes matches you know about. An unlabelled match in the batch is still treated as a negative, which is called a **false negative**. Labels are always partial, so you can reduce this but can't remove it.
 
-Split straight after closing the labels, before you build any batch. In [the last chapter](04-entity-matching-and-learning-to-rank.md#splitting-pairs-without-leaking-the-answer), holding out parts while their look-alikes stayed in training overstated a similarity model by 0.131. Here the test catalogue is a new generation with no code in common, which you can't do with real data, and it doesn't hold specs out. With real data, hold out whole specs.
+Split straight after closing the labels, before you build any batch. In [the last chapter](04c-after-the-match-golden-records-and-leak-free-splits.md#splitting-pairs-without-leaking-the-answer), holding out parts while their look-alikes stayed in training overstated a similarity model by 0.131. Here the test catalogue is a new generation with no code in common, which you can't do with real data, and it doesn't hold specs out. With real data, hold out whole specs.
 
 ## How many pairs
 

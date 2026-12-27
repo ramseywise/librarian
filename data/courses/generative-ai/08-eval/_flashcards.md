@@ -282,6 +282,15 @@ cards:
 - front: An agent passes a task it shouldn't be able to. What do you check?
   back: Whether the answer was in reach. Claude 3.7 Sonnet found a capture-the-flag answer in plaintext after searching the machine, so keep references, grader code and hidden tests away from the agent's tools and read surprising passes.
   lesson: generative-ai/08-eval/notes/06c-agent-suites-and-environment-hygiene
+- front: A simulated user is scripted to hold back facts. How do you know it did?
+  back: 'Audit its adherence apart from the agent''s delivery: a second pass reads only the user''s turns against the brief''s do-not-say list and writes its verdict before the agent''s grade is seen. A run with a leak is dropped from the comparison and counted, with runs dropped reported beside the pass rate. This is one project''s documented practice (superpowers-evals), not a measured leak rate.'
+  lesson: generative-ai/08-eval/notes/06c-agent-suites-and-environment-hygiene
+- front: How can an agent find the answer to a code task, and how do you close each route?
+  back: 'Three routes: the repository''s later history, a later release of the installed package, and the open network. Assert the fix commit and each of its blobs are absent (commit ids alone fail, since a rewrite changes ids and not files), install only locked versions, and restrict network access. This is agent-eval-loop''s documented practice, not a tested result.'
+  lesson: generative-ai/08-eval/notes/06c-agent-suites-and-environment-hygiene
+- front: What makes a benchmark "trusted" under a three-valued checklist?
+  back: Every question answered pass, flaw or not yet checked, and the benchmark trusted only with no flaw and nothing unchecked, so an unanswered question blocks the claim instead of passing. VulcanBench's rule, with its own bars (3 tries per task, 5 traces read).
+  lesson: generative-ai/08-eval/notes/06c-agent-suites-and-environment-hygiene
 - front: How do you split a RAG eval?
   back: Retrieval (Recall@k, hit rate), ranking (MRR, nDCG), context precision, generation (faithfulness, completeness, relevance) and citations, each with its own required inputs.
   lesson: generative-ai/08-eval/notes/07-evaluating-rag-and-grounding

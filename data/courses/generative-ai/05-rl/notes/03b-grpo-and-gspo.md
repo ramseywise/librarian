@@ -70,7 +70,7 @@ L_GRPO(θ) = -E[
 ] + β · KL[π_θ || π_ref]
 ```
 
-where `r_t,i(θ)` is the token-level probability ratio for output `i`.
+where `r_t,i(θ)` is the token-level probability ratio for output `i`. The KL term does not contain `A_i`, which matters when every advantage is zero (see Weaknesses).
 
 Step 3 is the whole advantage estimator. Here it is on the group shapes a real run produces:
 
@@ -96,7 +96,7 @@ all wrong            [0. 0. 0. 0. 0. 0. 0. 0.]
 with a format bonus  [ 1.4 -0.6 -1.   1.4 -0.6 -1.  -0.6  1. ]
 ```
 
-An all-pass or all-fail group gets zero advantage and teaches nothing, so problem difficulty has to be matched to the model. A format bonus splits the tied wrong answers into better and worse ones.
+An all-pass or all-fail group gets zero advantage, so it gives no policy-gradient signal (a KL term in the loss still acts; see Weaknesses), and problem difficulty has to be matched to the model. A format bonus splits the tied wrong answers into better and worse ones.
 
 **What GRPO removes:** The critic / value function. Advantages come from within-group
 comparison rather than a trained value estimator. This eliminates the fourth model PPO
@@ -133,7 +133,7 @@ demonstrated at scale (DeepSeek-R1 matches o1-1217 on AIME 2024 and MATH-500; se
 **Weaknesses:** Requires verifiable reward structure — not applicable to open-ended
 generation (summarization, helpfulness). Group sampling increases inference cost per
 training step. Normalizing within-group rewards can struggle with uniform groups
-(all correct or all incorrect): zero variance means zero advantage and no gradient. DAPO
+(all correct or all incorrect): zero variance means zero advantage and no policy-gradient signal. A KL term still gives a gradient, because it does not depend on the advantage: in the collapsed log of [10](10-engineering-rl-systems.md#try-it) (Try it 4), `loss` equals `kl_loss` on every zero-advantage step. A skip-zero-advantage flag, as in Raschka's chapter 7 script, drops that term too (this implementation returns a loss of 0 for such a group). A per-sample estimate of that KL, the mean of `log π_θ − log π_ref` over the sampled responses, can be negative, although the true KL cannot: `kl_loss` is −0.0967 at step 1 of that log. DAPO
 drops those groups (dynamic sampling). RLVP gives them variance back with verifiable path
 penalties. HERO gives them variance back with a reward model, but bounded inside the
 verifier's bands: RM scores are min-max scaled to [−α, α] for wrong answers and [1−β, 1+β]
@@ -264,6 +264,8 @@ L_GSPO(θ) = -E[ (1/G) · Σ_i min( s_i(θ) · A_i, clip(s_i(θ), 1-ε, 1+ε) ·
 mean over tokens, which keeps long responses from producing extreme ratios. Clipping then
 keeps or drops whole responses, not individual tokens.
 
+Why the exponent matters shows in a log. Raschka's chapter 7 script logs the group mean of the unnormalized sequence ratio `exp(Σ_t (log π_new − log π_old))`. The old policy is a copy of the model taken at the start of the step, and the logged value comes from the last of `inner_epochs` passes (default 2, so with the default one optimizer step came first; the run's flags are not stored with the log). On the first four steps of its committed 500-step log the ratio is reported as 0.283, 2.588, 1.912 and 0.261, and 60.6% of the 500 logged steps are more than 0.2 from 1 (one run, one seed). The repo gives no cause; bf16 or train-versus-eval numerics is a guess, so treat the numbers as the reported symptom. Summed over hundreds of tokens, a small per-token mismatch becomes a large sequence ratio, and [Try it 3](#try-it) shows the size of that effect.
+
 ![GSPO: sample prompts, generate full sequences, compute sequence rewards and relative comparisons, and combine them with a KL divergence estimated over the full sequence. All clipping and optimization act on the sequence likelihood.](../assets/sources/images/ai-agents-definitive-guide-fig3-3.png)
 *Image Source: Nicole Koenigstein, *AI Agents: The Definitive Guide* (O'Reilly, 2026), Fig. 3-3*
 
@@ -324,15 +326,36 @@ collapsed after about 250 steps while GMPO did not. GSPO is not among its baseli
 
 - **Picking GRPO with no sound checker.** It amplifies whatever the reward likes, including checker bugs. Audit the checker first.
 - **Comparing runs across different group sizes.** `G` changes the variance of the advantage, so compare at a fixed group size.
-- **All-pass or all-fail groups.** The advantage is zero, and the group teaches nothing. If most groups are like that, change the problem difficulty, not the algorithm.
+- **All-pass or all-fail groups.** The advantage is zero, so the group gives no policy-gradient signal (the KL term, if any, still acts). If most groups are like that, change the problem difficulty, not the algorithm.
 
 ## Try it
 
 2. Pass `correct = [1,1,1,1,1,1,1,0]` to `grpo_advantages`. What weight does the one failure get, and what does this say about easy problems?
+3. Give every one of 800 tokens a log-ratio `d` drawn from N(0, 0.01²), meaning a standard deviation of 0.01. Print `exp(sum d)` and `exp(mean d)`. Which one stays near 1?
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+d = rng.normal(0.0, 0.01, size=800)  # per-token log-ratio, log pi_new - log pi_old
+print(f"exp(sum d)  = {np.exp(d.sum()):.3f}")
+print(f"exp(mean d) = {np.exp(d.mean()):.3f}")
+```
+
+```text
+exp(sum d)  = 0.811
+exp(mean d) = 1.000
+```
+
+Output from seed 0 on numpy, run once for this note. The sequence ratio is 0.811 for a mismatch of 0.01 per token; other seeds give 0.579, 0.679, 1.328 and 1.0 (seeds 1 to 4), while the length-normalized ratio is 1.000 or 0.999 in all five.
+
+4. Run the [toy GRPO loop](../practice/02-grpo-toy-loop/readme.md): a softmax policy over five answers and a checker reward, with the group-advantage loss from Raschka's chapter 6 (it uses the unbiased standard deviation, where `grpo_advantages` above uses the population one). Its tests check a loss worked out by hand, and one shows a zero-advantage group with a KL term.
 
 <details><summary>Answers</summary>
 
 2. About −2.65, against 0.38 for each success. The rare failure gets a large push, and one sample dominates on easy problems.
+3. `exp(sum d)` is 0.811 and `exp(mean d)` is 1.000 (seed 0). The sum of 800 independent errors has a standard deviation of √800 × 0.01 ≈ 0.28, so the sequence ratio is far from 1 though each token is off by about 1%; the mean has a deviation of 0.01/√800 ≈ 0.0004. That is the case for the 1/|y| exponent. It shows what the exponent does to noise of this form, not that the logged ratios came from it.
+4. `uv run --script grpo_toy_loop.py` in that folder takes P(correct) from 0.20 to 0.93 by step 20 (seed 0). On an unsolvable prompt, the policy moves by 0.0000 without a KL term and by 0.0300 with `kl_coeff` 0.1: zero advantage removes the policy-gradient term only.
 
 </details>
 

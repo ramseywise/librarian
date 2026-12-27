@@ -267,12 +267,6 @@ cards:
 - front: When would you use a language model?
   back: On messy text at scale, as a cross-encoder pair score or feature. Ditto's authors warn it may fit numeric-heavy tasks poorly, and it needs labels.
   lesson: data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank
-- front: How do you split pairs for a matcher?
-  back: 'Close the labels into groups, assign whole groups to sides, then block inside each side. Keep look-alikes together: holding out parts overstated our similarity model by 0.131, specs by 0.012.'
-  lesson: data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank
-- front: Why not tune on pair F1 before merging?
-  back: Closure chains the errors. Tuned on pair F1 we got a group F1 of 0.332 and a group of about 69 records. Tuned on group F1, 0.620.
-  lesson: data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank
 - front: Similar versus interchangeable?
   back: Similar means same family and dimensions. Interchangeable means same spec, safe to swap. Text rewards both, so the score proposes, extracted attributes decide, and unread ones go to a person.
   lesson: data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank
@@ -306,6 +300,15 @@ cards:
 - front: What leaks in this problem?
   back: History that includes the order being scored, and random splits. Replay the orders in time.
   lesson: data-science/05-time-series-and-recommenders/notes/04b-matching-order-lines-to-a-catalogue
+- front: How do you split pairs for a matcher?
+  back: 'Close the labels into groups, assign whole groups to sides, then block inside each side. Keep look-alikes together: holding out parts overstated our similarity model by 0.131, specs by 0.012.'
+  lesson: data-science/05-time-series-and-recommenders/notes/04c-after-the-match-golden-records-and-leak-free-splits
+- front: Why not tune on pair F1 before merging?
+  back: Closure chains the errors. Tuned on pair F1 we got a group F1 of 0.332 and a group of about 69 records. Tuned on group F1, 0.620.
+  lesson: data-science/05-time-series-and-recommenders/notes/04c-after-the-match-golden-records-and-leak-free-splits
+- front: How do you pick the merged record's value when linked records disagree?
+  back: 'A survivorship rule per field: most recent, longest, majority, source priority, first non-null or unanimous-or-null. None wins everywhere (on supplier names the faithful share ran from 0.03 to 1.00), so choose by where the field''s errors come from, and store the losing candidates so a merge can be undone.'
+  lesson: data-science/05-time-series-and-recommenders/notes/04c-after-the-match-golden-records-and-leak-free-splits
 - front: When should you tune an embedding model?
   back: When a small tuned run beats the frozen model by more than your seed noise on your text. Measure frozen and a character baseline first. Ours scored 0.134 and 0.456, and tuning reached 0.908. Published gains run from none to large.
   lesson: data-science/05-time-series-and-recommenders/notes/05-learning-a-similarity-function

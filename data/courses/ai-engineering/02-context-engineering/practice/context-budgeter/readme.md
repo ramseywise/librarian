@@ -84,6 +84,14 @@ const { input_tokens } = await client.messages.countTokens({
 });
 ```
 
+## When dropping is the wrong move
+
+The budgeter drops by priority, which suits a chat agent. For a one-shot review call with hand-picked
+evidence, refuse instead: if the total is over the limit, raise an error that lists every item's
+tokens, largest first, with its share of the limit, and send nothing. Keep a fixed buffer
+(`safety`) on top of the count when the tokenizer is another vendor's. See
+[Budgeting the window](../../notes/03-budgeting-the-window.md#history).
+
 ## Exercises
 
 1. Set `reserveOutput` to 0 on the tight budget. What does the report show, and what would a real

@@ -240,6 +240,9 @@ cards:
 - front: What's a property test?
   back: It asserts an invariant over generated inputs and shrinks failures. Look for round trips and conservation laws.
   lesson: programming/software-design/notes/05-testing-strategy
+- front: Your mutation score went up and you added no test. Do you believe it?
+  back: No. Under a runner where a non-zero exit is a kill, flaky tests, timeouts and workers sharing state all add kills. Re-run it serially, or apply the mutant by hand, before believing it. One project's audit (self-reported) found 98.95% was really 97.54% once a shared-temp-dir flake was fixed.
+  lesson: programming/software-design/notes/05-testing-strategy
 - front: How do you handle flakes?
   back: Quarantine, find the nondeterminism, and inject it. Rerunning only postpones the fix, and past about 1% a suite loses trust.
   lesson: programming/software-design/notes/05-testing-strategy

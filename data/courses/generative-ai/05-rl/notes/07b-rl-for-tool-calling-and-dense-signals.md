@@ -94,6 +94,37 @@ rollout proxy reconstructs trajectories the same way
 only learning curve, a Qwen3-30B-A3B tool-math run, has no baseline. Read it as a systems paper
 (asynchronous trainers: [10](10-engineering-rl-systems.md#scaling-actors-and-learners)).
 
+**Segments need a target mask.** Once a rollout is split, a segment's earlier assistant turns are context, not training targets, so a record has to say where the target starts. Roller (`Valen-Team/Roller`, `src/roller/compaction_sft.py:640-690` at `c6f0b9d83550`) joins a call to the previous segment only when the new prompt starts with the stored messages, stores each record with a `target_start_index`, and says only assistant messages at or after it enter the loss; this implementation also refuses to export segmented samples to its plain `sft.jsonl`, because that path trains every assistant message (`src/roller/trajectory_audit.py:13,16-37`), and that the segmentation is correct is the project's own claim (self-reported). A sketch of the same rule, run on a tiny example:
+
+```python
+# Each prompt is the full history the agent saw on one call; target is its reply.
+calls = [
+    ([{"role": "user", "content": "task"}], [{"role": "assistant", "content": "a1"}]),
+    ([{"role": "user", "content": "task"}, {"role": "assistant", "content": "a1"},
+      {"role": "tool", "content": "t1"}], [{"role": "assistant", "content": "a2"}]),
+    ([{"role": "user", "content": "SUMMARY of task"}], [{"role": "assistant", "content": "a3"}]),
+]
+segments = []
+for prompt, target in calls:
+    prev = segments[-1]["messages"] if segments else None
+    if prev is not None and prompt[: len(prev)] == prev:    # history only grew: same segment
+        segments[-1] = {"messages": prompt + target, "target_start_index": len(prompt)}
+    else:                                                    # history rewritten: new segment
+        segments.append({"messages": prompt + target, "target_start_index": len(prompt)})
+for s in segments:
+    loss_on = [m["content"] for m in s["messages"][s["target_start_index"]:] if m["role"] == "assistant"]
+    print(len(s["messages"]), "messages, target_start_index", s["target_start_index"], "-> loss on", loss_on)
+```
+
+Output:
+
+```text
+4 messages, target_start_index 3 -> loss on ['a2']
+2 messages, target_start_index 1 -> loss on ['a3']
+```
+
+The first segment merged calls 1 and 2 because call 2's history extended call 1's, so `a1` is context and only `a2` is trained on. Call 3 arrived with a rewritten history and opened a new segment. Roller also tolerates re-ordered tool-argument keys when it compares prefixes; this sketch compares by exact equality and would split there.
+
 Agent Lightning v1.0 ([arXiv:2608.17528](https://arxiv.org/abs/2608.17528) (He et al., 2026-08,
 preprint)) lists what the proxy approach can corrupt. **Retokenizing a response inside the next
 prompt can change its token IDs even when the text is identical**: chat templates drop earlier
@@ -146,7 +177,7 @@ and the size of the production set is not given.
 |---|---|
 | Clip-Higher | Raises only the upper clip bound (ε_high 0.28 vs ε_low 0.2) so low-probability "exploration" tokens can gain mass; prevents entropy collapse |
 | Token-level loss | Normalizes over all tokens in the batch instead of per response, so long responses don't dilute each token by 1/\|oᵢ\| |
-| Dynamic sampling | Drops only prompts whose group accuracy is exactly 0 or 1 (zero advantage, zero gradient) and oversamples until the batch is full |
+| Dynamic sampling | Drops only prompts whose group accuracy is exactly 0 or 1 (zero advantage, so no policy-gradient signal) and oversamples until the batch is full |
 | Overlong reward shaping | Masks truncated samples from the loss (overlong filtering), plus a linear length penalty only between 16,384 and 20,480 tokens; it does not look at whether the answer improved |
 
 SimpleVLA-RL used similar levers: dynamic sampling, clip bounds of [0.8, 1.28] and temperature 1.6. Together they gave about 30% within 300 steps.
@@ -242,6 +273,7 @@ None beat SFT. On-policy distillation from a frozen Qwen3-32B converged smoothly
 ## Pitfalls
 
 - **Training a tool-calling policy without a sandbox.** Real tools have side effects, and rollouts multiply them. Replay or mock what you can ([06](06-data-and-environments.md#data-and-environment--algorithm)).
+- **Segments fed to a loader that trains every assistant message.** Symptom: after a compaction split, the loss also covers assistant turns that were only context in that segment, so the model is trained on text it saw but did not produce at that call. Fix: carry a target mask (`target_start_index`) with each segment and refuse to route segmented records to a loader that lacks one, as Roller does in its own pipeline (self-reported).
 
 ## Try it
 

@@ -150,7 +150,7 @@ eval-gate:
 	uv run python -m evals.run_eval --live --arm multihop --verbose --lost-ids
 
 .PHONY: wiki-stats wiki-snapshot wiki-check wiki-gaps wiki-graph
-.PHONY: skills-check skills-sync chapter-check chapter-check-all link-check curriculum crosswalk crosswalk-check manifest-check import-courses drill-check review-findings signals smoke-labs fences
+.PHONY: skills-check skills-sync chapter-check chapter-check-all link-check link-probe curriculum crosswalk crosswalk-check manifest-check import-courses drill-check review-findings signals smoke-labs fences
 
 wiki-stats:
 	uv run librarian wiki stats
@@ -286,6 +286,9 @@ skills-sync:  ## Render .claude/skills/_shared templates into the templated skil
 
 link-check:  ## Verify relative links in the public lessons resolve
 	uv run librarian courses check links
+
+link-probe:  ## Probe external links in the public lessons (report only, needs network): make link-probe [ARGS=--no-probe]
+	uv run librarian courses check link-probe $(ARGS)
 
 curriculum:  ## Rebuild the curriculum map (.cache/) and print integration issues: make curriculum [PILLAR=data-science/01-classical-ml]
 	uv run librarian courses check curriculum build

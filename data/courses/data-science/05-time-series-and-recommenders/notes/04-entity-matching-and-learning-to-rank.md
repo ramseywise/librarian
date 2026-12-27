@@ -16,12 +16,9 @@ sources:
 - practice/matching.py (generated ledger)
 - https://arxiv.org/abs/1911.09798
 - https://arxiv.org/abs/2004.00584
-- https://arxiv.org/abs/2205.05889
-- https://arxiv.org/abs/2301.09521
-- https://arxiv.org/abs/2406.15015
-- https://pmc.ncbi.nlm.nih.gov/articles/PMC3531800/
-- practice/parts_catalogue.py (generated catalogue)
 - practice/ledger_reconciliation_lab.py (generated books)
+- practice/04_blocking_keys_lab.py (generated ledger)
+- https://github.com/benseverndev-oss/goldenmatch/blob/5d10c1f6ebba1b0cac3b3709373bbc8aa9eff23f/packages/python/goldenmatch/goldenmatch/core/blocking_pass_selection.py
 confidence: high
 cleaned: 2026-11-03
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank.md
@@ -116,6 +113,28 @@ amount tol, name min, candidates per line, recall
 ```
 
 Going from 44 to 78 candidates buys 0.33 of a point of recall. From 157 to 250 buys nothing. The date window alone keeps every link, so the ones still missing fail on the other keys: a split amount, a hidden name and no reference. Widening thresholds can't reach them, and only a new kind of key could.
+
+**Adding and dropping blocking keys.** The sweep above turns thresholds on one blocker. A different question is whether a whole pass earns its place. [`04_blocking_keys_lab.py`](../practice/04_blocking_keys_lab.py) tests three keys inside the 120-day window on the same seed-0 ledger: amount within 3%, a reference with at least 5 digits agreeing, and a name prefix (the first four letters of the bank text equal the first four of the supplier's name). It counts the pairs and the true links each key adds, in that order.
+
+```text
+window pairs 3,614,233  true links 4,268
+
+added in order: new pairs and new true links beyond the keys before it
+key             pairs  new pairs  new links  recall
+amount         68,305     68,305      3,200  0.7498
+reference       1,755        312        250  0.8083
+name prefix    74,136     66,362        660  0.9630
+
+left out one at a time: what the other two lose
+dropped      pairs left pairs saved links lost  recall
+amount           74,584      60,395        400  0.8693
+reference       134,859         120         58  0.9494
+name prefix      68,617      66,362        660  0.8083
+```
+
+The rule: **measure each pass's recall on labelled links, not its pair count.** The reference key adds 312 pairs, which looks like noise, and 250 of them are true links. The name prefix adds 66,362 pairs for 660 links, about one in a hundred. Counting pairs alone would call the first pass worthless and the third merely expensive, and it would never tell you that dropping the amount key costs 400 links only because the name prefix covers most of what it found. The table depends on order, so read the second half before cutting a pass. Whether 660 links are worth 66,362 comparisons is a price question, the one [DS 01/13](../../01-classical-ml/notes/13-automate-review-or-reject.md) prices. Note that these keys are not the note's own blocker, which uses a name similarity and not a prefix, so the recall values differ from the first table.
+
+The multi-pass blocking in goldenmatch (MIT) makes the same point from the other side. Its pass-selection module says a date-of-birth pass on the Febrl4 benchmark adds few pairs but +8.5 points of recall for about 1.7K pairs, and a surname[:5] pass is about 0.5% weak-positive (self-reported, goldenmatch's own measurement, not checked here). Labels are rarely free, so it ranks passes by an unsupervised proxy; we measure with the labels the generator gives us.
 
 ## Scoring a pair: Fellegi and Sunter
 
@@ -332,58 +351,7 @@ Choosing where to stand on that curve is a business decision based on the price 
 
 **A link is also a posting.** A wrong link still balances, so a trial balance can't see it. [`ledger_reconciliation_lab.py`](../practice/ledger_reconciliation_lab.py) posts generated lines into a double-entry book with invented VAT. There, per-line top picks leave 149 of 900 invoices overpaid and the period close refuses. Searching each supplier's open invoices behind a gate cuts wrong posts from 210 to 4, sending 278 of 968 lines to a person.
 
-## Splitting pairs without leaking the answer
-
-We split the ledger by time because production meets tomorrow's bank lines. From here we switch to a generated parts catalogue, where the thing you hold out is a pair and each record can sit in many pairs. Put the matches A-B and B-C in training and A-C in test, and the answer to A-C is implied before the model reads a word.
-
-The generated catalogue in [`practice/parts_catalogue.py`](../practice/parts_catalogue.py) has this shape. A **record** is one plant's line, a **part** is one maker's product, and a **spec** is what a part must meet. Five seeds give about 1,700 records and 13,000 candidate pairs each, about 8% of them the same part. We train on one catalogue, then score a new one with new codes from the same generator. One model sees similarity features, such as cosine and whether two codes agree, but never which code. The other sees which words each record holds, so it can memorise codes.
-
-```text
---- does the split tell the truth? target: same part
-                                      f1_estimate  f1_truth  base_rate
-similarity features random pairs            0.793     0.779      0.085
-token identity      random pairs            0.489     0.239      0.085
-similarity features parts disjoint          0.859     0.728      0.104
-token identity      parts disjoint          0.548     0.466      0.104
-similarity features specs disjoint          0.783     0.771      0.101
-token identity      specs disjoint          0.461     0.456      0.101
-
---- a matcher that reads nothing: join the training labels into groups, predict same group. No text, no model
-              precision  recall     f1  base_rate
-random pairs        1.0   0.315  0.478      0.085
-```
-
-A random split told the token model it scored 0.489, and on new parts it scored 0.239 (standard deviations 0.050 and 0.102 over seeds). A matcher with no model at all, joining training labels into groups, scored 0.478 on that same test. A score near that line mostly says the labels connect. The similarity model lost only 0.014, so a leak depends on the features as well as the split.
-
-Holding out whole parts narrowed the token model's gap from 0.250 to 0.082, though its test base rate is higher, 0.104 against 0.085, so read that as approximate. It also gave a model and threshold that did better on the same new catalogue, 0.466 against 0.239. Splitting by record alone showed nothing: only 3.1% of its test pairs matched.
-
-But parts disjoint flattered the similarity model, 0.859 against 0.728. Size isn't why: the same model at the same threshold scored 0.725 on a new catalogue cut to the test side's size and base rate. The likely cause is an easier test side. Holding out parts scatters a part's look-alikes (other makers' parts for its spec, and parts differing in one attribute) across the sides, leaving 0.86 look-alike pairs per match against 1.73 in a new catalogue. Holding out whole specs keeps the first kind together, lifts that to 1.38, and closes the gaps to 0.012 and 0.005. Hold out everything a model could confuse, not only what matches.
-
-Published benchmarks show the same pattern on real data:
-
-- [Wang et al.](https://arxiv.org/abs/2205.05889) built a product corpus and sampled 250 training clusters and 100 held out. At three mismatches per match, text only, Ditto's F1 fell from 93.06 when all test records were seen in training to 67.82 when they came from unseen entities. In three common benchmarks, abt-buy, amazon-google and dblp-acm, 96% to 100% of test records already appeared in training.
-- [WDC Products](https://arxiv.org/abs/2301.09521) compared seen and unseen products with half the test made of corner cases, its hard look-alikes, and the medium training set, 500 products per split. F1, on a 0 to 100 scale: Ditto fell from 79.16 to 70.24, word co-occurrence from 58.07 to 29.70, and Magellan, built on similarity features, stayed level at 35.83 and 36.61. Its seen split shares products but no listings, so we'd expect less leakage than a random pair split.
-
-The fix, in order:
-
-1. **Close the labels first.** Link records by every match and equivalence label you have, on all the data. Each connected component, a set of records joined by any chain of labels, is one group. This is `GroupKFold` from [Classical ML](../../01-classical-ml/notes/09-training-and-tuning.md#when-to-change-the-folds), and the group is found, not given.
-2. **Assign groups to sides, then block inside each side.** Block first and you discard every candidate pair that crosses the sides, changing the base rate. Blocking inside a side gives the candidates production would see.
-3. **Check for near-duplicates across the sides**, as in [failure modes](../../../generative-ai/08-eval/notes/12-failure-modes.md). This step is borrowed reasoning: we found no entity-matching study that measures it, and none comparing time splits with entity-disjoint splits.
-
-Which split is honest depends on what production will meet. If a matcher only sees known parts, a seen-entity score may be right, as [Park and Marcotte](https://pmc.ncbi.nlm.nih.gov/articles/PMC3531800/) say of protein pairs, provided you state the limit. Report both when new entities will come.
-
-**Closing predictions is a different test from scoring pairs.** Merging in production takes the closure of the model's decisions: if A matches B and B matches C, all three become one group, errors included. Group scores count every pair a merged group implies:
-
-```text
---- closing the predictions, similarity model, specs-disjoint validation, new catalogue
-                                  threshold  pair_f1  group_f1  largest_group  true_largest
-validation, pair F1                   0.206    0.754     0.332           69.0           7.2
-validation, group F1                  0.592    0.785     0.620           15.0           7.2
-new catalogue, pair F1 (peeking)      0.500    0.795     0.599           15.2           7.2
-new catalogue, group F1 (peeking)     0.738    0.774     0.671            9.0           7.2
-```
-
-Tuning on validation pair F1 gives a group F1 of 0.332 (sd 0.211) and a group of about 69 records, when the largest true group has about 7. Two faults stack. The threshold drifts, since a small validation side doesn't pin it down (0.206 against 0.500 when peeking). And even the peeking pair threshold gets 0.599 where the group one gets 0.671. Tuning on group F1, with no peeking, gives 0.620. [GraLMatch](https://arxiv.org/abs/2406.15015) reports a similar fall on real company records with DistilBERT: pairwise F1 96.53, group F1 56.92 (reported ±38.6) before its graph cleanup and 91.64 after. Its securities dataset shows no such fall.
+Merging the linked records, and splitting pairs for training without leaking the answer, continue in [After the match: golden records and leak-free splits](04c-after-the-match-golden-records-and-leak-free-splits.md). That note also introduces the generated parts catalogue used in the next section.
 
 ## Similar is not interchangeable
 
@@ -426,8 +394,6 @@ The costs aren't symmetric, since a wrongly swapped seal can stop a plant and a 
 | The ranker's recall looks perfect, and production misses links | The offline test scored only lines whose link survived the block | Report block recall, by kind of payment, as a separate number. It caps everything after it |
 | Pair accuracy above 99%, unhappy client | Nearly all pairs are negatives; always answering "no" scored 98.7% | Score whole lines: did each one end up with exactly the right set? |
 | Scores from one bank line are compared with another's | A ranker only promises order within a query | Abstain on a calibrated probability or on the margin, and check it on a coverage curve |
-| A matcher scores well, then drops on a new catalogue | Random pair splits let test pairs connect to training labels | Close the labels, split whole groups, then block inside each side. Check against a matcher that only joins training labels |
-| Merged groups balloon to a hundred records | The threshold was tuned on pair F1, and closure chains the errors | Tune on group scores if you merge. Ours went from 0.332 group F1 to 0.620 |
 | Look-alike parts get swapped | The labels taught similarity, or a record left the attribute out | Label interchangeability, and send any pair with an unread critical attribute to a person |
 | An excellent NDCG, all from one feature | A label-derived field leaked in, such as a "paid date" on the invoice | Build features only from what's known when the bank line arrives, then remove each group in turn and see what it's worth |
 
@@ -522,8 +488,6 @@ No, all three balance. The close's invoice-level checks notice: 149 invoices ove
 | How do you handle a batch payment? | Search the supplier's candidates for a unique set of invoices that sums to the payment, and send ambiguous cases to a person. |
 | How should the system abstain? | Don't threshold raw scores across queries. The margin over the second candidate raised coverage at 99% precision from 40% to 68%. |
 | When would you use a language model? | On messy text at scale, as a cross-encoder pair score or feature. Ditto's authors warn it may fit numeric-heavy tasks poorly, and it needs labels. |
-| How do you split pairs for a matcher? | Close the labels into groups, assign whole groups to sides, then block inside each side. Keep look-alikes together: holding out parts overstated our similarity model by 0.131, specs by 0.012. |
-| Why not tune on pair F1 before merging? | Closure chains the errors. Tuned on pair F1 we got a group F1 of 0.332 and a group of about 69 records. Tuned on group F1, 0.620. |
 | Similar versus interchangeable? | Similar means same family and dimensions. Interchangeable means same spec, safe to swap. Text rewards both, so the score proposes, extracted attributes decide, and unread ones go to a person. |
 
 ## Next

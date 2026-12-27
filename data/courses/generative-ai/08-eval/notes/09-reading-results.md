@@ -196,6 +196,17 @@ When the two arms are two agent setups (a baseline harness and a changed one), t
 3. **Rotate arm order.** It matters only when the arms share a cache or a rate limit, where whoever goes first warms or drains it. The pre-registration rotates the order by cycle number modulo 3 and states the imbalance that leaves.
 4. **Set a spend stop and write the rules down before the first measured run.** The pre-registration was pushed before the first measured cycle and fixes a $50 list-price stop. Rules written after you have seen numbers are a choice of what to report.
 
+### Cut the variance once, then stop
+
+A positive point estimate can fail its gate after you cut the noise, and the plan should say in advance that this ends the line. YantrikDB's benchmark notes show one such case (the project's own runs, so self-reported; I read the [pre-registration](https://github.com/yantrikos/yantrikdb/blob/1138027af063/benchmarks/amb/FACET_APPLICABILITY_V5_POWER_PREREGISTRATION.md) and the [result](https://github.com/yantrikos/yantrikdb/blob/1138027af063/benchmarks/amb/FACET_APPLICABILITY_V5_RESULT.md) in full, not the code). The setup is the same 400 BEAM 100k queries, one model (`deepseek-v4-flash:0731-cloud`) as answerer and judge, a paired comparison of a control against a standing-facet context, and six pre-set gates. The first run (v4) used one answer draw per query. The second (v5) changed nothing but the estimator: three independent runs per arm, averaged per query, then compared, with the v4 scores not pooled in. The pre-registration also froze the finality clause before any v5 call: it is "the LAST composition arm on this line regardless of outcome", so a failure makes the feature opt-in for good.
+
+| Run | Estimator | Overall paired delta | Gates failed |
+|---|---|---|---|
+| v4 | one draw per query | +0.014255 | 2 of 6 (summarization, event ordering) |
+| v5 | mean of 3 replicates | +0.003000, 95% interval [-0.011497, +0.017480]; 87 wins, 223 ties, 90 losses | 5 of 6 (all but instruction following) |
+
+The v5 estimate is still positive, but its interval's lower bound is below the pre-set floor of -0.01, so the overall gate fails. Of the other failures, the source says the larger sample deepened the summarization loss (-0.026265), kept the event-ordering harm (-0.015437) and exposed a negative multi-session result (-0.041319), a gate the v4 pre-registration does not list as failed. The only gate passed was instruction following (+0.091667, 13 wins to 2 losses). The source's reading is that this "is not residual answer noise that warrants another repeat". Two lessons carry over. Fix what counts as a pass, and how many repeats you will spend, before the first call. And once the repeat budget is spent, say what a failure means, so a near miss is not reopened as one more tuning round. Our reading of the table, not the source's: it is one repository's run on one model, with 400 queries, and a different cohort could have gone the other way.
+
 ---
 
 ## Repeats and clustering

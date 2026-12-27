@@ -360,4 +360,7 @@ cards:
 - front: Your team wants faster delivery and proposes WIP = 3 for the agent. What's your response?
   back: The cost is half-done code that raises complexity and invites more overreach. Keep WIP = 1 per agent, and if you need parallelism, use isolated agents with their own worktrees and progress files.
   lesson: ai-engineering/03-harness-engineering/notes/10-scope-and-done
+- front: What is a requirements-quality checklist?
+  back: A list of questions about the spec, not the code ("Is 'fast' quantified?", "Is the empty-input case defined?"). The human ticks each item, and a spec-kit-style implement step stops and asks while any is open. It is one project's design with no measurement behind it (self-reported).
+  lesson: ai-engineering/03-harness-engineering/notes/10-scope-and-done
 ---

@@ -57,6 +57,7 @@ These are the standard books on the subject. They weren't available to read, so 
 
 | Source | Read | Maps to |
 |---|---|---|
+| tpierrain, [kenjaku `maintainers/mutation/RESULTS.md`](https://github.com/tpierrain/kenjaku/blob/74c9af2bf309/maintainers/mutation/RESULTS.md) (top boxes and the 2026-09-05 timeout note) and the comments in [`stryker.scripts.config.mjs`](https://github.com/tpierrain/kenjaku/blob/74c9af2bf309/maintainers/mutation/stryker.scripts.config.mjs), repository at commit 74c9af2bf309 (Apache-2.0; paraphrased, no code or text copied; the figures are the project's own, self-reported) | The flaky-judge, bogus-timeout and shared-worktree boxes; the 6 of 8 and 98.95% to 97.54% figures; the 3,564 of 3,735 timeouts | 05 |
 | Ousterhout and Martin, [*A Philosophy of Software Design* vs *Clean Code*](https://github.com/johnousterhout/aposd-vs-clean-code) | Intro, method length, comments, TDD summary, closing | 01, 03 |
 | Fowler, [Code Smell](https://martinfowler.com/bliki/CodeSmell.html), [Flag Argument](https://martinfowler.com/bliki/FlagArgument.html) (first part) | As noted | 01 |
 | Fowler, [Definition of Refactoring](https://martinfowler.com/bliki/DefinitionOfRefactoring.html), [Opportunistic Refactoring](https://martinfowler.com/bliki/OpportunisticRefactoring.html), [preparatory refactoring example](https://martinfowler.com/articles/preparatory-refactoring-example.html) (intro and two hats), [refactoring.com](https://refactoring.com/) catalogue sketches | As noted | 02 |

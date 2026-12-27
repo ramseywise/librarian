@@ -342,7 +342,7 @@ RL for tool calling (DAPO, rStar2-Agent, ARPO, ComputerRL, Koa) and on-policy an
 <details><summary>Answers</summary>
 
 1. It scores 0.3, above an incorrect-but-honest low score. Persuasive wrong answers become worth producing, which is what the gate existed to prevent.
-2. At β = 0 the all-fail group gives zero advantages and no learning. At β = 1 the normalized advantages don't change here, since the outcome is flat, but when outcomes vary, a large β can drown the goal in rule-following.
+2. At β = 0 the all-fail group gives zero advantages and no policy-gradient signal. At β = 1 the normalized advantages don't change here, since the outcome is flat, but when outcomes vary, a large β can drown the goal in rule-following.
 3. Good violations are cheap to check: wrong test files edited, ID check skipped, a destructive command used. If a check needs judgment, it belongs in a judge, not in the rule engine.
 
 </details>
