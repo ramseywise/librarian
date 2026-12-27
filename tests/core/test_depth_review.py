@@ -133,6 +133,27 @@ def test_classify_gives_a_cleaned_row_or_an_error_row() -> None:
     assert "depth" not in bad
 
 
+def test_a_session_backend_gives_the_same_row_labelled_session() -> None:
+    listing = {"Using it": "core", "A subsection": "core", "Why it works": "deep"}
+    prompts: list[str] = []
+
+    def ask(prompt: str) -> str:
+        prompts.append(prompt)
+        return json.dumps({"sections": listing, "mixed": []})
+
+    row = dc.classify_session(ask, "session:m", "ds/notes/01-a.md", NOTE)
+    assert row["model"] == "session:m"
+    assert row["depth_sections"] == {"Why it works": "deep"}
+    assert prompts == [dc.note_prompt("ds/notes/01-a.md", NOTE)]
+
+    def broken(_: str) -> str:
+        raise RuntimeError("cut off")
+
+    bad = dc.classify_session(broken, "session:m", "ds/notes/01-a.md", NOTE)
+    assert "error" in bad
+    assert "depth" not in bad
+
+
 def test_private_notes_are_refused_before_any_call(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

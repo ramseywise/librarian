@@ -19,10 +19,12 @@ Score a run with `librarian courses review depth-score`.
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -34,6 +36,7 @@ from librarian.config import LLM_CLIENT_TIMEOUT_S, get_settings
 from librarian.courses import depth
 from librarian.courses.checks.common import is_private, split_front
 from librarian.courses.review.depth_score import headings_of, read_predictions
+from librarian.jobs.runner import without_session_marker
 from librarian.log_config import get_logger
 
 log = get_logger(__name__)
@@ -144,6 +147,10 @@ def classify(
         return {**row, "error": f"{type(e).__name__}: {getattr(e, 'message', '')}"[:300]}
     reply = "".join(b.text for b in resp.content if b.type == "text")
     row["usage"] = {"input": resp.usage.input_tokens, "output": resp.usage.output_tokens}
+    return row_from_reply(row, reply, text)
+
+
+def row_from_reply(row: dict[str, Any], reply: str, text: str) -> dict[str, Any]:
     proposal = parse(reply)
     if proposal is None:
         return {**row, "error": "reply is not JSON"}
@@ -151,6 +158,43 @@ def classify(
     if not cleaned:
         return {**row, "error": dropped[0]}
     return {**row, **cleaned, "dropped": dropped}
+
+
+def make_session_ask(model: str | None, system: str) -> Callable[[str], str]:
+    """The same call as one headless Claude Code turn with no tools: billed to the signed-in
+    Claude account, for a machine with no API credit. Returns reply text for one prompt."""
+    from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, TextBlock, query
+
+    options: dict[str, Any] = {
+        "system_prompt": system,
+        "tools": [],
+        "allowed_tools": [],
+        "setting_sources": [],
+        "permission_mode": "dontAsk",
+        "max_turns": 1,
+    }
+    if model:
+        options["model"] = model
+
+    async def ask(prompt: str) -> str:
+        text = ""
+        async for message in query(prompt=prompt, options=ClaudeAgentOptions(**options)):
+            if isinstance(message, AssistantMessage):
+                text += "".join(b.text for b in message.content if isinstance(b, TextBlock))
+        return text
+
+    return lambda prompt: asyncio.run(ask(prompt))
+
+
+def classify_session(ask: Callable[[str], str], label: str, path: str, text: str) -> dict[str, Any]:
+    """`classify` through a session backend. `label` is the `session:`-prefixed model name."""
+    row: dict[str, Any] = {"path": path, "model": label}
+    try:
+        reply = ask(note_prompt(path, text))
+    except Exception as exc:  # the SDK raises its own types for a failed or cut-off turn
+        log.warning("depth.classify_failed", path=path, error=type(exc).__name__)
+        return {**row, "error": f"{type(exc).__name__}: session turn failed"}
+    return row_from_reply(row, reply, text)
 
 
 def note_paths(args: argparse.Namespace) -> list[str]:
@@ -182,6 +226,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--gold", type=Path, help="a gold file; its note paths are classified")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--model")
+    parser.add_argument(
+        "--backend",
+        choices=("api", "session"),
+        default="api",
+        help="api: the Anthropic API key; session: headless Claude Code turns on the signed-in account",
+    )
     args = parser.parse_args(argv)
     settings = get_settings()
     root = settings.courses_dir
@@ -192,22 +242,38 @@ def main(argv: Sequence[str] | None = None) -> int:
     if refused:
         print("depth-classify: private or missing: " + ", ".join(refused), file=sys.stderr)
         return 2
-    if not settings.anthropic_api_key:
+    session = args.backend == "session"
+    if not session and not settings.anthropic_api_key:
         print("depth-classify: ANTHROPIC_API_KEY is not set", file=sys.stderr)
         return 2
-    model = args.model or settings.anthropic_model
-    out = args.out or settings.review_dir / "depth" / f"{date.today().isoformat()}-{model}.jsonl"
+    model = args.model or ("default" if session else settings.anthropic_model)
+    label = f"session:{model}" if session else model  # a session row is never taken for an API row
+    stem = label.replace(":", "-")
+    out = args.out or settings.review_dir / "depth" / f"{date.today().isoformat()}-{stem}.jsonl"
     done = read_predictions(out) if out.exists() else {}
     todo = [p for p in paths if not depth.depth_of(done.get(p, {}).get("depth"))]
-    client = anthropic.Anthropic(api_key=settings.anthropic_api_key, timeout=LLM_CLIENT_TIMEOUT_S)
     system = system_prompt(settings.root)
-
-    def one(path: str) -> dict[str, Any]:
-        return classify(client, model, system, path, (root / path).read_text(encoding="utf-8"))
-
     out.parent.mkdir(parents=True, exist_ok=True)
     failed = 0
-    with ThreadPoolExecutor(WORKERS) as pool, out.open("a", encoding="utf-8") as fh:
+    if session:
+        ask = make_session_ask(None if model == "default" else model, system)
+
+        def one(path: str) -> dict[str, Any]:
+            return classify_session(ask, label, path, (root / path).read_text(encoding="utf-8"))
+
+    else:
+        client = anthropic.Anthropic(
+            api_key=settings.anthropic_api_key, timeout=LLM_CLIENT_TIMEOUT_S
+        )
+
+        def one(path: str) -> dict[str, Any]:
+            return classify(client, model, system, path, (root / path).read_text(encoding="utf-8"))
+
+    with (
+        without_session_marker() if session else nullcontext(),
+        ThreadPoolExecutor(WORKERS) as pool,
+        out.open("a", encoding="utf-8") as fh,
+    ):
         for row in pool.map(one, todo):
             fh.write(json.dumps(row) + "\n")
             fh.flush()

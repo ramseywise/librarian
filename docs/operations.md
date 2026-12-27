@@ -161,13 +161,15 @@ and where it asked for it first. One row per skill goes to `logs/skills/trigger-
 fire. Every query is a paid model call (capped at USD 0.50 each), so run it by hand after changing a skill's description,
 never in CI. `ingest`, `curriculum` and `write-chapter` have a set.
 
-`librarian wiki claim-support [--pages 30] [--model M] [--dry-run]` (also `librarian jobs run claim-support`) scores a fixed
+`librarian wiki claim-support [--pages 30] [--model M] [--judge api|session] [--dry-run]` (also `librarian jobs run claim-support`) scores a fixed
 sample of public pages against their own sources. The sample is the first 30 pages by a hash of the page path among pages
 with a readable text source under the raw directory. Each prose paragraph is paired with the two source sections sharing
 the most terms with it, and the judge model scores the pair 0 (unsupported), 1 (partly) or 2 (supported). Scores are cached
 in `data/telemetry/claim_support_cache.jsonl` (hashes and scores only), so a second run pays only for changed paragraphs;
 the report goes to `data/telemetry/claim_support.json` and `wiki stats` prints its share. Every new paragraph is a paid API
 call, so it never runs in CI. A refused request (no credit, bad key) stops the run and leaves the last report untouched.
+`--judge session` runs each judgement as one headless Claude Code turn with no tools, billed to the signed-in Claude account
+instead of the API key; its scores are cached under a `session:` model label, apart from API scores.
 
 `librarian scrape youtube` reads `src/librarian/ingest/youtube_channels.txt` and writes transcripts to `data/raw/youtube/`.
 YouTube blocks an address that asks for many transcripts in a short time (about 45 in under two hours did it on

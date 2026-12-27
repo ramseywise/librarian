@@ -18,6 +18,7 @@ Private pages are never read. Raw sources are read, never written.
 from __future__ import annotations
 
 import argparse
+import asyncio
 import hashlib
 import json
 import re
@@ -35,6 +36,7 @@ import frontmatter
 import yaml
 
 from librarian.config import LLM_CLIENT_TIMEOUT_S, get_settings
+from librarian.jobs.runner import without_session_marker
 from librarian.log_config import get_logger
 from librarian.wiki.pages import REPO_ROOT, TELEMETRY_DIR, WIKI_DIR, Page, _public_pages
 from librarian.wiki.stats import CLAIM_SUPPORT_FILE, render_claim_support
@@ -276,6 +278,52 @@ def make_judge(client: anthropic.Anthropic, model: str) -> Judge:
     return judge
 
 
+SESSION_REPLY = (
+    '\n\nReply with one JSON object and nothing else: {"reason": "<one sentence>", "score": 0|1|2}'
+)
+_REPLY_RE = re.compile(r"\{.*\}", re.DOTALL)
+
+
+def make_session_judge(model: str | None) -> Judge:
+    """The same judge as one headless Claude Code turn with no tools: billed to the signed-in
+    Claude account, for a machine with no API credit. Slower per paragraph than the API."""
+    from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, TextBlock, query
+
+    options: dict[str, Any] = {
+        "system_prompt": JUDGE_SYSTEM + SESSION_REPLY,
+        "tools": [],
+        "allowed_tools": [],
+        "setting_sources": [],
+        "permission_mode": "dontAsk",
+        "max_turns": 1,
+    }
+    if model:
+        options["model"] = model
+
+    async def ask(prompt: str) -> str:
+        text = ""
+        async for message in query(prompt=prompt, options=ClaudeAgentOptions(**options)):
+            if isinstance(message, AssistantMessage):
+                text += "".join(b.text for b in message.content if isinstance(b, TextBlock))
+        return text
+
+    def judge(paragraph: str, excerpts: str) -> int:
+        prompt = f"<excerpts>\n{excerpts}\n</excerpts>\n\n<paragraph>\n{paragraph}\n</paragraph>"
+        try:
+            reply = asyncio.run(ask(prompt))
+        except Exception as exc:  # the SDK raises its own types for a failed or cut-off turn
+            raise ValueError(f"session judge failed: {type(exc).__name__}") from exc
+        match = _REPLY_RE.search(reply)
+        if not match:
+            raise ValueError("session judge gave no JSON")
+        score = int(json.loads(match.group(0))["score"])
+        if score not in (0, 1, 2):
+            raise ValueError(f"session judge gave score {score}")
+        return score
+
+    return judge
+
+
 def score_pairs(
     pairs: list[Pair], judge: Judge, model: str, telemetry_dir: Path
 ) -> tuple[dict[str, int], int, int]:
@@ -348,10 +396,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
     parser.add_argument("--pages", type=int, default=SAMPLE_PAGES, help="sample size")
     parser.add_argument("--model", help="judge model (default: ANTHROPIC_MODEL)")
+    parser.add_argument(
+        "--judge",
+        choices=("api", "session"),
+        default="api",
+        help="api: the Anthropic API key; session: headless Claude Code turns on the signed-in account",
+    )
     parser.add_argument("--dry-run", action="store_true", help="count the pairs, call no model")
     args = parser.parse_args(argv)
     settings = get_settings()
-    model = args.model or settings.anthropic_model
+    session = args.judge == "session"
+    # The cache key carries the label, so a session score never stands in for an API score
+    model = (
+        f"session:{args.model or 'default'}" if session else args.model or settings.anthropic_model
+    )
 
     pages = sample_pages(args.wiki_dir, args.repo_root, args.pages)
     pairs = [pair for page in pages for pair in pairs_for(page, args.repo_root)]
@@ -360,15 +418,23 @@ def main(argv: list[str] | None = None) -> int:
     print(f"claim-support: {len(pages)} pages, {len(pairs)} paragraphs, {new} to judge ({model})")
     if args.dry_run:
         return 0
-    if new and not settings.anthropic_api_key:
+    if new and not session and not settings.anthropic_api_key:
         print("claim-support: ANTHROPIC_API_KEY is not set", file=sys.stderr)
         return 2
 
-    client = anthropic.Anthropic(api_key=settings.anthropic_api_key, timeout=LLM_CLIENT_TIMEOUT_S)
     try:
-        scores, judged, failed = score_pairs(
-            pairs, make_judge(client, model), model, args.telemetry_dir
-        )
+        if session:
+            with without_session_marker():
+                scores, judged, failed = score_pairs(
+                    pairs, make_session_judge(args.model), model, args.telemetry_dir
+                )
+        else:
+            client = anthropic.Anthropic(
+                api_key=settings.anthropic_api_key, timeout=LLM_CLIENT_TIMEOUT_S
+            )
+            scores, judged, failed = score_pairs(
+                pairs, make_judge(client, model), model, args.telemetry_dir
+            )
     except JudgeUnavailableError as exc:
         # Scores already judged stay in the cache; the last good report is left as it was
         print(f"claim-support: the judge is unavailable: {exc}", file=sys.stderr)

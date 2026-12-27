@@ -158,6 +158,20 @@ def test_a_refused_request_stops_the_run_and_writes_no_report(
     assert not (telemetry / CLAIM_SUPPORT_FILE).exists()
 
 
+def test_the_session_judge_needs_no_api_key_and_keeps_its_own_cache_label(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = SimpleNamespace(anthropic_api_key="", anthropic_model="api-model")
+    monkeypatch.setattr(cs, "get_settings", lambda: settings)
+    monkeypatch.setattr(cs, "make_session_judge", lambda model: lambda paragraph, excerpts: 2)
+    telemetry = repo / "telemetry"
+    argv = ["--wiki-dir", str(repo / "data" / "wiki"), "--repo-root", str(repo)]
+    assert cs.main([*argv, "--telemetry-dir", str(telemetry), "--judge", "session"]) == 0
+    rows = [json.loads(line) for line in (telemetry / cs.CACHE_FILE).read_text().splitlines()]
+    assert {row["model"] for row in rows} == {"session:default"}
+    assert json.loads((telemetry / CLAIM_SUPPORT_FILE).read_text())["model"] == "session:default"
+
+
 def test_dry_run_calls_no_model_and_writes_nothing(
     repo: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
