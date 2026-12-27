@@ -178,7 +178,7 @@ Contradicting a wiki claim: do not silently overwrite; add an entry to `data/wik
 
 ## Session handover
 
-`.claude/notes/handover.md` is the one live handover file (git-ignored). Read it at session start before touching the wiki or the pipeline; overwrite it at session end with what was done, what is unfinished, and where the next session starts. One file, overwritten — never dated copies, and never a substitute for wiki pages: knowledge goes to `data/wiki/`, working state goes here.
+`.claude/notes/handover.md` is the one live handover file (git-ignored). Read it at session start before touching the wiki or the pipeline; at session end run `python3 scripts/handover_state.py --write`, which rebuilds only the `## State (generated)` block (branch, HEAD, staged/unstaged/untracked paths, other worktrees; never hand-edit it), then add your own `## <session>` section with what was done, what is unfinished, and where the next session starts. One file, with a section per session, kept trimmed — never dated copies, and never a substitute for wiki pages: knowledge goes to `data/wiki/`, working state goes here.
 
 ## What NOT to Do
 
