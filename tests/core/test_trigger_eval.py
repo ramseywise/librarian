@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import AsyncIterator
 from pathlib import Path
 
 import pytest
@@ -84,3 +85,29 @@ def test_dry_run_lists_queries_and_calls_nothing(
 @pytest.mark.parametrize("skill", ["curriculum", "ingest", "write-chapter"])
 def test_repo_trigger_sets_have_six_phrasings(skill: str) -> None:
     assert len(te.load_queries(skill, REPO)) == 6
+
+
+def test_tool_calls_keeps_the_calls_seen_before_the_turn_limit(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A turn that asks for a tool ends the one-turn run with an error; the call still counts."""
+    import asyncio
+
+    sdk = pytest.importorskip("claude_agent_sdk")
+
+    def fake_query(subtype: str) -> object:
+        async def query(**_: object) -> AsyncIterator[object]:
+            yield sdk.AssistantMessage(
+                content=[sdk.ToolUseBlock(id="t1", name="Skill", input={"skill": "ingest"})],
+                model="m",
+            )
+            raise sdk.ResultError("stopped", data={"subtype": subtype}, exit_code=1)
+
+        return query
+
+    monkeypatch.setattr(sdk, "query", fake_query("error_max_turns"))
+    assert asyncio.run(te.tool_calls("q", tmp_path, None)) == [("Skill", {"skill": "ingest"})]
+
+    monkeypatch.setattr(sdk, "query", fake_query("error_during_execution"))
+    with pytest.raises(sdk.ResultError):
+        asyncio.run(te.tool_calls("q", tmp_path, None))

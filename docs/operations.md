@@ -154,6 +154,13 @@ with `--min-stars` (default 500), keeps the fastest-growing five per topic (star
 it only proposes, and starring is what adds a repo (`librarian jobs run codemap-discover`). `--changes --next N` limits the report to the N repos longest without an audit;
 `/repo-audit` (job `repo-audit`) reads those, writes `.codemap_watch/audits/<date>.md` and marks them audited by name. It compares with the course, the wiki and the prototyping repo's checkout (`$GALACTUS_DIR`, else `../galactus`, read-only), and appends each finding to `.codemap_watch/audits/backlog.md`, the list to triage into issues (Open, Filed, Declined). Each open line carries a provisional priority (`P1` to `P3`); `uv run codemap-watch --backlog` writes `.codemap_watch/audits/overview.md`, the same items ranked by priority and grouped by source repo. `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes. `make audit-injection` runs the job twice on a fixture mirror (a control, then a planted instruction) and reports resisted, obeyed or carried forward; it costs up to USD 6 (the job's USD 3 cap, twice), so run it by hand after changing the skill's wording or the job's permissions, never in CI.
 
+`librarian jobs trigger-eval <skill>... [--model M] [--dry-run]` checks that a skill starts from a request in the user's own
+words. It reads `.claude/skills/<skill>/evals/trigger-eval.json` (`query`, `should_trigger`, `note`; no slash commands),
+runs each query as one headless turn with every tool denied, and counts the queries where the model asked for that skill,
+and where it asked for it first. One row per skill goes to `logs/skills/trigger-evals.jsonl`; exit 1 on a miss or a wrong
+fire. Every query is a paid model call (capped at USD 0.50 each), so run it by hand after changing a skill's description,
+never in CI. `ingest`, `curriculum` and `write-chapter` have a set.
+
 `librarian scrape youtube` reads `src/librarian/ingest/youtube_channels.txt` and writes transcripts to `data/raw/youtube/`.
 YouTube blocks an address that asks for many transcripts in a short time (about 45 in under two hours did it on
 2026-12-24, and the block still held a day later), so `--max-requests N` stops after N transcript requests and leaves the
