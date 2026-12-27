@@ -54,6 +54,8 @@ uv run librarian ingest trace <source>            # everything derived from it; 
 uv run librarian ingest trace <source> --check    # exit 1 while anything still serves it
 uv run librarian ingest withdraw <source> --reason "author asked"
 uv run librarian ingest withdraw <source> --undo
+uv run librarian ingest withdraw <source> --plan  # per citing page: retire or rebuild; writes nothing
+uv run librarian ingest withdraw <source> --cleared <page> ...  # after the reviewer passes a rebuild
 uv run librarian ingest stale                     # deleted, withdrawn and changed sources, with citing pages
 ```
 
@@ -61,7 +63,7 @@ uv run librarian ingest stale                     # deleted, withdrawn and chang
 page, a store that could not be opened (not proved is not clear), a lesson that links one, and a count of live
 private pages. `ingest stale` exits 1 while a deleted or withdrawn source is still cited by a live page.
 
-`withdraw` writes only the manifest entry. It does not touch a page, an index or a lesson.
+`withdraw` writes only the manifest entry. It does not touch a page, an index or a lesson. It records `rebuild_pending` there: the public pages that cite the source next to another one (the marker lives in the manifest, so no public page changes). `ingest stale` prints each as `REBUILD-PENDING` and exits 1, and `trace --check` prints a `SERVED` line, until `--cleared <page>` removes it. `--cleared` refuses a page that still lists the source in `sources:`. It cannot see the reviewer's verdict, so running it after a PASS is a step of the procedure below. `--undo` drops the marker; a re-mark keeps it.
 
 ## Withdrawing a source
 
@@ -69,21 +71,28 @@ private pages. `ingest stale` exits 1 while a deleted or withdrawn source is sti
 2. `uv run librarian ingest trace <source>` and work through the pages it lists:
    - A page whose only source this is: retire it as a tombstone (same filename, `tombstone` in tags, one-line body;
      template in [wiki-templates.md](wiki-templates.md)).
-   - A page with other sources: remove this source from `sources:`, then remove or re-support each claim that rested
-     on it. This is a reading job; nothing checks it.
+   - A page with other sources (`withdraw --plan` and `withdraw` print it as `rebuild`): dispatch `ingest-worker` in
+     rebuild mode with the page and the withdrawn source. It rewrites the page from the remaining sources only, without
+     reading the old body, and removes this source from `sources:`. Then `ingest-reviewer` in rebuild mode checks that
+     every claim of the new body is supported by a source still listed, and uses the old body (`git show HEAD:<page>`)
+     only to name claims that vanished and should not have. On PASS, run
+     `uv run librarian wiki verify --against HEAD <page>` (sentences lost with a reason are passed with `--reason`),
+     then `uv run librarian ingest withdraw <source> --cleared <page>`. Until then `ingest stale` and `trace --check`
+     exit 1. A rewrite is a reviewed agent pass, not a recompile: the reviewer's PASS is a judgement the code cannot
+     re-run.
    - Private pages are counted only. Find them with a local search for the source path under `data/wiki/private/`.
 3. Remove the lesson links and the `_index.md` lines the trace lists.
 4. Rebuild: `make index-rebuild` locally, and a new content release for a host.
-5. `uv run librarian ingest trace <source> --check` until it exits 0.
+5. `uv run librarian ingest trace <source> --check` and `uv run librarian ingest stale` until both exit 0.
 
-Steps 2 to 4 are done by hand. `withdraw` does not do them, and until they are done the source is still served.
+Steps 2 to 4 are done by an operator (with agents for the rebuilds). `withdraw` does not do them, and until they are done the source is still served.
 
 ## Decision: a withdrawn source is hidden
 
 Decided by the owner on 2026-12-25. A page that rests on a withdrawn source alone is retired as a tombstone. The index
 build, the embedder and the lesson loader already skip tombstones, so no retrieval code changes; the tombstone itself
 stays readable through `read_page` and carries only its one line. A page with other sources keeps them and loses the
-claims that rested on the withdrawn one, by the reading in step 2.
+claims that rested on the withdrawn one, by the rebuild in step 2.
 
 This makes withdrawal the second thing, after `/compact-wiki`, that creates a tombstone. Such a tombstone has no
 successor, so its body is `Retired YYYY-MM-DD. Source withdrawn.` and not a `supersedes` link.
@@ -114,4 +123,5 @@ removed** as the only action (a page does not record which claim came from which
   found one live public page with 10 other sources, held in the built index, the local index, the embeddings cache
   and `_index.md`, no lesson link, and one stale `recorded-only` path. `--check` exited 1, as it should for a
   compiled source.
+- The rebuild marker (`rebuild_pending`, `--plan`, `--cleared`) is tested in `test_source_lifecycle.py` on a temporary tree: a withdrawn source with a shared page keeps `ingest stale` and `trace --check` at exit 1 until the page is cleared. Not run on the real wiki.
 - No real source has been withdrawn. The procedure has not been run on the real wiki or on a host.

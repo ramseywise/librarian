@@ -63,7 +63,10 @@ Ramsey approves per move (approve all / subset / none). No approval, no writes.
 ### Phase 4 — Apply approved moves only
 
 - **Merge**: integrate content into successor (union sources, preserve everything
-  true), turn merged-away page into a tombstone, update `updated:` dates.
+  true), turn merged-away page into a tombstone, update `updated:` dates. Then run
+  `uv run librarian wiki verify --against HEAD <successor>`: every `LOST` sentence is the successor's own
+  content that the merge dropped, so put it back or name it with `--reason "FRAGMENT -- why"`. This does
+  not compare the merged-away page with the successor; reading that is still the merge's own job.
 - **Retire**: replace body with tombstone format, add `tombstone` to tags, add
   `[[Successor]] — supersedes` line.
 - **Compress**: apply the accumulator ceiling (last ~30 entries + month rollups).

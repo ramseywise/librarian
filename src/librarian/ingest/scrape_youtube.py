@@ -38,6 +38,7 @@ import structlog
 
 from librarian.config import get_settings
 from librarian.ingest.base import ScraperBase, request_with_retry, safe_client
+from librarian.ingest.safe_http import FEED_MAX_BYTES, HTML_MAX_BYTES
 
 log = structlog.get_logger(__name__)
 
@@ -187,7 +188,11 @@ def resolve_handle(handle: str, client: httpx.Client) -> tuple[str, str] | None:
     handle = handle.lstrip("@")
     try:
         resp = request_with_retry(
-            client, "GET", f"https://www.youtube.com/@{handle}", headers=CONSENT_HEADERS
+            client,
+            "GET",
+            f"https://www.youtube.com/@{handle}",
+            headers=CONSENT_HEADERS,
+            max_bytes=HTML_MAX_BYTES,
         )
     except httpx.HTTPError as exc:
         log.warning("youtube.resolve_error", handle=handle, error=str(exc))
@@ -257,7 +262,7 @@ def fetch_new_videos(channels: list[Channel], since_days: int, client: httpx.Cli
             time.sleep(FEED_SLEEP_S)
         url = FEED_URL.format(channel_id=channel.channel_id)
         try:
-            resp = request_with_retry(client, "GET", url)
+            resp = request_with_retry(client, "GET", url, max_bytes=FEED_MAX_BYTES)
         except httpx.HTTPError as exc:
             log.warning("youtube.feed_error", channel=channel.key, error=str(exc))
             continue

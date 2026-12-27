@@ -325,7 +325,7 @@ off | sgl-project/sglang | SGLang is a high-performance serving framework for la
 off | livekit/agents | A framework for building realtime voice AI agents 🤖🎙️📹
 off | pipecat-ai/voice-ui-kit | Components, hooks and template apps for building React voice AI applications quickly. Designed to support and accelerate Pipecat AI development.
 off | ag-ui-protocol/ag-ui | AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.
-off | recommenders-team/recommenders | Best Practices on Recommendation Systems
+on  | recommenders-team/recommenders | Best Practices on Recommendation Systems
 off | apache/iceberg-python | PyIceberg
 off | bytewax/bytewax | Python Stream Processing
 off | ServiceNow/BrowserGym | BrowserGym, a Gym environment for web task automation
@@ -381,3 +381,25 @@ on  | lucasastorian/llmwiki | Open Source Implementation of Karpathy's LLM Wiki.
 on  | yantrikos/yantrikdb | Cognitive memory engine for AI agents — temporal decay, contradiction detection, autonomous consolid
 on  | axoviq-ai/synthadoc | Synthadoc: an open-source, self-hosted, self-improving LLM wiki and knowledge compiler. Turns PDFs,
 on  | kkollsga/kglite | Embedded Cypher knowledge graph for Python and Rust. Bundled MCP server, describe() schema, and code
+
+# kiez and nonprofit-success-ai peers, added 2026-12-26: persona simulation, LLM recommenders,
+# feed ranking, structured-data extraction; volunteer-to-project matching, civic tech
+on  | rubyforgood/casa | Volunteer management system for nonprofit CASA, which serves foster youth in counties across America
+on  | hackforla/VRMS | Volunteer Relationship Management System: This is an ambitious project to create a system that will
+on  | DemocracyLab/CivicTechExchange | Matches tech volunteers to tech-for-good projects (DemocracyLab)
+on  | scrapinghub/extruct | Extract embedded metadata from HTML markup
+on  | microsoft/RecAI | Bridging LLM and Recommender System.
+on  | bluesky-social/feed-generator | ATProto Feed Generator Starter Kit
+on  | microsoft/TinyTroupe | LLM-powered multiagent persona simulation for imagination enhancement and business insights.
+on  | LehengTHU/Agent4Rec | [SIGIR 2024 perspective] The implementation of paper "On Generative Agents in Recommendation"
+on  | daffidwilde/matching | A package for solving matching games
+on  | drivendataorg/deon | A command line tool to easily add an ethics checklist to your data science projects.
+on  | dssg/triage | General Purpose Risk Modeling and Prediction Toolkit for Policy and Social Good Problems
+on  | rubyforgood/human-essentials | Human Essentials is an inventory management system for diaper, incontinence, and period-supply banks
+on  | CodeForPhilly/laddr | Code for Philly platform for civic hacking projects and volunteers
+on  | hackforla/website | Hack for LA's website
+on  | osm-search/Nominatim | Open Source search based on OpenStreetMap data
+on  | gboeing/osmnx | Download, model, analyze, and visualize street networks and other geospatial features from OpenStree
+on  | RUCAIBox/RecBole | A unified, comprehensive and efficient recommendation library
+on  | camel-ai/oasis | 🏝️ OASIS: Open Agent Social Interaction Simulations with One Million Agents.
+on  | tencent-ailab/persona-hub | Official repo for the paper "Scaling Synthetic Data Creation with 1,000,000,000 Personas"

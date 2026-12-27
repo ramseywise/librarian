@@ -26,6 +26,17 @@ Write only under `data/wiki/`. `data/raw/` is append-only and not yours to touch
 renames, or deletions there, and no interpreter heredocs that write to it. The `raw_immutable`
 hooks block this, but you do not lean on them.
 
+## Rebuild mode
+
+When the dispatcher gives you an existing page and a withdrawn (or changed) source instead of a new
+file, you rewrite that page from the sources still in its `sources:`. Read those sources in full.
+Do not read the old body, and do not `git show` it: a claim you have not found in a remaining
+source does not go in. Remove the withdrawn source from `sources:`, set `updated:`, keep the title,
+tags and links that the remaining sources still justify, and write only that page. If the
+remaining sources do not support a page worth keeping, say so and write nothing. Return the page
+path, the sources it now cites and the sections you could not support. Steps 1 to 9 of the
+protocol otherwise do not apply; the dispatcher runs the reviewer and `ingest withdraw --cleared`.
+
 Steps 10 and 11 of the protocol (review and lint) are not yours. The dispatcher runs
 `ingest-reviewer` once over the whole batch after every worker returns, so do not
 self-review or run the linter.

@@ -13,7 +13,9 @@ it is now and prints one line per source that no longer matches:
   no longer says; recompile it (it is also in `ingest pending`).
 
 - `withdrawn`: `librarian ingest withdraw` recorded it and a page that is not a tombstone still
-  cites it. Listed until those pages are retired or re-sourced (docs/source-lifecycle.md).
+  cites it, or a page it listed as `rebuild_pending` has not been cleared (`ingest withdraw
+  --cleared`, after `ingest-reviewer` passes the rewrite). Listed until those pages are retired,
+  re-sourced and cleared (docs/source-lifecycle.md).
 
 Public pages are named; pages under `private/` are only counted. Nothing in the wiki is written:
 what to do with a page is a judgement (re-source it, rewrite it, or retire it with
@@ -46,6 +48,7 @@ class StaleSource:
     pages: list[str] = field(default_factory=list)  # public pages citing it now, repo-relative
     private_pages: int = 0
     unsupported: list[str] = field(default_factory=list)  # of `pages`: no source left on disk
+    rebuild_pending: list[str] = field(default_factory=list)  # rewritten pages not yet cleared
 
 
 def _has_live_source(page: Path, root: Path) -> bool:
@@ -88,6 +91,12 @@ def stale(wiki_dir: Path | None = None) -> list[StaleSource]:
         else:
             continue
         row = StaleSource(status, rel, manifest.ingested_on(entry))
+        if status == "withdrawn":
+            row.rebuild_pending = [
+                p
+                for p in entry.get("rebuild_pending") or []
+                if (root / p).is_file() and not _retired(root / p)
+            ]
         for page in cited.get(rel, []):
             if status == "withdrawn" and _retired(page):
                 continue  # a tombstone keeps its `sources:` but serves nothing
@@ -98,7 +107,12 @@ def stale(wiki_dir: Path | None = None) -> list[StaleSource]:
             row.pages.append(name)
             if status == "deleted" and not _has_live_source(page, root):
                 row.unsupported.append(name)
-        if status == "withdrawn" and not row.pages and not row.private_pages:
+        if (
+            status == "withdrawn"
+            and not row.pages
+            and not row.private_pages
+            and not row.rebuild_pending
+        ):
             continue  # withdrawn and no live page cites it: handled
         out.append(row)
     order = {"deleted": 0, "withdrawn": 1, "changed": 2}
@@ -136,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{r.status}\t{r.source}\t{r.compiled}\t{', '.join(r.pages) or '-'}{private}")
             for page in r.unsupported:
                 print(f"  UNSUPPORTED: {page} has no source left on disk")
+            for page in r.rebuild_pending:
+                print(f"  REBUILD-PENDING: {page} has no reviewer pass yet")
     deleted = [r for r in rows if r.status == "deleted"]
     withdrawn = [r for r in rows if r.status == "withdrawn"]  # only those a live page cites
     cited = [r for r in deleted if r.pages or r.private_pages]

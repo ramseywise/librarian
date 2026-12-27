@@ -196,3 +196,129 @@ def test_lint_wants_one_topic_in_a_listed_directory(tmp_path: Path) -> None:
     assert ("rag/hub.md", "no topic: needs one from _topics.yaml") in topical
     assert ("rag/two.md", "topics reranking, retrieval: needs one from _topics.yaml") in topical
     assert not {page for page, _ in topical} & {"rag/one.md", "eval/unlisted.md"}
+
+
+# --- wiki verify --against: sentences the committed version had and the working copy lost ---
+
+from librarian.wiki.landing import (  # noqa: E402
+    REWORD_THRESHOLD,
+    _similarity,
+    _words,
+    dropped_sentences,
+)
+
+OLD = (
+    "---\ntitle: T\n---\n\n# T\n\n"
+    "The cache is cleared on every restart of the server. Embeddings are stored in DuckDB.\n\n"
+    "## Limits\n\n- The retriever returns the top 5 chunks.\n"
+)
+
+
+def test_added_text_alone_passes() -> None:
+    assert dropped_sentences(OLD, OLD + "\nA brand new sentence about reranking.\n") == []
+
+
+def test_a_lost_sentence_is_listed_and_names_the_unit() -> None:
+    new = OLD.replace(" Embeddings are stored in DuckDB.", "")
+    assert [d.text for d in dropped_sentences(OLD, new)] == ["Embeddings are stored in DuckDB."]
+
+
+def test_a_lost_heading_is_listed() -> None:
+    new = OLD.replace("## Limits\n\n", "")
+    assert [d.text for d in dropped_sentences(OLD, new)] == ["## Limits"]
+
+
+def test_reworded_sentence_is_not_a_drop() -> None:
+    new = OLD.replace(
+        "The cache is cleared on every restart of the server.",
+        "The cache is cleared at every server restart.",
+    )
+    assert dropped_sentences(OLD, new) == []
+
+
+def test_reordered_reword_is_not_a_drop() -> None:
+    old = "Hybrid search combines BM25 and vector scores using reciprocal rank fusion."
+    new = "Reciprocal rank fusion merges BM25 and vector scores in hybrid search."
+    assert dropped_sentences(old, new) == []
+
+
+def test_lost_with_a_reason_is_returned_with_it() -> None:
+    new = OLD.replace(" Embeddings are stored in DuckDB.", "")
+    (d,) = dropped_sentences(OLD, new, reasons=[("duckdb", "moved to the storage page")])
+    assert d.reason == "moved to the storage page"
+
+
+def test_a_changed_figure_is_a_drop_not_a_reword() -> None:
+    new = OLD.replace("top 5 chunks", "top 10 chunks")
+    assert [d.text for d in dropped_sentences(OLD, new)] == [
+        "The retriever returns the top 5 chunks."
+    ]
+
+
+def test_threshold_is_pinned_between_reworded_and_unrelated() -> None:
+    """A reword scores 0.73 or more, an unrelated sentence under 0.25; the threshold sits between."""
+    reworded = [
+        (
+            "The cache is cleared on every restart of the server.",
+            "The cache is cleared at every server restart.",
+        ),
+        (
+            "Hybrid search combines BM25 and vector scores using reciprocal rank fusion.",
+            "Reciprocal rank fusion merges BM25 and vector scores in hybrid search.",
+        ),
+    ]
+    unrelated = [
+        (
+            "The cache is cleared on every restart of the server.",
+            "Embeddings are stored in DuckDB.",
+        ),
+        ("The retriever returns the top chunks.", "Chunks are split at headings."),
+    ]
+    assert REWORD_THRESHOLD == 0.65
+    for a, b in reworded:
+        assert 0.72 <= _similarity(_words(a), _words(b)) <= 1
+    for a, b in unrelated:
+        assert _similarity(_words(a), _words(b)) < 0.3
+
+
+def _git(repo: Path, *args: str) -> None:
+    import subprocess
+
+    subprocess.run(
+        ["git", "-c", "user.email=t@t", "-c", "user.name=t", *args],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+    )
+
+
+def test_verify_against_exit_codes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    wiki = _wiki(tmp_path)
+    page = _page(wiki, "rag/p.md", "P", "Keep this fact. Drop this fact.")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-q", "-m", "base")
+    args = ["verify", str(page), "--wiki-dir", str(wiki), "--against", "HEAD"]
+    capsys.readouterr()
+
+    # Unchanged and add-only pages pass the drop check (orphan/index checks aside, P is linked below).
+    page.write_text(page.read_text() + "\nAnother added sentence.\n")
+    landing_main(args)
+    assert "LOST" not in capsys.readouterr().out
+
+    page.write_text(page.read_text().replace("Drop this fact.", ""))
+    assert landing_main(args) == 1
+    assert "LOST      rag/p.md  Drop this fact." in capsys.readouterr().out
+    assert (
+        landing_main([*args, "--reason", "drop this -- merged into [[Hub]]"]) == 1
+    )  # still fails: orphan
+    out = capsys.readouterr().out
+    assert "accepted: merged into [[Hub]]" in out and "LOST" not in out
+    assert landing_main(["verify", str(page), "--wiki-dir", str(wiki), "--against", "nope"]) == 2
+
+
+def test_short_units_match_only_when_identical() -> None:
+    assert [d.text for d in dropped_sentences("Keep this fact.", "Keep that fact.")] == [
+        "Keep this fact."
+    ]
+    assert dropped_sentences("Keep this fact.", "keep this fact") == []

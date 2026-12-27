@@ -42,6 +42,11 @@ import structlog
 from librarian.config import get_settings
 from librarian.ingest.manifest import ManifestSession
 from librarian.ingest.safe_http import (
+    DEFAULT_DEADLINE_S,
+    TooLargeError,
+    fetch_bounded,
+)
+from librarian.ingest.safe_http import (
     safe_client as safe_client,  # re-exported: the outbound client scrapers use
 )
 from librarian.log_config import configure_logging
@@ -76,6 +81,8 @@ def request_with_retry(
     url: str,
     *,
     max_attempts: int = MAX_ATTEMPTS,
+    max_bytes: int | None = None,
+    deadline_s: float = DEFAULT_DEADLINE_S,
     **kwargs: object,
 ) -> httpx.Response:
     """Send a request, retrying transient failures with exponential backoff and jitter.
@@ -83,12 +90,20 @@ def request_with_retry(
     Retries connect/read timeouts, connection errors, 429 (sleeping for Retry-After when given)
     and 5xx. Any other 4xx raises at once. Returns a response that passed raise_for_status();
     after the last attempt the final error is raised (an httpx.HTTPError).
+
+    With `max_bytes` the body is read through `fetch_bounded` (byte cap, `deadline_s` per attempt);
+    an over-cap body raises `TooLargeError` at once, without a retry.
     """
     for attempt in range(1, max_attempts + 1):
         delay = min(BACKOFF_CAP_S, BACKOFF_BASE_S * 2 ** (attempt - 1))
         delay += random.uniform(0, delay / 2)
         try:
-            resp = client.request(method, url, **kwargs)  # pyright: ignore[reportArgumentType]
+            if max_bytes is None:
+                resp = client.request(method, url, **kwargs)  # pyright: ignore[reportArgumentType]
+            else:
+                resp = fetch_bounded(
+                    client, url, max_bytes=max_bytes, deadline_s=deadline_s, method=method, **kwargs
+                )
             resp.raise_for_status()
             return resp
         except httpx.HTTPStatusError as exc:
@@ -99,6 +114,8 @@ def request_with_retry(
             if retry_after is not None:
                 delay = retry_after
             reason = f"status_{status}"
+        except TooLargeError:
+            raise
         except (httpx.TimeoutException, httpx.TransportError) as exc:
             if attempt == max_attempts:
                 raise

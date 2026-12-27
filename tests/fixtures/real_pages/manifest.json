@@ -1,0 +1,53 @@
+{
+  "note": "Frozen HTML for _extract_content goldens. Real pages are reduced copies (script, style, svg, img, meta, link, comments, attributes other than id/class/href removed; emails redacted). Regenerate goldens only with scripts/regenerate_page_goldens.py.",
+  "pages": {
+    "monzo-ops-agent": {
+      "file": "monzo-ops-agent.html.gz",
+      "url": "https://monzo.com/blog/engineering-the-future-of-customer-operations-the-monzo-ops-agent",
+      "captured": "2026-12-27",
+      "sha256": "b4625997ffbd88b0cca284238da44a12524b89d5d889c99f90e6fe744a52cb12"
+    },
+    "nebius-revolut": {
+      "file": "nebius-revolut.html.gz",
+      "url": "https://nebius.com/customer-stories/revolut",
+      "captured": "2026-12-27",
+      "sha256": "855eb7491bb7d0e1a5eaf332e1049ba1d480810fce1aa3a56d74405e438f4c0e"
+    },
+    "airstreet-revolut": {
+      "file": "airstreet-revolut.html.gz",
+      "url": "https://press.airstreet.com/p/nikolay-donets-revolut",
+      "captured": "2026-12-27",
+      "sha256": "a996dfa0fd9fac81cb65c03780e916939f739ed8d9940a563c5545c1b546b667"
+    },
+    "zenml-1200-deployments": {
+      "file": "zenml-1200-deployments.html.gz",
+      "url": "https://www.zenml.io/blog/what-1200-production-deployments-reveal-about-llmops-in-2025",
+      "captured": "2026-12-27",
+      "sha256": "206ffd29de92612744ae782abf74bd7f7918af07d78ca0ccc1727137adc61993"
+    },
+    "zenml-db-art-e": {
+      "file": "zenml-db-art-e.html.gz",
+      "url": "https://www.zenml.io/llmops-database/building-art-e-reinforcement-learning-for-email-search-agent-development",
+      "captured": "2026-12-27",
+      "sha256": "0df2fa3d4e467fdb33e6168c9fa0e4c6080cd335ff21fd2b0ae0c71d6cfa7db6"
+    },
+    "zenml-db-manus-context": {
+      "file": "zenml-db-manus-context.html.gz",
+      "url": "https://www.zenml.io/llmops-database/context-engineering-for-production-ai-agents-at-scale",
+      "captured": "2026-12-27",
+      "sha256": "d82cdbde565ba94535297fb0065442fa7c0408f95eb6cea125041d98b5e2a1eb"
+    },
+    "zenml-db-tool-masking": {
+      "file": "zenml-db-tool-masking.html.gz",
+      "url": "https://www.zenml.io/llmops-database/tool-masking-for-enterprise-agentic-ai-systems-at-scale",
+      "captured": "2026-12-27",
+      "sha256": "abf456ca160147bbdba0913af7e00c4e0759c6d045c4be9978e8a0b57cece12d"
+    },
+    "synthetic-structures": {
+      "file": "synthetic-structures.html",
+      "url": "synthetic (hand-written)",
+      "captured": "",
+      "sha256": "5c416116d8a99b1ef8fec0f9f88b0b5de99a1825a71c4137650b867c7f4ddb85"
+    }
+  }
+}

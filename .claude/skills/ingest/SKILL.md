@@ -243,7 +243,7 @@ Follow `CLAUDE.md` exactly for each file triage did not skip.
     ```bash
     uv run librarian wiki index-add <new page paths>
     ```
-8. **Orphan check (blocking):** run `uv run librarian wiki verify <new page paths>` after the backlinks of step 6. It prints `FAIL` and exits 1 for a page with no inbound link or no index line. If you cannot identify an existing page to backlink to the new page, STOP and report the issue. Do not mark the file as ingested in the manifest until `verify` passes.
+8. **Orphan check (blocking):** run `uv run librarian wiki verify <new page paths>` after the backlinks of step 6. It prints `FAIL` and exits 1 for a page with no inbound link or no index line. If you cannot identify an existing page to backlink to the new page, STOP and report the issue. Do not mark the file as ingested in the manifest until `verify` passes. For every page you **updated** (not a new one), also run `uv run librarian wiki verify --against HEAD <updated page paths>`: it lists, as `LOST`, each sentence or heading the committed version had that the page no longer has (reworded ones are matched and not listed) and exits 1. Restore each, or pass a reason with `--reason "FRAGMENT -- why"` (for example when the claim moved to another page); a source that contradicts it goes to `_conflicts.md`, not out of the page.
 9. **Update manifest** (see Step 9 below).
 10. **Relink pass:** after all files in this cycle are ingested, run the relinker to discover additional semantic links:
     ```bash

@@ -6,15 +6,25 @@ A fake resolver and a mocked transport stand in for DNS and the network.
 # ruff: noqa: SIM117 - nested `with` keeps the client and the expected error separate
 from __future__ import annotations
 
-from collections.abc import Callable
+import gzip
+import time
+from collections.abc import Callable, Iterator
 
 import httpx
 import pytest
 
 from librarian.config import get_settings
 from librarian.ingest import safe_http
+from librarian.ingest.base import request_with_retry
 from librarian.ingest.base import safe_client as base_safe_client
-from librarian.ingest.safe_http import UnsafeAddressError, blocked_reason, safe_client
+from librarian.ingest.safe_http import (
+    DeadlineExceededError,
+    TooLargeError,
+    UnsafeAddressError,
+    blocked_reason,
+    fetch_bounded,
+    safe_client,
+)
 
 PUBLIC = "93.184.216.34"
 
@@ -256,8 +266,110 @@ def test_call_sites_use_the_safe_client() -> None:
         "ingest/scrape_bookmarks.py",
         "tools/presenter/providers.py",
         "release/store.py",
+        "ingest/scrape_youtube.py",
     ):
         text = (root / rel).read_text()
         assert "follow_redirects=True" not in text, rel
         assert "httpx.Client(" not in text, rel
         assert "safe_client(" in text, rel
+        assert "client.get(" not in text, rel  # reads go through fetch_bounded
+
+
+class _Stream(httpx.SyncByteStream):
+    def __init__(self, chunks: Iterator[bytes]) -> None:
+        self._chunks = chunks
+
+    def __iter__(self) -> Iterator[bytes]:
+        yield from self._chunks
+
+
+def _serve(
+    chunks: Callable[[], Iterator[bytes]], headers: dict[str, str] | None = None
+) -> httpx.Client:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, headers=headers, stream=_Stream(chunks()))
+
+    return _client({"big.example": [PUBLIC]}, handler)
+
+
+def test_fetch_bounded_returns_a_read_response() -> None:
+    with _serve(lambda: iter([b"hello ", b"world"]), {"content-type": "text/plain"}) as client:
+        resp = fetch_bounded(client, "https://big.example/", max_bytes=1024)
+    assert resp.status_code == 200
+    assert resp.text == "hello world"
+    assert resp.headers["content-type"] == "text/plain"
+    assert str(resp.url) == "https://big.example/"
+
+
+def test_fetch_bounded_refuses_an_over_cap_body() -> None:
+    def chunks() -> Iterator[bytes]:
+        for _ in range(100):
+            yield b"x" * 1024
+
+    with _serve(chunks) as client:
+        with pytest.raises(TooLargeError):
+            fetch_bounded(client, "https://big.example/", max_bytes=10 * 1024)
+
+
+def test_fetch_bounded_refuses_by_content_length_before_reading() -> None:
+    read: list[bytes] = []
+
+    def chunks() -> Iterator[bytes]:
+        read.append(b"x")
+        yield b"x"
+
+    with _serve(chunks, {"content-length": "999999"}) as client:
+        with pytest.raises(TooLargeError):
+            fetch_bounded(client, "https://big.example/", max_bytes=1024)
+    assert read == []
+
+
+def test_fetch_bounded_stops_a_gzip_bomb() -> None:
+    """About 50 KiB on the wire, 50 MiB decoded: the decoded size is what is capped."""
+    bomb = gzip.compress(b"\0" * (50 * 1024 * 1024))
+    assert len(bomb) < 100 * 1024
+    with _serve(lambda: iter([bomb]), {"content-encoding": "gzip"}) as client:
+        with pytest.raises(TooLargeError):
+            fetch_bounded(client, "https://big.example/", max_bytes=1024 * 1024)
+
+
+def test_fetch_bounded_decodes_a_gzip_body_under_the_cap() -> None:
+    body = gzip.compress(b"fine " * 100)
+    with _serve(lambda: iter([body]), {"content-encoding": "gzip"}) as client:
+        resp = fetch_bounded(client, "https://big.example/", max_bytes=1024)
+    assert resp.content == b"fine " * 100
+
+
+def test_fetch_bounded_ends_a_slow_drip_at_the_deadline() -> None:
+    def drip() -> Iterator[bytes]:
+        for _ in range(1000):
+            time.sleep(0.02)
+            yield b"."
+
+    started = time.monotonic()
+    with _serve(drip) as client:
+        with pytest.raises(DeadlineExceededError):
+            fetch_bounded(client, "https://big.example/", max_bytes=10_000, deadline_s=0.2)
+    assert time.monotonic() - started < 2
+
+
+def test_request_with_retry_does_not_retry_an_over_cap_body(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr("librarian.ingest.base.time.sleep", lambda _s: None)
+    calls: list[int] = []
+
+    def chunks() -> Iterator[bytes]:
+        calls.append(1)
+        yield b"x" * 4096
+
+    with _serve(chunks) as client:
+        with pytest.raises(TooLargeError):
+            request_with_retry(client, "GET", "https://big.example/", max_bytes=1024)
+    assert calls == [1]
+
+
+def test_request_with_retry_returns_a_bounded_response() -> None:
+    with _serve(lambda: iter([b"<feed/>"])) as client:
+        resp = request_with_retry(client, "GET", "https://big.example/", max_bytes=1024)
+    assert resp.text == "<feed/>"

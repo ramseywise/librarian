@@ -98,7 +98,11 @@ def new_run_id() -> str:
 
 def _withdrawal(entry: dict | None) -> dict:
     """The withdrawal fields of an entry (`librarian ingest withdraw`), kept when it is re-marked."""
-    return {k: v for k, v in (entry or {}).items() if k in ("withdrawn_at", "withdrawn_reason")}
+    return {
+        k: v
+        for k, v in (entry or {}).items()
+        if k in ("withdrawn_at", "withdrawn_reason", "rebuild_pending")
+    }
 
 
 PRIOR_KEEP = 10  # replaced entries kept per source; older ones drop off the front
