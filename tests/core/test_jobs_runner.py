@@ -312,3 +312,103 @@ def test_a_run_writes_a_start_row_then_an_end_row(
     assert [r["job"] for r in rows] == ["t", "t"]
     assert rows[0]["event"] == "start" and rows[0]["pid"] == os.getpid() and "time" in rows[0]
     assert rows[1]["ok"] is True and "event" not in rows[1]
+
+
+def _one_job(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, command: tuple[str, ...]) -> None:
+    import types
+
+    import librarian.jobs.runner as runner
+
+    monkeypatch.setattr(runner, "get_settings", lambda: types.SimpleNamespace(logs_dir=tmp_path))
+    monkeypatch.setattr(
+        runner, "JOBS", {"t": Job(description="t", commands=(command,), prompt=None)}
+    )
+
+
+def _rows(tmp_path: Path) -> list[dict]:
+    import json
+
+    return [json.loads(line) for line in (tmp_path / "jobs.jsonl").read_text().splitlines()]
+
+
+def test_a_second_start_of_a_running_job_is_refused(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    """Two real processes: the first holds the lock inside a slow command, the second is refused
+    without running anything, and once the first ends the job starts again."""
+    import subprocess
+    import sys
+    import time
+
+    from librarian.jobs.runner import ALREADY_RUNNING
+
+    first = subprocess.Popen(
+        [
+            sys.executable,
+            "-c",
+            "import sys, types\n"
+            "from pathlib import Path\n"
+            "import librarian.jobs.runner as r\n"
+            "logs = Path(sys.argv[1])\n"
+            "r.get_settings = lambda: types.SimpleNamespace(logs_dir=logs)\n"
+            "r.JOBS = {'t': r.Job(description='t', commands=(('sleep', '30'),), prompt=None)}\n"
+            "sys.exit(r.run_job('t', cwd=logs))\n",
+            str(tmp_path),
+        ]
+    )
+    lock = tmp_path / "locks" / "t.pid"
+    try:
+        deadline = time.monotonic() + 20
+        while not (lock.is_file() and lock.read_text().strip()) and time.monotonic() < deadline:
+            time.sleep(0.05)
+        assert lock.read_text().strip() == str(first.pid)
+
+        _one_job(monkeypatch, tmp_path, ("false",))  # would exit 1 if it ever ran
+        assert run_job("t", cwd=tmp_path) == ALREADY_RUNNING
+        assert f"already running (pid {first.pid})" in capfd.readouterr().err
+        refused = _rows(tmp_path)[-1]
+        assert (refused["event"], refused["running_pid"]) == ("refused", first.pid)
+        assert lock.read_text().strip() == str(first.pid), "the refused start left the lock alone"
+    finally:
+        first.kill()
+        first.wait()
+
+    _one_job(monkeypatch, tmp_path, ("true",))
+    assert run_job("t", cwd=tmp_path) == 0  # the killed holder's lock is stale now
+    assert not lock.exists()
+
+
+def test_a_stale_pid_is_taken_over_and_logged(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import subprocess
+
+    dead = subprocess.Popen(["true"])
+    dead.wait()
+    lock = tmp_path / "locks" / "t.pid"
+    lock.parent.mkdir()
+    lock.write_text(str(dead.pid))
+
+    _one_job(monkeypatch, tmp_path, ("true",))
+    assert run_job("t", cwd=tmp_path) == 0
+    events = [r.get("event") for r in _rows(tmp_path)]
+    assert events == ["lock_takeover", "start", None]
+    assert _rows(tmp_path)[0]["stale_pid"] == dead.pid
+    assert not lock.exists(), "the lock is released when the run ends"
+
+
+def test_an_unreadable_lockfile_is_taken_over_and_a_failed_run_releases_it(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    lock = tmp_path / "locks" / "t.pid"
+    lock.parent.mkdir()
+    lock.write_text("not a pid")
+    _one_job(monkeypatch, tmp_path, ("false",))
+    assert run_job("t", cwd=tmp_path) == 1
+    assert not lock.exists()
+
+
+def test_a_dry_run_takes_no_lock(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    _one_job(monkeypatch, tmp_path, ("true",))
+    assert run_job("t", dry_run=True, cwd=tmp_path) == 0
+    assert not (tmp_path / "locks").exists()

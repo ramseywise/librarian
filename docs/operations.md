@@ -10,6 +10,10 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
   nullable (or with a server default), never drop or rename one in the same release that stops using it; the drop
   or rename ships one release later. That is what lets `./librarian upgrade` roll back to the previous image without
   down-migrations. `upgrade` first runs `librarian db check` (read-only; exit 1 on a pending migration or an unknown revision) on the serving image, and refuses without a backup younger than 15 minutes.
+- **Lab run** (`.github/workflows/lab-run.yml`): on the 1st of each month, `smoke-labs` over every
+  data-analytics and data-science practice folder. A failed run opens one issue labelled `lab-run` (or comments on
+  the open one) and the next green run closes it. Run it by hand with `result: failure`, then `result: success`, to
+  see the issue open and close. Not yet run on GitHub when this line was written (2026-12-27).
 - **Content releases** (`src/librarian/release/`): a `content/*` tag runs `.github/workflows/content-release.yml`
   (checks, all eval-gate arms, then `librarian release build` inside the image, which refuses any `private/` path)
   and uploads `content-<sha>.tar.zst`, its `.sha256`, then `latest`. With `LIBRARIAN_RELEASE_URL` set the API

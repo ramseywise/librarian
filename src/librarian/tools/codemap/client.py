@@ -13,6 +13,7 @@ running (make codemap-api); `CODEMAP_API_URL` says where, read on each call.
 from __future__ import annotations
 
 import os
+import re
 from typing import Any
 from urllib.parse import quote
 
@@ -65,22 +66,76 @@ def _file_path(repo: str, rel_path: str) -> str:
     return f"/api/files/{quote(repo, safe='')}/{'/'.join(segs)}/symbols"
 
 
+# Parts of a name shorter than this match too much to be worth a fallback query.
+MIN_TOKEN_CHARS = 3
+MAX_FALLBACK_TOKENS = 4
+_TOKEN = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+")
+
+
+def name_tokens(name: str) -> list[str]:
+    """The parts of an identifier, split on case changes, digits and anything that is not a
+    letter or digit, lower-cased, in order and without repeats: `loadUserConfig` and
+    `load_user_config` both give load, user, config."""
+    tokens: list[str] = []
+    for token in _TOKEN.findall(name):
+        token = token.lower()
+        if len(token) >= MIN_TOKEN_CHARS and token not in tokens:
+            tokens.append(token)
+    return tokens
+
+
+def _token_matches(name: str, repo: str, limit: int) -> list[dict[str, Any]] | None:
+    """Symbols whose name contains any part of `name`, those matching the most parts first.
+    None when the API went away mid-way; empty when the name has no parts worth a second query."""
+    tokens = name_tokens(name)[:MAX_FALLBACK_TOKENS]
+    if tokens == [name.lower()]:  # the same query that just came back empty
+        return []
+    found: dict[str, dict[str, Any]] = {}
+    hits: dict[str, int] = {}
+    for token in tokens:
+        results = _get("/api/symbols/find", {"name": token, "repo": repo, "limit": limit})
+        if results is None:
+            return None
+        for s in results:
+            key = s.get("symbol_id") or f"{s['file_id']}:{s['start_line']}:{s['name']}"
+            found.setdefault(key, s)
+            hits[key] = hits.get(key, 0) + 1
+    # sorted() is stable, so within one count the API's own order (shortest name first) holds.
+    return [found[k] for k in sorted(found, key=lambda k: -hits[k])][:limit]
+
+
+def _symbol_block(s: dict[str, Any]) -> str:
+    return (
+        f"**{s['name']}** ({s['kind']})\n"
+        f"File: `{s['file_id']}` lines {s['start_line']}-{s['end_line']}\n"
+        f"Signature: `{s['signature']}`\n" + (f"Doc: {s['docstring']}" if s["docstring"] else "")
+    )
+
+
 def find_symbol(name: str, repo: str, limit: int) -> str:
     results = _get("/api/symbols/find", {"name": name, "repo": repo, "limit": limit})
     if results is None:
         return _api_down_message()
-    if not results:
-        return f"No symbols found for: {name!r}"
+    if results:
+        blocks = [_symbol_block(s) for s in results]
+        return f"Found {len(results)} symbol(s):\n\n" + "\n\n---\n\n".join(blocks)
 
-    lines = []
-    for s in results:
-        lines.append(
-            f"**{s['name']}** ({s['kind']})\n"
-            f"File: `{s['file_id']}` lines {s['start_line']}-{s['end_line']}\n"
-            f"Signature: `{s['signature']}`\n"
-            + (f"Doc: {s['docstring']}" if s["docstring"] else "")
+    # Nothing contains the name as written. Try its parts once, and say that is what this is.
+    partial = _token_matches(name, repo, limit)
+    if partial is None:
+        return _api_down_message()
+    if not partial:
+        return (
+            f"No symbols found for: {name!r}\n"
+            f"No name match; try semantic_find_symbol({name!r}) to search by meaning, or "
+            f"find_references({name!r}) if it is a file or module."
         )
-    return f"Found {len(results)} symbol(s):\n\n" + "\n\n---\n\n".join(lines)
+    blocks = [f"[token match, not exact]\n{_symbol_block(s)}" for s in partial]
+    return (
+        f"No symbols found for: {name!r}\n"
+        f"{len(partial)} symbol(s) share part of the name (token match, not exact):\n\n"
+        + "\n\n---\n\n".join(blocks)
+    )
 
 
 def get_file_symbols(repo: str, rel_path: str) -> str:
@@ -88,7 +143,10 @@ def get_file_symbols(repo: str, rel_path: str) -> str:
     if results is None:
         return _api_down_message()
     if not results:
-        return f"No symbols found in {repo}:{rel_path}"
+        return (
+            f"No symbols found in {repo}:{rel_path}\n"
+            f"Check the path with repo_map({repo!r}): it is relative to the repo root."
+        )
 
     lines = [
         f"- **{s['name']}** ({s['kind']}) lines {s['start_line']}-{s['end_line']}"
@@ -128,7 +186,11 @@ def find_callers(symbol_name: str, repo: str) -> str:
     if results is None:
         return _api_down_message()
     if not results:
-        return f"No callers found for: {symbol_name!r}"
+        return (
+            f"No callers found for: {symbol_name!r}\n"
+            f"Check the name with find_symbol({symbol_name!r}) first: the callee may be named "
+            "differently, or be called only through an alias."
+        )
 
     lines = [
         f"- **{r['caller_name'] or '(module-level)'}** ({r['caller_kind'] or 'call'}) "

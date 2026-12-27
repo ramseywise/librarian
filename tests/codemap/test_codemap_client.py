@@ -99,7 +99,10 @@ def test_find_symbol_formats_and_passes_query(monkeypatch: pytest.MonkeyPatch) -
 
 def test_empty_and_unreachable_answers(monkeypatch: pytest.MonkeyPatch) -> None:
     _serve(monkeypatch, lambda r: httpx.Response(200, json=[]))
-    assert _run("find_symbol", {"name": "zz"}) == "No symbols found for: 'zz'"
+    # `zz` has no part long enough to retry with, so the answer names the next tool to try.
+    text = _run("find_symbol", {"name": "zz"})
+    assert text.startswith("No symbols found for: 'zz'\n")
+    assert "semantic_find_symbol('zz')" in text and "find_references('zz')" in text
     assert _run("list_repos", {}).startswith("No repos indexed yet.")
 
     def down(request: httpx.Request) -> httpx.Response:
@@ -107,6 +110,66 @@ def test_empty_and_unreachable_answers(monkeypatch: pytest.MonkeyPatch) -> None:
 
     _serve(monkeypatch, down)
     assert _run("repo_map", {"repo": "r"}).startswith("Codemap Query API unreachable at ")
+
+
+def test_find_symbol_exact_match_never_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _serve(monkeypatch, lambda r: httpx.Response(200, json=[SYMBOL]))
+    text = _run("find_symbol", {"name": "loadConfig"})
+    assert text.startswith("Found 1 symbol(s):") and "token match" not in text
+    assert len(seen) == 1, "a name that matched is asked once"
+
+
+def test_find_symbol_falls_back_to_labelled_token_matches(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = {**SYMBOL, "symbol_id": "r:a.py:load_config", "name": "load_config"}
+    other = {**SYMBOL, "symbol_id": "r:b.py:reload", "name": "reload"}
+    by_query = {"load": [other, config], "config": [config]}
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=by_query.get(request.url.params["name"], []))
+
+    seen = _serve(monkeypatch, answer)
+    text = _run("find_symbol", {"name": "loadConfig", "repo": "r"})
+    assert [r.url.params["name"] for r in seen] == ["loadConfig", "load", "config"]
+    assert all(r.url.params["repo"] == "r" for r in seen)
+    assert text.startswith("No symbols found for: 'loadConfig'\n2 symbol(s) share part of the name")
+    assert text.count("[token match, not exact]") == 2
+    # the symbol matching both parts comes before the one matching a single part
+    assert text.index("**load_config**") < text.index("**reload**")
+
+
+def test_find_symbol_with_no_token_match_names_the_next_tool(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen = _serve(monkeypatch, lambda r: httpx.Response(200, json=[]))
+    text = _run("find_symbol", {"name": "load_user_config"})
+    assert [r.url.params["name"] for r in seen] == ["load_user_config", "load", "user", "config"]
+    assert "No name match; try semantic_find_symbol('load_user_config')" in text
+    assert "token match" not in text
+
+    seen = _serve(monkeypatch, lambda r: httpx.Response(200, json=[]))
+    _run("find_symbol", {"name": "reload"})
+    assert len(seen) == 1, "a one-part lower-case name is not asked twice"
+
+
+def test_name_tokens_split_case_underscores_and_digits() -> None:
+    assert client.name_tokens("loadUserConfig") == ["load", "user", "config"]
+    assert client.name_tokens("load_user_config") == ["load", "user", "config"]
+    assert client.name_tokens("HTTPServer2Error") == ["http", "server", "error"]
+    assert client.name_tokens("get_id") == ["get"]
+    assert client.name_tokens("a.b") == []
+
+
+def test_empty_callers_and_file_symbols_name_the_tool_to_check_with(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _serve(monkeypatch, lambda r: httpx.Response(200, json=[]))
+    text = _run("find_callers", {"symbol_name": "rerank"})
+    assert text.startswith("No callers found for: 'rerank'\n")
+    assert "find_symbol('rerank') first" in text
+    text = _run("get_file_symbols", {"repo": "r", "rel_path": "a.py"})
+    assert text.startswith("No symbols found in r:a.py\n") and "repo_map('r')" in text
 
 
 def test_semantic_search_reports_unavailable_on_501(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -118,8 +181,8 @@ def test_semantic_search_reports_unavailable_on_501(monkeypatch: pytest.MonkeyPa
 
 def test_file_symbols_404_is_empty_and_path_cannot_climb(monkeypatch: pytest.MonkeyPatch) -> None:
     seen = _serve(monkeypatch, lambda r: httpx.Response(404))
-    assert _run("get_file_symbols", {"repo": "r", "rel_path": "etl/m.py"}) == (
-        "No symbols found in r:etl/m.py"
+    assert _run("get_file_symbols", {"repo": "r", "rel_path": "etl/m.py"}).startswith(
+        "No symbols found in r:etl/m.py\n"
     )
     assert seen[0].url.path == "/api/files/r/etl/m.py/symbols"
     _run("get_file_symbols", {"repo": "../x", "rel_path": "../../etc/passwd"})

@@ -26,6 +26,17 @@ standard and not against yours.
 4. **Prose.** A sentence the reader has to read twice. Padding, or a term defined twice. Only where it costs
    the reader something.
 
+## Copy tics (kind `prose`)
+
+Named tells of generated copy, reported only when the sentence carries no specific content:
+
+- the contrast frame "not just X, it's Y" (and "it's not X, it's Y");
+- "X theater" as a label for a practice;
+- a stack of three or more short fragments in a row;
+- stock hype verbs and phrases: "supercharge", "unlock the power of", "say goodbye to".
+
+The rewrite must carry a real noun or number from the note. Leave a sentence alone if it states a fact in that shape. Words such as "robust" and "leverage" are not on the list: they are mostly technical in these notes.
+
 Do not report taste. If you would not defend a finding to the author, leave it out. Do not rewrite voice into
 your own. A note can be excellent: "no findings" is a valid report.
 

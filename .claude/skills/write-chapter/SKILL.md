@@ -47,6 +47,9 @@ Frontmatter: `origin: synthesis`, `sources:` with every source, `confidence:` by
   or mark it as your own arithmetic and show the arithmetic.
 - **Code runs as written.** Put longer labs in `<pillar>/practice/`. Run every block, and paste real output instead of
   output you expect. If a block cannot run here, say what it needs.
+- **No copy tics.** Do not write "not just X, it's Y", "X theater", stacks of short fragments, or hype verbs ("supercharge",
+  "unlock the power of", "say goodbye to"). Say the specific thing with a noun or number from your sources. `audience-editor`
+  flags these as `prose`.
 - Exercise answers and interview answers must follow from this chapter.
 
 ## Step 4 — Review

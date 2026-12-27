@@ -107,6 +107,10 @@ so run it by hand for the repos you care about first (`/repo-audit owner/repo`).
 The agent needs `ANTHROPIC_API_KEY` (or a logged-in Claude Code) in the job's environment.
 Each run appends a row to `logs/jobs.jsonl` (outcome, turns, cost, denied tool calls).
 
+One run of a job at a time: a run holds `logs/locks/<name>.pid`, and a second start of the same job
+exits 75 with "already running (pid)" and a `refused` row. A lockfile whose pid is dead is taken over
+(`lock_takeover` row). If a recycled pid ever blocks a job, delete the file.
+
 ## Checks
 
 `tests/skills/test_skill_contract.py` checks section order, description and output templates for

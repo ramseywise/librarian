@@ -320,6 +320,62 @@ async def _run_agent(job: Job, cwd: Path) -> dict[str, Any]:
     return outcome
 
 
+# Exit code of a start refused because the same job is still running (EX_TEMPFAIL: try later).
+ALREADY_RUNNING = 75
+
+
+def _lock_path(name: str) -> Path:
+    return get_settings().logs_dir / "locks" / f"{name}.pid"
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:  # it exists, under another user
+        return True
+    return True
+
+
+def _held_by(path: Path) -> int | None:
+    """The pid written in a lockfile, or None when the file is gone, empty or not a number."""
+    try:
+        return int(path.read_text().strip())
+    except (OSError, ValueError):
+        return None
+
+
+def acquire_lock(name: str) -> int | None:
+    """Take the job's pid lockfile. Returns None when this process now holds it, or the pid of
+    the live process that does. A lockfile whose pid is dead (or unreadable) is taken over, with
+    a `lock_takeover` row in jobs.jsonl. A pid the system has since given to another process
+    reads as live: the cost is one refused run, and deleting the file clears it."""
+    path = _lock_path(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for _ in range(2):
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            holder = _held_by(path)
+            if holder is not None and _alive(holder):
+                return holder
+            _log(name, {"event": "lock_takeover", "stale_pid": holder})
+            path.unlink(missing_ok=True)
+            continue
+        with os.fdopen(fd, "w") as handle:
+            handle.write(str(os.getpid()))
+        return None
+    # Lost the takeover to another starter between the unlink and the create.
+    return _held_by(path) or -1
+
+
+def release_lock(name: str) -> None:
+    path = _lock_path(name)
+    if _held_by(path) == os.getpid():
+        path.unlink(missing_ok=True)
+
+
 def run_job(name: str, dry_run: bool = False, cwd: Path | None = None) -> int:
     job = JOBS[name]
     cwd = cwd or get_settings().root
@@ -330,6 +386,18 @@ def run_job(name: str, dry_run: bool = False, cwd: Path | None = None) -> int:
             print("prompt: ", job.prompt)
             print(json.dumps(build_options(job, cwd), indent=2))
         return 0
+    holder = acquire_lock(name)
+    if holder is not None:
+        print(f"jobs: {name} already running (pid {holder})", file=sys.stderr)
+        _log(name, {"event": "refused", "running_pid": holder})
+        return ALREADY_RUNNING
+    try:
+        return _run_locked(name, job, cwd)
+    finally:
+        release_lock(name)
+
+
+def _run_locked(name: str, job: Job, cwd: Path) -> int:
     _log(name, {"event": "start", "pid": os.getpid()})
     for command in job.commands:
         done = subprocess.run(command, cwd=cwd, check=False)

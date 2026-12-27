@@ -21,6 +21,7 @@ Report what you can see, not what the YAML implies:
 - a table that is too tall, an image that is too small or blurry, empty regions that look like a mistake
 - two adjacent slides that look identical, or a long run of one layout
 - a slide with several ideas, a title that states neither a claim nor a topic, a takeaway that does not stand alone
+- layout tells, reported as `visual`: the same tracked all-caps label on every card or section, 01/02/03 numbering on things that are not a sequence, round stat figures with no source, cards inside cards. Ask whether the label adds information; the beat-coloured label is house style, so leave it
 - a note in `notes/` that no slide covers
 
 Then check every flashcard pair in `deck.yaml`. Librarian turns each slide with a `takeaway` into a card: `recall`, or
