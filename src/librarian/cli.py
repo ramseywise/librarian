@@ -289,6 +289,7 @@ _CHECKS: dict[str, str] = {
     "smoke-labs": "librarian.courses.checks.smoke_labs:main",
     "fences": "librarian.courses.checks.run_fences:main",
     "tiers": "librarian.courses.checks.tier_order:main",
+    "link-probe": "librarian.courses.checks.link_probe:main",
 }
 _REVIEWS: dict[str, str] = {
     "findings": "librarian.courses.review.findings:main",
