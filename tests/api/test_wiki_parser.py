@@ -358,3 +358,28 @@ def test_tombstones_are_not_public(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     assert graph["edges"] == []
     assert wp.public_page_ids() == {"live"}
     assert wp.public_page_domains() == {"live": "rag"}
+
+
+WIKI_PAYLOAD_FIXTURE = (
+    Path(__file__).parents[2] / "app/src/utils/__tests__/fixtures/wiki-payload.json"
+)
+
+
+@pytest.mark.unit
+def test_parse_wiki_matches_the_fixture_the_client_schema_parses(mock_wiki: Path) -> None:
+    """The frontend's strict node-data schema parses this file (graphPayload.test.ts), so a
+    renamed or added key in parser.py fails here until the fixture and the schema follow.
+    Regenerate with UPDATE_WIKI_FIXTURE=1."""
+    import json
+    import os
+
+    from librarian.wiki.parser import parse_wiki
+
+    result = parse_wiki()
+    result["nodes"] = sorted(result["nodes"], key=lambda n: n["id"])
+    result["edges"] = sorted(result["edges"], key=lambda e: e["id"])
+    text = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if os.environ.get("UPDATE_WIKI_FIXTURE"):
+        WIKI_PAYLOAD_FIXTURE.parent.mkdir(parents=True, exist_ok=True)
+        WIKI_PAYLOAD_FIXTURE.write_text(text)
+    assert json.loads(WIKI_PAYLOAD_FIXTURE.read_text()) == json.loads(text)

@@ -8,7 +8,10 @@ alphabetically within the page's domain section, and updates the page count.
 the page's `## See Also` without an anchor line, so concurrent writers to one hub page don't
 collide: the file is locked while it is rewritten, a target the section already links is
 skipped, and a target that does not resolve to a public page, or an unknown type, is refused.
-Private pages are never indexed and never checked: they are outside every graph rate.
+`librarian wiki verify --against HEAD <pages>` also lists the sentences and headings the
+committed version had and the working copy no longer has, and exits 1 for any that is lost
+without a `--reason "FRAGMENT -- why"` naming it (an ingest or a merge must not drop a claim
+silently). Private pages are never indexed and never checked: they are outside every graph rate.
 """
 
 from __future__ import annotations
@@ -16,9 +19,11 @@ from __future__ import annotations
 import argparse
 import fcntl
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import frontmatter
@@ -47,6 +52,16 @@ _ENTRY_RE = re.compile(r"^- \[\[(.+?)\]\]")
 _SEE_ALSO_RE = re.compile(r"^##\s+See Also\s*$", re.IGNORECASE)
 _LINE_LINK_RE = re.compile(r"^-\s*\[\[([^\]]+)\]\]")
 _UPDATED_RE = re.compile(r"^updated:.*$", re.MULTILINE)
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+_WIKILINK_TEXT = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]")
+_WORD = re.compile(r"[\w'.%-]+")
+
+# A committed sentence counts as kept when a working-copy unit scores at least this against it.
+# The score is the larger of the word-order ratio and the word-set Dice coefficient. Pinned in
+# tests/core/test_wiki_landing_lint.py: a reworded sentence scores 0.73 to 0.82, an unrelated one
+# under 0.25. A number that differs between the two is never a match, whatever the score.
+REWORD_THRESHOLD = 0.65
+_SHORT = 5  # a unit under this many words (a heading, a stub) matches only when identical
 
 
 @dataclass(frozen=True)
@@ -89,6 +104,105 @@ def verify(paths: list[Path], wiki_dir: Path = WIKI_DIR) -> list[PageStatus]:
                 indexed=private or slugify(page.title) in listed,
                 tombstone="tombstone" in page.tags,
             )
+        )
+    return out
+
+
+@dataclass(frozen=True)
+class Dropped:
+    text: str
+    reason: str | None = None  # the `--reason` that accounts for it; None when unexplained
+
+
+def _units(text: str) -> list[str]:
+    """Headings and sentences of a page body, frontmatter and code fences left out."""
+    body = frontmatter.loads(text).content
+    out: list[str] = []
+    fenced = False
+    for line in body.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        line = _WIKILINK_TEXT.sub(r"\1", line.strip())
+        line = re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", line)
+        if fenced or not line:
+            continue
+        out += [u.strip() for u in _SENTENCE_SPLIT.split(line) if u.strip()]
+    return out
+
+
+def _words(unit: str) -> list[str]:
+    return [w.strip(".'-") for w in _WORD.findall(unit.lower()) if w.strip(".'-")]
+
+
+def _similarity(old: list[str], new: list[str]) -> float:
+    if not old or not new:
+        return 0.0
+    if {w for w in old if any(c.isdigit() for c in w)} - set(new):
+        return 0.0  # a figure the new unit does not carry: a changed claim, not a reworded one
+    if min(len(old), len(new)) < _SHORT:
+        return float(old == new)  # too few words for overlap to mean "reworded"
+    shared = len(set(old) & set(new))
+    dice = 2 * shared / (len(set(old)) + len(set(new)))
+    return max(SequenceMatcher(None, old, new).ratio(), dice)
+
+
+def dropped_sentences(
+    old: str,
+    new: str,
+    *,
+    threshold: float = REWORD_THRESHOLD,
+    reasons: list[tuple[str, str]] | None = None,
+) -> list[Dropped]:
+    """Sentences and headings of `old` with no match in `new`, in page order.
+
+    A unit matches when it is identical after case and link folding, or when a unit of `new`
+    scores `threshold` or more against it (reworded). `reasons` are `(fragment, why)` pairs: a
+    lost unit containing a fragment is returned with its reason. Added text never counts.
+    """
+    kept = [_words(u) for u in _units(new)]
+    lost: list[Dropped] = []
+    for unit in _units(old):
+        words = _words(unit)
+        if not words or any(_similarity(words, k) >= threshold for k in kept):
+            continue
+        why = next((r for frag, r in reasons or [] if frag.casefold() in unit.casefold()), None)
+        lost.append(Dropped(unit, why))
+    return lost
+
+
+def committed_text(path: Path, ref: str) -> str | None:
+    """The page as `ref` has it; None when the page is not in that commit (a new page)."""
+    cwd = path.resolve().parent
+    check = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+    )
+    if check.returncode != 0:
+        raise ValueError(f"not a git revision here: {ref}")
+    shown = subprocess.run(
+        ["git", "show", f"{ref}:./{path.name}"], cwd=cwd, capture_output=True, text=True
+    )
+    return shown.stdout if shown.returncode == 0 else None
+
+
+def verify_against(
+    paths: list[Path],
+    ref: str = "HEAD",
+    reasons: list[tuple[str, str]] | None = None,
+    wiki_dir: Path = WIKI_DIR,
+) -> dict[str, list[Dropped] | None]:
+    """Per public page, what `ref` had that the working copy lost; None for a page new since `ref`."""
+    out: dict[str, list[Dropped] | None] = {}
+    for path in paths:
+        rel = _rel(path, wiki_dir)
+        if rel.split("/", 1)[0] == "private":
+            continue
+        old = committed_text(path, ref)
+        out[rel] = (
+            None if old is None else dropped_sentences(old, path.read_text(), reasons=reasons)
         )
     return out
 
@@ -219,8 +333,30 @@ def _verify_main(args: argparse.Namespace) -> int:
         bad += bool(problems)
         status = "FAIL" if problems else "ok  "
         print(f"{status}      {st.rel}  inbound={st.inbound}  {' '.join(problems)}".rstrip())
+    lost = 0
+    if args.against:
+        reasons = [tuple(r.split(" -- ", 1)) for r in args.reason if " -- " in r]
+        for r in args.reason:
+            if " -- " not in r:
+                print(f"PROBLEM   --reason needs 'FRAGMENT -- why': {r!r}")
+                bad += 1
+        try:
+            found = verify_against(args.pages, args.against, reasons, args.wiki_dir)  # type: ignore[arg-type]
+        except ValueError as exc:
+            print(f"verify: {exc}", file=sys.stderr)
+            return 2
+        for rel, drops in found.items():
+            if drops is None:
+                print(f"new       {rel} (not in {args.against})")
+            for d in drops or []:
+                if d.reason:
+                    print(f"DROPPED   {rel}  (accepted: {d.reason})  {d.text}")
+                else:
+                    lost += 1
+                    print(f"LOST      {rel}  {d.text}")
+        print(f"verify --against {args.against}: {lost} sentence(s) lost without a reason")
     print(f"verify: {bad} page(s) failing")
-    return 1 if bad else 0
+    return 1 if bad or lost else 0
 
 
 def _index_main(args: argparse.Namespace) -> int:
@@ -244,6 +380,18 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_argument("pages", nargs="+", type=Path)
         sub.add_argument("--wiki-dir", type=Path, default=WIKI_DIR)
         sub.set_defaults(func=func)
+        if name == "verify":
+            sub.add_argument(
+                "--against",
+                metavar="REF",
+                help="also list sentences REF had that the page lost; exit 1 unless explained",
+            )
+            sub.add_argument(
+                "--reason",
+                action="append",
+                default=[],
+                help="'FRAGMENT -- why': accepts a lost sentence containing FRAGMENT (repeatable)",
+            )
     sub = commands.add_parser("see-also", help="append backlinks to a page's See Also")
     sub.add_argument("pages", nargs=1, type=Path, metavar="page")
     sub.add_argument("--line", action="append", required=True, help="'- [[X]] — type (note)'")

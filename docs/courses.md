@@ -19,7 +19,7 @@ Moved from CLAUDE.md. Contract summary stays in CLAUDE.md: courses are authored 
   repo and kept by the importer, which drops and logs an illegal value; the lesson routes return them
   as `tier`, `depth` and `depthSections` only when set. `librarian courses check curriculum` reports,
   as information, a lesson with no tier in a module where another has one (`no_tier`) and the sections
-  of a tagged lesson that step back down in depth (`depth_order`). A `_quiz.md` question may carry `depth`, `subject` (the course it
+  of a tagged lesson that step back down in depth (`depth_order`). A `_quiz.md` question may carry `depth` (one of the three, or `technique` for a question on interview technique, which the intake never draws), `subject` (the course it
   tests, when not the one its file is in) and `topic`; none is sent to the client. `librarian courses
   check chapters` and `check quiz` fail illegal values, and `check curriculum` reports, as information,
   a module with tagged lessons and nothing at one depth (`no_unit_at_depth`). Depth is not a level:

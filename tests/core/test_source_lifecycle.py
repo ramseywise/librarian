@@ -277,3 +277,91 @@ def test_prior_keeps_only_the_newest_entries(tmp_path: Path) -> None:
 def test_verbs_are_registered() -> None:
     assert GROUPS["ingest"]["trace"].target == "librarian.ingest.lifecycle:trace_main"
     assert GROUPS["ingest"]["withdraw"].target == "librarian.ingest.lifecycle:withdraw_main"
+
+
+def _entry(root: Path) -> dict:
+    return m._load()[TAKEN]
+
+
+def test_withdraw_plan_names_retire_and_rebuild(tree: tuple[Path, lc.Stores]) -> None:
+    root, stores = tree
+    rows = lc.plan(TAKEN, stores.wiki_dir)
+    assert [(r.page, r.action) for r in rows] == [
+        ("data/wiki/rag/both.md", "rebuild"),
+        ("data/wiki/rag/only.md", "retire"),
+    ]
+    assert "rebuild_pending" not in _entry(root)  # --plan reads only
+
+
+def test_rebuild_pending_holds_stale_and_check_until_cleared(
+    tree: tuple[Path, lc.Stores], capsys: pytest.CaptureFixture[str]
+) -> None:
+    root, stores = tree
+    both = "data/wiki/rag/both.md"
+    lc.withdraw(TAKEN, "author asked", wiki_dir=stores.wiki_dir)
+    assert _entry(root)["rebuild_pending"] == [both]  # the sole-source page is retired, not rebuilt
+
+    # Retire the sole-source page, drop the source from the shared one: only the marker is left.
+    _page(root, "rag/only.md", [TAKEN], "Retired 2026-12-26. Source withdrawn.", "rag, tombstone")
+    _page(root, "private/secret.md", [TAKEN], "Retired.", "meta, tombstone")
+    _page(root, "rag/both.md", [KEPT], "From kept.")
+    lesson = root / "data" / "courses" / "genai" / "01-mod" / "notes" / "01-a.md"
+    lesson.write_text("---\ntitle: A\n---\n\n# A\n\nSee [[Other]].\n")
+    _build(root)
+
+    # Everything else is clear, yet the page has no reviewer pass: still not done.
+    (row,) = s.stale(stores.wiki_dir)
+    assert (row.status, row.pages, row.rebuild_pending) == ("withdrawn", [], [both])
+    assert lc.trace(TAKEN, stores).still_served() == [
+        f"{both}: rebuild pending (no reviewer pass yet)"
+    ]
+    assert s.main([]) == 1
+    capsys.readouterr()
+    with patch.object(lc.Stores, "from_settings", classmethod(lambda cls: stores)):
+        assert lc.trace_main([TAKEN, "--check"]) == 1
+        assert f"SERVED\t{both}: rebuild pending" in capsys.readouterr().out
+
+    # A page that still lists the source cannot be cleared; one that does not, can.
+    _page(root, "rag/both.md", [TAKEN, KEPT], "From kept.")
+    assert lc.clear_rebuilt(TAKEN, [both], stores.wiki_dir) == (
+        [],
+        [f"{both}: still lists {TAKEN} in sources"],
+    )
+    assert lc.clear_rebuilt(TAKEN, ["data/wiki/rag/other.md"], stores.wiki_dir)[0] == []
+    _page(root, "rag/both.md", [KEPT], "From kept.")
+    assert lc.clear_rebuilt(TAKEN, [both], stores.wiki_dir) == ([both], [])
+    assert "rebuild_pending" not in _entry(root)
+
+    assert s.stale(stores.wiki_dir) == []
+    assert s.main([]) == 0
+    with patch.object(lc.Stores, "from_settings", classmethod(lambda cls: stores)):
+        assert lc.trace_main([TAKEN, "--check"]) == 0
+
+
+def test_rebuild_pending_survives_a_remark_and_clears_on_undo(
+    tree: tuple[Path, lc.Stores],
+) -> None:
+    root, stores = tree
+    lc.withdraw(TAKEN, "author asked", wiki_dir=stores.wiki_dir)
+    m.mark(root / TAKEN, [])
+    assert _entry(root)["rebuild_pending"] == ["data/wiki/rag/both.md"]
+    lc.withdraw(TAKEN, "", undo=True)
+    assert "rebuild_pending" not in _entry(root)
+
+
+def test_withdraw_cli_plan_and_cleared(
+    tree: tuple[Path, lc.Stores], capsys: pytest.CaptureFixture[str]
+) -> None:
+    _, stores = tree
+    with (
+        patch.object(lc.Stores, "from_settings", classmethod(lambda cls: stores)),
+        patch.object(lc, "get_settings", lambda: type("S", (), {"wiki_dir": stores.wiki_dir})()),
+    ):
+        assert lc.withdraw_main([TAKEN, "--plan"]) == 0
+        assert capsys.readouterr().out == (
+            "rebuild\tdata/wiki/rag/both.md\nretire\tdata/wiki/rag/only.md\n"
+        )
+        assert lc.withdraw_main([TAKEN, "--reason", "author asked"]) == 0
+        capsys.readouterr()
+        assert lc.withdraw_main([TAKEN, "--cleared", "data/wiki/rag/both.md"]) == 1
+        assert "REFUSED\tdata/wiki/rag/both.md: still lists" in capsys.readouterr().out

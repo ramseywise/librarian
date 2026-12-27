@@ -21,10 +21,13 @@ Tier uses the same three names as a learner's placement, on purpose: a learner p
 in a subject gets its `foundations` and `practitioner` notes, and `specialist` notes are offered, not
 assigned. Inside each note, depth decides which sections start open.
 
-Rubric version: 4, written 2026-11-18, approved 2026-11-19, not yet measured. The gold set records the version it was tagged
-against; a change to the rules below is a new version. Version 4 changed four things, each marked
-"(v4)": the tier axis is new, a note no longer has a depth, a note is written in depth order, and
-`intro` may assume the note's stated prerequisites. The section rules of version 3 are unchanged.
+Rubric version: 5. Version 4 was written 2026-11-18 and approved 2026-11-19; version 5 was decided
+by the owner on 2026-12-26 (#262). Neither is measured yet. The gold set records the version it was
+tagged against; a change to the rules below is a new version. Version 4 changed four things, each
+marked "(v4)": the tier axis is new, a note no longer has a depth, a note is written in depth order,
+and `intro` may assume the note's stated prerequisites. Version 5 added one thing, marked "(v5)": the
+`technique` tag for quiz questions on interview technique. The tier rules of version 4 and the
+section rules of version 3 are unchanged, so a gold set of sections tagged against version 4 holds.
 
 ## Tier: the note as a whole (v4)
 
@@ -202,11 +205,11 @@ Other material:
 
 | Material | Classified by |
 |---|---|
-| Quiz question (`_quiz.md`) | its own `depth`; plus `subject` when it tests a course other than the one it is filed under, and a free `topic` |
+| Quiz question (`_quiz.md`) | its own `depth`, or `technique` (v5, see Questions); plus `subject` when it tests a course other than the one it is filed under, and a free `topic` |
 | Flashcard | both axes: its note's tier, read from the note and never written on the card, and a `depth` of its own (below) |
 | Drill | `difficulty`: easy and medium are `core`, hard is `deep` |
 | Lab | `depth` in `practice/manifest.yaml` (not read yet) |
-| Interviewing | not tagged; offered whole to Practitioner and Specialist |
+| Interviewing notes and rounds | not tagged; offered whole to Practitioner and Specialist. Its quiz questions are tagged like any other (see Questions) |
 
 ## Flashcards
 
@@ -238,4 +241,15 @@ A question's depth is the depth of the knowledge it takes to answer, not of the 
 - `core`: apply it: read code, pick the right method, compute a value, spot the standard pitfall.
 - `deep`: reason about a trade-off, a failure at scale, an internal mechanism or a result from the literature.
 
-A question that turns on a trick of wording has no depth; fix or drop it.
+(v5) A question on interview technique is tagged `technique` in place of a depth. It asks how to run
+a round (what to clarify first, how to narrate a trade-off, how to close), and no knowledge of a
+subject answers it, so none of the three depths describes it.
+
+- `technique` is legal on a quiz question only: never on a section, a flashcard or a lab.
+- The intake quiz never draws a `technique` question, so it places nobody. The question is still
+  served in its module's quiz.
+- Use it only when the question has no subject content. A question that takes subject knowledge to
+  answer gets a depth, even when it is set in an interview ("which design would you propose").
+
+A question that turns on a trick of wording, gives its answer away in the prompt, or asks for an
+arbitrary number to be remembered has no depth; fix or drop it.

@@ -1,20 +1,26 @@
 """Score a reviewer's reports against the faults planted in its fixtures.
 
-    librarian courses review score-eval drill-reviewer --cases cases.json --reports DIR [--record]
+    librarian courses review score-eval drill-reviewer --cases cases.json --reports DIR [--reps N] [--model M] [--record]
 
-Reads <reports>/<case id>.txt for each case of that reviewer in the cases file (a JSON list of
+Reads one report per case and repeat from <reports>: with --reps N (default 2) the files are
+<case id>.<rep>.txt for rep 1..N, and a bare <case id>.txt counts as rep 1. It scores each case of that reviewer in the cases file (a JSON list of
 {id, reviewer, planted: [{id, any: [...]}]}; the default is `logs/review/evals/cases.json`, gitignored,
 since the fixtures are not part of this repo). A planted fault counts as caught when a
 single finding mentions one of its `any` phrases, case-insensitively. A case with no planted faults is a clean control,
 and every finding on it is a possible false positive to read by hand. Keyword matching only sorts reports for a person to
-read; it doesn't judge whether a finding is right. --record appends the score to `logs/review/evals/results.jsonl`.
+read; it doesn't judge whether a finding is right. A fault is "caught" only when every repeat caught it; one caught
+in some repeats but not all is listed as unstable, and one caught in none as missed.
+--record appends the score to `logs/review/evals/results.jsonl` (with the reviewer file's sha256, the model, reps and
+caught per rep) and copies the reports to `logs/review/evals/reports/<date>/`. Old rows without those fields still parse.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
+import shutil
 import sys
 from collections.abc import Sequence
 from datetime import date
@@ -47,6 +53,39 @@ def score_case(case: dict, report: str) -> dict:
     return {"case": case["id"], "findings": len(findings), "caught": caught, "missed": missed}
 
 
+REPO_ROOT = Path(__file__).resolve().parents[4]
+
+
+def reviewer_sha256(reviewer: str, agents_dir: Path | None = None) -> str | None:
+    """sha256 of `.claude/agents/<reviewer>.md`, or None when the file is missing."""
+    path = (agents_dir or REPO_ROOT / ".claude" / "agents") / f"{reviewer}.md"
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
+def report_path(reports: Path, case_id: str, rep: int) -> Path:
+    """`<case id>.<rep>.txt`; a bare `<case id>.txt` stands in for rep 1."""
+    path = reports / f"{case_id}.{rep}.txt"
+    bare = reports / f"{case_id}.txt"
+    return bare if rep == 1 and not path.exists() and bare.exists() else path
+
+
+def score_reps(case: dict, reports: Sequence[str]) -> dict:
+    """Score one case over several repeats. `caught` holds faults found in every repeat."""
+    per_rep = [score_case(case, r) for r in reports]
+    ids = [f["id"] for f in case["planted"]]
+    caught = [i for i in ids if all(i in r["caught"] for r in per_rep)]
+    missed = [i for i in ids if all(i in r["missed"] for r in per_rep)]
+    unstable = [i for i in ids if i not in caught and i not in missed]
+    return {
+        "case": case["id"],
+        "caught": caught,
+        "missed": missed,
+        "unstable": unstable,
+        "caught_per_rep": [len(r["caught"]) for r in per_rep],
+        "findings": max(r["findings"] for r in per_rep),
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="librarian courses review score-eval",
@@ -61,8 +100,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=None,
         help="cases.json (default: logs/review/evals/cases.json)",
     )
+    parser.add_argument("--reps", type=int, default=2, help="repeats per case (default 2)")
+    parser.add_argument("--model", default="unknown", help="model the reviewer ran on, recorded")
+    parser.add_argument("--agents-dir", type=Path, default=None, help="default: .claude/agents")
     parser.add_argument("--record", action="store_true")
     args = parser.parse_args(argv)
+    if args.reps < 1:
+        print("--reps must be at least 1", file=sys.stderr)
+        return 1
     cases_file = args.cases or evals_dir() / "cases.json"
     if not cases_file.is_file():
         print(f"no cases file: {cases_file}", file=sys.stderr)
@@ -75,35 +120,61 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not cases:
         print(f"no cases for {args.reviewer}", file=sys.stderr)
         return 1
+    paths = {
+        c["id"]: [report_path(args.reports, c["id"], rep) for rep in range(1, args.reps + 1)]
+        for c in cases
+    }
+    missing = [p for ps in paths.values() for p in ps if not p.exists()]
+    if missing:
+        for p in missing:
+            print(f"missing report: {p}", file=sys.stderr)
+        return 1
     results = []
     for case in cases:
-        path = args.reports / f"{case['id']}.txt"
-        if not path.exists():
-            print(f"missing report: {path}", file=sys.stderr)
-            return 1
-        result = score_case(case, path.read_text(encoding="utf-8"))
+        result = score_reps(case, [p.read_text(encoding="utf-8") for p in paths[case["id"]]])
         results.append(result)
-        print(
-            f"{case['id']}: caught {len(result['caught'])} of {len(case['planted'])}, {result['findings']} findings"
-            + (f", missed {', '.join(result['missed'])}" if result["missed"] else "")
+        line = (
+            f"{case['id']}: caught {len(result['caught'])} of {len(case['planted'])} in every rep, "
+            f"{result['findings']} findings"
         )
+        if result["unstable"]:
+            line += f", unstable {', '.join(result['unstable'])}"
+        if result["missed"]:
+            line += f", missed {', '.join(result['missed'])}"
+        print(line)
     planted = sum(len(c["planted"]) for c in cases)
     caught = sum(len(r["caught"]) for r in results)
+    unstable = [u for r in results for u in r["unstable"]]
     control = sum(r["findings"] for c, r in zip(cases, results, strict=True) if not c["planted"])
-    print(f"{args.reviewer}: recall {caught}/{planted}, {control} findings on clean controls")
+    print(
+        f"{args.reviewer}: recall {caught}/{planted} over {args.reps} rep(s), "
+        f"{len(unstable)} unstable, {control} findings on clean controls"
+    )
     if args.record:
+        today = date.today().isoformat()
         row = {
-            "ts": date.today().isoformat(),
+            "ts": today,
             "reviewer": args.reviewer,
             "caught": caught,
             "planted": planted,
             "control_findings": control,
             "missed": [m for r in results for m in r["missed"]],
+            "unstable": unstable,
+            "reviewer_sha256": reviewer_sha256(args.reviewer, args.agents_dir),
+            "model": args.model,
+            "reps": args.reps,
+            "caught_per_rep": [
+                sum(r["caught_per_rep"][i] for r in results) for i in range(args.reps)
+            ],
         }
         out = evals_dir() / "results.jsonl"
         out.parent.mkdir(parents=True, exist_ok=True)
         with out.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
+        kept = evals_dir() / "reports" / today
+        kept.mkdir(parents=True, exist_ok=True)
+        for p in (p for ps in paths.values() for p in ps):
+            shutil.copyfile(p, kept / p.name)
     return 0
 
 

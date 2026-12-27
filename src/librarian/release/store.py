@@ -15,13 +15,22 @@ from urllib.parse import unquote, urlsplit
 import httpx
 
 from librarian.config import get_settings
-from librarian.ingest.safe_http import safe_client
+from librarian.ingest.safe_http import (
+    DEFAULT_DEADLINE_S,
+    fetch_bounded,
+    iter_bounded,
+    safe_client,
+)
 from librarian.log_config import get_logger
 from librarian.release import paths
 
 log = get_logger(__name__)
 
 TIMEOUT = httpx.Timeout(30.0, read=120.0)
+# `latest` and the `.sha256` file are one line; an archive has its own cap and deadline.
+TEXT_MAX_BYTES = 1024 * 1024
+ARCHIVE_MAX_BYTES = 4 * 1024**3
+ARCHIVE_DEADLINE_S = 3600.0
 # Tests swap this for an httpx.MockTransport.
 transport: httpx.BaseTransport | None = None
 
@@ -56,7 +65,13 @@ def read_text(base: str, name: str) -> str:
         if local is not None:
             return local.read_text()
         with _client() as client:
-            resp = client.get(url, headers={"Cache-Control": "no-cache"})
+            resp = fetch_bounded(
+                client,
+                url,
+                max_bytes=TEXT_MAX_BYTES,
+                deadline_s=DEFAULT_DEADLINE_S,
+                headers={"Cache-Control": "no-cache"},
+            )
             resp.raise_for_status()
             return resp.text
     except (OSError, httpx.HTTPError) as e:
@@ -88,7 +103,9 @@ def download(base: str, name: str, dest: Path) -> Path:
             with _client() as client, client.stream("GET", url) as resp:
                 resp.raise_for_status()
                 with tmp.open("wb") as fh:
-                    for chunk in resp.iter_bytes(1 << 20):
+                    for chunk in iter_bounded(
+                        resp, max_bytes=ARCHIVE_MAX_BYTES, deadline_s=ARCHIVE_DEADLINE_S
+                    ):
                         fh.write(chunk)
     except (OSError, httpx.HTTPError) as e:
         tmp.unlink(missing_ok=True)

@@ -40,7 +40,10 @@ Do not report taste or style. If you would not defend a finding to the author, l
 
 ## Return exactly this
 
+The first line is `CRITERIA APPLIED:`, the criteria of the section above as the slugs shown, in order.
+
 ```text
+CRITERIA APPLIED: wrong-answer, broken-code, test-gap, unanswerable, leak, mismatch
 TARGET: path. ITEMS: n of n read
 VERDICT: ready | small fixes | wrong content. One sentence why
 RAN (one line per item)

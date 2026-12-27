@@ -46,7 +46,7 @@ describe("fromAtlas", () => {
 });
 
 describe("parseGraphMessage", () => {
-  const nodes = [node("a", "rag", ["rag"]), node("s", "private", ["rag"], { private: true })];
+  const nodes = [node("a", "rag", ["rag"]), node("s", "private", ["rag"])];
   const wikilink = { id: "w", source: "a", target: "s", data: { edgeType: "wikilink" } };
   const tagShared = { id: "t", source: "a", target: "s", data: { edgeType: "tag-shared" } };
 
@@ -67,7 +67,7 @@ describe("parseGraphMessage", () => {
       JSON.stringify({ type: "graph_update", data: { nodes, edges: [], domains: ["private", "rag"] } }),
     );
     expect(p?.nodes.map((n) => n.id)).toEqual(["a", "s"]);
-    expect(p?.nodes[1].data.private).toBe(true);
+    expect(p?.nodes[1].data.domain).toEqual(["private"]);
     expect(p?.domains).toEqual(["rag"]);
   });
 

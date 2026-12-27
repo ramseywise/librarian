@@ -26,10 +26,12 @@ from urllib.parse import urlparse
 import httpx
 import structlog
 from bs4 import BeautifulSoup
+from bs4.element import Tag
 from dotenv import load_dotenv
 
 from librarian.config import get_settings
 from librarian.ingest.base import ScraperBase, request_with_retry, safe_client
+from librarian.ingest.safe_http import HTML_MAX_BYTES
 
 load_dotenv()
 log = structlog.get_logger()
@@ -59,6 +61,76 @@ def _already_captured(url: str, output_dir: Path) -> bool:
         except OSError:
             continue
     return False
+
+
+_HEADINGS = ("h1", "h2", "h3", "h4")
+_MIN_PARAGRAPH_CHARS = 20
+
+
+def _text(elem: Tag) -> str:
+    return elem.get_text(separator=" ", strip=True)
+
+
+def _own_item_text(li: Tag) -> str:
+    """Text of a list item without the text of lists nested inside it."""
+    parts: list[str] = []
+    for string in li.find_all(string=True):
+        nested = any(
+            p is not li and p.name in ("ul", "ol") for p in string.parents if li in p.parents
+        )
+        if not nested and string.strip():
+            parts.append(string.strip())
+    return " ".join(parts)
+
+
+def _table_markdown(table: Tag) -> str:
+    rows: list[list[str]] = []
+    for tr in table.find_all("tr"):
+        cells = [_text(c).replace("|", "\\|") for c in tr.find_all(["th", "td"])]
+        if any(cells):
+            rows.append(cells)
+    if not rows:
+        return ""
+    width = max(len(r) for r in rows)
+    lines = ["| " + " | ".join(r + [""] * (width - len(r))) + " |" for r in rows]
+    lines.insert(1, "| " + " | ".join(["---"] * width) + " |")
+    return "\n".join(lines)
+
+
+def _walk(node: Tag, out: list[str]) -> None:
+    """Append each content element once, in document order.
+
+    Short-element rule: headings of any length, list items of one or more words and
+    blockquotes are kept; only a `<p>` under 20 characters is dropped. A blockquote, `pre`
+    or table is emitted whole, so the paragraphs inside it are not visited again.
+    """
+    for child in node.children:
+        if not isinstance(child, Tag):
+            continue
+        name = child.name
+        if name in _HEADINGS:
+            if text := _text(child):
+                out.append(f"\n## {text}\n")
+        elif name == "p":
+            if len(text := _text(child)) >= _MIN_PARAGRAPH_CHARS:
+                out.append(text)
+        elif name == "li":
+            if text := _own_item_text(child):
+                out.append(text)
+            for nested in child.find_all(["ul", "ol"]):
+                if nested.find_parent("li") is child:
+                    _walk(nested, out)
+        elif name == "pre":
+            if text := _text(child):
+                out.append(f"\n```\n{text}\n```\n")
+        elif name == "blockquote":
+            if text := _text(child):
+                out.append(f"> {text}")
+        elif name == "table":
+            if table := _table_markdown(child):
+                out.append(f"\n{table}\n")
+        else:
+            _walk(child, out)
 
 
 def _extract_content(html: str) -> tuple[str, str]:
@@ -98,18 +170,7 @@ def _extract_content(html: str) -> tuple[str, str]:
     )
 
     paragraphs: list[str] = []
-    for elem in main.find_all(["p", "h1", "h2", "h3", "h4", "li", "pre", "blockquote"]):
-        text = elem.get_text(separator=" ", strip=True)
-        if len(text) < 20:
-            continue
-        if elem.name in ("h1", "h2", "h3", "h4"):
-            paragraphs.append(f"\n## {text}\n")
-        elif elem.name == "pre":
-            paragraphs.append(f"\n```\n{text}\n```\n")
-        elif elem.name == "blockquote":
-            paragraphs.append(f"> {text}")
-        else:
-            paragraphs.append(text)
+    _walk(main, paragraphs)
 
     body = re.sub(r"\n{3,}", "\n\n", "\n\n".join(paragraphs))
     return title, body.strip()
@@ -125,7 +186,7 @@ def scrape_url(url: str, output_dir: Path, dry_run: bool = False) -> bool:
 
     try:
         with safe_client(headers=HEADERS, timeout=20) as client:
-            resp = request_with_retry(client, "GET", url)
+            resp = request_with_retry(client, "GET", url, max_bytes=HTML_MAX_BYTES)
     except httpx.HTTPError as exc:
         log.warning("fetch_failed", url=url, error=str(exc))
         return False

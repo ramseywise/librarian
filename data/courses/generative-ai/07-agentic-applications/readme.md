@@ -39,6 +39,7 @@ Start with an agent whose cost is bounded because the graph is fixed. Open the l
 
 | # | Note | Covers | Source |
 |---|---|---|---|
+| 00 | [Agentic applications in plain language](notes/00-agentic-applications-in-plain-language.md) | The intro unit and the default place to start: what an application adds to an agent, who owns the path, budgets and blast radius, done and who checks, where the agent sits next to the person, and whether to build it. No code to run | Written for this course |
 | 01 | [Internet search agent](notes/01-internet-search-agent.md) | Router node vs search tool, structured decisions, the plan → section loop, checkpointers, FastAPI serving, code review, a stubbed graph you can run | internet-search-agent (MIT) |
 | 02 | [Deep research bot](notes/02-deep-research-bot.md) | A minimal agent loop, Exa tools, think/plan tools, context compaction, RACE scoring, RL with ART + RULER; a survey of how the design has spread, under Further reading | W&B workshop; DeepResearch Bench; 15 papers |
 | 03 | [Real-time multimodal agents](notes/03-real-time-multimodal-agents.md) | Cascaded vs omni vs full-duplex voice, the latency budget, fast/slow thinking, computer use, the GUI-agent literature, VLA robotics, Sim2Real | Li, *AI Agents in Depth* ch. 6; GUI-agent papers |
@@ -106,6 +107,7 @@ Details are in the [coding-agent](practice/coding-agent/readme.md) and [data-ana
 ├── README.md
 ├── references.md
 ├── notes/
+│   ├── 00-agentic-applications-in-plain-language.md
 │   ├── 01-internet-search-agent.md
 │   ├── 02-deep-research-bot.md
 │   ├── 03-real-time-multimodal-agents.md

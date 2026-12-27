@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import contextlib
+from collections.abc import Iterator
 from pathlib import Path
 
+import httpx
 import pytest
 
 from librarian.ingest.scrape_feeds import (
@@ -324,9 +327,10 @@ def test_fetch_recent_skips_disabled_feeds(monkeypatch: pytest.MonkeyPatch) -> N
         def __exit__(self, *_: object) -> None:
             return None
 
-        def request(self, method: str, url: str, **_: object) -> _FakeResponse:
+        @contextlib.contextmanager
+        def stream(self, method: str, url: str, **_: object) -> Iterator[httpx.Response]:
             requested.append(url)
-            return _FakeResponse()
+            yield httpx.Response(200, text=RSS_FIXTURE, request=httpx.Request(method, url))
 
     monkeypatch.setattr("librarian.ingest.scrape_feeds.httpx.Client", lambda **_: _FakeClient())
 

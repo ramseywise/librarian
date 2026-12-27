@@ -2,7 +2,7 @@
 # repo targets below must keep working on a machine without ~/.claude set up.
 -include ~/.claude/Makefile.common
 
-.PHONY: slides slides-all flashcards deck-graph deck-graph-check deck-check app app-build dev deploy-content obsidian api voice ui mcp index-rebuild install-ui install-api setup-ollama test test-watch audit-injection test-e2e install-browsers ingest scrape scrape-sessions scrape-docs scrape-repos lint lint-raw help codemap-reindex codemap-api install-codemap install-presenter eval eval-live eval-nofts eval-gate eval-chat eval-chat-dry eval-grounding eval-grounding-dry eval-review-status e2e-container e2e-compose
+.PHONY: slides slides-all flashcards deck-graph deck-graph-check deck-check app app-build dev deploy-content obsidian api voice ui mcp index-rebuild install-ui install-api setup-ollama test test-watch audit-injection test-e2e install-browsers ingest scrape scrape-sessions scrape-docs scrape-repos lint lint-raw help codemap-reindex codemap-api install-codemap install-presenter eval eval-live eval-nofts eval-gate eval-chat eval-chat-dry eval-grounding eval-grounding-dry eval-codemap eval-review-status e2e-container e2e-compose
 
 # The private tmpfs masks need their mountpoints on the host: the data mount is read-only.
 LOCAL_COMPOSE = docker compose -f docker-compose.yml -f docker-compose.local.yml
@@ -133,13 +133,21 @@ eval-grounding-dry:
 eval-review-status:
 	uv run python -m evals.review status
 
+# Codemap retrieval eval (issue #293): free and offline, against a scratch index of this repo at the
+# pinned commit in evals/golden_codemap.json. Never touches the live code index. One-off setup:
+#   git worktree add --detach $(CODEMAP_EVAL_DIR)/pinned <pinned_commit>
+# then `make eval-codemap BUILD=1` builds the scratch index (a few minutes); drop BUILD=1 to reuse it.
+CODEMAP_EVAL_DIR ?= $(HOME)/.cache/codemap-eval
+eval-codemap:
+	uv run --extra codemap --extra api python -m evals.run_codemap_eval --scratch $(CODEMAP_EVAL_DIR) --checkout $(CODEMAP_EVAL_DIR)/pinned --verbose --save-baseline $(if $(BUILD),--build,)
+
 eval-gate:
-	uv run python -m evals.run_eval --live --arm sem --verbose
-	uv run python -m evals.run_eval --live --arm nofts --verbose
-	uv run python -m evals.run_eval --live --arm uniform --verbose
-	uv run python -m evals.run_eval --live --arm course --verbose
-	uv run python -m evals.run_eval --live --arm graph --verbose
-	uv run python -m evals.run_eval --live --arm multihop --verbose
+	uv run python -m evals.run_eval --live --arm sem --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm nofts --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm uniform --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm course --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm graph --verbose --lost-ids
+	uv run python -m evals.run_eval --live --arm multihop --verbose --lost-ids
 
 .PHONY: wiki-stats wiki-snapshot wiki-check wiki-gaps wiki-graph
 .PHONY: skills-check skills-sync chapter-check chapter-check-all link-check curriculum crosswalk crosswalk-check manifest-check import-courses drill-check review-findings signals smoke-labs fences

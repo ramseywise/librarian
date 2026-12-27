@@ -19,6 +19,8 @@ source: learn-ai-engineering/generative-ai/07-agentic-applications/notes/01-inte
 
 > Two small LangGraph graphs behind one FastAPI service. A router decides whether to search. A quick agent answers from three snippets; a workflow agent plans an outline and loops search → draft over its sections, then compiles a cited report.
 
+New to agent applications? [Note 00](00-agentic-applications-in-plain-language.md) sets out the questions every project in this pillar answers, with nothing to run.
+
 An agent that searches the web is the simplest application worth studying, because every later design in this pillar answers a question this one raises. Should the model decide when to search? Who writes the query? What bounds the cost, and what happens when a link is dead? This project gives firm, slightly old-fashioned answers: a fixed graph with one router and a counted loop, so a run can never exceed a known number of calls. We read that design, run its control flow offline with stubs, review what breaks, and carry its central trade (control against flexibility) into the free-running agent in the next note.
 
 ---

@@ -849,21 +849,6 @@ questions:
     eliminate hallucination, since a fluent wrong chain is still wrong. It is a prompting-tier move, tried before
     RAG or fine-tuning.
   lesson: interviewing/rounds/technical-questions/mcq-bank
-- id: c23
-  subject: generative-ai
-  topic: few-shot-prompting
-  prompt: 'For most tasks, the recommended number of few-shot examples is:'
-  options:
-  - 0–1
-  - 2–5
-  - 5–10
-  - 10+
-  answer: 2–5
-  explanation: 2–5 is the working default. Below that the format is underspecified; past ~5 you pay context
-    on every call for diminishing gains, and the model starts copying surface patterns of the examples
-    rather than the task. If more examples keep helping, that is the signal to climb the **C15** ladder
-    to retrieval or fine-tuning.
-  lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: e1
   depth: intro
   subject: generative-ai
@@ -1713,6 +1698,7 @@ questions:
     it only when the product needs data that is seconds old.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j2
+  depth: technique
   subject: programming
   topic: interview-technique
   prompt: In a system-design round, why not start designing straight from the prompt?
@@ -1726,6 +1712,7 @@ questions:
     constraints, and the interviewer is scoring whether you ask.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j4
+  depth: technique
   subject: programming
   topic: interview-technique
   prompt: 'The strongest opening question is closest to:'
@@ -1739,6 +1726,7 @@ questions:
     are details, and RAG against fine-tuning is a solution offered before the problem is known.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j5
+  depth: technique
   subject: programming
   topic: non-functional-requirements
   prompt: Why write the non-functional requirements down explicitly?
@@ -1752,6 +1740,7 @@ questions:
     down, you can point at them when you justify a choice.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j6
+  depth: technique
   subject: programming
   topic: interview-technique
   prompt: 'The trade-off narration formula:'
@@ -1764,6 +1753,7 @@ questions:
   explanation: It shows you saw the alternatives, lets the interviewer steer, and ties your pick to a stated priority.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j7
+  depth: technique
   subject: programming
   topic: interview-format
   prompt: You have presented a design in a system-design round. What should you do about its weak points?
@@ -1777,6 +1767,7 @@ questions:
     interviewer makes it look as though you missed them.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j8
+  depth: technique
   subject: programming
   topic: interview-technique
   prompt: 'The interviewer says your trade-off was wrong. The scored behavior is:'
@@ -1790,6 +1781,7 @@ questions:
     affects and say what changed and why; do not restart.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j9
+  depth: technique
   subject: programming
   topic: interview-technique
   prompt: You hit a genuine knowledge gap mid-round. What is the better move?
@@ -1859,6 +1851,7 @@ questions:
     to keep instances loaded. The other options are the mitigations for rate limits, queue backlog and index growth.
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: j14
+  depth: technique
   subject: programming
   topic: interview-technique
   prompt: 'A system-design round should not stop at the design. Closing well means:'
@@ -1894,6 +1887,7 @@ questions:
     probe for recovery.'
   lesson: interviewing/rounds/technical-questions/mcq-bank
 - id: k1
+  depth: technique
   topic: product-framing
   prompt: 'The framing habit — every design answer opens with:'
   options:

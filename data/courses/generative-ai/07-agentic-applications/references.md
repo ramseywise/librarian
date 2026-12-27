@@ -121,16 +121,16 @@ Links and prices were checked on 2026-11-01. Prices change, so confirm before yo
 | | Course or video | Platform and cost | Length | Notes |
 |---|---|---|---|---|
 | ★ | [CS294/194-196 Agentic AI](https://rdi.berkeley.edu/agentic-ai/f25) (Fall 2025) | UC Berkeley; free slides and YouTube lectures | One term | All. Guest lectures on training and deploying agents |
-| | [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/), Andrew Ng | DeepLearning.AI; PRO membership | 9h55m | [01](notes/01-internet-search-agent.md), [02](notes/02-deep-research-bot.md), [05](notes/05-data-analysis-agent.md) |
-| | [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) | Hugging Face; free | Self-paced | [01](notes/01-internet-search-agent.md), [02](notes/02-deep-research-bot.md) |
+| | [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/), Andrew Ng | DeepLearning.AI; PRO membership | 9h55m | [00](notes/00-agentic-applications-in-plain-language.md), [01](notes/01-internet-search-agent.md), [02](notes/02-deep-research-bot.md), [05](notes/05-data-analysis-agent.md) |
+| | [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) | Hugging Face; free | Self-paced | [00](notes/00-agentic-applications-in-plain-language.md), [01](notes/01-internet-search-agent.md), [02](notes/02-deep-research-bot.md) |
 | | [Introduction to LangGraph](https://academy.langchain.com/courses/intro-to-langgraph) | LangChain Academy; free | 6 hours of video | [01](notes/01-internet-search-agent.md) |
-| | [AI Agents in LangGraph](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) | DeepLearning.AI; enroll for free | 1h42m | [01](notes/01-internet-search-agent.md) |
+| | [AI Agents in LangGraph](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) | DeepLearning.AI; enroll for free | 1h47m on the course page, read 2026-12-26 | [00](notes/00-agentic-applications-in-plain-language.md), [01](notes/01-internet-search-agent.md) |
 | | [Building Code Agents with Hugging Face smolagents](https://www.deeplearning.ai/short-courses/building-code-agents-with-hugging-face-smolagents/) | DeepLearning.AI; enroll for free | 54m | [04](notes/04-coding-agent.md), [05](notes/05-data-analysis-agent.md) |
 | | [Claude Code: A Highly Agentic Coding Assistant](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/) | DeepLearning.AI; enroll for free | 2h | [04](notes/04-coding-agent.md) |
 | | [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) | Anthropic Academy; free | Self-paced | [04](notes/04-coding-agent.md) |
 | | [Building toward Computer Use with Anthropic](https://www.deeplearning.ai/short-courses/building-towards-computer-use-with-anthropic/) | DeepLearning.AI; enroll for free | 1h47m | [03](notes/03-real-time-multimodal-agents.md) |
 | | [Building Live Voice Agents with Google's ADK](https://www.deeplearning.ai/short-courses/building-live-voice-agents-with-googles-adk/) | DeepLearning.AI; enroll for free | 1h25m | [03](notes/03-real-time-multimodal-agents.md) |
-| | [Andrej Karpathy: Software Is Changing (Again)](https://www.youtube.com/watch?v=LCEmiRjPEtQ) | Y Combinator, YouTube; free | One talk | [06](notes/06-application-patterns.md). Partial autonomy and the human review loop |
+| | [Andrej Karpathy: Software Is Changing (Again)](https://www.youtube.com/watch?v=LCEmiRjPEtQ) | Y Combinator, YouTube; free | One talk | [00](notes/00-agentic-applications-in-plain-language.md), [06](notes/06-application-patterns.md). Partial autonomy and the human review loop |
 
 ## First-party docs and engineering posts
 

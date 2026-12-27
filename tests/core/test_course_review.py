@@ -92,10 +92,47 @@ def test_score_eval(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     reports.mkdir()
     (reports / "c1.txt").write_text("FINDINGS\n- major: the Wrong Answer in step 2\n")
     (reports / "c2.txt").write_text("FINDINGS\n")
-    assert se.main(["r", "--cases", str(cases_file), "--reports", str(reports)]) == 0
-    assert "recall 1/1, 0 findings on clean controls" in capsys.readouterr().out
+    one = ["--reps", "1"]
+    assert se.main(["r", "--cases", str(cases_file), "--reports", str(reports), *one]) == 0
+    assert "recall 1/1 over 1 rep(s), 0 unstable, 0 findings on clean controls" in (
+        capsys.readouterr().out
+    )
     assert se.main(["nobody", "--cases", str(cases_file), "--reports", str(reports)]) == 1
     assert se.main(["r", "--cases", str(tmp_path / "none.json"), "--reports", str(reports)]) == 1
+    # the default of 2 reps needs a second report
+    assert se.main(["r", "--cases", str(cases_file), "--reports", str(reports)]) == 1
+
+
+def test_score_eval_lists_a_fault_caught_in_only_one_rep_as_unstable(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cases = [
+        {
+            "id": "c1",
+            "reviewer": "r",
+            "planted": [{"id": "f1", "any": ["alpha"]}, {"id": "f2", "any": ["beta"]}],
+        },
+    ]
+    cases_file = tmp_path / "cases.json"
+    cases_file.write_text(json.dumps(cases))
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    # a bare file is rep 1
+    (reports / "c1.txt").write_text("FINDINGS\n- major: alpha is wrong\n- minor: beta too\n")
+    (reports / "c1.2.txt").write_text("FINDINGS\n- major: alpha is wrong\n")
+    agents = tmp_path / "agents"
+    agents.mkdir()
+    (agents / "r.md").write_text("agent")
+    monkeypatch.setattr(se, "evals_dir", lambda: tmp_path / "evals")
+    args = ["r", "--cases", str(cases_file), "--reports", str(reports), "--agents-dir", str(agents)]
+    assert se.main([*args, "--model", "m1", "--record"]) == 0
+    assert "unstable f2" in capsys.readouterr().out
+    row = json.loads((tmp_path / "evals" / "results.jsonl").read_text())
+    assert (row["caught"], row["planted"], row["unstable"], row["missed"]) == (1, 2, ["f2"], [])
+    assert (row["reps"], row["model"], row["caught_per_rep"]) == (2, "m1", [2, 1])
+    assert row["reviewer_sha256"] == se.reviewer_sha256("r", agents)
+    kept = list((tmp_path / "evals" / "reports").glob("*/*.txt"))
+    assert sorted(p.name for p in kept) == ["c1.2.txt", "c1.txt"]
 
 
 def test_signals_reads_logs_and_never_the_drill_note(tmp_path: Path) -> None:

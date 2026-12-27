@@ -13,7 +13,7 @@ source: learn-ai-engineering/generative-ai/09-llms-from-scratch/README.md
 
 ## What it is
 
-Three chapters built on Karpathy's [*Neural Networks: Zero to Hero*](https://karpathy.ai/zero-to-hero.html): micrograd (a backpropagation engine in about 100 lines), makemore (character-level language models, from counted bigrams to a WaveNet-style tree) and nanoGPT (a transformer on Tiny Shakespeare, then GPT-2 124M with OpenAI's weights loaded in). Watch the lectures and code along in the notebooks. The chapters are what you come back to, with every CPU-sized experiment rerun and its output shown.
+Three chapters built on Karpathy's [*Neural Networks: Zero to Hero*](https://karpathy.ai/zero-to-hero.html): micrograd (a backpropagation engine in about 100 lines), makemore (character-level language models, from counted bigrams to a WaveNet-style tree) and nanoGPT (a transformer on Tiny Shakespeare, then GPT-2 124M with OpenAI's weights loaded in). Watch the lectures and code along in the notebooks. The chapters are what you come back to, with every CPU-sized experiment rerun and its output shown. A short intro unit, [note 00](notes/00-from-scratch-in-plain-language.md), comes first: it defines the terms the three chapters use and says what they assume.
 
 ## Why it matters
 
@@ -27,6 +27,7 @@ A network is one big expression, and backpropagation is the chain rule walked th
 
 | # | Note | Question it answers |
 |---|---|---|
+| 00 | [From scratch in plain language](notes/00-from-scratch-in-plain-language.md) | What are parameters, a loss, a gradient and a training loop, and what should you know before chapter 01? |
 | 01 | [micrograd](notes/01-micrograd.md) | What does `loss.backward()` actually do, and why does it beat nudging each parameter? |
 | 02 | [makemore](notes/02-makemore.md) | What is a language model at its smallest, and how do you keep a deep one trainable? |
 | 03 | [nanoGPT](notes/03-nanogpt.md) | What is attention, what does each piece of a transformer buy, and how is GPT-2 trained? |

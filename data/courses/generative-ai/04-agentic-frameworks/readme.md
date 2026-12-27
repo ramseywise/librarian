@@ -32,7 +32,7 @@ Theory stays in ai-engineering. Why an agent is a cyclic graph, how reducers mer
 
 ## Start here
 
-1. Read notes 01–03 in order, running each demo as you go. They begin from the two DeepLearning.AI LangGraph courses, grown onto the lab's research agent.
+1. New to frameworks? Read [note 00](notes/00-frameworks-in-plain-language.md) first: the terms the module uses, in plain words, with nothing to run. Then read notes 01–03 in order, running each demo as you go. They begin from the two DeepLearning.AI LangGraph courses, grown onto the lab's research agent.
 2. Read 04 to see the same agent on ADK, and 05 to trace both builds with LangSmith.
 3. Read 06 before choosing a framework for anything new. It compares the three builds and weighs them against the research.
 4. Read 07 when a node needs a multi-step chain, a fan-out, structured output or a plan of dependent queries. Read [01-llm-fundamentals note 11](../01-llm-fundamentals/notes/11-langchain-basics.md) first if LCEL is new.
@@ -48,7 +48,7 @@ Theory stays in ai-engineering. Why an agent is a cyclic graph, how reducers mer
 ```
 README.md      this file: overview, start here, syllabus, rules of thumb, resource map
 references.md  every source the notes cite, mapped to notes, with licences
-notes/         01–07, the course; code and figures inline
+notes/         00–07, the course; code and figures inline
 practice/      01-research-agent: the same agent built each way, offline
 slides/        deck.yaml and the built deck
 sources/       the papers these notes cite, as PDFs
@@ -63,6 +63,7 @@ sources/       the papers these notes cite, as PDFs
 
 | # | Note | Covers |
 |---|---|---|
+| 0 | [Agent frameworks in plain language](notes/00-frameworks-in-plain-language.md) | The intro unit: the loop under every framework, what a framework takes over, graph versus declared agent, checkpoint versus store, streaming and interrupts, and the four questions that tell frameworks apart. No code to run |
 | 1 | [ReAct from scratch to LangGraph](notes/01-react-from-scratch-to-langgraph.md) | L1 hand-rolled ReAct loop (prompt protocol, registry, regex parser); L2 the same agent as a `StateGraph`: state, reducer, nodes, conditional edge, `bind_tools`, `ToolMessage`; API drift |
 | 2 | [Agentic search, persistence, streaming](notes/02-agentic-search-persistence-streaming.md) | L3 agent-oriented search vs scrape; L4 checkpointers and threads, node vs token streaming; L5 HITL (interrupt, inspect, edit, time travel); L6 essay-writer graph |
 | 3 | [Long-term memory with LangGraph](notes/03-long-term-memory-with-langgraph.md) | Triage router + ReAct agent; semantic memory (store + langmem tools), episodic (few-shot from labelled examples), procedural (prompts in the store, `create_multi_prompt_optimizer`); namespace map |

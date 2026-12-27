@@ -10,7 +10,7 @@ A question needs a prompt, two or more distinct options, an answer that is one o
 letters, digits, `.`, `_` and `-` (given, or the hash of the prompt) that no other question in the file
 uses, and, when it names a `lesson`, a lesson of the same module. A question with no `options` is a
 worked problem: its answer must be a number, and `tolerance`, when given, a number of 0 or more.
-`depth`, when given, is intro, core or deep, and `subject`, when given, is a public course.
+`depth`, when given, is intro, core, deep or technique, and `subject`, when given, is a public course.
 Whether the answer is right is a judgement for the drill-reviewer agent, not this script.
 """
 

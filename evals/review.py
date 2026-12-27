@@ -12,7 +12,7 @@ A machine-written expectation is not the authority, so nothing here marks a case
     uv run python -m evals.review mark chat chat-01 chat-02 --by NAME [--on YYYY-MM-DD]
     uv run python -m evals.review versions                     # the version of each set
 
-Sets are named by the file stem without `golden_` (`adversarial`, `chat`, `courses`, `dataset`,
+Sets are named by the file stem without `golden_` (`adversarial`, `chat`, `codemap`, `courses`, `dataset`,
 `grounding`, `multihop`, `uniform`), or by a path. Versions live in `golden_versions.json`, a
 sidecar, because four of the sets are bare JSON lists that many loaders read.
 """
@@ -32,6 +32,7 @@ VERSIONS_FILE = EVALS_DIR / "golden_versions.json"
 SETS = {
     "adversarial": "golden_adversarial.json",
     "chat": "golden_chat.json",
+    "codemap": "golden_codemap.json",
     "courses": "golden_courses.json",
     "dataset": "golden_dataset.json",
     "grounding": "golden_grounding.json",

@@ -1,6 +1,6 @@
 ---
 title: '09 — Safety and Security: multiple choice and worked problems'
-summary: Interview-style questions on this module, 18 multiple choice.
+summary: Interview-style questions on this module, 17 multiple choice.
 questions:
 - id: h1
   depth: intro
@@ -28,19 +28,6 @@ questions:
   explanation: 'Injection is not a spam-filtering problem: a detector that is right most of the time still lets
     some attacks through. Trace the untrusted source to the dangerous sink and cut the path, with capability restriction,
     a dual-LLM split or human approval on the sink.'
-- id: h3
-  topic: prompt-injection
-  prompt: Prompt injection is a source-to-sink problem, so you contain it and do not merely detect it.
-    Which answer to an interview question on injection is wrong?
-  options:
-  - Any answer proposing capability restriction
-  - Detection-only answers
-  - Answers naming the dual-LLM pattern
-  - Answers that mention human approval gates
-  answer: Detection-only answers
-  explanation: 'The framing is that injection is contained, not detected, so an answer that only detects
-    is the one called wrong. Trace the untrusted *source* to the dangerous *sink* and cut the path: capability restriction,
-    dual-LLM, human approval on the sink.'
 - id: h4
   depth: intro
   topic: dual-llm

@@ -197,7 +197,7 @@ And on its **route** (`new` and `changed` only):
 
 | Route | Do this |
 |---|---|
-| `stop` | A live-looking secret. Exit code 1. Compile nothing from this file, tell the user the file and line, and don't print the value. It continues only after they've dealt with it. |
+| `stop` | A live-looking secret, or a value from this machine's environment (a credential variable's value, the home user name, the hostname; output names the variable, e.g. `env-match: MY_API_KEY`). Triage also prints `not searched: <variables>` for credential-like variables that are empty or under 12 characters. Exit code 1. Compile nothing from this file, tell the user the file and line, and don't print the value. It continues only after they've dealt with it. |
 | `decide` | A listed term or a private page's name. Go to the routing rule below. |
 | `strip` | Contact details. Leave them out of every page, then compile as public. Refer to people by role. |
 | `clear` | Nothing matched. Still apply the routing rule while reading. The scan only knows patterns and the listed terms. |
@@ -243,7 +243,7 @@ Follow `CLAUDE.md` exactly for each file triage did not skip.
     ```bash
     uv run librarian wiki index-add <new page paths>
     ```
-8. **Orphan check (blocking):** run `uv run librarian wiki verify <new page paths>` after the backlinks of step 6. It prints `FAIL` and exits 1 for a page with no inbound link or no index line. If you cannot identify an existing page to backlink to the new page, STOP and report the issue. Do not mark the file as ingested in the manifest until `verify` passes.
+8. **Orphan check (blocking):** run `uv run librarian wiki verify <new page paths>` after the backlinks of step 6. It prints `FAIL` and exits 1 for a page with no inbound link or no index line. If you cannot identify an existing page to backlink to the new page, STOP and report the issue. Do not mark the file as ingested in the manifest until `verify` passes. For every page you **updated** (not a new one), also run `uv run librarian wiki verify --against HEAD <updated page paths>`: it lists, as `LOST`, each sentence or heading the committed version had that the page no longer has (reworded ones are matched and not listed) and exits 1. Restore each, or pass a reason with `--reason "FRAGMENT -- why"` (for example when the claim moved to another page); a source that contradicts it goes to `_conflicts.md`, not out of the page.
 9. **Update manifest** (see Step 9 below).
 10. **Relink pass:** after all files in this cycle are ingested, run the relinker to discover additional semantic links:
     ```bash

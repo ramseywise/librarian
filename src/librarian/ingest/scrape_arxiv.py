@@ -25,6 +25,7 @@ import structlog
 
 from librarian.config import get_settings
 from librarian.ingest.base import ScraperBase, request_with_retry, safe_client
+from librarian.ingest.safe_http import FEED_MAX_BYTES
 
 log = structlog.get_logger(__name__)
 
@@ -235,7 +236,9 @@ def fetch_recent(
 
             log.info("arxiv.fetch_category", category=category, since_days=since_days)
             try:
-                resp = request_with_retry(client, "GET", ARXIV_API_URL, params=params)
+                resp = request_with_retry(
+                    client, "GET", ARXIV_API_URL, params=params, max_bytes=FEED_MAX_BYTES
+                )
             except httpx.HTTPError as exc:
                 log.warning("arxiv.fetch_error", category=category, error=str(exc))
                 continue

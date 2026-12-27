@@ -96,6 +96,30 @@ cards:
 - front: Where does this pillar lead?
   back: Run the lab first, then follow the course on to post-training, observability and evaluation, and complete applications.
   lesson: generative-ai/04-agentic-frameworks/notes/07-lcel-composition-in-practice
+- front: What is the loop under every agent framework?
+  back: The model proposes a step, your code runs it and returns the result, and a guard caps the turns
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
+- front: What does a framework buy you, and what does it cost?
+  back: It takes over state, routing, persistence and stopping. It costs indirection, which makes failures harder to debug
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
+- front: When do you not need one?
+  back: 'One model, a few tools, no pause or resume: a plain loop over the model provider''s built-in tool calling'
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
+- front: How do LangGraph and ADK differ in their first noun?
+  back: LangGraph asks you to draw a graph of nodes and edges over shared state. ADK asks you to declare an agent that a runner drives
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
+- front: What is a chain?
+  back: A fixed-order sequence of steps, usually inside one node of a graph
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
+- front: Checkpoint or store?
+  back: A checkpoint remembers one thread. A store remembers across threads, under a namespace such as a user id
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
+- front: Where should an interrupt go?
+  back: Before an action you cannot undo, not before every tool call
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
+- front: What is a trace, and why does an agent need one?
+  back: The ordered record of each step's input and output. A stuck agent can return unhelpful steps and no error until the call cap trips, so you find the fault by reading the steps
+  lesson: generative-ai/04-agentic-frameworks/notes/00-frameworks-in-plain-language
 - front: What is the minimum an agent needs?
   back: A model call, a tool registry, a loop, and a stop condition. Everything else is convenience or durability
   lesson: generative-ai/04-agentic-frameworks/notes/01-react-from-scratch-to-langgraph

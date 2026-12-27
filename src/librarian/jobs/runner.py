@@ -330,6 +330,7 @@ def run_job(name: str, dry_run: bool = False, cwd: Path | None = None) -> int:
             print("prompt: ", job.prompt)
             print(json.dumps(build_options(job, cwd), indent=2))
         return 0
+    _log(name, {"event": "start", "pid": os.getpid()})
     for command in job.commands:
         done = subprocess.run(command, cwd=cwd, check=False)
         if done.returncode != 0:

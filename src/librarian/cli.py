@@ -36,7 +36,7 @@ torch, fastapi) load only for the verbs that need them.
     librarian keys create|list|revoke                  API keys (lk_…), each printed once
     librarian index build [--out FILE] [--incremental]  build the search index file the servers read
     librarian release build|pull|pin|unpin|list        content releases the API pulls and swaps in
-    librarian mcp [--rebuild]                          the wiki MCP server (stdio)
+    librarian mcp [--rebuild|--selftest]                 the wiki MCP server (stdio)
     librarian api [--port N] [--workers N] [--reload]  the FastAPI backend (uvicorn)
     librarian present <brief> [--out DIR] [--dry-run] [--no-images] [--yes]   brief to deck via build_deck
 """
@@ -432,7 +432,7 @@ def _usage() -> str:
     for group, verbs in GROUPS.items():
         lines.append(f"  {group}: " + ", ".join(verbs))
     lines += [
-        "  mcp [--rebuild]",
+        "  mcp [--rebuild|--selftest]",
         "  present <brief> [--out DIR] [--dry-run] [--no-images] [--yes]",
         "  voice  (own process on :8200; needs the voice extra)",
         "  api [--host H] [--port N] [--workers N] [--reload] [--insecure] [--check]",

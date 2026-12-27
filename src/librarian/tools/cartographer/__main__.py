@@ -55,6 +55,7 @@ def _run_migrate() -> None:
     import json
     from pathlib import Path
 
+    from librarian.tools.cartographer.automated import exclude_automated
     from librarian.tools.cartographer.migrate import migrate_jsonl_to_notes
     from librarian.tools.cartographer.session_parser import iter_sessions
 
@@ -80,7 +81,7 @@ def _run_migrate() -> None:
     if facets:
         print(f"Loaded {len(facets)} facets for enrichment.")
 
-    sessions = iter_sessions(projects_dir)
+    sessions = exclude_automated(iter_sessions(projects_dir))
     if not sessions:
         print("No JSONL sessions found.", file=sys.stderr)
         sys.exit(1)
@@ -96,6 +97,7 @@ def _run_compare() -> None:
     import argparse
     from pathlib import Path
 
+    from librarian.tools.cartographer.automated import exclude_automated
     from librarian.tools.cartographer.migrate import compare_sources
     from librarian.tools.cartographer.session_parser import iter_sessions, parse_session_notes
 
@@ -108,7 +110,7 @@ def _run_compare() -> None:
     projects_dir = Path(args.projects_dir).expanduser()
     sessions_dir = Path(args.sessions_dir).expanduser()
 
-    sessions = iter_sessions(projects_dir)
+    sessions = exclude_automated(iter_sessions(projects_dir))
     notes = parse_session_notes(sessions_dir)
 
     if not sessions and not notes:
@@ -184,15 +186,30 @@ def _run_facts() -> None:
         ),
     )
     p.add_argument("--stale-days", type=int, default=3)
+    p.add_argument(
+        "--backfill-automated",
+        action="store_true",
+        help=(
+            "One-off: fill sessions.automated_kind on existing rows from project and "
+            "surface, then exit. Idempotent; deletes nothing"
+        ),
+    )
     args = p.parse_args()
 
     store = Path(args.store).expanduser()
+
+    if args.backfill_automated:
+        from librarian.tools.cartographer.factstore import backfill_automated_kind
+
+        print(f"automated_kind backfill -> {store}: {backfill_automated_kind(store)}")
+        return
 
     # Derive notes BEFORE from_notes reads them. Nothing else writes to notes_dir on a
     # schedule, so without this the directory stays empty and from_notes contributes
     # zero rows — which is how it sat for weeks (#60).
     notes_dir = Path(args.notes_dir).expanduser()
     if not args.no_derive:
+        from librarian.tools.cartographer.automated import exclude_automated
         from librarian.tools.cartographer.migrate import derive_notes
         from librarian.tools.cartographer.session_parser import iter_sessions
 
@@ -206,7 +223,7 @@ def _run_facts() -> None:
             )
             print(f"FATAL: {exc}", file=sys.stderr)
             raise SystemExit(1) from exc
-        derived = derive_notes(sessions, notes_dir, since=args.since)
+        derived = derive_notes(exclude_automated(sessions), notes_dir, since=args.since)
         print(f"Derived {len(derived)} new session note(s) -> {notes_dir}")
 
     rows = from_notes(notes_dir)

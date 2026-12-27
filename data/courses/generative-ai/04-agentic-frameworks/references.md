@@ -28,7 +28,7 @@ source: learn-ai-engineering/generative-ai/04-agentic-frameworks/references.md
 | *AI Agents in LangGraph* (Harrison Chase, Rotem Weiss) | DeepLearning.AI, free with an account | [course](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) | The original of notes 01 and 02, with L5 and L6 runnable on the platform |
 | *Long-Term Agentic Memory with LangGraph* (Harrison Chase) | DeepLearning.AI, free with an account | [course](https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/) | The original of note 03 |
 | *Introduction to LangGraph* | LangChain Academy, free | [course](https://academy.langchain.com/courses/intro-to-langgraph) | A longer, video-led path through notes 01 and 02 |
-| *Introduction to LangSmith* | LangChain Academy, free | [course](https://academy.langchain.com/courses/intro-to-langsmith) | The hosted UI that note 05 can only describe |
+| *Introduction to Agent Observability & Evaluations* (formerly *Introduction to LangSmith*) | LangChain Academy, free | [course](https://academy.langchain.com/courses/intro-to-langsmith) | The hosted UI that note 05 can only describe |
 | *Build Your First Agent with Agent Development Kit (ADK)* (Google Cloud) | DataCamp, free account per its listing, about 90 minutes | [course](https://www.datacamp.com/courses/google-build-your-first-agent-with-agent-development-kit-adk) | ADK on a live model after note 04. Check the current price before enrolling |
 
 ### Course snapshots condensed into the notes

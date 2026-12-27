@@ -18,7 +18,7 @@ from pathlib import Path
 
 from librarian.config import Settings
 from librarian.courses import quiz
-from librarian.courses.depth import TIERS
+from librarian.courses.depth import DEPTHS, TIERS
 from librarian.courses.loader import _course_dirs, _module_dirs
 from librarian.log_config import get_logger
 
@@ -91,7 +91,8 @@ def build_pool(courses_dir: Path, offered: Collection[str]) -> Pool:
     """Every tagged multiple-choice question of the public tree, by subject and depth.
 
     A question tests its `subject`, or else the course its file is in. Worked problems and
-    untagged questions are left out. A question id seen twice keeps the first and logs the second.
+    untagged questions are left out, and so are those tagged `technique`, which place nobody.
+    A question id seen twice keeps the first and logs the second.
     """
     pool: Pool = {}
     seen: set[str] = set()
@@ -100,7 +101,7 @@ def build_pool(courses_dir: Path, offered: Collection[str]) -> Pool:
             for d in mod_dirs:
                 for q in quiz.load(d / quiz.QUIZ_FILE, set()):
                     subject = q.subject or course
-                    if q.worked or not q.depth or subject not in offered:
+                    if q.worked or q.depth not in DEPTHS or subject not in offered:
                         continue
                     if q.id in seen:
                         log.error("placement.duplicate_id", id=q.id, module=f"{course}/{module}")

@@ -31,7 +31,10 @@ your own. A note can be excellent: "no findings" is a valid report.
 
 ## Return exactly this
 
+The first line is `CRITERIA APPLIED:`, the criteria of the section above as the slugs shown, in order.
+
 ```text
+CRITERIA APPLIED: lost-reader, evidence, structure-the-checker-cannot-see, prose
 NOTE: path. READER: the subject and what they know
 VERDICT: ready | small fixes | needs rework. One sentence why
 FINDINGS (most costly first, at most 15)

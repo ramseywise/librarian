@@ -22,6 +22,10 @@ from typing import Any
 
 TIERS = ("foundations", "practitioner", "specialist")
 DEPTHS = ("intro", "core", "deep")
+# A quiz question may also be tagged `technique`: it tests how to run an interview round, not a
+# subject, so it has no depth to place a learner with. Questions only: never a section, card or lab.
+TECHNIQUE = "technique"
+QUESTION_DEPTHS = (*DEPTHS, TECHNIQUE)
 DEPTH_KEYS = ("tier", "depth", "depth_sections")
 # The headings of the chapter template: they carry no depth, and neither do their subsections.
 TEMPLATE_HEADINGS = frozenset(
@@ -39,6 +43,11 @@ def tier_of(value: object) -> str:
 def depth_of(value: object) -> str:
     """`value` as a depth, or "" when it is missing or not one."""
     return value if isinstance(value, str) and value in DEPTHS else ""
+
+
+def question_depth_of(value: object) -> str:
+    """`value` as a quiz question's depth (a depth, or `technique`), or "" when it is neither."""
+    return value if isinstance(value, str) and value in QUESTION_DEPTHS else ""
 
 
 def sections_of(value: object) -> dict[str, str]:

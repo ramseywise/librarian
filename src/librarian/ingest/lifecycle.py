@@ -4,6 +4,8 @@
     uv run librarian ingest trace data/raw/web/x.md --check
     uv run librarian ingest withdraw data/raw/web/x.md --reason "author asked"
     uv run librarian ingest withdraw data/raw/web/x.md --undo
+    uv run librarian ingest withdraw data/raw/web/x.md --plan
+    uv run librarian ingest withdraw data/raw/web/x.md --cleared data/wiki/rag/p.md
 
 `trace` prints what rests on the source: its manifest entry, the pages citing it in `sources:`
 and, per page, where the page is held (search index rows and sections, the embeddings cache, the
@@ -15,6 +17,13 @@ pages are named, pages under `private/` only counted. It reads; it writes nothin
 stays (the raw tree is append-only); from then on `ingest pending` and the ingest check skip it
 and `ingest stale` reports it while a live page cites it. Nothing in the wiki is written: retiring a
 sole-source page and rewriting the others is done by hand (docs/source-lifecycle.md).
+
+`withdraw` also records `rebuild_pending` on the entry: the public pages that cite the source
+next to another one. Each is rewritten from its remaining sources (`ingest-worker` rebuild
+mode) and checked by `ingest-reviewer`; only then does `--cleared <page>` take it off the list,
+and it refuses while the page still lists the source. The marker lives in the manifest, so no
+page changes. `ingest stale` and `trace --check` stay at exit 1 while any page is pending.
+`--plan` prints per citing page `retire` (sole source) or `rebuild` and writes nothing.
 
 `trace --check` exits 1 while the source is still served: a live page cites it, or a citing
 page is still in an index, the embeddings cache or the release, or a lesson links one. A store
@@ -92,6 +101,7 @@ class Trace:
     pages: list[PageTrace] = field(default_factory=list)
     private_pages: int = 0  # live pages under private/ citing it: counted, never named
     extraction: str | None = None  # the reading extraction a papers source was rendered from
+    rebuild_pending: list[str] = field(default_factory=list)  # public pages not yet cleared
 
     def still_served(self) -> list[str]:
         """One line per place the source's content is still served from; empty when none."""
@@ -102,6 +112,7 @@ class Trace:
             out += [f"{p.page}: held in {where}" for where in p.held_in]
             out += [f"{p.page}: could not read {where}" for where in p.unreadable]
             out += [f"{p.page}: linked from lesson {lesson}" for lesson in p.lessons]
+        out += [f"{page}: rebuild pending (no reviewer pass yet)" for page in self.rebuild_pending]
         if self.private_pages:
             out.append(f"{self.private_pages} live private page(s) cite it")
         return out
@@ -226,6 +237,7 @@ def trace(source: str | Path, stores: Stores | None = None) -> Trace:
     out = Trace(
         rel, path.is_file(), state_of(entry, path), entry, extraction=_extraction(path, root)
     )
+    out.rebuild_pending = pending_pages(entry, root)
     private_dir = stores.wiki_dir / "private"
     lessons: dict[str, list[str]] | None = None
     toc = stores.wiki_dir / "_index.md"
@@ -270,11 +282,79 @@ def trace(source: str | Path, stores: Stores | None = None) -> Trace:
     return out
 
 
-def withdraw(source: str | Path, reason: str, *, undo: bool = False) -> dict:
-    """Record (or with `undo`, clear) the withdrawal of `source` on its manifest entry."""
+@dataclass(frozen=True)
+class PlanRow:
+    page: str  # repo-relative, public
+    action: str  # retire (the source is its only one) | rebuild (rewrite from the others)
+
+
+def plan(source: str | Path, wiki_dir: Path | None = None) -> list[PlanRow]:
+    """What each live public page citing `source` needs if it is withdrawn."""
+    wiki_dir = wiki_dir or get_settings().wiki_dir
+    root = manifest.REPO_ROOT
+    rel = _rel(source, root)
+    rows = []
+    for page in live_citing(rel, wiki_dir)[0]:
+        others = [s for s in _source_list(_meta(page)) if s != rel]
+        rows.append(PlanRow(_rel(page, root), "rebuild" if others else "retire"))
+    return sorted(rows, key=lambda r: r.page)
+
+
+def pending_pages(entry: dict | None, root: Path) -> list[str]:
+    """Pages of `rebuild_pending` still to clear: on disk and not retired since."""
+    out = []
+    for rel in (entry or {}).get("rebuild_pending") or []:
+        page = root / rel
+        if page.is_file() and not _is_tombstone(_meta(page)):
+            out.append(rel)
+    return out
+
+
+def clear_rebuilt(
+    source: str | Path, pages: list[str | Path], wiki_dir: Path | None = None
+) -> tuple[list[str], list[str]]:
+    """Take pages off `rebuild_pending` once reviewed. Returns (cleared, refused with why).
+
+    The reviewer's pass is a step of the procedure, not something this can see; what it checks
+    is that the page no longer lists the source.
+    """
+    root = manifest.REPO_ROOT
+    rel = _rel(source, root)
+    cleared: list[str] = []
+    refused: list[str] = []
+    with manifest._lock():  # pyright: ignore[reportPrivateUsage]
+        entries = manifest._load()  # pyright: ignore[reportPrivateUsage]
+        entry = entries.get(rel)
+        pending = list((entry or {}).get("rebuild_pending") or [])
+        for page in pages:
+            prel = _rel(page, root)
+            if prel not in pending:
+                refused.append(f"{prel}: not pending for {rel}")
+            elif (root / prel).is_file() and rel in _source_list(_meta(root / prel)):
+                refused.append(f"{prel}: still lists {rel} in sources")
+            else:
+                pending.remove(prel)
+                cleared.append(prel)
+        if entry is not None and cleared:
+            if pending:
+                entry["rebuild_pending"] = pending
+            else:
+                entry.pop("rebuild_pending", None)
+            manifest._save(entries)  # pyright: ignore[reportPrivateUsage]
+    return cleared, refused
+
+
+def withdraw(
+    source: str | Path, reason: str, *, undo: bool = False, wiki_dir: Path | None = None
+) -> dict:
+    """Record (or with `undo`, clear) the withdrawal of `source` on its manifest entry.
+
+    Withdrawing also lists, as `rebuild_pending`, the public pages that cite it beside another one.
+    """
     root = manifest.REPO_ROOT
     rel = _rel(source, root)
     path = root / rel
+    rebuild = [r.page for r in plan(rel, wiki_dir) if r.action == "rebuild"]
     with manifest._lock():  # pyright: ignore[reportPrivateUsage]
         entries = manifest._load()  # pyright: ignore[reportPrivateUsage]
         entry = entries.get(rel)
@@ -286,9 +366,12 @@ def withdraw(source: str | Path, reason: str, *, undo: bool = False) -> dict:
         if undo:
             entry.pop("withdrawn_at", None)
             entry.pop("withdrawn_reason", None)
+            entry.pop("rebuild_pending", None)
         else:
             entry["withdrawn_at"] = date.today().isoformat()
             entry["withdrawn_reason"] = reason
+            if rebuild:
+                entry["rebuild_pending"] = rebuild
         entries[rel] = entry
         manifest._save(entries)  # pyright: ignore[reportPrivateUsage]
     return entry
@@ -310,6 +393,8 @@ def _print(t: Trace) -> None:
             )
         if e.get("withdrawn_at"):
             print(f"withdrawn\t{e['withdrawn_at']}\t{e.get('withdrawn_reason') or '-'}")
+        for page in t.rebuild_pending:
+            print(f"rebuild-pending\t{page}")
         cited = {p.page for p in t.pages}
         public_recorded = [p for p in e.get("wiki_pages", []) if "/private/" not in p]
         for page in sorted(set(public_recorded) - cited):
@@ -360,18 +445,41 @@ def withdraw_main(argv: list[str] | None = None) -> int:
     ap.add_argument("source", help="repo-relative raw path")
     ap.add_argument("--reason", default="", help="why; kept in the manifest")
     ap.add_argument("--undo", action="store_true", help="clear the withdrawal")
+    ap.add_argument(
+        "--plan", action="store_true", help="print retire/rebuild per page; write nothing"
+    )
+    ap.add_argument(
+        "--cleared",
+        nargs="+",
+        metavar="PAGE",
+        help="pages rewritten and passed by ingest-reviewer: take them off rebuild_pending",
+    )
     args = ap.parse_args(argv)
+    wiki_dir = get_settings().wiki_dir
+    if args.plan:
+        for row in plan(args.source, wiki_dir):
+            print(f"{row.action}\t{row.page}")
+        return 0
+    if args.cleared:
+        cleared, refused = clear_rebuilt(args.source, args.cleared, wiki_dir)
+        for page in cleared:
+            print(f"cleared\t{page}")
+        for line in refused:
+            print(f"REFUSED\t{line}")
+        return 1 if refused else 0
     if not args.undo and not args.reason.strip():
         print("withdraw: --reason is required", file=sys.stderr)
         return 2
     try:
-        withdraw(args.source, args.reason.strip(), undo=args.undo)
+        withdraw(args.source, args.reason.strip(), undo=args.undo, wiki_dir=wiki_dir)
     except FileNotFoundError:
         print(f"withdraw: no manifest entry and no file: {args.source}", file=sys.stderr)
         return 2
     t = trace(args.source)
     print(f"{'restored' if args.undo else 'withdrawn'}\t{t.source}")
     if not args.undo:
+        for row in plan(args.source, wiki_dir):
+            print(f"{row.action}\t{row.page}")
         for line in t.still_served():
             print(f"SERVED\t{line}")
     return 0

@@ -10,7 +10,12 @@ from urllib.parse import quote
 import httpx
 import structlog
 
-from librarian.ingest.safe_http import safe_client
+from librarian.ingest.safe_http import (
+    IMAGE_DEADLINE_S,
+    IMAGE_MAX_BYTES,
+    fetch_bounded,
+    safe_client,
+)
 from librarian.tools.presenter._settings import settings
 
 log = structlog.get_logger(__name__)
@@ -26,7 +31,9 @@ def _http_get_with_retry(url: str) -> bytes:
     for attempt in range(MAX_RETRIES + 1):
         try:
             with safe_client(timeout=FETCH_TIMEOUT) as client:
-                response = client.get(url)
+                response = fetch_bounded(
+                    client, url, max_bytes=IMAGE_MAX_BYTES, deadline_s=IMAGE_DEADLINE_S
+                )
                 response.raise_for_status()
                 return response.content
         except httpx.HTTPError as exc:

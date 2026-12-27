@@ -8,6 +8,7 @@ Callers (the MCP server, the chat agent, the eval harness) use only the names ex
     best_section_block(ref, section)      that section rendered for a model (capped, with its ref)
     degraded_notice(reasons)              the warning line to put in front of a model
     read_page(path_or_title)              one page or lesson, private pages excluded
+    present(lookup)                       a lookup as a model is shown it: tags neutralised, disputed marked
     list_domain(domain), list_pages(...)  listings; domain_briefing(domain) concatenates a domain
     index_is_built()                      an index is ready to read (probe; builds nothing)
     embeddings_unavailable()              the rerank cannot run: no extra, or the model failed
@@ -36,17 +37,21 @@ from librarian.retrieval.index import (
     open_index,
     set_handle,
 )
+from librarian.retrieval.page_text import disputed_marker, neutralize_tags
 from librarian.retrieval.pages import (
+    MCP_BRIEFING_MAX_CHARS,
     PageRead,
     domain_briefing,
     list_domain,
     list_pages,
     lookup_page,
+    present,
     read_page,
 )
 from librarian.retrieval.ranking import best_sections, disabled, prime_cache, search_rows
 
 __all__ = [
+    "MCP_BRIEFING_MAX_CHARS",
     "SECTION_RESULTS",
     "IndexBusyError",
     "IndexHandle",
@@ -56,6 +61,7 @@ __all__ = [
     "best_sections",
     "degraded_notice",
     "disabled",
+    "disputed_marker",
     "domain_briefing",
     "embeddings_ready",
     "embeddings_unavailable",
@@ -64,7 +70,9 @@ __all__ = [
     "list_domain",
     "list_pages",
     "lookup_page",
+    "neutralize_tags",
     "open_index",
+    "present",
     "prime_cache",
     "read_page",
     "rebuild_index",

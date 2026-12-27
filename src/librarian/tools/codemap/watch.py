@@ -67,6 +67,9 @@ BACKLOG_FILENAME = "backlog.md"
 OVERVIEW_FILENAME = "overview.md"
 BACKLOG_LINE_RE = re.compile(r"^- \[(?P<box>[ x])\] (?P<id>B\d+) \| (?P<rest>.+)$")
 BACKLOG_PRIORITY_RE = re.compile(r"P[123]")
+CHECKLIST_FILENAME = "checklist.md"
+CHECKLIST_ROW_RE = re.compile(r"^\| (?P<code>[A-Z]\d{1,2}) \| (?P<check>(?:[^|\\]|\\.)+?) \|")
+CHECKLIST_CODE_RE = re.compile(r"\b[A-Z]\d{1,2}\b")
 # GitHub topics searched by --discover, narrowest first (each takes its quota in this order).
 DISCOVER_TOPICS = (
     "reinforcement-learning",
@@ -548,8 +551,38 @@ def parse_backlog(text: str) -> list[BacklogItem]:
     return items
 
 
-def render_backlog_overview(items: list[BacklogItem], today: date) -> str:
-    """The same items twice: ranked by priority, then grouped by source repo."""
+def parse_checklist_titles(text: str) -> dict[str, str]:
+    """Checklist code -> its "Check" column, from the rows of the generated `checklist.md`."""
+    titles: dict[str, str] = {}
+    for line in text.splitlines():
+        match = CHECKLIST_ROW_RE.match(line)
+        if match:
+            titles[match.group("code")] = match.group("check").replace("\\|", "|").strip()
+    return titles
+
+
+def gloss_ref(ref: str, titles: dict[str, str]) -> str:
+    """`ref` with each checklist code in its `parity.md` part followed by its title in brackets.
+    A code with no checklist row raises: the glossary is out of step with the backlog."""
+    if not titles or not ref.startswith("parity.md"):
+        return ref
+    head, sep, tail = ref.partition(";")
+
+    def gloss(match: re.Match[str]) -> str:
+        code = match.group(0)
+        if code not in titles:
+            raise ValueError(f"backlog ref names {code}, which has no row in {CHECKLIST_FILENAME}")
+        return f"{code} ({titles[code]})"
+
+    return CHECKLIST_CODE_RE.sub(gloss, head) + sep + tail
+
+
+def render_backlog_overview(
+    items: list[BacklogItem], today: date, titles: dict[str, str] | None = None
+) -> str:
+    """The same items twice: ranked by priority, then grouped by source repo. With `titles`
+    (from the checklist), codes in an item's ref print with their title."""
+    titles = titles or {}
     row = "| {i.id} | {i.priority} | {i.lands_in} | {i.effort} | {i.title} | {i.repo} | {i.state} |"
     ranked = sorted(items, key=lambda i: (i.priority, i.id))
     by_repo: dict[str, list[BacklogItem]] = {}
@@ -573,7 +606,7 @@ def render_backlog_overview(items: list[BacklogItem], today: date) -> str:
     for repo in sorted(by_repo, key=str.lower):
         lines += ["", f"### {repo}"]
         lines += [
-            f"- {i.priority} {i.id} ({i.lands_in}, {i.effort}, {i.state}): {i.title} [{i.ref}]"
+            f"- {i.priority} {i.id} ({i.lands_in}, {i.effort}, {i.state}): {i.title} [{gloss_ref(i.ref, titles)}]"
             for i in by_repo[repo]
         ]
     return "\n".join(lines) + "\n"
@@ -586,8 +619,12 @@ def write_backlog_overview(mirror: Path, today: date) -> tuple[Path, int] | None
     if not backlog.is_file():
         return None
     items = parse_backlog(backlog.read_text(encoding="utf-8"))
+    checklist = audits / CHECKLIST_FILENAME
+    titles = (
+        parse_checklist_titles(checklist.read_text(encoding="utf-8")) if checklist.is_file() else {}
+    )
     out = audits / OVERVIEW_FILENAME
-    out.write_text(render_backlog_overview(items, today), encoding="utf-8")
+    out.write_text(render_backlog_overview(items, today, titles), encoding="utf-8")
     return out, len(items)
 
 

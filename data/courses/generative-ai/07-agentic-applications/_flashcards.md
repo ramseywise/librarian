@@ -99,6 +99,27 @@ cards:
 - front: Which pillars and labs come after agentic applications?
   back: You have seen what an agent can do, so next learn the engineering layer that makes it reliable.
   lesson: generative-ai/07-agentic-applications/notes/06-application-patterns
+- front: What is the difference between an agent and an application?
+  back: The agent reasons and acts. The application adds the tools, the loop, the deployment and the decisions on autonomy, limits, done and who checks.
+  lesson: generative-ai/07-agentic-applications/notes/00-agentic-applications-in-plain-language
+- front: When would you choose a fixed graph over an open loop?
+  back: 'When the task has a known shape: cost is bounded and failures are local. Use an open loop when the path cannot be listed, and give it an explicit stop.'
+  lesson: generative-ai/07-agentic-applications/notes/00-agentic-applications-in-plain-language
+- front: Where should a limit on a tool live?
+  back: In the tool and its credentials. A prompt is advice, so a limit that exists only there is a request.
+  lesson: generative-ai/07-agentic-applications/notes/00-agentic-applications-in-plain-language
+- front: What does "blast radius" mean for an agent?
+  back: What its tools can damage if the model misbehaves. It is set by what the tools are allowed to do.
+  lesson: generative-ai/07-agentic-applications/notes/00-agentic-applications-in-plain-language
+- front: How do you know an agent's answer is right?
+  back: 'Ask what would prove it wrong, then use a check outside the agent''s own reasoning: a test, a recomputation, a judge or a person.'
+  lesson: generative-ai/07-agentic-applications/notes/00-agentic-applications-in-plain-language
+- front: Name three positions an agent can take next to a user.
+  back: Beside (a chatbot taking turns), inside (collaborative editing on one artifact) and behind (an ambient background agent).
+  lesson: generative-ai/07-agentic-applications/notes/00-agentic-applications-in-plain-language
+- front: What do you settle before choosing an architecture?
+  back: The user, the problem, the metric and the constraint, plus the result that would end the project.
+  lesson: generative-ai/07-agentic-applications/notes/00-agentic-applications-in-plain-language
 - front: Router node or search tool?
   back: A router gives a fixed, auditable path and a separate prompt for the query. A tool lets the number of searches depend on results. Choose by whether you need bounded behaviour or adaptive behaviour.
   lesson: generative-ai/07-agentic-applications/notes/01-internet-search-agent

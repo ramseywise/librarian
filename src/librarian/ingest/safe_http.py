@@ -20,6 +20,10 @@ Where an internal address is legitimate, the operator says so explicitly: the ca
 and the presenter) and `LIBRARIAN_RELEASE_ALLOW_PRIVATE_ADDRESSES` (the release store) feed it.
 Allowing private addresses lifts the check for every address, so it is all or nothing per client.
 
+Bodies are bounded too (`fetch_bounded`, `iter_bounded`): a total deadline that a server dripping
+one byte at a time cannot stretch, and a byte cap on the raw body and on the decoded one (a gzip
+bomb), enforced while streaming, so an oversized answer is never held whole in memory.
+
 Environment proxies are not used (`trust_env=False`): through a proxy the proxy resolves the name,
 which the check could not see.
 """
@@ -28,7 +32,8 @@ from __future__ import annotations
 
 import ipaddress
 import socket
-from collections.abc import Callable, Sequence
+import time
+from collections.abc import Callable, Iterator, Sequence
 from typing import Any
 
 import httpx
@@ -39,9 +44,25 @@ Resolver = Callable[[str, int], Sequence[str]]
 _DEFAULT_PORTS = {"http": 80, "https": 443}
 MAX_REDIRECTS = 5
 
+# Per-caller caps for `fetch_bounded` (bytes) and the total deadline (seconds). The release store
+# sets its own for archives.
+FEED_MAX_BYTES = 5 * 1024 * 1024
+HTML_MAX_BYTES = 10 * 1024 * 1024
+IMAGE_MAX_BYTES = 20 * 1024 * 1024
+DEFAULT_DEADLINE_S = 30.0
+IMAGE_DEADLINE_S = 60.0
+
 
 class UnsafeAddressError(httpx.TransportError):
     """The request would reach an address `safe_client` does not allow."""
+
+
+class TooLargeError(httpx.TransportError):
+    """The body, as sent or after decoding, is larger than the caller's cap."""
+
+
+class DeadlineExceededError(httpx.TimeoutException):
+    """The whole fetch took longer than the caller's deadline."""
 
 
 def system_resolver(host: str, port: int) -> list[str]:
@@ -163,3 +184,70 @@ def safe_client(
         trust_env=False,
         **client_kwargs,
     )
+
+
+def iter_bounded(
+    resp: httpx.Response,
+    *,
+    max_bytes: int,
+    deadline_s: float,
+    started: float | None = None,
+) -> Iterator[bytes]:
+    """Decoded chunks of a streaming response, stopping at a byte cap or a total deadline.
+
+    `max_bytes` bounds both what came over the wire (`num_bytes_downloaded`) and what it decodes
+    to, so a small gzip body that inflates to gigabytes is cut off after the piece that crosses
+    the cap (one wire read, so at most one read's worth of inflation is held). The deadline is checked between chunks: it ends a server that sends a trickle, and
+    one stalled read ends by the client's own read timeout. `started` is a `time.monotonic()`
+    reading; the default is now.
+    """
+    started = time.monotonic() if started is None else started
+    declared = resp.headers.get("content-length", "")
+    if declared.isdigit() and int(declared) > max_bytes:
+        raise TooLargeError(f"{resp.request.url}: content-length {declared} exceeds {max_bytes}")
+    decoded = 0
+    for chunk in resp.iter_bytes():  # no re-chunking: each piece is checked as it arrives
+        decoded += len(chunk)
+        if decoded > max_bytes or resp.num_bytes_downloaded > max_bytes:
+            raise TooLargeError(f"{resp.request.url}: body exceeds {max_bytes} bytes")
+        if time.monotonic() - started > deadline_s:
+            raise DeadlineExceededError(f"{resp.request.url}: not finished in {deadline_s:g}s")
+        yield chunk
+    if time.monotonic() - started > deadline_s:
+        raise DeadlineExceededError(f"{resp.request.url}: not finished in {deadline_s:g}s")
+
+
+def fetch_bounded(
+    client: httpx.Client,
+    url: str,
+    *,
+    max_bytes: int,
+    deadline_s: float = DEFAULT_DEADLINE_S,
+    method: str = "GET",
+    **kwargs: Any,  # noqa: ANN401 - passed to client.stream (params, headers, ...)
+) -> httpx.Response:
+    """Send a request and read the body under a byte cap and a total deadline.
+
+    Returns an `httpx.Response` with its body read (and decoded), like `client.request`; the
+    status is not checked here, but the body of an error answer is capped the same way. Raises
+    `TooLargeError` over the cap and `DeadlineExceededError` over the deadline. The deadline
+    covers the request, its redirects (each hop's headers are awaited under the client's own
+    timeout) and the body.
+    """
+    started = time.monotonic()
+    with client.stream(method, url, **kwargs) as resp:
+        body = b"".join(
+            iter_bounded(resp, max_bytes=max_bytes, deadline_s=deadline_s, started=started)
+        )
+        headers = httpx.Headers(resp.headers)
+        for name in ("content-encoding", "content-length", "transfer-encoding"):
+            headers.pop(name, None)  # the body is already decoded
+        out = httpx.Response(
+            resp.status_code,
+            headers=headers,
+            content=body,
+            request=resp.request,
+            extensions=resp.extensions,
+        )
+        out.history = list(resp.history)
+        return out

@@ -75,6 +75,24 @@ cards:
 - front: What does beating GPT-2 on one benchmark confirm, and what not?
   back: Beating GPT-2 on one benchmark confirms that training works, and Karpathy himself says it proves no more.
   lesson: generative-ai/09-llms-from-scratch/notes/03-nanogpt
+- front: What is a model's parameter, and what does training change?
+  back: A parameter is a number inside the function that is not fixed. Training adjusts the parameters so the loss falls.
+  lesson: generative-ai/09-llms-from-scratch/notes/00-from-scratch-in-plain-language
+- front: What loss does a language model use, and what is the number to beat?
+  back: The average negative log-likelihood of the true next token. Uniform guessing gives `-log(1/vocab)`, about 3.30 for a 27-symbol vocabulary.
+  lesson: generative-ai/09-llms-from-scratch/notes/00-from-scratch-in-plain-language
+- front: What does a gradient tell you?
+  back: How much the loss changes per unit nudge of a parameter, so which direction lowers it.
+  lesson: generative-ai/09-llms-from-scratch/notes/00-from-scratch-in-plain-language
+- front: What does backpropagation do?
+  back: It walks the computation graph from the loss backwards, multiplying local derivatives by the chain rule, to get every gradient for about the cost of one more pass, however many parameters there are.
+  lesson: generative-ai/09-llms-from-scratch/notes/00-from-scratch-in-plain-language
+- front: List the steps of a training loop.
+  back: Forward, loss, zero the gradients, backward, update, repeat.
+  lesson: generative-ai/09-llms-from-scratch/notes/00-from-scratch-in-plain-language
+- front: What does a language model output, and how does it generate text?
+  back: A probability distribution over the next token. It samples a token, appends it and predicts again.
+  lesson: generative-ai/09-llms-from-scratch/notes/00-from-scratch-in-plain-language
 - front: What does `backward()` do?
   back: Topologically sorts the graph, then applies each node's local derivative from the output back, multiplying by the chain rule.
   lesson: generative-ai/09-llms-from-scratch/notes/01-micrograd
