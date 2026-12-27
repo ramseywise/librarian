@@ -16,6 +16,11 @@ Run it AFTER the rewrite, in the fresh clone, with the saved list:
 That reports every saved token still written in the tree. Exit 0 when nothing is found, 1 when
 something is, 2 on a usage or git error. Skipped: binary files, lockfiles, `data/raw/`, symlinks
 and anything under a `private/` directory (never opened).
+
+`.gitleaksignore` is read separately, not as ordinary text: its entries of the form
+`<commit>:<path>:<rule>[:<line>]` whose commit resolves today are listed in their own section
+(commit, path, rule id only). The rewrite removes those commits, so delete the entries instead of
+replacing them. They count toward exit 1 in the default mode and are not part of `--after`.
 """
 
 from __future__ import annotations
@@ -31,6 +36,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 
+GITLEAKSIGNORE = ".gitleaksignore"
+FULL_SHA_RE = re.compile(r"[0-9a-f]{40}")
 SHA_RE = re.compile(r"\b[0-9a-f]{7,40}\b")
 LOCKFILES = {
     "uv.lock",
@@ -83,7 +90,7 @@ def skipped(path: str) -> bool:
         return True
     if parts[:2] == ("data", "raw"):
         return True
-    return parts[-1] in LOCKFILES
+    return parts[-1] in LOCKFILES or path == GITLEAKSIGNORE
 
 
 def tracked_files(root: Path) -> list[str]:
@@ -153,6 +160,38 @@ def find_stale(root: Path) -> list[Finding]:
     ]
 
 
+@dataclass(frozen=True)
+class IgnoreEntry:
+    commit: str
+    path: str
+    rule: str
+    line: int  # line in .gitleaksignore
+
+
+def find_ignore_entries(root: Path) -> list[IgnoreEntry]:
+    """`.gitleaksignore` fingerprints whose commit still resolves here (delete after the rewrite)."""
+    f = root / GITLEAKSIGNORE
+    if f.is_symlink() or not f.is_file():
+        return []
+    parsed: list[IgnoreEntry] = []
+    for n, raw in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        text = raw.strip()
+        if not text or text.startswith("#"):
+            continue
+        parts = text.split(":")
+        if len(parts) >= 3 and FULL_SHA_RE.fullmatch(parts[0]):
+            parsed.append(IgnoreEntry(parts[0], parts[1], parts[2], n))
+    resolved = resolve_commits(root, {e.commit for e in parsed})
+    return [e for e in parsed if e.commit in resolved]
+
+
+def render_ignore(entries: list[IgnoreEntry]) -> str:
+    lines = [f"{GITLEAKSIGNORE}: entries for commits the rewrite removes (delete them afterwards)"]
+    lines += [f"  {GITLEAKSIGNORE}:{e.line}: {e.commit} {e.path} {e.rule}" for e in entries]
+    lines.append(f"{len(entries)} entr(ies) to delete")
+    return "\n".join(lines)
+
+
 def find_remaining(root: Path, known: set[str]) -> list[Finding]:
     return scan(root, wanted=known)
 
@@ -190,6 +229,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         _git(args.repo, "rev-parse", "--git-dir")
+        ignores: list[IgnoreEntry] = []
         if args.after:
             try:
                 saved = json.loads(args.known.read_text(encoding="utf-8"))
@@ -200,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
             findings = find_remaining(args.repo, known)
         else:
             findings = find_stale(args.repo)
+            ignores = find_ignore_entries(args.repo)
     except GitError as exc:
         print(f"ERROR {exc}", file=sys.stderr)
         return 2
@@ -216,12 +257,19 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     if args.json:
-        print(json.dumps([asdict(f) for f in findings], indent=2))
-    elif findings:
-        print(render(findings))
+        payload = {
+            "findings": [asdict(f) for f in findings],
+            "gitleaksignore": [asdict(e) for e in ignores],
+        }
+        print(json.dumps(payload, indent=2))
     else:
-        print("ok: no commit SHAs found" if not args.after else "ok: none of the saved SHAs remain")
-    return 1 if findings else 0
+        if findings:
+            print(render(findings))
+        if ignores:
+            print(render_ignore(ignores))
+        if not findings and not ignores:
+            print("ok: none of the saved SHAs remain" if args.after else "ok: no commit SHAs found")
+    return 1 if findings or ignores else 0
 
 
 if __name__ == "__main__":

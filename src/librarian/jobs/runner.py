@@ -221,6 +221,13 @@ JOBS: dict[str, Job] = {
         max_budget_usd=3.0,
         reads_prototyping_repo=True,
     ),
+    "claim-support": Job(
+        description=(
+            "score 30 sampled public pages against their raw sources (calls the judge model "
+            "through the API; cached, so a re-run pays only for changed paragraphs)"
+        ),
+        commands=(("uv", "run", "librarian", "wiki", "claim-support"),),
+    ),
     "codemap-discover": Job(
         description="propose new fast-growing GitHub repos to watch (no model involved)",
         commands=(("uv", "run", "codemap-watch", "--discover"),),

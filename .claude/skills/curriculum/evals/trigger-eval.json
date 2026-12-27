@@ -1,0 +1,47 @@
+[
+  {
+    "query": "where in the course should a new topic on vector databases go?",
+    "should_trigger": true,
+    "note": "placing a new topic"
+  },
+  {
+    "query": "show me the curriculum map and anything that isn't wired in properly",
+    "should_trigger": true,
+    "note": "status"
+  },
+  {
+    "query": "I moved the reranking note to another module, can you fix the READMEs, Next links and syllabus so it is integrated",
+    "should_trigger": true,
+    "note": "integrating a moved note"
+  },
+  {
+    "query": "audit the data-engineering subject for overlap and notes that are in the wrong order",
+    "should_trigger": true,
+    "note": "audit"
+  },
+  {
+    "query": "which notes in generative-ai should be foundations and which specialist? set the tiers",
+    "should_trigger": true,
+    "note": "tiering"
+  },
+  {
+    "query": "does anything in data-analytics duplicate what data-science already teaches, and are the prerequisites in order?",
+    "should_trigger": true,
+    "note": "audit, in the user's words"
+  },
+  {
+    "query": "write a new chapter on vector databases for generative-ai",
+    "should_trigger": false,
+    "note": "write-chapter"
+  },
+  {
+    "query": "build the lecture deck for 02-context-engineering",
+    "should_trigger": false,
+    "note": "slides"
+  },
+  {
+    "query": "review the reranking note for undefined terms and unsupported numbers",
+    "should_trigger": false,
+    "note": "review"
+  }
+]

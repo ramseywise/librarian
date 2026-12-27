@@ -86,6 +86,10 @@ GROUPS: dict[str, dict[str, Verb]] = {
         "lint": Verb(
             "librarian.wiki.lint:main", help="dead links, frontmatter, orphans, stale (ranked)"
         ),
+        "claim-support": Verb(
+            "librarian.wiki.claim_support:main",
+            help="share of sampled paragraphs their own sources do not support (paid)",
+        ),
         "verify": Verb(
             "librarian.wiki.landing:main", ("verify",), "orphan and index check for new pages"
         ),
@@ -189,6 +193,10 @@ GROUPS: dict[str, dict[str, Verb]] = {
     "jobs": {
         "run": Verb("librarian.jobs.runner:main", help="run a scheduled job headless"),
         "list": Verb("librarian.jobs.runner:main", ("list",), "list the jobs"),
+        "trigger-eval": Verb(
+            "librarian.jobs.trigger_eval:main",
+            help="does a skill start from a plain request (paid, by hand)",
+        ),
     },
     "ops": {
         v: Verb("librarian.ops.cli:main", (v,), h)

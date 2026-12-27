@@ -80,6 +80,15 @@ Run this after changing a reviewer's definition, not on a schedule.
 `--record` writes `reviewer_sha256` (of `.claude/agents/<reviewer>.md`), `model`, `reps`, `caught_per_rep` and `unstable`
 to `results.jsonl`, and copies the reports to `logs/review/evals/reports/<date>/`. Old rows lack these fields.
 
+**Baseline arm (`--baseline`).** To see what the reviewer adds over a plain prompt, also dispatch the built-in general agent
+(no reviewer definition) on the same model, the same number of times, with only: "Review the file <fixture path> and report every problem
+you find in it. Do not edit anything. Reply with a line `FINDINGS` followed by one bullet per problem, each starting
+`- problem:`, or `- none`." Save each reply as `<case id>.baseline.<rep>.txt` and add `--baseline`. Both arms are printed
+and recorded (`arm` is `reviewer` or `baseline`; rows without it are reviewer rows). If the baseline catches as much and
+flags no more on the clean control, the fixtures are too easy to show what the reviewer adds: say that, and plant a harder fault.
+
+citation-checker replies under `ROWS`, not `FINDINGS`; the scorer reads both and skips rows with `status: verified`.
+
 "Caught" means caught in every rep. Report faults caught in only some reps as unstable, by name. A row whose
 `reviewer_sha256` differs from the last row's is a new baseline, so a changed hash with no new row means the old rows
 are not comparable: record a row before comparing. A row with a different `model` or `reps` is not comparable either. If

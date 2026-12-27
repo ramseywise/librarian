@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from evals.forms import FORMS
 from evals.review import case_review, is_reviewed
 
 if TYPE_CHECKING:
@@ -48,6 +49,8 @@ class GoldenEntry:
     # Review provenance (issue #215): reviewed only when both are set (`evals.review`).
     reviewed_by: str | None = None
     reviewed_on: str | None = None
+    # Query form (issue #304): one of `evals.forms.FORMS`, None when unlabelled.
+    form: str | None = None
 
     @property
     def reviewed(self) -> bool:
@@ -100,6 +103,8 @@ class EvalReport:
     # Negatives are reported apart from the positives above: n_entries counts positives only.
     n_negatives: int = 0
     negative_rejection_rate: float | None = None
+    # Report-only: {form or "unlabelled": (hit rate, count)}. Empty unless some entry has a form.
+    form_rates: dict[str, tuple[float, int]] = field(default_factory=dict)
 
     def __str__(self) -> str:
         lines = [
@@ -114,6 +119,10 @@ class EvalReport:
             lines.append(
                 f"Negatives rejected: {self.negative_rejection_rate:.3f}  (n={self.n_negatives}, report-only)"
             )
+        if self.form_rates:
+            lines.append("Hit rate by query form (report-only):")
+            for name, (rate, n) in self.form_rates.items():
+                lines.append(f"  {name:<12}: {rate:.3f}  (n={n})")
         return "\n".join(lines)
 
 
@@ -528,6 +537,11 @@ def load_golden_dataset(path: str | None = None) -> list[GoldenEntry]:
     entries = []
     for item in raw:
         by, on = case_review(item)
+        form = item.get("form")
+        if form is not None and form not in FORMS:
+            raise ValueError(
+                f"{path}: entry {item['id']!r} has form {form!r}; allowed: {', '.join(FORMS)}"
+            )
         entries.append(
             GoldenEntry(
                 id=item["id"],
@@ -540,6 +554,7 @@ def load_golden_dataset(path: str | None = None) -> list[GoldenEntry]:
                 negative=item.get("negative", False),
                 reviewed_by=by,
                 reviewed_on=on,
+                form=form,
             )
         )
     return entries

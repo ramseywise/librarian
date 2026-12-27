@@ -89,12 +89,37 @@ def test_reports_resolving_commits_only(repo: tuple[Path, str]) -> None:
 def test_json_output(repo: tuple[Path, str]) -> None:
     r, full = repo
     proc = run(r, "--json")
-    data = json.loads(proc.stdout)
+    payload = json.loads(proc.stdout)
+    data = payload["findings"]
+    assert payload["gitleaksignore"] == []
     assert {(d["path"], d["line"], d["full"]) for d in data} == {
         ("docs/a.md", 1, full),
         ("docs/a.md", 2, full),
     }
     assert data[0]["subject"] == "the seed commit"
+
+
+def test_gitleaksignore_entries_listed_separately(tmp_path: Path) -> None:
+    r = tmp_path / "ig"
+    r.mkdir()
+    git(r, "init", "-q")
+    (r / "x.md").write_text("nothing quoted\n")
+    git(r, "add", "x.md")
+    git(r, "commit", "-q", "-m", "x")
+    full = git(r, "rev-parse", "HEAD")
+    gone = "0123456789abcdef0123456789abcdef01234567"
+    (r / ".gitleaksignore").write_text(
+        f"# a comment\n{full}:lib/x.js:generic-api-key:26\n{gone}:lib/y.js:some-rule:3\n"
+        "plain/path.py:generic-api-key:4\n"
+    )
+    git(r, "add", ".gitleaksignore")
+    git(r, "commit", "-q", "-m", "ignore")
+    proc = run(r)
+    assert proc.returncode == 1
+    assert f".gitleaksignore:2: {full} lib/x.js generic-api-key" in proc.stdout
+    assert "1 entr(ies) to delete" in proc.stdout
+    assert gone not in proc.stdout
+    assert "reference(s)" not in proc.stdout  # not double-counted as an ordinary quote
 
 
 def test_clean_repo_exits_zero(tmp_path: Path) -> None:
@@ -182,3 +207,13 @@ def test_rewrite_script_rejects_unknown_step_and_guards_push(tmp_path: Path) -> 
     )
     assert push.returncode != 0
     assert "I_HAVE_A_VERIFIED_BACKUP" in push.stderr
+
+
+def test_support_request_step_prints_text_only(tmp_path: Path) -> None:
+    proc = subprocess.run(
+        ["bash", str(STEPS), "support-request"], cwd=tmp_path, capture_output=True, text=True
+    )
+    assert proc.returncode == 0
+    assert "<owner>/<repo>" in proc.stdout
+    assert "refs/pull/" in proc.stdout
+    assert "ramseywise" not in proc.stdout

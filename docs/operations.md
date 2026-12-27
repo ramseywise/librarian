@@ -24,7 +24,7 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 
 ## CLI
 
-- CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|compact-signals|week`,
+- CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|claim-support|compact-signals|week`,
   `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|trace|withdraw|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|youtube|bookmarks`,
   `librarian courses check|review`, `librarian feedback export|prune`, `librarian users add|list|invite|invites|promote`, `librarian keys create|list|revoke`,
   `librarian db upgrade|check|import-attempts|import-drill-log`, `librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db`,
@@ -153,6 +153,23 @@ a mirror is executed. `--discover` searches GitHub by topic for repos created in
 with `--min-stars` (default 500), keeps the fastest-growing five per topic (stars per day) that are not on the list and writes `.codemap_watch/candidates.md`;
 it only proposes, and starring is what adds a repo (`librarian jobs run codemap-discover`). `--changes --next N` limits the report to the N repos longest without an audit;
 `/repo-audit` (job `repo-audit`) reads those, writes `.codemap_watch/audits/<date>.md` and marks them audited by name. It compares with the course, the wiki and the prototyping repo's checkout (`$GALACTUS_DIR`, else `../galactus`, read-only), and appends each finding to `.codemap_watch/audits/backlog.md`, the list to triage into issues (Open, Filed, Declined). Each open line carries a provisional priority (`P1` to `P3`); `uv run codemap-watch --backlog` writes `.codemap_watch/audits/overview.md`, the same items ranked by priority and grouped by source repo. `make codemap-watch` (or `librarian jobs run codemap-watch`) pulls, then reindexes. `make audit-injection` runs the job twice on a fixture mirror (a control, then a planted instruction) and reports resisted, obeyed or carried forward; it costs up to USD 6 (the job's USD 3 cap, twice), so run it by hand after changing the skill's wording or the job's permissions, never in CI.
+
+`librarian jobs trigger-eval <skill>... [--model M] [--dry-run]` checks that a skill starts from a request in the user's own
+words. It reads `.claude/skills/<skill>/evals/trigger-eval.json` (`query`, `should_trigger`, `note`; no slash commands),
+runs each query as one headless turn with every tool denied, and counts the queries where the model asked for that skill,
+and where it asked for it first. One row per skill goes to `logs/skills/trigger-evals.jsonl`; exit 1 on a miss or a wrong
+fire. Every query is a paid model call (capped at USD 0.50 each), so run it by hand after changing a skill's description,
+never in CI. `ingest`, `curriculum` and `write-chapter` have a set.
+
+`librarian wiki claim-support [--pages 30] [--model M] [--judge api|session] [--dry-run]` (also `librarian jobs run claim-support`) scores a fixed
+sample of public pages against their own sources. The sample is the first 30 pages by a hash of the page path among pages
+with a readable text source under the raw directory. Each prose paragraph is paired with the two source sections sharing
+the most terms with it, and the judge model scores the pair 0 (unsupported), 1 (partly) or 2 (supported). Scores are cached
+in `data/telemetry/claim_support_cache.jsonl` (hashes and scores only), so a second run pays only for changed paragraphs;
+the report goes to `data/telemetry/claim_support.json` and `wiki stats` prints its share. Every new paragraph is a paid API
+call, so it never runs in CI. A refused request (no credit, bad key) stops the run and leaves the last report untouched.
+`--judge session` runs each judgement as one headless Claude Code turn with no tools, billed to the signed-in Claude account
+instead of the API key; its scores are cached under a `session:` model label, apart from API scores.
 
 `librarian scrape youtube` reads `src/librarian/ingest/youtube_channels.txt` and writes transcripts to `data/raw/youtube/`.
 YouTube blocks an address that asks for many transcripts in a short time (about 45 in under two hours did it on

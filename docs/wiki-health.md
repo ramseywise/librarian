@@ -70,4 +70,6 @@ Deterministic. Private pages, tombstones and underscore files are out of every r
 | Typed-link rate | typed See Also entries ÷ See Also entries | ≥ 50% | none |
 | Stub rate | pages under 200 body words ÷ pages | < 5% | none |
 
+`wiki stats` also prints **Unsupported paragraphs** when a `librarian wiki claim-support` run has left a report: paragraphs a judge model scored 0 against the best-matching sections of the page's own sources ÷ paragraphs judged, on a fixed sample of 30 public pages. It is not deterministic, has no band, and is not written to `metrics.jsonl`. The judge sees two matched sections, not the whole source, so read it as an upper bound.
+
 ---
