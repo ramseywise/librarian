@@ -9,6 +9,7 @@ mitigation, not a boundary. A page tagged `conflict` has an open entry in `_conf
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 
 from librarian.retrieval import corpus
 
@@ -29,7 +30,12 @@ def neutralize_tags(text: str) -> str:
 
 def is_disputed(tags: object) -> bool:
     """True when a page's tags (a list, or the index's space-joined string) include `conflict`."""
-    names = tags.split() if isinstance(tags, str) else list(tags or [])
+    if isinstance(tags, str):
+        names = tags.split()
+    elif isinstance(tags, Iterable):
+        names = list(tags)
+    else:
+        names = []
     return "conflict" in names
 
 

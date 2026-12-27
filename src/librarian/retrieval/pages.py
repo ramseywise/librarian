@@ -95,7 +95,7 @@ def present(read: PageRead) -> str:
         # carry real tags (`<doc id=...>`), so it is served as written.
         return read.text
     text = neutralize_tags(read.text)
-    if not read.found:
+    if not read.found or read.path is None:
         return text
     meta = _frontmatter_of(read.path)
     mark = disputed_marker(meta.get("title", read.path.stem), meta.get("tags", []))
