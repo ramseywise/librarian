@@ -150,7 +150,7 @@ parts:
         takeaway: Treat a correlation as a description that needs a plot beside it.
         source: notes/04-correlation-and-causation.md
         notes: >-
-          Think Stats chapter 9 is the source. For evidence of cause Downey lists time order, randomisation, natural
+          Think Stats (2011 edition) chapter 9 is the source. For evidence of cause Downey lists time order, randomisation, natural
           experiments and holding a confounder fixed by stratifying. The sections below turn each of these into estimators.
 
       - layout: bullets
@@ -168,7 +168,7 @@ parts:
         card: false
         source: notes/04-correlation-and-causation.md
         notes: >-
-          This is the Think Stats chapter 9 list. A correlation on its own supports none of these, so each later section
+          This is the Think Stats (2011 edition) chapter 9 list. A correlation on its own supports none of these, so each later section
           supplies one.
 
       - layout: code

@@ -10,7 +10,7 @@ origin: synthesis
 sources:
 - Efron and Hastie, Computer Age Statistical Inference (Cambridge University Press, 2016), ch. 6 and 13
 - Downey, Think Bayes (Green Tea Press, 2012; first edition), https://greenteapress.com/wp/think-bayes/ (ch. 9 to 15)
-- Downey, Think Stats (Green Tea Press, 2nd ed.), https://greenteapress.com/wp/think-stats-2e/ (ch. 8)
+- Downey, Think Stats (Green Tea Press, 2011, 1st edition), https://greenteapress.com/thinkstats/thinkstats.pdf (ch. 8, section 8.9)
 - McElreath, Statistical Rethinking (CRC Press, first edition), https://xcelab.net/rm/statistical-rethinking/ (ch. 2 and 3)
 confidence: high
 cleaned: 2026-11-08
@@ -174,7 +174,7 @@ On a real sample of 400 reads with 61 species observed (subject B1242, Belly But
 
 ## Four estimators for one train
 
-The locomotive problem from [chapter 1](01-bayesian-inference.md#german-tanks-when-the-posterior-is-one-line), with a smaller prior: one train numbered 60, uniform prior on 1 to 200 (*Think Stats*, ch. 8). Posterior mass is proportional to 1/N for N of at least 60, and the 90% credible interval is [63, 189], "still quite wide": one sighting is weak evidence. (Chapter 1's prior on 1 to 1,000 gave a mean of 333; here the mean is 116, from the prior alone, which is the same lesson about the bound.)
+The locomotive problem from [chapter 1](01-bayesian-inference.md#german-tanks-when-the-posterior-is-one-line), with a smaller prior: one train numbered 60, uniform prior on 1 to 200 (*Think Stats* 2011, ch. 8). Posterior mass is proportional to 1/N for N of at least 60, and the 90% credible interval is [63, 189], "still quite wide": one sighting is weak evidence. (Chapter 1's prior on 1 to 1,000 gave a mean of 333; here the mean is 116, from the prior alone, which is the same lesson about the bound.)
 
 Point estimators from the same sighting i answer different questions:
 

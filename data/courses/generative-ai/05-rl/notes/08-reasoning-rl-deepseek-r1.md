@@ -498,12 +498,14 @@ improve how fast you reach it. That fits the base-model-first reading above.
 1. In the pass@k block, make `lost` drop 90% of the rare paths, not 50%. Where does the crossover move?
 2. Set `lost` to all false. Does RL's curve ever fall below the base curve? What would that mean for the Yue reading?
 3. Suppose your own model gets pass@1 of 0.30 and pass@64 of 0.31. Should you run RL? Why?
+4. Run the [toy GRPO loop](../practice/02-grpo-toy-loop/readme.md), a checker reward with the group-advantage update at five-answer scale. Call `train(steps=40, logits0=[3.0, 3.0, -9.0, 3.0, 3.0], verbose=False)` from it, so the right answer starts at a probability of about 1.5e-6. Do the logits change, and what does that say about where RL gets its signal?
 
 <details><summary>Answers</summary>
 
 1. It moves left: between k = 16 and k = 64 instead of between 64 and 256. With more paths lost, RL flattens at 0.60.
 2. No: `base_p ** 0.5` is at least `base_p`, so RL is never below the base. The crossover in this toy comes entirely from lost paths. It is a demonstration of the mechanism, not evidence for it.
 3. Not on this evidence. Almost nothing the model can reach with more samples is left, so sharpening has little to work with. Look at data or a better base model.
+4. They do not change: with eight samples per group the checker almost never fires, every group is all-equal, the advantage is zero and so is the policy-gradient term. Without a KL term the logits stay exactly where they started. RL on a verifier can only sharpen what the base model already samples correctly sometimes, which is the Yue reading above. The lab's default start gives the right answer a 20% chance, which is why it learns.
 
 </details>
 

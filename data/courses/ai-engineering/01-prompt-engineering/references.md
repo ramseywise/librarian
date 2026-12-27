@@ -153,6 +153,7 @@ These are broader or more opinionated pieces, good once the notes feel familiar.
 - [Learn Prompting](https://learnprompting.org) — a beginner-friendly open course, an alternative to DAIR
 - Li, *AI Agents in Depth*, [ch. 2 §Prompt Engineering](https://github.com/bojieli/ai-agent-book/blob/main/book-en/chapter2.md) — system-prompt design for agents. Labs: τ-bench prompt ablation (2-4), injection attacks (2-5), attention visualization (2-2), prompt patches from failures (8-3). Synthesised into [02](notes/02-prompt-anatomy.md) and [10](notes/10-adversarial-prompting.md), which link the labs upstream.
 - Context engineering — the successor framing (Karpathy, LangChain, Schmid, Lance Martin). Collected in [02-context](../02-context-engineering/readme.md)
+- obra, [`superpowers` `skills/writing-skills/SKILL.md`](https://github.com/obra/superpowers/blob/522986dabe61/skills/writing-skills/SKILL.md) at `522986dabe61`, lines 248-263 and 295-305 — match the instruction form to the failure, and micro-test a wording against a no-guidance control with 5 or more runs (the project's own tests, self-reported). Mapped to [04](notes/04-controlling-output.md) and the [wording test lab](practice/wording-test-lab/readme.md)
 
 ## Where the ideas come from
 

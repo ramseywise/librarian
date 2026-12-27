@@ -380,6 +380,16 @@ Practice at scale is more cautious than the idea. [Petrović et al.](https://arx
 
 So treat a survivor as a question: is there a behaviour here that nobody specified? Run it on the code you're changing, rather than chasing a score.
 
+### When the score is wrong
+
+A mutation score is a measurement taken with an instrument, and the instrument can be broken in either direction. The numbers below come from one project's own audit log, kenjaku's `maintainers/mutation/RESULTS.md` and the comments in its Stryker config (self-reported: the project measured its own suite, and nothing independent confirms the figures). Their setup throughout: Stryker's `command` runner, where a mutant counts as killed when the whole test command exits non-zero, with `coverageAnalysis` off, so every mutant re-runs the full suite, at `concurrency` 5 once tuned. Three causes:
+
+1. **A flaky test in the judge.** Under a `command` runner a test that fails at random is indistinguishable from a mutant being caught, so a flake adds kills, never subtracts them. One test swept a shared system temp directory, and in 8 concurrent full-suite runs it failed 6 times (6 of 8, self-reported), then 0 of 8 after the fix. Re-measured on the same files, one score fell from 98.95% to 97.54% (4 more survivors that the noise had hidden), and another from 100.00% to 98.18%. Two of the four re-measured numbers were wrong and two were not.
+2. **Timeouts counted as kills.** A timeout is a kill that proves nothing about the tests. The project's first run of its 513-test harness suite used Stryker's default 13 concurrent runners, each re-running the whole suite, so every run slowed past the default timeout (the config comment says about 7 seconds) and 3,564 of 3,735 mutants (95%) "died" of timeout, for a fake 99.97% (self-reported). The fix was fewer runners (5) and a 30-second timeout, so only a genuine infinite loop times out. The same log refuses a run that read 96.32% with 58 of 163 mutants timed out, though the clean run, with 0 timeouts, read the same: a right number reached by luck is not evidence.
+3. **Parallel workers sharing state.** With the runner working in place, five workers run five full suites in one worktree, so any test touching a path another worker touches can fail for a reason unrelated to the mutant, even when every test is deterministic alone. The same command on the same commit scored 96.97% (1 survivor) and then 93.94% (2 survivors); a serial run gave 93.94%, and applying the disputed mutant by hand to the real tree left the suite green (2,210 passed, 0 failed), so the first run's kill was spurious. The mirror image also occurs: one rerun of a file moved from 78.33% (13 survivors) to 80.00% (12), a false survivor, which is the more dangerous direction because it sends you to write a test for a mutant the suite already catches.
+
+The rule that follows: **a score that rises with no test added is not believed until it reproduces serially** (one worker, or the mutant applied by hand). Fixing one flaky test removes one occurrence, not the arrangement that produces them, so a suite that is not deterministic under load is a broken instrument and gets fixed before any number from it is believed. For a lone survivor or a lone jump, the check costs a minute on one file.
+
 ## Flaky tests
 
 A flaky test passes and fails with no change in the code. SWE's arithmetic: at a 0.1% false-failure rate per test and 10,000 test runs a day, you investigate 10 flakes a day. As the rate approaches 1%, SWE says, tests start to lose value, and Google's own rate hovers around 0.15%. Past that point the real loss is trust, because people stop reacting to failures at all.
@@ -400,7 +410,7 @@ for tests in (100, 1_000, 10_000):
 
 Those columns are per-test flake rates of 0.01%, 0.1% and 1%, and each cell is the chance a run contains at least one false failure, assuming independence. At 1,000 tests and 0.1%, about two runs in three go red for nothing. Automatic reruns trade CPU for engineer time, and SWE accepts that at low levels while warning that it only postpones the root cause.
 
-Nearly all causes come down to something the test doesn't control: clocks, thread timing, network latency, random seeds, and shared state between tests. Inject the source of nondeterminism:
+Nearly all causes come down to something the test doesn't control: clocks, thread timing, network latency, random seeds, and shared state between tests. A flaky test also corrupts a mutation score upward, because a failure looks like a caught mutant (see [When the score is wrong](#when-the-score-is-wrong)). Inject the source of nondeterminism:
 
 ```python run
 from datetime import datetime, timedelta, timezone
@@ -525,6 +535,7 @@ Don't assert exact strings from a live model: that test either flakes or pins th
 | What's mutation testing? | Inject small faults and see if tests fail. It finds weak assertions but is expensive and noisy: Google restricts it to changed lines and suppresses unproductive mutants. |
 | What's a contract test for? | Running the same behavioural checks against each implementation of an interface, including fakes, or between consumer and provider. |
 | What's a property test? | It asserts an invariant over generated inputs and shrinks failures. Look for round trips and conservation laws. |
+| Your mutation score went up and you added no test. Do you believe it? | No. Under a runner where a non-zero exit is a kill, flaky tests, timeouts and workers sharing state all add kills. Re-run it serially, or apply the mutant by hand, before believing it. One project's audit (self-reported) found 98.95% was really 97.54% once a shared-temp-dir flake was fixed. |
 | How do you handle flakes? | Quarantine, find the nondeterminism, and inject it. Rerunning only postpones the fix, and past about 1% a suite loses trust. |
 | How do you test LLM code? | Script the model for logic tests, record vendor responses for parsing, keep a few live smoke tests, and use evals for quality. |
 

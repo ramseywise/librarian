@@ -64,6 +64,24 @@ examples:
     runs_offline: true
     verified_by: "uv run 04_matching_tryit.py"
     licence: course
+  - path: "practice/04_survivorship_lab.py"
+    purpose: "Six survivorship rules for the merged supplier name, the confidence-weighted vote and a stored-candidates undo, on the generated ledger."
+    demonstrates:
+      - "notes/04-entity-matching-and-learning-to-rank.md"
+    pattern: analysis
+    language: python
+    runs_offline: true
+    verified_by: "uv run 04_survivorship_lab.py"
+    licence: course
+  - path: "practice/04_blocking_keys_lab.py"
+    purpose: "New pairs against new true links for three blocking keys, added in order and left out one at a time, on the generated ledger."
+    demonstrates:
+      - "notes/04-entity-matching-and-learning-to-rank.md"
+    pattern: analysis
+    language: python
+    runs_offline: true
+    verified_by: "uv run 04_blocking_keys_lab.py"
+    licence: course
   - path: "practice/04_part_pairs_lab.py"
     purpose: "Splitting pairs and similar versus interchangeable parts on a seeded generated catalogue (about two minutes)."
     demonstrates:

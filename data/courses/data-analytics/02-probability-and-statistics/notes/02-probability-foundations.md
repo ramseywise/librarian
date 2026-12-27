@@ -8,7 +8,7 @@ section: Notes
 tier: foundations
 origin: synthesis
 sources:
-- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 5, Probability; ch. 6, Operations on distributions)
+- Downey, Think Stats (Green Tea Press, 2011, 1st edition), https://greenteapress.com/thinkstats/thinkstats.pdf (ch. 5, Probability; ch. 6, Operations on distributions)
 - Bruce & Bruce, Practical Statistics for Data Scientists (O'Reilly, 2017) (ch. 1-2, expected value, sampling)
 - Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 4, The p Value and the Base Rate Fallacy; ch. 3, Pseudoreplication)
 - Efron & Hastie, Computer Age Statistical Inference (Cambridge, 2016), https://hastie.su.domains/CASI/ (ch. 3, Bayesian inference)
@@ -26,7 +26,7 @@ Larkspur's fraud filter is 99% accurate, it flagged an order, and the support le
 
 ## Why start with rules
 
-Chapter 1 described one dataset. From here on we want to say things about data we have not seen: next month's users, the other arm of an experiment, the population behind a sample. Probability is the language for that. You do not need a measure-theory course to use it well, but you do need to be fluent with conditional probability, independence and expectation, because each is a place where intuition reliably misleads. The book-length treatment is Blitzstein and Hwang's *Introduction to Probability* and its [Stat 110 lectures](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo); *Think Stats* ch. 5 is the short version in code.
+Chapter 1 described one dataset. From here on we want to say things about data we have not seen: next month's users, the other arm of an experiment, the population behind a sample. Probability is the language for that. You do not need a measure-theory course to use it well, but you do need to be fluent with conditional probability, independence and expectation, because each is a place where intuition reliably misleads. The book-length treatment is Blitzstein and Hwang's *Introduction to Probability* and its [Stat 110 lectures](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo); *Think Stats* 2011, ch. 5 is the short version in code.
 
 A habit runs through the chapter: compute the answer, then simulate it. If the two disagree you have learned something. A simulation is also what you will often use when no formula is available, which [pillar 04](../../04-bayesian-analysis/readme.md) turns into a whole method.
 
@@ -172,7 +172,7 @@ base rate 0.02: P(real | significant) = 0.25
 
 The base rate here is "how often are the ideas we test really good", and it is usually low. Ioannidis made the argument for whole research fields in [Why Most Published Research Findings Are False](https://doi.org/10.1371/journal.pmed.0020124) (PLOS Medicine, 2005). For a company that tests modest changes, this is why a win at p = 0.04 deserves some suspicion, and [chapter 5](05-hypothesis-testing.md) and the [experimentation pillar](../../03-experimentation-and-causality/readme.md) take it up.
 
-*Think Stats* adds three exercises worth running. In its drug-test example, 60% sensitivity, 99% specificity and 5% prevalence give P(user | positive) = 0.03 / 0.0395 = 0.76, so about one positive in four is a non-user (*Think Stats*, ch. 5, using the sensitivity and specificity estimates it cites from the drug-testing literature). The **Monty Hall** problem has switching win 2/3 of the time and sticking 1/3, with the host always opening a car-free door you did not pick. Mathematicians resisted the answer, and Downey reports that Erdős was convinced only by a computer simulation, so simulate it:
+*Think Stats* adds three exercises worth running. In its drug-test example, 60% sensitivity, 99% specificity and 5% prevalence give P(user | positive) = 0.03 / 0.0395 = 0.76, so about one positive in four is a non-user (*Think Stats* 2011, ch. 5, using the sensitivity and specificity estimates it cites from the drug-testing literature). The **Monty Hall** problem has switching win 2/3 of the time and sticking 1/3, with the host always opening a car-free door you did not pick. Mathematicians resisted the answer, and Downey reports that Erdős was convinced only by a computer simulation, so simulate it:
 
 ```python
 import random
@@ -188,7 +188,7 @@ def monty(switch, n=100_000):
 print(monty(True), monty(False))   # about 0.667 and 0.333
 ```
 
-The third is the conjunction rule, P(A and B) ≤ P(A) always, since the multiplication P(A)P(B | A) cannot exceed P(A). A story with more detail is more vivid and never more probable (*Think Stats*, ch. 5). Streaks follow the same logic: runs that look like a hot hand are what independent sequences produce, and a Monte Carlo test can check an apparent cluster against that baseline. Downey also warns that Monte Carlo is slow for rare events, and "a little bit of analysis can save a lot of computing" (*Think Stats*, ch. 5): for 100 dice, P(no sixes) = (5/6)^100 by hand.
+The third is the conjunction rule, P(A and B) ≤ P(A) always, since the multiplication P(A)P(B | A) cannot exceed P(A). A story with more detail is more vivid and never more probable (*Think Stats* 2011, ch. 5). Streaks follow the same logic: runs that look like a hot hand are what independent sequences produce, and a Monte Carlo test can check an apparent cluster against that baseline. Downey also warns that Monte Carlo is slow for rare events, and "a little bit of analysis can save a lot of computing" (*Think Stats* 2011, ch. 5): for 100 dice, P(no sixes) = (5/6)^100 by hand.
 
 ## Independence
 

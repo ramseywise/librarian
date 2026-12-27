@@ -159,6 +159,10 @@ def fit_history(fixed, history, count, max_tokens=4000, reserved=1000):  # count
 
 The upstream version estimates tokens by word count. Pass the model's tokenizer (or the provider's token-count endpoint) as `count` instead: words undercount tokens by about a quarter on English prose, and by more on code and non-English text.
 
+**When to refuse instead of drop.** Dropping the oldest turn suits a chat agent, where any old turn is replaceable. A one-shot call, such as a code review or a second-opinion query, sends evidence you picked by hand, and a bundle with a hole in it gets a confident answer about the wrong thing. For those calls, fail before sending. [steipete/oracle](https://github.com/steipete/oracle), a CLI that bundles files into one prompt for another model, does this: when its estimate is over the limit it throws "Input too large" and, first, when the files alone exceed the limit, prints a per-file token table sorted largest first, each file's tokens and its percentage of the limit (`src/oracle/run.ts:352,502-507`, `src/oracle/tokenStats.ts:6-71`, read at `f80ba1fa5005`). The error tells you what to cut, and nothing is cut silently.
+
+On margin: the same file estimates the request as the tokenizer's count plus a fixed 200-token buffer for the JSON wrapper around the text (`src/oracle/tokenEstimate.ts:9-51`), and its Gemini entries are counted with a GPT tokenizer (`src/oracle/config.ts:136`). When the tokenizer belongs to another vendor, the count is only an approximation, and a fixed buffer is the practical answer. This is what this implementation does; its 200 is a choice, not a measured error bound. The [context budgeter lab](../practice/context-budgeter/readme.md) keeps its `safety` margin for the same reason.
+
 ### Evidence
 
 - Retrieve fewer, better chunks. Reranking the top 20 down to the best 5 usually beats passing all 20 ([04](04-retrieval.md)).

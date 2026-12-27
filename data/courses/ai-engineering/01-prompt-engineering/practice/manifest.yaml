@@ -26,3 +26,12 @@ examples:
     runs_offline: true
     verified_by: "cd prompt-eval-harness-py && uv run test.py"
     licence: course
+  - path: "practice/wording-test-lab"
+    purpose: "Harness that tests three wordings of one instruction and a no-guidance control, 5 runs each, with a pluggable call_model and an offline stub; reports runs with a match and spread."
+    demonstrates:
+      - "notes/04-controlling-output.md"
+    pattern: eval
+    language: python
+    runs_offline: true
+    verified_by: "cd wording-test-lab && uv run test.py"
+    licence: course

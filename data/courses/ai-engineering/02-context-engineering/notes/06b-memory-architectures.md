@@ -180,6 +180,29 @@ Li's chapter ends with an architecture that combines the two threads:
 
 Either tier alone fails. Resident context can't hold the details. Retrieval alone misses cross-session connections because it has no overall view. Without prefixes, three chunks recording a transfer set by one spouse, changed by the other, then changed back look like three contradictory instructions. With the who, when and intent in each prefix, the latest valid one is clear. The combination enables proactive service: the agent sees "Tokyo flight in January" next to "passport expires February", retrieves the original conversations to confirm, and warns the user without being asked. Labs: upstream [3-10 agentic-rag-for-user-memory](https://github.com/bojieli/ai-agent-book/tree/main/chapter3/agentic-rag-for-user-memory) · [3-12 contextual-retrieval-for-user-memory](https://github.com/bojieli/ai-agent-book/tree/main/chapter3/contextual-retrieval-for-user-memory).
 
+### Writing an agent's answers back into its corpus
+
+Consolidation rewrites memory from sessions. A different loop files the agent's own *answers* back into the corpus it retrieves from, so a wrong answer is retrieved next time and cited as a source. [sage-wiki](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/docs/guides/output-trust.md#L10-L22) describes this loop in its own guide (self-reported, as is everything below about what the design is for), and answers it with a quarantine. The design, read from its code and guide and not run here:
+
+- **A quarantine path.** With `include_outputs: verified`, a new answer is written under `wiki/under_review/` and not indexed ([`output-trust.md:33-36`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/docs/guides/output-trust.md#L33-L36)).
+- **One inclusion predicate on every search.** Documents that are not answers always pass. An answer passes only if the mode allows it, and "verified" asks the trust store whether it was confirmed ([`predicate.go:13-43`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/predicate.go#L13-L43)). The project says the one rule serves its query, search, web and MCP surfaces alike ([`output-trust.md:60-66`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/docs/guides/output-trust.md#L60-L66)).
+- **Promotion needs grounding and consensus.** A grounding score at or above 0.8 (the default), then at least 3 confirmations (the default) with either independence above 0.3 or twice the threshold ([`verify.go:91-98`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/verify.go#L91-L98), [`consensus.go:140-145`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/consensus.go#L140-L145); defaults at [`output-trust.md:43-44`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/docs/guides/output-trust.md#L43-L44)).
+- **A crash-safe order.** Move the file, index it, then mark it confirmed last, so a crash part-way leaves a pending answer, not a confirmed one missing from the index ([`promote.go:39-54` and `:144-147`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/promote.go#L39-L54)).
+- **Demote when a source changes.** Each confirmed answer stores a hash of its sources, and a check demotes it when the hash differs ([`source_check.go:35-60`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/source_check.go#L35-L60)).
+
+The holes are the worked example: each is a place where the checker can pass what it should not, and each is visible in the code at that commit.
+
+| Hole | Where | What happens |
+|---|---|---|
+| Nothing to check scores perfect | [`grounding.go:113-115`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/grounding.go#L113-L115) | An answer with zero extracted claims gets a grounding score of 1.0. |
+| "Inferred" counts as half | [`grounding.go:18-22`, `:125-128`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/grounding.go#L18-L22) | The score is a mean, so three grounded claims and one inferred give (3 + 0.5) / 4 = 0.875, above the 0.8 default (our arithmetic). |
+| All sources pooled | [`grounding.go:117-121`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/grounding.go#L117-L121) | Every passage is joined into one string and each claim is checked against all of it, so an unrelated source can ground a claim. |
+| The same model extracts and judges | [`grounding.go:109`, `:121`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/grounding.go#L109) and [`verify.go:77`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/verify.go#L77) | One `model` argument serves both calls, so a claim the model misses in extraction is never judged. |
+| An empty sources hash is never demoted | [`source_check.go:12-14`, `:43-45`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/trust/source_check.go#L12-L14) | An answer with no recorded sources gets the hash `""`, and the demotion loop skips it, so it stays confirmed whatever changes. |
+| The quarantine is at the index, not the read path | [`server.go:489-511`](https://github.com/xoai/sage-wiki/blob/63c9d7bd99da/internal/mcp/server.go#L489-L511) | The [MCP](../../03-harness-engineering/notes/03b-mcp-write-safety-and-async-tools.md) read tool opens any path inside the project, so an agent that knows the `under_review/` path can read an unverified answer that search would never return. |
+
+The lesson is general: a quarantine that filters at the index protects retrieval only. Check what every other route to the file sees, and give "nothing to verify" and "nothing recorded" a failing value, not a passing one.
+
 ### Evaluating memory
 
 **Grade it in three levels** (Li's framework, used in [user-memory-evaluation](https://github.com/bojieli/ai-agent-book/tree/main/chapter3/user-memory-evaluation)):
@@ -198,7 +221,7 @@ Public multi-turn benchmarks stress later turns, questions that aren't standalon
 
 ## Pitfalls
 
-- **Reading a benchmark as a verdict.** Symptom: picking a memory system from one table. Peng's LoCoMo result rests on 419 turns and 152 questions, one conversation and one run. Fix: run your own three-level eval, including memory hit rate.
+- **Reading a benchmark as a verdict.** Symptom: picking a memory system from one table. Peng's LoCoMo result rests on 419 turns and 152 questions, one conversation and one run. The order can also move with the cutoff, the metric and a few days of tuning ([Try it 3](#try-it)). Fix: run your own three-level eval, including memory hit rate, and ask of any table which cutoff and unit it uses, whether the peers were rerun or archived, and whether the settings were chosen before or after the results were seen.
 - **Write-time cleverness before retrieval.** Symptom: an elaborate extraction pipeline in front of a weak retriever. In Yuan et al.'s grid the retriever moved average accuracy by 20 points and the write strategy by 3–8. Fix: tune retrieval first, and start from raw chunks.
 - **A weak writer under a strong reader.** Symptom: upgrading the answering model barely helps. On Zep's GPT-4o-mini graph, Opus 5.5 scored 45% against GPT-4o-mini's 43%. Fix: keep the verbatim record, so a better model can recover what extraction dropped.
 - **Compressed state for exact recall.** Symptom: needle lookups fail after the window slides. Artificial Hippocampus Networks scored 26.8% on NIAH at 128K (Qwen2.5-7B) against 98.6% for full attention. Fix: keep exact facts as text with search, and use a compressed state for gist.
@@ -218,6 +241,29 @@ Public multi-turn benchmarks stress later turns, questions that aren't standalon
    <details><summary>Answer</summary>
 
    The retriever. It moved average accuracy by 20 points (BM25 57.1% to hybrid with rerank 77.2%), while the write strategy moved it by 3–8, and raw chunks scored highest with hybrid retrieval. That holds for one model and one benchmark.
+
+   </details>
+
+3. Counts of LoCoMo questions (1,531) whose every required turn survived the cutoff, from one vendor's own local runs (agentmemory, self-reported; no reader or judge; LangGraph was also run locally and the other three systems are archived outputs, and the featured settings were chosen after the results were seen):
+
+   | System | 400 tokens | 1,200 tokens | First five results |
+   |---|---:|---:|---:|
+   | A (agentmemory) | 917 | 1,111 | 770 |
+   | B (Mem0) | 914 | 1,081 | 822 |
+
+   Three days later a newer build of A had 978, 1,133 and 859, against B's 914, 1,081 and 822. Your prompt carries about 400 tokens of memory. Which cutoff matches your budget, and what do you still ask before trusting any of these rows?
+
+   <details><summary>Answer</summary>
+
+   The 400-token row, because it matches what reaches the prompt: A leads by 3 questions there. At 1,200 tokens A leads by 30, at five results it trails by 52, and the newer build leads at all three, so the order moved with the cutoff and with a few days of tuning ([`COMPARISON.md:9-16`](https://github.com/rohitg00/agentmemory/blob/35666b14b03e/benchmark/COMPARISON.md#L9-L16), [`2026-12-15-retrieval.md:28-30`](https://github.com/rohitg00/agentmemory/blob/35666b14b03e/docs/benchmarks/2026-12-15-retrieval.md#L28-L30)). Ask: same cutoff? Same unit (tokens or results)? Were the peers rerun or archived? Were the settings chosen before or after the results were seen? The project itself says a one-question lead is little reason to expect the order to hold on fresh data ([`2026-12-15-retrieval.md:32`](https://github.com/rohitg00/agentmemory/blob/35666b14b03e/docs/benchmarks/2026-12-15-retrieval.md#L32)). Do not read this as a ranking of the tools.
+
+   </details>
+
+4. A memory system's answers are filed back into the corpus it searches. Name three places the filing can go wrong that a "verified" mode does not cover.
+
+   <details><summary>Answer</summary>
+
+   Any three of the holes in the table above: a zero-claim answer scoring 1.0, a pooled-source check, one model extracting and judging, an answer with no recorded sources never demoted, or the read path ignoring the quarantine.
 
    </details>
 

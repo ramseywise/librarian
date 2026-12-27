@@ -22,7 +22,7 @@ sources:
 - 'https://web.cs.ucla.edu/~kaoru/primer-complete-2019.pdf (Pearl, Glymour and Jewell, Causal Inference in Statistics: A Primer, Wiley, 2016; link only, sections 3.3 and 3.4 and part of 3.6 read)'
 - 'https://miguelhernan.org/whatifbook (Hernán and Robins, Causal Inference: What If; link only, ch. 7 read)'
 - https://doi.org/10.1080/00031305.1973.10478966
-- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 9, Correlation)
+- Downey, Think Stats (Green Tea Press, 2011, 1st edition), https://greenteapress.com/thinkstats/thinkstats.pdf (ch. 9, Correlation)
 confidence: medium
 cleaned: 2026-11-01
 source: learn-ai-engineering/data-analytics/03-experimentation-and-causality/notes/04-correlation-and-causation.md
@@ -91,7 +91,7 @@ IV  mean y 7.50  r 0.817  line y = 3.00 + 0.500 x
 
 Plotted, they are a noisy line, a clean curve, a straight line with one outlier, and a vertical stack with one far-off point that creates the whole correlation. So plot before you correlate. `sns.heatmap(df.corr(), annot=True, center=0)` is the quickest overview of a feature table, and [chapter 1 of the statistics pillar](../../02-probability-and-statistics/notes/01-descriptive-statistics-and-eda.md) shows how to read one, but treat a heatmap as a list of things to investigate.
 
-*Think Stats* gives the same warnings in textbook form (ch. 9). Pearson's ρ measures linear association only: a clear curve can give ρ = 0, and ρ says nothing about slope, since a flat-looking and a steep line can share ρ = 1. It is not robust to outliers, which Anscombe's quartet shows, and the remedies are Spearman's rank correlation or a transform such as the log of lognormal data. For evidence of cause Downey lists time order, randomisation (an RCT is "the most reliable" way), natural experiments, and holding a confounder fixed by stratifying. His worked case compares NSFG birth weight of first babies and others within groups of mother's age, because age relates to both birth order and weight. The sections below turn each of these into estimators.
+*Think Stats* 2011 gives the same warnings in textbook form (ch. 9). Pearson's ρ measures linear association only: a clear curve can give ρ = 0, and ρ says nothing about slope, since a flat-looking and a steep line can share ρ = 1. It is not robust to outliers, which Anscombe's quartet shows, and the remedies are Spearman's rank correlation or a transform such as the log of lognormal data. For evidence of cause Downey lists time order, randomisation (an RCT is "the most reliable" way), natural experiments, and holding a confounder fixed by stratifying. His worked case compares NSFG birth weight of first babies and others within groups of mother's age, because age relates to both birth order and weight. The sections below turn each of these into estimators.
 
 ## Confounding
 

@@ -41,6 +41,8 @@ source: learn-ai-engineering/generative-ai/05-RL/references.md
 | | Nicole Koenigstein, *AI Agents: The Definitive Guide* (O'Reilly, 2026, Early Release). Chapter PDF in `sources/ai-agents-definitive-guide/`. Folded in as: ch. 3 GSPO and who-needs-what table → [03](notes/03b-grpo-and-gspo.md#gspo--sequence-level-ratios); RULER, ART, rLLM → [07](notes/07-reward-design-and-tool-calling.md#judges-as-rewards-ruler-art-and-rllm); MCTS, AB-MCTS, TreeQuest → [09](notes/09-test-time-search-and-training.md#test-time-search-instead-of-training). Notes cite it as `(*AI Agents: The Definitive Guide*, ch. N)` | 03, 05, 07, 09 |
 | | Michael Albada, *Building Applications with AI Agents* (O'Reilly, 2025). Chapter PDF in `sources/building-applications-with-ai-agents/`. Folded in as: ch. 7 nonparametric learning (exemplars, Reflexion, ExpeL), when to fine-tune, function-calling SFT → [05](notes/05b-choosing-sft-rl-or-no-training.md#learning-without-weights-first); its RLVR definition is flagged in 05. Notes cite it as `(*Building Applications with AI Agents*, ch. N)` | 05, 07 |
 | | Salvatore Raieli & Gabriele Iuculano, *Building AI Agents with LLMs, RAG, and Knowledge Graphs* (Packt, 2025). Chapter PDF in `sources/building-ai-agents-llms-rag-kgs/`. Folded in as: ch. 8 LLM-enhanced RL taxonomy → [05](notes/05-post-training-for-agents.md#classic-rl-vs-llmrl-why-priors-win). Most of the chapter is a classic-RL primer (bandits, MDPs, DQN, REINFORCE, PPO, A2C/A3C, AlphaZero) that 01 already covers. Notes cite it as `(*Building AI Agents with LLMs, RAG, and Knowledge Graphs*, ch. N)` | 05 |
+| | Sebastian Raschka, [*Reasoning from Scratch*](https://github.com/rasbt/reasoning-from-scratch) (Apache-2.0), read at commit 4a4323645967. Folded in as: ch. 6 (GRPO in plain PyTorch: the group-advantage and loss in `ch06/01_main-chapter-code/`, adapted into the toy loop and its NOTICE) → [03b](notes/03b-grpo-and-gspo.md), [08](notes/08-reasoning-rl-deepseek-r1.md); ch. 7 (`ch07/02_logs/7_5_plus_kl_metrics.csv`, a real run that collapsed to reward 0; steps 1-110 kept as a lab slice with a NOTICE, and the KL term in `7_5_plus_kl.py`) → [03b](notes/03b-grpo-and-gspo.md), [10](notes/10-engineering-rl-systems.md#try-it). The README's results table and the CSV disagree (33.4% to 0.4% against `eval_acc` 40.8 and 0.0), and the log does not store the run's flags. Labs: `practice/02-grpo-toy-loop/`, `practice/03-grpo-collapsed-log/` | 03b, 08, 10 |
+| | Nathan Lambert, [*RLHF Book*](https://github.com/natolambert/rlhf-book) (chapter text CC BY-NC-SA 4.0, code MIT), read at commit a83fe6d3f32e. Paraphrased and cited, never copied. Folded in as: ch. 9 rejection sampling and `code/rejection_sampling/README.md` (matched random controls) → [06b](notes/06b-dataset-engineering-for-post-training.md#reward-model-rejection-sampling-needs-a-random-control); ch. 14 over-refusal examples (2023, as reported) → [12](notes/12-rlhf-failure-modes.md#pitfalls); ch. 15 regularisation (forgetting and anchors; used as a pointer to the primary papers) → [05](notes/05-post-training-for-agents.md#why-sft-memorizes-and-rl-generalizes), [13](notes/13-preference-variants.md#anchoring-regularisers-three-ways-to-keep-a-policy-from-drifting) | 03, 05, 06b, 12 |
 
 ## Courses and videos
 
@@ -80,7 +82,7 @@ All links checked on 2026-11-01.
 | | Riquelme et al., *Deep Bayesian Bandits Showdown* | [1802.09127](https://arxiv.org/abs/1802.09127) | ✓ [riquelme-2018-…](sources/riquelme-2018-deep-bayesian-bandits.pdf) | 1c |
 | ★ | Schulman et al., *Proximal Policy Optimization* (PPO) | [1707.06347](https://arxiv.org/abs/1707.06347) | ✓ [schulman-2017-proximal-policy-optimization-algorithms.pdf](sources/schulman-2017-proximal-policy-optimization-algorithms.pdf) | 01 |
 | ★ | Christiano et al., *Deep RL from Human Preferences* | [1706.03741](https://arxiv.org/abs/1706.03741) | ✓ [christiano-2017-…](sources/christiano-2017-deep-rl-from-human-preferences.pdf) | 02 |
-| ★ | Ouyang et al., *Training LMs to Follow Instructions with Human Feedback* (InstructGPT) | [2203.02155](https://arxiv.org/abs/2203.02155) | ✓ [ouyang-2022-training-language-models-follow-instructions.pdf](sources/ouyang-2022-training-language-models-follow-instructions.pdf) | 01, 02 |
+| ★ | Ouyang et al., *Training LMs to Follow Instructions with Human Feedback* (InstructGPT) | [2203.02155](https://arxiv.org/abs/2203.02155) | ✓ [ouyang-2022-training-language-models-follow-instructions.pdf](sources/ouyang-2022-training-language-models-follow-instructions.pdf) | 01, 02, 13 |
 | | Bai et al., *Training a Helpful and Harmless Assistant with RLHF* | [2204.05862](https://arxiv.org/abs/2204.05862) | — | 02 |
 | | OpenAI, *GPT-4 Technical Report* | [2303.08774](https://arxiv.org/abs/2303.08774) | ✓ in [01 sources](../01-llm-fundamentals/sources/openai-2023-gpt-4-technical-report.pdf) | 02 |
 | ★ | Bai et al., *Constitutional AI: Harmlessness from AI Feedback* | [2212.08073](https://arxiv.org/abs/2212.08073) | ✓ [bai-2022-constitutional-ai.pdf](sources/bai-2022-constitutional-ai.pdf) | 04 |
@@ -103,6 +105,11 @@ All links checked on 2026-11-01.
 | | Inoue et al., *Wider or Deeper? Scaling LLM Inference-Time Compute with Adaptive Branching Tree Search* (AB-MCTS) | [2503.04412](https://arxiv.org/abs/2503.04412) | — | 05, 09 |
 | | Cao et al., *Survey on Large Language Model-Enhanced Reinforcement Learning* | [2404.00282](https://arxiv.org/abs/2404.00282) | — | 05 |
 | | Yao et al., *Tree of Thoughts* | [2305.10601](https://arxiv.org/abs/2305.10601) | ✓ [yao-2023-tree-of-thoughts.pdf](sources/yao-2023-tree-of-thoughts.pdf) | — (agent reasoning; belongs with 03-agentic-foundations) |
+| | Chen, Razin, Narasimhan & Chen, *Retaining by Doing: The Role of On-Policy Data in Mitigating Forgetting* (ICML 2026) | [2510.18874](https://arxiv.org/abs/2510.18874) | — | 05 |
+| | Shenfeld, Pari & Agrawal, *RL's Razor: Why Online RL Forgets Less* (2025, preprint ⚑; the book's bibliography lists ICLR 2026) | [2509.04259](https://arxiv.org/abs/2509.04259) | — | 05 |
+| | Pang et al., *Iterative Reasoning Preference Optimization* (NeurIPS 2024): DPO plus a length-normalised NLL term on the chosen answer | [2404.19733](https://arxiv.org/abs/2404.19733) | — | 13 |
+| | Touvron et al., *Llama 2: Open Foundation and Fine-Tuned Chat Models* (2023): reward-model ranking loss with a rating margin, Sec. 3.2.2 and App. A.3.3 | [2307.09288](https://arxiv.org/abs/2307.09288) | — | 13 |
+| | Röttger et al., *XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in LLMs* (NAACL 2024) | [2308.01263](https://arxiv.org/abs/2308.01263) | — | 12 |
 
 ### Misfiled papers
 
@@ -449,6 +456,7 @@ Recent papers picked up by the weekly [DAIR](https://github.com/dair-ai/AI-Paper
 |---|---|
 | Lilian Weng, [*Reward Hacking in Reinforcement Learning*](https://lilianweng.github.io/posts/2024-11-28-reward-hacking/) | 01, 02 |
 | Hugging Face blog, [*Illustrating RLHF*](https://huggingface.co/blog/rlhf) | 02 |
+| `Valen-Team/Roller` ([`src/roller/compaction_sft.py`](https://github.com/Valen-Team/Roller/blob/c6f0b9d83550/src/roller/compaction_sft.py), [`trajectory_audit.py`](https://github.com/Valen-Team/Roller/blob/c6f0b9d83550/src/roller/trajectory_audit.py), commit c6f0b9d83550): segmented SFT records with a `target_start_index` mask; the project's correctness claims are self-reported | 07b |
 
 ## Gaps
 

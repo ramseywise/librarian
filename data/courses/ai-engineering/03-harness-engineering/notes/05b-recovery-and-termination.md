@@ -160,6 +160,7 @@ What a budget buys is feedback, not tokens. Zhang et al. ([arXiv:2605.29682](htt
 - **Retrying a refusal or a bad spec.** Symptom: three identical failures and a growing bill. Fix: use the retry taxonomy. Never retry a refusal. After two failed retries, treat the problem as a bad spec, since a third attempt adds no information.
 - **A retry budget per tool.** Symptom: five tools with three retries each become fifteen attempts. Fix: budget per invocation, with a circuit breaker after 5 consecutive failures and a 60s cooldown.
 - **Treating error handling as free.** Symptom: an error path calls the LLM, fails, and cascades. Before Claude Code's compaction breaker, which now trips after 3 consecutive failures, one session failed more than 3,000 times in a row. Fix: every recovery path gets a ceiling set from data.
+- **Fallback state on a shared object.** Symptom: one provider error moves every later request, from every user, to the weaker model, and nothing moves it back. In `FareedKhan-dev/production-grade-agentic-system`, the fallback index (`_current_model_index`) lives on one process-wide `llm_service` object, and the switch advances it (circularly) and never resets it to the primary on its own (`src/services/llm_provider.py:179-208,285-315,341`, read, not reproduced, at `d778f208bd61`). Fix: keep the choice per call, or give it an expiry so the primary is tried again.
 
 ## Try it
 

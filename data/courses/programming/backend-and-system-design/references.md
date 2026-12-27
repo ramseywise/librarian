@@ -131,6 +131,7 @@ These are the standard books on the subject. They weren't available to read, so 
 | [OpenTelemetry, Traces](https://opentelemetry.io/docs/concepts/signals/traces/) | Page | [07](notes/07-reliability-under-load.md) |
 | [OpenTelemetry, Sampling](https://opentelemetry.io/docs/concepts/sampling/) | Page | [07](notes/07-reliability-under-load.md) |
 | [OpenTelemetry, Semantic conventions for HTTP metrics](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/) | Page | [07](notes/07-reliability-under-load.md) |
+| [FareedKhan-dev, production-grade-agentic-system](https://github.com/FareedKhan-dev/production-grade-agentic-system) | Parts at `d778f208bd61`: `scripts/fake_llm.py`, `docker-compose.load.yml`, `scripts/stress_test.py`, the README's stress-testing section, `src/system/middleware.py`. Read only; nothing was run. Its numbers are the repo's own (self-reported) | [07](notes/07-reliability-under-load.md) |
 | [W3C, Trace Context](https://www.w3.org/TR/trace-context/) | Parts: the traceparent header | [07](notes/07-reliability-under-load.md) |
 
 ## Containers, delivery and deployment

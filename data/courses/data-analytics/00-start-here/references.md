@@ -25,7 +25,7 @@ source: learn-ai-engineering/data-analytics/references.md
 | | VanderPlas, *Python Data Science Handbook* (O'Reilly) | [PDF](sources/Python_Datascience.pdf) · [online](https://jakevdp.github.io/PythonDataScienceHandbook/) | 01, 05 |
 | ★ | Bruce & Bruce, *Practical Statistics for Data Scientists* (O'Reilly, 2017) | [PDF](sources/Practical_Statistics_for_Data_Scientist.pdf) | 02, 03, 06 |
 | ★ | Reinhart, *Statistics Done Wrong* (No Starch, 2015) | [PDF](sources/Alex_Reinhart-Statistics_Done_Wrong-EN.pdf) | 02, 03 |
-| | Downey, *Think Stats* and *Think Bayes* (Green Tea Press; CC BY-NC) | [Think Stats](sources/thinkstats.pdf) · [3rd ed. online](https://allendowney.github.io/ThinkStats/) · [Think Bayes](sources/think_bayes.pdf) | 02, 04 |
+| | Downey, *Think Stats* and *Think Bayes* (Green Tea Press; CC BY-NC) | [Think Stats, 2011 edition](sources/thinkstats.pdf) (the chapter numbers the notes cite) · [3rd ed. online](https://allendowney.github.io/ThinkStats/) (different numbering; crosswalk in 02-probability-and-statistics/references.md) · [Think Bayes](sources/think_bayes.pdf) | 02, 04 |
 | | James, Witten, Hastie, Tibshirani & Taylor, *An Introduction to Statistical Learning with Applications in Python* (Springer, 2023) | [PDF](sources/An-Introduction-to-Statistical-Learning-with-Applications-in-Python.pdf) · [site](https://www.statlearning.com/) | 02 |
 | | Efron & Hastie, *Computer Age Statistical Inference* (Cambridge, 2016) | [PDF](sources/computer%20age%20statistical%20inference.pdf) | 02, 04 |
 | | Blitzstein & Hwang, *Introduction to Probability* (2nd ed., 2019); free PDF, not held here | [probabilitybook.net](http://probabilitybook.net/) | 02 |

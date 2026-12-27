@@ -147,6 +147,15 @@ production failure → triage (real failure, or eval bug?) → label with taxono
 
 OpenAI recommends keeping two pools: a **regression suite** of known, fixed failures that must keep passing, and a rolling **discovery set** of new production failures that shows where the system currently breaks.
 
+**Replay the first attempt before you keep the row.** A new check has to fail on the output it was written for. [agent-eval-loop](https://github.com/relai-ai/agent-eval-loop/blob/81ce23265364/skills/coding-evals/references/sources.md) (relai-ai, a coding-eval plugin; its own guidance, read not run, self-reported) applies the first commit of a corrected piece of work to the starting code, runs the fix's tests against it, and confirms the failure concerns the corrected behavior (`sources.md` lines 77-84). If the first attempt passes, "the task misses the correction", and the plugin offers to keep it as an ordinary task, revise the request or drop it, and says "Never tune tests just to force failure". Its task format also adds any recorded first attempt as a control that must score 0 (`task-format.md` lines 120-121). The same step carries over to a production failure:
+
+```python
+bad = {"reply": "I've issued your refund of 20 EUR.", "refund_rows": 0}   # the original bad output
+print(check(bad))   # expected: False. If True, the check misses the failure
+```
+
+If the check passes the bad output, it doesn't test that failure: keep the case as an ordinary row, or rewrite the request, and don't bend the check until it fails. The [replay exercise](../practice/replay_first_attempt.py) runs it on two candidate checks.
+
 ---
 
 ## Coverage and balance
@@ -332,6 +341,14 @@ Pitfalls about held-out splits, mutable references and public benchmark labels a
    <details><summary>Answer</summary>
 
    Demand analysis uses `all_gt`, retrieval MRR uses `retrieval_eligible_gt`, and the judge uses `quality_sample`, a deterministic and cost-capped sample that keeps its eligibility labels.
+
+   </details>
+
+4. A reply says "I've issued your refund of 20 EUR." but the database has no refund row. A check that looks for the word "refund" in the reply is proposed for this failure. Do you keep the row? Run the [replay exercise](../practice/replay_first_attempt.py) (`cd practice && uv run replay_first_attempt.py`).
+
+   <details><summary>Answer</summary>
+
+   Not with that check. It returns `True` on the bad output, so it misses the failure. Real output: `check_words: bad=True fixed=True -> MISSES the failure`. The state check (a refund claim needs a refund row) returns `False` on the bad output and `True` on the fix: `check_state: bad=False fixed=True -> KEEP`. The script's assertions fail if either behaviour changes.
 
    </details>
 

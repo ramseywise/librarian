@@ -22,6 +22,10 @@ sources:
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC3531800/
 - practice/parts_catalogue.py (generated catalogue)
 - practice/ledger_reconciliation_lab.py (generated books)
+- practice/04_survivorship_lab.py (generated ledger)
+- practice/04_blocking_keys_lab.py (generated ledger)
+- https://github.com/benseverndev-oss/goldenmatch/blob/5d10c1f6ebba1b0cac3b3709373bbc8aa9eff23f/packages/python/goldenmatch/goldenmatch/core/golden.py
+- https://github.com/benseverndev-oss/goldenmatch/blob/5d10c1f6ebba1b0cac3b3709373bbc8aa9eff23f/packages/python/goldenmatch/goldenmatch/core/blocking_pass_selection.py
 confidence: high
 cleaned: 2026-11-03
 source: learn-ai-engineering/data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank.md
@@ -116,6 +120,28 @@ amount tol, name min, candidates per line, recall
 ```
 
 Going from 44 to 78 candidates buys 0.33 of a point of recall. From 157 to 250 buys nothing. The date window alone keeps every link, so the ones still missing fail on the other keys: a split amount, a hidden name and no reference. Widening thresholds can't reach them, and only a new kind of key could.
+
+**Adding and dropping blocking keys.** The sweep above turns thresholds on one blocker. A different question is whether a whole pass earns its place. [`04_blocking_keys_lab.py`](../practice/04_blocking_keys_lab.py) tests three keys inside the 120-day window on the same seed-0 ledger: amount within 3%, a reference with at least 5 digits agreeing, and a name prefix (the first four letters of the bank text equal the first four of the supplier's name). It counts the pairs and the true links each key adds, in that order.
+
+```text
+window pairs 3,614,233  true links 4,268
+
+added in order: new pairs and new true links beyond the keys before it
+key             pairs  new pairs  new links  recall
+amount         68,305     68,305      3,200  0.7498
+reference       1,755        312        250  0.8083
+name prefix    74,136     66,362        660  0.9630
+
+left out one at a time: what the other two lose
+dropped      pairs left pairs saved links lost  recall
+amount           74,584      60,395        400  0.8693
+reference       134,859         120         58  0.9494
+name prefix      68,617      66,362        660  0.8083
+```
+
+The rule: **measure each pass's recall on labelled links, not its pair count.** The reference key adds 312 pairs, which looks like noise, and 250 of them are true links. The name prefix adds 66,362 pairs for 660 links, about one in a hundred. Counting pairs alone would call the first pass worthless and the third merely expensive, and it would never tell you that dropping the amount key costs 400 links only because the name prefix covers most of what it found. The table depends on order, so read the second half before cutting a pass. Whether 660 links are worth 66,362 comparisons is a price question, the one [DS 01/13](../../01-classical-ml/notes/13-automate-review-or-reject.md) prices. Note that these keys are not the note's own blocker, which uses a name similarity and not a prefix, so the recall values differ from the first table.
+
+The multi-pass blocking in goldenmatch (MIT) makes the same point from the other side. Its pass-selection module says a date-of-birth pass on the Febrl4 benchmark adds few pairs but +8.5 points of recall for about 1.7K pairs, and a surname[:5] pass is about 0.5% weak-positive (self-reported, goldenmatch's own measurement, not checked here). Labels are rarely free, so it ranks passes by an unsupervised proxy; we measure with the labels the generator gives us.
 
 ## Scoring a pair: Fellegi and Sunter
 
@@ -332,6 +358,38 @@ Choosing where to stand on that curve is a business decision based on the price 
 
 **A link is also a posting.** A wrong link still balances, so a trial balance can't see it. [`ledger_reconciliation_lab.py`](../practice/ledger_reconciliation_lab.py) posts generated lines into a double-entry book with invented VAT. There, per-line top picks leave 149 of 900 invoices overpaid and the period close refuses. Searching each supplier's open invoices behind a gate cuts wrong posts from 210 to 4, sending 278 of 968 lines to a person.
 
+## What the merged record keeps
+
+Linking records is half the job. The other half is the merged record, which needs one value per field when the linked records disagree. Choosing it is called **survivorship**, and the chosen record the golden record. On our ledger the clash is easy to see. One supplier appears as the master name on its invoices and as a different bank label on each payment: truncated, upper-cased, missing the legal suffix, sometimes with a typing slip, sometimes with the invoice reference typed after it.
+
+[`04_survivorship_lab.py`](../practice/04_survivorship_lab.py) builds that cluster for every supplier with at least 3 paid single or part-payment lines (273 suppliers on seed 0, 13.6 bank labels each on average) and applies six rules. A winner counts as **faithful** if it is the master name or a clean upper-case prefix of it, with no reference, typo or processor code attached.
+
+```text
+rule                              faithful   null
+most recent                          0.381  0.000
+longest                              0.026  0.000
+majority                             0.656  0.000
+first non-null                       0.319  0.000
+unanimous or null                    0.004  0.996
+source priority bank>invoice         0.319  0.000
+source priority invoice>bank         1.000  0.000
+```
+
+| Rule | Keeps | One failure, from this ledger |
+|---|---|---|
+| Most recent | The value from the newest record | The last payer typed a reference after the name: it keeps `OSTTOR TOOLING INV 984735` for `Osttor Tooling BV`. Recency says nothing about quality. |
+| Longest | The value with the most characters | Name plus invoice reference wins: `VELVEN FREIGHT BV RE 162245` beats `VELVEN FREIGHT BV`. Only 2.6% of winners were faithful, because a reference makes a label long. |
+| Majority | The value most members share | Labels are mostly different spellings, so ties are common and decide by order: the winner for `Velven Freight BV` was the typo `VELEVN FREIGHT BV`, in a cluster of four labels with no repeats. |
+| Source priority | The value from the most trusted source | Only as good as the ranking. Invoice first is faithful every time and bank first is 0.319, the same rule with the order reversed. |
+| First non-null | The first value that isn't missing | Keeps whatever arrived first, including a typo: 0.319. Fine for a field nobody mistypes, wrong for a name. |
+| Unanimous or null | The value if every member agrees, else nothing | Emits nothing for 99.6% of suppliers here. That's the point for a medical ID, where a wrong value is worse than a blank, and useless for a free-text name. |
+
+No rule wins everywhere. Each one encodes a belief about where errors come from, and the faithful share only measures how well that belief fits this field. A name is a field where the source is the best clue. A phone number would favour recency and a postcode a lookup.
+
+A **confidence-weighted vote** weights each member's vote by how sure we are it belongs in the cluster. Three records linked at 0.55 each give 1.65 for `ACME LTD`. Two linked at 0.91 give 1.82 for `ACME LIMITED`, so the minority spelling wins where a plain count of 3 to 2 would not. goldenmatch's `confidence_majority` strategy (MIT; read, not run) is described as doing this, with a docstring example of the same shape. Its code sums the score of each agreeing pair of members, and a group of 3 has 3 pairs where a group of 2 has 1. On the same numbers that is 1.65 against 0.91, and the majority wins, contrary to the docstring. Check which of the two your library does before relying on it, and say so when you document the choice.
+
+Whichever rule you pick, **store the losing candidates so a merge can be undone.** goldenmatch's `FieldProvenance` keeps a `candidates` list for the rejected values. The last block of the script does the same in a few lines: the winner, the rule that chose it and every candidate with its source and day. When a reviewer says the wrong name survived, the stored candidates let you re-run another rule over the same inputs without going back to the sources. In the script the "most recent" winner was `VELVEN FREIGHT BV` and the re-run with invoice priority gave `Velven Freight BV`. A merge that discards its inputs can only be fixed by hand.
+
 ## Splitting pairs without leaking the answer
 
 We split the ledger by time because production meets tomorrow's bank lines. From here we switch to a generated parts catalogue, where the thing you hold out is a pair and each record can sit in many pairs. Put the matches A-B and B-C in training and A-C in test, and the answer to A-C is implied before the model reads a word.
@@ -524,6 +582,7 @@ No, all three balance. The close's invoice-level checks notice: 149 invoices ove
 | When would you use a language model? | On messy text at scale, as a cross-encoder pair score or feature. Ditto's authors warn it may fit numeric-heavy tasks poorly, and it needs labels. |
 | How do you split pairs for a matcher? | Close the labels into groups, assign whole groups to sides, then block inside each side. Keep look-alikes together: holding out parts overstated our similarity model by 0.131, specs by 0.012. |
 | Why not tune on pair F1 before merging? | Closure chains the errors. Tuned on pair F1 we got a group F1 of 0.332 and a group of about 69 records. Tuned on group F1, 0.620. |
+| How do you pick the merged record's value when linked records disagree? | A survivorship rule per field: most recent, longest, majority, source priority, first non-null or unanimous-or-null. None wins everywhere (on supplier names the faithful share ran from 0.03 to 1.00), so choose by where the field's errors come from, and store the losing candidates so a merge can be undone. |
 | Similar versus interchangeable? | Similar means same family and dimensions. Interchangeable means same spec, safe to swap. Text rewards both, so the score proposes, extracted attributes decide, and unread ones go to a person. |
 
 ## Next

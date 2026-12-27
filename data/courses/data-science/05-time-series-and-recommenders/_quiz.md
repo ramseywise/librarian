@@ -1,6 +1,6 @@
 ---
 title: '05 — Time series and recommenders: multiple choice and worked problems'
-summary: Interview-style questions on this module, 3 multiple choice and 2 worked problems with a numeric answer.
+summary: Interview-style questions on this module, 4 multiple choice and 2 worked problems with a numeric answer.
 questions:
 - id: r6
   depth: core
@@ -38,6 +38,23 @@ questions:
   answer: 'It has no true negatives: an item never clicked is not known to be disliked'
   explanation: Clicks and views are plentiful but only positive. Missing entries are treated as weak negatives or
     sampled, with a confidence weight.
+- id: w33
+  depth: core
+  topic: blocking
+  prompt: 'Three blocking passes run inside one date window. Dropping amount saves 60,395 pairs and loses 400 true
+    links, dropping name prefix saves 66,362 pairs and loses 660, and dropping reference saves 120 pairs and loses 58.
+    Which pass is cheapest to drop, in true links lost per pair saved?'
+  options:
+  - Reference, because it adds the fewest pairs
+  - Name prefix, because it saves the most pairs
+  - Amount, about 151 pairs saved per link lost
+  - None, because every pass adds some true links
+  answer: Amount, about 151 pairs saved per link lost
+  explanation: 'Judge a pass by the labelled links it adds and not by its pair count. 60,395 / 400 = 151, 66,362 / 660
+    = 100.6 and 120 / 58 = 2.1 pairs saved per link lost. Amount is cheapest here only because the name prefix covers
+    most of what it found. Added first it finds 3,200 links, so read the leave-one-out table, and treat the
+    last option as a price question, not a rule.'
+  lesson: data-science/05-time-series-and-recommenders/notes/04-entity-matching-and-learning-to-rank
 - id: w31
   depth: core
   topic: mrr

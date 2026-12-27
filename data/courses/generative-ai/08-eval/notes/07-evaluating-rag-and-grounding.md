@@ -91,7 +91,7 @@ flowchart LR
 
 | Metric | Definition | Use when |
 |---|---|---|
-| **Hit rate@k** | Fraction of queries with ≥ 1 relevant doc in top k | One good source is enough |
+| **Hit rate@k** | Fraction of queries with ≥ 1 relevant doc in top k | One good source is enough. The definition of a hit moves the number: agentmemory (self-reported, its own runs, one system) scored "any gold session in the top 5" at 95.2% on 500 LongMemEval-S questions and "all required sources in the top 5" at 87.02% (409 of 470 answerable questions) on a different build and pipeline ([LONGMEMEVAL.md:3-19](https://github.com/rohitg00/agentmemory/blob/35666b14b03e/benchmark/LONGMEMEVAL.md#L3-L19), [2026-12-15-retrieval.md:66-76](https://github.com/rohitg00/agentmemory/blob/35666b14b03e/docs/benchmarks/2026-12-15-retrieval.md#L66-L76); more in [memory 06b](../../../ai-engineering/02-context-engineering/notes/06b-memory-architectures.md#pitfalls)) |
 | **Recall@k** | Relevant docs in top k ÷ all relevant docs | The answer needs several sources |
 | **Precision@k** | Relevant docs in top k ÷ k | Context window is tight; noise hurts |
 | **MRR** | Mean of 1 / rank of first relevant doc | Users (or the model) read top-down |

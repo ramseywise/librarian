@@ -14,7 +14,7 @@ sources:
 - https://www.statsmodels.org/stable/index.html
 - McKinney, Python for Data Analysis (O'Reilly, 2nd ed., 2017) (ch. 13, Introduction to Modeling Libraries in Python)
 - https://doi.org/10.3368/jhr.50.2.317 (Cameron and Miller, J. Human Resources, 2015; authors' draft read)
-- Downey, Think Stats (Green Tea Press, 2011), https://allendowney.github.io/ThinkStats/ (ch. 9, Correlation)
+- Downey, Think Stats (Green Tea Press, 2011, 1st edition), https://greenteapress.com/thinkstats/thinkstats.pdf (ch. 9, Correlation)
 - Reinhart, Statistics Done Wrong (No Starch, 2015) (ch. 7, Continuity Errors; ch. 8, Model Abuse)
 confidence: high
 cleaned: 2026-11-08
@@ -211,7 +211,7 @@ joint p for the interactions: 0.396
 
 The effect on desktop (the baseline) is 0.87, on mobile 0.87 + 0.79 and on tablet 0.87 + 1.11. They look different, yet the joint test gives p = 0.40, so the data do not distinguish them. Test the interaction, as opposed to noticing that one segment is significant and another is not. The same book shows an interaction that is large: price per extra square foot is $177 in the cheapest zip-code group and $447 in the dearest, a factor of almost 2.7, and the dearest group alone adds almost $340,000 as a main effect (*Practical Statistics*, ch. 4). Interaction estimates also have larger standard errors than main effects, so experiments rarely have the power to detect them.
 
-The simple-regression algebra behind this table is short, and *Think Stats* gives it in one place (ch. 9). With one predictor the least-squares slope is β = Cov(X, Y) / Var(X) and the intercept is α = ȳ − β·x̄. R² equals ρ², the square of Pearson's correlation, and it is 1 − Var(residual) / Var(Y): the share of the mean squared error removed compared with always guessing ȳ. So R² = 0.64 means the model cuts squared prediction error by 64%, a more careful wording than "explains 64% of the variability". The book notes least squares is the maximum likelihood fit when residuals are independent of x, normal, mean zero and of constant variance, and argues that computational convenience is no longer a reason to prefer squared loss over a cost function that matches the problem.
+The simple-regression algebra behind this table is short, and *Think Stats* 2011 gives it in one place (ch. 9). With one predictor the least-squares slope is β = Cov(X, Y) / Var(X) and the intercept is α = ȳ − β·x̄. R² equals ρ², the square of Pearson's correlation, and it is 1 − Var(residual) / Var(Y): the share of the mean squared error removed compared with always guessing ȳ. So R² = 0.64 means the model cuts squared prediction error by 64%, a more careful wording than "explains 64% of the variability". The book notes least squares is the maximum likelihood fit when residuals are independent of x, normal, mean zero and of constant variance, and argues that computational convenience is no longer a reason to prefer squared loss over a cost function that matches the problem.
 
 ## Diagnostics
 

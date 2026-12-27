@@ -10,3 +10,24 @@ examples:
     runs_offline: true
     verified_by: "cd 01-q-learning-treasure-hunt && uv run --with numpy python test_rl_learning.py --episodes 1000"
     licence: Apache-2.0
+  - path: "practice/02-grpo-toy-loop"
+    purpose: "A numpy toy GRPO loop: a softmax policy over five answers, a checker reward and the group-advantage loss, with tests that stub the sampler, reward and log-prob and assert a hand-computed loss; adapted from rasbt/reasoning-from-scratch ch06."
+    demonstrates:
+      - "notes/03b-grpo-and-gspo.md"
+      - "notes/08-reasoning-rl-deepseek-r1.md"
+    pattern: other
+    language: python
+    runs_offline: true
+    verified_by: "cd 02-grpo-toy-loop && uv run --script test_grpo_toy_loop.py && uv run --script grpo_toy_loop.py"
+    licence: Apache-2.0
+    depth: intro
+  - path: "practice/03-grpo-collapsed-log"
+    purpose: "A log-reading exercise on a real collapsed GRPO run: rows 1-110 of a committed metrics CSV and a script that prints the numbers the exercise asks about; data from rasbt/reasoning-from-scratch ch07."
+    demonstrates:
+      - "notes/10-engineering-rl-systems.md"
+    pattern: other
+    language: python
+    runs_offline: true
+    verified_by: "cd 03-grpo-collapsed-log && uv run --script read_log.py"
+    licence: Apache-2.0
+    depth: intro

@@ -51,6 +51,7 @@ sources:
 - W3C, Trace Context — https://www.w3.org/TR/trace-context/
 - gRPC, Deadlines — https://grpc.io/docs/guides/deadlines/
 - gRPC, Status codes — https://grpc.io/docs/guides/status-codes/
+- FareedKhan-dev, production-grade-agentic-system (scripts/fake_llm.py, scripts/stress_test.py, README stress-testing section, src/system/middleware.py) at d778f208bd61 — https://github.com/FareedKhan-dev/production-grade-agentic-system
 confidence: high
 cleaned: 2026-11-02
 source: learn-ai-engineering/programming/backend-and-system-design/notes/07-reliability-under-load.md
@@ -556,6 +557,55 @@ spans: 3  distinct trace ids: 1
 
 Keeping every trace costs too much, so systems [sample](https://opentelemetry.io/docs/concepts/sampling/). Head sampling decides at the start, cheaply, and tail sampling decides after the trace completes, so it can keep the slow and failed ones, which are the ones you need, at the cost of buffering. A low head-sample rate will miss exactly the rare slow requests you're chasing.
 
+## Load-testing your own code against a fake model
+
+A load test against a real model provider measures the provider: its rate limits, its latency and your bill. To measure *your* code, replace the model with a server that answers after exactly the same time on every request. Whatever latency is left over, above that floor, is yours.
+
+[`FareedKhan-dev/production-grade-agentic-system`](https://github.com/FareedKhan-dev/production-grade-agentic-system) does this with `scripts/fake_llm.py`, an OpenAI-compatible server that answers every chat request after one second, added to the stack by `docker-compose.load.yml` (read at `d778f208bd61`). Here is the same idea in a few lines, in-process so it runs anywhere. The fake model is a one-second sleep, and 200 users arrive at the same moment. The second run adds 5 ms of work that blocks the event loop to each request, a stand-in for something like a password hash run in the wrong place:
+
+```python
+import asyncio, time
+
+FAKE_MODEL_S = 1.0          # the fake model answers after exactly this long, every time
+
+async def fake_model():
+    await asyncio.sleep(FAKE_MODEL_S)
+
+async def handler(blocking_ms):
+    time.sleep(blocking_ms / 1000)      # our code: work that blocks the event loop
+    await fake_model()
+
+async def burst(users, blocking_ms):
+    t0 = time.perf_counter()            # every user starts at this moment
+
+    async def user():
+        await handler(blocking_ms)
+        return time.perf_counter() - t0
+
+    done = sorted(await asyncio.gather(*(user() for _ in range(users))))
+    return done[len(done) // 2], done[int(len(done) * 0.99) - 1]
+
+for blocking_ms in (0, 5):
+    p50, p99 = asyncio.run(burst(200, blocking_ms))
+    print(f"200 users, {blocking_ms} ms of blocking work each: p50 {p50:.2f}s  p99 {p99:.2f}s")
+```
+
+```text
+200 users, 0 ms of blocking work each: p50 1.00s  p99 1.00s
+200 users, 5 ms of blocking work each: p50 1.62s  p99 2.22s
+```
+
+The first line is the floor: nothing in our code, so the burst takes the model's one second. The second line is ours: 5 ms per request, queued 200 deep on one event loop, takes about 1.6 s at the median and 2.2 s at p99 instead of 1.0 s, about 0.6 s and 1.2 s added. (Timings vary a little run to run.)
+
+The project's own stress test runs this against a real HTTP stack: 1,500 simulated users log in, open a chat session and send one message, all at once, on one 4-vCPU cloud VM that also hosts the API, PostgreSQL, Prometheus and the fake model (`README.md`, "Architecture Stress Testing", and `scripts/stress_test.py:1-14`). Its first run failed for **610 of the 1,500 users** (self-reported: the project's own run, with the setup above and nobody else's repeat). After the file-descriptor fix below, a second run still failed 936 chats, and the keep-alive and table-race fixes closed the last few failures. The causes it reports make a saturation checklist worth running before you trust any load test:
+
+- **The file-descriptor limit.** Every open connection is a descriptor, and the container's default soft limit was 1,024, so connections dropped past about a thousand concurrent clients (self-reported). Raise `nofile`.
+- **A slow, CPU-heavy call in the default thread pool.** bcrypt (a deliberately slow password hash) shared asyncio's default thread pool with the database queries, so a burst of logins starved them and, in that second run, 936 chats failed waiting for a database connection, though the database never had more than 34 open (self-reported). Give such work a pool of its own.
+- **Keep-alive shorter than or equal to the client's.** uvicorn's 5-second default matched the HTTP client's 5 seconds, so a request could be sent on a socket the server was closing. Set the server's keep-alive longer than any client's or load balancer's.
+- **A first-use table-creation race.** A library that creates its tables on first use ran its `CREATE TABLE` twice under the burst. Create them at startup.
+
+One caveat applies to any burst like this one. All users start together and each waits for its answer before the next step, which is a closed loop: when the system stalls, the generator also stops sending, so the slow period is under-counted. This is *coordinated omission*, covered in the wiki page "Latency Percentiles, Tail Amplification and Coordinated Omission". Read a closed-loop p99 as a floor on what open-loop traffic would see.
+
 ## Debugging under load
 
 The method is hypothesis testing: [triage, examine, diagnose, test, cure](https://sre.google/sre-book/effective-troubleshooting/). Under load the first step has a special feature: in an incident, the first priority is to [stop the bleeding and restore service](https://sre.google/sre-book/managing-incidents/), while keeping evidence for later. A rollback that works before you understand why is a good outcome.
@@ -655,6 +705,7 @@ The choice depends on the RTO and RPO a business has decided on, and these shoul
 - **An unbounded queue.** It turns overload into a long outage of stale work. Queue limit < capacity × deadline.
 - **Averaging p99s.** One sick host hides. Sum histogram buckets, then compute.
 - **`user_id` in a metric label.** A time series per user. Keep labels low-cardinality and use traces for specifics.
+- **The raw URL path as an HTTP metric label.** Every session id in `/sessions/3f2a…` and every URL a scanner probes becomes its own time series. Label by route template (`/sessions/{session_id}`) and send every request that matched no route to one `unmatched` label; `production-grade-agentic-system` does this in `src/system/middleware.py:24-34,60-63` (read at `d778f208bd61`).
 - **A hedge without a budget.** Your tail fix adds to the overload when everything is slow.
 - **Degraded mode never exercised.** It will fail when you need it.
 - **Head sampling at 1% to debug the tail.** You drop nearly all of the slow traces you're after.

@@ -37,3 +37,12 @@ examples:
     runs_offline: true
     verified_by: "uv run judge_checks_and_critiques.py"
     licence: course
+  - path: "practice/replay_first_attempt.py"
+    purpose: "Replays a production failure's original bad output against two candidate checks to show which one fails on it and passes on the fix; standard library only."
+    demonstrates:
+      - "notes/03-eval-datasets.md"
+    pattern: eval
+    language: python
+    runs_offline: true
+    verified_by: "uv run replay_first_attempt.py"
+    licence: course

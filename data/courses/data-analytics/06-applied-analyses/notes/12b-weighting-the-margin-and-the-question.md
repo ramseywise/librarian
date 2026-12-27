@@ -28,6 +28,7 @@ sources:
 - https://link.springer.com/article/10.1007/s10459-010-9222-y (Norman, 2010, abstract only)
 - https://link.springer.com/article/10.1007/s11135-022-01489-4 (Lenzner et al., 2023)
 - https://census.gov/about/policies/quality/standards/appendixa2.html
+- https://allendowney.github.io/ThinkStats/chap13.html (Downey, Think Stats 3rd ed., ch. 13 Survival analysis, section Weighted Bootstrap; mirror read at commit 20a7729bbd7d)
 - practice/retail.py (Fernhill synthetic tables, run against this chapter's script)
 confidence: medium
 cleaned: 2026-11-08
@@ -221,6 +222,63 @@ Subgroups get wide fast: the referral margin is 9.2 points on 117 people. A gap 
 The three "if non-respondents" lines are a sensitivity check. In this frame the real gap works out at about 6 points (my arithmetic, from a mean raked estimate of 52.8% against 49.6% at a 46% response rate), and the second line is close to that.
 
 [AAPOR's code](https://aapor.org/standards-and-ethics/disclosure-standards/) (revised 2021) requires disclosure of "whether or not the reported sampling error or statistical analyses have been adjusted for the design effect", how weights were calculated, and the unweighted sample sizes behind subgroups. It allows precision measures for non-probability samples only with a description of the underlying model.
+
+## A bootstrap interval for a weighted estimate
+
+The margin above leans on a formula (the plain margin times deft). The bootstrap from [chapter 4 of the statistics module](../../02-probability-and-statistics/notes/04-estimation.md#the-bootstrap) gives a second route, but only if the resampling respects the weights. A bootstrap that draws every row with equal probability reproduces the sample, so its interval is an interval for the unweighted sample mean: it can be tight and still be about the wrong quantity. The fix, which Downey uses for the NSFG's `finalwgt` column (*Think Stats*, 3rd edition, ch. 13 (Survival analysis), section "Weighted Bootstrap"), is to resample rows with probability proportional to their weight, separately inside each stratum (he resamples within each survey cycle), so each resample is a draw from the population the weights describe.
+
+One point the NSFG example does not need, and ours does: inside a stratum the weighted resample is already self-weighting, but the strata themselves have different sample sizes, so combine them by the population each one stands for, not by their row counts. The code below builds its own panel. The population is 60,000 customers in three regions with a known satisfaction rate. The panel oversamples the north, and satisfied customers join it about twice as often as unsatisfied ones (1.5 against 0.7 times the base rate), so the panel is biased in two ways and the weight, one over the chance of being in the panel, is what repairs it. It prints the unweighted bootstrap interval and the weighted one side by side, 2,000 resamples each, seed fixed:
+
+```python
+import numpy as np
+import pandas as pd
+rng = np.random.default_rng(12)
+
+
+# A population of 60,000 customers in three regions; y = satisfied (1) or not (0).
+pop = pd.DataFrame({"region": rng.choice(["north", "south", "west"], 60_000, p=[0.2, 0.5, 0.3])})
+p_sat = pop.region.map({"north": 0.65, "south": 0.45, "west": 0.35})
+pop["y"] = (rng.random(len(pop)) < p_sat).astype(int)
+
+# The panel oversamples the north, and satisfied people answer more often.
+# Weight = 1 / (chance of being in the panel).
+p_in = pop.region.map({"north": 0.04, "south": 0.01, "west": 0.015}) * np.where(pop.y == 1, 1.5, 0.7)
+panel = pop[rng.random(len(pop)) < p_in].copy()
+panel["w"] = 1 / p_in[panel.index]
+
+region_total = panel.groupby("region").w.sum()  # population each region stands for
+
+def weighted_boot(df, rng):
+    """Resample rows with probability proportional to weight, within each region,
+    then combine the regions by the population each one stands for."""
+    means = {k: g.sample(len(g), weights=g.w, replace=True, random_state=rng).y.mean() for k, g in df.groupby("region")}
+    return sum(means[k] * region_total[k] for k in means) / region_total.sum()
+
+def plain_boot(df, rng):
+    """Resample rows with equal probability, within each region; plain mean."""
+    return pd.concat([g.sample(len(g), replace=True, random_state=rng) for _, g in df.groupby("region")]).y.mean()
+
+B = 2_000
+unw = [plain_boot(panel, rng) for _ in range(B)]
+wtd = [weighted_boot(panel, rng) for _ in range(B)]
+ci = lambda x: np.percentile(x, [2.5, 97.5]).round(3)
+
+print(f"panel rows {len(panel)}, effective n {panel.w.sum()**2 / (panel.w**2).sum():.0f}")
+print(f"population truth      {pop.y.mean():.3f}")
+print(f"unweighted mean       {panel.y.mean():.3f}   95% CI {ci(unw)}  width {np.ptp(ci(unw)):.3f}")
+print(f"weighted mean         {np.average(panel.y, weights=panel.w):.3f}   95% CI {ci(wtd)}  width {np.ptp(ci(wtd)):.3f}")
+```
+
+```text
+panel rows 1156, effective n 716
+population truth      0.463
+unweighted mean       0.687   95% CI [0.66  0.714]  width 0.054
+weighted mean         0.446   95% CI [0.412 0.479]  width 0.067
+```
+
+Read the two lines. The unweighted interval is narrow and centred on 0.687, nowhere near the population's 0.463: it measures the panel, not the customers. The weighted interval is centred on 0.446 and covers the truth, and it is wider (0.067 against 0.054), because the panel's effective sample is 716 rows, not 1,156. The width ratio, 1.24, is close to the square root of 1,156 / 716, which is 1.27, the deft from the Kish formula above. That agreement is the check: the two routes to a design-adjusted margin land in the same place. One run shows the mechanism, not coverage; to claim coverage, repeat the whole panel draw several hundred times, as the 400-survey run above does.
+
+This is a shortcut, not a design-based variance. It treats the weights as fixed numbers, so it ignores the uncertainty in how they were estimated (a raking or nonresponse model fitted on the same panel). It does not model clustering, finite-population corrections or calibration to known totals. A published survey with a complex design needs replicate weights (jackknife or balanced repeated replication) or Taylor linearisation, which the statistical agency's documentation supplies. Use the weighted bootstrap for a quick interval on your own panel, and as a check on a formula.
 
 ## The question itself: measurement error
 

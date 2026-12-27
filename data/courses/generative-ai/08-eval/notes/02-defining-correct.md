@@ -185,6 +185,8 @@ Change log: | version | date | change | reason |
 
 **Count** comes from the latest coding pass. **Cost** comes from the cost-of-error answer in your success criteria. Count × cost decides which failures get a grader first. The change log matters because dashboards aggregate by label name.
 
+The benchmark-level form of the `infra_error` question, whether a timeout is told from a wrong answer, is one line of the [fair-benchmark checklist in 06c](06c-agent-suites-and-environment-hygiene.md#checklist).
+
 ---
 
 ## Positive and negative cases

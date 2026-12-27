@@ -270,6 +270,7 @@ KodeKloud's six traps, with two more from this note's exit and self-modification
 | **Unsafe autonomy** | Risky commands or sweeping edits | Narrow the write scope; human approval for dangerous steps |
 | **Comprehension debt** | Scores are green, nobody understands the output | Read and review output regularly. The score is not understanding |
 | **Treating a cap as success** | The run stops at N passes and reports done | The iteration cap escalates; only the scorekeeper confirms the goal |
+| **Gating the next step on this run's report** | A run commits, then fails (or its report is lost); the next cycle sees no new commits and skips review and merge, stranding the branch | Ask the repository, not the report: gate review and merge on whether the branch is ahead of the target and the tests pass *now*. [mattpocock/sandcastle](https://github.com/mattpocock/sandcastle)'s own loop does this with `git rev-list --count HEAD..branch` (`.sandcastle/run.ts`, `isAheadOfHead`), and its `AgentError` carries the `commits` made before the failure (`docs/guide/errors.md`), both read at `5c27fb12bd27`. Finished work kept across a failed section is the same idea as in [Topologies](../../03-harness-engineering/notes/07-orchestration.md#topologies) |
 | **Letting tool output become instructions** | An injected web page, summarized as "experience", fires in every later session | Treat raw output as evidence, and keep changes in a candidate area that serves no traffic until reviewed |
 
 ## Try it
