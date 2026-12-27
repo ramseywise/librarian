@@ -67,7 +67,7 @@ examples:
   - path: "practice/04_survivorship_lab.py"
     purpose: "Six survivorship rules for the merged supplier name, the confidence-weighted vote and a stored-candidates undo, on the generated ledger."
     demonstrates:
-      - "notes/04-entity-matching-and-learning-to-rank.md"
+      - "notes/04c-after-the-match-golden-records-and-leak-free-splits.md"
     pattern: analysis
     language: python
     runs_offline: true
@@ -86,6 +86,7 @@ examples:
     purpose: "Splitting pairs and similar versus interchangeable parts on a seeded generated catalogue (about two minutes)."
     demonstrates:
       - "notes/04-entity-matching-and-learning-to-rank.md"
+      - "notes/04c-after-the-match-golden-records-and-leak-free-splits.md"
     pattern: analysis
     language: python
     runs_offline: true
@@ -188,6 +189,7 @@ examples:
     purpose: "Seeded generated parts catalogue with known ground truth for pair matching and benchmark design; imported, not run on its own."
     demonstrates:
       - "notes/04-entity-matching-and-learning-to-rank.md"
+      - "notes/04c-after-the-match-golden-records-and-leak-free-splits.md"
     pattern: other
     language: python
     runs_offline: true

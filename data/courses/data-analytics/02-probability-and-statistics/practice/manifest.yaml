@@ -8,8 +8,8 @@ examples:
       - "notes/05-hypothesis-testing.md"
     pattern: analysis
     language: jupyter
-    runs_offline: false
-    verified_by: none
+    runs_offline: true
+    verified_by: "uv run librarian courses check smoke-labs data-analytics/02-probability-and-statistics/practice --pattern 5-statistical-analysis.md"
     licence: course
   - path: "practice/ch07_data_generating_process.py"
     purpose: "Simulated datasets with known truth showing how fit, specification and generalisation affect which estimates recover the true parameters."

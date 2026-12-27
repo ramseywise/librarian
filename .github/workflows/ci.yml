@@ -91,6 +91,9 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv run --no-project python scripts/check_versions.py
+      # A number repeated across docs and evals/run_eval.py must agree (docs/number-claims.json).
+      - name: Repeated numbers agree across surfaces
+        run: uv run --no-project python scripts/check_number_claims.py
 
   course-checks:
     # Course checks that pass on a clean checkout of tracked files, so a lesson that breaks one

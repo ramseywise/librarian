@@ -444,4 +444,4 @@ For 80% of orders to pass, each line must clear the gate with probability $0.8^{
 
 ## Next
 
-We matched on character overlap here. [Learning a similarity function](05-learning-a-similarity-function.md) shows when a trained encoder is worth the trouble, and what it still can't know.
+[After the match](04c-after-the-match-golden-records-and-leak-free-splits.md) merges linked records and splits pairs without leaking the answer. We matched on character overlap here. [Learning a similarity function](05-learning-a-similarity-function.md) shows when a trained encoder is worth the trouble, and what it still can't know.

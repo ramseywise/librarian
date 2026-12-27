@@ -6,8 +6,8 @@ examples:
       - "notes/01-series-and-dataframe.md"
     pattern: analysis
     language: jupyter
-    runs_offline: false
-    verified_by: none
+    runs_offline: true
+    verified_by: "uv run librarian courses check smoke-labs data-analytics/01-python-for-data-analysis/practice --pattern 1-overview.md"
     licence: course
   - path: "practice/2-texts.md"
     purpose: "Notebook on loading, writing and parsing text files, with a regular-expression primer."
@@ -25,8 +25,8 @@ examples:
       - "notes/03-indexing-and-selection.md"
     pattern: analysis
     language: jupyter
-    runs_offline: false
-    verified_by: none
+    runs_offline: true
+    verified_by: "uv run librarian courses check smoke-labs data-analytics/01-python-for-data-analysis/practice --pattern 3-arrays.md"
     licence: course
   - path: "practice/4-dataframes.md"
     purpose: "Notebook on pandas Series versus DataFrame, descriptive functions, indexing, sorting, slicing and joins."
@@ -34,8 +34,8 @@ examples:
       - "notes/04-reshaping-and-joins.md"
     pattern: analysis
     language: jupyter
-    runs_offline: false
-    verified_by: none
+    runs_offline: true
+    verified_by: "uv run librarian courses check smoke-labs data-analytics/01-python-for-data-analysis/practice --pattern 4-dataframes.md"
     licence: course
   - path: "practice/5-plotting.md"
     purpose: "Notebook on basic plotting and visualisation with matplotlib and seaborn; its chapter moved to data-analytics/05-visualisation-and-storytelling/notes/01b-plotting-your-own-data.md."
