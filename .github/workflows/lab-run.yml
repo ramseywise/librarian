@@ -22,8 +22,8 @@ on:
       result:
         description: "Report this result whatever the labs do (to test the issue open/close)"
         type: choice
-        options: ["", failure, success]
-        default: ""
+        options: [labs, failure, success]
+        default: labs
 
 concurrency:
   group: lab-run
@@ -89,7 +89,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      RESULT: ${{ inputs.result || needs.labs.result }}
+      RESULT: ${{ (inputs.result == 'failure' || inputs.result == 'success') && inputs.result || needs.labs.result }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Open, update or close the lab-run issue
