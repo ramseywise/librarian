@@ -112,8 +112,12 @@ def test_form_table_is_report_only() -> None:
 
 
 def _copy_golden(tmp_path: Path) -> tuple[Path, Path]:
+    """The real golden file with its labels removed, in the golden files' own format."""
     golden = tmp_path / "golden.json"
-    golden.write_bytes((EVALS / "golden_wiki_uniform.json").read_bytes())
+    entries = json.loads((EVALS / "golden_wiki_uniform.json").read_text())
+    for e in entries:
+        e.pop("form", None)
+    golden.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return golden, tmp_path / "sheet.csv"
 
 

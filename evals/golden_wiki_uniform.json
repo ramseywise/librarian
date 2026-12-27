@@ -9,7 +9,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-002",
@@ -21,7 +22,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-003",
@@ -33,7 +35,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-005",
@@ -45,7 +48,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-007",
@@ -57,7 +61,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-008",
@@ -69,7 +74,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-010",
@@ -81,7 +87,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-011",
@@ -93,7 +100,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-012",
@@ -105,7 +113,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-013",
@@ -117,7 +126,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-014",
@@ -129,7 +139,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-015",
@@ -141,7 +152,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-016",
@@ -153,7 +165,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-018",
@@ -165,7 +178,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
   },
   {
     "id": "uniform-021",
@@ -177,7 +191,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-023",
@@ -189,7 +204,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-026",
@@ -201,7 +217,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-030",
@@ -213,7 +230,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-032",
@@ -225,7 +243,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-034",
@@ -237,7 +256,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-038",
@@ -249,7 +269,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-039",
@@ -261,7 +282,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-040",
@@ -273,7 +295,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-041",
@@ -285,7 +308,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-042",
@@ -297,7 +321,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-043",
@@ -309,7 +334,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-044",
@@ -321,7 +347,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-046",
@@ -333,7 +360,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-047",
@@ -345,7 +373,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-049",
@@ -357,7 +386,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-051",
@@ -369,7 +399,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-053",
@@ -381,7 +412,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-054",
@@ -393,7 +425,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-057",
@@ -405,7 +438,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-059",
@@ -417,7 +451,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-061",
@@ -429,7 +464,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-063",
@@ -441,7 +477,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-064",
@@ -453,7 +490,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-065",
@@ -465,7 +503,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-069",
@@ -477,7 +516,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-070",
@@ -489,7 +529,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-072",
@@ -501,7 +542,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-075",
@@ -513,7 +555,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-076",
@@ -525,7 +568,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
   },
   {
     "id": "uniform-077",
@@ -537,7 +581,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-078",
@@ -549,7 +594,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-080",
@@ -561,7 +607,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-082",
@@ -573,7 +620,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-083",
@@ -585,7 +633,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-084",
@@ -597,7 +646,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-085",
@@ -609,7 +659,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-086",
@@ -621,7 +672,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-087",
@@ -633,7 +685,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-088",
@@ -645,7 +698,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-089",
@@ -657,7 +711,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-090",
@@ -669,7 +724,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-091",
@@ -681,7 +737,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-092",
@@ -693,7 +750,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-097",
@@ -705,7 +763,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-098",
@@ -717,7 +776,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-102",
@@ -729,7 +789,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-104",
@@ -741,7 +802,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-105",
@@ -753,7 +815,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-107",
@@ -765,7 +828,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-108",
@@ -777,7 +841,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-110",
@@ -789,7 +854,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-111",
@@ -801,7 +867,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-112",
@@ -813,7 +880,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-113",
@@ -825,7 +893,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-114",
@@ -837,7 +906,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-115",
@@ -849,7 +919,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-119",
@@ -861,7 +932,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-121",
@@ -873,7 +945,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-122",
@@ -885,7 +958,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-123",
@@ -897,7 +971,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-124",
@@ -909,7 +984,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-126",
@@ -921,7 +997,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
   },
   {
     "id": "uniform-128",
@@ -933,7 +1010,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
   },
   {
     "id": "uniform-129",
@@ -946,7 +1024,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-130",
@@ -959,7 +1038,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-131",
@@ -972,7 +1052,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-132",
@@ -985,7 +1066,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-133",
@@ -998,7 +1080,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-135",
@@ -1011,7 +1094,8 @@
     ],
     "difficulty": "hard",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "uniform-137",
@@ -1024,7 +1108,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-138",
@@ -1036,7 +1121,8 @@
     ],
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
   },
   {
     "id": "uniform-139",
@@ -1049,7 +1135,8 @@
     ],
     "difficulty": "easy",
     "reviewed_by": "ramseywise",
-    "reviewed_on": "2026-12-26"
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
   },
   {
     "id": "neg-uniform-001",

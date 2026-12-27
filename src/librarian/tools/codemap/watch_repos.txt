@@ -132,7 +132,7 @@ off | GengGao/hackathon-agent | Zero to Hero Hackathon Local Agent
 off | mufeedvh/code2prompt | A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt temp
 off | centre-for-humanities-computing/DaCy | DaCy: The State of the Art Danish NLP pipeline using SpaCy
 off | AKCodez/higgsfield-claude-skills | 19 Claude Code skills for Higgsfield AI — automate image generation, Seedance 2.0 video cr
-off | AkiraWinds/rag_poc | for Shine
+off | AkiraWinds/rag_poc | RAG proof of concept
 off | prasoon2211/DS-Notebooks | starred
 off | prasoon2211/bayesian_inference_talk | Slides and python notebook from the talk
 off | prasoon2211/SuperPrompt | SuperPrompt is an attempt to engineer prompts that might help us understand AI agents.
