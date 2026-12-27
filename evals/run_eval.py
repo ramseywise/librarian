@@ -50,6 +50,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from evals import compare
+from evals.forms import FORMS
 from evals.graders import (
     AgentEvalReport,
     AgentGrader,
@@ -239,6 +240,7 @@ def run(
     )
 
     report = EvalReport(
+        form_rates=_form_rates(positives, ret_results),
         hit_rate=hit_rate,
         mean_reciprocal_rank=mrr,
         mean_expected_set_recall=mean_recall,
@@ -255,6 +257,18 @@ def run(
         _print_failures(ret_results, ans_results)
 
     return report
+
+
+def _form_rates(positives: list[GoldenEntry], ret_results: list) -> dict[str, tuple[float, int]]:
+    """Hit rate and count per query form; {} when no entry has a form (report column only)."""
+    if not any(e.form for e in positives):
+        return {}
+    hits = {r.entry_id: r.hit for r in ret_results}
+    groups: dict[str, list[bool]] = {}
+    for e in positives:
+        groups.setdefault(e.form or "unlabelled", []).append(hits.get(e.id, False))
+    order = [f for f in FORMS if f in groups] + (["unlabelled"] if "unlabelled" in groups else [])
+    return {name: (sum(groups[name]) / len(groups[name]), len(groups[name])) for name in order}
 
 
 def _print_failures(

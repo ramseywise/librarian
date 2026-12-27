@@ -162,3 +162,57 @@ def test_review_real_tree_completes(capsys: pytest.CaptureFixture[str]) -> None:
     assert sg.main([]) == 0
     assert "Coursework signals" in capsys.readouterr().out
     assert fl.main(["report"]) == 0
+
+
+def test_score_eval_reads_citation_rows_and_skips_verified_ones() -> None:
+    report = (
+        "SUMMARY: 1 verified, 1 wrong-venue\nROWS\n"
+        "- line: 19\n  status: wrong-venue\n  fix: NeurIPS 2017\n"
+        "- line: 3\n  status: verified\n  fix: none\n"
+    )
+    findings = se.split_findings(report)
+    assert len(findings) == 1
+    assert "NeurIPS" in findings[0]
+
+
+def test_score_eval_baseline_arm_is_scored_and_recorded_beside_the_reviewer(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(se, "evals_dir", lambda: tmp_path / "evals")
+    cases_file = tmp_path / "cases.json"
+    cases_file.write_text(
+        json.dumps(
+            [
+                {"id": "c1", "reviewer": "r", "planted": [{"id": "f1", "any": ["alpha"]}]},
+                {"id": "clean", "reviewer": "r", "planted": []},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "c1.txt").write_text("FINDINGS\n- problem: alpha is wrong\n", encoding="utf-8")
+    (reports / "clean.txt").write_text("FINDINGS\n- none\n", encoding="utf-8")
+    args = ["r", "--cases", str(cases_file), "--reports", str(reports), "--reps", "1", "--baseline"]
+    assert se.main(args) == 1  # the baseline reports are missing
+    assert "c1.baseline.1.txt" in capsys.readouterr().err
+    (reports / "c1.baseline.txt").write_text("FINDINGS\n- problem: a typo\n", encoding="utf-8")
+    (reports / "clean.baseline.txt").write_text(
+        "FINDINGS\n- problem: one\n- problem: two\n", encoding="utf-8"
+    )
+    assert se.main([*args, "--record"]) == 0
+    out = capsys.readouterr().out
+    assert "r: recall 1/1 over 1 rep(s), 0 unstable, 0 findings on clean controls" in out
+    assert (
+        "r (baseline, no reviewer): recall 0/1 over 1 rep(s), 0 unstable, 2 findings on clean controls"
+        in out
+    )
+    rows = [
+        json.loads(line) for line in (tmp_path / "evals" / "results.jsonl").read_text().splitlines()
+    ]
+    assert [(r["arm"], r["caught"], r["control_findings"]) for r in rows] == [
+        ("reviewer", 1, 0),
+        ("baseline", 0, 2),
+    ]
+    assert rows[1]["reviewer_sha256"] is None
+    assert (tmp_path / "evals" / "reports" / rows[0]["ts"] / "c1.baseline.txt").is_file()

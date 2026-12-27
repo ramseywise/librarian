@@ -9,6 +9,7 @@
 #   push          force-push clean-main to origin/main (needs I_HAVE_A_VERIFIED_BACKUP=1)
 #   prune-remote  delete the other remote branches and the preserve tag (same variable)
 #   check-clone   fresh clone: one commit on main, and no saved SHA still quoted in the tree
+#   support-request  PRINTS the GitHub Support request text for the pull-request refs (no network)
 #
 # WHAT IT DOES NOT REMOVE
 #   * About 161 `refs/pull/N/head` refs on GitHub still point at the old commits, and anyone
@@ -28,6 +29,7 @@
 #   I_HAVE_A_VERIFIED_BACKUP=1 scripts/history-rewrite-steps.sh push
 #   I_HAVE_A_VERIFIED_BACKUP=1 scripts/history-rewrite-steps.sh prune-remote
 #   scripts/history-rewrite-steps.sh check-clone [DIR]
+#   scripts/history-rewrite-steps.sh support-request       # prints text to paste; sends nothing
 set -euo pipefail
 
 PRESERVE_TAG="preserve/worktree-2026-09-01"
@@ -156,8 +158,9 @@ step_verify() {
 }
 
 step_push() {
-  local slug before
+  local slug before worktrees
   need_backup_var
+  worktrees="$(git worktree list | wc -l | tr -d ' ')"
   slug="$(repo_slug)"
   step_verify
   before="$(git rev-parse before-reset)"
@@ -188,7 +191,43 @@ MANUAL, after the push:
       work to the new main as a patch, then delete them (git worktree remove, git branch -D).
       Never push an old branch.
   [ ] Replace or drop the commit SHAs quoted in the docs (scripts/check_stale_shas.py lists them).
+  [ ] Delete the .gitleaksignore entries for commits the rewrite removed (the checker lists them in
+      their own section; path-only entries stay).
+  [ ] Run the gitleaks history scan on the rewritten repo (gitleaks git . --log-opts="main") to
+      confirm the database password item from plan 1.6 (the old captured doc named in that plan)
+      is gone from history.
+  [ ] Rotate that password anyway: clones made before the rewrite keep it.
+  [ ] Re-clone, or delete, every old clone and worktree: $worktrees worktree(s) listed by
+      'git worktree list' (the main checkout counts as one).
+  [ ] Support request text: scripts/history-rewrite-steps.sh support-request
 EOF
+}
+
+step_support_request() { # print only: no network call, nothing sent
+  cat <<'EOF'
+Paste into https://support.github.com/contact (repository: <owner>/<repo>), after 'push':
+
+Subject: Please remove pull-request refs and cached views for <owner>/<repo> after a history rewrite
+
+Hello,
+
+I replaced the history of <owner>/<repo> with a single root commit on main (force push) and
+deleted the other branches and tags. The old commits are still reachable, though, because
+refs/pull/<N>/head (about 161 refs) keep pointing at them, and anyone holding an old commit SHA can
+still open it through the repository URL or the pull request pages.
+
+The old commits contain captured private material (meeting, session, Notion and Drive notes) that
+I removed from the repository and need to be unreachable. Please:
+  1. delete the refs/pull/*/head and refs/pull/*/merge refs that point at the old commits;
+  2. remove the cached views of those commits and pull request diffs;
+  3. run garbage collection on the repository so the unreachable objects are dropped.
+
+A few old commit SHAs (I can send more on request): <old-sha-1> <old-sha-2> <old-sha-3>
+There are no forks. The repository stays: stars, issues and settings are unchanged.
+
+Thank you.
+EOF
+  printf '\n(Fill the placeholders; old SHAs come from the saved stale-SHA list or the bundle.)\n'
 }
 
 step_prune_remote() {
@@ -241,9 +280,10 @@ main() {
   local step="${1:-}"
   case "$step" in
     ""|-h|--help|help) usage; exit 0 ;;
-    backup|orphan|verify|push|prune-remote|check-clone) ;;
+    backup|orphan|verify|push|prune-remote|check-clone|support-request) ;;
     *) usage; die "unknown step: $step" ;;
   esac
+  [ "$step" = "support-request" ] && { step_support_request; exit 0; }
   cd "$(git rev-parse --show-toplevel)"
   case "$step" in
     backup) step_backup "${2:-}" ;;

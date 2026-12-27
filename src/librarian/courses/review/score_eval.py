@@ -1,6 +1,6 @@
 """Score a reviewer's reports against the faults planted in its fixtures.
 
-    librarian courses review score-eval drill-reviewer --cases cases.json --reports DIR [--reps N] [--model M] [--record]
+    librarian courses review score-eval drill-reviewer --cases cases.json --reports DIR [--reps N] [--model M] [--baseline] [--record]
 
 Reads one report per case and repeat from <reports>: with --reps N (default 2) the files are
 <case id>.<rep>.txt for rep 1..N, and a bare <case id>.txt counts as rep 1. It scores each case of that reviewer in the cases file (a JSON list of
@@ -12,6 +12,10 @@ read; it doesn't judge whether a finding is right. A fault is "caught" only when
 in some repeats but not all is listed as unstable, and one caught in none as missed.
 --record appends the score to `logs/review/evals/results.jsonl` (with the reviewer file's sha256, the model, reps and
 caught per rep) and copies the reports to `logs/review/evals/reports/<date>/`. Old rows without those fields still parse.
+--baseline scores a second arm from <case id>.baseline.<rep>.txt: the same fixtures reviewed by one general prompt with
+no reviewer definition. It prints caught and clean-control findings for both arms and records one row per arm (`arm` is
+"reviewer" or "baseline"; rows without `arm` are reviewer rows). If the baseline catches as much, the fixtures are too easy
+to show what the reviewer adds.
 """
 
 from __future__ import annotations
@@ -34,12 +38,18 @@ def evals_dir() -> Path:
 
 
 def split_findings(report: str) -> list[str]:
-    """The report's findings, one string each. Everything before the FINDINGS heading is ignored."""
-    match = re.search(r"^FINDINGS\b.*$", report, re.M)
+    """The report's findings, one string each. Everything before the heading is ignored.
+
+    The heading is FINDINGS, or ROWS for citation-checker, whose rows with `status: verified` are
+    passes and so are not findings.
+    """
+    match = re.search(r"^(?:FINDINGS|ROWS)\b.*$", report, re.M)
     if not match:
         return []
     return [
-        f for f in re.split(r"^\s*- (?=\w+:)", report[match.end() :], flags=re.M)[1:] if f.strip()
+        f
+        for f in re.split(r"^\s*- (?=\w+:)", report[match.end() :], flags=re.M)[1:]
+        if f.strip() and not re.search(r"^\s*status:\s*verified\b", f, re.M)
     ]
 
 
@@ -62,10 +72,17 @@ def reviewer_sha256(reviewer: str, agents_dir: Path | None = None) -> str | None
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
-def report_path(reports: Path, case_id: str, rep: int) -> Path:
-    """`<case id>.<rep>.txt`; a bare `<case id>.txt` stands in for rep 1."""
-    path = reports / f"{case_id}.{rep}.txt"
-    bare = reports / f"{case_id}.txt"
+BASELINE = "baseline"
+
+
+def report_path(reports: Path, case_id: str, rep: int, arm: str = "") -> Path:
+    """`<case id>.<rep>.txt`; a bare `<case id>.txt` stands in for rep 1.
+
+    With `arm` the stem is `<case id>.<arm>`, so the baseline arm reads `<case id>.baseline.<rep>.txt`.
+    """
+    stem = f"{case_id}.{arm}" if arm else case_id
+    path = reports / f"{stem}.{rep}.txt"
+    bare = reports / f"{stem}.txt"
     return bare if rep == 1 and not path.exists() and bare.exists() else path
 
 
@@ -104,6 +121,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--model", default="unknown", help="model the reviewer ran on, recorded")
     parser.add_argument("--agents-dir", type=Path, default=None, help="default: .claude/agents")
     parser.add_argument("--record", action="store_true")
+    parser.add_argument(
+        "--baseline",
+        action="store_true",
+        help="also score <case id>.baseline.<rep>.txt, the same fixtures reviewed by one general prompt",
+    )
     args = parser.parse_args(argv)
     if args.reps < 1:
         print("--reps must be at least 1", file=sys.stderr)
@@ -120,47 +142,55 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not cases:
         print(f"no cases for {args.reviewer}", file=sys.stderr)
         return 1
-    paths = {
-        c["id"]: [report_path(args.reports, c["id"], rep) for rep in range(1, args.reps + 1)]
-        for c in cases
-    }
-    missing = [p for ps in paths.values() for p in ps if not p.exists()]
-    if missing:
-        for p in missing:
-            print(f"missing report: {p}", file=sys.stderr)
-        return 1
-    results = []
-    for case in cases:
-        result = score_reps(case, [p.read_text(encoding="utf-8") for p in paths[case["id"]]])
-        results.append(result)
-        line = (
-            f"{case['id']}: caught {len(result['caught'])} of {len(case['planted'])} in every rep, "
-            f"{result['findings']} findings"
+    today = date.today().isoformat()
+    for arm in ("", BASELINE) if args.baseline else ("",):
+        paths = {
+            c["id"]: [
+                report_path(args.reports, c["id"], rep, arm) for rep in range(1, args.reps + 1)
+            ]
+            for c in cases
+        }
+        missing = [p for ps in paths.values() for p in ps if not p.exists()]
+        if missing:
+            for p in missing:
+                print(f"missing report: {p}", file=sys.stderr)
+            return 1
+        label = f"{args.reviewer} ({BASELINE}, no reviewer)" if arm else args.reviewer
+        results = []
+        for case in cases:
+            result = score_reps(case, [p.read_text(encoding="utf-8") for p in paths[case["id"]]])
+            results.append(result)
+            line = (
+                f"{case['id']}: caught {len(result['caught'])} of {len(case['planted'])} in every rep, "
+                f"{result['findings']} findings"
+            )
+            if result["unstable"]:
+                line += f", unstable {', '.join(result['unstable'])}"
+            if result["missed"]:
+                line += f", missed {', '.join(result['missed'])}"
+            print(f"[{BASELINE}] {line}" if arm else line)
+        planted = sum(len(c["planted"]) for c in cases)
+        caught = sum(len(r["caught"]) for r in results)
+        unstable = [u for r in results for u in r["unstable"]]
+        control = sum(
+            r["findings"] for c, r in zip(cases, results, strict=True) if not c["planted"]
         )
-        if result["unstable"]:
-            line += f", unstable {', '.join(result['unstable'])}"
-        if result["missed"]:
-            line += f", missed {', '.join(result['missed'])}"
-        print(line)
-    planted = sum(len(c["planted"]) for c in cases)
-    caught = sum(len(r["caught"]) for r in results)
-    unstable = [u for r in results for u in r["unstable"]]
-    control = sum(r["findings"] for c, r in zip(cases, results, strict=True) if not c["planted"])
-    print(
-        f"{args.reviewer}: recall {caught}/{planted} over {args.reps} rep(s), "
-        f"{len(unstable)} unstable, {control} findings on clean controls"
-    )
-    if args.record:
-        today = date.today().isoformat()
+        print(
+            f"{label}: recall {caught}/{planted} over {args.reps} rep(s), "
+            f"{len(unstable)} unstable, {control} findings on clean controls"
+        )
+        if not args.record:
+            continue
         row = {
             "ts": today,
             "reviewer": args.reviewer,
+            "arm": arm or "reviewer",
             "caught": caught,
             "planted": planted,
             "control_findings": control,
             "missed": [m for r in results for m in r["missed"]],
             "unstable": unstable,
-            "reviewer_sha256": reviewer_sha256(args.reviewer, args.agents_dir),
+            "reviewer_sha256": None if arm else reviewer_sha256(args.reviewer, args.agents_dir),
             "model": args.model,
             "reps": args.reps,
             "caught_per_rep": [
