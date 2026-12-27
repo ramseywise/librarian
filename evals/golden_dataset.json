@@ -1,0 +1,1523 @@
+[
+  {
+    "id": "rag-001",
+    "category": "retrieval",
+    "query": "What chunking strategy does the Librarian pipeline use by default?",
+    "expected_answer": "The Librarian pipeline uses HtmlAwareChunker, a heading-boundary recursive chunker. It splits first at ## and ### headings, then recursively at paragraph and sentence boundaries until chunks fit max_tokens=512, with overlap_tokens=64 across boundaries.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-002",
+    "category": "retrieval",
+    "query": "Why must multilingual-e5-large embeddings use a query prefix at search time?",
+    "expected_answer": "The E5 prefix rule requires 'query: ' prefix at search time and 'passage: ' prefix at index time. Violating this rule silently degrades recall by approximately 15-20% — there is no error, just degraded performance.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-003",
+    "category": "retrieval",
+    "query": "What is Reciprocal Rank Fusion and why is it preferred over linear score combination?",
+    "expected_answer": "RRF combines ranked lists using position rather than raw scores: RRF(d) = sum of 1/(k + rank_i(d)) with k=60. It is preferred over linear combination because BM25 and vector scores live on incompatible scales, making linear weights fragile. RRF is parameter-free and typically bumps hit_rate by 3-8%.",
+    "source_pages": [
+      "data/wiki/rag/reciprocal-rank-fusion.md",
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-004",
+    "category": "retrieval",
+    "query": "What is the CRAG confidence threshold and what happens when the score falls below it?",
+    "expected_answer": "The CRAG confidence threshold is 0.4 by default. When the best-scored chunk after reranking falls below this threshold, the pipeline loops back to a reformulation step that rewrites the query (typically via Haiku) and re-enters retrieval rather than generating a low-confidence answer. MAX_RETRIES is 2.",
+    "source_pages": [
+      "data/wiki/rag/crag-retry-logic.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-005",
+    "category": "retrieval",
+    "query": "What are the production benchmark hit rates for different retrieval strategies in the Librarian pipeline?",
+    "expected_answer": "From the rag-v1 Danish market benchmark: dense-only 45%, sparse BM25 50%, hybrid RRF 58%, hybrid plus cross-encoder reranker 68%. Adding the cross-encoder on top of hybrid adds 10 percentage points.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-006",
+    "category": "retrieval",
+    "query": "What is the default reranker in the Librarian pipeline and how does it score chunks?",
+    "expected_answer": "The default reranker is CrossEncoderReranker using ms-marco-MiniLM-L-6-v2. It scores each (query, chunk.text) pair through a cross-attention model. Raw logits are normalized through sigmoid to produce scores in [0, 1]. It runs locally on CPU with approximately 50ms latency for 10 pairs.",
+    "source_pages": [
+      "data/wiki/rag/rag-reranking.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-007",
+    "category": "retrieval",
+    "query": "How does RRF promote cross-query agreement in multi-query retrieval?",
+    "expected_answer": "RRF promotes documents that appear in multiple query result lists. A document ranked 2nd by both query A and query B gets a higher RRF score than one ranked 2nd by only query B with a higher raw score. Cross-query consensus is the signal; raw score is the noise. RRF correctly surfaces the document that two queries agreed on over one that only one query found.",
+    "source_pages": [
+      "data/wiki/rag/reciprocal-rank-fusion.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-008",
+    "category": "retrieval",
+    "query": "What is the n-candidates rule of thumb for retrieval and reranking?",
+    "expected_answer": "The rule of thumb is: retrieve k=10, pass through CRAG grading leaving 3-6 relevant chunks, rerank those, then take the top 3 for generation. Too many into the reranker causes a latency spike; too few provides no gain over CRAG grading alone.",
+    "source_pages": [
+      "data/wiki/rag/rag-reranking.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-009",
+    "category": "retrieval",
+    "query": "What hybrid scoring formula does ChromaDB use in the Librarian pipeline?",
+    "expected_answer": "ChromaDB uses a hybrid score of 0.3 times term_overlap plus 0.7 times cosine_similarity. It runs as a PersistentClient on disk in the .chroma/ directory using cosine space with HNSW indexing.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-010",
+    "category": "retrieval",
+    "query": "When should DuckDB vss be used instead of ChromaDB for vector search?",
+    "expected_answer": "DuckDB vss should be used when the project already uses DuckDB, has fewer than 50K chunks (O(n) scan is acceptable at that scale), and wants zero extra infrastructure. For larger corpora or multi-tenant workloads, switch to Chroma or OpenSearch.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-011",
+    "category": "retrieval",
+    "query": "What does the EnsembleRetriever do and what key behaviors does it provide?",
+    "expected_answer": "EnsembleRetriever encapsulates multi-query retrieval by running all queries across all retrievers in parallel using asyncio.gather, applying fingerprint deduplication via sha256 of (url, first 200 chars of text), filtering chunks below a score threshold, and fusing all result lists with RRF. It returns list[GradedChunk] — the same interface the reranker expects.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "rag-012",
+    "category": "retrieval",
+    "query": "What is the BM25 stemmer gotcha for non-English corpora?",
+    "expected_answer": "BM25's default stemmer is English and silently fails on non-English corpora — there is no error, just degraded recall. For Danish content, the stemmer must be configured explicitly using Tokenizer(stemmer=Stemmer('danish')). This is the BM25-side analog of the E5 embedder's multilingual prefix rule.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mem-001",
+    "category": "memory",
+    "query": "What are the three tiers of agent memory and how do their storage and retrieval patterns differ?",
+    "expected_answer": "The three tiers are: Semantic (facts, knowledge, entities — stored as profile JSON or vector collection, retrieved by key lookup or semantic search, updated by upsert); Episodic (past task records and conversation history — stored as append-only log or vector index, retrieved by semantic similarity, append-only updates); Procedural (rules, system prompt, persona — stored as updatable prompt template, loaded directly at session start, rewritten on feedback).",
+    "source_pages": [
+      "data/wiki/memory/agent-memory-types.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mem-002",
+    "category": "memory",
+    "query": "What is the implementation priority order for agent memory types in a copilot agent?",
+    "expected_answer": "Priority order is: 1) In-context memory (already handled by LangGraph checkpointer), 2) Episodic memory (add BaseStore and write session summary at END node — costs approximately $0.0001 per session with Haiku, high ROI), 3) Semantic memory (extract entities, store in BaseStore vector namespace), 4) Procedural memory (lowest priority, requires enough usage data to learn patterns).",
+    "source_pages": [
+      "data/wiki/memory/agent-memory-types.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mem-003",
+    "category": "memory",
+    "query": "What is the history compaction trigger and overlap in the ADK context engineering pattern?",
+    "expected_answer": "The history compaction triggers when there are 8 or more messages. After compaction, the last 4 messages are kept as overlap. The summarizer uses Haiku (not Sonnet) for cost efficiency. This preserves factual state across compaction without overpaying for model quality.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-context-engineering.md",
+      "data/wiki/memory/agent-memory-types.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mem-004",
+    "category": "memory",
+    "query": "Why should long-term memory writes prefer background timing over hot-path timing?",
+    "expected_answer": "Background writes have no latency impact on the user-facing response, while hot-path writes add latency. Session summaries and episodic store updates should use background writes (async task spawned after the run completes). Only use hot path when the memory is needed within the same run, for example when a procedural memory update affects the current response.",
+    "source_pages": [
+      "data/wiki/memory/agent-memory-types.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mem-005",
+    "category": "memory",
+    "query": "What is the ContextVar vs session.state gotcha in ADK Python multi-agent systems?",
+    "expected_answer": "In ADK Python multi-agent, asyncio.create_task() copies a context snapshot — ContextVar mutations after task creation are invisible to child tasks. The correct approach is to use session.state as the primary auth channel for multi-agent, not ContextVar. Auth tokens should be written into session before the runner call and read via ToolContext in tool functions.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-context-engineering.md",
+      "data/wiki/memory/agent-memory-types.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mcp-001",
+    "category": "architecture",
+    "query": "What are the three MCP primitives and what is each used for?",
+    "expected_answer": "The three MCP primitives are: Resources (read-only data the LLM can browse, such as documents, schemas, or session history), Tools (actions with side effects, such as retrieve, create, send, or search), and Prompts (reusable prompt templates, such as system prompt variants or formatting templates).",
+    "source_pages": [
+      "data/wiki/mcp/mcp-protocol.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mcp-002",
+    "category": "architecture",
+    "query": "What are the two MCP transport protocols and which is the current standard?",
+    "expected_answer": "The two protocols are SSE (Server-Sent Events), which uses two endpoints — an HTTP POST for client-to-server and an SSE GET for server-to-client — and Streamable HTTP, which uses a single endpoint for both directions and can optionally use SSE for streaming. Streamable HTTP is the successor, released March 2025. SSE is legacy but still widely used.",
+    "source_pages": [
+      "data/wiki/mcp/mcp-protocol.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mcp-003",
+    "category": "architecture",
+    "query": "How does the SKILL.md pattern in ADK control which MCP tools activate?",
+    "expected_answer": "SKILL.md uses YAML frontmatter with an adk_additional_tools list to declare which MCP tools activate when the skill loads. The frontmatter controls tool loading; the body provides the instruction text injected when the skill loads. This separates domain logic from agent orchestration code entirely.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/skill-md-pattern.md"
+    ],
+    "accept_pages": [
+      "data/wiki/mcp/mcp-protocol.md",
+      "data/wiki/frameworks/adk/adk-context-engineering.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "mcp-004",
+    "category": "architecture",
+    "query": "How does the AWS Bedrock AgentCore deployment pattern simplify MCP server deployment?",
+    "expected_answer": "The bedrock-agentcore deploy command builds a container image, pushes to ECR, provisions an AgentCore Runtime endpoint, and auto-configures CloudWatch and X-Ray observability — replacing manual ECS task definition, ECR push, CloudWatch log group setup, and X-Ray instrumentation. Auth uses Amazon Cognito JWT authorizer by default, requiring no auth code in the MCP server itself.",
+    "source_pages": [
+      "data/wiki/mcp/mcp-protocol.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "pat-003",
+    "category": "frameworks",
+    "query": "What are the three LangGraph streaming modes and when is each appropriate?",
+    "expected_answer": "The three streaming modes are: values (full state snapshot after each node — for debugging or final state only), updates (state delta after each node — for progress indicators or partial results), and events (fine-grained: token, tool start/end, node start/end — for copilot UI to stream tokens and tool activity).",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/langgraph-advanced-patterns.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "pat-004",
+    "category": "frameworks",
+    "query": "How does the LangGraph Send API enable fan-out parallelism?",
+    "expected_answer": "The Send API lets a node return a list of Send objects, each targeting a node with its own input state. LangGraph waits for all fan-out nodes to complete before proceeding. An Annotated[list, add_messages] reducer auto-merges results. This enables parallel retrieval across multiple query variants or knowledge bases simultaneously.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/langgraph-advanced-patterns.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-001",
+    "category": "eval",
+    "query": "What are the three test tiers in the RAG evaluation framework and what does each test?",
+    "expected_answer": "The three tiers are: Unit tests (free, mocks, each component in isolation — chunker, retriever, reranker, generator, graph wiring); Regression tests (free with InMemory and MockEmbedder, hit_rate@5 >= 0.6 and MRR >= 0.4 against golden dataset with ratchet floors); Capability tests (cheap to expensive, end-to-end routing correctness, CRAG termination, AnswerJudge grading that is cost-gated).",
+    "source_pages": [
+      "data/wiki/rag/rag-evaluation.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-002",
+    "category": "eval",
+    "query": "What are the four query categories in the synthetic dataset generation pattern and their target shares?",
+    "expected_answer": "The four categories are: simple (single-fact from one article, 40% target), complex (synthesis from 2+ articles, 25% target), ambiguous (underspecified queries needing clarification or scoped answers, 15% target), and out_of_scope (action requests or queries beyond a static KB, 20% target). Out-of-scope items are generated from a fixed prohibited-action taxonomy for stability across KB changes.",
+    "source_pages": [
+      "data/wiki/eval/synthetic-dataset-generation.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-003",
+    "category": "eval",
+    "query": "What are the three Anthropic agent eval tiers and when should each run?",
+    "expected_answer": "Tier 1 (Unit) tests individual components like tool selection and routing — deterministic, free, runs every CI run. Tier 2 (Trajectory) tests the sequence of agent decisions and tool calls — low to medium cost, runs as a pre-merge gate. Tier 3 (End-to-end) tests final output quality with LLM-as-judge for faithfulness, relevance, and completeness — expensive, cost-gated and not run in CI. Tier 1 catches approximately 70% of regressions cheaply.",
+    "source_pages": [
+      "data/wiki/rag/rag-evaluation.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-004",
+    "category": "eval",
+    "query": "What is the LLM-as-judge cost-gating pattern for the AnswerJudge?",
+    "expected_answer": "The AnswerJudge is cost-gated by a CONFIRM_EXPENSIVE_OPS flag that must be explicitly set to True. The default is False and it is enforced never to be committed as True. Estimated cost is approximately $0.01 to $0.03 per sample with Haiku. The judge scores (question, context, answer) on faithfulness, relevance, and completeness dimensions.",
+    "source_pages": [
+      "data/wiki/rag/rag-evaluation.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-005",
+    "category": "eval",
+    "query": "What are the eight RAG eval metrics and which require ground truth labels?",
+    "expected_answer": "The eight metrics are: Faithfulness, Response Naturalness, Answer Relevance, and Contextual Relevance (all runtime — no ground truth needed); and Answer Completeness, Contextual Recall, Document Precision, and Confidence Calibration (all offline — require labelled test set with ground truth answers and source URLs).",
+    "source_pages": [
+      "data/wiki/eval/rag-eval-metrics-suite.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-006",
+    "category": "eval",
+    "query": "What does Document Precision measure and why is it different from Contextual Relevance?",
+    "expected_answer": "Document Precision measures the fraction of retrieved chunks that originate from the expected source documents using exact URL matching — it is fully deterministic. Contextual Relevance evaluates whether chunk content is semantically useful for the query using an LLM judge. A pipeline can produce topically relevant chunks from the wrong document (outdated version or duplicate), which Document Precision catches but Contextual Relevance does not.",
+    "source_pages": [
+      "data/wiki/eval/rag-eval-metrics-suite.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-007",
+    "category": "eval",
+    "query": "What are the ragas and deepeval tools used for respectively?",
+    "expected_answer": "ragas is used for corpus-level quality benchmarks run manually after corpus changes, with native LangFuse integration. deepeval is used for CI regression testing running in pytest with DeepEvalCallbackHandler for LangFuse. The decision is to use both: ragas for experiments comparing retrieval strategies, deepeval for CI regression gates.",
+    "source_pages": [
+      "data/wiki/rag/rag-evaluation.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "eval-008",
+    "category": "eval",
+    "query": "What are the regression metric floors for the Librarian golden dataset?",
+    "expected_answer": "The regression floors are hit_rate@5 >= 0.6 and MRR >= 0.4. These floors only go up, never down — they are ratchet floors updated (never lowered) when quality improves. They are run against a golden dataset using InMemory retriever and MockEmbedder so no live servers are needed.",
+    "source_pages": [
+      "data/wiki/rag/rag-evaluation.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "infra-001",
+    "category": "infra",
+    "query": "What is prefix caching and what does it save?",
+    "expected_answer": "Prefix caching is Claude's automatic KV cache reuse for repeated prompt prefixes. When a new request shares a long prefix with a recent request, only the novel suffix is processed. It reduces prefix token cost to approximately 10% of uncached cost and reduces TTFT proportionally to prefix length. Cache TTL is 5 minutes and the prefix must be byte-identical to hit. High-value targets are system prompts, tool schemas, and long document contexts.",
+    "source_pages": [
+      "data/wiki/infra/prefix-caching.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "infra-002",
+    "category": "infra",
+    "query": "Why does the ADK static_instruction field get prefix caching benefits but instruction=callable does not?",
+    "expected_answer": "static_instruction is a string literal or file read, so the content is identical across calls — it is eligible for prefix caching. instruction=callable is a function called per turn that injects dynamic content, breaking the byte-identical requirement for cache hits. This is why live_mcp strategy (all schemas in system prompt from turn 1) is cache-eligible but dynamic_skill_mcp (injecting via function_response) is not.",
+    "source_pages": [
+      "data/wiki/infra/prefix-caching.md",
+      "data/wiki/frameworks/adk/adk-context-engineering.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "infra-003",
+    "category": "infra",
+    "query": "What memory and health check configuration does multilingual-e5-large require on Fargate?",
+    "expected_answer": "multilingual-e5-large (560MB model) needs approximately 1.5GB when loaded. The Fargate task memory should be set to 4096 MiB and the health check startPeriod should be 60 seconds because the model takes approximately 45 seconds to load. Without embedder warmup on startup, the first request after a cold start takes 30-60 seconds.",
+    "source_pages": [
+      "data/wiki/infra/production-hardening-patterns.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "infra-004",
+    "category": "infra",
+    "query": "What checkpointer backends does the Librarian pipeline support and when should each be used?",
+    "expected_answer": "Three backends are supported: memory (MemorySaver, in-process only — for development), sqlite (AsyncSqliteSaver — for local persistence without a separate server), and postgres (AsyncPostgresSaver — for production Fargate deployments where multi-turn state must survive restarts and scale events). Selected via checkpoint_backend config setting.",
+    "source_pages": [
+      "data/wiki/infra/production-hardening-patterns.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "adk-001",
+    "category": "architecture",
+    "query": "What is the fundamental difference between ADK and LangGraph state models?",
+    "expected_answer": "ADK uses a mutable dict (session.state) accessed via ToolContext — state is shared across all agents in a session and mutations are visible immediately. LangGraph uses an immutable TypedDict passed through nodes — nodes return diffs that LangGraph merges, providing full type safety. ADK state scope is session-wide; LangGraph state is per-node with checkpointer handling cross-turn persistence.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-vs-langgraph-comparison.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "adk-002",
+    "category": "architecture",
+    "query": "What are the three ADK skill-loading strategies and what are their trade-offs?",
+    "expected_answer": "Strategy A (dynamic_skill_mcp): tools list is static with load_skill tool, skill instructions injected via function_response — prefix cache eligible but incompatible with voice/BIDI agents. Strategy B (native_skill_mcp): load_skill returns prose only with schemas in tools API field, tool registry expands dynamically — voice compatible, cleanest separation, most relevant for multi-domain. Strategy C (live_mcp): all schemas and instructions in system prompt from turn 1 — required for voice agents, large initial context with no lazy loading.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-context-engineering.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "adk-003",
+    "category": "architecture",
+    "query": "Why does output_schema belong on leaf agents only in ADK multi-agent systems?",
+    "expected_answer": "ADK enforces that the routing-decision text from the root router conforms to the output_schema. A router's routing text will never conform to a domain output schema, causing the call to fail with a validation error that looks like a model output problem. output_schema should only be set on leaf agents that produce structured domain outputs.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-context-engineering.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "complex-001",
+    "category": "retrieval",
+    "query": "How do CRAG retry logic and reranking work together to prevent low-confidence answers?",
+    "expected_answer": "The reranker (CrossEncoderReranker) scores each (query, chunk) pair through a cross-encoder and applies sigmoid normalization to produce [0,1] scores. The confidence_score is the max relevance score across reranked chunks. The CRAG gate checks this score against a 0.4 threshold — if below threshold and retry_count < MAX_RETRIES (2), it routes to query reformulation (via Haiku) and re-enters retrieval. This prevents low-confidence answers from reaching the user at a cost of approximately 550ms additional latency per retry.",
+    "source_pages": [
+      "data/wiki/rag/rag-reranking.md",
+      "data/wiki/rag/crag-retry-logic.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "complex-002",
+    "category": "retrieval",
+    "query": "What is the ingestion pipeline ownership principle and what is the dead code signal?",
+    "expected_answer": "The preprocessing boundary decision (2026-04-19) establishes that ingestion, embedding, and indexing all belong in preprocessing/ — not in retrieval/. Retrieval's responsibility is query-time only: search, score, and return chunks. The dead code signal is: if an indexing.py in a retrieval module has no callers, it is dead code — the real indexer lives in preprocessing. Multiple indexer implementations should be strategy-swappable via config, not coexisting as separate modules.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "complex-003",
+    "category": "eval",
+    "query": "How does the SKILL.md evaluation pipeline measure whether a skill improves Claude's output?",
+    "expected_answer": "The pipeline has three agents: Grader evaluates each run (with skill vs without skill) independently, producing PASS/FAIL per expectation, extracted claims, and critique of eval assertions themselves. Comparator judges which output is better blind (without knowing which skill produced it) using a content and structure rubric. Analyzer unblinds the result, reads both skills and transcripts, and produces improvement suggestions ranked by impact in four categories: instructions, tools, examples, error_handling.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-context-engineering.md"
+    ],
+    "accept_pages": [
+      "data/wiki/eval/skill-eval-pipeline.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "complex-004",
+    "category": "memory",
+    "query": "What is the LangGraph BaseStore production deployment pattern and what infrastructure does it share?",
+    "expected_answer": "In production, LangGraph BaseStore uses AsyncPostgresStore.from_conn_string(settings.database_url). The graph is compiled with both checkpointer and store attached: graph.compile(checkpointer=checkpointer, store=store). AsyncPostgresStore uses the same Postgres instance as the checkpointer — no new infrastructure is required if Postgres is already in the stack. Development uses InMemoryStore.",
+    "source_pages": [
+      "data/wiki/memory/agent-memory-types.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "complex-005",
+    "category": "retrieval",
+    "query": "What is the lazy ingestion pattern and when is it used?",
+    "expected_answer": "Lazy ingestion defers corpus loading until query time. The pattern is: agent calls get_artist_context(artist_name), checks rag_chunks for cached passages for that entity, on cache miss fetches source data (e.g., Wikipedia), chunks, embeds, upserts, then returns top-k; on cache hit returns top-k directly. This avoids pre-ingesting all entities upfront and handles corpus freshness naturally. Used in listen-wiseer for artist bios with DuckDB vss.",
+    "source_pages": [
+      "data/wiki/rag/rag-retrieval-strategies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "complex-006",
+    "category": "eval",
+    "query": "What is the Completeness times Relevance diagnostic matrix and what does each quadrant mean?",
+    "expected_answer": "The matrix combines Answer Completeness (covers GT claims) and Answer Relevance (addresses what was asked). High Completeness + High Relevance is ideal. High Completeness + Low Relevance means the response covers ground truth claims but doesn't engage with what was actually asked. Low Completeness + High Relevance means the response is on-topic but misses details. Low Completeness + Low Relevance means neither on-topic nor complete.",
+    "source_pages": [
+      "data/wiki/eval/rag-eval-metrics-suite.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "complex-007",
+    "category": "infra",
+    "query": "How does Anthropic API prefix caching report cache hits and what should a healthy setup show?",
+    "expected_answer": "Anthropic API responses include cache_read_input_tokens and cache_creation_input_tokens in usage stats. A healthy prefix-caching setup should show cache_read_input_tokens greater than 0 on all calls after the first. The [client] ADK POC explicitly set minimizing LLM calls and optimizing for prefix caching as top design goals, which influenced choosing Agent with Skills and Compaction over multi-agent topologies because a single agent with a stable prefix caches better than N agents each with their own context.",
+    "source_pages": [
+      "data/wiki/infra/prefix-caching.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-001",
+    "category": "frameworks",
+    "query": "How many observability layers does ADK offer, and which one is on by default without any setup?",
+    "expected_answer": "ADK has four tiers: Cloud Trace (always on, OpenTelemetry spans), prompt-response logging (off locally, on when deployed), BigQuery Agent Analytics (opt-in at scaffold time) and third-party integrations. Only Cloud Trace is always enabled.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-observability.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-002",
+    "category": "context",
+    "query": "My agent burns tokens reading huge search results. Is there a way to summarise tool output that keeps the facts the agent still needs?",
+    "expected_answer": "Context-aware compression puts the query and what the agent already knows into the compressor prompt so it keeps what is new and relevant. In a course experiment it finished in 7 iterations and 40k tokens versus 10-12 iterations and 93k-277k for per-result or combined summaries.",
+    "source_pages": [
+      "data/wiki/context/context-aware-compression.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-003",
+    "category": "eval",
+    "query": "We have an LLM call that decides whether an event gets published, and nobody has ever checked it against human labels. What kinds of weaknesses should we look for and in what order do we fix them?",
+    "expected_answer": "Seven defect classes: silent sanitizer repairs, self-reported approval, anchoring on the prior verdict, one verdict answering two questions, computable checks asked in prose, unbounded undelimited input, and decorative confidence. Fix order: baseline against human labels first, then deterministic fixes, then spend-backed experiments, where a measured 'keep as is' counts as finished.",
+    "source_pages": [
+      "data/wiki/eval/single-call-llm-gate-weakness-audit.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-004",
+    "category": "data-analytics",
+    "query": "How do I group consecutive rows in SQL into streaks when a month can be skipped, without writing a loop?",
+    "expected_answer": "Number each customer's active months with row_number and subtract it from a running month index; the difference is constant along an unbroken run and jumps at a gap. Group by customer and that difference to get streak length and start.",
+    "source_pages": [
+      "data/wiki/data-analytics/sql-sessionisation-and-gaps-and-islands.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-005",
+    "category": "graph",
+    "query": "What are the common shapes for wiring multiple agents together and how does each one typically break?",
+    "expected_answer": "Five shapes: generate-then-verify (checker agrees with the producer's reasoning), supervisor (mis-routing, bottleneck), fan-out/fan-in (missing reducer, correlated errors), hierarchical subgraph (hidden cost, failures hard to see) and handoff (status values drift). Underneath are two questions: is context shared, and who decides what runs next.",
+    "source_pages": [
+      "data/wiki/graph/multi-agent-topology-patterns.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-006",
+    "category": "harness",
+    "query": "How can I keep a running scorecard of code health per area that both agents and humans read so a new session knows where to start?",
+    "expected_answer": "A per-area health record with grade, verification, agent legibility, test stability, boundary compliance and key gaps. A fresh session fixes the lowest grade first, the cleanup loop updates it to show trend, and it is the baseline for simplification passes.",
+    "source_pages": [
+      "data/wiki/harness/quality-document.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-007",
+    "category": "infra",
+    "query": "Why would you turn on row-level security for a table but deliberately write no policy at all?",
+    "expected_answer": "When every reader is server-side code using the admin client, an anon policy would name a reader that does not exist and would expose the whole table, which is sensitive in aggregate even if each row is harmless. RLS with no policy fails closed for any future direct anon read; then prove the CHECK constraint with a rejected INSERT.",
+    "source_pages": [
+      "data/wiki/infra/2026-08-29-rls-on-no-policy-server-mediated-tables.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-009",
+    "category": "frameworks",
+    "query": "In a multi-turn RAG chat a follow-up like 'what about the Python version?' retrieves junk. How do I fix retrieval for follow-ups?",
+    "expected_answer": "Add a node before the retriever that uses a cheap model (Haiku, about $0.001 per rewrite) to rewrite the latest query into a self-contained form using prior turns. It only fires on multi-turn conversations and is a no-op on single turns.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/history-condenser.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-010",
+    "category": "loop",
+    "query": "What properties make a grader trustworthy enough for an unattended agent loop, and why shouldn't the agent be able to edit it?",
+    "expected_answer": "The checker should be objective, automatic, fast, clear and hard to fake. It must live outside the loop's write scope enforced structurally (permissions, hooks, a separate repo), because an agent that can edit its own evaluator has a negotiation rather than a verifier; build it before scaling the generator.",
+    "source_pages": [
+      "data/wiki/loop/loop-scorekeeper.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-011",
+    "category": "mcp",
+    "query": "How do agents built on different frameworks discover each other and hand off long-running tasks, and what are the task states?",
+    "expected_answer": "Google's A2A spec has each agent publish an Agent Card at /.well-known/agent.json. Tasks go submitted, working, input-required (back and forth with working), then completed, failed or cancelled; in LangGraph the task ID maps to thread_id and input-required maps to interrupt().",
+    "source_pages": [
+      "data/wiki/mcp/a2a-agent-protocol.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-012",
+    "category": "memory",
+    "query": "Is it better to extract facts into a memory store up front or just let a strong model search the raw conversation history?",
+    "expected_answer": "A 2026 study (single LoCoMo conversation, directional only) found designed memory beat full context only with the weakest model, a weak writer caps a strong reader, and a strong agent searching the verbatim history scored 99% at under half the cost of full context. Keep the source and make it searchable.",
+    "source_pages": [
+      "data/wiki/memory/designed-memory-vs-raw-record-search.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-016",
+    "category": "prompting",
+    "query": "What is the pattern where a model tries, gets scored, then writes itself a note about what went wrong before retrying?",
+    "expected_answer": "Reflexion: an actor attempts, an evaluator scores, and a self-reflection step converts the score into natural-language feedback kept in memory for the next try. It needs a do-over and an objective evaluator; with a weak evaluator it reinforces confident mistakes.",
+    "source_pages": [
+      "data/wiki/prompting/reflexion.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-017",
+    "category": "rag",
+    "query": "How should a 'more like this' feature decide what to show next to an item the user just opened without drifting away from what they searched for?",
+    "expected_answer": "The opened item anchors similarity while the original search context acts as a guardrail. It excludes items already seen in the slate, sorts by a combined related score, prefers one or two strong matches over three weak ones, hides itself if nothing qualifies, and uses a stricter threshold (0.70 vs 0.60) when there is no search context.",
+    "source_pages": [
+      "data/wiki/rag/anchor-and-guardrail-similar-items.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-018",
+    "category": "frameworks",
+    "query": "For an assistant embedded in a product, how many levels of capability should I ship first, and how should the UI be driven from the model's output?",
+    "expected_answer": "Ship level 1 (knowledge answers from support docs) first, validate, then expand to guided execution and autonomous execution. The agent returns typed structured JSON (message, suggestions, navButtons, form, confirm, etc.) so the frontend is decoupled from the model's reasoning.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/product-design-patterns.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-019",
+    "category": "context",
+    "query": "Why does vector search over case files give wrong answers to 'what share of cases were class A' or 'does this new profession qualify', and what is the remedy?",
+    "expected_answer": "Aggregation and rule-induction questions fail under chunk-and-retrieve because attention is soft retrieval, not a summariser. The remedy is to spend compute at index time to precompute statistics, rules and hierarchy (RAPTOR, GraphRAG, tiered summaries).",
+    "source_pages": [
+      "data/wiki/context/index-time-distillation.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-020",
+    "category": "eval",
+    "query": "If I only test a new cheaper model on 10 to 20 events with pass/fail gates, what can I legitimately conclude?",
+    "expected_answer": "Chance of seeing at least one failure is 1-(1-p)^N, so N=10-20 only detects gross failure (roughly a 15-30% failure rate) and cannot show parity. The result should state that scope.",
+    "source_pages": [
+      "data/wiki/eval/binary-gate-sample-power.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-021",
+    "category": "data-analytics",
+    "query": "How do I model a possible change in a daily count series in a Bayesian way, and why use a discrete-uniform prior on the switch day?",
+    "expected_answer": "Write the generating story: counts are Poisson with rate lambda_1 before a switch day tau and lambda_2 after, with exponential priors on the rates and a discrete-uniform prior on tau. Since tau is discrete NUTS cannot be used and Metropolis is used; the result is a ranking of plausible change days rather than a single date.",
+    "source_pages": [
+      "data/wiki/data-analytics/generative-story-models.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-022",
+    "category": "graph",
+    "query": "What are the ways a graph of agents fails mechanically, and how do I stop a run that never ends?",
+    "expected_answer": "Mechanical failures include oscillation/infinite cycles, deadlocks at joins, races on shared state, unbounded fan-out and mis-routing. Prevent infinite loops with an attempt counter checked by the router and a deliberate recursion_limit (LangGraph default 25 super-steps raising GraphRecursionError).",
+    "source_pages": [
+      "data/wiki/graph/multi-agent-failure-modes.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-023",
+    "category": "harness",
+    "query": "My cancel-booking tool takes extra arguments for what the model believes about the booking. Should the tool trust them when applying policy?",
+    "expected_answer": "No. The expected_* parameters act as a checklist forcing the model to look facts up, but carry no authority; all policy facts come from the database and server clock, and belief/truth mismatches are logged because the mismatch rate justifies the server-side check.",
+    "source_pages": [
+      "data/wiki/harness/belief-parameters-with-ground-truth-gate.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-024",
+    "category": "infra",
+    "query": "How do I stop Next.js from proxying and caching third-party images while still optimizing my own fallback images in the same component?",
+    "expected_answer": "Pass a per-instance unoptimized flag computed from the resolved src, since the same element serves either a third-party URL or a local fallback. A global unoptimized flag is a one-way override that de-optimizes local assets, and a pass-through loader still builds a multi-width srcSet.",
+    "source_pages": [
+      "data/wiki/infra/per-render-image-optimizer-opt-out.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-026",
+    "category": "frameworks",
+    "query": "What are the standard LangChain building blocks for loading PDFs, splitting text and storing embeddings in a RAG pipeline?",
+    "expected_answer": "Document loaders like PyPDFLoader, WebBaseLoader and DirectoryLoader; RecursiveCharacterTextSplitter (chunk_size 500-1500, overlap 10-20%); vector store classes such as Chroma, FAISS and Pinecone with similarity/MMR search and metadata filtering.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/langchain-rag-implementation.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-027",
+    "category": "loop",
+    "query": "What should a small progress file contain so a long-running autonomous loop can resume after the context fills up or the session ends?",
+    "expected_answer": "Three tiers (now, recent, archive) and five fields: goal, last score, what was tried, what is next, and waiting for a human. It is read at the start of every pass, because progress should live in files not in the context window.",
+    "source_pages": [
+      "data/wiki/loop/loop-state-file.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-028",
+    "category": "mcp",
+    "query": "How can an agent send UI to a client without shipping executable code, and why would a screen come up blank?",
+    "expected_answer": "A2UI has agents emit declarative JSON describing components as a flat adjacency list with a JSON-Pointer data model that clients render with native widgets. The classic blank-screen bug is a missing beginRendering message; also invalid messages are often silently dropped.",
+    "source_pages": [
+      "data/wiki/mcp/a2ui-protocol.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-029",
+    "category": "memory",
+    "query": "How does the 'LLM as operating system' approach let an agent manage its own memory beyond the context window?",
+    "expected_answer": "MemGPT/Letta treats the window as RAM with core memory blocks always in context, archival memory as a vector store on disk, and recall memory as rolling-summarised history. The agent pages facts in and out itself via tool calls such as memory edit and archival search.",
+    "source_pages": [
+      "data/wiki/memory/memgpt-letta-virtual-context.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-033",
+    "category": "prompting",
+    "query": "Is there a prompting technique that searches over multiple reasoning branches with backtracking, and how much did it improve on Game of 24?",
+    "expected_answer": "Tree of Thoughts: a propose prompt generates candidate steps, a value prompt rates them sure/maybe/impossible, and a code controller runs BFS/DFS with backtracking. GPT-4 went from 4% with chain-of-thought to 74% on Game of 24.",
+    "source_pages": [
+      "data/wiki/prompting/tree-of-thoughts.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-034",
+    "category": "rag",
+    "query": "How can a RAG system answer precise filter-and-aggregate questions over structured study data, and how many retries does it allow on SQL errors?",
+    "expected_answer": "Treat text-to-SQL as the second branch of a hybrid retriever: intent recognition, schema subsetting, dynamic few-shot SQL examples, mechanical validation, a result cap of 50 records, and error-as-context retry up to 3 attempts.",
+    "source_pages": [
+      "data/wiki/rag/text-to-sql-retrieval.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-035",
+    "category": "frameworks",
+    "query": "In LangGraph, how do I pause an agent for a human only when a payment is large, versus always before a node?",
+    "expected_answer": "Use dynamic interrupt() inside the node with a condition like amount > threshold for conditional pauses; use static breakpoints (interrupt_before/interrupt_after at compile time) for mandatory review points. Static ones are predictable and easier to test.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-hitl-patterns.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-036",
+    "category": "context",
+    "query": "Why does my agent keep re-trying hypotheses it already ruled out after I started feeding tool results back as user messages?",
+    "expected_answer": "Chat templates select trained behaviours, so a tool result sent as a user turn can reset reasoning mid-task. Current reasoning models expect prior reasoning returned verbatim in the tool loop (Claude needs signed thinking blocks passed back); stripping it makes agents repeat ruled-out hypotheses.",
+    "source_pages": [
+      "data/wiki/context/reasoning-state-pass-back.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-037",
+    "category": "eval",
+    "query": "A team keeps quoting a 77.8% hit rate for their recommender. Why might that number be misleading?",
+    "expected_answer": "It came from a Wizard-of-Oz test with human-curated result sets, N=6 participants and a pre-specified answer key, so it validates the concept and is a ceiling for curation, not a measurement of the automated ranker which had never been scored against it. Label every number with what produced it.",
+    "source_pages": [
+      "data/wiki/eval/validated-concept-vs-unmeasured-system.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-038",
+    "category": "data-analytics",
+    "query": "What should be decided before launching an A/B test, and how should I decide whether to ship afterwards?",
+    "expected_answer": "Fix the primary metric, minimum detectable effect and sample size before launch, randomise and analyse at the same unit, check the split, and test once. Then decide by comparing the confidence interval with the effect worth shipping rather than reading the p-value.",
+    "source_pages": [
+      "data/wiki/data-analytics/ab-test-lifecycle-and-interval-decisions.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-039",
+    "category": "graph",
+    "query": "When should I model data as a property graph versus RDF, and what Cypher habits keep a knowledge graph clean?",
+    "expected_answer": "Choose by goal: LPG when edges need provenance. Build purpose-first from the questions the graph must answer, use bounded paths, MERGE on an identity key with uniqueness constraints, and record provenance on edges.",
+    "source_pages": [
+      "data/wiki/graph/knowledge-graph-fundamentals.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-040",
+    "category": "harness",
+    "query": "How can a second model guard risky tool calls when there is no human available, and which option is safer against prompt injection?",
+    "expected_answer": "Either a serial proposer-reviewer that sees intent or a parallel sidecar that sees only structured call fields (name, arguments). The sidecar has lower injection exposure since untrusted text never reaches it; the reviewer should be a different model family, return rejections as tool results, and trip a circuit breaker to a human after N rejections.",
+    "source_pages": [
+      "data/wiki/harness/proposer-reviewer-and-sidecar-gating.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-041",
+    "category": "infra",
+    "query": "What does the vendor claim about a hosted model that returns typed decisions with probabilities, and how much of that has been independently confirmed?",
+    "expected_answer": "TypeSafe AI's Jev returns a schema-restricted typed decision with probabilities, with claimed 70-500 ms latency and very low pricing (all self-reported). Speed and price gains are partly confirmed independently against named comparators, accuracy and calibration vary by task, and no peer-reviewed evaluation was found.",
+    "source_pages": [
+      "data/wiki/infra/jev-decision-model.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-043",
+    "category": "frameworks",
+    "query": "How do I build a simple tool-calling agent with LangChain 1.0 without hand-writing ReAct wiring?",
+    "expected_answer": "Use create_agent() with a model string, a list of @tool-decorated functions, a system_prompt, and optionally a checkpointer and middleware. It handles the loop, tool execution and state, and runs on the LangGraph runtime.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/langchain-fundamentals.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-044",
+    "category": "loop",
+    "query": "How do I let an agent edit its own code without risking permanent damage from one bad edit?",
+    "expected_answer": "Treat each self-edit as a release: branch from stable, write a minimal patch in an isolated candidate directory, run static checks and tests, replay the motivating failures, run the old-task regression suite, then release to canary or reject. Attach a falsifiable change contract and keep safety machinery outside the agent's write scope.",
+    "source_pages": [
+      "data/wiki/loop/self-modification-release-process.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-045",
+    "category": "mcp",
+    "query": "Should we ship a separate MCP server for every agent project, and where should the business logic live?",
+    "expected_answer": "No: versioned REST is the service boundary and MCP servers are thin adapters with no business logic, scaffolded only when an MCP host is an actual consumer. A sidecar is just a deploy-time transport detail.",
+    "source_pages": [
+      "data/wiki/mcp/rest-first-mcp-as-adapter.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-046",
+    "category": "memory",
+    "query": "Why does asking 'what about the second one?' in a chatbot retrieve nothing, and what are the fixes?",
+    "expected_answer": "The standalone embedding of an under-specified query isn't near anything in the index. Fixes are history-aware query rewriting (e.g. CONQRR trained with RL against retrieval performance), a when-to-retrieve policy that skips turns like 'thanks!', and asking a clarifying question on ambiguous turns.",
+    "source_pages": [
+      "data/wiki/memory/memory-augmented-conversational-rag.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-050",
+    "category": "prompting",
+    "query": "How do attackers extract a system prompt even though the model refuses when asked directly, and what should I assume as a designer?",
+    "expected_answer": "An escalation ladder: asking for the text above the first message, tagged echo, odd tool names, a logging tool (models leak more via tool calls), base64/ROT13 encodings, and baiting with partial leaks. Assume the prompt will leak and keep secrets out of it.",
+    "source_pages": [
+      "data/wiki/prompting/prompt-leaking.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-051",
+    "category": "rag",
+    "query": "How can I ingest PDFs, web pages and CSV ledgers into one pipeline so the generation step doesn't care where content came from?",
+    "expected_answer": "Use a hub-and-spoke canonical document IR: a slim adapter per source emits one typed Document schema (sections with type, content and provenance span). Keep it minimal with no pre-chunking or indexing; for small multimodal corpora send page images to a vision model, thread provenance from ingest and validate citations before rendering.",
+    "source_pages": [
+      "data/wiki/rag/canonical-document-ir-for-ingest.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-052",
+    "category": "frameworks",
+    "query": "What model roles and replanning limit make sense for a planner-executor agent that does multi-step tasks?",
+    "expected_answer": "A Planner (Sonnet) makes a step list, an Executor (Haiku) runs one step at a time, a Replanner (Haiku) updates remaining steps if something fails with a max of 3 replanning rounds, and a Responder (Sonnet) writes the final answer; it is more robust than a single ReAct loop.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/plan-and-execute-pattern.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-053",
+    "category": "context",
+    "query": "How should I divide up a limited context window between instructions, retrieved evidence and room for the model to think?",
+    "expected_answer": "Decide the split before the window fills: reserve output first, cap every growing component, value each chunk by marginal information, and set the budget by ablation against the effective rather than advertised window. Stable rules are investments in the prefix; one-off tool results are expenses to clear.",
+    "source_pages": [
+      "data/wiki/context/context-window-budgeting.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-054",
+    "category": "eval",
+    "query": "What should I stamp on every logged ranking result so I can reconstruct what configuration produced it later?",
+    "expected_answer": "A named version constant for each component that shaped it (prompt hash, enrichment, review gate, weights, ranker, composer, moment-context schema). A rule table whose output is logged but which has no version constant is a hole, and instrumentation must ship in the same commit as the feature since logs cannot be backfilled.",
+    "source_pages": [
+      "data/wiki/eval/frozen-version-stamps-on-logged-results.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-055",
+    "category": "data-analytics",
+    "query": "How do you turn a bunch of binned features into a points-based credit score that regulators can read?",
+    "expected_answer": "Bin each characteristic, convert bins to weight of evidence ln(good share / bad share), fit logistic regression on the WoE columns and print additive points. Learn bins on the training fold only, and it matches gradient boosting within noise on small data.",
+    "source_pages": [
+      "data/wiki/data-analytics/woe-logistic-scorecard.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-056",
+    "category": "graph",
+    "query": "Is there a published example of a production multi-agent workflow builder with real iteration limits?",
+    "expected_answer": "The n8n AI workflow builder is a LangGraph supervisor routing to five specialist subgraphs (Discovery max 50 iterations, Builder max 100). All agents run the same model and differ only by system prompt, and it comes from a third-party teardown so constants should be checked in the repo.",
+    "source_pages": [
+      "data/wiki/graph/n8n-ai-workflow-builder.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-057",
+    "category": "harness",
+    "query": "What are the three layers for working with coding agents so they get the context they can't infer?",
+    "expected_answer": "A spec (the goal rather than the task, in small agile slices), a verifier (criteria before work, a second model as critic, external ground truth), and an environment (operating contract, knowledge base, skills and hooks for what must never happen). Packaging is from a video breakdown of a Karpathy talk, medium confidence.",
+    "source_pages": [
+      "data/wiki/harness/spec-verifier-environment-layering.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-058",
+    "category": "infra",
+    "query": "What's the policy for displaying third-party event images without hosting copies of them?",
+    "expected_answer": "The browser loads images from the original host and nothing is copied, proxied or cached; images come only from first-party sources with stored provenance and attribution, technical blocks are never circumvented, and a no-deploy kill switch backs a hide-first takedown route. It is a working product policy, not a legal opinion.",
+    "source_pages": [
+      "data/wiki/infra/hotlink-not-copy-image-posture.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-060",
+    "category": "frameworks",
+    "query": "How do I require human approval before an agent can send an email, using LangChain's built-in hooks?",
+    "expected_answer": "Add HumanInTheLoopMiddleware to create_agent with interrupt_on per tool, allowing decisions approve, edit or reject. It requires a checkpointer and thread_id so state persists across the interrupt and resume.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/langchain-middleware.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-061",
+    "category": "loop",
+    "query": "What does it mean to have a slower loop watching a faster agent loop, and how often should it run?",
+    "expected_answer": "An evolve loop is a second, slower loop that edits the fast loop's files (contract, state, triggers, procedure) rather than retraining weights. It runs roughly every 5-10 runs of the fast loop, and 'no change needed' counts as a first-class success under the anti-busywork rule.",
+    "source_pages": [
+      "data/wiki/loop/evolve-loop.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-062",
+    "category": "mcp",
+    "query": "When agents exchange knowledge, how can the receiver learn why the sender believes something and not just what?",
+    "expected_answer": "A proposed design where every belief carries its source and contradictions, each agent keeps a PeerModel of what others know, and the default message is a compressed AttentionBrief while full provenance stays in an external store. It is a working design that has not been built or measured.",
+    "source_pages": [
+      "data/wiki/mcp/provenance-tracked-agent-beliefs.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-063",
+    "category": "memory",
+    "query": "When an agent's picture of itself turns out wrong, what do the major frameworks offer to correct it rather than just append?",
+    "expected_answer": "Fixed identity is the default; the only revision paths are Letta's self-editable persona block, Mem0's ADD/MERGE/UPDATE/DELETE consolidation, and Zep's bi-temporal edge invalidation. A prose-file identity system learned to record dispositions not deliberation, gate pre-commit, and enforce by hook rather than instruction.",
+    "source_pages": [
+      "data/wiki/memory/identity-memory-revision-vs-accretion.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-067",
+    "category": "prompting",
+    "query": "How should I change my prompts when moving from a standard LLM to a reasoning model?",
+    "expected_answer": "State goals, constraints and output format instead of prescribing steps; drop manual chain-of-thought since it can degrade instruction-following; escalate effort gradually against an eval; use few-shot only for style/format; and don't treat visible thinking as a faithful audit trail.",
+    "source_pages": [
+      "data/wiki/prompting/prompting-reasoning-models.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-068",
+    "category": "rag",
+    "query": "Why is the first request after a deploy so slow in my RAG service and how do I prevent it?",
+    "expected_answer": "Embedding models and rerankers are lazy-loaded so the first request takes 3-8 seconds. Force-load them in the FastAPI lifespan startup hook with a dummy embed and predict call so all requests, including the first, are fast.",
+    "source_pages": [
+      "data/wiki/rag/embedder-warmup.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-069",
+    "category": "frameworks",
+    "query": "Which multi-agent architecture was picked for the ADK proof of concept and why were the others set aside?",
+    "expected_answer": "A single agent with dynamically loaded skills and context compaction was selected, given goals of fast (few LLM calls, prefix caching) and scalable. Alternatives were manager with experts as tools (more round-trips), manager/experts (coordination overhead), and router/experts/orchestrator (hard to govern).",
+    "source_pages": [
+      "data/wiki/frameworks/adk/multi-agent-orchestration-patterns.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-070",
+    "category": "context",
+    "query": "Should an agent retrieve documents before it starts reasoning or load them while it works?",
+    "expected_answer": "Agentic systems favour just-in-time context: keep lightweight identifiers like file paths and load at runtime so relevance is decided by an agent that has already read part of the material. A path costs about 10 tokens against 5,000 for the file; the default is a hybrid.",
+    "source_pages": [
+      "data/wiki/context/context-retrieval-strategies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-071",
+    "category": "eval",
+    "query": "What are the known failure modes of using one LLM to grade another and how do I mitigate each?",
+    "expected_answer": "Position bias (run both orders), verbosity (rubric says length isn't quality), self-preference (judge from a different model family), leniency (binary criteria with tricky-FAIL examples), format/authority (check citations in code) and limited capability (reference answers or a stronger judge).",
+    "source_pages": [
+      "data/wiki/eval/llm-judge-biases.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-072",
+    "category": "data-science",
+    "query": "How can I verify my hand-written backpropagation is correct, and what number tells me it is?",
+    "expected_answer": "Compare analytic gradients with a centred finite difference using eps 1e-5 and compute the relative difference; below about 1e-7 passes (correct ~9e-11 versus ~0.05 for a planted 10% error). It costs two forward passes per parameter, so run it once on a tiny network and turn it off for training.",
+    "source_pages": [
+      "data/wiki/data-science/gradient-checking-with-finite-differences.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-073",
+    "category": "graph",
+    "query": "In a fan-out agent system, how do we answer 'which node spent this money' during an audit?",
+    "expected_answer": "Propagate stable graph_id, run_id and node_id identifiers on gateway-mediated model and MCP calls as span attributes, which enables node-level cost attribution, and put approval gates where consequence concentrates.",
+    "source_pages": [
+      "data/wiki/graph/graph-governance-and-attribution.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-074",
+    "category": "harness",
+    "query": "Why do multi-agent systems need protocols instead of just chatting instructions to each other?",
+    "expected_answer": "Use natural language inside a task but protocols to coordinate tasks: conversational handoff yields nine failure modes (forgotten commitments, split ownership, duplicate retries, silent failures, etc.), all known distributed-systems failures. A protocol needs a communication protocol, a task graph and an isolation boundary.",
+    "source_pages": [
+      "data/wiki/harness/protocol-driven-multi-agent-collaboration.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-075",
+    "category": "infra",
+    "query": "Our admin page reads zero rows even though data exists and a row-level-security policy is written. What should I check first?",
+    "expected_answer": "A policy does nothing until row level security is enabled on its table; compare anon versus service-role row counts on the same filter. Other causes are RLS enabled out-of-band with no migration, or a policy predicate (e.g. review_status published) that no row satisfies.",
+    "source_pages": [
+      "data/wiki/infra/written-but-inert-rls-policies.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-076",
+    "category": "harness",
+    "query": "I'm building tools for a coding agent: how should the edit tool and its parameter descriptions be designed so the model uses them correctly?",
+    "expected_answer": "Edit via old-string to new-string is the predictable default (fails loudly if the match isn't unique), start/end anchors are the economical compromise, and line ranges fail without a live line map. For interface design, descriptions should say when to use the tool and what it does not do, parameters need self-documenting names, descriptions and enums, and returns should be structured with a status and actionable errors.",
+    "source_pages": [
+      "data/wiki/harness/coding-agent-search-and-edit-schemes.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-078",
+    "category": "programming",
+    "query": "I need to write a retrying decorator for concurrent HTTP calls. What do I need to know about decorator mechanics and about which concurrency model and retry rules to use?",
+    "expected_answer": "A decorator wraps a function (use functools.wraps), and one with arguments adds an extra level of nesting. For concurrency use threads for a few dozen blocking calls and asyncio for hundreds; in asyncio never block the event loop, bound fan-out with a Semaphore, add deadlines, and retry only transient errors with backoff plus jitter.",
+    "source_pages": [
+      "data/wiki/programming/python-closures-and-decorators.md",
+      "data/wiki/programming/python-concurrency-models.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-081",
+    "category": "data-engineering",
+    "query": "What principles should a table schema follow?",
+    "expected_answer": "Schema hygiene: atomic values, a stable meaningless unique key, no redundant data, and explicit units, with constraints (PRIMARY KEY, UNIQUE, CHECK, FOREIGN KEY) to keep promises.",
+    "source_pages": [
+      "data/wiki/programming/sql-schema-design-and-ddl.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-081b",
+    "category": "data-engineering",
+    "query": "In what order should I study the storage and compute layers beneath data engineering?",
+    "expected_answer": "The reading map goes from what a system promises and how it is measured, through encoding and file layout, row/column stores and B-trees vs LSM, to transactions and isolation, partitioning and replication.",
+    "source_pages": [
+      "data/wiki/data-engineering/data-systems-foundations-reading-map.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-082",
+    "category": "harness",
+    "query": "What does 'agent equals model plus harness' mean, and what extra capabilities separate a deep agent from a shallow tool-calling loop?",
+    "expected_answer": "The harness is everything between request and output except the weights (context, tools, constraints, verification, correction), nested as prompt within context within harness within loop. A deep agent adds explicit planning, an orchestrator with clean-context sub-agents, external memory with agentic search, and verification.",
+    "source_pages": [
+      "data/wiki/harness/harness-engineering.md",
+      "data/wiki/harness/deep-agent-pillars.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-083",
+    "category": "infra",
+    "query": "We specified aborting the stream when a secret shows up mid-response and a cost cap across parallel subagents. Why might neither actually work?",
+    "expected_answer": "Aborting a stream on a hit is too late since the leaked tokens were already rendered client-side; scrubbing needs to transform chunks in transit with a carry window for secrets split across chunks. A cost cap across subagents has no hook into the operator's API budget, and the rule is that a spec may only require a control the runtime demonstrably enforces.",
+    "source_pages": [
+      "data/wiki/infra/streaming-output-scrubbing.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-084",
+    "category": "prompting",
+    "query": "How many times should I let a model retry when its output breaks a length limit, and what should happen after that?",
+    "expected_answer": "Cap validate-and-retry at 2-3 attempts and then fall back to deterministic repair, because prompt-stated limits fail 5-20% of the time and retry messages drift. This matches the two-retry rule: past two failures on a gate the problem is the spec or context, so force re-planning rather than repair.",
+    "source_pages": [
+      "data/wiki/prompting/length-limits-as-deterministic-fit-layer.md",
+      "data/wiki/harness/loop-detection-and-the-two-retry-rule.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-085",
+    "category": "llm",
+    "query": "I'm fine-tuning a roughly 13B model with RL and wondering whether to train a step-level reward model. What framework and reward setup are sensible?",
+    "expected_answer": "TRL has the flattest learning curve and is practical up to about 13B. A process reward model needs step-level labelled data, and 2025 practice swung back to an outcome reward model with a light PRM used only for verification, since an ORM cannot tell a lucky guess from sound reasoning.",
+    "source_pages": [
+      "data/wiki/llm/rl-training-frameworks-for-llms.md",
+      "data/wiki/llm/outcome-vs-process-reward-models.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-086",
+    "category": "frameworks",
+    "query": "Which ADK agents orchestrate sub-agents without any LLM routing, and what core runtime pieces do I need to know to build with ADK in Python?",
+    "expected_answer": "Sequential, Parallel and Loop workflow agents give deterministic, cheaper control flow with data shared via session.state and output_key. The core primitives are Agent/LlmAgent, BaseAgent (custom _run_async_impl), Tool, Session, State, Runner and Event.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-workflow-agents.md",
+      "data/wiki/frameworks/adk/adk-python-api-reference.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-087",
+    "category": "infra",
+    "query": "In an account-free voting page where each voter is a cookie UUID, what leaks if rows go to a client component, and what should I rate-limit votes on?",
+    "expected_answer": "Passing whole rows serialises every participant's credential into the page payload, so aggregate server-side, sign the token and reject a bad one instead of minting a new identity. Rate-limit on the signed visitor cookie rather than IP, with IP only as a fallback, since per-IP limits lock out shared-NAT deployments.",
+    "source_pages": [
+      "data/wiki/infra/rate-limit-keying-identity-over-ip.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-089",
+    "category": "eval",
+    "query": "Humans can't agree on how 'experimental' an event is, and many listings are too sparse to annotate fully. How do I design the ratings and the LLM output contract?",
+    "expected_answer": "Decompose the low-agreement dimension into checkable relational sub-signals (venue history, genre-tag entropy, organizer record) and cap its ranking weight by its kappa meanwhile. The enrichment schema separates non-blocking uncertainty_flags, a usable enrichment_status=partial and blocking needs_review, so sparse input lowers certainty rather than quality, and partial_but_usable items go to production.",
+    "source_pages": [
+      "data/wiki/eval/decompose-low-ceiling-dimensions.md",
+      "data/wiki/prompting/graded-uncertainty-enrichment-contract.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "s2-090",
+    "category": "eval",
+    "query": "I'm building a labelling tool to measure per-facet precision. What must the control and storage support?",
+    "expected_answer": "The control must be able to write both right and wrong verdicts, otherwise precision is zero or unmeasurable and affirmed values look unreviewed; the sample must be model output and a failed seed should fail loudly. Store judgments append-only, keyed to the exact enrichment row with an instrument column and a fixed rater picklist, never updating or collapsing to consensus so agreement statistics have every rating.",
+    "source_pages": [
+      "data/wiki/eval/one-sided-label-control.md",
+      "data/wiki/eval/append-only-human-labels.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-001",
+    "category": "negative",
+    "query": "What is the recipe for a good sourdough starter and how often should I feed it?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-002",
+    "category": "negative",
+    "query": "How do I configure Kubernetes pod autoscaling on Azure AKS with KEDA?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-003",
+    "category": "negative",
+    "query": "Who won the 2018 FIFA World Cup and what was the final score?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-004",
+    "category": "negative",
+    "query": "How do I set up Terraform remote state in an S3 bucket with DynamoDB locking?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-005",
+    "category": "negative",
+    "query": "What are the symptoms and treatment of seasonal affective disorder?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-006",
+    "category": "negative",
+    "query": "How do I train a YOLOv8 object detector on a custom dataset of traffic signs?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-007",
+    "category": "negative",
+    "query": "What is the tax treatment of employee stock options in Germany?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-008",
+    "category": "negative",
+    "query": "How do I write a Rust procedural macro that derives a trait?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-009",
+    "category": "negative",
+    "query": "What are the best practices for tuning a PostgreSQL vacuum on a 5 TB table?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-sem-010",
+    "category": "negative",
+    "query": "How can I tune guitar strings to drop D tuning?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  }
+]

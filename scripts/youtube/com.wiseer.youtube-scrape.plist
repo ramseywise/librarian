@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.wiseer.youtube-scrape</string>
+
+    <!-- Fetch new YouTube transcripts in small batches: `librarian jobs run youtube-scrape`
+         asks YouTube for at most 15 transcripts per run, every 6 hours, because ~45 requests
+         in under two hours got the IP blocked on 2026-12-24. No model, never commits; the
+         wiki compile stays an in-session step. Installed by `make youtube-install`. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/uv</string>
+        <string>run</string>
+        <string>librarian</string>
+        <string>jobs</string>
+        <string>run</string>
+        <string>youtube-scrape</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+
+    <key>StartInterval</key>
+    <integer>21600</integer>
+
+    <key>StandardOutPath</key>
+    <string>__REPO__/.claude/logs/youtube-scrape.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>__REPO__/.claude/logs/youtube-scrape.log</string>
+</dict>
+</plist>

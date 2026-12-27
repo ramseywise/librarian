@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 375">
+<title>Four media for a lesson</title>
+<desc>A table of four media (docs, prompts and Skills, programs, parameters) with what each holds, shown on a scale from easy to change to built into the model.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933">
+<g font-size="14" fill="#52606d" font-weight="bold"><text x="30" y="30">Medium</text><text x="260" y="30">Holds</text><text x="600" y="30">Edited with</text></g>
+<g stroke="#3e4c59" stroke-width="1.5">
+<rect x="20" y="45" width="760" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="20" y="125" width="760" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="20" y="205" width="760" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+<rect x="20" y="285" width="760" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/></g>
+<g font-size="18" font-weight="bold"><text x="35" y="87">Experience docs</text><text x="35" y="167">Prompt or Skill</text><text x="35" y="247">Program or harness</text><text x="35" y="327">Parameters</text></g>
+<g font-size="14"><text x="260" y="87">facts, patterns, exceptions</text><text x="260" y="167">judgment you can put in words</text><text x="260" y="247">fixed steps, hard limits</text><text x="260" y="327">perception, implicit strategy</text>
+<text x="600" y="87">notes in markdown</text><text x="600" y="167">text edits</text><text x="600" y="247">code and tests</text><text x="600" y="327">fine-tuning or RL</text></g>
+<path d="M860 100 V300" stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<g font-size="14" fill="#52606d" text-anchor="middle"><text x="860" y="64">Easy to change,</text><text x="860" y="82">traceable</text>
+<text x="860" y="326">Built in,</text><text x="860" y="344">cheap to run</text></g>
+</g></svg>

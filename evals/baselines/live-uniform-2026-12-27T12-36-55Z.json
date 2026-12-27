@@ -1,0 +1,374 @@
+{
+  "timestamp": "2026-12-27T12-36-55Z",
+  "mode": "live",
+  "arm": "uniform",
+  "dataset": "golden_wiki_uniform.json",
+  "golden_set_hash": "5f9b9bc8368495a666546f68706d090244ed20674fbb484450da04219b6bfb48",
+  "golden_version": "2",
+  "golden_cases_reviewed": 97,
+  "golden_cases_total": 97,
+  "embedding_model_id": "all-MiniLM-L6-v2",
+  "edge_count": 12079,
+  "n_entries": 87,
+  "n_negatives": 10,
+  "negative_rejection_rate": 0.9,
+  "hit_rate": 0.9885057471264368,
+  "mean_reciprocal_rank": 0.886015325670498,
+  "mean_expected_set_recall": 0.9597701149425287,
+  "mean_token_overlap": 1.0,
+  "mean_semantic_similarity": 1.0,
+  "floors": {
+    "hit_rate": 0.93,
+    "mrr": 0.84
+  },
+  "cases": {
+    "uniform-001": {
+      "rank": 4,
+      "hit": true
+    },
+    "uniform-002": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-003": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-005": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-007": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-008": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-010": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-011": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-012": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-013": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-014": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-015": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-016": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-018": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-021": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-023": {
+      "rank": null,
+      "hit": false
+    },
+    "uniform-026": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-030": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-032": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-034": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-038": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-039": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-040": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-041": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-042": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-043": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-044": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-046": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-047": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-049": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-051": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-053": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-054": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-057": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-059": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-061": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-063": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-064": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-065": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-069": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-070": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-072": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-075": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-076": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-077": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-078": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-080": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-082": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-083": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-084": {
+      "rank": 3,
+      "hit": true
+    },
+    "uniform-085": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-086": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-087": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-088": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-089": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-090": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-091": {
+      "rank": 3,
+      "hit": true
+    },
+    "uniform-092": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-097": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-098": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-102": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-104": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-105": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-107": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-108": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-110": {
+      "rank": 6,
+      "hit": true
+    },
+    "uniform-111": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-112": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-113": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-114": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-115": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-119": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-121": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-122": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-123": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-124": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-126": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-128": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-129": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-130": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-131": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-132": {
+      "rank": 1,
+      "hit": true
+    },
+    "uniform-133": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-135": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-137": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-138": {
+      "rank": 2,
+      "hit": true
+    },
+    "uniform-139": {
+      "rank": 1,
+      "hit": true
+    }
+  }
+}

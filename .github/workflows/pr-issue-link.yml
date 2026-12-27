@@ -1,0 +1,44 @@
+name: pr-issue-link
+
+# A pull request the repo owner opens must say which issue it belongs to, in its body:
+#
+#   Closes #N    the issue is finished; merging closes it (also Fixes / Resolves)
+#   Part of #N   the issue stays open; the pull request does part of it
+#
+# Without one of these a merged pull request closes nothing, and the issue stays on the
+# board as open work that is already done. Text inside an HTML comment does not count, so
+# the template's own example lines do not pass the check.
+#
+# Exempt: a bug/ or spike/ branch, and a body with a line starting "No issue:" and a reason.
+# Pull requests from anyone else (dependabot, outside contributors) are not checked.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  link:
+    if: github.event.pull_request.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull request body links an issue
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          case "$BRANCH" in
+            bug/*|spike/*) echo "Exempt: $BRANCH is a bug/ or spike/ branch."; exit 0 ;;
+          esac
+          text=$(printf '%s' "$BODY" | perl -0pe 's/<!--.*?-->//gs')
+          ref='([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)?#[0-9]+'
+          if printf '%s\n' "$text" | grep -qiE "(^|[^a-z])(close[sd]?|fix(e[sd])?|resolve[sd]?|part of):?[[:space:]]+$ref"; then
+            printf '%s\n' "$text" | grep -oiE "(close[sd]?|fix(e[sd])?|resolve[sd]?|part of):?[[:space:]]+$ref"
+            exit 0
+          fi
+          if printf '%s\n' "$text" | grep -qiE '^[[:space:]]*no issue:[[:space:]]*[^[:space:]]'; then
+            echo "Exempt: the body gives a reason for having no issue."; exit 0
+          fi
+          echo "::error::This pull request links no issue. Add 'Closes #N' (issue finished) or 'Part of #N' (issue stays open) to the body, or a line 'No issue: <reason>'."
+          exit 1

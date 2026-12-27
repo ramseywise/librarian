@@ -1,0 +1,11 @@
+---
+imported_hash: 74e1ea31fe619046
+title: Transform and orchestrate
+summary: How landed tables become tested models, and how those models get built on schedule, in the right order, for the right day.
+order: 3
+source: learn-ai-engineering/data-engineering/03-transform-and-orchestrate
+readings_count: 1
+references:
+- title: datatalks-de
+  source: data-engineering/03-transform-and-orchestrate/practice/datatalks-de
+---

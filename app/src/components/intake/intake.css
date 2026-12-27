@@ -1,0 +1,32 @@
+/* The intake and the syllabus it leads to. Spacing and colour come from the theme tokens. */
+.intake h2 { font-size: var(--fs-lg); color: var(--text-strong); margin: 0 0 var(--space-2); }
+.intake h3 { font-size: var(--fs-md); color: var(--text-strong); margin: var(--space-5) 0 var(--space-1); }
+.intake a { color: var(--link); }
+.intake-form { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.intake-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); width: 100%; }
+.intake-form legend { font-weight: 600; color: var(--text-strong); margin-bottom: var(--space-2); padding: 0; }
+.intake-option { display: flex; gap: var(--space-2); align-items: baseline; cursor: pointer; }
+.intake-subject { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: center; }
+.intake-field { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; }
+.intake-field input, .intake-field textarea, .intake-subject select {
+  background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-subtle);
+  border-radius: 6px; padding: var(--space-2); font: inherit;
+}
+.intake-field input { max-width: 8rem; }
+.intake-hint { color: var(--text-soft); font-size: var(--fs-sm); margin: 0; }
+.intake-error { color: var(--danger); }
+.intake-card {
+  border: 1px solid var(--border-subtle); border-radius: 8px; padding: var(--space-5);
+  margin-bottom: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2);
+}
+.intake-card p { margin: 0; }
+.intake-tiers, .intake-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.intake-actions { margin: var(--space-5) 0; }
+.intake-review summary, .syllabus-module summary { cursor: pointer; color: var(--text-secondary); }
+.intake-review li { margin-bottom: var(--space-4); }
+.syllabus-units { list-style: none; padding: 0; margin: var(--space-1) 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.syllabus-units li.is-done a { color: var(--text-soft); }
+.syllabus-tag {
+  font-size: var(--fs-sm); font-weight: 400; color: var(--text-soft); border: 1px solid var(--border-subtle);
+  border-radius: 999px; padding: 0 var(--space-2); margin-left: var(--space-2);
+}

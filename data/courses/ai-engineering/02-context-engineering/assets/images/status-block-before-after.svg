@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560">
+<title>Counting calls with and without a status block</title>
+<desc>Two versions of the same context: without a status block the model must count past calls itself, with one it reads the count at the end.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14">
+<text x="30" y="36" font-size="18" font-weight="bold">Without a status block</text>
+<rect x="30" y="52" width="430" height="50" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="46" y="82" font-size="14">System prompt and tools</text>
+<rect x="30" y="112" width="430" height="110" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="46" y="138" font-size="14" font-weight="bold">Trajectory so far</text>
+<text x="46" y="162" font-size="14" fill="#52606d">3 phone calls to the same merchant, with</text>
+<text x="46" y="184" font-size="14" fill="#52606d">a long web search and its results between</text>
+<text x="46" y="206" font-size="14" fill="#52606d">them; the last call confirmed a lower price</text>
+<rect x="30" y="232" width="430" height="50" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="46" y="262" font-size="14">User: "Can you call again to follow up?"</text>
+<text x="500" y="36" font-size="18" font-weight="bold">With a status block</text>
+<rect x="500" y="52" width="430" height="50" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="516" y="82" font-size="14">System prompt and tools</text>
+<rect x="500" y="112" width="430" height="110" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="516" y="138" font-size="14" font-weight="bold">Trajectory so far</text>
+<text x="516" y="162" font-size="14" fill="#52606d">3 phone calls to the same merchant, with</text>
+<text x="516" y="184" font-size="14" fill="#52606d">a long web search and its results between</text>
+<text x="516" y="206" font-size="14" fill="#52606d">them; the last call confirmed a lower price</text>
+<rect x="500" y="232" width="430" height="50" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="516" y="262" font-size="14">User: "Can you call again to follow up?"</text>
+<rect x="500" y="292" width="430" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="516" y="318" font-size="14" font-weight="bold">Status block added by the harness</text>
+<text x="516" y="342" font-size="14">phone_call: 3 of 3 allowed used</text>
+<text x="516" y="364" font-size="14">to do: both items done</text>
+<text x="516" y="386" font-size="14">current time</text>
+<line x1="245" y1="282" x2="245" y2="420" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="715" y1="402" x2="715" y2="420" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="30" y="422" width="430" height="100" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="46" y="452" font-size="18" font-weight="bold">The model must count calls</text>
+<text x="46" y="478" font-size="14">It scans the whole trajectory to tally them,</text>
+<text x="46" y="500" font-size="14">so a miscount is easy and it calls again</text>
+<rect x="500" y="422" width="430" height="100" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="516" y="452" font-size="18" font-weight="bold">The model reads the count</text>
+<text x="516" y="478" font-size="14">The limit is stated next to the tokens being</text>
+<text x="516" y="500" font-size="14">generated, so it stops calling</text>
+</g>
+</svg>

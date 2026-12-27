@@ -1,0 +1,47 @@
+[
+  {
+    "query": "compile the new web captures in the raw folder into the wiki",
+    "should_trigger": true,
+    "note": "a raw directory"
+  },
+  {
+    "query": "sync everything: pull Notion and Drive and compile whatever changed into the wiki",
+    "should_trigger": true,
+    "note": "full sync"
+  },
+  {
+    "query": "save https://example.com/blog/agent-memory as a source and turn it into wiki pages",
+    "should_trigger": true,
+    "note": "a URL to capture"
+  },
+  {
+    "query": "I dropped three meeting transcripts into the raw meetings folder, get them into the wiki",
+    "should_trigger": true,
+    "note": "a batch"
+  },
+  {
+    "query": "there are open conflicts in _conflicts.md, walk me through resolving them",
+    "should_trigger": true,
+    "note": "resolve mode"
+  },
+  {
+    "query": "the article I added to the raw articles folder this morning hasn't been compiled yet, can you do that",
+    "should_trigger": true,
+    "note": "one source, in the user's words"
+  },
+  {
+    "query": "what does the wiki say about reranking with cross-encoders?",
+    "should_trigger": false,
+    "note": "a question for the wiki, not an ingest"
+  },
+  {
+    "query": "run a health check on the wiki and list the dead links and orphans",
+    "should_trigger": false,
+    "note": "lint"
+  },
+  {
+    "query": "these two pages about context windows overlap, merge them and retire the weaker one",
+    "should_trigger": false,
+    "note": "compaction"
+  }
+]

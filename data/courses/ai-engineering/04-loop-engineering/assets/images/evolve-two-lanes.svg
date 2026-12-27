@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440">
+<title>Fast loop and slow loop</title>
+<desc>A fast lane runs and records tasks; a slow lane turns the records into signals, candidate edits and a verified release that the fast lane then runs.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" text-anchor="middle">
+<rect x="15" y="10" width="930" height="165" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<rect x="15" y="200" width="930" height="230" rx="8" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="30" y="160" font-size="14" fill="#52606d" text-anchor="start">Fast loop: does the work, every run</text>
+<text x="30" y="420" font-size="14" fill="#52606d" text-anchor="start">Slow loop: edits the fast loop, every 5 to 10 runs</text>
+<rect x="40" y="60" width="220" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="150" y="90" font-size="18" font-weight="bold">Run the task</text>
+<text x="150" y="113" font-size="14" fill="#52606d">with users and tools</text>
+<rect x="310" y="60" width="220" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="420" y="90" font-size="18" font-weight="bold">Keep the record</text>
+<text x="420" y="113" font-size="14" fill="#52606d">actions, results, feedback</text>
+<rect x="700" y="60" width="220" height="70" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="810" y="90" font-size="18" font-weight="bold">New version runs</text>
+<text x="810" y="113" font-size="14" fill="#52606d">next fast-loop run</text>
+<path d="M260 95 H308" stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M810 60 V35 H150 V58" stroke="#3e4c59" stroke-width="1.5" fill="none" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<path d="M420 130 V187 H150 V248" stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="250" width="220" height="120" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="150" y="280" font-size="18" font-weight="bold">Read signals</text>
+<text x="150" y="309" font-size="14">outcome</text><text x="150" y="330" font-size="14">process</text><text x="150" y="351" font-size="14">quality</text>
+<rect x="330" y="250" width="270" height="120" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="465" y="278" font-size="18" font-weight="bold">Draft edits to</text>
+<g font-size="14" stroke="#b45309" stroke-width="1" fill="#ffffff">
+<rect x="345" y="292" width="115" height="30" rx="6"/><rect x="470" y="292" width="115" height="30" rx="6"/>
+<rect x="345" y="330" width="115" height="30" rx="6"/><rect x="470" y="330" width="115" height="30" rx="6"/></g>
+<g font-size="14" stroke="none"><text x="402" y="312">knowledge</text><text x="527" y="312">instructions</text><text x="402" y="350">programs</text><text x="527" y="350">parameters</text></g>
+<rect x="670" y="250" width="250" height="120" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="795" y="285" font-size="18" font-weight="bold">Check, then ship</text>
+<text x="795" y="314" font-size="14">regression tests, canary</text>
+<text x="795" y="335" font-size="14">roll back if worse</text>
+<path d="M260 310 H328" stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M600 310 H668" stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M810 250 V132" stroke="#3e4c59" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+</g></svg>

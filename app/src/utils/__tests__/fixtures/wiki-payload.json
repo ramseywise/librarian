@@ -1,0 +1,121 @@
+{
+  "areas": [
+    {
+      "domains": [
+        "rag"
+      ],
+      "id": "generative-ai",
+      "title": "Generative AI"
+    },
+    {
+      "domains": [
+        "infra"
+      ],
+      "id": "ai-engineering",
+      "title": "AI Engineering"
+    }
+  ],
+  "domains": [
+    "infra",
+    "rag"
+  ],
+  "edges": [
+    {
+      "data": {
+        "edgeType": "wikilink",
+        "relationship": "extends"
+      },
+      "id": "wl:semantic-cache->vector-databases",
+      "source": "semantic-cache",
+      "target": "vector-databases"
+    },
+    {
+      "data": {
+        "edgeType": "wikilink",
+        "relationship": "prerequisite-for"
+      },
+      "id": "wl:vector-databases->semantic-cache",
+      "source": "vector-databases",
+      "target": "semantic-cache"
+    }
+  ],
+  "nodes": [
+    {
+      "data": {
+        "dimmed": false,
+        "domain": [
+          "infra"
+        ],
+        "origins": [],
+        "path": "infra/observability.md",
+        "sourceCount": 0,
+        "summary": "Monitor agent systems in production",
+        "tags": [
+          "infra",
+          "rag",
+          "concept"
+        ],
+        "title": "Observability",
+        "typeTag": "concept",
+        "updated": "2026-07-23"
+      },
+      "id": "observability",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "wikiNode"
+    },
+    {
+      "data": {
+        "dimmed": false,
+        "domain": [
+          "rag"
+        ],
+        "origins": [],
+        "path": "rag/semantic-cache.md",
+        "sourceCount": 0,
+        "summary": "Cache embeddings for faster retrieval",
+        "tags": [
+          "rag",
+          "pattern"
+        ],
+        "title": "Semantic Cache",
+        "typeTag": "pattern",
+        "updated": "2026-07-23"
+      },
+      "id": "semantic-cache",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "wikiNode"
+    },
+    {
+      "data": {
+        "dimmed": false,
+        "domain": [
+          "rag"
+        ],
+        "origins": [],
+        "path": "rag/vector-databases.md",
+        "sourceCount": 0,
+        "summary": "Stores and queries dense vectors",
+        "tags": [
+          "rag",
+          "concept"
+        ],
+        "title": "Vector Databases",
+        "typeTag": "concept",
+        "updated": "2026-07-23"
+      },
+      "id": "vector-databases",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "wikiNode"
+    }
+  ],
+  "topics": {}
+}

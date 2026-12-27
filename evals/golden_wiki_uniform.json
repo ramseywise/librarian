@@ -1,0 +1,1251 @@
+[
+  {
+    "id": "uniform-001",
+    "category": "retrieval",
+    "query": "Should I use a pretrained text embedding model with a linear classifier on top, or fine-tune it, compared with plain TF-IDF?",
+    "expected_answer": "A small frozen encoder lost to TF-IDF at all label counts, a larger one only won with few labels, and fine-tuning DistilBERT clearly beat word counts only at 5,000 labels. Measure on your own task and keep TF-IDF as the benchmark.",
+    "source_pages": [
+      "data/wiki/data-science/frozen-vs-fine-tuned-sentence-encoders.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-002",
+    "category": "retrieval",
+    "query": "When fitting a hidden-group model for customer data with numeric and categorical columns, why does it report too many groups?",
+    "expected_answer": "Correlated columns within a class violate the local independence assumption, so the model adds classes to explain them and inflates the class count; BIC can still pick one class when there is no structure.",
+    "source_pages": [
+      "data/wiki/data-science/latent-class-analysis-for-mixed-data.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-003",
+    "category": "retrieval",
+    "query": "Our monitoring screen stayed green for months while repeat purchases quietly dropped by a third. How should the metrics be set up so that doesn't happen?",
+    "expected_answer": "Pair every growth metric that can be pushed by spending with a health metric (e.g. repeat rate) and give each metric context like prior year or target, built around a named recurring decision.",
+    "source_pages": [
+      "data/wiki/data-analytics/dashboard-design-paired-metrics-and-context.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-005",
+    "category": "retrieval",
+    "query": "How many units should a retailer order for a seasonal product when demand is uncertain and leftovers are sold at a discount?",
+    "expected_answer": "Order the demand quantile equal to underage cost divided by underage plus overage cost rather than the mean forecast; the gain is real but small and forecast error matters more.",
+    "source_pages": [
+      "data/wiki/data-analytics/newsvendor-critical-ratio.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-007",
+    "category": "retrieval",
+    "query": "How do I choose the confidence threshold at which a cheap model hands a query to a stronger model?",
+    "expected_answer": "Label a few hundred cases, set the threshold on one part and check error on a held-out part, because thresholds often overrun the error budget on new data and scores may not transfer across tasks.",
+    "source_pages": [
+      "data/wiki/infra/confidence-gated-escalation.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-008",
+    "category": "retrieval",
+    "query": "Old machine learning notebooks from years ago no longer run after upgrading libraries; how do I decide which are quick fixes and which need rewriting?",
+    "expected_answer": "Triage in two phases: renamed or moved parameters and namespaces are mechanical find-and-replace, while removed APIs with no equivalent need a genuine rewrite. The page also gives migration maps for sklearn, TensorFlow 1 to 2 and PyMC3 to PyMC 5.",
+    "source_pages": [
+      "data/wiki/data-science/notebook-dependency-staleness.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-010",
+    "category": "retrieval",
+    "query": "When is it a good idea to run an AI feature as on-demand functions instead of an always-on server?",
+    "expected_answer": "Pick it for bursty, stateless tasks finishing in under about 30 seconds where idle cost matters; accept cold starts and timeouts, and avoid it for long responses or persistent connections.",
+    "source_pages": [
+      "data/wiki/infra/serverless-deployment.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-011",
+    "category": "retrieval",
+    "query": "Our experiment dashboard lets us look daily and stop as soon as the probability that B beats A passes 95%, but too many launches turn out to do nothing. What is going on?",
+    "expected_answer": "Bayesian stopping rules are not immune to repeated looks: a daily P(B>A)>0.95 rule shipped 23.8% of no-effect changes in simulation, and an expected-loss rule needs a minimum sample size to avoid shipping harmful changes.",
+    "source_pages": [
+      "data/wiki/data-analytics/peeking-under-bayesian-stopping-rules.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-012",
+    "category": "retrieval",
+    "query": "How do I figure out how my LLM app is failing before deciding what metrics to build?",
+    "expected_answer": "Read about 100 traces, write a free-text note on the first thing that went wrong in each, group the notes into 5-15 categories, rank by frequency times cost, and only build graders for failures you have seen.",
+    "source_pages": [
+      "data/wiki/eval/error-analysis-open-axial-coding.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-013",
+    "category": "retrieval",
+    "query": "How can I strip French bank account numbers and names from observability traces before they leave my process?",
+    "expected_answer": "Run a Presidio analyzer with a French spaCy model, a CamemBERT name recogniser and custom regex/checksum recognisers for IBAN, card, SIRET and similar, hooked in through the tracing SDK's mask callback as the single interception point.",
+    "source_pages": [
+      "data/wiki/infra/presidio-pii-redaction.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-014",
+    "category": "retrieval",
+    "query": "I run many parallel agent workers and they keep rediscovering the same findings. What shared structure fixes that?",
+    "expected_answer": "A typed knowledge graph of entities, claims and relations acts as shared state so fan-out accumulates findings instead of re-deriving them, the step beyond a single loop or an unconnected swarm.",
+    "source_pages": [
+      "data/wiki/graph/knowledge-graph-as-shared-agent-memory.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-015",
+    "category": "retrieval",
+    "query": "Should the support knowledge retrieval be fully managed by a cloud vendor's knowledge base or a Python service, and what migration path was chosen?",
+    "expected_answer": "Start with the fully managed cloud knowledge-base option for prototyping, then migrate to a polyglot setup once evaluation validates quality, since the managed option gives up retry logic, caching and custom reranking.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/2026-04-12-orchestration-architecture.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-016",
+    "category": "retrieval",
+    "query": "Our agent benchmark questions leaked into training data and scores now reflect memorisation. How do I design the benchmark so that can't happen?",
+    "expected_answer": "Publish a generator of parameterised task templates, keep instances private and drawn fresh each run, grade on final environment state, and hold out whole templates or domains when training, since templates can still be overfit.",
+    "source_pages": [
+      "data/wiki/eval/parameterised-benchmark-instances.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-018",
+    "category": "retrieval",
+    "query": "What does expected loss versus unexpected loss mean for bank capital, and why does capital rise much more slowly than loss as default probability rises?",
+    "expected_answer": "Expected loss is PD x LGD x EAD covered by pricing; capital covers the unexpected part in a one-in-a-thousand-year bad state of a one-factor model, with correlation declining as PD rises, so capital grows slower than expected loss.",
+    "source_pages": [
+      "data/wiki/data-analytics/basel-irb-capital-vocabulary.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
+  },
+  {
+    "id": "uniform-021",
+    "category": "retrieval",
+    "query": "Why did my cross-validation score look great after selecting the top features on all the data first?",
+    "expected_answer": "Feature selection outside the CV loop leaks: on pure noise it produced R squared 0.89 versus -0.03 when selection ran inside a pipeline refit per fold. Any fitted preprocessing step belongs inside the folds.",
+    "source_pages": [
+      "data/wiki/data-science/pipelines-prevent-preprocessing-leakage.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-023",
+    "category": "retrieval",
+    "query": "How should I structure a machine-learning code template so users don't just write one giant run script?",
+    "expected_answer": "Organise by process stage (ingest, transform, features, training, evaluation, calibration, monitoring) with Pydantic schemas at each boundary, keeping technique folders as libraries the stages call.",
+    "source_pages": [
+      "data/wiki/data-science/ml-stage-layering.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-026",
+    "category": "retrieval",
+    "query": "How does a convolution network see far back in an audio signal without needing hundreds of layers?",
+    "expected_answer": "By doubling the dilation factor each layer while keeping the filter causal, the receptive field grows exponentially with depth (1 to 512 gives 1024 samples per block), as in WaveNet.",
+    "source_pages": [
+      "data/wiki/data-science/dilated-causal-convolutions.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-030",
+    "category": "retrieval",
+    "query": "My test expectations were generated by running the function itself, so it scores 100%. How do I get a threshold I can trust?",
+    "expected_answer": "Export real rows with expected set to null and the observed output stored separately, have a human label them blind from the written rule, append them with provenance, measure, and gate at the observed rate.",
+    "source_pages": [
+      "data/wiki/eval/own-oracle-fixtures-blind-relabel.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-032",
+    "category": "retrieval",
+    "query": "How do I make an LLM-written summary with claims checkable by code instead of trusting it?",
+    "expected_answer": "Label each piece of evidence E1..En, require claims to cite labels, keep the output schema as plain strings so out-of-vocabulary values reach QC, then run deterministic rules whose worst outcome is the verdict.",
+    "source_pages": [
+      "data/wiki/prompting/evidence-labelled-generation-with-deterministic-qc.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-034",
+    "category": "retrieval",
+    "query": "What thresholds should an evaluation report use so it doesn't print misleading percentages from few human labels?",
+    "expected_answer": "Always print N with rates, show raw counts only for buckets under 30, add a fixed insufficient-N banner when the total is under 100, and compute before/after deltas only when both runs clear the floor on the same population.",
+    "source_pages": [
+      "data/wiki/eval/small-n-reporting-floor.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-038",
+    "category": "retrieval",
+    "query": "What does it mean to design the cycle that re-prompts and stops an agent when nobody is watching?",
+    "expected_answer": "It is the layer above the harness: the trigger, topology, verifier and stop rules that decide what an agent does next and when it quits, replacing you as the person prompting it.",
+    "source_pages": [
+      "data/wiki/loop/loop-engineering.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-039",
+    "category": "retrieval",
+    "query": "Which parts of a retrieval-augmented pipeline can be trained with reinforcement learning, and why is it hard end to end?",
+    "expected_answer": "Query rewriting, evidence selection, continue-or-stop and tool use each have actions and rewards, optimised online, per-subtask or Self-RAG style; reward sparsity makes end-to-end training hard.",
+    "source_pages": [
+      "data/wiki/rag/rl-for-retrieval-policies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-040",
+    "category": "retrieval",
+    "query": "How do I prove a sales forecasting model is better than a simple approach?",
+    "expected_answer": "Compare against free baselines, above all seasonal naive, over many rolling origins using a scaled error plus bias, and hold the last origin back as an untouched exam.",
+    "source_pages": [
+      "data/wiki/data-analytics/forecast-baselines-and-rolling-origin-backtest.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-041",
+    "category": "retrieval",
+    "query": "I sliced my model's mistakes by 21 customer groups and a few look much worse, but I'm worried they are chance findings. How do I check?",
+    "expected_answer": "Use Wilson intervals and a false-discovery correction like Benjamini-Hochberg across slices, confirm on unread rows, and note group error-rate gaps are expected because FPR, PPV and FNR are tied by an identity.",
+    "source_pages": [
+      "data/wiki/data-science/slicing-errors-with-correction-and-the-rate-identity.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-042",
+    "category": "retrieval",
+    "query": "How do I compute a proper standard error for revenue per session in an A/B test randomised by user?",
+    "expected_answer": "Use a first-order Taylor expansion using variances and covariance across users; treating sessions as independent understated the standard error by about 40%, and a user-level bootstrap agrees with it.",
+    "source_pages": [
+      "data/wiki/data-analytics/delta-method-for-ratio-metrics.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-043",
+    "category": "retrieval",
+    "query": "Why does my document classifier have decent accuracy but fail on rare genres, and which metric shows it?",
+    "expected_answer": "Large classes carry accuracy while small ones are barely predicted; macro-F1 exposes that, log-loss punishes overconfident Naive Bayes, and multi-label tasks need micro versus macro averages.",
+    "source_pages": [
+      "data/wiki/data-science/text-classification-metrics-macro-f1-log-loss-and-calibration.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-044",
+    "category": "retrieval",
+    "query": "What are the standard terms for the pieces of an agent evaluation setup, like one attempt versus the full record of it?",
+    "expected_answer": "Task, trial (one attempt, run multiple because outputs vary), grader, trajectory (full record) and outcome (final state), with the evaluation harness treating the agent harness as the system under test.",
+    "source_pages": [
+      "data/wiki/eval/eval-harness-anatomy.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-046",
+    "category": "retrieval",
+    "query": "I need human-graded relevance data for evaluating a recommender but can't just sample at random from the candidates. How should I pick what to grade?",
+    "expected_answer": "Freeze an offline snapshot, derive strata from its counts and fill each pool with a mix: top slate, ranks 6-20, near-threshold scores, one per exclusion reason and random items; expect real data to expose defects fixtures missed.",
+    "source_pages": [
+      "data/wiki/eval/stratified-judgment-pool-for-ranker-benchmark.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-047",
+    "category": "retrieval",
+    "query": "Our overall repeat rate fell 11 points. How do I tell if each channel got worse or the channel proportions shifted?",
+    "expected_answer": "Split the change into a rate effect (new segment rates on old mix) and a mix effect, noting the split depends on order and doesn't prove cause.",
+    "source_pages": [
+      "data/wiki/data-analytics/rate-and-mix-decomposition.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-049",
+    "category": "retrieval",
+    "query": "How do I decide whether to ship variant B using the probability it beats A and what I would lose if wrong?",
+    "expected_answer": "Sample each arm's Beta posterior to get P(B>A), a lift interval and expected loss; ship when expected loss is below the smallest difference you care about, and report lift size.",
+    "source_pages": [
+      "data/wiki/data-analytics/bayesian-ab-testing-with-expected-loss.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-051",
+    "category": "retrieval",
+    "query": "What changes operationally when I move from running a container on one machine to hosting it 24/7 for a distributed team?",
+    "expected_answer": "The container stays the same, but uptime becomes someone's responsibility: monitoring, health checks, auto-restart, env management and optionally a custom domain, on platforms like Railway or Cloud Run.",
+    "source_pages": [
+      "data/wiki/infra/cloud-service-deployment.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-053",
+    "category": "retrieval",
+    "query": "How do I automatically grade subjective outputs like summaries with another model?",
+    "expected_answer": "Use a second model scoring against 3-5 criteria, calibrated against human grades, as a complement to exact-match golden sets rather than a replacement.",
+    "source_pages": [
+      "data/wiki/eval/llm-as-judge-evaluation.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-054",
+    "category": "retrieval",
+    "query": "How can I estimate customer lifetime value from monthly state transitions in one calculation, and what goes wrong?",
+    "expected_answer": "Treat churned as absorbing, build the transition table, and solve V=(I - P/(1+d))^-1 R; a single pooled chain averages unlike customers and undervalues them by about 19%, so use a mixture of chains.",
+    "source_pages": [
+      "data/wiki/data-analytics/markov-chain-customer-value.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-057",
+    "category": "retrieval",
+    "query": "My transformer classifier trains fine and gets good accuracy as a batch, but gives much worse results one example at a time. No errors raised.",
+    "expected_answer": "Likely batch_first=False default so examples attend across the batch (0.966 batched vs 0.658 single), plus padding mask issues and loss broadcast shape; test that padding doesn't change output.",
+    "source_pages": [
+      "data/wiki/data-science/transformer-encoder-silent-shape-bugs.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-059",
+    "category": "retrieval",
+    "query": "How should linter and test failure messages be written so a coding agent can fix problems without a human?",
+    "expected_answer": "State WHAT failed, WHY the rule exists and HOW to fix it, and promote review comments you repeat into such checks.",
+    "source_pages": [
+      "data/wiki/harness/agent-oriented-error-messages.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-061",
+    "category": "retrieval",
+    "query": "I have an orders table and want each order's share of its region's revenue as a new column without collapsing any rows. Which grouped operation keeps the original row count, and how do the others differ?",
+    "expected_answer": "Use transform: it broadcasts a group figure back to every row so you can divide by it. agg returns one row per group, filter keeps or drops whole groups, and apply is the general but slowest escape hatch.",
+    "source_pages": [
+      "data/wiki/data-analytics/groupby-split-apply-combine-and-result-shapes.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-063",
+    "category": "retrieval",
+    "query": "A teammate says the database column change is done because the SQL file was merged, but production errors say the column doesn't exist. What should 'done' require, and how can I safely check that a unique index really enforces uniqueness?",
+    "expected_answer": "Done means pushed and probed, with a drift check passing in CI; a migration file is not evidence it ran. Create-if-not-exists guards on the name, not the definition, and the probe should insert a non-current row then update it to trip the constraint rather than doing a destructive insert against production.",
+    "source_pages": [
+      "data/wiki/infra/migration-done-means-pushed-and-probed.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-064",
+    "category": "retrieval",
+    "query": "My tree-based hourly demand forecast keeps coming in too low because demand grew a lot year over year, so every test hour is above anything seen in training. How do I fix that?",
+    "expected_answer": "A tree is capped by its training range, so divide the target and lags by a recent level known at issue time (such as the previous week's mean), learn the shape relative to it, then multiply back. On the worked series MASE reached 0.786 against LSTM 1.039, TCN 0.981 and DLinear 1.056.",
+    "source_pages": [
+      "data/wiki/data-science/gradient-boosted-forecasting-relative-to-level.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-065",
+    "category": "retrieval",
+    "query": "Our voice assistant cuts people off when they read out a phone number but also waits awkwardly long after short answers. Why does a silence timer fail both ways and what replaces it?",
+    "expected_answer": "Pauses inside a turn often exceed gaps between turns, and silence detection emits only one bit and cannot predict. Streaming perception (causal encoder with incremental decoding, LLM-based or in-recogniser turn detection) judges end of turn from meaning plus acoustics.",
+    "source_pages": [
+      "data/wiki/llm/semantic-turn-detection.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-069",
+    "category": "retrieval",
+    "query": "In a distributed word-count job some totals came out silently wrong because workers routed keys using the language's built-in string hash. Why, and how do dataflow engines recover lost work without replicating data?",
+    "expected_answer": "A per-process salted hash splits one key across reducers; the partition hash must be stable across processes. Spark recovers by recomputing lost partitions from lineage of deterministic transformations, writing intermediate data down only when recomputation is expensive.",
+    "source_pages": [
+      "data/wiki/data-engineering/mapreduce-the-shuffle-and-spark-lineage.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-070",
+    "category": "retrieval",
+    "query": "We need a retrieval backend for a support-bot prototype: AWS's managed knowledge base or our own pipeline with reranking? What are the trade-offs and is switching later painful?",
+    "expected_answer": "The managed KB is dense-only, a black box, with blocking responses but zero fixed infra; the self-built pipeline has hybrid search, reranking, observability and streaming at fixed monthly cost. Start managed and migrate once evals validate; switching is one function change behind an env flag.",
+    "source_pages": [
+      "data/wiki/rag/2026-04-11-bedrock-vs-langgraph.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-072",
+    "category": "retrieval",
+    "query": "I one-hot encoded the categorical columns next to numeric ones and ran k-means on customer data; the clusters look tidy but seem to ignore the categories entirely. Why, and what are the alternatives?",
+    "expected_answer": "k-means weighs columns by variance and dummies have tiny variance, so categories go unheard while still giving tidy groups. Use FAMD, MCA, Gower with PAM, or latent class analysis depending on which columns hold the groups.",
+    "source_pages": [
+      "data/wiki/data-analytics/clustering-categorical-and-mixed-data.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-075",
+    "category": "retrieval",
+    "query": "What is a strong baseline for classifying documents into topics with a few thousand labelled examples, and which model families are poor choices on sparse text features?",
+    "expected_answer": "TF-IDF unigrams/bigrams with regularised logistic regression or a linear SVM, inside a pipeline so vectoriser is refit per fold. Random forests and gradient boosting do worse and are slower; averaged word vectors usually trail tuned TF-IDF.",
+    "source_pages": [
+      "data/wiki/data-science/linear-text-classifiers-and-the-tf-idf-baseline.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-076",
+    "category": "retrieval",
+    "query": "ESLint flags dozens of untyped 'any' values in our TypeScript codebase. What legitimate ways are there to remove them, and where should I start?",
+    "expected_answer": "Use a real type, unknown with narrowing for runtime-shaped values, or a generic when the function only passes the value through. Start with shared types files since one fix there reaches every consumer, though expect a wave of newly visible errors.",
+    "source_pages": [
+      "data/wiki/programming/typescript-any-escapes.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
+  },
+  {
+    "id": "uniform-077",
+    "category": "retrieval",
+    "query": "Someone ran a bad DELETE on our primary database and the standby replica was emptied within milliseconds. Why didn't replication protect us, and what would have?",
+    "expected_answer": "A replica copies mistakes; replicas cover hardware while backups cover people. A base backup plus archived WAL enables point-in-time recovery to just before the mistake. Sync replication also stalls commits if the standby stalls.",
+    "source_pages": [
+      "data/wiki/data-engineering/replication-backups-and-the-durability-ladder-above-the-disk.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-078",
+    "category": "retrieval",
+    "query": "Our model that decides whether two product records are the same item scores great on a random split of record pairs but flops on a brand-new catalogue. Why, and how should I split the data?",
+    "expected_answer": "Match labels are transitive, so a random pair split leaks answers. Close the labels into groups, hold out whole groups, block inside each side, hold out everything a model could confuse, and tune the merge threshold on group F1.",
+    "source_pages": [
+      "data/wiki/data-science/entity-disjoint-splits-and-group-scores-for-pair-matchers.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-080",
+    "category": "retrieval",
+    "query": "A multi-minute agent workflow often fails near the end and users won't retry because it restarts from scratch. What mechanisms keep a production agent usable under real traffic?",
+    "expected_answer": "Checkpoint state after every step so failure resumes from that node, fall back to a different provider behind a uniform endpoint, ask a clarifying question when intent is ambiguous, and route low-confidence outputs to a quarantine lane for human review.",
+    "source_pages": [
+      "data/wiki/harness/production-reliability-primitives.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-082",
+    "category": "retrieval",
+    "query": "Rather than picking from a menu of chart types, is there a way to think of a chart as a set of composable decisions, so I could turn a line chart into small multiples by changing one thing?",
+    "expected_answer": "The grammar of graphics decomposes a chart into data, mark, encoding, statistic, scale, coordinates and facet, each changeable independently. Chart choice becomes which encoding makes the target comparison easiest to read.",
+    "source_pages": [
+      "data/wiki/data-analytics/grammar-of-graphics.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-083",
+    "category": "retrieval",
+    "query": "Our chatbot runs on stateless workers behind a load balancer and users lose their conversation when a request lands on a different instance. How should the history be stored so any worker can resume, and so I can later debug which sources an answer used?",
+    "expected_answer": "Persist sessions in a two-table schema: a conversations table and a messages table with JSONB trace and sources columns, indexed on conversation id and time. Each request loads history from the DB, so no sticky sessions are needed, and stored trace and sources enable post-hoc debugging and offline re-scoring.",
+    "source_pages": [
+      "data/wiki/rag/conversation-repository-pattern.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-084",
+    "category": "retrieval",
+    "query": "Our event consumer sometimes loses messages after a crash even though the job looked healthy, and a producer team changed a field type without telling anyone. What settings and tooling guard against both?",
+    "expected_answer": "Auto-commit of offsets on a timer is at-most-once on a crash; commit manually after the write succeeds and make the sink idempotent. Avro with a schema registry rejects a breaking producer schema, turning a silent downstream break into a failed deploy.",
+    "source_pages": [
+      "data/wiki/data-engineering/kafka-ingest-model-delivery-semantics-and-stream-windows.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-085",
+    "category": "retrieval",
+    "query": "We send every request to our most expensive model and the bill is painful. Is it worth trying a cheap model first with something deciding when to escalate, and what do published results say about whether trained routers beat simple baselines?",
+    "expected_answer": "A cascade can save a lot but figures vary widely by task and are the authors' own; the gate is the hard part. Two unrefereed benchmarks found predictive routers not significantly better than a simple baseline and some not beating the best single model, so compare with the best single model on your own traffic first.",
+    "source_pages": [
+      "data/wiki/infra/cheap-first-gating-and-model-cascades.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-086",
+    "category": "retrieval",
+    "query": "The feature-importance chart from my gradient-boosted model ranks a random ID column above several meaningful fields. Why does that happen, and what should I use to judge which columns matter?",
+    "expected_answer": "Impurity (gain) importance is summed on training data so it credits overfit noise and many-valued columns. Use permutation importance on held-out data (grouping correlated columns), and use partial dependence with ICE lines to see an effect's shape.",
+    "source_pages": [
+      "data/wiki/data-science/tree-ensemble-interpretation-beyond-impurity-importance.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-087",
+    "category": "retrieval",
+    "query": "In TypeScript I have an API response that is either success with data or failure with an error, and I want the compiler to tell me every place I forgot to handle a newly added variant. How?",
+    "expected_answer": "Model it as a union with a literal kind field, narrow with a switch, and in the default branch assign the value to a variable typed never so that an unhandled new member fails to compile. Keep a runtime throw for externally sourced values.",
+    "source_pages": [
+      "data/wiki/programming/typescript-discriminated-unions-and-narrowing.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-088",
+    "category": "retrieval",
+    "query": "I'm writing regression test cases for a pipeline that turns a rambling intake chat into a structured project profile. Should the test inputs be structured fields, and what should I assert on?",
+    "expected_answer": "Use the volunteer's verbatim speech as input so extraction is tested, commit the full expected artifact as the oracle with reasoning per value, and end each scenario with key validation points naming the specific wrong answer it exists to catch. Include an out-of-scope list as assertions.",
+    "source_pages": [
+      "data/wiki/eval/conversational-test-fixture-design.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-089",
+    "category": "retrieval",
+    "query": "We're deciding between hosting our web UI and API as one service or two deployments for a tool that outside community members will log into with their own data kept separate. What does the larger setup buy and cost?",
+    "expected_answer": "A separately deployed frontend and backend sharing identity via a common auth provider is the only rung that supports external users and multi-tenancy (with row-level security isolating tenant data), but it roughly doubles operational burden and needs a full-stack team; internal tools should stay single-service.",
+    "source_pages": [
+      "data/wiki/infra/split-service-deployment.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-090",
+    "category": "retrieval",
+    "query": "My linear regression with hundreds of polynomial features gets a hugely negative test R squared. What kinds of penalties fix this, and why does the strength knob point the opposite way for classifiers?",
+    "expected_answer": "Add ridge (L2, shrinks all weights) or lasso (L1, zeroes some weights, so selects features); lasso matched ridge with 7 nonzero weights of 285. For classifiers the knob is C, the inverse of regularisation strength, so low C means more regularisation, opposite to alpha.",
+    "source_pages": [
+      "data/wiki/data-science/penalised-linear-models-ridge-lasso-elastic-net.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-091",
+    "category": "retrieval",
+    "query": "We rebuild a big reporting table nightly and want to publish it only if checks pass, with a near-instant way back if the numbers turn out wrong. What technique gives that and when does rollback stop being easy?",
+    "expected_answer": "Build the new table beside the old, audit it, then repoint a view at it in about a millisecond; rollback is the same swap. It is only easy while the old build is kept and nothing has been written on top of the new version; storage doubles meanwhile.",
+    "source_pages": [
+      "data/wiki/data-engineering/blue-green-view-swap-for-data-deploys.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-092",
+    "category": "retrieval",
+    "query": "Our monitoring service pings the app's health URL every minute and says all is well, yet customers report the product returns nothing. What should the check do instead, and when is the alerting actually finished?",
+    "expected_answer": "The health route returned healthy unconditionally; the probe must exercise the user journey from outside, requesting recommendations and requiring a non-empty result. It is done only when a test alert has actually arrived at each recipient on a real channel; it gates the unattended beta, not a supervised alpha.",
+    "source_pages": [
+      "data/wiki/infra/uptime-probe-asserts-the-journey.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-097",
+    "category": "retrieval",
+    "query": "I want to find multi-word phrases like place names in a pile of film descriptions, but ranking by raw pair counts gives me 'of the' and ranking by association score gives one-off names. What's the right approach?",
+    "expected_answer": "Use pointwise mutual information (log of joint probability over the product of marginals) with a minimum count to stop rare pairs scoring highest; raw frequency with stop words removed finds common phrases while PMI with a floor finds distinctive ones.",
+    "source_pages": [
+      "data/wiki/data-science/collocations-and-pointwise-mutual-information.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-098",
+    "category": "retrieval",
+    "query": "We want to switch to a different embedding model for our search index without downtime. Why can't we just re-embed documents in place and how do we cut over safely?",
+    "expected_answer": "Vectors from different models are not comparable, and queries still run but return garbage. Build a second collection from a snapshot, dual write edits, verify with the retrieval eval set, swap an alias atomically, and keep the old collection for rollback.",
+    "source_pages": [
+      "data/wiki/data-engineering/re-embedding-a-vector-store-with-a-second-index.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-102",
+    "category": "retrieval",
+    "query": "My LLM keeps getting date arithmetic and exact calculations wrong in word problems. Is there a prompting approach where the model doesn't do the maths itself?",
+    "expected_answer": "Program-aided language models: few-shot examples are code with reasoning in comments, the model writes a program and an interpreter computes the answer. Executing model output is only acceptable in a sandbox, and today it is usually a code-execution tool.",
+    "source_pages": [
+      "data/wiki/prompting/program-aided-language-models.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-104",
+    "category": "retrieval",
+    "query": "How can I figure out how many tokens my coding agent burns before I type anything, and how much of that I can actually trim by editing my instruction files?",
+    "expected_answer": "Read cache_creation_input_tokens on the first assistant turn of a cold session (cache_read zero) from the transcript, and compare to the bytes of the repo-controlled prefix. In one measurement declared content was about half the observed 15k to 23k, the rest being harness prompt and tool schemas the repo cannot change.",
+    "source_pages": [
+      "data/wiki/context/measuring-fixed-context-overhead.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-105",
+    "category": "retrieval",
+    "query": "We have a ride-time prediction model and need to decide whether to score nightly into a table, run it as a stream, or expose an API. How do I choose, and what makes a nightly scoring job safe to rerun?",
+    "expected_answer": "Batch unless someone is waiting; stream if a backend can wait seconds; online only if a person or synchronous call waits. Make batch rerun-safe by writing to a deterministic location and replacing it whole, with reproducible row ids and model_version on every row.",
+    "source_pages": [
+      "data/wiki/data-engineering/choosing-batch-stream-or-online-serving.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-107",
+    "category": "retrieval",
+    "query": "In Python, when should I catch exceptions, how do I keep the original error when I translate it into my own, and what is the cleanest way to make a setup and teardown helper that still cleans up on failure?",
+    "expected_answer": "Catch the narrowest exception you can handle, re-raise with raise ... from err to keep the cause, and give each package one base exception class with fields callers can branch on. For cleanup use with/finally; a @contextmanager generator needs try/finally around the yield or teardown is skipped on error.",
+    "source_pages": [
+      "data/wiki/programming/python-exceptions-and-context-managers.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-108",
+    "category": "retrieval",
+    "query": "We want to add vector search to a table that already has versioned AI-generated rows, and we expect to try several different input formats and models. Should the vector live on the existing row?",
+    "expected_answer": "No: use a separate table keyed by content kind, content id, embedding model and input recipe version. A column holds one vector per row, mixes the content-changed axis with the model/recipe axis, and rewrites on the HNSW index whenever unrelated writebacks touch the row.",
+    "source_pages": [
+      "data/wiki/rag/embedding-side-table.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-110",
+    "category": "retrieval",
+    "query": "A randomized experiment on one customer segment showed a clear lift. When can I expect that effect to hold for a different population, and what if the difference is something I never measured?",
+    "expected_answer": "Randomisation gives only internal validity. If the selector into the sample is measured and also modifies the effect, reweighting recovers the population effect (0.117 raw became 0.169 versus a true 0.158); if the selector is unmeasured, reweighting cannot fix it (0.265 stayed 0.264).",
+    "source_pages": [
+      "data/wiki/data-analytics/external-validity-and-transportability.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-111",
+    "category": "retrieval",
+    "query": "Our customer satisfaction survey got thousands of replies and a tiny published margin of error, but the real figure turned out far lower. Why doesn't a big sample or a decent response rate protect us?",
+    "expected_answer": "The margin of error covers only sampling error; coverage and nonresponse errors do not shrink with more replies. Bias is roughly cov(chance of answering, answer) over mean chance, so rate matters only in the denominator. A blast email gave 73.0% against a true 49.6%.",
+    "source_pages": [
+      "data/wiki/data-analytics/survey-error-sources-and-nonresponse-bias.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-112",
+    "category": "retrieval",
+    "query": "Our A/B test dashboard shows a nice win, but the two groups have 50.4 percent and 49.6 percent of two million users when we designed an even split. Should I trust the result, and what do I do?",
+    "expected_answer": "No: a chi-square test on arm counts gives p about 1e-29, so users were lost or added non-randomly. Stop rather than reweight, localise the cause by slicing counts through assignment, execution, logging and analysis stages, and validate the pipeline with A/A tests.",
+    "source_pages": [
+      "data/wiki/data-analytics/sample-ratio-mismatch.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-113",
+    "category": "retrieval",
+    "query": "We migrated our trips table to a new warehouse engine and the row counts and revenue sum match exactly, yet analysts say daily numbers are off. Why did our checks pass, and how should we have compared?",
+    "expected_answer": "Totals can match while no day matches (a one-hour offset left 0 of 367 days equal with identical row count and revenue). Run old and new in parallel and compare per partition and key, at the grain people read; checks fail when coarser than the fault.",
+    "source_pages": [
+      "data/wiki/data-engineering/parallel-run-and-reconcile-at-the-grain-people-read.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-114",
+    "category": "retrieval",
+    "query": "I want to test a tweaked prompt on a sample of real production records without any chance of writing to the live database, and the run should survive being killed halfway. How would I set that up?",
+    "expected_answer": "Use a frozen stratified sample, a typed registry of same-shaped template functions with production auto-registered as control, and call the model gateway and pure pipeline directly without the write-back. Prove read-only with a client Proxy that throws on writes and resume from append-only JSONL that tolerates a truncated last line.",
+    "source_pages": [
+      "data/wiki/eval/offline-prompt-experiment-runner.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-115",
+    "category": "retrieval",
+    "query": "We compared two agent versions on the same 200 tasks and the headline pass rates differ by two points. How do I tell whether that is real, and how do I decide whether to block a release?",
+    "expected_answer": "Analyse per-task differences rather than two independent rates; for binary outcomes only discordant tasks carry information (McNemar), so pairing shrinks the error. Gate on the interval of the difference rather than the point, and read 10-20 flipped transcripts before accepting the change.",
+    "source_pages": [
+      "data/wiki/eval/paired-eval-comparison.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-119",
+    "category": "retrieval",
+    "query": "Our shared knowledge base answers questions for multiple clients, and when I filter by permission after the vector search, relevant results disappear for small clients. What is happening and what is the usual remedy?",
+    "expected_answer": "Post-filtering starves the candidate pool when the authorised subset is sparse (recall@10 fell from 0.97 to 0.79 at 1% selectivity); pre-filtering degrades to brute force. Default to metadata-aware ANN plus Postgres RLS, index filter columns explicitly, and use SET LOCAL under pooling.",
+    "source_pages": [
+      "data/wiki/rag/acl-aware-retrieval.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-121",
+    "category": "retrieval",
+    "query": "Our data lake job crashed after writing half of the new files for a table, and readers got inflated counts with no errors. Why does the usual write-then-rename habit not work in cloud buckets, and what does?",
+    "expected_answer": "Object stores have no rename and no multi-key atomicity, only atomic single-key writes, so a reader listing the prefix saw old and new files together (6,000 rows instead of 4,000). Write the new version under a new prefix, then flip one pointer key atomically, ideally with a conditional write.",
+    "source_pages": [
+      "data/wiki/data-engineering/object-store-guarantees-and-the-partial-write-problem.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-122",
+    "category": "retrieval",
+    "query": "For a small movie catalogue, what is a simple recommender that learns item-to-item weights in closed form and beat nearest-neighbour methods, and why wouldn't I use it for a catalogue of millions?",
+    "expected_answer": "EASE: regress each item on the others with L2 regularisation and a zero diagonal, solved with one matrix inverse (B_ij = -P_ij/P_jj). It gave recall 0.1550 against 0.1369 for item kNN, but inversion is cubic in items so it suits tens of thousands, and it cannot score unseen items.",
+    "source_pages": [
+      "data/wiki/data-science/ease-and-item-based-neighbourhood-recommenders.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-123",
+    "category": "retrieval",
+    "query": "Our rubric for grading agent answers averages several criteria, and a beautifully written answer with a made-up fact still scores high. How do I make sure fabrication can't be offset by fluency?",
+    "expected_answer": "Make hallucination a veto item inside a hybrid scheme: must-pass gates plus a weighted remainder, with the total zeroed if the veto fires. It also blocks keyword stuffing, and dimensions should still be reported separately so a composite cannot hide a regression.",
+    "source_pages": [
+      "data/wiki/eval/veto-rubric-items.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-124",
+    "category": "retrieval",
+    "query": "A colleague left a branch and a few stashes before going on leave. How can I quickly see exactly what work on that branch isn't on main yet, and when should I use a stash versus a branch?",
+    "expected_answer": "git log --oneline origin/branch ^main lists commits not reachable from main; empty means safe to delete, though squash-merged work looks unmerged. Stash is for hours and fails silently, so use a named WIP branch for anything lasting a day; read git stash show -p and use -u for new files.",
+    "source_pages": [
+      "data/wiki/programming/git-branch-triage.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-126",
+    "category": "retrieval",
+    "query": "I'm setting up a new project that uses LangChain and want to know which packages to install, what versions to allow, and which one is a trap for upgrades.",
+    "expected_answer": "Use langchain, langchain-core, langgraph and langsmith on 1.0 LTS with strict semver (>=1.0,<2.0), plus dedicated provider and tool packages a la carte. langchain-community is not semver, so pin the exact minor, and prefer a dedicated integration when one exists.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/langchain-dependencies.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
+  },
+  {
+    "id": "uniform-128",
+    "category": "retrieval",
+    "query": "An audit of our hiring model shows one group's selection ratio at 0.806 against the top group and someone wants to declare it passes the four-fifths rule. What caveats apply, and how should small groups be handled?",
+    "expected_answer": "Report ratios with counts and a delta-method interval, not a pass mark: 0.806 had interval [0.714, 0.910]. The four-fifths rule is a US rule of thumb, not portable or a compliance line. With groups of 20-50 intervals rarely settle anything, so say the data cannot support a conclusion rather than dropping the group.",
+    "source_pages": [
+      "data/wiki/data-science/auditing-selection-rates-with-intervals-and-intersections.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "identifier"
+  },
+  {
+    "id": "uniform-129",
+    "category": "retrieval",
+    "query": "We are launching a multi-turn LangGraph assistant for outside clients who log in, with several workers behind it. What deployment shape and conversation-state storage should we plan for?",
+    "expected_answer": "External logged-in users call for the split service rung (separate frontend and backend with auth and data scoping), the highest-ops topology on the ladder. With multiple workers or serverless, use an external database checkpointer such as Postgres, because MemorySaver silently loses thread state across workers.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/runtime-topology.md",
+      "data/wiki/infra/deployment-topology-ladder.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-130",
+    "category": "retrieval",
+    "query": "We emailed an opt-in offer and customers who opted in ordered far more than those who didn't. How much of that gap can be selection, how do we check the groups are comparable before reading outcomes, and what can still go wrong?",
+    "expected_answer": "In the simulation the naive gap was 1.21 orders against a true effect of 0.30, with 0.91 being selection. Check standardised mean differences (under 0.25, variance ratio 0.5-2) and propensity overlap first; weighting fixes only observed covariates, and propensity weights up to 48.3 shrink effective sample size, while an unmeasured cause still biases the estimate (0.642).",
+    "source_pages": [
+      "data/wiki/data-analytics/covariate-balance-and-overlap-checks.md",
+      "data/wiki/data-analytics/potential-outcomes-and-selection-bias.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-131",
+    "category": "retrieval",
+    "query": "After a delete committed on our lake table, a plain read of the files returned 2.5 million rows while the table reader said 1.5 million, with no error. What's the mechanism that makes one of them right?",
+    "expected_answer": "The table is the ordered log of add and remove actions over immutable Parquet files, so only the log gives the live set; a directory glob also sees the removed files, which are not deleted. Open formats let anyone read the files wrongly, so enforce readers going through the log or catalog.",
+    "source_pages": [
+      "data/wiki/data-engineering/table-format-as-a-commit-log-over-parquet.md",
+      "data/wiki/data-engineering/lakehouse-vs-warehouse-decision.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-132",
+    "category": "retrieval",
+    "query": "We run a Bayesian A/B test, look at it every day, and ship as soon as the expected loss is small. We were told Bayesian results are immune to peeking. How risky is this, and how do we pick the threshold and guard against it?",
+    "expected_answer": "Not immune: daily checks with an expected-loss rule (0.05 points) shipped 58.9% of no-effect changes and 14.3% of harmful -0.5 point ones. A minimum sample size of two weeks cut harmful shipping to 3.8%, and a tighter epsilon of 0.01 cut it to 2.8%. The threshold should come from an explicit loss over the posterior, with full weeks.",
+    "source_pages": [
+      "data/wiki/data-analytics/cost-based-decisions-from-a-posterior.md",
+      "data/wiki/data-analytics/peeking-under-bayesian-stopping-rules.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-133",
+    "category": "retrieval",
+    "query": "We are building a question-answering agent over a knowledge graph. Where should the model write free-form graph queries, and how much freedom should each step in the workflow get?",
+    "expected_answer": "Start with vector search, add canned traversal templates for nameable multi-hop shapes, and use text-to-Cypher only for the long tail with a validator. Per node decide how much agency to spend: deterministic code, a single LLM call, a router, or a full agent, since each unnecessary agent costs tokens and variance.",
+    "source_pages": [
+      "data/wiki/graph/text-to-cypher.md",
+      "data/wiki/graph/graph-topology-primitives.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-135",
+    "category": "retrieval",
+    "query": "For an events recommender I want to know how much my ranking depends on its score weights, and separately whether an LLM-assigned evening tag actually changes with the event's start time. How do I design each test and what could mislead me?",
+    "expected_answer": "For weights, vary one weight at a time by 10% and renormalise the rest, using a pool of at least 20 candidates and reading top-5 overlap and Spearman rho (flag below 0.80). For the date, make baseline, same-bucket and cross-bucket copies, perturb only fields the prompt shows, run read-only, and note temperature noise needs a baseline-vs-baseline control.",
+    "source_pages": [
+      "data/wiki/eval/paired-input-perturbation-eval.md",
+      "data/wiki/eval/ranker-weight-sensitivity-sweep.md"
+    ],
+    "difficulty": "hard",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "uniform-137",
+    "category": "retrieval",
+    "query": "What kind of normalization does the original attention-only translation model use around its sublayers, and how does the batch-statistics kind behave differently in training versus serving?",
+    "expected_answer": "The transformer wraps each sublayer with a residual connection and layer normalization. Batch normalization instead uses mini-batch mean and variance during training but population statistics (an exponential moving average) at inference, which can cause a train/inference mismatch.",
+    "source_pages": [
+      "data/wiki/llm/transformer-architecture.md",
+      "data/wiki/llm/batch-normalization.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-138",
+    "category": "retrieval",
+    "query": "What shapes of output does a UI-embedded assistant need beyond plain text?",
+    "expected_answer": "A UI assistant can return structured text, charts and tables, buttons and dropdowns, action cards or full forms, populated through a structured-output schema.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/multi-modal-agent-response.md"
+    ],
+    "difficulty": "medium",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "paraphrase"
+  },
+  {
+    "id": "uniform-139",
+    "category": "retrieval",
+    "query": "My revenue report inflated after I joined orders to refund lines, and another query meant to exclude one person's rows also lost rows with no person recorded. What causes each and what are the fixes?",
+    "expected_answer": "Joining to a many-side repeats each order per refund line; aggregate to the order grain first and reconcile the total with the source. Comparisons with NULL are unknown, so != drops null rows (add OR IS NULL) and NOT IN with a NULL returns nothing (use NOT EXISTS).",
+    "source_pages": [
+      "data/wiki/data-analytics/sql-fan-out-and-source-reconciliation.md",
+      "data/wiki/programming/sql-null-three-valued-logic.md"
+    ],
+    "difficulty": "easy",
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26",
+    "form": "own-words"
+  },
+  {
+    "id": "neg-uniform-001",
+    "category": "negative",
+    "query": "How do I migrate a WordPress site to a new hosting provider without downtime?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-002",
+    "category": "negative",
+    "query": "What is the best way to cook a medium-rare ribeye steak in a cast iron pan?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-003",
+    "category": "negative",
+    "query": "How does the Unity engine handle physics for 2D platformer games?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-004",
+    "category": "negative",
+    "query": "Which Spanish verbs take the subjunctive after expressions of doubt?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-005",
+    "category": "negative",
+    "query": "How do I file a visa extension application for the United Kingdom?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-006",
+    "category": "negative",
+    "query": "What's a good training plan for a first marathon in 16 weeks?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-007",
+    "category": "negative",
+    "query": "How do I set up a Shopify store with custom Liquid theme templates?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-008",
+    "category": "negative",
+    "query": "How do I repair a leaking kitchen faucet cartridge?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-009",
+    "category": "negative",
+    "query": "What are the rules of cricket's LBW decision?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "neg-uniform-010",
+    "category": "negative",
+    "query": "How do I design a PCB layout for a 4-layer board with USB-C?",
+    "expected_answer": "",
+    "source_pages": [],
+    "difficulty": "hard",
+    "negative": true,
+    "reviewed_by": "ramseywise",
+    "reviewed_on": "2026-12-26"
+  }
+]

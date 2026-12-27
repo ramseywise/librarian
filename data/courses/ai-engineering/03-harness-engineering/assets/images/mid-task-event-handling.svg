@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522">
+<title>Three ways to handle a mid-task event</title>
+<desc>Timelines for cancel, queue and parallel handling of an event that arrives while the agent is working.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2933">
+<rect x="16" y="16" width="928" height="148" rx="8" fill="#ffffff" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="32" y="52" font-size="18" font-weight="bold" fill="#1f2933" text-anchor="start">Cancel</text>
+<text x="32" y="76" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start">Urgent:</text>
+<text x="32" y="96" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start">stop now</text>
+<rect x="16" y="176" width="928" height="148" rx="8" fill="#ffffff" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="32" y="212" font-size="18" font-weight="bold" fill="#1f2933" text-anchor="start">Queue</text>
+<text x="32" y="236" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start">Routine:</text>
+<text x="32" y="256" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start">wait for a safe point</text>
+<rect x="16" y="336" width="928" height="148" rx="8" fill="#ffffff" stroke="#3e4c59" stroke-width="1.5"/>
+<text x="32" y="372" font-size="18" font-weight="bold" fill="#1f2933" text-anchor="start">Parallel</text>
+<text x="32" y="396" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start">Independent:</text>
+<text x="32" y="416" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start">do not wait</text>
+<line x1="214" y1="494" x2="930" y2="494" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="930" y="514" font-size="13" font-weight="normal" fill="#52606d" text-anchor="end">time</text>
+<rect x="214" y="66" width="170" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="228" y="93" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">LLM is reasoning</text>
+<text x="388" y="94" font-size="18" font-weight="bold" fill="#b91c1c" text-anchor="start">✕</text>
+<line x1="412" y1="58" x2="412" y2="116" stroke="#b45309" stroke-width="1.5"/>
+<rect x="422" y="32" width="200" height="26" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="432" y="50" font-size="13" font-weight="normal" fill="#1f2933" text-anchor="start">user.interrupt arrives</text>
+<rect x="430" y="66" width="230" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="442" y="86" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="start">New LLM call</text>
+<text x="442" y="104" font-size="13" font-weight="normal" fill="#1f2933" text-anchor="start">event added, queue drained</text>
+<text x="214" y="140" font-size="13" font-weight="normal" fill="#52606d" text-anchor="start">The current step is aborted, so its output is dropped.</text>
+<rect x="214" y="226" width="330" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="228" y="253" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">Tool is running (search)</text>
+<rect x="330" y="192" width="200" height="26" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="340" y="210" font-size="13" font-weight="normal" fill="#1f2933" text-anchor="start">Message: last month only</text>
+<line x1="380" y1="218" x2="380" y2="226" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="380" y="274" width="164" height="22" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="390" y="290" font-size="13" font-weight="normal" fill="#1f2933" text-anchor="start">message waits</text>
+<line x1="560" y1="198" x2="560" y2="296" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="568" y="210" font-size="13" font-weight="normal" fill="#b45309" text-anchor="start">safe point</text>
+<rect x="572" y="226" width="300" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="584" y="246" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="start">One LLM call</text>
+<text x="584" y="264" font-size="13" font-weight="normal" fill="#1f2933" text-anchor="start">tool result and message together</text>
+<text x="572" y="300" font-size="13" font-weight="normal" fill="#52606d" text-anchor="start">One round trip handles both.</text>
+<rect x="214" y="358" width="716" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="228" y="382" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">Main task: long data analysis keeps running</text>
+<rect x="330" y="414" width="190" height="26" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="340" y="432" font-size="13" font-weight="normal" fill="#1f2933" text-anchor="start">Message: today’s weather?</text>
+<line x1="525" y1="427" x2="566" y2="427" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="570" y="410" width="150" height="34" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="582" y="432" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="start">Side session</text>
+<line x1="725" y1="427" x2="764" y2="427" stroke="#3e4c59" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="770" y="432" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">reply at once</text>
+<text x="214" y="464" font-size="13" font-weight="normal" fill="#52606d" text-anchor="start">The exchange is added to the main history, tagged as parallel.</text>
+</g>
+</svg>

@@ -1,0 +1,297 @@
+/* Design tokens: the colours, radii, spacing and type sizes the UI repeats.
+   Domain colours are data-driven and stay in theme/domains.ts. The dark values are the default;
+   [data-theme="light"] below overrides the colours. theme/__tests__/tokens.test.ts checks
+   the contrast of both. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest */
+  --bg: #0f0f0f;
+  --surface: #111;           /* header, chat panel, inputs */
+  --surface-sidebar: #121212;
+  --surface-raised: #1c1c1c; /* floating graph panels */
+  --surface-card: #161616;
+  --surface-pager: #151515;
+  --surface-field: #1a1a1a;  /* chat textarea, assistant bubble */
+  --surface-active: #2a2a2a; /* pressed segment */
+  --surface-selected: #1f2a36;
+  --surface-user-msg: #1a1a2e;
+
+  /* Borders */
+  --border: #222;
+  --border-faint: #1e1e1e;
+  --border-subtle: #2a2a2a;
+  --border-card: #242424;
+  --border-chip: #262626;
+  --border-strong: #333;
+  --border-emphasis: #444;
+  --border-pressed: #555;
+  --border-user-msg: #2a2a4a;
+  --border-selected: #2f4b66;
+
+  /* Text */
+  --text-strong: #f0f0f0;
+  --text: #e0e0e0;
+  --text-body: #d0d0d0;
+  --text-soft: #bbb;
+  --text-dim: #999;
+  --text-secondary: #888;
+  /* The four below all sit on #0f0f0f–#1c1c1c surfaces; each clears WCAG AA (4.5:1)
+     on the lightest of them (--surface-raised). Keep them above #858585. */
+  --text-muted: #949494;
+  --text-faint: #8f8f8f;
+  --text-ghost: #8a8a8a;
+  --text-void: #878787;
+
+  /* Accents */
+  --accent: #2196f3;
+  --accent-fill: #1976d2; /* behind white text; --accent is for text and marks on the page */
+  --accent-text: #90caf9;
+  --link: #64b5f6;
+  --success: #4caf50;
+  --danger: #ef5350;
+  --offline: #f44336;
+  --warn: #ff9800;
+  --concept: #ce93d8;
+  --send: #2a5298;
+  --stop: #5a2a2a;
+  --error-note: #d0756a;
+  --warn-soft: #ffb74d;
+
+  /* Lecture slides: one hue per beat, as ink (text and marks on the slide) and as a fill.
+     Yellow is the idea, blue the principle, purple the application, orange a pitfall, green the wrap-up.
+     Yellow needs a darker ink than its fill in the light theme; the others use one value for both. */
+  --slide-bg: #171717;
+  --beat-idea: #ffd54f;
+  --beat-idea-fill: #ffd54f;
+  --beat-idea-on: #1c1700;   /* text on the yellow fill, both themes */
+  --beat-principle: #7fb0ff;
+  --beat-applied: #c19bff;
+  --beat-pitfall: #ffb070;
+  --beat-keep: #74d6b0;
+  --beat-on: #111111;        /* text on the other four fills */
+
+  /* Reading views */
+  --prose-text: #d4d4d4;
+  --prose-heading: #f0f0f0;
+  --prose-quote: #c8c8c8;
+  --code-bg: #1d1d1d;
+  --pre-bg: #141414;
+
+  /* Chat markdown and citation chips */
+  --chat-link: #8fb4e8;
+  --chat-pre-bg: #0b0b0b;
+  --chat-pre-ink: #d6d6d6;
+  --chat-code-bg: #232323;
+  --chat-code-ink: #e0c08a;
+  --cite-border: #2f4f7f;
+  --cite-bg: #16243a;
+  --cite-ink: #8fb4e8;
+  --cite-warn-border: #7a6214;
+  --cite-warn-bg: #2a2310;
+  --cite-warn-ink: #c9a227;
+
+  /* One-offs: map card titles, the tint behind an accent button, ink on a filled control, and the
+     grounds behind lesson images and the fullscreen slide stage (the same in both themes). */
+  --node-title: #e8e8e8;
+  --accent-wash: #2196f322;
+  --on-fill: #ffffff;
+  --media-bg: #ffffff;
+  --stage-bg: #000000;
+
+  /* Graph edges */
+  --edge-wikilink: #666;
+  --edge-wikilink-label: #aaa;
+  --edge-semantic: #4a90d9;
+  --edge-tag: #e8943a;
+  --edge-module: #b07fd6;
+  --edge-term: #4fb39a;
+  --edge-course: #d6c25a;
+  --minimap-mask: rgba(0, 0, 0, 0.55);
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-pill: 12px;
+  --radius-chip: 14px;
+  --radius-round: 18px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 14px;
+  --space-7: 16px;
+  --space-8: 20px;
+  --space-9: 24px;
+
+  /* Type */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* System serifs only: reading text shouldn't wait on a web font. */
+  --font-reading: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
+  --fs-reading: 17px;
+  --measure-reading: 68ch;
+  --fs-2xs: 9px;
+  --fs-xs: 10px;
+  --fs-sm: 11px;
+  --fs-md: 12px;
+  --fs-base: 13px;
+  --fs-lg: 14px;
+  --fs-xl: 15px;
+  /* Larger sizes, for titles and display numbers; 17px is --fs-reading. */
+  --fs-nav: 12.5px;
+  --fs-table: 13.5px;
+  --fs-2xl: 16px;
+  --fs-3xl: 18px;
+  --fs-4xl: 19px;
+  --fs-5xl: 20px;
+  --fs-6xl: 21px;
+  --fs-7xl: 26px;
+  --fs-8xl: 28px;
+  --fs-9xl: 30px;
+
+  /* Motion: every transition and animation takes its time from here, so one override can stop them all. */
+  --dur-fast: 0.15s;
+  --dur-quick: 0.16s;
+  --dur-base: 0.2s;
+  --dur-fade: 0.25s;
+  --dur-map: 0.26s;
+  --dur-slow: 0.3s;
+  --dur-hop-in: 0.5s;
+  --dur-glide: 0.6s;
+
+  /* Layout */
+  --header-h: 40px;
+  --chat-w: 360px;
+  --sidebar-w: 240px;
+  --shadow-overlay: 0 8px 40px rgba(0, 0, 0, 0.7);
+  --z-panel: 10;
+  --z-drawer: 30;
+  --z-overlay: 40;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces, lightest last to mirror the dark ladder's meaning: same names, same roles */
+  --bg: #f7f6f2;
+  --surface: #fbfaf7;
+  --surface-sidebar: #f2f1ec;
+  --surface-raised: #ffffff;
+  --surface-card: #ffffff;
+  --surface-pager: #f2f1ec;
+  --surface-field: #efeee9;
+  --surface-active: #e2e0d9;
+  --surface-selected: #dbe8f5;
+  --surface-user-msg: #e7e8f7;
+
+  /* Borders */
+  --border: #dcdad3;
+  --border-faint: #e6e4de;
+  --border-subtle: #d8d6cf;
+  --border-card: #dedcd5;
+  --border-chip: #d6d4cc;
+  --border-strong: #c5c3bb;
+  --border-emphasis: #aaa89f;
+  --border-pressed: #8d8b83;
+  --border-user-msg: #c9cbea;
+  --border-selected: #8fb3d6;
+
+  /* Text: each clears 4.5:1 on the darkest light surface it can sit on (--surface-active) */
+  --text-strong: #141414;
+  --text: #1f1f1f;
+  --text-body: #2a2a2a;
+  --text-soft: #3d3d3d;
+  --text-dim: #4d4d4d;
+  --text-secondary: #555;
+  --text-muted: #585858;
+  --text-faint: #5a5a5a;
+  --text-ghost: #5c5c5c;
+  --text-void: #5e5e5e;
+
+  /* Accents */
+  --accent: #0b5cad;
+  --accent-fill: #0b5cad;
+  --accent-text: #0a4f94;
+  --link: #0a55a0;
+  --success: #17692a;
+  --danger: #b71c1c;
+  --offline: #b71c1c;
+  --warn: #8a4b00;
+  --concept: #6d2a80;
+  --send: #2a5298;
+  --stop: #8a3a3a;
+  --error-note: #9c3528;
+  --warn-soft: #7c5200;
+
+  --slide-bg: #ffffff;
+  --beat-idea: #7a5c00;
+  --beat-idea-fill: #ffd54f;
+  --beat-idea-on: #1c1700;
+  --beat-principle: #1f55c4;
+  --beat-applied: #6a35b8;
+  --beat-pitfall: #b5560a;
+  --beat-keep: #1d7f63;
+  --beat-on: #ffffff;
+
+  /* Reading views */
+  --prose-text: #26241f;
+  --prose-heading: #141414;
+  --prose-quote: #33312b;
+  --code-bg: #eceae4;
+  --pre-bg: #f2f1ec;
+
+  /* Chat markdown and citation chips */
+  --chat-link: var(--link);
+  --chat-pre-bg: var(--pre-bg);
+  --chat-pre-ink: var(--text-body);
+  --chat-code-bg: var(--code-bg);
+  --chat-code-ink: #6f4a00;
+  --cite-border: #9fbbe0;
+  --cite-bg: #e4edf8;
+  --cite-ink: #0a4f94;
+  --cite-warn-border: #b89a3a;
+  --cite-warn-bg: #f7efd2;
+  --cite-warn-ink: #6f5200;
+
+  --node-title: var(--text-strong);
+  --accent-wash: #2196f322;
+  --on-fill: #ffffff;
+  --media-bg: #ffffff;
+  --stage-bg: #000000;
+
+  /* Graph edges */
+  --edge-wikilink: #9a988f;
+  --edge-wikilink-label: #4d4d4d;
+  --edge-semantic: #1b5fa8;
+  --edge-tag: #8a4b00;
+  --edge-module: #6b3d99;
+  --edge-term: #1f6e5b;
+  --edge-course: #7a6400;
+  --minimap-mask: rgba(240, 239, 234, 0.7);
+
+  --shadow-overlay: 0 8px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Reduced motion: every duration token drops to zero, so no rule needs its own override. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0s;
+    --dur-quick: 0s;
+    --dur-base: 0s;
+    --dur-fade: 0s;
+    --dur-map: 0s;
+    --dur-slow: 0s;
+    --dur-hop-in: 0s;
+    --dur-glide: 0s;
+  }
+}
+
+/* Breakpoints (CSS custom properties can't be used in media queries, so they're
+   repeated literally): 1099px — course sidebar drawer + chat overlay;
+   759px — graph controls collapse into one menu. Keep in sync with NARROW_QUERY in App.tsx. */

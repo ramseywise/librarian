@@ -1,0 +1,99 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/handover-stale.sh",
+            "timeout": 10,
+            "statusMessage": "Checking handover freshness..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/raw-immutable.sh",
+            "timeout": 10,
+            "statusMessage": "Checking raw/ immutability..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/raw_immutable_bash.py",
+            "timeout": 10,
+            "statusMessage": "Checking raw/ immutability (Bash)..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/wiki-lint.sh",
+            "timeout": 10,
+            "statusMessage": "Checking wiki page..."
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(diff:*)",
+      "Bash(cp -n:*)",
+      "Bash(touch:*)",
+      "Bash(wc:*)",
+      "Bash(echo:*)",
+      "Bash(python3 -m librarian.:*)",
+      "Bash(uv run librarian:*)",
+      "Bash(uv run -q librarian:*)",
+      "Bash(uv run python -m librarian.:*)",
+      "Bash(uv run python -m evals.:*)",
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run pyright:*)",
+      "Bash(uv run --all-extras pyright:*)",
+      "Bash(uv run lint-imports:*)",
+      "Bash(uv run cartographer:*)",
+      "Bash(uv run codemap:*)",
+      "Bash(make test:*)",
+      "Bash(make lint:*)",
+      "Bash(make lint-imports:*)",
+      "Bash(make typecheck:*)",
+      "Bash(make help:*)",
+      "Bash(make wiki-check:*)",
+      "Bash(make wiki-stats:*)",
+      "Bash(make wiki-gaps:*)",
+      "Bash(make deck-check:*)",
+      "Bash(make deck-graph-check:*)",
+      "Bash(make chapter-check:*)",
+      "Bash(make chapter-check-all:*)",
+      "Bash(make skills-check:*)",
+      "Bash(make link-check:*)",
+      "Bash(make crosswalk-check:*)",
+      "Bash(make manifest-check:*)",
+      "Bash(make drill-check:*)"
+    ],
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(sudo:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}

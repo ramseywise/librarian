@@ -1,0 +1,361 @@
+/* The map's atlas and its focused levels. All UI colours are tokens, so a theme switch carries. */
+
+.atlas { position: absolute; inset: 0; overflow: hidden; }
+.atlas-world { position: absolute; inset: 0; transform-origin: 0 0; }
+.atlas.is-zoomed .atlas-canvas--hot { cursor: grab; }
+.atlas.is-zoomed .atlas-canvas--hot:active { cursor: grabbing; }
+.atlas-zoom {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-panel);
+  display: flex;
+  gap: var(--space-1);
+}
+.atlas-zoom .pill-btn { background: var(--surface-raised); }
+/* Which lines the selected page draws; they also filter the card's link rows. */
+.atlas-lines {
+  position: absolute;
+  right: var(--space-5);
+  bottom: calc(var(--space-5) + 34px);
+  z-index: var(--z-panel);
+  display: flex;
+  gap: var(--space-1);
+}
+.atlas-lines .pill-btn { background: var(--surface-raised); }
+.atlas-lines .pill-btn[aria-pressed="false"] { opacity: 0.55; text-decoration: line-through; }
+.atlas-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.atlas-canvas--hot { outline-offset: -3px; touch-action: manipulation; }
+.atlas-canvas--hot:focus { outline: none; }
+.atlas-canvas--hot:focus-visible { outline: 2px solid var(--accent); }
+.atlas-svg { position: absolute; inset: 0; pointer-events: none; transition: opacity var(--dur-quick); }
+.atlas.is-moving .atlas-svg, .atlas.is-moving .atlas-corner { opacity: 0; pointer-events: none; }
+
+.atlas-band {
+  font-size: var(--fs-xs);
+  fill: var(--text-muted);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-leader { fill: none; stroke-width: 1; opacity: 0.55; }
+.atlas-label { pointer-events: auto; cursor: pointer; }
+.atlas-label text { font-size: var(--fs-sm); fill: var(--text-soft); font-weight: 500; }
+.atlas-label-count { fill: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.atlas-label:hover text, .atlas-label:focus text { fill: var(--text-strong); text-decoration: underline; }
+.atlas-label:focus { outline: none; }
+
+.atlas-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  padding: var(--space-3);
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: opacity var(--dur-quick);
+}
+.atlas-card--compact { gap: 1px; padding: var(--space-1); }
+.atlas-card--compact .atlas-card-total { font-size: var(--fs-3xl); }
+.atlas-card--compact .atlas-card-legend,
+.atlas-card--compact .atlas-card-summary,
+.atlas-card--compact .atlas-card-sector { display: none; }
+.atlas-card-total { font-size: var(--fs-7xl); color: var(--text-strong); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.atlas-card-note { font-size: var(--fs-sm); color: var(--text-muted); }
+.atlas-card-legend { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--space-3); max-width: 15em; line-height: 1.35; }
+.atlas-card-sector { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-xs); color: var(--text-secondary); }
+.atlas-card-title { font-size: var(--fs-base); color: var(--text-strong); font-weight: 600; line-height: 1.25; }
+.atlas-card-summary {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.atlas-card-actions { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+/* Beside a Reading slot the hole keeps a few words, sized to the ring (--hole is the card's width). */
+
+.atlas-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-panel);
+  pointer-events: none;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-overlay);
+  will-change: transform;
+}
+.atlas-tip[hidden] { display: none; }
+.atlas-tip-title { font-size: var(--fs-base); font-weight: 600; color: var(--text-strong); margin-bottom: 3px; }
+.atlas-tip-summary { font-size: var(--fs-md); color: var(--text-dim); line-height: 1.35; }
+.atlas-tip-meta { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--space-2); }
+
+/* ---- Browse as a list: the canvas's keyboard and screen-reader alternative -------- */
+.atlas-browse { position: absolute; top: var(--space-5); left: var(--space-5); z-index: var(--z-panel); max-width: min(320px, calc(100% - var(--space-9))); }
+.atlas-browse > summary { display: inline-block; cursor: pointer; background: var(--surface-raised); }
+.atlas-browse-body {
+  margin-top: var(--space-2);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+.atlas.is-moving .atlas-browse { opacity: 0; pointer-events: none; }
+
+.atlas-list { font-size: var(--fs-md); color: var(--text-soft); }
+.atlas-list-sector summary { cursor: pointer; padding: 3px 0; }
+.atlas-list-sector ul { list-style: none; margin: 0 0 var(--space-3); padding: 0 0 0 var(--space-5); }
+.atlas-list-sector li { padding: 2px 0; }
+.atlas-list-gaps { margin-left: 6px; font-size: 0.85em; }
+.atlas-list a { color: var(--link); text-decoration: none; }
+.atlas-list a:hover { text-decoration: underline; }
+
+/* ---- Level bar: under the chat, or in the map's bottom right corner without it ----- */
+.map-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  font-size: var(--fs-md);
+  color: var(--text-soft);
+  max-width: min(100%, 640px);
+}
+.app-map-dock .map-bar { justify-content: flex-start; background: none; border: none; padding: 0; max-width: none; }
+/* Same selector, so it stays after the reset above: the dock's bar keeps a rule over it. */
+.app-map-dock .map-bar { border-top: 1px solid var(--border); padding-top: var(--space-3); }
+/* Under the chat: switch, then search and Layout on one row, then the filters, which scroll. */
+.map-bar--docked { flex-direction: column; flex-wrap: nowrap; align-items: stretch; flex: 1; min-height: 0; }
+/* The switch and the search row keep their height; only the filters below give way. */
+.app-map-dock .map-bar--docked .map-browse { flex: none; }
+.map-dock-row { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.map-dock-row .map-search { flex: 1; min-width: 0; }
+.map-dock-row .map-search-input { width: 100%; }
+/* The filters keep a floor: on a short screen the ring, switch and search row used to take the whole
+   dock and squeeze this to 0px, hiding Clear and the chips (#216). Past the floor the dock scrolls. */
+.map-dock-scroll {
+  flex: 1;
+  min-height: 4.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-right: var(--space-1);
+}
+.map-dock-filters .filters-panel { gap: var(--space-3); }
+.map-bar--focused, .map-bar--atlas {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-1) var(--space-3);
+}
+.map-bar--focused .map-search-input { width: 160px; }
+.map-bar .seg-btn { padding: 3px var(--space-4); }
+.map-brief {
+  background: none; border: none; padding: 0 var(--space-2); cursor: pointer;
+  font: inherit; font-size: var(--fs-sm); color: var(--link);
+}
+.map-brief:hover { text-decoration: underline; }
+
+/* A button with a panel under it: Filters, Map. */
+.map-pop { position: relative; }
+.map-pop-btn[aria-expanded="true"] { background: var(--surface-active); color: var(--text); }
+.map-pop-panel {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 0;
+  width: 320px;
+  max-height: min(70vh, 600px);
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--fs-md);
+  z-index: calc(var(--z-panel) + 1);
+}
+.filters-panel { display: flex; flex-direction: column; gap: var(--space-4); }
+.filters-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.filters-count { color: var(--text-secondary); font-size: var(--fs-sm); }
+.pill-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.map-back { text-decoration: none; display: inline-block; }
+.map-crumbs { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.map-crumbs a { color: var(--link); text-decoration: none; }
+.map-crumbs a:hover { text-decoration: underline; }
+.map-crumbs [aria-current="page"] { color: var(--text); }
+.map-crumb-page { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-count { color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.map-search { position: relative; }
+.map-search-input {
+  width: 190px;
+  height: 26px;
+  box-sizing: border-box;
+  padding: 0 var(--space-4);
+  background: var(--surface-field);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+.map-search-input::placeholder { color: var(--text-muted); }
+.map-search-list {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 0;
+  width: 320px;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+}
+.map-search-list[hidden] { display: none; }
+.map-search-none { padding: var(--space-3); color: var(--text-muted); }
+.map-search-hit { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); cursor: pointer; }
+.map-search-hit:hover, .map-search-hit.is-active { background: var(--surface-active); }
+.map-search-label { display: block; color: var(--text); font-weight: 500; }
+.map-search-kind { color: var(--concept); font-size: var(--fs-xs); margin-right: var(--space-2); }
+.map-search-detail {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* In the chat column the bar is narrow: its panels open over the chat, as wide as the bar. */
+.app-map-dock .map-pop, .app-map-dock .map-search { position: static; }
+.app-map-dock .map-pop-panel, .app-map-dock .map-search-list { left: 0; right: 0; width: auto; }
+
+/* ---- Focused level ------------------------------------------------------------- */
+.map-fade-in { animation: map-fade var(--dur-map) ease-out; }
+@keyframes map-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.map-note {
+  position: absolute;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-panel);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.map-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+}
+
+@media (max-width: 759px) {
+  .map-search-input { width: 150px; }
+  .map-search-list { right: auto; left: 0; width: min(320px, calc(100vw - 48px)); }
+  .map-pop { position: static; }
+  .map-pop-panel { position: fixed; bottom: 96px; left: var(--space-5); right: var(--space-5); width: auto; max-height: calc(100vh - 160px); }
+}
+
+/* ---- Wiki health strip ------------------------------------------------------- */
+.health-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+.health-note { white-space: nowrap; }
+.health-chip { white-space: nowrap; }
+.health-chip strong { font-weight: 600; }
+.health-chip--healthy strong { color: var(--success); }
+.health-chip--watch strong { color: var(--warn); }
+.health-chip--broken strong { color: var(--danger); }
+/* The connection chips stay in view below the scrolling filters, whichever Browse by is on. */
+.map-dock-connect { flex: none; border-top: 1px solid var(--border); padding-top: var(--space-2); }
+
+/* Beside the ring, bottom-left: the totals, and the selected page's card above them. The ring's
+   hole is the field of page dots now, so nothing sits in it. */
+.atlas-corner {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: min(300px, calc(100% - 2 * var(--space-5)));
+  pointer-events: none;
+  transition: opacity var(--dur-quick);
+}
+.atlas-totals { display: flex; flex-direction: column; gap: 2px; }
+.atlas-totals .atlas-card-total { font-size: var(--fs-3xl); }
+.atlas-totals .atlas-card-legend { margin-top: var(--space-1); }
+.atlas-card--dock {
+  position: static;
+  pointer-events: auto;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  max-height: 46vh;
+  overflow-y: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+.atlas-card--dock .reading-sub { margin-top: var(--space-2); }
+.atlas-card-links { display: block; width: 100%; }
+/* The page card: the note link, related pages by link type, lessons, tags, then sources in small print. */
+.atlas-detail { display: flex; flex-direction: column; gap: var(--space-3); }
+.atlas-detail-group .panel-label { margin-bottom: var(--space-1); }
+.atlas-detail-group .reading-list { gap: 1px; }
+.atlas-detail-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* One list for every kind of link: a narrow key column, then the page. */
+.atlas-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-2); }
+.atlas-row-key {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.atlas-row-title { overflow: hidden; text-overflow: ellipsis; }
+a.atlas-out { color: var(--accent); text-decoration: none; }
+a.atlas-out:hover, a.atlas-out:focus-visible { text-decoration: underline; }
+a.detail-lesson.atlas-out { color: inherit; }
+/* The one way out to the note itself, so it reads as a link at a glance. */
+a.atlas-note-link {
+  align-self: flex-start;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.atlas-note-link:hover, a.atlas-note-link:focus-visible { text-decoration: underline; }
+.atlas-sources { font-size: var(--fs-xs); color: var(--text-muted); }
+.atlas-sources .reading-list { font-size: inherit; }
+.reading-link .cur-dot { margin-right: var(--space-2); }

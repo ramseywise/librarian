@@ -1,0 +1,477 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *" # nightly, for `test-extras`; the other jobs run too
+
+# Supersede in-flight runs on the same ref — three pushes to a PR should cost one
+# lint+test set, not three.
+concurrency:
+  group: ci-${{ github.ref }}
+  # Only on PRs: a quick second merge must not cancel the check on main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Read-only by default; a job that needs more (the docker job's packages: write) says so itself.
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    # Which parts of the repo a PR touches, so the heavy jobs below run only when they can be
+    # affected. Not a workflow-level `paths` filter: `ci / lint` and `ci / test` are required
+    # checks, and a workflow that never starts leaves them pending for ever. On push to main
+    # everything runs. A skipped job reports as skipped, which does not block a merge.
+    runs-on: ubuntu-latest
+    outputs:
+      python: ${{ steps.diff.outputs.python }}
+      app: ${{ steps.diff.outputs.app }}
+      image: ${{ steps.diff.outputs.image }}
+      infra: ${{ steps.diff.outputs.infra }}
+      lab: ${{ steps.diff.outputs.lab }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            for k in python app image infra lab; do echo "$k=true" >> "$GITHUB_OUTPUT"; done
+            exit 0
+          fi
+          files="$(git diff --name-only "$BASE...$HEAD")"
+          printf '%s\n' "$files"
+          hit() { printf '%s\n' "$files" | grep -Eq "$1" && echo true || echo false; }
+          # The workflow file itself counts everywhere, so a change here is tested in full.
+          wf='^\.github/workflows/ci\.yml$'
+          {
+            echo "python=$(hit "$wf|^src/|^tests/|^pyproject\.toml$|^uv\.lock$|^\.python-version$|^scripts/check_versions\.py$|^Dockerfile$")"
+            echo "app=$(hit "$wf|^app/")"
+            echo "image=$(hit "$wf|^src/|^app/|^tests/e2e/|^pyproject\.toml$|^uv\.lock$|^Dockerfile$|^\.dockerignore$|^docker/")"
+            echo "infra=$(hit "$wf|^infra/")"
+            echo "lab=$(hit "$wf|^docker/lab-runner/|^src/librarian/courses/lab_(container|runner)\.py$|^tests/core/test_lab_container_docker\.py$")"
+          } >> "$GITHUB_OUTPUT"
+
+  ci:
+    # Pinned to a commit: galactus has no release tags to pin to, so main as of 2026-12-17
+    # (the workflow is identical to the ai-project-template copy this replaces, which galactus
+    # absorbed). The repo must stay public: a public repo cannot call a private one's workflow.
+    # Move the pin deliberately; Dependabot does not bump reusable workflows.
+    uses: ramseywise/galactus/.github/workflows/python-ci.yml@fa55d913a6b7b8bc78a54ca6fba81547ebce9243 # main as of 2026-12-17
+    with:
+      # Explicit, so scripts/check_versions.py can compare it with the Dockerfile and .python-version.
+      python-version: "3.12"
+      # Makefile's `lint:` runs ruff, import-linter and pyright; the
+      # paths below are the real top-level Python dirs; raw/ data/wiki/ logs/
+      # are artifacts (naming.md data-layer rule) and stay unlinted.
+      lint-paths: "src tests"
+      # Lint gates from day one — the single RUF059 error was fixed 2026-07-19
+      # (src/librarian/tools/codemap/indexer.py), so `ruff check src tests` is clean.
+      # The e2e tests need a live server on :5173 and live in tests/e2e/, so they
+      # are ignored; the rest of tests stay blocking. The papers pipeline's own tests live beside
+      # it in scripts/papers/ and run here too, so its fixes have a gate.
+      test-command: "uv run pytest tests/ scripts/papers/test_papers_tools.py --ignore=tests/e2e -q"
+
+  versions:
+    # The image and CI must run the same Python and Node: scripts/check_versions.py compares the
+    # Dockerfile, .python-version, requires-python and the setup steps in the workflows.
+    # Cheap, and any workflow file can change a version, so it is not gated.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --no-project python scripts/check_versions.py
+      # A number repeated across docs and evals/run_eval.py must agree (docs/number-claims.json).
+      - name: Repeated numbers agree across surfaces
+        run: uv run --no-project python scripts/check_number_claims.py
+
+  course-checks:
+    # Course checks that pass on a clean checkout of tracked files, so a lesson that breaks one
+    # fails the PR and not the release. Not gated by `changes`: a content-only PR touches no src/.
+    # No `api` extra: links, chapters and tiers read only what notes link themselves (tiers drops
+    # embedding neighbours), so the result does not depend on a model or a cached vector store.
+    # The same checks content-release.yml gates on run here too (drills, quiz, manifest, crosswalk).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --group dev
+      - run: uv run librarian courses check drills
+      - run: uv run librarian courses check quiz
+      - run: uv run librarian courses check manifest
+      - run: uv run librarian courses check crosswalk
+      - run: uv run librarian courses check links
+      - run: uv run librarian courses check chapters --all --strict
+      - run: uv run librarian courses check tiers
+
+  architecture:
+    # Import contracts and the type check. The shared python-ci workflow only lints and tests.
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      # All extras, not just the dev group: pyright resolves every import, and
+      # sentence-transformers, umap, pptx and replicate live only in extras.
+      - run: uv sync --group dev --all-extras
+      - run: uv run lint-imports
+      - run: uv run pyright
+
+  postgres:
+    # Production runs on Postgres; the `ci / test` suite runs on SQLite. Same version as the
+    # `postgres` service in docker-compose.yml.
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      LIBRARIAN_TEST_DATABASE_URL: postgresql://postgres:pw@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      # pg_dump refuses a server newer than itself, so the runner's own client may be too old.
+      - name: Install the Postgres 17 client
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -yq postgresql-client-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - run: uv sync --group dev
+      # A skipped test here means the database was never reached, so a skip fails the job.
+      - name: Test against Postgres
+        run: |
+          set -o pipefail
+          uv run pytest tests/db/test_postgres.py -q -rs | tee /tmp/pg.txt
+          ! grep -q skipped /tmp/pg.txt
+
+  test-extras:
+    # The suite again with what the image installs (Dockerfile: `--extra api --extra observability`).
+    # `ci / test` installs no extras, so every test behind `pytest.importorskip` (sentence_transformers,
+    # duckdb, pptx, sentry_sdk, uvicorn) skips there unseen. Here a skip must be on
+    # tests/known_skips.txt or the job fails, and a line of that list that matches nothing fails too.
+    # Torch comes from PyPI here and from the CPU index in the image; same version (the Dockerfile
+    # checks that), different build.
+    # Not on pull requests: it is a second full suite (6 to 10 minutes). It runs on every push to
+    # main and nightly, so a new skip is seen within a day; it cannot be a required check.
+    needs: changes
+    if: github.event_name != 'pull_request' && needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --group dev --extra api --extra observability
+      # Same key as eval-gate.yml, so the two share one copy of the models.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2-ms-marco-MiniLM-L-6-v2
+      - name: Test with the image's extras
+        run: >-
+          uv run pytest tests/ scripts/papers/test_papers_tools.py --ignore=tests/e2e -q
+          --junitxml=/tmp/extras.xml
+      - name: No skip outside tests/known_skips.txt
+        # Runs after a test failure too, so one log shows both.
+        if: ${{ !cancelled() }}
+        run: uv run --no-project python scripts/check_skips.py /tmp/extras.xml
+
+  clean-clone:
+    # The README's first path, as a visitor gets it: tracked files only, a plain `uv sync` (no dev
+    # group, no extras, no key), then the local MCP server must list its tools and answer one search.
+    # Not gated by `changes`: a content-only PR can break the index build as easily as a code one.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Nothing but tracked files
+        run: test -z "$(git status --porcelain --ignored)"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --no-dev
+      - name: First search through the local MCP server
+        run: uv run --no-sync python scripts/smoke_clean_clone.py --min-tools 5 -- uv run --no-sync librarian mcp
+        env:
+          # No key and no hosted endpoint: the server must work alone.
+          ANTHROPIC_API_KEY: ""
+
+  frontend:
+    # The React graph/courses/chat UI. Separate job: the shared python-ci workflow
+    # knows nothing about Node, and the two suites have no shared setup.
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint -- --max-warnings 0
+      - run: npm run test:coverage
+      - run: npm run build
+
+  docker:
+    # The deployable image: web build, API install, embedding model. Built on every run; pushed to
+    # GHCR only on main (never on a PR), tagged sha-<short> and main, so a host can roll back to a
+    # tag. The token and `packages: write` are scoped to this job.
+    # On a PR it adds nothing e2e-container's build does not (same Dockerfile, same cache scope),
+    # so it runs only on push to main, where it pushes.
+    # Only after every blocking check passed, so no red commit gets a tag a host or `promote` can
+    # pick up. On push to main `changes` marks everything changed, so none of these is skipped.
+    # lab-container is left out: it only runs when lab files changed, and the image does not need it.
+    needs: [ci, versions, architecture, postgres, frontend, e2e-container]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      PUSH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Image name and release
+        id: img
+        run: |
+          echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - if: env.PUSH == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: Dockerfile
+          push: ${{ env.PUSH == 'true' }}
+          build-args: LIBRARIAN_RELEASE=${{ steps.img.outputs.short }}
+          tags: |
+            ${{ steps.img.outputs.name }}:sha-${{ steps.img.outputs.short }}
+            ${{ steps.img.outputs.name }}:main
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  lab-container:
+    # The container lab runner against a real Docker daemon on Linux (issue #223): the limits,
+    # removal on cancellation, isolation between runs. The main suite skips these tests because
+    # it has no lab image. Blocking since 2026-12-26: it ran green on all 10 runs that executed it
+    # (2026-12-24 to 12-26, no failed step), after passing on Docker Desktop (macOS).
+    needs: changes
+    if: needs.changes.outputs.lab == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t librarian-lab-runner:latest docker/lab-runner
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --group dev
+      - run: docker version --format 'server {{.Server.Version}}'
+      - run: uv run pytest tests/core/test_lab_container_docker.py -v
+        env:
+          LIBRARIAN_REQUIRE_DOCKER_TESTS: "1"
+
+  e2e-container:
+    # The built image, from outside: 401 without the token, 200 with it, the UI at /, and two
+    # Playwright smoke tests. Same script as `make e2e-container`: it builds the search index in
+    # a one-off container, then starts the API on it.
+    # The container mounts data/, but a content-only PR skips this: the push to main still runs it.
+    needs: changes
+    if: needs.changes.outputs.image == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      # Same cache scope as the `docker` job, so one of the two builds from cache.
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: Dockerfile
+          load: true
+          tags: librarian:e2e
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --group dev
+      - run: uv run playwright install --with-deps chromium
+      # Embedding the whole corpus takes most of this job, so the index is kept between runs and only
+      # changed pages are embedded. A change to the code that builds the index starts from nothing
+      # (16 min on 2026-12-25); the modules that only rank at query time are left out of the key,
+      # because the index they read is the same file. A new module counts until it is listed here.
+      # A pull request restores main's cache, so the push to main is what keeps it warm.
+      - id: index-code
+        run: echo "hash=${{ hashFiles('src/librarian/retrieval/**', '!src/librarian/retrieval/blend.py', '!src/librarian/retrieval/candidates.py', '!src/librarian/retrieval/cross_encoder.py', '!src/librarian/retrieval/expansion.py', '!src/librarian/retrieval/query_cache.py', '!src/librarian/retrieval/ranking.py', '!src/librarian/retrieval/section_signal.py') }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: var/e2e-index
+          key: e2e-index-${{ steps.index-code.outputs.hash }}-${{ hashFiles('data/wiki/**', 'data/courses/**') }}
+          restore-keys: |
+            e2e-index-${{ steps.index-code.outputs.hash }}-
+      - run: tests/e2e/run_container.sh
+        env:
+          SKIP_BUILD: "1"
+
+  sbom:
+    # CycloneDX bills of materials for what the image ships: Python from uv.lock, the app from
+    # app/package-lock.json. Uploaded as one artifact; nothing is signed or published from it.
+    # It describes what main ships, so it is built on push to main only.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Python SBOM (uv.lock, runtime dependencies only)
+        run: |
+          mkdir -p sbom
+          uv export --frozen --no-dev --format cyclonedx1.5 -o sbom/python.cdx.json
+      - name: App SBOM (package-lock.json, runtime dependencies only)
+        working-directory: app
+        run: |
+          # --package-lock-only: this job installs no node_modules, and the lockfile is what the image is built from.
+          npx --yes @cyclonedx/cyclonedx-npm@6.0.1 --omit dev --package-lock-only --output-format JSON \
+            --output-file ../sbom/app.cdx.json package.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom/*.cdx.json
+          if-no-files-found: error
+
+  audit:
+    # Known vulnerabilities in what the lockfiles pin: Python from uv.lock (every extra, the dev
+    # group included), the app's runtime dependencies from app/package-lock.json.
+    # Not blocking yet: `continue-on-error` keeps a new advisory from failing a PR that did not
+    # cause it. Read the job's log; make it blocking once it has stayed quiet for a while.
+    # revisit: 2027-02-01 — make blocking if green (20 of 20 runs green 2026-12-24 to 12-26)
+    needs: changes
+    if: needs.changes.outputs.python == 'true' || needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: pip-audit (uv.lock)
+        # Ignored: CVE-2026-137940 in pillow 13.0.0, the newest release; no fixed version exists
+        # (checked 2026-12-24). Upgrade pillow and delete the --ignore-vuln when one ships.
+        run: |
+          uv export --frozen --all-extras --no-emit-project --format requirements-txt -o /tmp/req.txt
+          uvx pip-audit@2.10.1 -r /tmp/req.txt --disable-pip --require-hashes \
+            --ignore-vuln CVE-2026-137940
+      - name: npm audit (runtime dependencies)
+        # Runs even when pip-audit found something, so one log shows both.
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: npm audit --omit=dev
+
+  secrets:
+    # gitleaks over the whole history and tree (same rules as the pre-commit hook; false positives are
+    # in .gitleaksignore). Scanned clean on 2026-12-26 (364 commits). The binary is pinned and its
+    # checksum is checked; the release's own checksums.txt gives the hash.
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tgz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+      - run: /tmp/gitleaks git . --no-banner --redact --exit-code 1
+      - run: /tmp/gitleaks dir . --no-banner --redact --exit-code 1
+
+  infra:
+    # Terraform in infra/: formatting and validity only. No AWS credentials here, no plan, no apply;
+    # `init -backend=false` skips the S3 backend, and downloads only the public AWS provider.
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.10.5
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive -diff infra
+      - name: Validate infra and infra/bootstrap
+        run: |
+          for dir in infra infra/bootstrap; do
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done

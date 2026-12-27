@@ -1,0 +1,9 @@
+# Empty placeholder (EXA_API_KEY="") matched across lines by generic-api-key
+data/courses/generative-ai/07-agentic-applications/chatbot/deep-research-bot/notebooks/03-rl-for-deep-research-agent.md:generic-api-key:36
+# Token count followed by a flag in sample loop output, misread as key=value by generic-api-key
+data/courses/ai-engineering/04-loop-engineering/practice/loop-scorekeeper-py/readme.md:generic-api-key:27
+data/courses/ai-engineering/04-loop-engineering/practice/loop-scorekeeper/readme.md:generic-api-key:33
+# Same placeholder at its current path (the lab moved from chatbot/ to practice/); the entry above covers old history
+data/courses/generative-ai/07-agentic-applications/practice/deep-research-bot/notebooks/03-rl-for-deep-research-agent.md:generic-api-key:36
+# Minified vis-network 9.1.2 (a bundled library, removed from the tree) misread as a key; old history only
+9b571a34cca742bead45eefe8640d82c8bf839b1:lib/vis-9.1.2/vis-network.min.js:generic-api-key:26

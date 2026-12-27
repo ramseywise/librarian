@@ -1,0 +1,90 @@
+#!/bin/bash
+# First-boot setup for a librarian host: mount the data volume at /srv, Docker Engine with its
+# data on that volume, Compose v2, /srv/librarian.
+# It does not clone the repository, pull an image, or start anything, and it holds no secret.
+# Releases are made with ./librarian as docs/ops/deploy.md describes. Log: /var/log/cloud-init-output.log
+#
+# Terraform renders this file with templatefile(): the one template value is data_volume_id.
+# Write shell variables as $NAME, never with braces, so Terraform leaves them alone.
+set -euxo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+# --- Data volume -------------------------------------------------------------------------------
+# Everything that must survive replacing the instance lives on the separate EBS volume
+# (aws_ebs_volume.data): /srv/librarian (repository, .env, data/, content/) and Docker's data
+# root, which holds the named volumes (Postgres, search index, Caddy certificates, Prometheus,
+# Grafana). The root disk holds only the OS and is deleted with the instance.
+#
+# Nitro instances show EBS volumes as NVMe devices whose serial is the volume id without the
+# dash, so the volume is found by id, never by attach order. The attachment is made after the
+# instance starts, so wait for it.
+DATA_VOLUME_ID="${data_volume_id}"
+DATA_DEVICE="/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_$(echo "$DATA_VOLUME_ID" | tr -d -)"
+DATA_MOUNT=/srv
+
+for _ in $(seq 1 120); do
+    [ -e "$DATA_DEVICE" ] && break
+    sleep 5
+done
+if [ ! -e "$DATA_DEVICE" ]; then
+    echo "data volume $DATA_VOLUME_ID did not appear at $DATA_DEVICE within 10 minutes" >&2
+    exit 1
+fi
+
+# Format only a volume that has no filesystem at all. A volume that already holds data (every
+# replacement instance, and the volume filled by the one-time migration) is mounted as it is.
+if ! blkid "$DATA_DEVICE" >/dev/null 2>&1; then
+    mkfs.ext4 -L librarian-data "$DATA_DEVICE"
+fi
+
+DATA_UUID="$(blkid -s UUID -o value "$DATA_DEVICE")"
+mkdir -p "$DATA_MOUNT"
+if ! grep -q "UUID=$DATA_UUID" /etc/fstab; then
+    # nofail: a missing volume must not stop the instance from booting into SSM.
+    echo "UUID=$DATA_UUID $DATA_MOUNT ext4 defaults,nofail 0 2" >> /etc/fstab
+fi
+mountpoint -q "$DATA_MOUNT" || mount "$DATA_MOUNT"
+mountpoint -q "$DATA_MOUNT"
+
+# Docker's data root goes on the volume. This must be written before Docker is installed:
+# the package starts the daemon, which would otherwise create its data on the root disk.
+mkdir -p /etc/docker "$DATA_MOUNT/docker"
+cat > /etc/docker/daemon.json <<'JSON'
+{
+  "data-root": "/srv/docker"
+}
+JSON
+
+# Docker must not start before /srv is mounted (nofail lets a boot go on without it), or it
+# would write a fresh, empty data root onto the root disk under the mount point.
+mkdir -p /etc/systemd/system/docker.service.d
+cat > /etc/systemd/system/docker.service.d/10-data-volume.conf <<'UNIT'
+[Unit]
+RequiresMountsFor=/srv/docker
+UNIT
+
+# --- Packages ----------------------------------------------------------------------------------
+apt-get update
+apt-get install -y --no-install-recommends ca-certificates curl git rsync
+
+# Docker's own apt repository: Ubuntu's docker.io package has no Compose v2 plugin.
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+. /etc/os-release
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" \
+    > /etc/apt/sources.list.d/docker.list
+apt-get update
+apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+systemctl daemon-reload
+systemctl enable --now docker
+
+# Where deploy.md clones the repository, on the data volume. Owned by the login user that
+# Ubuntu images create. On a replacement instance it already holds the checkout and .env.
+mkdir -p /srv/librarian
+chown ubuntu:ubuntu /srv/librarian
+
+# Fail the boot log loudly if the tools are missing or Docker is not using the volume.
+docker --version
+docker compose version
+test "$(docker info --format '{{.DockerRootDir}}')" = /srv/docker

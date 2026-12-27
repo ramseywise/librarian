@@ -1,0 +1,40 @@
+version: 2
+# Few, batched PRs on one day (same shape as kiez): every merge to main sends the open PRs back
+# through CI, so ten small PRs cost far more than two grouped ones.
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Same 7-day window as [tool.uv] exclude-newer in pyproject.toml (security updates bypass it).
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # umap-learn -> numba caps at numpy<2.5 (numba 0.66.0, the latest, still
+      # does). A minor-group bump to 2.5.1 broke /api/layout/umap once already
+      # (2026-07-17); the pin in pyproject.toml only holds if Dependabot stops
+      # reopening it. Drop this once numba supports numpy 2.5.
+      - dependency-name: "numpy"
+        versions: [">=2.5"]
+      # torch is transitive (not in pyproject.toml), so the only torch pin Dependabot
+      # can see is docker/requirements-torch-cpu.txt, which it rewrites to the PyPI
+      # version and hashes (dropping +cpu) without moving uv.lock. The Dockerfile's
+      # lock-vs-pin check then fails the image build (2026-12-23). That file is bumped
+      # by hand, after torch moves in uv.lock.
+      - dependency-name: "torch"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    groups:
+      # Every action in one PR, majors included: the pins are SHAs, CI exercises them all,
+      # and a broken one shows up in that PR's own run.
+      actions:
+        patterns: ["*"]

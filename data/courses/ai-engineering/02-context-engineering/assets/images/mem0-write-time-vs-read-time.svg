@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 525"><title>Mem0 versions compared: conflicts settled on write or on read</title><desc>Two vertical flows: the older design reconciles each new fact against stored memory when writing, the newer one stores everything and ranks on retrieval.</desc><rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker></defs>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2933" font-size="14" text-anchor="middle">
+<g stroke="#3e4c59" stroke-width="1.5">
+<g fill="#f5f7fa"><rect x="97" y="86" width="300" height="52" rx="8"/><rect x="562" y="86" width="300" height="52" rx="8"/></g>
+<g fill="#dbeafe" stroke="#1d4ed8"><rect x="97" y="164" width="300" height="52" rx="8"/><rect x="562" y="164" width="300" height="52" rx="8"/><rect x="97" y="242" width="300" height="52" rx="8"/></g>
+<g fill="#fef3c7" stroke="#b45309"><rect x="97" y="320" width="300" height="52" rx="8"/><rect x="562" y="242" width="300" height="52" rx="8"/><rect x="562" y="320" width="300" height="52" rx="8"/></g>
+<g fill="#dcfce7" stroke="#15803d"><rect x="57" y="420" width="380" height="80" rx="8"/><rect x="522" y="420" width="380" height="80" rx="8"/></g>
+<g fill="none" marker-end="url(#a)"><path d="M247,138 V162"/><path d="M247,216 V240"/><path d="M247,294 V318"/><path d="M247,372 V418"/><path d="M712,138 V162"/><path d="M712,216 V240"/><path d="M712,294 V318"/><path d="M712,372 V418"/></g></g>
+<text x="247" y="34" font-weight="bold" font-size="18">Reconcile on write</text><text x="247" y="56" fill="#52606d">older design (2025 paper)</text>
+<text x="712" y="34" font-weight="bold" font-size="18">Keep all, rank on read</text><text x="712" y="56" fill="#52606d">newer design (April 2026)</text>
+<text x="247" y="118">Conversation segment</text><text x="712" y="118">Conversation segment</text>
+<text x="247" y="195">LLM extracts candidate facts</text><text x="712" y="195">One LLM extraction pass</text>
+<text x="247" y="273">Vector search of stored memory</text><text x="712" y="266">Add-only store:</text><text x="712" y="285">history is preserved</text>
+<text x="247" y="342">LLM picks ADD, UPDATE,</text><text x="247" y="361">DELETE or NOOP</text>
+<text x="712" y="342">Hybrid retrieval: semantic,</text><text x="712" y="361">BM25, entity, time</text>
+<text x="247" y="454">Conflict settled at write time;</text><text x="247" y="476">old facts can be overwritten</text>
+<text x="712" y="454">Conflict settled at read time;</text><text x="712" y="476">relevance and recency decide</text>
+</g></svg>
