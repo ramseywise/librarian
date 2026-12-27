@@ -1,0 +1,616 @@
+{
+ "_note": "Codemap retrieval golden set (issue #293). Hand-written; each expected line range was read in a checkout of `pinned_commit`. A hit is a result in the same repo and rel_path whose line range overlaps an expected range. `name` goes to find_symbol, `query` to semantic_find_symbol; the fused method is reciprocal rank fusion of the two (k=60). Categories: exact = `name` is the whole symbol name; partial = a fragment of it.",
+ "pinned_commit": "329ce677617aa1f382e4875225c9d80622b10816",
+ "repo": "librarian",
+ "note": "Hand-written; every expected range read at the pinned commit (see run_codemap_eval --verify-ranges).",
+ "cases": [
+  {
+   "id": "blend-rerank",
+   "category": "exact",
+   "name": "rerank",
+   "query": "blend text relevance and semantic similarity score, best first",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/blend.py",
+     "start_line": 28,
+     "end_line": 81
+    },
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/ranking.py",
+     "start_line": 109,
+     "end_line": 114
+    }
+   ]
+  },
+  {
+   "id": "best-sections",
+   "category": "exact",
+   "name": "best_sections",
+   "query": "pick the section of each page that best fits the query",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/blend.py",
+     "start_line": 89,
+     "end_line": 133
+    }
+   ]
+  },
+  {
+   "id": "expand-one-hop",
+   "category": "exact",
+   "name": "expand_one_hop",
+   "query": "find pages one typed link hop away from the seed results",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/graph_expansion.py",
+     "start_line": 96,
+     "end_line": 155
+    }
+   ]
+  },
+  {
+   "id": "typed-edges",
+   "category": "partial",
+   "name": "typed_edges",
+   "query": "extract typed relationship edges from the page bodies",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/graph_expansion.py",
+     "start_line": 69,
+     "end_line": 93
+    }
+   ]
+  },
+  {
+   "id": "normalise-query",
+   "category": "exact",
+   "name": "normalise",
+   "query": "lower case a query and trim punctuation at the ends",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/query_cache.py",
+     "start_line": 130,
+     "end_line": 132
+    }
+   ]
+  },
+  {
+   "id": "content-words",
+   "category": "exact",
+   "name": "content_words",
+   "query": "the query words without question filler, plural s dropped",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/query_cache.py",
+     "start_line": 135,
+     "end_line": 143
+    }
+   ]
+  },
+  {
+   "id": "query-cache",
+   "category": "exact",
+   "name": "QueryCache",
+   "query": "least recently used cache of search results checked exact first and then by meaning",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/query_cache.py",
+     "start_line": 165,
+     "end_line": 238
+    }
+   ]
+  },
+  {
+   "id": "fingerprint",
+   "category": "exact",
+   "name": "fingerprint",
+   "query": "content hash of a public wiki page for a stored citation",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/citations.py",
+     "start_line": 74,
+     "end_line": 80
+    }
+   ]
+  },
+  {
+   "id": "apply-plan",
+   "category": "exact",
+   "name": "apply_plan",
+   "query": "write every file or none, restore what was written on the first failure",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/wiki/rename.py",
+     "start_line": 325,
+     "end_line": 342
+    }
+   ]
+  },
+  {
+   "id": "run-check",
+   "category": "partial",
+   "name": "leak",
+   "query": "scan public text for references to private pages",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/wiki/leak_check.py",
+     "start_line": 113,
+     "end_line": 170
+    }
+   ]
+  },
+  {
+   "id": "run-backup",
+   "category": "exact",
+   "name": "run_backup",
+   "query": "take one backup and return its manifest",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/ops/backup.py",
+     "start_line": 29,
+     "end_line": 85
+    }
+   ]
+  },
+  {
+   "id": "restore-verify",
+   "category": "partial",
+   "name": "verify",
+   "query": "restored copy must match the manifest in migration revision and row counts",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/ops/restore.py",
+     "start_line": 197,
+     "end_line": 210
+    }
+   ]
+  },
+  {
+   "id": "send-alert",
+   "category": "exact",
+   "name": "send_alert",
+   "query": "email the owner when something fails",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/ops/alert.py",
+     "start_line": 17,
+     "end_line": 37
+    }
+   ]
+  },
+  {
+   "id": "ping-success",
+   "category": "partial",
+   "name": "ping",
+   "query": "fetch the monitor url after a successful backup",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/ops/alert.py",
+     "start_line": 40,
+     "end_line": 55
+    }
+   ]
+  },
+  {
+   "id": "permitted-tool",
+   "category": "exact",
+   "name": "permitted",
+   "query": "whether the chat loop may run this tool because it is read only",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/agent/tool_execution.py",
+     "start_line": 26,
+     "end_line": 30
+    }
+   ]
+  },
+  {
+   "id": "load-repos",
+   "category": "exact",
+   "name": "load_repos",
+   "query": "parse the repos file into repo ids and paths",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/tools/codemap/indexer.py",
+     "start_line": 57,
+     "end_line": 70
+    }
+   ]
+  },
+  {
+   "id": "repos-file",
+   "category": "partial",
+   "name": "repos_file",
+   "query": "which repos list does the code indexer read",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/tools/codemap/indexer.py",
+     "start_line": 34,
+     "end_line": 39
+    }
+   ]
+  },
+  {
+   "id": "parse-source",
+   "category": "exact",
+   "name": "parse_source",
+   "query": "parse source bytes into symbols and import and call references",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/tools/codemap/parser.py",
+     "start_line": 214,
+     "end_line": 227
+    }
+   ]
+  },
+  {
+   "id": "code-span",
+   "category": "exact",
+   "name": "code_span",
+   "query": "wrap text in a markdown code span, backticks become apostrophes",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/sanitize.py",
+     "start_line": 35,
+     "end_line": 37
+    }
+   ]
+  },
+  {
+   "id": "escape-invisible",
+   "category": "exact",
+   "name": "escape_invisible",
+   "query": "show control characters as visible escapes",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/sanitize.py",
+     "start_line": 40,
+     "end_line": 51
+    }
+   ]
+  },
+  {
+   "id": "spend-by-model",
+   "category": "partial",
+   "name": "by_model",
+   "query": "answers and logged cost per model from the agent log",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/spend.py",
+     "start_line": 82,
+     "end_line": 98
+    }
+   ]
+  },
+  {
+   "id": "create-key",
+   "category": "exact",
+   "name": "create_key",
+   "query": "make a new api key for a user email",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/accounts/keys.py",
+     "start_line": 45,
+     "end_line": 67
+    }
+   ]
+  },
+  {
+   "id": "revoke-key",
+   "category": "partial",
+   "name": "revoke",
+   "query": "revoke an api key by its id or the whole key",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/accounts/keys.py",
+     "start_line": 118,
+     "end_line": 128
+    }
+   ]
+  },
+  {
+   "id": "resolve-key",
+   "category": "exact",
+   "name": "resolve_key",
+   "query": "look up the user and scopes for a live api key",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/accounts/keys.py",
+     "start_line": 70,
+     "end_line": 89
+    }
+   ]
+  },
+  {
+   "id": "token-matches",
+   "category": "exact",
+   "name": "token_matches",
+   "query": "constant time comparison of a secret token",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/api/security.py",
+     "start_line": 88,
+     "end_line": 90
+    }
+   ]
+  },
+  {
+   "id": "same-origin",
+   "category": "exact",
+   "name": "same_origin",
+   "query": "check that the Origin header names this host",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/api/security.py",
+     "start_line": 139,
+     "end_line": 147
+    }
+   ]
+  },
+  {
+   "id": "build-csp",
+   "category": "partial",
+   "name": "csp",
+   "query": "content security policy for the Vite app",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/api/security.py",
+     "start_line": 712,
+     "end_line": 733
+    }
+   ]
+  },
+  {
+   "id": "body-limit",
+   "category": "partial",
+   "name": "BodyLimit",
+   "query": "reject a request body over the size limit with a 413",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/api/security.py",
+     "start_line": 786,
+     "end_line": 833
+    }
+   ]
+  },
+  {
+   "id": "needs-rebuild",
+   "category": "exact",
+   "name": "needs_rebuild",
+   "query": "is the search index absent or schema mismatched",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/index.py",
+     "start_line": 88,
+     "end_line": 99
+    }
+   ]
+  },
+  {
+   "id": "stale-pages",
+   "category": "partial",
+   "name": "stale",
+   "query": "pages whose content differs from the indexed copy",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/index.py",
+     "start_line": 113,
+     "end_line": 151
+    }
+   ]
+  },
+  {
+   "id": "backlinks",
+   "category": "partial",
+   "name": "backlinks",
+   "query": "count inbound wikilinks for each page",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/index.py",
+     "start_line": 192,
+     "end_line": 202
+    }
+   ]
+  },
+  {
+   "id": "semantic-edges",
+   "category": "exact",
+   "name": "semantic_edges",
+   "query": "pairs of pages whose embeddings are alike above a threshold",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/embeddings.py",
+     "start_line": 265,
+     "end_line": 306
+    }
+   ]
+  },
+  {
+   "id": "wait-ready",
+   "category": "exact",
+   "name": "wait_ready",
+   "query": "wait for a running index build to finish",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/retrieval/handle.py",
+     "start_line": 175,
+     "end_line": 180
+    }
+   ]
+  },
+  {
+   "id": "open-conflicts",
+   "category": "exact",
+   "name": "open_conflicts",
+   "query": "headings of conflict entries that are not resolved",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/wiki/lint.py",
+     "start_line": 150,
+     "end_line": 161
+    }
+   ]
+  },
+  {
+   "id": "dead-sources",
+   "category": "exact",
+   "name": "dead_sources",
+   "query": "pages whose sources name a local path that is not on disk",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/wiki/lint.py",
+     "start_line": 210,
+     "end_line": 259
+    }
+   ]
+  },
+  {
+   "id": "next-run",
+   "category": "exact",
+   "name": "next_run",
+   "query": "the next HH:MM UTC slot after now",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/ops/schedule.py",
+     "start_line": 24,
+     "end_line": 28
+    }
+   ]
+  },
+  {
+   "id": "fresh-backup",
+   "category": "partial",
+   "name": "fresh_backup",
+   "query": "make sure a recent backup exists before an upgrade, taking one if not",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/ops/upgrade.py",
+     "start_line": 53,
+     "end_line": 78
+    }
+   ]
+  },
+  {
+   "id": "redact-secrets",
+   "category": "exact",
+   "name": "redact_secrets",
+   "query": "drop values of log fields named key token or secret",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/log_config.py",
+     "start_line": 81,
+     "end_line": 91
+    }
+   ]
+  },
+  {
+   "id": "discover-root",
+   "category": "exact",
+   "name": "discover_root",
+   "query": "find the repo root from the environment or pyproject",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/config.py",
+     "start_line": 45,
+     "end_line": 58
+    }
+   ]
+  },
+  {
+   "id": "get-release",
+   "category": "exact",
+   "name": "get_release",
+   "query": "build identifier from env, git short sha or dev",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/config.py",
+     "start_line": 851,
+     "end_line": 874
+    }
+   ]
+  },
+  {
+   "id": "slugify",
+   "category": "partial",
+   "name": "slug",
+   "query": "turn a title into a url slug",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/wiki/common.py",
+     "start_line": 117,
+     "end_line": 124
+    }
+   ]
+  },
+  {
+   "id": "parse-watchlist",
+   "category": "partial",
+   "name": "watchlist",
+   "query": "parse the list of watched github repos",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/tools/codemap/watch.py",
+     "start_line": 107,
+     "end_line": 123
+    }
+   ]
+  },
+  {
+   "id": "git-state",
+   "category": "partial",
+   "name": "git_state",
+   "query": "head commit and dirty flag of a checkout",
+   "expected": [
+    {
+     "repo": "librarian",
+     "rel_path": "src/librarian/tools/codemap/manifest.py",
+     "start_line": 24,
+     "end_line": 46
+    }
+   ]
+  }
+ ]
+}

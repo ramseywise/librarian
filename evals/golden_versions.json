@@ -2,6 +2,7 @@
   "_note": "Version of each golden set. Bump a set's version when its cases change in a way that makes an earlier report not comparable (a case added, removed or re-worded, an expected page changed). Review marks (reviewed_by / reviewed_on) do not change the version. Every eval report names these.",
   "golden_adversarial.json": "2",
   "golden_chat.json": "1",
+  "golden_codemap.json": "1",
   "golden_courses.json": "2",
   "golden_dataset.json": "2",
   "golden_grounding.json": "2",

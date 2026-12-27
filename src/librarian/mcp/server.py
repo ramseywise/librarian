@@ -21,18 +21,19 @@ Without it, the owner's local mode reads the index directly. `librarian.api.host
 wiki tools over HTTP from the API, for clients that install nothing.
 
 Usage:
-    uv run librarian mcp [--rebuild]
+    uv run librarian mcp [--rebuild | --selftest]
     LIBRARIAN_API_KEY=lk_... LIBRARIAN_API_URL=https://librarian.example.com uv run librarian mcp
 """
 
 from __future__ import annotations
 
+import asyncio
 import threading
 from collections.abc import Mapping
 from typing import Any
 
 from dotenv import load_dotenv
-from fastmcp import FastMCP
+from fastmcp import Client, FastMCP
 
 from librarian import retrieval
 from librarian.agent.mcp_adapter import register
@@ -82,15 +83,59 @@ for _tool in tools_for(MCP):
     _register(_tool)
 
 
+def served_tool_names() -> list[str]:
+    """The tool names a client gets from this server's `tools/list`, over an in-process client."""
+
+    async def go() -> list[str]:
+        async with Client(mcp) as client:
+            return sorted(tool.name for tool in await client.list_tools())
+
+    return asyncio.run(go())
+
+
+def selftest() -> tuple[bool, str]:
+    """Does the server offer every tool the registry puts on the MCP surface?
+
+    Compares what `tools/list` returns with `tools_for(MCP)` (the count `MCP_TOOL_COUNT` in
+    `tests/api/test_mcp_contract.py` pins). It opens no index and makes no network call, so a
+    tool that dropped out at registration shows up here, before a client finds it missing.
+    """
+    expected = sorted(tool.name for tool in tools_for(MCP))
+    try:
+        served = served_tool_names()
+    except Exception as exc:  # any failure to list is the answer
+        return False, f"selftest FAILED: could not list tools: {type(exc).__name__}: {exc}"
+    if served == expected:
+        return True, f"selftest ok: {len(served)} tools served, as the registry declares"
+    missing = sorted(set(expected) - set(served))
+    extra = sorted(set(served) - set(expected))
+    detail = f"registry {len(expected)}, served {len(served)}"
+    if missing:
+        detail += f"; missing: {', '.join(missing)}"
+    if extra:
+        detail += f"; unexpected: {', '.join(extra)}"
+    return False, f"selftest FAILED: {detail}"
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Run the MCP server over stdio; `--rebuild` drops and re-embeds the index instead."""
+    """Run the MCP server over stdio; `--rebuild` drops and re-embeds the index instead,
+    `--selftest` checks the tool list against the registry and exits 0 (ok) or 1."""
     import argparse
 
     ap = argparse.ArgumentParser(prog="librarian mcp", description="Wiki MCP server (stdio).")
     ap.add_argument(
         "--rebuild", action="store_true", help="force a full drop and re-embed of the index"
     )
+    ap.add_argument(
+        "--selftest",
+        action="store_true",
+        help="check the served tool list against the registry, then exit (0 ok, 1 mismatch)",
+    )
     args = ap.parse_args(argv)
+    if args.selftest:
+        ok, message = selftest()
+        print(message)
+        return 0 if ok else 1
     settings = get_settings()
     if args.rebuild:
         print(retrieval.rebuild_index())
