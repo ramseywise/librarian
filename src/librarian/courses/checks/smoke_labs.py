@@ -114,7 +114,7 @@ _BARE_SHELL_RE = re.compile(rf"^\s*(?:{_SHELL_WORDS})(?:\s+[\w./~*-]+)*\s*$")
 _HELP_RE = re.compile(r"^\s*[\w.]+\?{1,2}\s*$")
 
 # import name -> package, where they differ
-_PACKAGES = {
+_PACKAGES: dict[str, str] = {
     "sklearn": "scikit-learn",
     "cv2": "opencv-python",
     "PIL": "pillow",
@@ -152,8 +152,8 @@ def extract_python(markdown: str) -> str:
 
 def packages_for(code: str) -> list[str]:
     """Third-party packages the code's top-level imports name (stdlib and local names left out)."""
-    names = set(re.findall(r"^\s*(?:import|from)\s+([A-Za-z_]\w*)", code, re.MULTILINE))
-    third = sorted(n for n in names if n not in sys.stdlib_module_names)
+    names: set[str] = set(re.findall(r"^\s*(?:import|from)\s+([A-Za-z_]\w*)", code, re.MULTILINE))
+    third: list[str] = sorted(n for n in names if n not in sys.stdlib_module_names)
     return [_PACKAGES.get(n, n) for n in third]
 
 
