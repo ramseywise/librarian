@@ -18,6 +18,7 @@ from librarian.tools.cartographer.factstore import (
     SchemaError,
     _classify_intent,
     _classify_meta,
+    backfill_automated_kind,
     classify_error_kind,
     from_jsonl,
     from_notes,
@@ -926,3 +927,59 @@ def test_skill_runs_are_unknown_not_empty_for_the_notes_era(tmp_path: Path) -> N
     rows = [validate_row(r) for r in from_notes(notes)]
     assert rows
     assert rows[0]["skill_runs"] is None
+
+
+# --- automated_kind (#269) ---------------------------------------------------
+
+_AUTOMATED_PROJECTS = {
+    "temp": "/private/var/folders/ab/xyz/T/scratch",
+    "review": "/private/var/folders/ab/xyz/T/review-1/project",
+    "sweep": "/Users/x/repo/.sounding/sweeps/checkouts/r1",
+    "eval": "/Users/x/repo/evals/review/cases/c1",
+}
+_KIND_NAMES = {
+    "temp": "in a temp directory",
+    "review": "review driver",
+    "sweep": "sweep",
+    "eval": "eval",
+}
+
+
+@pytest.mark.parametrize("name", list(_AUTOMATED_PROJECTS))
+def test_automated_sessions_are_marked(tmp_path: Path, name: str) -> None:
+    store = tmp_path / "s.db"
+    upsert([_row(project=_AUTOMATED_PROJECTS[name])], store)
+    assert read_all(store)[0]["automated_kind"] == _KIND_NAMES[name]
+
+
+def test_review_surface_marks_review_without_path(tmp_path: Path) -> None:
+    store = tmp_path / "s.db"
+    upsert([_row(surface="sdk-py-review")], store)
+    assert read_all(store)[0]["automated_kind"] == "review driver"
+
+
+def test_real_session_is_not_marked(tmp_path: Path) -> None:
+    store = tmp_path / "s.db"
+    upsert([_row()], store)
+    assert read_all(store)[0]["automated_kind"] is None
+
+
+def test_backfill_marks_old_rows_is_idempotent_and_deletes_nothing(tmp_path: Path) -> None:
+    store = tmp_path / "s.db"
+    upsert([_row("a"), _row("b", project=_AUTOMATED_PROJECTS["sweep"])], store)
+    conn = sqlite3.connect(store)
+    conn.execute("UPDATE sessions SET automated_kind = NULL")  # as before the column existed
+    conn.commit()
+    conn.close()
+    first = backfill_automated_kind(store)
+    assert first["updated"] == 1
+    assert (first["real"], first["sweep"]) == (1, 1)
+    assert backfill_automated_kind(store)["updated"] == 0
+    assert len(read_all(store)) == 2
+
+
+def test_upsert_keeps_automated_rows(tmp_path: Path) -> None:
+    store = tmp_path / "s.db"
+    upsert([_row("a", project=_AUTOMATED_PROJECTS["eval"])], store)
+    upsert([_row("b")], store)
+    assert {r["session_id"] for r in read_all(store)} == {"a", "b"}

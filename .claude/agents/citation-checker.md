@@ -36,7 +36,10 @@ block by disguising the client. If no route works, the status is `unverifiable`.
 
 ## Return exactly this
 
+The first line is `CRITERIA APPLIED:`, the criteria of the section above as the slugs shown, in order.
+
 ```text
+CRITERIA APPLIED: locate-it, check-identity, check-venue, check-the-claim, check-the-frontmatter-both-ways, check-confidence
 NOTE: path. SCOPE: all | the list checked
 SUMMARY: counts per status
 CONFIDENCE: what the frontmatter says, and whether the evidence supports it (scope all only)

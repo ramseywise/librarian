@@ -21,6 +21,7 @@ from librarian.tools.cartographer.session_parser import (
     generate_report_html,
     iter_sessions,
     iter_subagent_sessions,
+    parse_hook_log,
     parse_session,
 )
 
@@ -1168,3 +1169,47 @@ def test_a_path_in_a_prompt_is_not_a_skill_run(tmp_path: Path) -> None:
         ],
     )
     assert runs == {}
+
+
+# --- hook log and automated sessions (#269) ----------------------------------
+
+
+def _hook_log(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
+    path = tmp_path / "hook.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    return path
+
+
+def test_parse_hook_log_skips_pass_and_fixture_rows(tmp_path: Path) -> None:
+    rows = [
+        {"hook": "h", "exit_code": 2, "repo": "r", "context": "reject: rm"},
+        {"hook": "h", "exit_code": 0, "repo": "r", "context": "pass: /Users/x/a.md"},
+        {"hook": "h", "exit_code": 0, "repo": "r", "context": "docs_hygiene"},
+        {"hook": "h", "exit_code": 0, "repo": "r", "context": "/Users/x/a.md"},
+        {"hook": "h", "exit_code": 0, "repo": "tmp", "context": "docs_hygiene"},
+        {"hook": "h", "exit_code": 0, "repo": "r", "context": "warn: /tmp/x/a.md"},
+    ]
+    stats = parse_hook_log(_hook_log(tmp_path, rows))
+    assert (stats["h"]["blocks"], stats["h"]["advisories"]) == (1, 2)
+
+
+def test_aggregate_leaves_automated_sessions_out(tmp_path: Path) -> None:
+    projects = {
+        "real": "/Users/x/repo",
+        "temp": "/private/var/folders/q/T/x",
+        "sweep": "/Users/x/r/.sounding/sweeps/checkouts/c",
+        "eval": "/Users/x/r/evals/review/cases/c",
+        "review": "/private/var/folders/q/T/review-1/project",
+    }
+    for name, cwd in projects.items():
+        _write_jsonl(
+            tmp_path / name / f"{name}.jsonl",
+            [
+                {**_user("2026-12-01T10:00:00Z"), "cwd": cwd},
+                _assistant("2026-12-01T10:00:05Z"),
+            ],
+        )
+    sessions = iter_sessions(tmp_path)
+    assert len(sessions) == 5
+    assert aggregate(sessions)["session_count"] == 1
+    assert aggregate([s for s in sessions if s["session_id"] != "real"]) == {}

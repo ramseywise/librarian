@@ -24,6 +24,10 @@ Paths are relative to `data/courses/`; `private/` is never reviewed here. Fix or
 Run at most 3 reviews at a time: each is a full read, and they count against the account's usage limit. Tell the user
 the item count first if there are more than 10, and do not start a whole-subject review without being asked.
 
+Every reviewer's report starts with a `CRITERIA APPLIED:` receipt line. If a report lacks it, re-ask that reviewer once
+for the report with the receipt; if it is still missing, say so in Step 5 and treat the review as unverified. The
+receipt only shows the reviewer read its criteria list, not that it applied each one.
+
 ## Step 3 — Decide
 
 Read every finding against the content. A reviewer can be wrong, so check before you apply.
@@ -69,9 +73,17 @@ Stage only the files you changed, by explicit path. The findings log (`logs/revi
 Each reviewer with a case in a cases file (`logs/review/evals/cases.json` by default, or `--cases`; the fixtures are in `logs/review/evals/fixtures/`, gitignored) has fixtures with planted faults and a clean control.
 Run this after changing a reviewer's definition, not on a schedule.
 
-1. For each case for `<reviewer>`, dispatch the reviewer with only the fixture path. Don't mention that it is a test.
-2. Save each report to `.claude/docs/evals/<case id>.txt`, which is gitignored.
-3. Run `uv run librarian courses review score-eval <reviewer> --cases <cases.json> --reports .claude/docs/evals --record`.
+1. For each case for `<reviewer>`, dispatch the reviewer `N` times (default 2) with only the fixture path. Don't mention that it is a test.
+2. Save each report to `.claude/docs/evals/<case id>.<rep>.txt` (rep 1..N; a bare `<case id>.txt` counts as rep 1), which is gitignored.
+3. Run `uv run librarian courses review score-eval <reviewer> --cases <cases.json> --reports .claude/docs/evals --reps N --model <model the reviewer ran on> --record`.
 
-Report recall on planted faults and any findings on the clean control. A lower score than the last row in
+`--record` writes `reviewer_sha256` (of `.claude/agents/<reviewer>.md`), `model`, `reps`, `caught_per_rep` and `unstable`
+to `results.jsonl`, and copies the reports to `logs/review/evals/reports/<date>/`. Old rows lack these fields.
+
+"Caught" means caught in every rep. Report faults caught in only some reps as unstable, by name. A row whose
+`reviewer_sha256` differs from the last row's is a new baseline, so a changed hash with no new row means the old rows
+are not comparable: record a row before comparing. A row with a different `model` or `reps` is not comparable either. If
+a fault is caught every rep for months, drop to one rep.
+
+Report recall on planted faults and any findings on the clean control. A lower score than the last comparable row in
 `logs/review/evals/results.jsonl` is a regression: say so rather than editing the fixture to pass.

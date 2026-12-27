@@ -22,6 +22,7 @@ from typing import Any
 
 import structlog
 
+from librarian.tools.cartographer.automated import automated_kind
 from librarian.tools.cartographer.session_parser import (
     _COST_CACHE_READ,
     _COST_CACHE_WRITE,
@@ -101,6 +102,10 @@ NULLABLE_COLUMNS: dict[str, type] = {
     # transcript predating the entrypoint field. Open string, not a closed enum --
     # local data has only ever observed one value; see GUA-43 plan Open Question 1.
     "surface": str,
+    # Automated runs (#269): "review driver" | "sweep" | "eval" | "in a temp directory",
+    # NULL for a real session. Rules in cartographer/automated.py, copied from guacamayo.
+    # The row is kept; readers filter on `automated_kind IS NULL`.
+    "automated_kind": str,
     # Compaction signals (2026-07-29). Deadline-bound: session JSONL rotates in
     # ~5 days so these must be extracted before rotation or history is lost.
     # turns_since_last_compact: human turns from the last compact_boundary to
@@ -161,6 +166,17 @@ SUBAGENT_ATTRIBUTION_CLI = "2.1.201"
 SUBAGENT_ATTRIBUTION_SINCE = "2026-07-15"
 UNATTRIBUTED_AGENT = "unattributed"
 
+# Columns this module does not declare, filled by guacamayo's fact job (guacamayo#207).
+# upsert names its columns and leaves these alone, so they are not in ALL_COLUMNS:
+#   sessions.branch           the branch with the most assistant turns in the session
+#                             (guacamayo `_main_branch_of_work`, its only writer; not
+#                             filled here, so two rules never answer for one column)
+#   pull_requests.closes      issue numbers a PR closes   (guacamayo's table)
+#   issues.created_at         when the issue was opened   (guacamayo's table)
+#   issues.closed_at          when it closed              (guacamayo's table)
+#   issues.body               its text                    (guacamayo's table)
+#   issues.parent             the parent issue            (guacamayo's table)
+# `pull_requests` and `issues` live in guacamayo's tables, not in this store.
 ALL_COLUMNS = {**FACT_COLUMNS, **NULLABLE_COLUMNS}
 
 ERA_NOTE = "note"
@@ -381,7 +397,36 @@ def validate_row(row: dict[str, Any]) -> dict[str, Any]:
             out[col] = int(value)
         else:
             out[col] = value if isinstance(value, str) else json.dumps(value)
+    if out["automated_kind"] is None:
+        out["automated_kind"] = automated_kind(out)
     return out
+
+
+def backfill_automated_kind(store: Path) -> dict[str, int]:
+    """Fill `automated_kind` on existing rows from `project` and `surface`.
+
+    Idempotent and delete-free: only rows whose value differs from the classifier's are
+    updated, so a second run changes nothing. Returns {kind or "real": rows} after the run
+    plus `updated`.
+    """
+    conn = _connect(store)
+    try:
+        rows = conn.execute("SELECT session_id, project, surface, automated_kind FROM sessions")
+        todo = [
+            (kind, sid)
+            for sid, project, surface, current in rows.fetchall()
+            if (kind := automated_kind({"project": project, "surface": surface})) != current
+        ]
+        conn.executemany("UPDATE sessions SET automated_kind = ? WHERE session_id = ?", todo)
+        conn.commit()
+        counts: dict[str, int] = {"updated": len(todo)}
+        for kind, n in conn.execute(
+            "SELECT COALESCE(automated_kind, 'real'), COUNT(*) FROM sessions GROUP BY 1"
+        ):
+            counts[kind] = n
+    finally:
+        conn.close()
+    return counts
 
 
 # ---------------------------------------------------------------------------

@@ -21,6 +21,12 @@ from typing import Any, cast
 import structlog
 from anthropic.types import TextBlock
 
+from librarian.tools.cartographer.automated import (
+    automated_kind,
+    exclude_automated,
+    is_fixture_hook_row,
+)
+
 log = structlog.get_logger(__name__)
 
 # Relative cost weights: multiples of the input-token price (Anthropic cache pricing).
@@ -926,9 +932,14 @@ def aggregate(
     subagent_sessions (from iter_subagent_sessions) contribute to the
     cost-weighted economics signals only, attributed to their parent sessions.
     """
+    kept = [s for s in sessions if automated_kind(s) is None]
+    dropped = {s["session_id"] for s in sessions if automated_kind(s) is not None}
+    sessions = kept
     if not sessions:
         return {}
-    subagent_sessions = subagent_sessions or []
+    subagent_sessions = [
+        s for s in (subagent_sessions or []) if s.get("parent_session_id") not in dropped
+    ]
 
     all_tools: dict[str, int] = defaultdict(int)
     all_langs: dict[str, int] = defaultdict(int)
@@ -1502,6 +1513,9 @@ def build_prompt(
 # ---------------------------------------------------------------------------
 
 
+_PASS_CONTEXT = re.compile(r"pass\b")
+
+
 def parse_hook_log(
     log_path: Path,
     start: datetime | None = None,
@@ -1511,6 +1525,12 @@ def parse_hook_log(
 
     Returns {hook_name: {blocks: int, advisories: int, repos: list[str]}}.
     Filters by date range when start/end are provided.
+
+    A block is an exit-2 row. An advisory is a hook that fired and let the action
+    through: any other row whose context is not a `pass` (so exit 0 with a `docs_hygiene`
+    or `bash_nudge` context counts, and a path-only exit-0 row counts). A `pass` context
+    means the hook did not fire, so it is not counted. Fixture rows (repo "tmp", or a temp
+    path as the judged target) come from hook tests and are skipped.
     """
     stats: dict[str, dict[str, Any]] = defaultdict(
         lambda: {"blocks": 0, "advisories": 0, "repos": set()}
@@ -1535,9 +1555,13 @@ def parse_hook_log(
                     continue
             except ValueError:
                 pass
+        if is_fixture_hook_row(event):
+            continue
         hook = event.get("hook", "unknown")
         if event.get("exit_code") == 2:
             stats[hook]["blocks"] += 1
+        elif _PASS_CONTEXT.match(str(event.get("context") or "")):
+            continue
         else:
             stats[hook]["advisories"] += 1
         stats[hook]["repos"].add(event.get("repo", "unknown"))
@@ -1593,7 +1617,7 @@ def main() -> None:
 
     # --- JSONL source ---
     log.info("parser.scanning", path=str(projects_dir))
-    sessions = iter_sessions(projects_dir)
+    sessions = exclude_automated(iter_sessions(projects_dir))
     subagent_sessions = iter_subagent_sessions(projects_dir)
     log.info("parser.found_sessions", count=len(sessions), subagents=len(subagent_sessions))
 
