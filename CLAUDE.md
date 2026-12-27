@@ -176,6 +176,22 @@ Contradicting a wiki claim: do not silently overwrite; add an entry to `data/wik
 
 - **Files:** `kebab-case.md` (`google-adk-state-management.md`). **Decisions:** `YYYY-MM-DD-decision-slug.md`. **Raw sources:** original name or `YYYY-MM-DD-source-topic.md`. **Page titles:** Title Case ("Google ADK State Management").
 
+## Implementing an issue
+
+"Implement #N" means `/workflow-build <N>` (owned by guacamayo, available in every repo). It checks
+the issue is ready, moves it to In Progress, builds, reviews, checks each of the issue's done
+items against the diff, stages the changes and moves the issue to In Review, without asking
+in between. It stops only for a blocker finding, an issue that does not say what to build, or
+something that cannot be undone.
+
+- **Status moves** set the label and the project board together, in one command. Never edit
+  a workflow label by hand:
+  `uv run --project ~/workspace/guacamayo telemetry --issue-status librarian#<N> <backlog|refinement|blocked|ready|in-progress|in-review>`
+- **The commit message ends with `Closes #N`** when every done item is met, or `Part of #N`
+  when something is left (the rest is commented on the issue, which stays open). `make ship`
+  copies that line into the pull request, and the `pr-issue-link` check fails a pull request
+  with neither. Never `gh issue close`: the merge closes the issue and the board moves it to Done.
+
 ## Session handover
 
 `.claude/notes/handover.md` is the one live handover file (git-ignored). Read it at session start before touching the wiki or the pipeline; at session end run `python3 scripts/handover_state.py --write`, which rebuilds only the `## State (generated)` block (branch, HEAD, staged/unstaged/untracked paths, other worktrees; never hand-edit it), then add your own `## <session>` section with what was done, what is unfinished, and where the next session starts. One file, with a section per session, kept trimmed — never dated copies, and never a substitute for wiki pages: knowledge goes to `data/wiki/`, working state goes here.
