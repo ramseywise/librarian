@@ -189,6 +189,10 @@ GROUPS: dict[str, dict[str, Verb]] = {
     "jobs": {
         "run": Verb("librarian.jobs.runner:main", help="run a scheduled job headless"),
         "list": Verb("librarian.jobs.runner:main", ("list",), "list the jobs"),
+        "trigger-eval": Verb(
+            "librarian.jobs.trigger_eval:main",
+            help="does a skill start from a plain request (paid, by hand)",
+        ),
     },
     "ops": {
         v: Verb("librarian.ops.cli:main", (v,), h)

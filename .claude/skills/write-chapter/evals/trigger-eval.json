@@ -1,0 +1,32 @@
+[
+  {
+    "query": "write a new chapter on prompt caching for the ai-engineering course",
+    "should_trigger": true,
+    "note": "named trigger phrase"
+  },
+  {
+    "query": "draft a chapter on evaluation of RAG systems from scratch, with real sources",
+    "should_trigger": true,
+    "note": "draft from scratch"
+  },
+  {
+    "query": "add a chapter about streaming joins to data-engineering",
+    "should_trigger": true,
+    "note": "add a chapter"
+  },
+  {
+    "query": "we have nothing on conformal prediction in data-science; research it and write the note to the chapter standard",
+    "should_trigger": true,
+    "note": "the user's words, no trigger phrase"
+  },
+  {
+    "query": "I want a full new lesson on agent memory: place it, research it, write it and wire it into the course",
+    "should_trigger": true,
+    "note": "the whole flow described"
+  },
+  {
+    "query": "turn these two PDFs into a brand-new chapter in generative-ai/04",
+    "should_trigger": true,
+    "note": "from PDFs"
+  }
+]
