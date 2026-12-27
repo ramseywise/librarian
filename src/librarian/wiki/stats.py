@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import date, timedelta
@@ -191,6 +192,27 @@ METRIC_LABELS = {
 }
 
 
+CLAIM_SUPPORT_FILE = "claim_support.json"  # written by `librarian wiki claim-support`
+
+
+def read_claim_support(telemetry_dir: Path) -> dict[str, Any] | None:
+    """The report of the last claim-support run, or None when there is none to read."""
+    path = telemetry_dir / CLAIM_SUPPORT_FILE
+    try:
+        report = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+    return report if isinstance(report, dict) else None
+
+
+def render_claim_support(report: dict[str, Any]) -> str:
+    return (
+        f"Unsupported paragraphs: {report['unsupported_share']:.1%} "
+        f"({report['scores']['0']} of {report['paragraphs']} on {report['pages']} sampled pages, "
+        f"{report['date']}; an upper bound, see `librarian wiki claim-support`)"
+    )
+
+
 def _render_stats(stats: dict[str, Any]) -> str:
     lines = []
     for key, (label, is_rate) in METRIC_LABELS.items():
@@ -209,4 +231,6 @@ def _render_stats(stats: dict[str, Any]) -> str:
         lines.append(f"Undated pages: {stats['undated_pages']}")
     if stats["unparsed_pages"]:
         lines.append(f"Pages with broken frontmatter: {stats['unparsed_pages']}")
+    if stats.get("claim_support"):
+        lines.append(render_claim_support(stats["claim_support"]))
     return "\n".join(lines)

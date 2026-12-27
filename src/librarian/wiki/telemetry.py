@@ -284,10 +284,17 @@ from librarian.wiki.stats import (
 from librarian.wiki.stats import (
     compute_stats as compute_stats,
 )
+from librarian.wiki.stats import (
+    read_claim_support as read_claim_support,
+)
 
 
 def _cmd_stats(args: argparse.Namespace) -> int:
     stats = compute_stats(args.wiki_dir, args.today)
+    # The last paid claim-support run, if there is one: shown here, never in a snapshot row
+    report = read_claim_support(args.telemetry_dir)
+    if report:
+        stats["claim_support"] = {k: v for k, v in report.items() if k != "unsupported"}
     print(json.dumps(stats, indent=2, ensure_ascii=False) if args.json else _render_stats(stats))
     return 0
 

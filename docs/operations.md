@@ -24,7 +24,7 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 
 ## CLI
 
-- CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|compact-signals|week`,
+- CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|claim-support|compact-signals|week`,
   `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|trace|withdraw|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|youtube|bookmarks`,
   `librarian courses check|review`, `librarian feedback export|prune`, `librarian users add|list|invite|invites|promote`, `librarian keys create|list|revoke`,
   `librarian db upgrade|check|import-attempts|import-drill-log`, `librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db`,
@@ -160,6 +160,14 @@ runs each query as one headless turn with every tool denied, and counts the quer
 and where it asked for it first. One row per skill goes to `logs/skills/trigger-evals.jsonl`; exit 1 on a miss or a wrong
 fire. Every query is a paid model call (capped at USD 0.50 each), so run it by hand after changing a skill's description,
 never in CI. `ingest`, `curriculum` and `write-chapter` have a set.
+
+`librarian wiki claim-support [--pages 30] [--model M] [--dry-run]` (also `librarian jobs run claim-support`) scores a fixed
+sample of public pages against their own sources. The sample is the first 30 pages by a hash of the page path among pages
+with a readable text source under the raw directory. Each prose paragraph is paired with the two source sections sharing
+the most terms with it, and the judge model scores the pair 0 (unsupported), 1 (partly) or 2 (supported). Scores are cached
+in `data/telemetry/claim_support_cache.jsonl` (hashes and scores only), so a second run pays only for changed paragraphs;
+the report goes to `data/telemetry/claim_support.json` and `wiki stats` prints its share. Every new paragraph is a paid API
+call, so it never runs in CI. A refused request (no credit, bad key) stops the run and leaves the last report untouched.
 
 `librarian scrape youtube` reads `src/librarian/ingest/youtube_channels.txt` and writes transcripts to `data/raw/youtube/`.
 YouTube blocks an address that asks for many transcripts in a short time (about 45 in under two hours did it on

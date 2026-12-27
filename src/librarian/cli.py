@@ -86,6 +86,10 @@ GROUPS: dict[str, dict[str, Verb]] = {
         "lint": Verb(
             "librarian.wiki.lint:main", help="dead links, frontmatter, orphans, stale (ranked)"
         ),
+        "claim-support": Verb(
+            "librarian.wiki.claim_support:main",
+            help="share of sampled paragraphs their own sources do not support (paid)",
+        ),
         "verify": Verb(
             "librarian.wiki.landing:main", ("verify",), "orphan and index check for new pages"
         ),
