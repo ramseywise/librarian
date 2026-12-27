@@ -28,5 +28,20 @@
     "query": "turn these two PDFs into a brand-new chapter in generative-ai/04",
     "should_trigger": true,
     "note": "from PDFs"
+  },
+  {
+    "query": "fold chapter 5 of the performance engineering book into the notes it belongs to",
+    "should_trigger": false,
+    "note": "chapter: merges into existing notes"
+  },
+  {
+    "query": "fix the typo in the second paragraph of the reranking note",
+    "should_trigger": false,
+    "note": "a small edit"
+  },
+  {
+    "query": "where in the course should a new topic on vector databases go?",
+    "should_trigger": false,
+    "note": "curriculum place"
   }
 ]

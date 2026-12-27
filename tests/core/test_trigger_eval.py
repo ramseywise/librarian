@@ -84,7 +84,10 @@ def test_dry_run_lists_queries_and_calls_nothing(
 
 @pytest.mark.parametrize("skill", ["curriculum", "ingest", "write-chapter"])
 def test_repo_trigger_sets_have_six_phrasings(skill: str) -> None:
-    assert len(te.load_queries(skill, REPO)) == 6
+    """Six that should start the skill, and three neighbours' requests that should not."""
+    rows = te.load_queries(skill, REPO)
+    assert sum(r["should_trigger"] for r in rows) == 6
+    assert sum(not r["should_trigger"] for r in rows) == 3
 
 
 def test_tool_calls_keeps_the_calls_seen_before_the_turn_limit(

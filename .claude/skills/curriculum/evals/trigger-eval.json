@@ -28,5 +28,20 @@
     "query": "does anything in data-analytics duplicate what data-science already teaches, and are the prerequisites in order?",
     "should_trigger": true,
     "note": "audit, in the user's words"
+  },
+  {
+    "query": "write a new chapter on vector databases for generative-ai",
+    "should_trigger": false,
+    "note": "write-chapter"
+  },
+  {
+    "query": "build the lecture deck for 02-context-engineering",
+    "should_trigger": false,
+    "note": "slides"
+  },
+  {
+    "query": "review the reranking note for undefined terms and unsupported numbers",
+    "should_trigger": false,
+    "note": "review"
   }
 ]
