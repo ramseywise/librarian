@@ -1,6 +1,6 @@
 """No query is written twice across the golden sets that share the entry schema (#292).
 
-Excluded: versions, grounding, adversarial and chat have their own schemas.
+Excluded: versions, grounding, adversarial, chat and codemap have their own schemas.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ EXCLUDED = {
     "golden_grounding.json",
     "golden_adversarial.json",
     "golden_chat.json",
+    "golden_codemap.json",
 }
 
 # Known duplicates, kept as written (entries are never deleted by the screen): {normalised query}.
