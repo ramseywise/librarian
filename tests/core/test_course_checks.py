@@ -443,6 +443,30 @@ def test_smoke_labs_skips_an_online_py_lab(
     assert smoke_labs.main([str(folder), "--timeout", "20", "--include-online"]) == 1
 
 
+def test_smoke_labs_skips_a_lab_whose_needs_are_missing(
+    courses: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """`needs` names files a lab reads and does not make; missing means skipped, present means run."""
+    folder = courses / "c" / "m" / "practice"
+    write(folder / "ok.py", "print('hi')\n")
+    write(folder / "reads.py", "print(open('data/rows.csv').read())\n")
+    write(
+        folder / "manifest.yaml",
+        "examples:\n"
+        "  - {path: practice/ok.py, pattern: analysis, runs_offline: true}\n"
+        "  - {path: practice/reads.py, pattern: analysis, runs_offline: true, needs: [data/rows.csv]}\n",
+    )
+    assert smoke_labs.missing_needs(folder) == {"reads.py": ["data/rows.csv"]}
+    assert smoke_labs.main([str(folder), "--timeout", "20"]) == 0
+    out = capsys.readouterr().out
+    assert "1 of 1 labs passed, 1 skipped" in out
+    assert "needs data/rows.csv (not in this checkout)" in out
+    write(folder / "data" / "rows.csv", "a\n1\n")
+    assert smoke_labs.missing_needs(folder) == {}
+    assert smoke_labs.main([str(folder), "--timeout", "20"]) == 0
+    assert "2 of 2 labs passed" in capsys.readouterr().out
+
+
 def test_smoke_labs_scratch_copy_keeps_sibling_paths(
     courses: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

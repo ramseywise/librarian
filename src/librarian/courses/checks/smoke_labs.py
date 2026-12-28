@@ -11,7 +11,8 @@ sibling folder writes into the working tree.
 
 A `.py` lab with no inline script header (`# /// script`) is run with the packages its imports name, the
 way a notebook is. A lab whose manifest entry says `runs_offline: false` (it needs the network or an API
-key at run time) is reported as skipped unless `--include-online` is given.
+key at run time) is reported as skipped unless `--include-online` is given. A lab whose manifest
+entry lists `needs` (files it reads and does not make) is skipped while one of them is missing.
 
     librarian courses check smoke-labs data-analytics/06-applied-analyses/practice --pattern 'ch[0-9]*.py' --timeout 600
 
@@ -200,6 +201,30 @@ def online_labs(folder: Path) -> set[str]:
     return out
 
 
+def missing_needs(folder: Path) -> dict[str, list[str]]:
+    """Labs whose manifest `needs` names a path that is not there: {lab: [missing paths]}.
+
+    `needs` lists files a lab reads but does not make, relative to the practice folder: a dataset
+    that is fetched and not tracked, or the output of an earlier lab.
+    """
+    try:
+        data = yaml.safe_load((folder / "manifest.yaml").read_text())
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return {}
+    out: dict[str, list[str]] = {}
+    for entry in (data.get("examples") if isinstance(data, dict) else None) or []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            continue
+        parts = Path(entry["path"]).parts
+        needs = entry.get("needs")
+        if len(parts) != 2 or parts[0] != folder.name or not isinstance(needs, list):
+            continue
+        missing = [n for n in needs if isinstance(n, str) and not (folder / n).exists()]
+        if missing:
+            out[parts[1]] = missing
+    return out
+
+
 def scratch_copy(folder: Path, tmp: Path) -> Path:
     """Copy `folder` to `<tmp>/course/<module>/<practice>` and link its neighbours beside it.
 
@@ -277,6 +302,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     offline_flag = ["--offline"] if args.offline else []
     online = set() if args.include_online else online_labs(folder)
+    unmet = missing_needs(folder)
     local = local_modules(folder)
     with tempfile.TemporaryDirectory() as tmp:
         work = scratch_copy(folder, Path(tmp))
@@ -286,6 +312,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             for lab in labs:
                 if lab in online:
                     skipped_nb.append(Result(lab, "skipped", 0.0, "runs_offline: false"))
+                    continue
+                if lab in unmet:
+                    why = "needs " + ", ".join(unmet[lab]) + " (not in this checkout)"
+                    skipped_nb.append(Result(lab, "skipped", 0.0, why))
                     continue
                 code = (folder / lab).read_text(encoding="utf-8", errors="replace")
                 if has_script_header(code):

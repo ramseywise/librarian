@@ -563,7 +563,7 @@ def _main_agent(args: argparse.Namespace) -> None:
     from librarian.agent import loop as agent
 
     load_dotenv(Path(__file__).parent.parent / ".env")
-    entries = load_golden_dataset(args.dataset)
+    entries = [e for e in load_golden_dataset(args.dataset) if e.split != "holdout"]
     if args.limit:
         entries = entries[: args.limit]
 
