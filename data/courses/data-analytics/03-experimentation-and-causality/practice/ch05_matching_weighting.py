@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib", "dowhy", "networkx<3.5"]
+# dependencies = ["numpy", "pandas>=3", "scipy", "statsmodels", "matplotlib", "dowhy>=0.14"]
 # ///
 """Chapter 5: one observational question, answered six ways, on Fernhill's loyalty club.
 
