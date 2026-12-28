@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.11,<3.14"
+# dependencies = ["numpy", "pandas", "pyarrow", "scikit-learn"]
+# ///
 """Fernhill's customer segments: the batch job behind chapter 6's dashboard.
 
 Every number is synthetic and seeded. `fernhill.py` is monthly by channel and has
