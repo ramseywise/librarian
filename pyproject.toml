@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 # The code. data/wiki and data/courses are CC BY 4.0 (LICENSE-CONTENT).
 license = "MIT"
 dependencies = [
-    "anthropic>=2.23.0",
+    "anthropic>=2.24.0",
     "fastmcp>=4.2.10",
     "duckdb>=2.0.1",
     "pdfplumber>=0.11.11",
@@ -44,11 +44,11 @@ voice = [
     # No `anthropic` extra here on purpose: pipecat-ai[anthropic] caps anthropic<2, which
     # conflicts with this repo's anthropic>=2. librarian.voice calls Claude with the repo's SDK.
     "pipecat-ai[webrtc,whisper,kokoro]==1.19.0",
-    "fastapi>=0.168.3",
+    "fastapi>=0.168.4",
     "uvicorn>=0.56.0",
 ]
 api = [
-    "fastapi>=0.168.3",
+    "fastapi>=0.168.4",
     # Imported directly (api/main.py, security.py, prom.py, hosted_mcp.py, routers/release.py), so
     # declared by name even though fastapi brings it; fastapi still sets the upper bound.
     "starlette>=1.11.2",
@@ -81,7 +81,7 @@ jobs = [
 codemap = [
     "tree-sitter>=0.27.0",
     "tree-sitter-python>=0.23.0",
-    "fastapi>=0.168.3",
+    "fastapi>=0.168.4",
     "uvicorn[standard]>=0.58.0",
 ]
 presenter = [
@@ -134,7 +134,7 @@ dev = [
     "tree-sitter>=0.27.0",
     # tests/api import fastapi.testclient. Also in the
     # `api` extra, but extras are not installed by `uv sync --group dev`.
-    "fastapi>=0.168.3",
+    "fastapi>=0.168.4",
     # tests/api/test_metrics_endpoint.py; also in the `api` extra (CI installs no extras).
     "prometheus-client>=0.27.0",
     # librarian/wiki/graph.py (tests/core/test_wiki_graph.py, and /wiki-graph via bare `uv run`).
