@@ -1,0 +1,1228 @@
+{
+  "timestamp": "2026-12-27T14-45-45Z",
+  "mode": "codemap",
+  "dataset": "golden_codemap.json",
+  "golden_set_hash": "a2f42c521f2c6d55cb0d989f09c42605dddefc8eb89f9b2cee91d0d5c434c9c4",
+  "golden_version": "1",
+  "golden_cases_reviewed": 0,
+  "golden_cases_total": 43,
+  "pinned_commit": "c4e2e3504c00d75f8bcaf20b0bee61c7133c040e",
+  "depth": 10,
+  "rrf_k": 60,
+  "embedding_model_id": "all-MiniLM-L6-v2",
+  "n_symbols": 10743,
+  "n_embedded": 10743,
+  "n_entries": 43,
+  "hit_rate": {
+    "name": 0.9767,
+    "semantic": 0.9535,
+    "fused": 0.9767
+  },
+  "mean_reciprocal_rank": {
+    "name": 0.8455,
+    "semantic": 0.8258,
+    "fused": 0.9287
+  },
+  "by_category": {
+    "exact": {
+      "n": 28,
+      "name": {
+        "hit_rate": 1.0,
+        "mean_reciprocal_rank": 0.9179
+      },
+      "semantic": {
+        "hit_rate": 0.9286,
+        "mean_reciprocal_rank": 0.8405
+      },
+      "fused": {
+        "hit_rate": 1.0,
+        "mean_reciprocal_rank": 0.95
+      }
+    },
+    "partial": {
+      "n": 15,
+      "name": {
+        "hit_rate": 0.9333,
+        "mean_reciprocal_rank": 0.7106
+      },
+      "semantic": {
+        "hit_rate": 1.0,
+        "mean_reciprocal_rank": 0.7984
+      },
+      "fused": {
+        "hit_rate": 0.9333,
+        "mean_reciprocal_rank": 0.8889
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "blend-rerank",
+      "category": "exact",
+      "name": "rerank",
+      "query": "blend text relevance and semantic similarity score, best first",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/blend.py:28-81 rerank",
+          "src/librarian/retrieval/ranking.py:109-114 rerank",
+          "data/courses/data-science/01-classical-ml/practice/music-clustering-lab/music_clustering_lab.py:283-327 rerank_cv"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/blend.py:28-81 rerank",
+          "evals/graders.py:291-326 AnswerGrader",
+          "data/courses/generative-ai/06-observability/practice/support_agent/scorers.py:28-31 retrieval_quality"
+        ],
+        "fused": [
+          "src/librarian/retrieval/blend.py:28-81 rerank",
+          "evals/graders.py:291-326 AnswerGrader",
+          "src/librarian/retrieval/ranking.py:109-114 rerank"
+        ]
+      }
+    },
+    {
+      "id": "best-sections",
+      "category": "exact",
+      "name": "best_sections",
+      "query": "pick the section of each page that best fits the query",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/blend.py:89-133 best_sections",
+          "src/librarian/wiki/claim_support.py:209-215 best_sections",
+          "tests/core/test_wiki_claim_support.py:86-88 test_best_sections_picks_the_overlapping_section"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/blend.py:89-133 best_sections",
+          "src/librarian/retrieval/format.py:57-65 best_section_block",
+          "src/librarian/wiki/common.py:187-219 _Group"
+        ],
+        "fused": [
+          "src/librarian/retrieval/blend.py:89-133 best_sections",
+          "src/librarian/retrieval/format.py:57-65 best_section_block",
+          "src/librarian/wiki/claim_support.py:209-215 best_sections"
+        ]
+      }
+    },
+    {
+      "id": "expand-one-hop",
+      "category": "exact",
+      "name": "expand_one_hop",
+      "query": "find pages one typed link hop away from the seed results",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 5,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/graph_expansion.py:96-155 expand_one_hop"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/graph_expansion.py:69-93 build_typed_edges",
+          "src/librarian/wiki/stats.py:97-109 _link_edges",
+          "src/librarian/wiki/relink_eval.py:62-90 typed_see_also_links"
+        ],
+        "fused": [
+          "src/librarian/retrieval/graph_expansion.py:96-155 expand_one_hop",
+          "src/librarian/retrieval/graph_expansion.py:69-93 build_typed_edges",
+          "src/librarian/wiki/stats.py:97-109 _link_edges"
+        ]
+      }
+    },
+    {
+      "id": "typed-edges",
+      "category": "partial",
+      "name": "typed_edges",
+      "query": "extract typed relationship edges from the page bodies",
+      "first_hit_rank": {
+        "name": 2,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/wiki/ontology.py:90-99 typed_edges",
+          "src/librarian/retrieval/graph_expansion.py:69-93 build_typed_edges",
+          "tests/core/test_wiki_rename.py:254-259 test_typed_edges_resolve"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/graph_expansion.py:69-93 build_typed_edges",
+          "src/librarian/wiki/ontology.py:90-99 typed_edges",
+          "src/librarian/api/routers/graph.py:124-130 get_semantic_edges"
+        ],
+        "fused": [
+          "src/librarian/retrieval/graph_expansion.py:69-93 build_typed_edges",
+          "src/librarian/wiki/ontology.py:90-99 typed_edges",
+          "src/librarian/api/routers/graph.py:124-130 get_semantic_edges"
+        ]
+      }
+    },
+    {
+      "id": "normalise-query",
+      "category": "exact",
+      "name": "normalise",
+      "query": "lower case a query and trim punctuation at the ends",
+      "first_hit_rank": {
+        "name": 2,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "data/courses/ai-engineering/08-multimodal-engineering/practice/invoice_pipeline.py:189-194 normalise",
+          "src/librarian/retrieval/query_cache.py:130-132 normalise",
+          "evals/graders.py:208-210 _normalise"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/query_cache.py:130-132 normalise",
+          "src/librarian/courses/checks/check_chapters.py:146-150 paper_ids",
+          "data/courses/programming/python/03-language-for-engineers/practice/exercises/06_tooling/tests/test_core.py:6-7 test_frequencies_ignore_case_and_punctuation"
+        ],
+        "fused": [
+          "src/librarian/retrieval/query_cache.py:130-132 normalise",
+          "tests/core/test_query_cache.py:36-37 test_normalise_ignores_case_spacing_and_end_punctuation",
+          "data/courses/ai-engineering/08-multimodal-engineering/practice/invoice_pipeline.py:189-194 normalise"
+        ]
+      }
+    },
+    {
+      "id": "content-words",
+      "category": "exact",
+      "name": "content_words",
+      "query": "the query words without question filler, plural s dropped",
+      "first_hit_rank": {
+        "name": 2,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/agent/support.py:153-159 content_words",
+          "src/librarian/retrieval/query_cache.py:135-143 content_words",
+          "tests/core/test_query_cache.py:50-53 test_content_words_separate_a_rewording_from_a_different_question"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/query_cache.py:135-143 content_words",
+          "data/courses/ai-engineering/08-multimodal-engineering/practice/multimodal_rag_lab.py:62-68 make_query",
+          "tests/voice/test_voice_policy.py:78-81 test_other_spellings_of_an_interviewing_id_reach_nothing"
+        ],
+        "fused": [
+          "src/librarian/retrieval/query_cache.py:135-143 content_words",
+          "src/librarian/agent/support.py:153-159 content_words",
+          "data/courses/ai-engineering/08-multimodal-engineering/practice/multimodal_rag_lab.py:62-68 make_query"
+        ]
+      }
+    },
+    {
+      "id": "query-cache",
+      "category": "exact",
+      "name": "QueryCache",
+      "query": "least recently used cache of search results checked exact first and then by meaning",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/query_cache.py:165-238 QueryCache"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/query_cache.py:165-238 QueryCache",
+          "tests/core/test_query_cache.py:181-192 test_a_repeated_search_is_served_from_the_cache_and_still_logged",
+          "src/librarian/retrieval/ranking.py:205-229 prime_cache"
+        ],
+        "fused": [
+          "src/librarian/retrieval/query_cache.py:165-238 QueryCache",
+          "tests/core/test_query_cache.py:181-192 test_a_repeated_search_is_served_from_the_cache_and_still_logged",
+          "src/librarian/retrieval/ranking.py:205-229 prime_cache"
+        ]
+      }
+    },
+    {
+      "id": "fingerprint",
+      "category": "exact",
+      "name": "fingerprint",
+      "query": "content hash of a public wiki page for a stored citation",
+      "first_hit_rank": {
+        "name": 5,
+        "semantic": null,
+        "fused": 10
+      },
+      "top": {
+        "name": [
+          "data/courses/ai-engineering/04-loop-engineering/practice/loop-scorekeeper-py/scorekeeper.py:80-82 fingerprint",
+          "data/courses/data-engineering/03-transform-and-orchestrate/practice/04_idempotency.py:81-84 fingerprint",
+          "data/courses/data-engineering/05-quality-and-observability/practice/06_dataops.py:402-403 fingerprint"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/citations.py:94-114 check",
+          "src/librarian/api/routers/chat.py:222-226 CitedPage",
+          "src/librarian/ingest/lifecycle.py:159-171 live_citing"
+        ],
+        "fused": [
+          "data/courses/ai-engineering/04-loop-engineering/practice/loop-scorekeeper-py/scorekeeper.py:80-82 fingerprint",
+          "src/librarian/retrieval/citations.py:94-114 check",
+          "data/courses/data-engineering/03-transform-and-orchestrate/practice/04_idempotency.py:81-84 fingerprint"
+        ]
+      }
+    },
+    {
+      "id": "apply-plan",
+      "category": "exact",
+      "name": "apply_plan",
+      "query": "write every file or none, restore what was written on the first failure",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/wiki/rename.py:325-342 apply_plan"
+        ],
+        "semantic": [
+          "src/librarian/wiki/rename.py:325-342 apply_plan",
+          "tests/core/test_wiki_rename.py:152-167 test_failed_write_restores_every_file",
+          "data/courses/data-engineering/01-storage-and-compute-foundations/practice/09_persistence.py:109-123 recover"
+        ],
+        "fused": [
+          "src/librarian/wiki/rename.py:325-342 apply_plan",
+          "tests/core/test_wiki_rename.py:152-167 test_failed_write_restores_every_file",
+          "data/courses/data-engineering/01-storage-and-compute-foundations/practice/09_persistence.py:109-123 recover"
+        ]
+      }
+    },
+    {
+      "id": "run-check",
+      "category": "partial",
+      "name": "leak",
+      "query": "scan public text for references to private pages",
+      "first_hit_rank": {
+        "name": null,
+        "semantic": 7,
+        "fused": null
+      },
+      "top": {
+        "name": [
+          "data/courses/data-science/01-classical-ml/practice/credit-default-lab/credit_default_lab.py:376-378 leak",
+          "src/librarian/voice/conversation.py:102-109 leaks",
+          "src/librarian/voice/conversation.py:89-109 LeakGuard"
+        ],
+        "semantic": [
+          "src/librarian/wiki/course_leaks.py:116-158 scan_public_lessons",
+          "src/librarian/courses/learning_text.py:137-139 format_no_page",
+          "tests/core/test_wiki_telemetry.py:333-342 test_private_name_inside_a_public_title_is_not_a_warning"
+        ],
+        "fused": [
+          "data/courses/data-science/01-classical-ml/practice/credit-default-lab/credit_default_lab.py:376-378 leak",
+          "src/librarian/wiki/course_leaks.py:116-158 scan_public_lessons",
+          "src/librarian/courses/learning_text.py:137-139 format_no_page"
+        ]
+      }
+    },
+    {
+      "id": "run-backup",
+      "category": "exact",
+      "name": "run_backup",
+      "query": "take one backup and return its manifest",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/ops/backup.py:29-85 run_backup"
+        ],
+        "semantic": [
+          "src/librarian/ops/backup.py:29-85 run_backup",
+          "tests/ops/test_gate_alert_pg.py:65-71 test_a_dump_without_a_manifest_does_not_count_as_a_backup",
+          "tests/ops/test_backup_restore.py:158-174 test_restore_refuses_a_manifest_whose_dump_object_is_a_path"
+        ],
+        "fused": [
+          "src/librarian/ops/backup.py:29-85 run_backup",
+          "tests/ops/test_gate_alert_pg.py:65-71 test_a_dump_without_a_manifest_does_not_count_as_a_backup",
+          "tests/ops/test_backup_restore.py:158-174 test_restore_refuses_a_manifest_whose_dump_object_is_a_path"
+        ]
+      }
+    },
+    {
+      "id": "restore-verify",
+      "category": "partial",
+      "name": "verify",
+      "query": "restored copy must match the manifest in migration revision and row counts",
+      "first_hit_rank": {
+        "name": 3,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "data/courses/programming/backend-and-system-design/practice/exercises/backend_lab/jwt_verify.py:22-30 verify",
+          "data/courses/programming/backend-and-system-design/practice/solutions/backend_lab/jwt_verify.py:27-62 verify",
+          "src/librarian/ops/restore.py:197-210 verify"
+        ],
+        "semantic": [
+          "src/librarian/ops/restore.py:197-210 verify",
+          "src/librarian/db/migrate.py:37-38 MigrationStateError",
+          "tests/ops/test_backup_restore.py:114-129 test_restore_rejects_row_count_mismatch_and_leaves_target_alone"
+        ],
+        "fused": [
+          "src/librarian/ops/restore.py:197-210 verify",
+          "data/courses/programming/backend-and-system-design/practice/exercises/backend_lab/jwt_verify.py:22-30 verify",
+          "data/courses/programming/backend-and-system-design/practice/solutions/backend_lab/jwt_verify.py:27-62 verify"
+        ]
+      }
+    },
+    {
+      "id": "send-alert",
+      "category": "exact",
+      "name": "send_alert",
+      "query": "email the owner when something fails",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/ops/alert.py:17-37 send_alert"
+        ],
+        "semantic": [
+          "src/librarian/ops/alert.py:17-37 send_alert",
+          "tests/ops/test_gate_alert_pg.py:98-120 test_failed_backup_exits_nonzero_and_emails_the_owner",
+          "data/courses/generative-ai/03-agentic-foundations/practice/tool_agent.py:75-76 fail"
+        ],
+        "fused": [
+          "src/librarian/ops/alert.py:17-37 send_alert",
+          "tests/ops/test_gate_alert_pg.py:98-120 test_failed_backup_exits_nonzero_and_emails_the_owner",
+          "data/courses/generative-ai/03-agentic-foundations/practice/tool_agent.py:75-76 fail"
+        ]
+      }
+    },
+    {
+      "id": "ping-success",
+      "category": "partial",
+      "name": "ping",
+      "query": "fetch the monitor url after a successful backup",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/ops/alert.py:40-55 ping_success",
+          "src/librarian/log_config.py:71-78 _redact_mapping",
+          "src/librarian/jobs/runner.py:238-242 prototyping_repo"
+        ],
+        "semantic": [
+          "src/librarian/ops/alert.py:40-55 ping_success",
+          "src/librarian/ops/schedule.py:40-64 loop",
+          "src/librarian/ops/backup.py:29-85 run_backup"
+        ],
+        "fused": [
+          "src/librarian/ops/alert.py:40-55 ping_success",
+          "src/librarian/log_config.py:71-78 _redact_mapping",
+          "src/librarian/ops/schedule.py:40-64 loop"
+        ]
+      }
+    },
+    {
+      "id": "permitted-tool",
+      "category": "exact",
+      "name": "permitted",
+      "query": "whether the chat loop may run this tool because it is read only",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/agent/tool_execution.py:26-30 permitted",
+          "tests/core/test_jobs_runner.py:59-64 _permitted"
+        ],
+        "semantic": [
+          "src/librarian/agent/tool_execution.py:26-30 permitted",
+          "tests/api/test_tool_results.py:69-80 test_the_chat_loop_refuses_a_tool_that_writes",
+          "tests/api/test_tool_adversarial.py:452-474 test_a_writing_tool_is_refused_by_the_chat_loop"
+        ],
+        "fused": [
+          "src/librarian/agent/tool_execution.py:26-30 permitted",
+          "tests/api/test_tool_results.py:69-80 test_the_chat_loop_refuses_a_tool_that_writes",
+          "tests/core/test_jobs_runner.py:59-64 _permitted"
+        ]
+      }
+    },
+    {
+      "id": "load-repos",
+      "category": "exact",
+      "name": "load_repos",
+      "query": "parse the repos file into repo ids and paths",
+      "first_hit_rank": {
+        "name": 2,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/ingest/scrape_repos.py:172-182 load_repos",
+          "src/librarian/tools/codemap/indexer.py:57-70 load_repos"
+        ],
+        "semantic": [
+          "src/librarian/tools/codemap/indexer.py:57-70 load_repos",
+          "src/librarian/ingest/scrape_repos.py:117-169 scrape_repo",
+          "scripts/handover_state.py:41-42 _paths"
+        ],
+        "fused": [
+          "src/librarian/tools/codemap/indexer.py:57-70 load_repos",
+          "src/librarian/ingest/scrape_repos.py:172-182 load_repos",
+          "src/librarian/ingest/scrape_repos.py:117-169 scrape_repo"
+        ]
+      }
+    },
+    {
+      "id": "repos-file",
+      "category": "partial",
+      "name": "repos_file",
+      "query": "which repos list does the code indexer read",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/tools/codemap/indexer.py:34-39 default_repos_file",
+          "tests/codemap/test_codemap_indexer.py:350-366 test_local_repos_file_wins_and_env_overrides_both"
+        ],
+        "semantic": [
+          "src/librarian/tools/codemap/indexer.py:34-39 default_repos_file",
+          "evals/run_codemap_eval.py:206-233 index_facts",
+          "src/librarian/tools/codemap/api.py:250-287 find_callers"
+        ],
+        "fused": [
+          "src/librarian/tools/codemap/indexer.py:34-39 default_repos_file",
+          "evals/run_codemap_eval.py:206-233 index_facts",
+          "tests/codemap/test_codemap_indexer.py:350-366 test_local_repos_file_wins_and_env_overrides_both"
+        ]
+      }
+    },
+    {
+      "id": "parse-source",
+      "category": "exact",
+      "name": "parse_source",
+      "query": "parse source bytes into symbols and import and call references",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/tools/codemap/parser.py:214-227 parse_source"
+        ],
+        "semantic": [
+          "src/librarian/tools/codemap/parser.py:214-227 parse_source",
+          "src/librarian/tools/codemap/api.py:209-246 find_references",
+          "src/librarian/tools/codemap/client.py:141-156 get_file_symbols"
+        ],
+        "fused": [
+          "src/librarian/tools/codemap/parser.py:214-227 parse_source",
+          "src/librarian/tools/codemap/api.py:209-246 find_references",
+          "src/librarian/tools/codemap/client.py:141-156 get_file_symbols"
+        ]
+      }
+    },
+    {
+      "id": "code-span",
+      "category": "exact",
+      "name": "code_span",
+      "query": "wrap text in a markdown code span, backticks become apostrophes",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/sanitize.py:35-37 code_span",
+          "tests/core/test_sanitize.py:23-24 test_code_span_neutralises_backticks",
+          "tests/core/test_sanitize.py:41-43 test_code_span_caps_at_its_own_limit"
+        ],
+        "semantic": [
+          "src/librarian/sanitize.py:35-37 code_span",
+          "src/librarian/tools/slides/build_deck.py:285-322 text",
+          "src/librarian/ingest/scrape_bookmarks.py:86-97 _table_markdown"
+        ],
+        "fused": [
+          "src/librarian/sanitize.py:35-37 code_span",
+          "tests/core/test_sanitize.py:23-24 test_code_span_neutralises_backticks",
+          "src/librarian/tools/slides/build_deck.py:285-322 text"
+        ]
+      }
+    },
+    {
+      "id": "escape-invisible",
+      "category": "exact",
+      "name": "escape_invisible",
+      "query": "show control characters as visible escapes",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/sanitize.py:40-51 escape_invisible",
+          "tests/core/test_sanitize.py:27-30 test_escape_invisible_shows_what_was_there",
+          "tests/core/test_wiki_landing_lint.py:99-107 test_lint_findings_escape_invisible_characters"
+        ],
+        "semantic": [
+          "src/librarian/sanitize.py:40-51 escape_invisible",
+          "tests/core/test_page_schema.py:178-181 test_finding_escapes_invisible_characters_in_page_and_message",
+          "tests/core/test_wiki_landing_lint.py:99-107 test_lint_findings_escape_invisible_characters"
+        ],
+        "fused": [
+          "src/librarian/sanitize.py:40-51 escape_invisible",
+          "tests/core/test_wiki_landing_lint.py:99-107 test_lint_findings_escape_invisible_characters",
+          "tests/core/test_sanitize.py:27-30 test_escape_invisible_shows_what_was_there"
+        ]
+      }
+    },
+    {
+      "id": "spend-by-model",
+      "category": "partial",
+      "name": "by_model",
+      "query": "answers and logged cost per model from the agent log",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/spend.py:82-98 by_model",
+          "tests/api/test_metrics_endpoint.py:283-302 test_spend_by_model_reads_the_agent_log",
+          "tests/shared/test_cartographer_parser.py:264-280 test_parse_session_splits_cost_by_model"
+        ],
+        "semantic": [
+          "src/librarian/spend.py:82-98 by_model",
+          "tests/metrics/test_reports.py:138-149 test_cost_computed_from_usage_when_not_logged",
+          "tests/api/test_metrics_endpoint.py:283-302 test_spend_by_model_reads_the_agent_log"
+        ],
+        "fused": [
+          "src/librarian/spend.py:82-98 by_model",
+          "tests/api/test_metrics_endpoint.py:283-302 test_spend_by_model_reads_the_agent_log",
+          "tests/metrics/test_reports.py:138-149 test_cost_computed_from_usage_when_not_logged"
+        ]
+      }
+    },
+    {
+      "id": "create-key",
+      "category": "exact",
+      "name": "create_key",
+      "query": "make a new api key for a user email",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/accounts/keys.py:45-67 create_key"
+        ],
+        "semantic": [
+          "src/librarian/accounts/keys.py:45-67 create_key",
+          "src/librarian/api/routers/account.py:94-99 create_my_key",
+          "src/librarian/accounts/keys.py:131-132 is_api_key"
+        ],
+        "fused": [
+          "src/librarian/accounts/keys.py:45-67 create_key",
+          "src/librarian/api/routers/account.py:94-99 create_my_key",
+          "src/librarian/accounts/keys.py:131-132 is_api_key"
+        ]
+      }
+    },
+    {
+      "id": "revoke-key",
+      "category": "partial",
+      "name": "revoke",
+      "query": "revoke an api key by its id or the whole key",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/accounts/keys.py:118-128 revoke_key",
+          "src/librarian/api/routers/account.py:103-108 revoke_my_key",
+          "src/librarian/accounts/sessions.py:106-109 revoke_session"
+        ],
+        "semantic": [
+          "src/librarian/accounts/keys.py:118-128 revoke_key",
+          "src/librarian/api/routers/account.py:103-108 revoke_my_key",
+          "src/librarian/accounts/keys.py:131-132 is_api_key"
+        ],
+        "fused": [
+          "src/librarian/accounts/keys.py:118-128 revoke_key",
+          "src/librarian/api/routers/account.py:103-108 revoke_my_key",
+          "tests/api/test_auth.py:337-349 test_my_keys_work_as_bearer_and_revoke"
+        ]
+      }
+    },
+    {
+      "id": "resolve-key",
+      "category": "exact",
+      "name": "resolve_key",
+      "query": "look up the user and scopes for a live api key",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/accounts/keys.py:70-89 resolve_key"
+        ],
+        "semantic": [
+          "src/librarian/accounts/keys.py:70-89 resolve_key",
+          "src/librarian/accounts/users.py:145-162 set_role",
+          "src/librarian/agent/providers.py:18-20 key_name"
+        ],
+        "fused": [
+          "src/librarian/accounts/keys.py:70-89 resolve_key",
+          "src/librarian/accounts/users.py:145-162 set_role",
+          "src/librarian/agent/providers.py:18-20 key_name"
+        ]
+      }
+    },
+    {
+      "id": "token-matches",
+      "category": "exact",
+      "name": "token_matches",
+      "query": "constant time comparison of a secret token",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 2,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/api/security.py:88-90 token_matches",
+          "src/librarian/tools/codemap/client.py:87-104 _token_matches",
+          "tests/codemap/test_codemap_client.py:122-139 test_find_symbol_falls_back_to_labelled_token_matches"
+        ],
+        "semantic": [
+          "tests/codemap/test_codemap_api_auth.py:56-66 test_the_token_is_compared_in_constant_time",
+          "src/librarian/api/security.py:88-90 token_matches",
+          "data/courses/programming/backend-and-system-design/practice/exercises/backend_lab/jwt_verify.py:22-30 verify"
+        ],
+        "fused": [
+          "src/librarian/api/security.py:88-90 token_matches",
+          "tests/codemap/test_codemap_api_auth.py:56-66 test_the_token_is_compared_in_constant_time",
+          "src/librarian/tools/codemap/client.py:87-104 _token_matches"
+        ]
+      }
+    },
+    {
+      "id": "same-origin",
+      "category": "exact",
+      "name": "same_origin",
+      "query": "check that the Origin header names this host",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/api/security.py:139-147 same_origin"
+        ],
+        "semantic": [
+          "src/librarian/api/security.py:139-147 same_origin",
+          "src/librarian/voice/server.py:63-67 host_allowed",
+          "src/librarian/api/routers/voice.py:48-54 _check_request"
+        ],
+        "fused": [
+          "src/librarian/api/security.py:139-147 same_origin",
+          "src/librarian/voice/server.py:63-67 host_allowed",
+          "src/librarian/api/routers/voice.py:48-54 _check_request"
+        ]
+      }
+    },
+    {
+      "id": "build-csp",
+      "category": "partial",
+      "name": "csp",
+      "query": "content security policy for the Vite app",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/api/security.py:712-733 build_csp",
+          "data/courses/data-analytics/06-applied-analyses/practice/ch11_metric_trees.py:176-186 MetricSpec",
+          "tests/api/test_security_headers.py:72-79 test_csp_shape"
+        ],
+        "semantic": [
+          "src/librarian/api/security.py:712-733 build_csp",
+          "tests/ops/test_wrapper.py:180-185 test_content_push_maps_to_the_guarded_script",
+          "src/librarian/ingest/scrape_youtube.py:248-253 _within_window"
+        ],
+        "fused": [
+          "src/librarian/api/security.py:712-733 build_csp",
+          "data/courses/data-analytics/06-applied-analyses/practice/ch11_metric_trees.py:176-186 MetricSpec",
+          "tests/ops/test_wrapper.py:180-185 test_content_push_maps_to_the_guarded_script"
+        ]
+      }
+    },
+    {
+      "id": "body-limit",
+      "category": "partial",
+      "name": "BodyLimit",
+      "query": "reject a request body over the size limit with a 413",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/api/security.py:786-833 BodyLimitMiddleware"
+        ],
+        "semantic": [
+          "src/librarian/api/security.py:786-833 BodyLimitMiddleware",
+          "data/courses/programming/backend-and-system-design/practice/exercises/backend_lab/limiters.py:20-22 allow",
+          "data/courses/programming/backend-and-system-design/practice/solutions/backend_lab/limiters.py:24-31 allow"
+        ],
+        "fused": [
+          "src/librarian/api/security.py:786-833 BodyLimitMiddleware",
+          "data/courses/programming/backend-and-system-design/practice/exercises/backend_lab/limiters.py:20-22 allow",
+          "data/courses/programming/backend-and-system-design/practice/solutions/backend_lab/limiters.py:24-31 allow"
+        ]
+      }
+    },
+    {
+      "id": "needs-rebuild",
+      "category": "exact",
+      "name": "needs_rebuild",
+      "query": "is the search index absent or schema mismatched",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": null,
+        "fused": 2
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/index.py:88-99 needs_rebuild"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/index.py:731-746 index_is_built",
+          "tests/api/test_incremental_index.py:222-237 test_schema_mismatch_triggers_full_rebuild",
+          "tests/api/test_incremental_index.py:240-244 test_missing_index_triggers_rebuild"
+        ],
+        "fused": [
+          "src/librarian/retrieval/index.py:731-746 index_is_built",
+          "src/librarian/retrieval/index.py:88-99 needs_rebuild",
+          "tests/api/test_incremental_index.py:222-237 test_schema_mismatch_triggers_full_rebuild"
+        ]
+      }
+    },
+    {
+      "id": "stale-pages",
+      "category": "partial",
+      "name": "stale",
+      "query": "pages whose content differs from the indexed copy",
+      "first_hit_rank": {
+        "name": 5,
+        "semantic": 4,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/ingest/stale.py:76-119 stale",
+          "src/librarian/tools/codemap/api.py:129-135 _stale",
+          "scripts/check_stale_shas.py:152-160 find_stale"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/index.py:463-547 _update_pages",
+          "src/librarian/retrieval/graph_expansion.py:51-66 build_link_index",
+          "src/librarian/retrieval/index.py:240-256 _embed_pages"
+        ],
+        "fused": [
+          "src/librarian/retrieval/index.py:113-151 stale_pages",
+          "src/librarian/ingest/stale.py:76-119 stale",
+          "src/librarian/retrieval/index.py:463-547 _update_pages"
+        ]
+      }
+    },
+    {
+      "id": "backlinks",
+      "category": "partial",
+      "name": "backlinks",
+      "query": "count inbound wikilinks for each page",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/index.py:192-202 compute_backlinks",
+          "tests/api/test_course_search.py:116-122 test_lessons_do_not_touch_wiki_backlinks_or_edges"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/index.py:192-202 compute_backlinks",
+          "src/librarian/wiki/landing.py:88-108 verify",
+          "src/librarian/wiki/claim_support.py:233-238 sample_pages"
+        ],
+        "fused": [
+          "src/librarian/retrieval/index.py:192-202 compute_backlinks",
+          "src/librarian/wiki/landing.py:88-108 verify",
+          "tests/api/test_course_search.py:116-122 test_lessons_do_not_touch_wiki_backlinks_or_edges"
+        ]
+      }
+    },
+    {
+      "id": "semantic-edges",
+      "category": "exact",
+      "name": "semantic_edges",
+      "query": "pairs of pages whose embeddings are alike above a threshold",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/embeddings.py:265-306 semantic_edges",
+          "src/librarian/api/routers/graph.py:124-130 get_semantic_edges",
+          "tests/e2e/test_api.py:27-33 test_semantic_edges_endpoint"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/embeddings.py:265-306 semantic_edges",
+          "src/librarian/wiki/ontology.py:194-207 near_duplicates",
+          "src/librarian/api/routers/graph.py:124-130 get_semantic_edges"
+        ],
+        "fused": [
+          "src/librarian/retrieval/embeddings.py:265-306 semantic_edges",
+          "src/librarian/api/routers/graph.py:124-130 get_semantic_edges",
+          "src/librarian/wiki/ontology.py:194-207 near_duplicates"
+        ]
+      }
+    },
+    {
+      "id": "wait-ready",
+      "category": "exact",
+      "name": "wait_ready",
+      "query": "wait for a running index build to finish",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/retrieval/handle.py:175-180 wait_ready"
+        ],
+        "semantic": [
+          "src/librarian/retrieval/handle.py:175-180 wait_ready",
+          "src/librarian/retrieval/artifact.py:136-146 _build_lock",
+          "src/librarian/api/prom.py:214-240 _index"
+        ],
+        "fused": [
+          "src/librarian/retrieval/handle.py:175-180 wait_ready",
+          "src/librarian/retrieval/artifact.py:136-146 _build_lock",
+          "src/librarian/api/prom.py:214-240 _index"
+        ]
+      }
+    },
+    {
+      "id": "open-conflicts",
+      "category": "exact",
+      "name": "open_conflicts",
+      "query": "headings of conflict entries that are not resolved",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/wiki/lint.py:150-161 open_conflicts",
+          "src/librarian/wiki/stats.py:83-90 _open_conflicts",
+          "tests/core/test_skill_verbs.py:166-182 test_lint_open_conflicts_and_stale_suggestions"
+        ],
+        "semantic": [
+          "src/librarian/wiki/lint.py:150-161 open_conflicts",
+          "src/librarian/wiki/stats.py:83-90 _open_conflicts",
+          "src/librarian/retrieval/page_text.py:42-54 _open_conflict_title"
+        ],
+        "fused": [
+          "src/librarian/wiki/lint.py:150-161 open_conflicts",
+          "src/librarian/wiki/stats.py:83-90 _open_conflicts",
+          "src/librarian/retrieval/page_text.py:42-54 _open_conflict_title"
+        ]
+      }
+    },
+    {
+      "id": "dead-sources",
+      "category": "exact",
+      "name": "dead_sources",
+      "query": "pages whose sources name a local path that is not on disk",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 2,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/wiki/lint.py:210-259 dead_sources",
+          "tests/core/test_page_schema.py:92-108 test_dead_sources_checks_local_paths_only",
+          "tests/core/test_page_schema.py:397-400 test_dead_sources_none_on_disk_is_the_same_note"
+        ],
+        "semantic": [
+          "src/librarian/wiki/claim_support.py:218-230 source_paths",
+          "src/librarian/wiki/lint.py:210-259 dead_sources",
+          "src/librarian/ingest/stale.py:54-65 _has_live_source"
+        ],
+        "fused": [
+          "src/librarian/wiki/lint.py:210-259 dead_sources",
+          "src/librarian/wiki/claim_support.py:218-230 source_paths",
+          "tests/core/test_page_schema.py:92-108 test_dead_sources_checks_local_paths_only"
+        ]
+      }
+    },
+    {
+      "id": "next-run",
+      "category": "exact",
+      "name": "next_run",
+      "query": "the next HH:MM UTC slot after now",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/ops/schedule.py:24-28 next_run",
+          "tests/ops/test_gate_alert_pg.py:139-145 test_next_run_is_the_next_slot_strictly_after_now",
+          "tests/core/test_labs.py:567-601 test_a_lab_dies_with_a_killed_api_and_the_next_run_sweeps_its_copy"
+        ],
+        "semantic": [
+          "src/librarian/ops/schedule.py:24-28 next_run",
+          "tests/api/test_leitner.py:141-144 test_today_is_the_users_today_and_an_unknown_zone_is_utc",
+          "src/librarian/accounts/users.py:63-64 _utc"
+        ],
+        "fused": [
+          "src/librarian/ops/schedule.py:24-28 next_run",
+          "tests/api/test_leitner.py:141-144 test_today_is_the_users_today_and_an_unknown_zone_is_utc",
+          "tests/ops/test_gate_alert_pg.py:139-145 test_next_run_is_the_next_slot_strictly_after_now"
+        ]
+      }
+    },
+    {
+      "id": "fresh-backup",
+      "category": "partial",
+      "name": "fresh_backup",
+      "query": "make sure a recent backup exists before an upgrade, taking one if not",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/ops/upgrade.py:53-78 ensure_fresh_backup"
+        ],
+        "semantic": [
+          "src/librarian/ops/upgrade.py:53-78 ensure_fresh_backup",
+          "tests/ops/test_gate_alert_pg.py:50-56 test_upgrade_gate_with_no_take_refuses_a_stale_backup",
+          "tests/ops/test_wrapper.py:153-161 test_upgrade_stops_before_the_backup_when_the_database_check_fails"
+        ],
+        "fused": [
+          "src/librarian/ops/upgrade.py:53-78 ensure_fresh_backup",
+          "tests/ops/test_gate_alert_pg.py:50-56 test_upgrade_gate_with_no_take_refuses_a_stale_backup",
+          "tests/ops/test_wrapper.py:153-161 test_upgrade_stops_before_the_backup_when_the_database_check_fails"
+        ]
+      }
+    },
+    {
+      "id": "redact-secrets",
+      "category": "exact",
+      "name": "redact_secrets",
+      "query": "drop values of log fields named key token or secret",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/log_config.py:81-91 redact_secrets"
+        ],
+        "semantic": [
+          "src/librarian/log_config.py:81-91 redact_secrets",
+          "data/courses/programming/backend-and-system-design/practice/solutions/backend_lab/mini_kv.py:42-48 _log",
+          "src/librarian/log_config.py:57-68 _scrub_value"
+        ],
+        "fused": [
+          "src/librarian/log_config.py:81-91 redact_secrets",
+          "data/courses/programming/backend-and-system-design/practice/solutions/backend_lab/mini_kv.py:42-48 _log",
+          "src/librarian/log_config.py:57-68 _scrub_value"
+        ]
+      }
+    },
+    {
+      "id": "discover-root",
+      "category": "exact",
+      "name": "discover_root",
+      "query": "find the repo root from the environment or pyproject",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/config.py:45-58 discover_root"
+        ],
+        "semantic": [
+          "src/librarian/config.py:45-58 discover_root",
+          "tests/core/test_scrape_repos_overlap.py:18-22 _make_repo",
+          "tests/core/test_wiki_telemetry.py:503-514 repo"
+        ],
+        "fused": [
+          "src/librarian/config.py:45-58 discover_root",
+          "tests/core/test_scrape_repos_overlap.py:18-22 _make_repo",
+          "tests/core/test_wiki_telemetry.py:503-514 repo"
+        ]
+      }
+    },
+    {
+      "id": "get-release",
+      "category": "exact",
+      "name": "get_release",
+      "query": "build identifier from env, git short sha or dev",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 3,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/config.py:851-874 get_release",
+          "src/librarian/api/routers/release.py:106-115 get_release"
+        ],
+        "semantic": [
+          "src/librarian/release/package.py:80-94 _git_sha",
+          "src/librarian/retrieval/handle.py:99-100 build_id",
+          "src/librarian/config.py:851-874 get_release"
+        ],
+        "fused": [
+          "src/librarian/config.py:851-874 get_release",
+          "src/librarian/release/package.py:80-94 _git_sha",
+          "src/librarian/api/routers/release.py:106-115 get_release"
+        ]
+      }
+    },
+    {
+      "id": "slugify",
+      "category": "partial",
+      "name": "slug",
+      "query": "turn a title into a url slug",
+      "first_hit_rank": {
+        "name": 8,
+        "semantic": 4,
+        "fused": 3
+      },
+      "top": {
+        "name": [
+          "src/librarian/tools/codemap/watch.py:96-98 slug",
+          "tests/core/test_reviewer_agents.py:24-25 slug",
+          "src/librarian/courses/study.py:257-258 _slug"
+        ],
+        "semantic": [
+          "src/librarian/ingest/scrape_arxiv.py:269-272 _title_slug",
+          "src/librarian/ingest/scrape_feeds.py:463-466 _title_slug",
+          "src/librarian/ingest/scrape_bookmarks.py:45-48 _url_slug"
+        ],
+        "fused": [
+          "tests/core/test_reviewer_agents.py:24-25 slug",
+          "src/librarian/ingest/scrape_extractions.py:42-43 _slug",
+          "src/librarian/wiki/common.py:117-124 slugify"
+        ]
+      }
+    },
+    {
+      "id": "parse-watchlist",
+      "category": "partial",
+      "name": "watchlist",
+      "query": "parse the list of watched github repos",
+      "first_hit_rank": {
+        "name": 2,
+        "semantic": 3,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/tools/codemap/watch.py:129-134 load_watchlist",
+          "src/librarian/tools/codemap/watch.py:110-126 parse_watchlist",
+          "tests/codemap/test_codemap_watch.py:83-87 test_shipped_watchlist_parses"
+        ],
+        "semantic": [
+          "src/librarian/tools/codemap/watch.py:217-239 pull_all",
+          "src/librarian/tools/codemap/watch.py:318-330 mark_audited",
+          "src/librarian/tools/codemap/watch.py:110-126 parse_watchlist"
+        ],
+        "fused": [
+          "src/librarian/tools/codemap/watch.py:110-126 parse_watchlist",
+          "src/librarian/tools/codemap/watch.py:129-134 load_watchlist",
+          "src/librarian/tools/codemap/watch.py:217-239 pull_all"
+        ]
+      }
+    },
+    {
+      "id": "git-state",
+      "category": "partial",
+      "name": "git_state",
+      "query": "head commit and dirty flag of a checkout",
+      "first_hit_rank": {
+        "name": 1,
+        "semantic": 1,
+        "fused": 1
+      },
+      "top": {
+        "name": [
+          "src/librarian/tools/codemap/manifest.py:24-46 git_state",
+          "tests/codemap/test_codemap_commit.py:46-51 test_git_state_reports_commit_and_dirty"
+        ],
+        "semantic": [
+          "src/librarian/tools/codemap/manifest.py:24-46 git_state",
+          "evals/run_codemap_eval.py:161-167 check_checkout",
+          "src/librarian/tools/codemap/watch.py:273-310 commit_diff"
+        ],
+        "fused": [
+          "src/librarian/tools/codemap/manifest.py:24-46 git_state",
+          "tests/codemap/test_codemap_commit.py:46-51 test_git_state_reports_commit_and_dirty",
+          "evals/run_codemap_eval.py:161-167 check_checkout"
+        ]
+      }
+    }
+  ]
+}

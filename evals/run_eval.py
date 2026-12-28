@@ -211,7 +211,11 @@ def run(
     live: bool = False,
     arm: str = "sem",
 ) -> EvalReport:
-    entries = load_golden_dataset(str(_resolve_dataset_path(dataset_path, arm)))
+    loaded = load_golden_dataset(str(_resolve_dataset_path(dataset_path, arm)))
+    # Holdout entries are graded apart and never reach a floor, a form rate or a saved baseline's
+    # headline numbers (issue #304): the dev numbers below are computed as if they were not there.
+    entries = [e for e in loaded if e.split != "holdout"]
+    holdout = [e for e in loaded if e.split == "holdout" and not e.negative]
 
     retrieval_grader = RetrievalGrader()
     answer_grader = AnswerGrader()
@@ -223,8 +227,10 @@ def run(
     with retrieval.disabled(*off):
         if live:
             retrieved_lists = [_live_retrieval(e, arm=arm) for e in entries]
+            holdout_lists = [_live_retrieval(e, arm=arm) for e in holdout]
         else:
             retrieved_lists = [_oracle_retrieval(e) for e in entries]
+            holdout_lists = [_oracle_retrieval(e) for e in holdout]
 
     positives = [e for e in entries if not e.negative]
     candidate_answers = [_oracle_answer(e) for e in positives]
@@ -239,7 +245,12 @@ def run(
         else (sum(e.negative for e in entries), None)
     )
 
+    hold_hit, hold_mrr, _, _ = retrieval_grader.grade_batch(holdout, holdout_lists)
+
     report = EvalReport(
+        n_holdout=len(holdout),
+        holdout_hit_rate=hold_hit if holdout else None,
+        holdout_mrr=hold_mrr if holdout else None,
         form_rates=_form_rates(positives, ret_results),
         hit_rate=hit_rate,
         mean_reciprocal_rank=mrr,
@@ -373,6 +384,12 @@ def _baseline_data(
         ),
         # Per-case ranks: aggregates alone hide a query that flips while another flips back.
         "cases": _case_ranks(report),
+        # Report-only; never compared with a floor (issue #304).
+        "holdout": (
+            {"n": report.n_holdout, "hit_rate": report.holdout_hit_rate, "mrr": report.holdout_mrr}
+            if report.n_holdout
+            else None
+        ),
     }
 
 

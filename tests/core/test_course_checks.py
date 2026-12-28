@@ -424,6 +424,54 @@ def test_smoke_labs_include_online_runs_skipped_notebook(
     assert "1 of 1 labs passed" in capsys.readouterr().out
 
 
+def test_smoke_labs_skips_an_online_py_lab(
+    courses: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """`runs_offline: false` on a `.py` entry means skipped, as it does for a notebook."""
+    folder = courses / "c" / "m" / "practice"
+    write(folder / "ok.py", "print('hi')\n")
+    write(folder / "net.py", "raise SystemExit(4)  # would need the network\n")
+    write(
+        folder / "manifest.yaml",
+        "examples:\n"
+        "  - {path: practice/ok.py, pattern: analysis, runs_offline: true}\n"
+        "  - {path: practice/net.py, pattern: analysis, runs_offline: false}\n",
+    )
+    assert smoke_labs.online_labs(folder) == {"net.py"}
+    assert smoke_labs.main([str(folder), "--timeout", "20"]) == 0
+    assert "1 of 1 labs passed, 1 skipped" in capsys.readouterr().out
+    assert smoke_labs.main([str(folder), "--timeout", "20", "--include-online"]) == 1
+
+
+def test_smoke_labs_scratch_copy_keeps_sibling_paths(
+    courses: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A lab reaches a sibling module's practice folder, by path and by import, from the copy."""
+    folder = courses / "c" / "m1" / "practice"
+    write(courses / "c" / "m2" / "practice" / "style.py", "NAME = 'shared'\n")
+    write(courses / "c" / "m2" / "practice" / "data" / "rows.csv", "a\n1\n")
+    write(
+        folder / "lab.py",
+        "import sys\nfrom pathlib import Path\n"
+        "sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'm2' / 'practice'))\n"
+        "import style\n"
+        "assert Path('../../m2/practice/data/rows.csv').read_text() == 'a\\n1\\n'\n"
+        "Path('out.txt').write_text(style.NAME)\n",
+    )
+    assert smoke_labs.main([str(folder), "--timeout", "20"]) == 0, capsys.readouterr().out
+    assert not (folder / "out.txt").exists()  # output stays in the copy
+    # `style` is on disk next door, so it is not asked of the package index
+    assert "style" in smoke_labs.local_modules(folder)
+    assert smoke_labs.packages_for(
+        "import style\nimport numpy\n", smoke_labs.local_modules(folder)
+    ) == ["numpy"]
+
+
+def test_has_script_header() -> None:
+    assert smoke_labs.has_script_header("# /// script\n# dependencies = []\n# ///\nprint(1)\n")
+    assert not smoke_labs.has_script_header('"""Mentions # /// script in prose."""\nprint(1)\n')
+
+
 def test_smoke_labs_real_tree_completes() -> None:
     assert smoke_labs.main(["no-such-folder"]) == 2
 
