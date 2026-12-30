@@ -8,6 +8,7 @@
 ^tests\.core\.test_lab_container_docker:: # no lab image on this runner; the `lab-container` job runs these with LIBRARIAN_REQUIRE_DOCKER_TESTS=1
 ^tests\.slides\.test_\w+ \| could not import 'pptx' # python-pptx is in the `presenter` extra, which the image does not install
 ^tests\.codemap\.test_presenter_imports::.* \| needs the presenter extra # same: the image has no `presenter` extra
+^tests\.core\.test_trigger_eval::test_tool_calls_keeps_the_calls_seen_before_the_turn_limit \| could not import 'claude_agent_sdk' # claude-agent-sdk is in the `jobs` extra, which the image does not install
 ^tests\.voice\.test_voice_pipeline \| could not import 'pipecat' # the `voice` extra is not in the image; the API loads neither librarian.voice nor pipecat
 ^tests\.codemap\.test_codemap_symbol_embeddings::.* \| sentence-transformers is installed # tests of the no-extras fallback; `ci / test` runs them
 ^tests\.api\.test_mcp_contract::test_invalid_arguments_read_the_same_on_every_surface\[.*\| no query-string form # a list argument cannot be sent in a query string

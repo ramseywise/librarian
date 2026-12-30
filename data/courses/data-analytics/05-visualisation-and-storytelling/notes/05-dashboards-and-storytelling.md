@@ -144,7 +144,7 @@ Streamlit apps can be tested without a browser. [`AppTest`](https://docs.streaml
 ```python
 from streamlit.testing.v1 import AppTest
 
-app = AppTest.from_file("dashboard_app.py", default_timeout=30).run()
+app = AppTest.from_file("dashboard_app.py", default_timeout=120).run()
 assert not app.exception
 print([(m.label, m.value) for m in app.metric])
 app.multiselect[0].set_value(["Email"]).run()

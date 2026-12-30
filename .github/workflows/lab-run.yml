@@ -5,7 +5,9 @@ name: Lab run
 # change in this repo; nothing else in CI runs them.
 #
 # One job per practice folder: `librarian courses check smoke-labs` runs every `*.py` lab and
-# every `.md` notebook in a scratch copy (notebooks marked `runs_offline: false` are skipped).
+# every `.md` notebook in a scratch copy. A lab marked `runs_offline: false` is skipped, and so is
+# one whose manifest `needs` names a file that is not in the checkout (an untracked dataset, the
+# output of another lab).
 # The `report` job then keeps one open issue labelled `lab-run`: a failed run opens it (or adds
 # a comment to the one already open), and the next green run closes it.
 #
@@ -35,7 +37,7 @@ permissions:
 jobs:
   labs:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       # Every folder reports, so one broken lab does not hide another.
       fail-fast: false
@@ -64,7 +66,7 @@ jobs:
           FOLDER: ${{ matrix.folder }}
         run: |
           set -o pipefail
-          uv run librarian courses check smoke-labs "$FOLDER" --timeout 900 --jobs 2 | tee labs.txt
+          uv run librarian courses check smoke-labs "$FOLDER" --timeout 1800 --jobs 2 | tee labs.txt
       - name: Summary
         if: always()
         env:

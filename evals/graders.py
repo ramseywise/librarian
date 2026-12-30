@@ -31,6 +31,9 @@ if TYPE_CHECKING:
 # ---------------------------------------------------------------------------
 
 
+SPLITS = ("dev", "holdout")
+
+
 @dataclass
 class GoldenEntry:
     """One entry from the golden dataset."""
@@ -51,6 +54,10 @@ class GoldenEntry:
     reviewed_on: str | None = None
     # Query form (issue #304): one of `evals.forms.FORMS`, None when unlabelled.
     form: str | None = None
+    # "dev" or "holdout" (issue #304). Holdout entries are written after a ranking change is
+    # frozen, are never looked at while tuning, and never count toward a floor or a baseline's
+    # headline numbers: `run_eval` reports them on their own line.
+    split: str = "dev"
 
     @property
     def reviewed(self) -> bool:
@@ -105,6 +112,10 @@ class EvalReport:
     negative_rejection_rate: float | None = None
     # Report-only: {form or "unlabelled": (hit rate, count)}. Empty unless some entry has a form.
     form_rates: dict[str, tuple[float, int]] = field(default_factory=dict)
+    # Report-only, never gated: positives with `split: holdout`, graded apart from everything above.
+    n_holdout: int = 0
+    holdout_hit_rate: float | None = None
+    holdout_mrr: float | None = None
 
     def __str__(self) -> str:
         lines = [
@@ -123,6 +134,11 @@ class EvalReport:
             lines.append("Hit rate by query form (report-only):")
             for name, (rate, n) in self.form_rates.items():
                 lines.append(f"  {name:<12}: {rate:.3f}  (n={n})")
+        if self.holdout_hit_rate is not None and self.holdout_mrr is not None:
+            lines.append(
+                f"Holdout           : hit rate {self.holdout_hit_rate:.3f}, MRR {self.holdout_mrr:.3f}"
+                f"  (holdout n={self.n_holdout}, report-only, never gated)"
+            )
         return "\n".join(lines)
 
 
@@ -542,6 +558,11 @@ def load_golden_dataset(path: str | None = None) -> list[GoldenEntry]:
             raise ValueError(
                 f"{path}: entry {item['id']!r} has form {form!r}; allowed: {', '.join(FORMS)}"
             )
+        split = item.get("split", "dev")
+        if split not in SPLITS:
+            raise ValueError(
+                f"{path}: entry {item['id']!r} has split {split!r}; allowed: {', '.join(SPLITS)}"
+            )
         entries.append(
             GoldenEntry(
                 id=item["id"],
@@ -555,6 +576,7 @@ def load_golden_dataset(path: str | None = None) -> list[GoldenEntry]:
                 reviewed_by=by,
                 reviewed_on=on,
                 form=form,
+                split=split,
             )
         )
     return entries

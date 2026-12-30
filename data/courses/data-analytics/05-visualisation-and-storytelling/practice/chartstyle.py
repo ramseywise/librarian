@@ -8,6 +8,7 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 
 IMAGES = Path(__file__).resolve().parents[2] / "sources" / "images"
+IMAGES.mkdir(parents=True, exist_ok=True)  # a fresh checkout has no images folder yet
 
 BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
 CATEGORICAL = [BLUE, ORANGE, AQUA, YELLOW]        # fixed order, validated, never cycled

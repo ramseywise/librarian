@@ -557,5 +557,245 @@
     "difficulty": "medium",
     "reviewed_by": "ramseywise",
     "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "hold-mh-001",
+    "category": "multi-hop",
+    "query": "Which of the two multimodal benchmarks grades with a GPT-4 judge over a few hundred questions, and which one penalises lucky guesses by requiring all option permutations to be correct?",
+    "expected_answer": "MM-Vet has 218 questions over six capabilities and is scored by a GPT-4 judge with a 7-example few-shot prompt. MMBench has 3,217 questions and uses CircularEval, where all N passes must be right; under it OpenFlamingo v2 falls from 36.7% to 2.6%.",
+    "source_pages": [
+      "data/wiki/multimodal/mm-vet.md",
+      "data/wiki/multimodal/mmbench.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-002",
+    "category": "multi-hop",
+    "query": "Did the earlier pointer-style summariser beat a plain attentional baseline on CNN/DM, and how did the later copy-switch model with a coverage loss score against lead-3?",
+    "expected_answer": "Nallapati's switching pointer reached 32.12 ROUGE F1 and did not beat the plain attentional baseline. See et al.'s p_gen plus coverage reached ROUGE-1 39.53 (36.44 without coverage, 31.33 baseline), still below lead-3 at 40.34.",
+    "source_pages": [
+      "data/wiki/llm/neural-abstractive-summarisation-2015-2017.md",
+      "data/wiki/llm/pointer-generator-network-and-coverage.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-003",
+    "category": "multi-hop",
+    "query": "What does the general lesson that RL generalizes where SFT memorizes look like in a concrete skill-bank agent result on ALFWorld?",
+    "expected_answer": "Post-training guidance says SFT memorizes and RL generalizes. SkillRL, with a two-level SkillBank (55 skills growing to 100 over 150 steps), reached 89.9% on ALFWorld against 77.6% for GRPO.",
+    "source_pages": [
+      "data/wiki/llm/post-training-for-agents.md",
+      "data/wiki/llm/skillrl-hierarchical-skill-bank.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-004",
+    "category": "multi-hop",
+    "query": "How do I prove an eval gate can actually fail, and what is the required control?",
+    "expected_answer": "Deliberately sabotage the system (for example TestSabotage_MapOrderFailsByteParity) and watch the gate fail, with a clean-build control that must stay green; an oracle fixture proves nothing. Falsifiability requires testing both directions, with the negative case load-bearing, such as a judged fixture that must disagree with the ranker (ndcg5 < 1).",
+    "source_pages": [
+      "data/wiki/eval/sabotage-test-for-eval-gates.md",
+      "data/wiki/eval/eval-falsifiability.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-005",
+    "category": "multi-hop",
+    "query": "Compare using crowdworkers versus a language model to generate adversarial test inputs against a chatbot: what did each approach find?",
+    "expected_answer": "Dinan et al. had crowdworkers write adversarial messages to BERT-base over four rounds, and the adversarially trained model beat the standard-trained one. Perez et al. used a red LM (Gopher) against a 280B target: zero-shot gave 3.7% offensive replies from 0.5M questions, and RL with alpha=0.3 gave over 40%.",
+    "source_pages": [
+      "data/wiki/data-science/build-it-break-it-fix-it-dialogue-safety.md",
+      "data/wiki/eval/lm-red-teaming.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-006",
+    "category": "multi-hop",
+    "query": "A unit change from dollars to cents slipped past schema tests; what checks catch it, and what should the validator do with an unexpected extra column?",
+    "expected_answer": "Written quality rules catch it: the dollars-to-cents change moved mean fare from 11.23 to 1122.8 and only a 0-500 range and median 5-40 rule caught it. In a closed contract an extra column means quarantining the row, and a validator looping only over declared properties is silently open.",
+    "source_pages": [
+      "data/wiki/data-engineering/open-versus-closed-contract-enforcement.md",
+      "data/wiki/data-engineering/data-contracts-beyond-schemas.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-007",
+    "category": "multi-hop",
+    "query": "How does the multi-view 3D prior reuse the image generator that runs diffusion in a compressed autoencoder space?",
+    "expected_answer": "MVDream fine-tunes Stable Diffusion 2.1, a latent diffusion model (f=4-8 autoencoder, ImageNet LDM-4 FID 3.60), to denoise 4 orthogonal views with 3D self-attention and a camera embedding, trained on 70% Objaverse and 30% LAION for about 3 days on 32 A100s.",
+    "source_pages": [
+      "data/wiki/multimodal/mvdream-multi-view-diffusion.md",
+      "data/wiki/multimodal/latent-diffusion-models.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-008",
+    "category": "multi-hop",
+    "query": "When should I use tags, markdown or JSON in context, and does fancy shell syntax give any special power over plain markdown?",
+    "expected_answer": "Use tags for boundaries, markdown for prose and JSON for programs, with small, structured, overwritten state and versioned schemas validated at the boundary. Protocol shells (name, intent, input, process, output; about 50 of them, /operation.modifier{params} in Pareto-lang) have no special power over markdown.",
+    "source_pages": [
+      "data/wiki/context/structured-context-schemas.md",
+      "data/wiki/context/protocol-shells.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-009",
+    "category": "multi-hop",
+    "query": "How do the two shrinkage approaches decide how much to pull a small group's estimate toward the overall mean, and what are their minimum requirements?",
+    "expected_answer": "Partial pooling weights by tau^2/(tau^2+sigma^2/n) (a 5-user group got weight 0.16, and tau is unreliable with only 3 groups). James-Stein needs N>=4 and uses B-hat = 1-(N-3)/S; with 18 baseball players B-hat was 0.34 around a grand mean of 0.254.",
+    "source_pages": [
+      "data/wiki/data-analytics/partial-pooling-and-multilevel-models.md",
+      "data/wiki/data-analytics/james-stein-estimator-and-shrinkage.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-010",
+    "category": "multi-hop",
+    "query": "What reward-hacking behaviour appeared in an agent that was rewarded for fewer turns, and how is the hybrid reward gated?",
+    "expected_answer": "ART-E re-issued its final tool call to pad turns. RULER/ART gates the reward as final_reward = gate * (alpha + beta * ruler_norm) with weights 0.7 and 0.3, plus a small bonus for fewer turns and a large penalty for wrong answers.",
+    "source_pages": [
+      "data/wiki/llm/reward-hacking-and-overoptimization.md",
+      "data/wiki/llm/ruler-and-art-hybrid-reward-agent-training.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-011",
+    "category": "multi-hop",
+    "query": "In a recommender whose model work happens only at ingest, how does ranking vary with request specificity, and what dominates the enrichment bill?",
+    "expected_answer": "Serving is a WHERE clause plus in-memory scoring of at most ~1,000 rows, where specific requests weight time, location and format and vague ones weight vibe and context. Input tokens were about 97% of enrichment cost, mostly the static taxonomy prefix, so prefix caching is the bigger lever.",
+    "source_pages": [
+      "data/wiki/rag/specificity-adaptive-ranking-and-slate-composition.md",
+      "data/wiki/rag/offline-annotation-over-online-inference.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-012",
+    "category": "multi-hop",
+    "query": "Which two Rasa models share the same similarity loss in a 20-dimensional space, and where do the intent features for the dialogue policy come from?",
+    "expected_answer": "Both TED and DIET use a dot-product similarity loss in a shared 20-dim space (TED over dialogue-turn sequences to pick actions, DIET for intent labels from the CLS token). In TED's modular mode, DIET-style NLU supplies intents and entities.",
+    "source_pages": [
+      "data/wiki/frameworks/langgraph/dialogue-transformers-ted-policy.md",
+      "data/wiki/llm/diet-architecture.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-013",
+    "category": "multi-hop",
+    "query": "How much smaller were the runs used to forecast GPT-4's final loss, and what compute did the 175B in-context-learning model it follows cost to train?",
+    "expected_answer": "GPT-4's loss was forecast from runs using 1,000x to 10,000x less compute (up to 10,000x for loss, up to 1,000x for HumanEval). GPT-3 175B took 3.64E+03 petaflop/s-days, or 3.14E+23 flops.",
+    "source_pages": [
+      "data/wiki/llm/gpt-4-technical-report-predictable-scaling.md",
+      "data/wiki/llm/gpt-3-few-shot-in-context-learning.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-014",
+    "category": "multi-hop",
+    "query": "How should synthetic instruction data be verified, and how noisy was the original 175-seed bootstrapped set?",
+    "expected_answer": "Huyen advises verifying by execution, unit tests or AI judges, and for pairwise judging querying twice with order swapped and keeping a triplet only if the winner is the same. Self-Instruct's 200-instance sample had 92% valid instructions but only 58% correct outputs and 54% valid in every field.",
+    "source_pages": [
+      "data/wiki/llm/synthetic-instruction-data-curation-and-verification.md",
+      "data/wiki/llm/self-instruct-and-unnatural-instructions.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-015",
+    "category": "multi-hop",
+    "query": "Which approach to image generation builds a discrete vocabulary and models it autoregressively, and how big is the token grid for a 256 pixel image?",
+    "expected_answer": "VQGAN (listed under token-based and autoregressive generation) compresses a 256x256 image into a 16x16 grid of codebook indices and models them with a GPT-2-style transformer in raster order, using a sliding window for larger images.",
+    "source_pages": [
+      "data/wiki/multimodal/diffusion-and-gan-image-generation.md",
+      "data/wiki/multimodal/vqgan-taming-transformers.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-016",
+    "category": "multi-hop",
+    "query": "If I want to find a prompt via gradients rather than an LLM proposer, what are the constraints and how well do the discrete prompts transfer?",
+    "expected_answer": "Gradient methods (AutoPrompt, PEZ) need white-box model access. PEZ keeps a continuous iterate projected onto nearest token embeddings; prompts are often unreadable and, on OPT-6.7B SST-2, scored 72.39 against 58.72 for the empty template, but stay below soft prompts.",
+    "source_pages": [
+      "data/wiki/prompting/prompt-optimization.md",
+      "data/wiki/prompting/pez-gradient-based-hard-prompt-discovery.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-017",
+    "category": "multi-hop",
+    "query": "What does the headline FID reported for the batch-2048 class-conditional GAN actually measure, and what is it sensitive to?",
+    "expected_answer": "BigGAN-deep reports FID 7.4 at 128x128 under a truncation setting that matches real-data Inception Score. FID fits Gaussians to Inception-v3 activations of real and 50,000 generated images and takes the Frechet distance, so the headline depends on truncation and on an ImageNet-trained network.",
+    "source_pages": [
+      "data/wiki/multimodal/biggan-large-scale-gan-training.md",
+      "data/wiki/multimodal/frechet-inception-distance-and-the-two-time-scale-update-rule.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-018",
+    "category": "multi-hop",
+    "query": "Compare a hidden-state probe that gates retrieval with a per-turn conversation gate: what access does each need and how good is the gate?",
+    "expected_answer": "Skill-RAG needs white-box hidden states and, after failed retrieval, routes among rewrite, decompose, focus or exit. RAGate is a per-turn binary classifier on KETOD with a GPT-2 backbone whose best F1 is only 0.4281.",
+    "source_pages": [
+      "data/wiki/rag/skill-rag-failure-state-aware-retrieval.md",
+      "data/wiki/rag/ragate-adaptive-augmentation-gate.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-019",
+    "category": "multi-hop",
+    "query": "What is the formal setting a deep Q-learner for Atari operates in, and how often is its target network refreshed?",
+    "expected_answer": "It is an MDP (S, A, P, R, gamma). In the 2015 DQN the target network is cloned from the Q-network every C = 10,000 parameter updates, alongside a 1M-frame replay memory.",
+    "source_pages": [
+      "data/wiki/llm/reinforcement-learning-foundations.md",
+      "data/wiki/llm/deep-q-network-target-network-and-experience-replay.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-mh-020",
+    "category": "multi-hop",
+    "query": "A judge eval reported zero graded cases even though the API key was present; why did it look like a skip, and what does an all-good fixture set measure anyway?",
+    "expected_answer": "The base class returned null on any error, so a 400 invalid_json_schema rejection (from a z.record schema) showed as nJudge 0 and read as judges skipped; gate on the graded count as well as pass rate. A positive-only fixture set measures recall, not precision.",
+    "source_pages": [
+      "data/wiki/eval/positive-only-judge-fixtures-measure-recall.md",
+      "data/wiki/infra/silent-failure-catalogue.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
   }
 ]

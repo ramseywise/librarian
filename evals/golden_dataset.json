@@ -1519,5 +1519,225 @@
     "negative": true,
     "reviewed_by": "ramseywise",
     "reviewed_on": "2026-12-26"
+  },
+  {
+    "id": "hold-sem-001",
+    "category": "context",
+    "query": "How can a model limited to a 4K working context handle very long documents by choosing per chunk whether to retrieve, append or move on?",
+    "expected_answer": "LC-Boost has a short-context LLM (GPT-3.5-turbo-16K held to 4K) loop over chunks, choosing among Retrieve, Move, Append, Merge, Answer and Aggregation actions. On multi-document QA it scored 56.4 against 49.1 for the next best baseline (DeepSeek-v2), though it did not win code completion.",
+    "source_pages": [
+      "data/wiki/context/lc-boost-short-context-long-tasks.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-002",
+    "category": "data-analytics",
+    "query": "Our revenue-per-buyer average jumped after two bad rows. Which summary statistic should I report instead of the mean?",
+    "expected_answer": "Report the median (or a trimmed mean). Among buyers the mean was 65.86, the 10% trimmed mean 46.81 and the median 37.38; two bad rows of 48,000 moved the mean to 161.25 but the median only to 37.45.",
+    "source_pages": [
+      "data/wiki/data-analytics/robust-summaries-for-skewed-metrics.md"
+    ],
+    "difficulty": "easy",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-003",
+    "category": "data-engineering",
+    "query": "consumer crashed between writing rows and committing offsets and we double-charged riders",
+    "expected_answer": "Writing then committing is at-least-once: in the 9-ride example with a crash at the second batch it produced 12 rows ($120) instead of 9. Writing output and offset atomically in one transaction gave exactly 9 rows ($90).",
+    "source_pages": [
+      "data/wiki/data-engineering/delivery-guarantees-and-effectively-once-processing.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-004",
+    "category": "data-science",
+    "query": "How do I set two score cutoffs for auto-pay, human review and auto-reject from the actual cost of each mistake?",
+    "expected_answer": "Derive them from priced costs: p_pay = (h+fr)/(ca+fr) and p_reject = (r(1-f)-h)/((1-c)a+r(1-f)). With costs of 150, 30 and 3 and a 90% catch / 2% false-flag reviewer the thresholds were 0.027 and 0.595, giving 3.312 per case against 5.802 for one threshold.",
+    "source_pages": [
+      "data/wiki/data-science/review-route-thresholds-from-priced-costs.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-005",
+    "category": "eval",
+    "query": "benchmark of graduate-level science questions that non-experts with web access still get wrong",
+    "expected_answer": "GPQA: questions written by 61 PhD contractors, in Extended (546), Main (448) and Diamond (198) sets. Experts scored 65% and non-experts 34% (spending 37 minutes on average); GPT-4 5-shot CoT scored 38.7%.",
+    "source_pages": [
+      "data/wiki/eval/gpqa.md"
+    ],
+    "difficulty": "easy",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-006",
+    "category": "frameworks",
+    "query": "Our ADK agent must be triggered by Pub/Sub and we need to roll back a bad release. Where should it be deployed?",
+    "expected_answer": "Cloud Run, which exposes a container endpoint (/invoke) for Pub/Sub, Eventarc and BigQuery triggers and rolls back with gcloud run services update-traffic ... --to-revisions=REV=100. Agent Engine is Python-only (fixed at 3.12), has no revision rollback and no batch support.",
+    "source_pages": [
+      "data/wiki/frameworks/adk/adk-deployment-patterns.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-007",
+    "category": "graph",
+    "query": "multi-agent medical QA where specialist agents debate until they all agree",
+    "expected_answer": "MedAgents runs five stages in which expert agents vote until unanimous (max 5 rounds) and a decision maker picks the answer. GPT-4 averaged 86.7 against 83.0 for CoT+SC and 80.6 zero-shot across nine datasets of 300 examples each.",
+    "source_pages": [
+      "data/wiki/graph/medagents-expert-consultation.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-008",
+    "category": "harness",
+    "query": "Why does adding more steps to an agent's scripted workflow eventually lower the success rate?",
+    "expected_answer": "Overall success is the product of per-stage recoverability, so extra rigid stages multiply in failure risk. On Terminal-Bench 2 the pass rate peaked at six steps (36 tasks, 50 episodes).",
+    "source_pages": [
+      "data/wiki/harness/stagewise-recoverability-harness-granularity.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-009",
+    "category": "infra",
+    "query": "trainable sparse attention with compressed, selected and sliding-window branches: what speedup at 64k context?",
+    "expected_answer": "Native Sparse Attention gates three branches (compressed, selected, sliding window). At 64k on A100 it was 9.0x faster forward and 6.0x backward than Triton FlashAttention-2, on a 27B-total, 3B-active MoE.",
+    "source_pages": [
+      "data/wiki/infra/native-sparse-attention.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-010",
+    "category": "llm",
+    "query": "What stops RL for desktop-control agents from plateauing during long training?",
+    "expected_answer": "Entropulse alternates RL with SFT on the successful rollouts once RL plateaus (around 180 steps, about 130,000 steps collected). ComputerRL also uses an API-GUI action space and step-level GRPO with a binary reward; 9B models reached 48.9 on OSWorld.",
+    "source_pages": [
+      "data/wiki/llm/computerrl-api-gui-agent-rl.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-011",
+    "category": "loop",
+    "query": "offline consolidation loop for an agent, triggered by time or error rate",
+    "expected_answer": "Sleep Learning pairs an online loop that appends immutable evidence with an offline loop triggered by time, trajectories, storage or error rate. Its five steps are trigger, orient, consolidate, validate, prune and re-index.",
+    "source_pages": [
+      "data/wiki/loop/sleep-learning.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-012",
+    "category": "mcp",
+    "query": "Is it safe to let an MCP tool take an approved boolean argument for human sign-off?",
+    "expected_answer": "No. An approved: bool argument on apply_candidate lets the agent approve itself (recorded as approved_by tool_call). Approval should be out-of-band, via the client's elicitation channel, fail closed, execute only what was previewed and re-check identity at execution, as in llmwiki's delete with confirm.",
+    "source_pages": [
+      "data/wiki/mcp/approval-outside-the-agents-arguments.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-013",
+    "category": "memory",
+    "query": "how do you classify agent memory by representation, purpose and lifecycle",
+    "expected_answer": "By form (token: flat, planar or hierarchical; parametric; latent), function (factual, experiential, working) and dynamics (formation, evolution, retrieval). Parametric memory is not inspectable, editable or deletable.",
+    "source_pages": [
+      "data/wiki/memory/memory-forms-taxonomy.md"
+    ],
+    "difficulty": "easy",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-014",
+    "category": "multimodal",
+    "query": "How little training does it take to connect a frozen vision encoder to an LLM with a single projection layer?",
+    "expected_answer": "MiniGPT-4 joins BLIP-2 to Vicuna with one linear layer. Stage 1 used about 5M pairs for 20,000 steps (about 10 hours on 4 A100s); stage 2 used 3,500 descriptions for 400 steps (about 7 minutes on one A100), cutting failed captions from 35% to 2%.",
+    "source_pages": [
+      "data/wiki/multimodal/minigpt-4-linear-projection-alignment.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-015",
+    "category": "programming",
+    "query": "wrapping a flaky third-party API so its exceptions do not leak through my code",
+    "expected_answer": "Wrap the third-party API in your own class and translate its errors into one exception type (for example LocalPort wrapping device errors as PortDeviceFailure). Raise exceptions rather than return codes, do not return or pass null, and do not pass a java.util.Map around.",
+    "source_pages": [
+      "data/wiki/programming/clean-code-error-handling-and-boundaries.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-016",
+    "category": "prompting",
+    "query": "why should a stop sequence start with a newline, and how do I know a completion was truncated?",
+    "expected_answer": "Leading a stop sequence with a newline (for example \\n#, or \\ndef and \\nclass for code) stops at a structural boundary rather than mid-line. A finish reason of length means the output was truncated.",
+    "source_pages": [
+      "data/wiki/prompting/stop-sequences-and-completion-anatomy.md"
+    ],
+    "difficulty": "easy",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-017",
+    "category": "rag",
+    "query": "How does a retrieval-augmented language model keep its document index fresh while the encoder is being trained?",
+    "expected_answer": "REALM treats the retrieved document as a latent variable and refreshes the MIPS index asynchronously about every 500 steps. A 30x staler index dropped recall@5 from 38.5 to 15.1.",
+    "source_pages": [
+      "data/wiki/rag/realm-retrieval-augmented-pretraining.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-018",
+    "category": "context",
+    "query": "load customer data into the assistant only after classifying what the customer wants",
+    "expected_answer": "Monzo's pattern lets the classified intent decide which data (for example transaction history) is loaded into context, across over 150 intents. Resolution on transaction queries was reported up 10 percentage points (self-reported, no baseline).",
+    "source_pages": [
+      "data/wiki/context/intent-gated-customer-context.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-019",
+    "category": "data-analytics",
+    "query": "regret bound for bandits with expert advice and what it costs in memory",
+    "expected_answer": "Exp4 has regret at most sqrt(2nk log M) for M experts, but needs memory of order M. Over a policy class Phi it is sqrt(2nk log|Phi|), far better than per-context Exp3 at 2*sqrt(n k |C| log k).",
+    "source_pages": [
+      "data/wiki/data-analytics/exp4-and-oracle-based-contextual-bandits.md"
+    ],
+    "difficulty": "hard",
+    "split": "holdout"
+  },
+  {
+    "id": "hold-sem-020",
+    "category": "data-engineering",
+    "query": "do strict quorums with w + r > n give linearizable reads?",
+    "expected_answer": "No. In a simulation with n=3, w=3, r=2, 22% of runs were non-linearizable (37% for n=5, w=5, r=3), while a single leader gave 0 of 5000.",
+    "source_pages": [
+      "data/wiki/data-engineering/linearizability-ordering-and-quorum-reads.md"
+    ],
+    "difficulty": "medium",
+    "split": "holdout"
   }
 ]
