@@ -27,7 +27,7 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 
 ## CLI
 
-- CLI: `librarian wiki stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|claim-support|compact-signals|week`,
+- CLI: `librarian wiki search|stats|snapshot|check|gaps|log|ask|graph|rename|relink|lint|verify|index-add|see-also|sync-check|claim-support|compact-signals|week`,
   `librarian ingest triage|lint-raw|overlap|precheck|closeout|mark|status|pending|stale|trace|withdraw|fields|provenance|migrate-keys|notion|linear|pdf`, `librarian scrape sessions|docs|repos|feeds|arxiv|youtube|bookmarks`,
   `librarian courses check|review`, `librarian feedback export|prune`, `librarian users add|list|invite|invites|promote`, `librarian keys create|list|revoke`,
   `librarian db upgrade|check|import-attempts|import-drill-log`, `librarian ops backup|restore|upgrade|schedule|list|prune-logs|prune-db`,

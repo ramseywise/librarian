@@ -68,7 +68,8 @@ published: 2026-12-01
 EOF
 ```
 
-Use today's date in the filename. This one is an invented example. Do not ingest it for real: it would put a made-up
+For a real source the date in the filename is the day you saved it. Keep this name here, so that the commands below
+match. This one is an invented example. Do not ingest it for real: it would put a made-up
 claim in the wiki.
 
 ### 3. Check the filename
@@ -179,7 +180,7 @@ Allow 10 minutes the first time, and longer for step 6, which depends on the mod
 | Date | Who | Step | What happened |
 |---|---|---|---|
 | 2026-12-26 | Agent run from a tracked-files-only clone (does not count as the human record the issue needs) | Whole page, steps 1 to 5 and the `check` and `status` commands of step 7 | Steps 1 to 5 ran as written. Step 6 not run (needs Claude Code). A fresh clone has no `data/raw/`, so `ingest lint-raw` failed until step 2. After step 2, `wiki lint` reported 2,102 blockers about sources not on disk. |
-|  |  |  |  |
+| 2026-12-30 | Agent run from a fresh `git clone` of main (34922ca5) with empty uv and Hugging Face caches, Apple M4 Pro, about 17 Mbps down. Accepted by the owner in place of a human tester (#283) | Steps 1 to 5, the `stop` route check, `wiki check` from step 7 | All ran as written; every command under 5 s after `uv sync` (1 m 18 s). Step 6 not run (needs Claude Code), so `Pending: 0`, `wiki verify` and `wiki lint` of step 7 were not run either. Stuck: nowhere. Step 2 says to use today's date in the filename, but the later commands hard-code 2026-12-26. Would have asked: what `/ingest` changes in `data/wiki/`, since step 6 is only described. |
 
 Last agent run: 2026-12-26, tracked-files-only clone (a fresh `git clone --no-hardlinks` of main plus `uv sync`). Ran: steps 1 to 5, the `stop` route check at the end of step 4 (exit 1, `secret:1`), and `wiki check` and `wiki lint` from step 7 (`0 blocker(s)`; lint 9 blockers, all open conflicts, with the dead-source note). Not run: step 6 (needs Claude Code), and the `Pending: 0` and `wiki verify` parts of step 7 (they depend on step 6).
 

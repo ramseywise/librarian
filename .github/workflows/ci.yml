@@ -404,13 +404,12 @@ jobs:
   audit:
     # Known vulnerabilities in what the lockfiles pin: Python from uv.lock (every extra, the dev
     # group included), the app's runtime dependencies from app/package-lock.json.
-    # Not blocking yet: `continue-on-error` keeps a new advisory from failing a PR that did not
-    # cause it. Read the job's log; make it blocking once it has stayed quiet for a while.
-    # revisit: 2027-02-01 — make blocking if green (20 of 20 runs green 2026-12-24 to 12-26)
+    # Blocking and a required check on main since 2026-12-30 (#281): 26 of 26 runs on main were
+    # green from 2026-12-24 to 12-30. A new advisory now fails a PR that did not cause it: upgrade
+    # the package, or add a dated --ignore-vuln line with the reason, as for pillow below.
     needs: changes
     if: needs.changes.outputs.python == 'true' || needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -2,7 +2,7 @@
 title: A2A Agent Protocol
 tags: [mcp, infra, concept]
 summary: Google's Agent-to-Agent open specification for inter-agent communication — task lifecycle, agent cards, and how it maps to LangGraph primitives.
-updated: 2026-12-26
+updated: 2026-12-30
 sources:
   - data/raw/claude-docs/playground/docs/archived/agentic-rag-copilot-research.md
   - data/raw/papers/2026-11-06-chen-2024-internet-agents.md
@@ -46,7 +46,7 @@ Google published the A2A (Agent-to-Agent) open specification in April 2025. It d
 
 The current official Python SDK (`a2aproject/a2a-python` at `42bd1b9e7dde`) defines eight task states: `submitted`, `working`, `input-required`, `auth-required`, `completed`, `failed`, `canceled` and `rejected` (`src/a2a/types/a2a_pb2.pyi:21-28`). Four of them are terminal: `completed`, `canceled`, `failed` and `rejected` (`src/a2a/utils/constants.py:47-54`).
 
-Earlier write-ups, including this page's original source, give a smaller set (`submitted → working → (input-required ←→ working) → completed | failed | cancelled`). It probably matches the 0.x spec, which the SDK still supports through `src/a2a/compat/v0_3/`. Only the SDK was read, not the specification text. See [[Conflicts]] (A2A task states, resolved 2026-12-26).
+Earlier write-ups, including this page's original source, give a smaller set (`submitted → working → (input-required ←→ working) → completed | failed | cancelled`). It probably matches the 0.x spec, which the SDK still supports through `src/a2a/compat/v0_3/`. Only the SDK was read, not the specification text. See the entry in `_conflicts.md` (A2A task states, resolved 2026-12-26).
 
 Tasks are long-lived. The caller can poll or receive a webhook. For SSE-streaming agents, `working` emits incremental updates.
 

@@ -6,6 +6,7 @@ arguments to that module's `main(argv)`, so `librarian wiki stats` and
 torch, fastapi) load only for the verbs that need them.
 
     librarian wiki stats|snapshot|check|gaps|log|ask   wiki health telemetry
+    librarian wiki search "QUERY" [--domain D] [--limit N] [--expand]   one search, printed
     librarian wiki graph|rename|relink|relink-eval       link graph, safe rename, link suggestions
     librarian wiki lint|verify|index-add|see-also      lint findings, orphan/index check, index insert,
                                                        append backlinks for new pages
@@ -77,6 +78,10 @@ GROUPS: dict[str, dict[str, Verb]] = {
                 "ask": "record an unanswered question",
             }.items()
         },
+        "search": Verb(
+            "librarian.retrieval.format:search_main",
+            help="one search from the command line, as the search_wiki tool answers it",
+        ),
         "graph": Verb("librarian.wiki.graph:main", help="hubs, bridges and clusters"),
         "rename": Verb("librarian.wiki.rename:main", help="rename a page and rewrite links"),
         "relink": Verb("librarian.wiki.relinker:main", help="suggest semantic links"),
