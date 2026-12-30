@@ -68,7 +68,8 @@ published: 2026-12-01
 EOF
 ```
 
-Use today's date in the filename. This one is an invented example. Do not ingest it for real: it would put a made-up
+For a real source the date in the filename is the day you saved it. Keep this name here, so that the commands below
+match. This one is an invented example. Do not ingest it for real: it would put a made-up
 claim in the wiki.
 
 ### 3. Check the filename

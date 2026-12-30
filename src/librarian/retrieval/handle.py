@@ -200,7 +200,14 @@ class IndexHandle:
                 # An index from an earlier run: compare contents once, then watch mtime and size.
                 con = self._con.cursor()
                 try:
-                    if not (index.stale_pages(con) or index.has_deleted_pages(con)):
+                    # Built before the embeddings extra was installed: no page changed, yet
+                    # every vector is missing, so refresh it too (found in the #283 run).
+                    unembedded = (
+                        embeddings.HAS_EMBEDDINGS
+                        and not embeddings.LOAD_ERROR
+                        and index.built_without_embeddings(con)
+                    )
+                    if not (unembedded or index.stale_pages(con) or index.has_deleted_pages(con)):
                         return
                 finally:
                     con.close()

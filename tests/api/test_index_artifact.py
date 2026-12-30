@@ -476,6 +476,50 @@ def test_a_touched_page_does_not_stop_the_refresh_of_an_edited_one(wiki: Path) -
     con.close()
 
 
+def test_dev_mode_embeds_an_index_built_before_the_extra_was_installed(
+    wiki: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """No page changed, so only the missing vectors say the index is out of date (#283)."""
+    monkeypatch.setattr(embeddings, "HAS_EMBEDDINGS", False)
+    text_only = artifact.build_artifact()
+    monkeypatch.setattr(embeddings, "HAS_EMBEDDINGS", True)
+
+    handle = IndexHandle(autobuild=True)
+    handle.start(wait=True)
+    assert handle.build_id != text_only.stem
+    con = handle.cursor()
+    assert not index.built_without_embeddings(con)
+    assert con.execute("SELECT count(*) FROM pages WHERE embedding IS NULL").fetchone() == (0,)
+    con.close()
+
+
+def test_dev_mode_keeps_a_text_only_index_while_the_model_cannot_load(
+    wiki: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(embeddings, "HAS_EMBEDDINGS", False)
+    text_only = artifact.build_artifact()
+    monkeypatch.setattr(embeddings, "HAS_EMBEDDINGS", True)
+    monkeypatch.setattr(embeddings, "LOAD_ERROR", "OSError: no network")
+
+    handle = IndexHandle(autobuild=True)
+    handle.start(wait=True)
+    assert handle.build_id == text_only.stem
+
+
+def test_wiki_search_prints_results_from_the_served_index(
+    wiki: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from librarian import cli
+
+    assert cli.main(["wiki", "search", "caching"]) == 1  # autobuild is off in tests: no index
+    assert "librarian index build" in capsys.readouterr().out
+    artifact.build_artifact()
+    assert cli.main(["wiki", "search", "caching", "--limit", "1"]) == 0
+    assert "Beta" in capsys.readouterr().out
+    assert not corpus.DB_PATH.exists()
+    assert retrieval.get_handle() is None
+
+
 def test_the_mcp_server_answers_while_the_index_builds(
     wiki: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

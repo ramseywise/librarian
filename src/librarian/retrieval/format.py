@@ -186,3 +186,34 @@ def search_text(query: str, domain: str = "", limit: int = 10, expand: bool = Fa
         body += expansion_section([r[0] for r in rows])
 
     return body + lessons
+
+
+def search_main(argv: list[str] | None = None) -> int:
+    """`librarian wiki search QUERY [--domain D] [--limit N] [--expand]`: one search, printed.
+
+    Reads the same index file the MCP server and the API serve, and builds or refreshes it
+    first when `LIBRARIAN_INDEX_AUTOBUILD` is on (the dev default), so the first call can take
+    as long as the first search through the server.
+    """
+    import argparse
+
+    from librarian.retrieval.handle import IndexHandle
+
+    ap = argparse.ArgumentParser(prog="librarian wiki search", description=search_main.__doc__)
+    ap.add_argument("query")
+    ap.add_argument("--domain", default="", help="a wiki directory, tag or course domain")
+    ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--expand", action="store_true", help="add pages one typed link away")
+    args = ap.parse_args(argv)
+
+    handle = IndexHandle(autobuild=get_settings().index_autobuild)
+    handle.start(wait=True)
+    if handle.state != "ready":
+        print(f"No search index ({handle.state}). Run `librarian index build`.")
+        return 1
+    index.set_handle(handle)
+    try:
+        print(search_text(args.query, domain=args.domain, limit=args.limit, expand=args.expand))
+    finally:
+        index.set_handle(None)
+    return 0

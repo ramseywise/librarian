@@ -179,3 +179,6 @@ logs/.*.lock
 # Papers and books are kept privately and never redistributed (data/courses/THIRD_PARTY.md).
 # To publish a PDF of your own, add an exception line for it.
 *.pdf
+
+# Charts the course labs write when run (chartstyle.py); rebuilt by `make smoke-labs`.
+data/courses/*/sources/images/

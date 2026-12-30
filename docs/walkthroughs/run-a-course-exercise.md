@@ -113,7 +113,7 @@ cd ../../../../..                    # back to the repo root
 grep -B8 'verified_by: "uv run' data/courses/*/*/practice/manifest.yaml | grep -E 'path:|runs_offline'
 ```
 
-That lists the exercises with a recorded `uv run` command. At the time of the agent run (2026-12-26) there were 67 such entries with `runs_offline: true`. Run one with `uv run <file>` from its `practice/`
+That lists the exercises with a recorded `uv run` command. On 2026-12-30 there were 74 such entries with `runs_offline: true` (67 on 2026-12-26). Run one with `uv run <file>` from its `practice/`
 folder, as in step 2. Some are slow: in the same run `ch07_data_generating_process.py` took about 107 s and
 `ch08_panel_data.py` about 151 s (cold cache, Mac laptop, through the command below), while `probability_puzzles.py`
 took 6.7 s.
@@ -124,8 +124,9 @@ To run a whole folder and check every exercise in it:
 make smoke-labs FOLDER=data-analytics/02-probability-and-statistics/practice
 ```
 
-Expect `4 of 4 labs passed`. The folder's fifth Python file, `chartstyle.py`, is a helper module for the charts
-that the manifest marks `pattern: other`, so it is not run. The last agent run took about 3 minutes with packages cached (3 min 12 s; the two slowest labs took 141 s and 192 s). The other kinds of practice (quizzes, flashcards,
+Expect `5 of 5 labs passed`: four Python files and the worked analysis `5-statistical-analysis.md`. The folder's
+fifth Python file, `chartstyle.py`, is a helper module for the charts that the manifest marks `pattern: other`, so it
+is not run. The run writes its charts to `data/courses/data-analytics/sources/images/`, which git ignores. The agent runs took 3 min 12 s with packages cached on 2026-12-26 (four labs then; the two slowest took 141 s and 192 s) and 2 min 32 s on 2026-12-30. The other kinds of practice (quizzes, flashcards,
 drills) are in the web app: see "Practise with the courses" in the [README](../../README.md), which also needs Node.js.
 How labs work, and which parts are not verified, is in [courses.md](../courses.md) under "Labs" and "Not verified".
 

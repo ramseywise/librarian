@@ -52,7 +52,7 @@ Expect nine lines, four of them entries and five of them tagged pages:
 ```
 
 The count will change as the owner resolves entries. Use the real list you get. The whole lint run ends with a line
-such as `lint: 9 blockers, 34 warnings, 3 notes` and exits with status 1 while any blocker remains.
+such as `lint: 9 blockers, 53 warnings, 3 notes` (measured 2026-12-30 on a fresh clone; the warning count grows with the wiki) and exits with status 1 while any blocker remains.
 
 This walk-through resolves the HumanEval entry, because it is short.
 
@@ -117,7 +117,7 @@ uv run librarian wiki lint 2>&1 | grep -i "conflict\|^lint"
 ```
 
 Expect the HumanEval entry and the `evalplus-humaneval-plus.md` page gone from the list, and the final line to read
-`lint: 7 blockers, 34 warnings, 3 notes` (two fewer blockers than before).
+`lint: 7 blockers, 53 warnings, 3 notes` (two fewer blockers than before; the warning count is whatever step 2 gave).
 
 **If the page is still listed,** the `conflict` tag is still in its frontmatter. **If the entry is still listed,**
 the status line must start exactly `**Status:** Resolved`.

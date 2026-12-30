@@ -45,14 +45,17 @@ The first search builds the index, and later starts reuse it. Measured on 2026-1
 macOS 26.6) with empty uv and Hugging Face caches (connection speed not measured), from a clean clone: `uv sync` took
 about 2 minutes, `uv sync --extra api` about 5 minutes, and the first text-only search through the MCP server took about
 37 seconds from process start to the answer. With `--extra api` the first search took about 2.5 minutes, including the
-one-time 175 MB model download and the index build; early calls answer that the index is still building, so try again
-shortly.
+one-time 175 MB model download and the index build; calls made before that finishes answer that the index is still
+building, so repeat the search after a minute or two.
 
 A second run on 2026-12-30 (same machine model, empty caches, about 17 Mbps down, an agent driving the MCP server with a
 script) took 1 m 18 s for `uv sync`, 19 s for the first text-only search and 1 m 23 s for `uv sync --extra api`. In that
-run the index had already been built text-only before the extra was installed, and it was not rebuilt on its own: every
-search came back headed `DEGRADED RETRIEVAL` until `uv run librarian mcp --rebuild` was run once (1 m 05 s). If you
-search before installing the extra, run that command afterwards.
+run the index had been built text-only before the extra was installed and was not rebuilt on its own: every search came
+back headed `DEGRADED RETRIEVAL` until `uv run librarian mcp --rebuild` was run once (1 m 05 s). Since then the server
+adds the missing embeddings itself the next time it starts (covered by a test, not yet repeated on a fresh clone);
+searches stay text-only for the minute or so that takes.
+
+To run one search without an agent: `uv run librarian wiki search "how to evaluate a RAG pipeline"`.
 
 Then ask your agent something like "search the librarian wiki for how to evaluate a RAG pipeline".
 
