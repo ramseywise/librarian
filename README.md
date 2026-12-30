@@ -48,6 +48,12 @@ about 2 minutes, `uv sync --extra api` about 5 minutes, and the first text-only 
 one-time 175 MB model download and the index build; early calls answer that the index is still building, so try again
 shortly.
 
+A second run on 2026-12-30 (same machine model, empty caches, about 17 Mbps down, an agent driving the MCP server with a
+script) took 1 m 18 s for `uv sync`, 19 s for the first text-only search and 1 m 23 s for `uv sync --extra api`. In that
+run the index had already been built text-only before the extra was installed, and it was not rebuilt on its own: every
+search came back headed `DEGRADED RETRIEVAL` until `uv run librarian mcp --rebuild` was run once (1 m 05 s). If you
+search before installing the extra, run that command afterwards.
+
 Then ask your agent something like "search the librarian wiki for how to evaluate a RAG pipeline".
 
 | Tool | What it does |
