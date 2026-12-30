@@ -189,8 +189,8 @@ something that cannot be undone.
   `uv run --project ~/workspace/guacamayo telemetry --issue-status librarian#<N> <backlog|refinement|blocked|ready|in-progress|in-review>`
 - **The commit message ends with `Closes #N`** when every done item is met, or `Part of #N`
   when something is left (the rest is commented on the issue, which stays open). `make ship`
-  copies that line into the pull request, and the `pr-issue-link` check fails a pull request
-  with neither. Never `gh issue close`: the merge closes the issue and the board moves it to Done.
+  copies that line into the pull request; nothing in CI checks for it, so a pull request with
+  neither merges and closes no issue. Never `gh issue close`: the merge closes the issue and the board moves it to Done.
 
 ## Session handover
 

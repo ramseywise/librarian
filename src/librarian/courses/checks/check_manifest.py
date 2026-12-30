@@ -19,6 +19,8 @@ Each entry under `examples:` has these keys, one per line:
     verification_note  required when verified_by is none and the example ships a test
     licence            course, unrecorded, or a licence named in THIRD_PARTY.md (the path must appear there)
     depth              optional: intro, core or deep, the depth the lab works at (courses/path.py PRACTICE)
+    needs              optional: list of paths, relative to practice/, the example reads and does not make (an
+                       untracked dataset, an earlier lab's output); smoke-labs skips it while one is missing
 
 Checks, one line per problem, exit 1 on any:
 - the schema and the enum values;
@@ -75,7 +77,7 @@ REQUIRED = (
     "verified_by",
     "licence",
 )
-OPTIONAL = ("verification_note", "depth")
+OPTIONAL = ("verification_note", "depth", "needs")
 EXEMPT = {
     "README.md",
     "readme.md",  # the librarian mirror lower-cases README.md
@@ -258,6 +260,13 @@ def check_pillar(
             problems.append(f"{tag}: language {e['language']!r} not in {sorted(LANGUAGES)}")
         if "depth" in e and e["depth"] not in DEPTHS:
             problems.append(f"{tag}: depth {e['depth']!r} not in {list(DEPTHS)}")
+        needs = e.get("needs")
+        if "needs" in e and (
+            not isinstance(needs, list)
+            or not needs
+            or not all(isinstance(n, str) and n.strip() for n in needs)
+        ):
+            problems.append(f"{tag}: needs must be a non-empty list of paths")
         if "runs_offline" in e and not isinstance(e["runs_offline"], bool):
             problems.append(f"{tag}: runs_offline must be true or false")
         vb = e.get("verified_by")

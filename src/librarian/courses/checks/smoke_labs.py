@@ -4,6 +4,16 @@
 Each lab runs with `uv run --script` in a temporary copy of the folder, so charts and other output files never touch
 the working tree. MPLBACKEND=Agg stops matplotlib opening windows.
 
+The copy sits at `<scratch>/<module>/<practice>`, and the module's other folders and the course's other
+modules are linked beside it, so a lab that reads `../../<other module>/practice/...` or puts a sibling
+practice folder on `sys.path` finds it. Those are links to the real folders: a lab that writes into a
+sibling folder writes into the working tree.
+
+A `.py` lab with no inline script header (`# /// script`) is run with the packages its imports name, the
+way a notebook is. A lab whose manifest entry says `runs_offline: false` (it needs the network or an API
+key at run time) is reported as skipped unless `--include-online` is given. A lab whose manifest
+entry lists `needs` (files it reads and does not make) is skipped while one of them is missing.
+
     librarian courses check smoke-labs data-analytics/06-applied-analyses/practice --pattern 'ch[0-9]*.py' --timeout 600
 
 The labs themselves are not imported into data/courses/ (only their readmes are), so a folder that is not on disk
@@ -13,7 +23,7 @@ Folders under data/courses/private/ are refused.
 Notebook-style labs (manifest `language: jupyter`, a `.md` file with python fences) run too: their python
 fences are extracted (IPython magics, `!shell` lines and bare shell lines such as `ls` are stripped), written
 to a scratch dir and run with the packages their imports name. An entry with `runs_offline: false` is
-reported as skipped unless `--include-online` is given. Directory-style jupyter entries (a folder of
+skipped the same way. Directory-style jupyter entries (a folder of
 `.ipynb` files) are out of scope.
 """
 
@@ -150,11 +160,88 @@ def extract_python(markdown: str) -> str:
     return "\n\n".join(cells) + "\n"
 
 
-def packages_for(code: str) -> list[str]:
-    """Third-party packages the code's top-level imports name (stdlib and local names left out)."""
+def packages_for(code: str, local: frozenset[str] = frozenset()) -> list[str]:
+    """Third-party packages the code's imports name; stdlib names and the `local` modules are left out."""
     names: set[str] = set(re.findall(r"^\s*(?:import|from)\s+([A-Za-z_]\w*)", code, re.MULTILINE))
-    third: list[str] = sorted(n for n in names if n not in sys.stdlib_module_names)
+    third: list[str] = sorted(
+        n for n in names if n not in sys.stdlib_module_names and n not in local
+    )
     return [_PACKAGES.get(n, n) for n in third]
+
+
+_HEADER_RE = re.compile(r"^# /// script\s*$", re.MULTILINE)
+
+
+def has_script_header(code: str) -> bool:
+    """Whether the file declares its own dependencies (PEP 723 inline script metadata)."""
+    return bool(_HEADER_RE.search(code))
+
+
+def local_modules(folder: Path) -> frozenset[str]:
+    """Module names a lab can import from disk: this folder's and the sibling practice folders'."""
+    names = {p.stem for p in folder.glob("*.py")} | {p.name for p in folder.iterdir() if p.is_dir()}
+    names |= {p.stem for p in folder.parent.parent.glob(f"*/{folder.name}/*.py")}
+    return frozenset(names)
+
+
+def online_labs(folder: Path) -> set[str]:
+    """`.py` files the manifest marks `runs_offline: false`: they need the network or a key to run."""
+    try:
+        data = yaml.safe_load((folder / "manifest.yaml").read_text())
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return set()
+    out: set[str] = set()
+    for entry in (data.get("examples") if isinstance(data, dict) else None) or []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            continue
+        parts = Path(entry["path"]).parts
+        is_lab = len(parts) == 2 and parts[0] == folder.name and parts[1].endswith(".py")
+        if is_lab and entry.get("runs_offline") is False:
+            out.add(parts[1])
+    return out
+
+
+def missing_needs(folder: Path) -> dict[str, list[str]]:
+    """Labs whose manifest `needs` names a path that is not there: {lab: [missing paths]}.
+
+    `needs` lists files a lab reads but does not make, relative to the practice folder: a dataset
+    that is fetched and not tracked, or the output of an earlier lab.
+    """
+    try:
+        data = yaml.safe_load((folder / "manifest.yaml").read_text())
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return {}
+    out: dict[str, list[str]] = {}
+    for entry in (data.get("examples") if isinstance(data, dict) else None) or []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            continue
+        parts = Path(entry["path"]).parts
+        needs = entry.get("needs")
+        if len(parts) != 2 or parts[0] != folder.name or not isinstance(needs, list):
+            continue
+        missing = [n for n in needs if isinstance(n, str) and not (folder / n).exists()]
+        if missing:
+            out[parts[1]] = missing
+    return out
+
+
+def scratch_copy(folder: Path, tmp: Path) -> Path:
+    """Copy `folder` to `<tmp>/course/<module>/<practice>` and link its neighbours beside it.
+
+    The module's other entries and the course's other modules become symlinks, so relative paths out
+    of the practice folder resolve as they do in the tree. Only the practice folder itself is a copy.
+    """
+    module = tmp / "course" / folder.parent.name
+    work = module / folder.name
+    shutil.copytree(folder, work, ignore=shutil.ignore_patterns("__pycache__"))
+    for real, scratch in ((folder.parent, module), (folder.parent.parent, module.parent)):
+        if real == real.parent:  # the filesystem root has no neighbours worth linking
+            continue
+        for entry in real.iterdir():
+            link = scratch / entry.name
+            if not link.exists() and not link.is_symlink():
+                link.symlink_to(entry, target_is_directory=entry.is_dir())
+    return work
 
 
 def notebook_labs(folder: Path) -> dict[str, bool]:
@@ -213,15 +300,35 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not labs and not notebooks:
         print(f"no labs match {args.pattern or '*'} in {args.folder}")
         return 2
-    uv = ["uv", "run", *(["--offline"] if args.offline else []), "--script"]
+    offline_flag = ["--offline"] if args.offline else []
+    online = set() if args.include_online else online_labs(folder)
+    unmet = missing_needs(folder)
+    local = local_modules(folder)
     with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp) / "labs"
-        shutil.copytree(folder, work, ignore=shutil.ignore_patterns("__pycache__"))
+        work = scratch_copy(folder, Path(tmp))
         with ThreadPoolExecutor(args.jobs) as pool:
-            futures = [pool.submit(run_lab, lab, [*uv, lab], work, args.timeout) for lab in labs]
+            futures = []
+            skipped_nb: list[Result] = []
+            for lab in labs:
+                if lab in online:
+                    skipped_nb.append(Result(lab, "skipped", 0.0, "runs_offline: false"))
+                    continue
+                if lab in unmet:
+                    why = "needs " + ", ".join(unmet[lab]) + " (not in this checkout)"
+                    skipped_nb.append(Result(lab, "skipped", 0.0, why))
+                    continue
+                code = (folder / lab).read_text(encoding="utf-8", errors="replace")
+                if has_script_header(code):
+                    cmd = ["uv", "run", *offline_flag, "--script", lab]
+                else:
+                    # No header of its own: give it what its imports name, as for a notebook.
+                    cmd = ["uv", "run", "--no-project", *offline_flag]
+                    for pkg in packages_for(code, local):
+                        cmd += ["--with", pkg]
+                    cmd += ["python", lab]
+                futures.append(pool.submit(run_lab, lab, cmd, work, args.timeout))
             scratch = Path(tmp) / "notebooks"
             scratch.mkdir()
-            skipped_nb: list[Result] = []
             for name, offline in sorted(notebooks.items()):
                 if not offline and not args.include_online:
                     skipped_nb.append(Result(name, "skipped", 0.0, "runs_offline: false"))
@@ -229,8 +336,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 code = extract_python((folder / name).read_text(encoding="utf-8"))
                 script = scratch / f"{Path(name).stem.replace('-', '_')}.py"
                 script.write_text(code, encoding="utf-8")
-                cmd = ["uv", "run", "--no-project", *(["--offline"] if args.offline else [])]
-                for pkg in packages_for(code):
+                cmd = ["uv", "run", "--no-project", *offline_flag]
+                for pkg in packages_for(code, local):
                     cmd += ["--with", pkg]
                 futures.append(
                     pool.submit(run_lab, name, [*cmd, "python", str(script)], work, args.timeout)

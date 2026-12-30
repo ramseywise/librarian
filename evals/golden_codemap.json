@@ -1,6 +1,6 @@
 {
  "_note": "Codemap retrieval golden set (issue #293). Hand-written; each expected line range was read in a checkout of `pinned_commit`. A hit is a result in the same repo and rel_path whose line range overlaps an expected range. `name` goes to find_symbol, `query` to semantic_find_symbol; the fused method is reciprocal rank fusion of the two (k=60). Categories: exact = `name` is the whole symbol name; partial = a fragment of it.",
- "pinned_commit": "329ce677617aa1f382e4875225c9d80622b10816",
+ "pinned_commit": "c4e2e3504c00d75f8bcaf20b0bee61c7133c040e",
  "repo": "librarian",
  "note": "Hand-written; every expected range read at the pinned commit (see run_codemap_eval --verify-ranges).",
  "cases": [
@@ -145,8 +145,8 @@
     {
      "repo": "librarian",
      "rel_path": "src/librarian/wiki/leak_check.py",
-     "start_line": 113,
-     "end_line": 170
+     "start_line": 120,
+     "end_line": 177
     }
    ]
   },
@@ -593,8 +593,8 @@
     {
      "repo": "librarian",
      "rel_path": "src/librarian/tools/codemap/watch.py",
-     "start_line": 107,
-     "end_line": 123
+     "start_line": 110,
+     "end_line": 126
     }
    ]
   },

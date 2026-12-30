@@ -13,7 +13,10 @@ Moved from CLAUDE.md. Runbooks are in [ops/](ops/); what is deployed is in [stat
 - **Lab run** (`.github/workflows/lab-run.yml`): on the 1st of each month, `smoke-labs` over every
   data-analytics and data-science practice folder. A failed run opens one issue labelled `lab-run` (or comments on
   the open one) and the next green run closes it. Run it by hand with `result: failure`, then `result: success`, to
-  see the issue open and close. Not yet run on GitHub when this line was written (2026-12-27).
+  see the issue open and close. The runner skips a lab marked `runs_offline: false` and a lab whose manifest
+  `needs` lists a file the checkout lacks (an untracked dataset, another lab's output), and runs a lab with no
+  PEP 723 header with the third-party packages it imports. First scheduled run failed in eight folders (#308);
+  after the fixes all eight passed on a tracked-files-only copy on the dev Mac (2026-12-28), not yet on GitHub.
 - **Content releases** (`src/librarian/release/`): a `content/*` tag runs `.github/workflows/content-release.yml`
   (checks, all eval-gate arms, then `librarian release build` inside the image, which refuses any `private/` path)
   and uploads `content-<sha>.tar.zst`, its `.sha256`, then `latest`. With `LIBRARIAN_RELEASE_URL` set the API

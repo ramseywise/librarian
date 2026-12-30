@@ -56,7 +56,9 @@ def test_golden_dataset_loads() -> None:
     entries = load_golden_dataset(str(GOLDEN_PATH))
     # 125 since 2026-11-10: the 25 entries whose source pages went private (patterns, meta,
     # projects, interview) moved to the gitignored evals/private/golden_dataset.json.
-    assert len(entries) == 126, f"expected 126 entries, got {len(entries)}"
+    # 146 since 2026-12-28: 20 holdout entries (#304), reported but never gated or tuned on.
+    assert len(entries) == 146, f"expected 146 entries, got {len(entries)}"
+    assert sum(e.split == "holdout" for e in entries) == 20
     assert sum(e.negative for e in entries) == 10
     assert (
         sum(len(e.source_pages) > 1 for e in entries) >= 12
@@ -476,4 +478,5 @@ def test_oracle_eval_passes_floors() -> None:
     assert report.mean_reciprocal_rank >= MRR_FLOOR, (
         f"MRR {report.mean_reciprocal_rank:.3f} below floor {MRR_FLOOR}"
     )
-    assert report.n_entries == 116  # 126 entries minus the 10 negatives
+    assert report.n_entries == 116  # 126 dev entries minus the 10 negatives
+    assert report.n_holdout == 20  # reported beside the gated numbers, never in them

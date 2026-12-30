@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10,<3.14"
-# dependencies = ["numpy", "pandas", "matplotlib", "scipy", "pymc-marketing==1.3.0", "nutpie"]
+# dependencies = ["numpy", "pandas", "matplotlib", "scipy", "pymc-marketing==1.3.0", "arviz<1.4", "nutpie"]
 # ///
 """Chapter 9: where should next quarter's budget go, and what is a new customer worth?
 
