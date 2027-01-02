@@ -1,8 +1,10 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib", "pymc>=6", "arviz"]
+# dependencies = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib", "pymc>=6", "arviz", "numba>=0.64"]
 # # pymc has a floor because pytensor caps numpy: without it, a new numpy makes uv fall back to pymc 5,
 # # which does not import with the current arviz.
+# # numba (which pytensor imports) has a floor for the same reason: each numba release caps numpy, and
+# # without the floor uv pairs the newest numpy with an old numba beta that has no cap and cannot import it.
 # ///
 """Chapter 7: which segment's effect is real, and how far should you trust it?
 
