@@ -249,3 +249,4 @@ answer traces to the memory that caused it. See [[Evaluating Context]].
 - [[Memory Curse Expanded Recall]] — related
 - [[Scroll Event Log and Eviction Index]] — instance-of
 - [[PRO-LONG Programmatic Memory]] — instance-of
+- [[Memory Placement in the Prompt]] — extends (system instructions or conversation history)

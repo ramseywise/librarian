@@ -213,16 +213,29 @@ Every pillar has a README, `references.md`, `notes/` written as chapters, `slide
 | data-engineering | Cloud and cluster code illustrative; zoomcamps not re-run |
 | data-science | See its [known gaps](../../../../data-science/README.md#known-gaps) |
 | programming | None |
+| nonprofit | No deck, labs or quiz; Academy videos not read (lesson pages only) |
 
 Remaining across subjects: run every notebook offline or label it (check 3), and tag drills with
 `concepts` (check 5). `make chapter-check PILLAR=<path>` checks the chapters.
 
 ## Structure decisions
 
-The curriculum is **structurally frozen** as of 2026-10-28: the six subjects and their pillars are the
-full set. New material goes into an existing pillar; a new top-level folder or pillar needs a reason
+The curriculum is **structurally frozen** as of 2026-10-28: the seven subjects (six until 2027-01-02)
+and their pillars are the full set. New material goes into an existing pillar; a new top-level folder or pillar needs a reason
 written here first. The freeze is relaxed in one direction only: a new pillar is added when the
 readings triage finds a body of sources with no home.
+
+**Decision 2027-01-02: `nonprofit/` added as a seventh subject, with one pillar,
+`01-ai-for-nonprofit-leaders`.** The 2027-01-02 ingest compiled 32 public wiki pages on nonprofit
+work (AI fluency, AI use policy, data handling, fundraising, communications, programmes, team
+rollout, community organising) into `data/wiki/nonprofit/`, and no subject could hold them: the
+other six assume the reader writes code, and this reader does not. The subject has no prerequisite
+and is not on Paths A to E; it is Path F. The pillar follows the chapter standard with one reading
+changed: the worked example in each concept section is a request, a template or a worked table in a
+`text` fence, with the check a person makes on the result, not code. No recorded model output is
+shown. The organising and public-narrative pages (Ganz) are used where a chapter needs them and not
+taught in their own right; a second pillar for them is undecided. The course id is `nonprofit`, the
+id of its wiki area in `src/librarian/wiki/areas.py`. It has no deck, labs or quiz yet.
 
 **Decision 2026-11-02: LLMs from scratch moves to generative-ai as pillar 09.** It was filed as a
 second pillar 04 beside agentic frameworks, so it takes the next free number and reads after 01 LLM

@@ -2,7 +2,7 @@
 title: "Auditing Selection Rates With Intervals and Intersections"
 tags: [data-science, classical-ml, pattern]
 summary: "Report impact ratios with counts and delta-method intervals, never as a pass mark; small groups can read anything, and margins can all clear 0.8 while a pre-chosen crossing fails."
-updated: 2026-11-20
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/data-science--01-classical-ml--notes--15-fairness-in-automated-scoring.md
 ---
@@ -58,3 +58,4 @@ Estimating B's ratio (truth 0.469): likeliest group per person 0.469 (luck; over
 - [[Slicing Errors With Correction and the Rate Identity]] — related
 - [[Label Bias, Proxies and the Cost of Mitigation]] — extends
 - [[Delta Method for Ratio Metrics]] — prerequisite-for
+- [[Data Science Ethical Checklist]] — related (project-level questions on discriminatory features)

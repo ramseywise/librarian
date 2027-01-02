@@ -2,7 +2,7 @@
 title: AGENTS.md Context File Evaluation
 tags: [harness, concept]
 summary: A study of repository context files (AGENTS.md, CLAUDE.md) on SWE-bench Lite and a new benchmark, CtxBench; the files did not significantly raise success and raised cost by about 20%.
-updated: 2026-11-08
+updated: 2027-01-02
 sources:
   - data/raw/papers/2026-11-06-gloaguen-2026-evaluating-agents-md.md
 ---
@@ -44,3 +44,4 @@ The authors suggest omitting LLM-generated files for now, and keeping human-writ
 - [[Natural-Language Agent Harnesses]] — related
 - [[Harness Handbook Behavior-Organized Map]] — related
 - [[Codified Context Three-Tier Infrastructure]] — related
+- [[Claude Code Getting Started]] — related (beginner advice on writing CLAUDE.md)

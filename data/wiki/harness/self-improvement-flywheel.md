@@ -37,3 +37,4 @@ ZenML's July 2025 write-up of 287 LLMOps case studies argues that every sustaine
 - [[GenAI Maturity Model for Agentic Systems]] — prerequisite-for
 - [[Cheap-First Gating and Model Cascades]] — related (router trained from a production flywheel)
 - [[User Feedback Loops]] — related (source of the correction signal)
+- [[Agent Quality (Google Whitepaper)]] — alternative-to (its Agent Quality Flywheel turns production failures into regression tests)

@@ -29,6 +29,7 @@ AREAS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         "AI Engineering",
         ("prompting", "context", "harness", "loop", "graph", "infra", "mcp", "multimodal"),
     ),
+    ("nonprofit", "Nonprofit", ("nonprofit",)),
 )
 
 

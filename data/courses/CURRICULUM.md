@@ -15,6 +15,10 @@ By working through a path in this program, you will be able to:
 5. Explain how LLMs work and build retrieval, agentic, evaluation, and observability systems around them.
 6. Engineer AI applications that are testable, secure, cost-aware, and suitable for production use.
 
+One course is for people who lead organisations that use these tools and do not build them. Its outcome stands apart from the six above:
+
+7. Decide where AI belongs in an organisation's work, set the data and policy rules for it, and lead a team's adoption.
+
 ## How to use this curriculum
 
 Each subject is organised as a course workbook. A pillar is a unit; its notes are chapters, slides are lecture and recall material, and practice folders contain drills and labs. Work through a unit in this rhythm:
@@ -37,6 +41,7 @@ Librarian can present these same materials as lessons, decks, practice, and prog
 | Data engineering | Build the storage, ingestion, transformation, quality, serving, and governance systems that data products rely on. | Python and SQL; data analytics recommended, not required | [Syllabus](data-engineering/_course.md) |
 | Generative AI | Understand LLMs; build retrieval, agents, evaluation, observability, alignment, and applications. | Python helps; data and ML enrich the later units | [Syllabus](generative-ai/_course.md) |
 | AI engineering | Build reliable AI products through prompt, context, harness, loop, graph, inference, multimodal, and safety engineering. | Generative-AI fundamentals | [Syllabus](ai-engineering/_course.md) |
+| AI for nonprofit leaders | Decide what to hand to an AI tool, how to ask and check, which data stays out, what the policy says, and how to roll it out to a team. No code. | None | [Syllabus](nonprofit/_course.md) |
 
 ## Role map
 
@@ -105,6 +110,14 @@ Choose by the job you want. *Core* is what the role does daily, and *awareness* 
 
 This broad path is intentionally iterative: return to earlier courses as later projects reveal gaps.
 
+### Path F: Nonprofit leader
+
+**Goal:** use AI well in a nonprofit and lead a team that uses it, without writing code.
+
+1. [AI for nonprofit leaders](nonprofit/_course.md): the whole course, in order. It has no prerequisite and is not part of Paths A to E.
+
+A member of staff who then wants to build goes on to Path D.
+
 ## Portfolio standard
 
 Completion is demonstrated by artifacts, not by reading alone. A well-rounded portfolio includes:
@@ -113,6 +126,8 @@ Completion is demonstrated by artifacts, not by reading alone. A well-rounded po
 - a reproducible analysis with uncertainty, a decision memo, and an honest visualisation;
 - a predictive-model or data-engineering project with validation and monitoring evidence;
 - an LLM application with an evaluation set, traces or measurements, a safety boundary, and an explanation of trade-offs.
+
+On Path F the portfolio is different: a delegation map for one function, data rules a new member of staff could follow, an AI use policy with an owner and a review date, and a pilot plan with a measure of success.
 
 Choose artifacts that match your path; the subject syllabi define the unit-level standard.
 

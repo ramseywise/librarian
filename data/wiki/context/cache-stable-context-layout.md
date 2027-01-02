@@ -1,8 +1,8 @@
 ---
 title: Cache-Stable Context Layout
-tags: [context, context-management, infra, pattern]
+tags: [context, context-management, infra, pattern, conflict]
 summary: "Once prompt caching carries real money, byte-stability of the prefix becomes an architectural constraint — the usual cache breakers (timestamps, per-request config, reordered tools, sliding windows, per-request few-shot) and the three design moves that keep the key stable (cache-boundary ordering, byte-aligned sub-agents, frozen tool-result replacements)."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-another-419-case-stud-e3edc1dc.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--02-context-anatomy.md

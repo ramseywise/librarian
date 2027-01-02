@@ -2,8 +2,9 @@
 title: HITL Annotation Pipeline
 tags: [eval, judges, concept]
 summary: Human-in-the-loop annotation workflow for conversation data — two-queue structure (random + edge case), inter-annotator agreement as quality gate, and feedback routing to eval dataset vs failure taxonomy.
-updated: 2026-11-19
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-quality.md
   - data/raw/papers/2026-11-05-veselovsky-2023-artificial-artificial-artificial-intelligence.md
   - data/raw/linear/2026-04-24-evaluation-and-improvement.md
   - data/raw/claude-docs/playground/docs/archived/librarian-stack-audit.md
@@ -83,6 +84,10 @@ Before LLM judge scores drive quality decisions, calibrate them against human la
 This is critical for edge cases — judge prompts trained on average-case behavior may not generalize to failure modes.
 
 See [[RAG Evaluation]] for the full judge suite architecture.
+
+## Reviewer interface (Google whitepaper)
+
+Google's [[Agent Quality (Google Whitepaper)]] (read from an unofficial mirror copy) recommends a two-panel reviewer interface, conversation on the left and the agent's reasoning steps on the right, with inline tags such as "bad plan" or "tool misuse", and dashboards that aggregate the tags. It advises wiring a thumbs-down to capture the full conversation trace and put it in the review queue automatically.
 
 ## Crowd labels may not be human-written
 

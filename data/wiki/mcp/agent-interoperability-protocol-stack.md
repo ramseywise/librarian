@@ -2,10 +2,11 @@
 title: Agent Interoperability Protocol Stack
 tags: [mcp, infra, concept]
 summary: "The five open protocols standardizing agent integration — MCP for data, A2A for agent-to-agent, A2UI for generative UI, AP2 and UCP for machine-to-machine commerce — and why the layer exists at all."
-updated: 2026-10-30
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/generative-ai--03-agentic-foundations--agents-google-adk.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--agents-google-adk.md
+  - data/raw/pdfs/google-kaggle-whitepaper-introduction-to-agents.md
 ---
 
 # Agent Interoperability Protocol Stack
@@ -38,6 +39,8 @@ implementations — [[MCP Protocol]] and [[A2A Agent Protocol]] cover them in de
 appears in working systems ([[Multi-Agent Orchestration Patterns]] documents an A2UI MCP
 translation layer). AP2 and UCP are the newest and least proven; treat them as direction
 rather than as available infrastructure.
+
+Google's [[Introduction to Agents (Google Whitepaper)]] (November 2025, read from a mirror copy) adds two boundaries' worth of detail. Agent-to-UI has several routes: tools that control the UI (MCP UI), event passing with optional shared state (AG UI), and generated interfaces over A2A messages (A2UI). For money it names x402 alongside AP2; see [[Agent Payment Protocols AP2 and x402]]. It separates MCP, for transactional requests, from A2A, typically for further problem solving.
 
 ## MCP adoption notes
 
@@ -79,3 +82,4 @@ assuming them.
 - [[Multi-Agent Orchestration Patterns]] — instance-of (A2UI applied in a working system)
 - [[A2UI Protocol]] — extends (A2UI message model, versions and failure modes in depth)
 - [[Agent Communication Protocol Taxonomy]] — related (a nine-protocol classification and layered-stack forecast)
+- [[Tool and Agent Registries]] — extends (cataloguing what MCP and A2A expose)

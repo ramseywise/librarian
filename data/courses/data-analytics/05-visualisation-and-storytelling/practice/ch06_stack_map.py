@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11,<3.14"
-# dependencies = ["numpy", "pandas", "pyarrow", "scikit-learn", "plotly", "kaleido", "altair", "bokeh", "folium", "holoviews", "datashader", "matplotlib"]
+# dependencies = ["numpy", "pandas", "pyarrow", "scikit-learn", "plotly", "kaleido", "altair", "bokeh", "folium", "holoviews", "datashader", "matplotlib", "numba>=0.60"]
+# # numba has a floor because datashader needs it and each numba release caps numpy: without the floor,
+# # a new numpy makes uv fall back to a numba from 2021 that does not build on this Python.
 # ///
 """Chapter 6: which JavaScript each Python library sends, what a figure weighs, and colour for categories.
 Run: uv run ch06_stack_map.py   The PNG export needs Chrome for kaleido."""

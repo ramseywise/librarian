@@ -2,7 +2,7 @@
 title: Context Compaction
 tags: [context, context-management, llm, agents, concept]
 summary: Transforming a large interaction history into a smaller continuation state — the technique that separates an agent that dies at the window limit from one that runs for hours.
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--05-compression-compaction.md
   - data/raw/claude-docs/playground/docs/support-agents/invocation-flow.md
@@ -14,6 +14,7 @@ sources:
   - data/raw/web/2026-12-26-repo-audits-part-3.md
   - data/raw/web/2026-12-26-repo-audits-part-1.md
   - data/raw/web/2026-12-26-repo-audits-part-2.md
+  - data/raw/pdfs/google-kaggle-whitepaper-context-engineering-sessions-and-memory.md
 ---
 
 # Context Compaction
@@ -171,6 +172,8 @@ can also be learned: a model trained to call `compact()` itself beat a fixed len
 at the same 16K budget (38.0% vs 28.8% on SWE-bench Verified, self-reported), while prompting
 alone barely got the action used ([[Learned Proactive Compaction]]).
 
+Google's whitepaper on sessions and memory (read from a mirror copy) groups triggers three ways: **count-based** (a token or turn threshold, which it calls often good enough), **time-based** (a background job after inactivity, for example 15 or 30 minutes) and **event-based** (a task, sub-goal or topic has concluded). It adds two operating rules for expensive steps such as recursive summarisation: run them asynchronously and persist the result so it is not recomputed, and record which events a summary covers so the originals are not sent again.
+
 ## API-Level Support
 
 OpenAI's Responses API exposes compaction directly: after appending output items, drop
@@ -246,3 +249,4 @@ Manus (self-reported, via a ZenML summary of a webinar) orders reduction by reve
 - [[Context Warning Hook, Debounced and Advisory]] — related
 - [[Compaction Must Not Split a Tool Call from Its Result]] — extends
 - [[Step-Windowed Observation Clearing]] — extends
+- [[Agent Sessions]] — prerequisite-for

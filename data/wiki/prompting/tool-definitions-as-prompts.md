@@ -1,10 +1,11 @@
 ---
 title: Tool Definitions as Prompts
-tags: [prompting, mcp, pattern]
+tags: [prompting, mcp, pattern, conflict]
 summary: Function calling is still document completion — schemas are rendered into the system message (TypeScript-style in one vendor's format, with some JSON-schema constraints silently dropped), so every name, description and enum is prompt text steering a chain of hierarchical classifiers; validate constraints and gate side effects in code.
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--01-prompt-engineering--notes--05-tools-and-function-calling.md
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-tools-and-interoperability-with-mcp.md
 ---
 
 # Tool Definitions as Prompts
@@ -49,7 +50,9 @@ writing a prompt.**
 | Errors that teach | "`date` must be YYYY-MM-DD", not a stack trace, so the retry is right |
 
 Reinforce routing in the system prompt ("prefer the knowledge base before web search")
-when tools are close in purpose.
+when tools are close in purpose. Google's whitepaper on agent tools says instead that instructions
+should describe actions, not specific tools, and should not restate tool documentation
+([[Agent Tools and Interoperability with MCP (Google Whitepaper)]]; unresolved, see `_conflicts.md`).
 
 ## Gate in code, not the prompt
 
@@ -86,3 +89,4 @@ regenerating from that point — a derailed conversation becomes a quick correct
 - [[Prompts as Document Completion]] — prerequisite-for
 - [[TypeScript for AI Apps]] — instance-of (the tool loop and zod tool schemas in TS)
 - [[Runtime Validation with Zod]] — related (one schema gives the type, the validation and the tool definition)
+- [[Building With The Claude API Course]] — related (module 3 teaches tool schemas and message blocks)

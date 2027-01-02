@@ -2,8 +2,9 @@
 title: LLM-as-Judge Evaluation
 tags: [eval, judges, llm, pattern]
 summary: A separate LLM scoring outputs against a rubric — the approach for subjective quality where exact matching fails, requiring calibration against human grades and recommended as a complement to golden-set grading rather than a replacement.
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-quality.md
   - data/raw/papers/2026-11-05-luong-2025-towards-robust-mathematical-reasoning.md
   - data/raw/claude-docs/ai-project-template/skills/project-discovery/reference/eval-approaches.md
   - data/raw/claude-docs/akira/docs/research/2026-09-03-divergence-since-waslosheute-mvp.md
@@ -140,6 +141,12 @@ agentic judge itself. Trained and cheaper variants are on [[J1 Reinforcement-Lea
 [[Prometheus 2 Evaluator Models]] and [[JEV-as-a-Judge Cascade]]; a logprob-weighted scorer is
 [[LLM-as-a-Verifier]].
 
+The pattern of pointing an agent at another agent's execution trace has its own page, [[Agent-as-a-Judge]].
+
+## Vendor guidance: force a choice (Google)
+
+Google's [[Agent Quality (Google Whitepaper)]] (read from an unofficial mirror copy) advises preferring pairwise comparison to single scores when comparing two agent versions: run both on one evaluation set, have a strong model pick A, B or tie with a rationale returned as JSON, and track the win, loss and tie rate. It argues that a high win rate is a far more reliable signal of improvement than a small move in a noisy 1-5 score, and shows no data for this. The tip does not mention answer order; see [[LLM Judge Biases]] for position bias. It also suggests treating automated similarity metrics as a cheap first CI gate read as trends (a drop in average BERTScore on a golden set from 0.8 to 0.6 is its illustration), escalating to judges or people afterwards.
+
 ## Human-evaluation replacement and a survey's own experiment (2023-2025)
 
 Chiang and Lee (ACL 2023) gave text-davinci-003 and ChatGPT the same instructions, samples and 1-5 Likert questions that human evaluators get, and compared them with three English teachers on 200 human-written and 200 GPT-2-medium stories (WritingPrompts) and on adversarial-attack text. In their setup text-davinci-003 gave human-written stories higher grammaticality ratings than GPT-2 stories, as the teachers did, and cost less (self-reported). Its per-story agreement with teachers was strongest on relevance and weakest on grammaticality. Lowering temperature to 0 slightly lowered ratings but kept the ordering, and a persona or an explain request changed grammaticality and cohesiveness ratings by under 0.1. Limits: only two tasks, English, three teachers, two instruction variants; ChatGPT ran through its web interface, one sample each, with scores read manually; Kendall tau against the teachers was only 0.12 to 0.22 on grammaticality, cohesiveness and likability; the models are deprecated, and the authors call LLMs unsuitable for factual tasks.
@@ -163,6 +170,8 @@ Cui et al. (400 pairs, 3 student annotators, ties counted, chance level 33%, sel
 Iusztin and Labonne generate one sampled answer per prompt (temperature 0.8) from three 8B models on 334 test prompts from the llmtwin split, then score accuracy and style on 1-3 scales with a GPT-4o-mini judge and average (self-reported). Llama-3.1-8B-Instruct scores highest on accuracy, the SFT and DPO versions of TwinLlama are about equal to each other, and the DPO version has the best style while Llama-3.1-8B-Instruct is lowest, described as verbose and formal. The authors credit the accuracy edge to Llama's larger post-training data, which they did not test. The setup has one judge, no seeds, no human agreement check and no confidence intervals, and the judge and the data-generation model are both from the GPT-4o-mini family. The authors advise multiple judges and combined metrics against judge bias, and ground-truth answers in the prompt when available. The chapter's own summary lists relevance, coherence and conciseness as the judged criteria, which does not match the accuracy and style used in the case study; the extraction flags this as an internal inconsistency.
 
 ## See Also
+- [[Agent-as-a-Judge]] — extends (an agent judging the whole execution trace)
+- [[Outside-In Agent Evaluation]] — related (where judges sit in a two-stage agent evaluation)
 - [[Generative Search Engine Verifiability Audit]] — related (human audit of citation support)
 - [[PaperBench]] — related (a judge validated against human leaf labels)
 - [[DataSpace]] — related (a model-free table comparison used instead of a judge)

@@ -2,8 +2,9 @@
 title: Execution Boundaries and Guardrails
 tags: [llm, agents, infra, concept]
 summary: "Sandboxes (the isolation ladder and identity sandbox), hooks, and permission gates with declared timeouts — the controls that cannot be argued with, governed by one rule: encode constraints rather than documenting them, and constrain the process as well as the outcome."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-introduction-to-agents.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--04-execution-boundaries.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--04-execution-boundaries.md
   - data/raw/web/2026-12-26-repo-audits-part-3.md
@@ -177,6 +178,15 @@ execution, *exactly as you would validate a request from an external client*. Se
 
 Related: **PII is redacted before logging** and never passed to unapproved third-party
 endpoints. **Traces are a security surface as much as a debugging one.**
+
+### Rules outside the model, then models watching the model
+
+Google's [[Introduction to Agents (Google Whitepaper)]] (November 2025, read from a mirror copy) states the same split as two layers of defence in depth:
+
+1. **Deterministic guardrails** outside the model's reasoning: a policy engine that, in its examples, blocks any purchase over $100 or requires user confirmation before calling an external API.
+2. **Reasoning-based defences:** adversarial training, and small guard models that review a proposed plan before execution.
+
+For Google's ADK it describes (self-reported) checks inside each tool's own logic that refuse out-of-policy actions whatever the model asks, a `before_tool_callback` that validates call parameters against agent state, reusable plugins such as a cheap "Gemini as a Judge" screening inputs and outputs for injection and harmful content, and Model Armor as an optional managed screening service for injection, jailbreaks, PII leakage and malicious URLs. No detection rates are given.
 
 ## Rollback
 

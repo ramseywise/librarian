@@ -45,6 +45,7 @@ AI Engineering:
   - `data/wiki/mcp/` — Model Context Protocol, tool schemas, A2A
   - `data/wiki/infra/` — Deployment, observability, caching, security, production hardening
   - `data/wiki/multimodal/` — Image, video and audio models: generation (GANs, diffusion, text-to-image and video), vision-language models and multimodal understanding, vision and speech encoders, embodied and robot policies built on them
+  - `data/wiki/nonprofit/` — Running a nonprofit and its teams: community organizing and public narrative, fundraising and grants, communications, program, volunteer and finance work, and AI fluency, AI use policy and data handling for nonprofit staff
 
 Private (gitignored, never committed, never on the map, never in `_index.md`; same page format, still compiled and queryable locally):
 
@@ -85,6 +86,7 @@ Private (gitignored, never committed, never on the map, never in `_index.md`; sa
 | `context-management` | Prefix caching, session compaction, history pruning, context windows |
 | `interview` | Coding-interview patterns, algorithms, system design, prep material (private only) |
 | `multimodal` | Image, video and audio generation, vision-language models, multimodal encoders and benchmarks |
+| `nonprofit` | Nonprofit leadership and operations: organizing, public narrative, fundraising, communications, programs, AI fluency and AI policy for staff |
 
 ## Domains index
 

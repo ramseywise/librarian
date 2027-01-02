@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib", "pymc", "arviz"]
+# dependencies = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib", "pymc>=6", "arviz"]
+# # pymc has a floor because pytensor caps numpy: without it, a new numpy makes uv fall back to pymc 5,
+# # which does not import with the current arviz.
 # ///
 """Chapter 7: which segment's effect is real, and how far should you trust it?
 
@@ -55,7 +57,11 @@ def three_estimates(df):
     """No pooling, complete pooling and partial pooling, one number per market."""
     fit = smf.mixedlm("y ~ 1", df, groups="market").fit(reml=True)
     groups = sorted(df["market"].unique())
-    partial = np.array([fit.fe_params["Intercept"] + fit.random_effects[g].iloc[0] for g in groups])
+    try:
+        effects = np.array([fit.random_effects[g].iloc[0] for g in groups])
+    except ValueError:      # REML put the between-market variance at zero, so every market gets the overall mean
+        effects = np.zeros(len(groups))
+    partial = fit.fe_params["Intercept"] + effects
     none = df.groupby("market")["y"].mean().to_numpy()
     complete = np.full_like(none, df["y"].mean())
     return none, complete, partial, fit

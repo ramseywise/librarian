@@ -1,9 +1,10 @@
 ---
 title: Trajectory Over Outcome
-tags: [eval, agent-eval, agents, concept]
+tags: [eval, agent-eval, agents, concept, conflict]
 summary: "Why an agent has to be scored on the path and not just the answer — a correct output from a lucky trajectory is a latent failure, and routing and stopping point are the two decisions an outcome score cannot see."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-quality.md
   - data/raw/articles/2026-07-19-evaluating-ai-agents-deeplearning.md
   - own-prose
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--06-evaluating-agents.md
@@ -170,12 +171,19 @@ Albada (*Building Applications with AI Agents*, O'Reilly 2025, chapter 9) scores
 
 The chapter's illustrative deployment criterion for a support agent is 95% tool recall or better on refund and cancellation scenarios, and a regression in multi-turn tests blocks promotion; no measurement sits behind the figure.
 
+## Where Google's whitepaper agrees and differs
+
+Google's [[Agent Quality (Google Whitepaper)]] (read from an unofficial mirror copy) states "The Trajectory is the Truth": an agent's logic, safety and efficiency show in the whole path, not the final answer. Its quality metrics include **trajectory adherence**, whether the agent followed the intended path or "ideal recipe" and called the right tools in the right order, which is stricter than the invariant rule above. Its [[Outside-In Agent Evaluation]] order also says a 100% end-to-end score may end the work; that point is in conflict with this page (`_conflicts.md`, 2027-01-02). The paper reports no experiments.
+
 ## Limits
 
 - Learning LangChain ch. 10's SQL agent dataset has 5 examples and no judge-agreement figures; its JavaScript order check does not test order.
 The chapter runs no experiments and all its numbers are illustrative. Its code listing scores recall and precision as 1.0 when no calls are expected, even if the agent called tools anyway, and its example evaluation row has an input order that does not match the order in the expected refund call (A89268 against A12345). The code listings are truncated in the extraction.
 
 ## See Also
+- [[Outside-In Agent Evaluation]] — contradicts (allows stopping on a perfect outcome score)
+- [[Agent-as-a-Judge]] — extends (an agent grading the recorded path)
+- [[Agent Quality (Google Whitepaper)]] — related
 - [[Goal-Directedness Measure]] — related (compares subtask capability with composite-task use)
 - [[MedBrowseComp]] — related
 - [[CLI Agent Failure Timeline]] — related (failure traced step by step in coding-agent runs)

@@ -2,7 +2,7 @@
 title: Workflow Permissions and Credential Persistence
 tags: [infra, pattern]
 summary: "Set an empty or read-only permissions block at the top of every GitHub Actions workflow and grant per job, turn off persisted checkout credentials where the job does not push, and lint the workflows on every PR."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
@@ -17,3 +17,4 @@ Notes: the repository-level default token permission may already be read-only, i
 - [[CI Guards That Cannot Fail]] — related
 - [[Dependency Cooldown Window]] — related (supply-chain hygiene)
 - [[Gate Dependabot Auto-Merge on Branch Protection]] — related
+- [[GitHub Actions]] — prerequisite-for

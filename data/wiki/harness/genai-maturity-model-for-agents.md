@@ -42,3 +42,4 @@ The useful part is the rule of starting small and escalating on evidence. It is 
 - [[MLOps Maturity Levels and CT vs CI/CD]] — related (a maturity ladder in a neighbouring field)
 - [[Agentic Coordination Patterns Catalog]] — extends
 - [[Robustness and Fault-Tolerance Pattern Ladder]] — extends
+- [[Agentic System Taxonomy (Levels 0-4)]] — alternative-to

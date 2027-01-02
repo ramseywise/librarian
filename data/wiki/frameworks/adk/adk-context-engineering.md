@@ -1,8 +1,8 @@
 ---
 title: ADK Context Engineering
-tags: [frameworks, adk, context-management, pattern]
+tags: [frameworks, adk, context-management, pattern, conflict]
 summary: How the ADK samples repo manages context — SKILL.md pattern, three skill-loading strategies, static vs dynamic instruction, and history compaction.
-updated: 2026-12-18
+updated: 2027-01-02
 sources:
   - data/raw/claude-docs/playground/docs/archived/adk-samples-patterns-analysis.md
   - data/raw/claude-docs/playground/docs/archived/rag-agent-template-research.md
@@ -17,6 +17,7 @@ sources:
   - data/raw/claude-docs/playground/skills/a2ui-workspace/iteration-2/benchmark.md
   - data/raw/claude-docs/playground/skills/a2ui-workspace/iteration-3/benchmark.md
   - data/raw/claude-docs/playground/skills/a2ui-workspace/iteration-2/eval-debug-blank-screen/with_skill/outputs/response.md
+  - data/raw/pdfs/google-kaggle-whitepaper-context-engineering-sessions-and-memory.md
 ---
 
 # ADK Context Engineering
@@ -133,6 +134,19 @@ app = App(
     ),
 )
 ```
+
+**Conflict:** Google's whitepaper "Context Engineering: Sessions, Memory" (read from a mirror copy) says `EventsCompactionConfig` triggers after a configured number of *turns* (its example: `compaction_interval=5, overlap_size=1`), against the "every N events" comment above. See `_conflicts.md`.
+
+The same paper shows a lighter option that limits what is sent to the model without changing stored events, here keeping the last 10 turns and the latest user query:
+
+```python
+from google.adk.plugins.context_filter_plugin import ContextFilterPlugin
+
+app = App(name="hello_world_app", root_agent=agent,
+          plugins=[ContextFilterPlugin(num_invocations_to_keep=10)])
+```
+
+For long-term memory it pairs `PreloadMemoryTool` (load every turn) with `LoadMemoryTool` (the model asks), covered in [[Memory as a Tool]].
 
 ADK also supports context caching for large system prompts (prefix caching equivalent):
 
@@ -269,3 +283,5 @@ The skill `description` field is the only thing Claude reads when deciding wheth
 - [[MCP Protocol]]
 - [[A2UI Protocol]] — related (the protocol the a2ui skill benchmark measured)
 - [[Tool Masking]] — related (per-agent tool surface narrowing)
+- [[Agent Sessions]] — prerequisite-for
+- [[Memory as a Tool]] — related (ADK's built-in memory tools)

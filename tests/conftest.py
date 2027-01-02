@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import copy
 import os
+import threading
+import time
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 from types import SimpleNamespace
@@ -30,6 +32,30 @@ def pytest_configure(config: pytest.Config) -> None:
     os.environ.setdefault("LIBRARIAN_INDEX_AUTOBUILD", "0")
     # Open mode, whatever token .env holds for `make app`; tests that need one set it.
     os.environ.setdefault("LIBRARIAN_API_TOKEN", "")
+
+
+# Seconds the whole session waits for background threads before it exits.
+THREAD_DRAIN_S = 20.0
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    """Wait for the app's daemon threads before the interpreter shuts down.
+
+    The index build, the query-cache priming and the catalog retry run on daemon threads, inside
+    DuckDB. Python 3.12 kills a daemon thread the next time it asks for the GIL during shutdown, and
+    when that unwinds through C++ the process aborts with "terminate called without an active
+    exception" (exit 134) after every test has passed: `ci / test` on 2026-12-27 and 2027-01-02.
+    A thread still alive after the wait is named, so a repeat of the crash says which one.
+    """
+    me = threading.current_thread()
+    deadline = time.monotonic() + THREAD_DRAIN_S
+    daemons = [t for t in threading.enumerate() if t.daemon and t is not me]
+    for thread in daemons:
+        thread.join(max(0.0, deadline - time.monotonic()))
+    left = sorted(t.name for t in daemons if t.is_alive())
+    reporter = session.config.pluginmanager.get_plugin("terminalreporter")
+    if left and reporter is not None:
+        reporter.write_line(f"daemon threads still running at exit: {', '.join(left)}")
 
 
 @pytest.fixture(autouse=True)

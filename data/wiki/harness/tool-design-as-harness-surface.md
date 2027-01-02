@@ -1,8 +1,8 @@
 ---
 title: Tool Design as Harness Surface
-tags: [llm, agents, mcp, concept]
+tags: [llm, agents, mcp, concept, conflict]
 summary: "Tools are designed for a reader with no docs and no follow-up question — capability form and granularity, the five-section contract whose negative sections do the work, parameter fidelity, output discipline, and the four gating questions that decide confirmation, retry, and serialization."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-blog-llmops-in-production-287-more-case-studies-8b3ccf41.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--03-tool-design.md
@@ -14,6 +14,7 @@ sources:
   - data/raw/papers/2026-11-08-prompt-engineering-for-generative-ai-ch06-autonomous-agents-memory-tools.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
   - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-tools-and-interoperability-with-mcp.md
 ---
 
 # Tool Design as Harness Surface
@@ -302,6 +303,17 @@ Four accounts from the [[ZenML LLMOps Database]] summary post, each the company'
 - **Server design can bloat context.** A consultancy warns that a poorly designed MCP server can bloat the context window and "destroy agent reasoning", so a standard connector can be worse than a purpose-built one ([[MCP Server Architecture Patterns]]). A separate company, an accounting platform, declined MCP for production because all its data is internal and it sees security questions as unresolved.
 
 For narrowing the fields a tool shows, see [[Tool Masking]].
+
+## Google's tool best practices (November 2025 whitepaper)
+
+Guidance with no measurements, from [[Agent Tools and Interoperability with MCP (Google Whitepaper)]] (read from an unofficial mirror copy).
+
+- **Publish tasks, not API calls.** A tool names an action the agent takes for the user; a thin wrapper over an enterprise API with tens or hundreds of parameters is the mistake to avoid. Avoid multi-step "multi-tools" unless a frequent workflow makes one clearly more efficient, and then document it fully.
+- **Names are audit records.** `create_critical_bug_in_jira_with_priority` rather than `update_jira` helps selection and also makes tool-call logs readable.
+- **Describe actions, not tools, in the instructions.** Say "create a bug to describe the issue", not "use the create_bug tool"; do not restate tool documentation or dictate the sequence of calls; do document how one tool's side effect feeds another. This sits uneasily with the system-prompt routing advice elsewhere in the wiki (see `_conflicts.md`).
+- **Keep large results out of the context.** For example, write a big query result to a temporary table and return the table name, or use a framework store such as ADK's Artifact Service (self-reported, Google).
+- **Schemas do two jobs:** more documentation for the model and a runtime check for the application.
+- **Errors carry the next step,** for example "No product data found for product ID XXX. Ask the customer to confirm the product name, and look up the product ID by name to confirm you have the correct ID."
 
 ## Limits
 

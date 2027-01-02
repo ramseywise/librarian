@@ -2,11 +2,12 @@
 title: Memory Store Operations
 tags: [memory, infra, reference]
 summary: "Running a memory store in production — caching and async indexing for latency, memory hit rate as the metric that says whether memory is earning its cost, and the deletion requirement that makes memory a compliance surface rather than a cache."
-updated: 2026-11-09
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--memory.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--memory.md
   - data/raw/papers/2026-11-08-lakshmanan-hapke-genai-design-patterns-ch08-addressing-constraints.md
+  - data/raw/pdfs/google-kaggle-whitepaper-context-engineering-sessions-and-memory.md
 ---
 
 # Memory Store Operations
@@ -121,6 +122,17 @@ E of [[Memory Lifecycle]]. Worth noting that the stale-context mitigation says *
 while maintaining version history**, not delete: the same rollback-friendly property,
 arrived at again from the operations side.
 
+## Generation as a background service
+
+Google's whitepaper on sessions and memory (read from a mirror copy) gives the production shape: the agent pushes raw data with a non-blocking call, the memory manager queues and processes it (possibly after a period of inactivity), persists the result, and the agent reads the store on later turns. Online generation suits freshness; offline batches suit loading history.
+
+- **Concurrency:** transactions or optimistic locking when several events modify one memory, at the price of queuing or throttling; a message queue to buffer bursts.
+- **Failures:** retry LLM calls with exponential backoff and send persistent failures to a dead-letter queue.
+- **Multi-region:** the authors argue replication must be handled inside the memory system, since consolidation needs one transactionally consistent view.
+- **Privacy:** isolate per user or tenant with ACLs, offer opt-out and deletion, redact PII, validate and sanitise before committing (against memory poisoning), and anonymise any procedural memory shared across users.
+
+The paper says managed services such as Agent Engine Memory Bank should help with these (self-reported, Google).
+
 ## Four memory types and Mem0 (Pattern 28)
 
 Chapter 8 divides long-term memory into working (current session), episodic (all messages stored and searched, mostly by recency), procedural (system instructions and user-profile attributes) and semantic (content-based). The authors advise preferring semantic over episodic memory since fetching raw messages costs latency and debugging cache misses is hard (their claim, no data). Practices: cap working memory by tokens while keeping whole message pairs and the system prompt; save memories from a background thread; deploy Mem0 as its own service. The Mem0 example embeds with text-embedding-3-small (1536 dimensions) into ChromaDB with gpt-4o-mini at temperature 0.1.
@@ -135,3 +147,4 @@ Limits of this section:
 - [[Agent Security Risk Taxonomy]] — related (memory poisoning, R4, at the write path)
 - [[Observability and Runtime Patterns]] — related (tracing the memory lookup span)
 - [[Designed Memory vs Raw-Record Search]] — alternative-to (evidence that a searchable verbatim record can beat an extracted store)
+- [[Memory Provenance and Trust]] — related (tracking lineage so derived data can be deleted)

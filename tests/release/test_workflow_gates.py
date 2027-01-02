@@ -76,15 +76,17 @@ def _revisit_date(workflow: str, name: str) -> date | None:
     return None
 
 
-@pytest.mark.parametrize(("workflow", "name", "_job"), _advisory_jobs() or [("-", "-", {})])
-def test_continue_on_error_jobs_have_a_future_revisit_date(
-    workflow: str, name: str, _job: dict
-) -> None:
-    if workflow == "-":
-        pytest.skip("no continue-on-error job")
-    when = _revisit_date(workflow, name)
-    assert when is not None, f"{workflow}:{name} has continue-on-error and no `# revisit: DATE`"
-    assert when >= date.today(), f"{workflow}:{name} revisit date {when} has passed"
+def test_continue_on_error_jobs_have_a_future_revisit_date() -> None:
+    # One test over every advisory job, not one case per job: with no advisory job left it passes
+    # instead of skipping, and `test-extras` fails on any skip outside tests/known_skips.txt.
+    problems = []
+    for workflow, name, _job in _advisory_jobs():
+        when = _revisit_date(workflow, name)
+        if when is None:
+            problems.append(f"{workflow}:{name} has continue-on-error and no `# revisit: DATE`")
+        elif when < date.today():
+            problems.append(f"{workflow}:{name} revisit date {when} has passed")
+    assert not problems, "\n".join(problems)
 
 
 ROOT = WORKFLOWS.parents[1]

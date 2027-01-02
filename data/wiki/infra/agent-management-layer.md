@@ -2,8 +2,9 @@
 title: Agent Management Layer
 tags: [infra, eval, agents, reference]
 summary: "The six systems a production agent needs beyond the agent itself — evals, fallback/escalation, drift monitoring, HITL checkpoints, audit logging, handoff protocol — argued as 60% of the deployment, not 10%."
-updated: 2026-10-30
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-prototype-to-production.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--eval-harness.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--agent-harness.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--eval-harness.md
@@ -22,6 +23,8 @@ detectable from uptime.
 
 > Organizations that treat agent deployment as a build-and-ship exercise will spend the next
 > six months doing manual cleanup on failures they could have prevented.
+
+Google's *Prototype to Production* whitepaper (November 2025, read from a mirror copy) puts a related figure on effort: roughly 80% goes on infrastructure, security and validation rather than the agent's core intelligence, which it says it observes with customers (self-reported, no sample or method). It measures effort, not the share of the deployed system, so the two numbers are not directly comparable.
 
 ## The six
 
@@ -102,3 +105,4 @@ across a boundary the graph does not own.
 - [[Production Hardening Patterns]] — related (system-specific checklist under this generic frame)
 - [[Graph Engineering]] — related (handoff protocol as an edge contract across an ownership boundary)
 - [[Safeguards Architecture — Five Protection Layers]] — related (fallback and escalation as defence layers)
+- [[AgentOps Lifecycle]] — related (Google's account of the same surrounding work)

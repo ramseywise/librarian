@@ -334,3 +334,4 @@ Atomic pages: [[Harness Subsystem Attribution]] · [[Dynamic Tool Discovery]] ·
 - [[hook-fail-open-contract-test]] — related
 - [[skill-file-size-cut-at-compaction]] — related
 - [[Plan State Door File]] — extends
+- [[Introduction to Agents (Google Whitepaper)]] — related (a vendor's model, tools, orchestration and runtime view of the same system)

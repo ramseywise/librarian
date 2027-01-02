@@ -2,7 +2,7 @@
 title: Agent Security Risk Taxonomy
 tags: [infra, agents, reference]
 summary: "The sixteen agentic security risks grouped into five families — behavioral, security, operational resilience, multi-agent collusion, and human oversight — plus the architectural claim that mitigations belong in the component that owns the risk rather than in a central supervisory layer."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--agents-guardrails.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--agents-guardrails.md
@@ -141,3 +141,4 @@ wherever the property being checked is mechanically decidable.
 - [[Diffusion Model Training-Data Extraction]] — related (privacy attack)
 - [[Bounded Web Fetch Deadline and Decoded Size Cap]] — extends
 - [[Private Address Exceptions as Exact Origins]] — extends
+- [[Agent Security Response: Contain, Triage, Resolve]] — extends (incident handling once a risk materialises)

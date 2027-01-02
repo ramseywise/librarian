@@ -2,8 +2,9 @@
 title: "Agent Identity Model: User, Agent, Session"
 tags: [harness, agents, concept]
 summary: "Authorizing an agent's actions needs three identity components, not user identity alone: the user(s), the agent, and the session; with governance (quarantine, per-tool disable) enforced at runtime outside the agent (Oso, self-reported)."
-updated: 2026-12-18
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-introduction-to-agents.md
   - data/raw/web/2026-12-18-www-zenml-io-llmops-database-production-ready-agent-behavior-637812a1.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
 ---
@@ -17,6 +18,18 @@ Oso, a vendor of an authorization service for B2B applications, argues (in a tal
 | **User(s)** | Whose request this is. Plural, because agents serve group chats, multi-participant Slack threads, or whole organizations asynchronously |
 | **Agent** | Agents need different permissions than their users: a support agent can issue refunds an end user must not; some actions are barred to agents that a user could do. Also needed for audit attribution that an agent, not a person, acted |
 | **Session** | Anything with a persistent context window. Authorization can depend on the sequence of events in it, which is what [[Session Tainting]] uses |
+
+## The agent as its own principal (Google)
+
+Google's [[Introduction to Agents (Google Whitepaper)]] (November 2025, read from a mirror copy) argues the same need for an agent identity from the IAM side. An agent is a third class of principal, distinct from both the user who invoked it and the developer who built it:
+
+| Principal | Authentication | Note |
+|---|---|---|
+| Users | OAuth or SSO | Autonomous and responsible for their actions |
+| Agents | SPIFFE | Delegated authority, act on behalf of users |
+| Service accounts | IAM | Fully deterministic applications and containers, not responsible for actions |
+
+With a cryptographically verifiable identity each agent gets its own least-privilege grant (the paper's example: a sales agent may read and write the CRM while an HR onboarding agent is denied), which contains the blast radius of a compromised agent. Policies (authorization, separate from authentication) should cover agents, their tools, other internal and remote agents, and the context they may share. The paper does not cover the session dimension above.
 
 ## Three stages the talk frames
 

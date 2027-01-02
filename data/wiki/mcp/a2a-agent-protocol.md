@@ -2,8 +2,9 @@
 title: A2A Agent Protocol
 tags: [mcp, infra, concept]
 summary: Google's Agent-to-Agent open specification for inter-agent communication — task lifecycle, agent cards, and how it maps to LangGraph primitives.
-updated: 2026-12-30
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-prototype-to-production.md
   - data/raw/claude-docs/playground/docs/archived/agentic-rag-copilot-research.md
   - data/raw/papers/2026-11-06-chen-2024-internet-agents.md
   - data/raw/papers/2026-11-06-ren-2025-anemoi.md
@@ -51,6 +52,18 @@ Earlier write-ups, including this page's original source, give a smaller set (`s
 Tasks are long-lived. The caller can poll or receive a webhook. For SSE-streaming agents, `working` emits incremental updates.
 
 **Message modalities:** text, files (base64 or URL reference), structured data (JSON) — not just strings. An agent can return a chart spec, a file download, or a Pydantic model.
+
+## Google's operational guidance (November 2025)
+
+From *Prototype to Production* (read from a mirror copy; [[AgentOps Lifecycle]]). Google originated A2A and makes ADK, so statements about how easy ADK makes it are self-reported.
+
+- The paper says A2A is "now governed by the Linux Foundation".
+- **MCP or A2A:** use MCP for a tool or resource with structured inputs and outputs ("Do this specific thing"), A2A to delegate a goal to an agent that plans and keeps state ("Achieve this complex goal"). They layer: agents collaborate over A2A and each uses MCP for its own tools.
+- **A2A or local sub-agent:** A2A suits formal cross-team integrations that need a durable service contract; tightly coupled work inside one application is often better served by local sub-agents.
+- **Two requirements before adopting it:** distributed tracing, with a trace ID on every request across agents, and a persistence layer for task progress and transactional integrity.
+- **In ADK:** `to_a2a(root_agent, port=8001)` (`google.adk.a2a.utils.agent_to_a2a`) wraps an agent, generates its Agent Card and returns an app to serve with uvicorn. `RemoteA2aAgent(name=..., description=..., agent_card=<url ending /.well-known/agent-card.json>)` (`google.adk.agents.remote_a2a_agent`) consumes one and can sit in a root agent's `sub_agents` beside local ones.
+
+Cataloguing agents by their cards is covered in [[Tool and Agent Registries]].
 
 ## LangGraph ↔ A2A Mapping
 
@@ -105,3 +118,5 @@ Playground has three agents: researcher, presenter, cartographer. Currently they
 - [[Coordination Network Measurement in Multi-Agent Coding]] — related (measured message traffic between agents)
 - [[Aegean Stability-Horizon Consensus]] — related (consensus among agents)
 - [[Agent Communication Protocol Taxonomy]] — related
+- [[Agent Payment Protocols AP2 and x402]] — extends (signed payment mandates over agent-to-agent)
+- [[Tool and Agent Registries]] — extends (discovery across many Agent Cards)

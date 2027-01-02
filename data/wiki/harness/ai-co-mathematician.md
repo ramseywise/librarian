@@ -30,3 +30,4 @@ A 2026 preprint describes an interactive workbench for open-ended mathematics re
 - [[Verification Loops]] — related
 - [[Multi-Agent Failure Modes at Scale]] — related (false consensus)
 - [[Agent Laboratory and mle-solver]] — related
+- [[Google AI Co-Scientist]] — alternative-to

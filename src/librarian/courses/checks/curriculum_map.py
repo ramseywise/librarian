@@ -70,6 +70,7 @@ SUBJECTS = (
     "data-science",
     "generative-ai",
     "ai-engineering",
+    "nonprofit",
 )
 SKIP_PARTS = {"practice", "sources", "slides", "checkpoints", "__pycache__", ".ipynb_checkpoints"}
 INFO_KINDS = {

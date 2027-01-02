@@ -73,3 +73,4 @@ migration cost) — passing tests says nothing about the last.
 - [[Loop Scorekeeper]] — extends
 - [[Canary Testing for Permission Boundaries]] — extends
 - [[Execution Boundaries and Guardrails]] — extends
+- [[Agent Gym]] — related (offline optimiser whose output needs a release gate)
