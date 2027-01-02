@@ -1,7 +1,7 @@
 ---
 title: Anthropic Academy Builder Learning Path
 tags: [nonprofit, reference]
-summary: A volunteer data-science community's four-week, three-phase path through Anthropic's free Academy courses, with a build assignment per phase and a map from each topic into the wiki.
+summary: A repository README's four-week, three-phase path through Anthropic's free Academy courses, with a build assignment per phase and a map from each topic into the wiki.
 updated: 2027-01-02
 sources:
   - data/raw/repos/claude-academy-courses/README.md
@@ -9,7 +9,7 @@ sources:
 
 # Anthropic Academy Builder Learning Path
 
-A public repository README from a volunteer data-science community lays out four weeks for a team of engineers who are starting to build with Claude. Each phase pairs courses with something to watch, a build assignment and a badge. Course names, durations and badges below are as the README lists them; it is not an Anthropic document.
+A repository README lays out four weeks for a team of engineers who are starting to build with Claude. Each phase pairs courses with something to watch, a build assignment and a badge. Course names, durations and badges below are as the README lists them; it is not an Anthropic document.
 
 The order runs from API basics and cost, to tool calls under a JSON schema, to agents with MCP and Claude Code.
 

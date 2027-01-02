@@ -9,6 +9,7 @@ sources:
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-for-nonprofits-data-an-214a58e0.md
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--328e555d.md
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--8e0597da.md
+  - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-for-nonprofits-d75f1ea7.md
 ---
 
 # Delegation-Diligence Loop

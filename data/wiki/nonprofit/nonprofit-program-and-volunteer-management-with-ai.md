@@ -29,7 +29,7 @@ These are Anthropic's own Claude Academy examples of its product. The outputs de
 
 **Outputs (self-reported):** a six-sheet Excel workbook with a dashboard, program narrative, logic model, SWOT analysis, evaluation framework with 12 indicators, and staffing and budget plan.
 
-**Verify:** the example output contains items the visible prompt never asked for or stated, including technical training, internships, certifications (87 certified) and 73 job placements. Treat such additions as proposals and check each number and component against the real program design. Anthropic advises stating the actual model, employer commitments and realistic targets. See [[Nonprofit Finance And Strategy Scenarios With AI]] for stress-testing the causal links.
+**Verify:** the example output contains items the visible prompt never asked for or stated, including technical training, internships, certifications (87 certified) and a count of 73 job placements, which does not follow plainly from the prompt's 60% placement target. Treat such additions as proposals and check each number and component against the real program design. Anthropic advises stating the actual model, employer commitments and realistic targets. See [[Nonprofit Finance And Strategy Scenarios With AI]] for stress-testing the causal links.
 
 ## Hiring and onboarding
 
@@ -45,7 +45,7 @@ These are Anthropic's own Claude Academy examples of its product. The outputs de
 
 **Outputs (self-reported):** an Excel dashboard with formulas and an 8-10 slide presentation. The model is said to flag missing values, inconsistent formats and outliers and suggest fixes first.
 
-**Verify:** open the files, since previews hide formulas and formatting. The example headline figures (94% completion, 4.7/5.0 satisfaction, 2,600+ participants) are demo output; recompute headline numbers from the source data before a board sees them. Approve any cleaning fix, and check benchmarks pulled by research against their sources. Chart choice follows [[Dashboard Design: Paired Metrics and Context]].
+**Verify:** open the files, since previews hide formulas and formatting. The example headline figures (94% completion, 4.7/5.0 satisfaction, 2,600+ participants) are demo output. The source says the model suggests cleaning fixes and can find benchmarks but advises no checks; this page's own advice is to recompute headline numbers from the source data, approve each cleaning fix and check any benchmark against its source. Chart choice follows [[Dashboard Design: Paired Metrics and Context]].
 
 ## Feedback analysis
 

@@ -1,5 +1,4 @@
-{"month": "2026-11", "count": 3, "ops": {"ingest": 3}}
-{"date": "2026-11-08", "op": "ingest", "detail": "data/raw/papers/ (50 files) -> 2 new, 59 updated, 34 links, 0 conflicts"}
+{"month": "2026-11", "count": 4, "ops": {"ingest": 4}}
 {"date": "2026-11-08", "op": "ingest", "detail": "data/raw/papers/ (50 files) -> 31 new, 57 updated, 234 links, 0 conflicts"}
 {"date": "2026-11-08", "op": "ingest", "detail": "data/raw/papers/ (300 files) -> 212 new, 164 updated, 1419 links, 1 conflicts"}
 {"date": "2026-11-09", "op": "ingest", "detail": "data/raw/papers/ (790 files) -> 542 new, 264 updated, 3500 links, 1 conflicts"}
@@ -29,3 +28,4 @@
 {"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-repo-audits-part-1.md -> 37 new, 39 updated"}
 {"date": "2026-12-26", "op": "ingest", "detail": "data/raw/web/2026-12-26-repo-audits-part-4.md -> 46 new, 39 updated"}
 {"date": "2026-12-26", "op": "compact", "detail": "2 merged, 0 retired, 0 compressed"}
+{"date": "2027-01-02", "op": "ingest", "detail": "nonprofit leadership batch (108 raw files: Academy web captures, Ganz handbook and 12 transcripts, 6 repos) -> 32 new, 14 updated; new domain nonprofit/; 1 conflict filed"}

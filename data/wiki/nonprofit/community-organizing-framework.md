@@ -19,7 +19,7 @@ The handbook calls it a framework, not a formula, and says it is learned by doin
 ## People, power, change
 
 - **People first.** The opening question is "who are my people?", not "what is my issue?". Organizing is not solving a community's problem or advocating on its behalf; it is enabling the people who have the problem to mobilize their own resources. The job is to turn a *community* (shared values or interests) into a *constituency* (people committed to act together for a common purpose). Residents who oppose a dam are a community; those who have signed a petition committing to stop it are a constituency.
-- **Power** is not a trait or a title. It is the influence created by the relationship between interests (what people need or want) and resources (people, energy, knowledge, relationships, money). In the dam case: councillors want to keep their seats, and residents hold votes.
+- **Power** is not a trait or a title. The handbook calls it "the influence created by the relationship between interests" (what people need or want) and resources (people, energy, knowledge, relationships, money). In the dam case: councillors want to keep their seats, and residents hold votes.
 - **Change** must be specific, concrete and significant. "Raising awareness" is not a goal. A usable goal names the decision, the deadline, the methods and a measurable threshold.
 
 ## The five practices

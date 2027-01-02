@@ -2,7 +2,7 @@
 title: Conflicts
 tags: [index, conflict]
 summary: Flagged contradictions between sources. Each entry needs human review before resolution.
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 # Conflicts
@@ -72,6 +72,19 @@ Fan's maximum (15%) is below Liu's minimum (19.3%), so the different model count
 
 **Status:** Unresolved
 **Impact:** Which drop figure [[EvalPlus and HumanEval+]] and [[HumanEval and pass@k]] should quote for how much the original HumanEval tests overstate correctness.
+
+## Conflict: Does Claude cache prompt prefixes automatically? — 2027-01-02
+
+**Claim A** (from `[[Prefix Caching]]`, sourced from `data/raw/claude-docs/playground/docs/plans/2026-08-27-b49-prompt-cache.md` and the page's other listed sources):
+> Claude (Sonnet and above) automatically caches the KV representations of prompt prefixes across calls.
+
+**Claim B** (from `[[Cache-Stable Context Layout]]`, sourced from `data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--notes--02-context-anatomy.md` and the page's other listed sources):
+> Anthropic requires explicit `cache_control` breakpoints, a minimum length (~1024 tokens) and has a ~5-minute TTL; OpenAI caches prefixes automatically.
+
+Both claims were already in the wiki. The contradiction surfaced on 2027-01-02 while compiling `data/raw/repos/claude-academy-courses/README.md`, whose week 1 build (benchmark a cached against an uncached 50k-token system prompt) links to both pages. Which of each page's listed sources carries the sentence was not traced line by line.
+
+**Status:** Unresolved
+**Impact:** Whether a reader is told to add cache breakpoints or to expect caching with no change to the request; [[Prefix Caching]], [[Cache-Stable Context Layout]], [[Anthropic Academy Builder Learning Path]].
 
 ---
 

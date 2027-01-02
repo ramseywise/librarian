@@ -17,6 +17,7 @@ sources:
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--8e0597da.md
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--53a46a77.md
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--85cda3bd.md
+  - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-for-nonprofits-the-4d--266248e5.md
 ---
 
 # AI Fluency 4D Framework
@@ -54,7 +55,7 @@ The course says good delegation needs both domain expertise and an understanding
 2. Break the project into major tasks.
 3. For each task, ask what skills or capabilities it needs, which parts benefit from human strengths, which suit AI, and where working together matters most. Record the decisions in a plan.
 
-For Platform Awareness, the course lists as current limits knowledge cutoff dates, hallucinations, context window constraints and difficulty with complex reasoning. It lists as strengths versatility across language tasks, conversational awareness and connection to external tools.
+The course lists as current limits knowledge cutoff dates, hallucinations, context window constraints and difficulty with complex reasoning. It lists as strengths versatility across language tasks, conversational awareness and connection to external tools.
 
 ## Disclosure
 

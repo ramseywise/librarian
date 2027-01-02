@@ -9,6 +9,7 @@ sources:
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--90b5f4da.md
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--f47b0019.md
   - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations--85cda3bd.md
+  - data/raw/web/2027-01-02-academy-claude-com-courses-ai-fluency-framework-foundations-8b91ddf3.md
 ---
 
 # Description-Discernment Loop

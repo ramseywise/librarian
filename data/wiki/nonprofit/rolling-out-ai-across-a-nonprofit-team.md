@@ -104,7 +104,7 @@ Keep learning hands-on: one skills workshop per team where everyone builds a ski
 
 ## Open questions
 
-- The ratios, phases and 70% target carry no stated evidence, and the guide does not say how to shrink them for a small team. Anthropic reports most nonprofit customers have fewer than 10 seats, below the size of one champion group.
+- The ratios, phases and 70% target carry no stated evidence, and the guide does not say how to shrink them for a small team. Anthropic reports most nonprofit customers have fewer than 10 seats (self-reported), below the 25 to 50 users the guide allots to one champion.
 - Per-role connector scoping is Enterprise only, so a Team plan organisation cannot follow that part.
 
 ## See Also

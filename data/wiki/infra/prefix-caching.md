@@ -1,6 +1,6 @@
 ---
 title: Prefix Caching
-tags: [llm, context-management, infra, concept]
+tags: [llm, context-management, infra, concept, conflict]
 summary: Claude's automatic KV cache reuse for repeated prompt prefixes — cuts latency and cost by 90% for static system prompts and long tool schemas.
 updated: 2027-01-02
 sources:

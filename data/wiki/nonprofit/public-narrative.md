@@ -23,7 +23,7 @@ Public narrative is the leadership practice of telling a [[Story Of Self Us And 
 
 ## The leadership it serves
 
-Ganz defines leadership as accepting responsibility for enabling others to achieve shared purpose under conditions of uncertainty. He frames it with three questions from Rabbi Hillel: if I am not for myself, who will be for me; if I am for myself alone, what am I; if not now, when. The three point to self, others and action, and understanding comes from acting more than it precedes it.
+Ganz defines leadership as "accepting responsibility for enabling others to achieve shared purpose under conditions of uncertainty". He frames it with three questions from Rabbi Hillel: "if I am not for myself, who will be for me; if I am for myself alone, what am I; if not now, when". The three point to self, others and action, and understanding comes from acting more than it precedes it.
 
 Leadership under uncertainty challenges the hands (new skills), the head (strategy) and the heart (courage and hope, in oneself and others). Narrative addresses the heart. Organizing is the form of leadership that starts by asking who one's constituency is, what change it needs, and how it can turn its resources into power. Narrative is the first of five practices Ganz names, alongside relationships, structure, strategy and action ([[Community Organizing Framework]]).
 
@@ -43,7 +43,7 @@ Habit runs most behaviour until something unexpected triggers anxiety and attent
 | Isolation | Empathy |
 | Self-doubt | Self-worth, the sense that you can make a difference |
 
-Hope here is not optimism. Ganz cites Maimonides: belief in the plausibility of the possible, as opposed to the necessity of the probable.
+Hope here is not optimism. Ganz cites Maimonides: "belief in the plausibility of the possible, as opposed to the necessity of the probable".
 
 ## How a story works
 

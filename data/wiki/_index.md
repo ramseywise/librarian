@@ -12,7 +12,7 @@ sources:
 Canonical list of all wiki pages, grouped by domain (the primary retrieval axis).
 Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 
-**2289 pages** across 17 domains.
+**2313 pages** across 18 domains.
 
 ## Programming
 
@@ -2351,3 +2351,32 @@ Regenerate after every ingest. `data/wiki/private/` is deliberately excluded.
 - [[ZenML LLMOps Database]] — A vendor-curated catalogue of about 1,200 production LLM case studies, written as secondhand summaries of public talks and posts; what it is good for as a source of production instances, and the caveats to carry when citing one.
 - [[ZeRO Memory Partitioning]] — ZeRO removes the replication of optimizer states, gradients and parameters across data-parallel ranks in three stages, with a memory formula of 16 bytes per parameter for mixed-precision Adam; the paper reports 170B-parameter training on 400 V100s, with only the first two stages implemented.
 - [[ZeRO-Offload]] — ZeRO-Offload keeps fp16 parameters and the forward and backward pass on the GPU while gradients, optimizer states and the Adam update live on the CPU, which the paper reports lets one 32GB V100 train a 13B-parameter model.
+
+## Nonprofit
+
+- [[AI Fluency 4D Framework]] — Dakan and Feller's four competencies for working with AI (Delegation, Description, Discernment, Diligence), each with three parts, as taught in Anthropic's AI Fluency course.
+- [[AI Fluency For Nonprofits Course]] — Anthropic and GivingTuesday's course applying the 4D Framework to nonprofit work, with its lessons, exercises, prerequisite and length on Claude Academy and Coursera.
+- [[AI-Assisted Nonprofit Fundraising]] — Anthropic's Claude Academy workflow for finding funders, choosing grants, drafting proposals and donor letters and writing reports, where the model drafts from the organisation's own records and a person checks and sends.
+- [[Anthropic Academy Builder Learning Path]] — A volunteer data-science community's four-week, three-phase path through Anthropic's free Academy courses, with a build assignment per phase and a map from each topic into the wiki.
+- [[Campaign Gift Pyramid]] — Breaks a capital campaign goal into gift tiers and multiplies each tier by a prospect-to-gift ratio, exposing where the donor pipeline is too thin to reach the goal.
+- [[Claude For Nonprofits Program]] — What Anthropic offers nonprofits (discounted plans, connectors, a pre-installed skills plugin, partners and free training), with eligibility and announcement dates; all of it is the vendor's own account.
+- [[Coaching Public Narrative]] — How to coach another person's story with affirmation, one focused intervention through questions, and a wrap-up, instead of praise, random questions or advice.
+- [[Community Organizing Framework]] — Marshall Ganz's organizing framework as a training handbook presents it - five leadership practices (stories, relationships, teams, strategy, action) for turning a community's resources into the power to win a specific change.
+- [[Delegation-Diligence Loop]] — The higher-level loop pairing Delegation (whether and how to use AI) with Diligence (responsibility for that use), named in Anthropic's AI Fluency for nonprofits course.
+- [[Description-Discernment Loop]] — The AI Fluency course's working loop of describing what you need, judging the result on three dimensions and refining the description until you can take responsibility for the output.
+- [[Five-Step Organizer Coaching]] — A question-led coaching loop for volunteer leaders - observe, diagnose the challenge as head, heart or hands, agree a plan, let them act, check in - so people solve problems themselves and learn to coach others.
+- [[Nonprofit AI Use Policy]] — What a nonprofit's AI use policy has to decide, how to draft it from a staff check-in, who owns and signs it, and how to enforce and review it.
+- [[Nonprofit Communications With AI]] — Two Anthropic example workflows for nonprofit communications (a year-end campaign and a periodic digest), with the inputs, the outputs and the checks a person still makes before anything is sent.
+- [[Nonprofit Data Handling With AI]] — Which donor, client and staff data a nonprofit may put into Claude, and what Anthropic states about training, visibility, retention, location and admin controls on Team and Enterprise plans.
+- [[Nonprofit Finance And Strategy Scenarios With AI]] — Three Anthropic examples for nonprofit leaders (side-by-side budget scenarios, a clickable theory of change, a workflow improvement template) and what to check before acting on them.
+- [[Nonprofit Fundraising Data Connectors]] — What Anthropic says its Candid, Benevity and Blackbaud connectors for Claude expose (funder and nonprofit research versus your own donor records), the questions each answers and their limits.
+- [[Nonprofit Program And Volunteer Management With AI]] — Anthropic's examples for volunteer systems, program toolkits, hiring and onboarding, program dashboards and feedback analysis, each as inputs, outputs and what a person must check.
+- [[Nonprofit Prompt Library By Function]] — Google's nonprofit prompt library restated as reusable Persona-Task-Context-Format skeletons, grouped by function, with what carries over to tools other than Gemini.
+- [[Nonprofit Workflow Augmentation]] — Sorting nonprofit work between AI and people, validating AI on known data, testing an automated workflow on real examples and keeping it explainable, as taught by Anthropic and GivingTuesday.
+- [[Organizing Strategy And Tactics]] — Campaign design for organizers - map people and power, set nested measurable goals, state an if-then-because theory of change, pick tactics that also grow the team, and build capacity toward a peak.
+- [[Public Narrative]] — Marshall Ganz's practice of using story to move people to act on shared values, supplying the motivation that strategy alone does not.
+- [[Relational Organizing One-To-Ones]] — How organizers build commitment - a four-part one-to-one meeting, a specific "hard ask", reading the three kinds of no, and follow-up habits that keep volunteers coming back.
+- [[Researching And Writing With AI For Nonprofits]] — How the AI Fluency for nonprofits course researches policy and funding and drafts grant proposals with AI, by giving organisational context, checking claims and voice, and iterating.
+- [[Rolling Out AI Across A Nonprofit Team]] — A team lead's runbook for adopting Claude (setup, first day, moving work from chat into projects, skills and connectors, then pilot, expansion and steady state) with who owns what at each step.
+- [[Snowflake Team Structure]] — Distributed leadership as interconnected small teams with shared purpose, interdependent roles and explicit norms, grown by moving supporters up a ladder of engagement.
+- [[Story Of Self Us And Now]] — The three linked stories of a public narrative (why I am called, what we share, why act now), with the questions that surface them and how they join into one call to action.

@@ -25,7 +25,7 @@ Claude for Nonprofits is Anthropic's programme of discounted access, nonprofit t
 
 ## Announcements and dates
 
-The captured pages print no publication date. The dates below come from what the later article says.
+The captured pages print no publication date. The later article gives months and days but no year. The years below are inferred from the capture date (2 January 2027) and are stated in no source.
 
 | When | What was announced |
 |---|---|
@@ -36,7 +36,7 @@ The captured pages print no publication date. The dates below come from what the
 
 The launch announcement as captured lists Claude Opus 4.6, Sonnet 4.5 and Haiku 4.5 as the included models. The later statement that nonprofit plans carry the same models as standard plans supersedes a fixed list.
 
-Anthropic reports that more than 25,000 nonprofits use Claude, and that more than 75% of them have fewer than 10 seats (self-reported, as of the late 2026 article).
+Anthropic reports that more than 25,000 nonprofits use Claude, and that more than 75% of them have fewer than 10 seats (self-reported, as of the later article).
 
 ## Eligibility, price and verification
 
@@ -72,7 +72,7 @@ Anthropic advises starting with the record map, because the other skills read it
 
 Connectors link Claude to other systems through the Model Context Protocol ([[MCP Protocol]]).
 
-- **Nonprofit:** Benevity (more than 2.4 million validated nonprofits, for volunteering and donation search), Blackbaud (Raiser's Edge NXT donor records, gift history, events), Candid (data on nonprofits and foundations, financials, grants). The launch announcement calls these three open-source.
+- **Nonprofit:** Benevity (more than 2.4 million validated nonprofits (self-reported), for volunteering and donation search), Blackbaud (Raiser's Edge NXT donor records, gift history, events), Candid (data on nonprofits and foundations, financials, grants). The launch announcement calls these three open-source.
 - **General:** Microsoft 365, Google Workspace, Gmail, Google Drive, Asana, Slack, Box, HubSpot, Salesforce.
 
 Detail is on [[Nonprofit Fundraising Data Connectors]].
