@@ -2,7 +2,7 @@
 title: MCP Protocol
 tags: [mcp, concept]
 summary: Model Context Protocol — how it separates tool definitions from agents, enabling independent deployment and runtime tool discovery; includes AWS Bedrock AgentCore deployment pattern from the Hypernova PoC.
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
   - data/raw/claude-docs/playground/docs/archived/agentic-rag-copilot-research.md
   - data/raw/claude-docs/playground/docs/archived/adk-samples-patterns-analysis.md
@@ -217,3 +217,4 @@ Chapters 1 to 4 of an early-release book, AI Agents with MCP, cover the client s
 - [[Agent Communication Protocol Taxonomy]] — related
 - [[EvoOntology Self-Evolving Ontology Layer]] — related (an ontology served to a data agent through browse and resolve MCP tools)
 - [[TURA Tool-Augmented Unified Retrieval Agent]] — instance-of
+- [[Anthropic Academy Builder Learning Path]] — related (a course path that ends in building a custom MCP server)

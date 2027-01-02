@@ -2,7 +2,7 @@
 title: Loop Autonomy Ladder
 tags: [llm, agents, infra, pattern]
 summary: "Four rungs of handoff — tool approval, stop condition, trigger, session — climbed one at a time, each earned with a verifier that has been observed catching a real failure."
-updated: 2026-11-09
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--04-loop--loop-autonomy-ladder.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--loop-engineering.md
@@ -182,3 +182,4 @@ Limit: these framings do not measure any handoff on this ladder, so mapping them
 - [[Self-Evolving Agent Taxonomies]] — related
 - [[SAGA Goal-Evolving Science Agents]] — related
 - [[CodeScientist Semi-Automated Discovery]] — related
+- [[Rolling Out AI Across A Nonprofit Team]] — related (the same earn-then-hand-off rule applied to staff workflows)
