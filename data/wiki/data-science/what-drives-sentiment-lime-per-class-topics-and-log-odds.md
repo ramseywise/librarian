@@ -2,7 +2,7 @@
 title: "What Drives Sentiment: LIME, Per-Class Topics and Log-Odds"
 tags: [data-science, nlp, pattern]
 summary: "A polarity score says how many are unhappy, not why; LIME explains single predictions, NMF per class names the themes, and class log-odds needs a minimum count or a prior because rare words have high variance."
-updated: 2026-11-20
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/data-science--03-nlp--notes--06-sentiment-analysis.md
   - data/raw/papers/2026-11-07-ribeiro-2016-why-should-i-trust-you.md
@@ -34,3 +34,4 @@ Word clouds encode frequency as font size, which is hard to compare; with the st
 - [[Small-N Trap and Shrinkage]] — related (shrink rare-word estimates toward zero)
 - [[Topic Models and Extractive Summarisation]] — related
 - [[LIME Local Surrogate Explanations and Submodular Pick]] — prerequisite-for
+- [[Nonprofit Program And Volunteer Management With AI]] — alternative-to (asking an LLM to group feedback into themes)

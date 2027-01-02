@@ -2,7 +2,7 @@
 title: Central AI Gateway and Use-Case Governance
 tags: [infra, concept]
 summary: Revolut's account of governing AI per use case rather than per model and shipping capability through one central gateway instead of per-team libraries, trading shared responsibility for one team owning everyone's reliability.
-updated: 2026-12-18
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-18-press-airstreet-com-p-nikolay-donets-revolut-ca0d5406.md
 ---
@@ -38,3 +38,4 @@ The source's tradeoff is that one team becomes responsible for every other team'
 - [[Cheap-First Gating and Model Cascades]] — related (a gateway is where routing, cost limits and fallback live)
 - [[Fallback Chain With a Silently Dead Model]] — extends (a failure mode of the gateway's fallback chain)
 - [[LLM Judge Biases]] — prerequisite-for (read before trusting a live-traffic judge panel)
+- [[Nonprofit AI Use Policy]] — related (use rules and ownership for a small organization)

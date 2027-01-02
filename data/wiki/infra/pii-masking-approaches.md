@@ -2,7 +2,7 @@
 title: PII Masking Approaches
 tags: [infra, eval, concept]
 summary: Regex vs LLM-based vs hybrid PII masking for conversation data pipelines — contextual PII is the hard problem; compliance sign-off is a hard gate before data moves.
-updated: 2026-11-04
+updated: 2027-01-02
 sources:
   - data/raw/meetings/2026-06-25-pii-masking-approval-decision.md
   - data/raw/claude-docs/playground/docs/research/VIR-115-pii-pipeline-design.md
@@ -193,3 +193,4 @@ What transfers:
 - [[Study-Scoped Pseudonymous Attribution]] — extends (pseudonym is still personal data; erasure must cover linked rows)
 - [[Logger Redact Guardrail]] — related (the log-sink layer: a redact list as a guardrail for future call sites)
 - [[Pseudonymised Is Not Anonymised: Hashing Attacks and Keyed Pseudonyms]] — related (why hashing is not anonymisation)
+- [[Nonprofit Data Handling With AI]] — related (which data stays out of an off-the-shelf assistant)

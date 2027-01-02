@@ -2,7 +2,7 @@
 title: Human-Agent Interaction Patterns
 tags: [harness, agents, pattern]
 summary: "Five patterns for who calls whom between people and agents, with escalation below a confidence threshold, plan confirmation and a credential-holding proxy; the chapter's numbers are invented illustrations."
-updated: 2026-12-25
+updated: 2027-01-02
 sources:
   - data/raw/youtube/2026-12-18-latentspace-dark-factories-are-total-bullshit-atlassian-ceo-mi-f57d8d9d.md
   - data/raw/papers/2026-11-08-agentic-architectural-patterns-ch08-human-agent-interaction-patterns.md
@@ -57,3 +57,4 @@ He also pairs this with a practical rule for picking one: a small bug fix or a t
 - [[Execution Boundaries and Guardrails]] — related
 - [[GenAI Maturity Model for Agentic Systems]] — prerequisite-for
 - [[Agentic Engineering and the New SDLC]] — related (review triage and the dark-factory dissent)
+- [[AI-Assisted Nonprofit Fundraising]] — related (a domain workflow where the model drafts and a person checks and sends)

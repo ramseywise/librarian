@@ -2,7 +2,7 @@
 title: Prompt Engineering
 tags: [prompting, llm, concept]
 summary: The innermost layer of the agent stack — the instructions and examples themselves, grounded in the document-completion mental model; ends where decisions about what to include in the window begin.
-updated: 2026-11-19
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--01-prompt--prompt-engineering.md
   - data/raw/papers/2026-11-07-huyen-ai-engineering-ch05-prompt-engineering.md
@@ -168,4 +168,5 @@ Their one measured test is a zero-shot against a few-shot product-name prompt on
 - [[Context-Faithful Prompting]] — instance-of
 - [[Prompt-Based Learning Survey Typology]] — related
 - [[Prompt Programming and Task Location]] — extends
+- [[Description-Discernment Loop]] — related (a non-developer working loop around prompting)
 - [[Image Prompting Practices for Diffusion Models]] — related (the five principles applied to image models)

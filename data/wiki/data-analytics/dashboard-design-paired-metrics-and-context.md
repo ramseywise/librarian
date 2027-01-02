@@ -2,7 +2,7 @@
 title: "Dashboard Design: Paired Metrics and Context"
 tags: [data-analytics, visualisation-and-storytelling, pattern]
 summary: A dashboard serves a recurring decision with few contextualised metrics, each growth metric paired with a health metric; Streamlit reruns the script per interaction, and BI tools suit shared editing.
-updated: 2026-11-19
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--05-visualisation-and-storytelling--notes--05-dashboards-and-storytelling.md
 ---
@@ -41,3 +41,4 @@ Ask who will change this in six months; if the answer is the marketing team, a S
 - [[Dashboard Stack Layers and Choosing a Route]] — extends
 - [[Interactive Charts and When They Pay]] — related
 - [[Chart Colour Scales and Accessibility]] — related
+- [[Nonprofit Program And Volunteer Management With AI]] — related (model-built program dashboards for nonprofit boards)

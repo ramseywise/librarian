@@ -2,7 +2,7 @@
 title: Explanatory Data Story and the Big Idea
 tags: [data-analytics, visualisation-and-storytelling, pattern]
 summary: Fix audience, ask and one-sentence point of view before opening a slide tool, size the decision with named assumptions and a break-even, and test the story with horizontal logic.
-updated: 2026-11-19
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/data-analytics--05-visualisation-and-storytelling--notes--05-dashboards-and-storytelling.md
 ---
@@ -38,3 +38,4 @@ A before-and-after with one change date also picks up anything else that changed
 - [[Rate and Mix Decomposition]] — prerequisite-for
 - [[Misleading Axes: Dual Axes and Truncated Bars]] — related
 - [[Difference-in-Differences as Two-Way Fixed Effects]] — related (stronger designs than before/after)
+- [[Public Narrative]] — related (story used to move people to act)
