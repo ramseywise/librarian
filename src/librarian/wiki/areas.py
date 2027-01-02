@@ -29,7 +29,6 @@ AREAS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         "AI Engineering",
         ("prompting", "context", "harness", "loop", "graph", "infra", "mcp", "multimodal"),
     ),
-    # No course yet: the area stands in for one until a nonprofit course exists.
     ("nonprofit", "Nonprofit", ("nonprofit",)),
 )
 

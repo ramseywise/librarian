@@ -55,6 +55,7 @@ export const COURSE_COLORS: Record<string, string> = {
   "generative-ai": "#FF8A65",
   "ai-engineering": "#81C784",
   interviewing: "#F48FB1",
+  nonprofit: "#DCE775",
 };
 
 /** Deterministic string hash (FNV-1a, 32-bit). */

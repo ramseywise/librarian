@@ -66,7 +66,14 @@ SECTIONS = [
 FENCE = re.compile(r"^```.*?^```", re.S | re.M)
 FIGURE = re.compile(r"!\[[^\]]*\]\(|<img\s|^```(mermaid|text|ascii)\b", re.M)
 LINK_TABLE = re.compile(r"^(?:#+ +|\*\*)(?:Builds on|Feeds into)\b[^\n]*\n+\|", re.M | re.I)
-PILLARED = {"ai-engineering", "generative-ai", "data-analytics", "data-science", "data-engineering"}
+PILLARED = {
+    "ai-engineering",
+    "generative-ai",
+    "data-analytics",
+    "data-science",
+    "data-engineering",
+    "nonprofit",
+}
 LEGAL_ORIGINS = {"synthesis", "book-condensed", "web-authored", "curated"}
 CHECKLIST_HEADING = "Interview checklist"
 LANGUAGE_SUBSET = (
