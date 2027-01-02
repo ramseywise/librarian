@@ -16,6 +16,7 @@ sources:
   - data/raw/papers/2026-11-08-ai-agents-with-mcp-ch02-introduction-model-context-protocol.md
   - data/raw/papers/2026-11-08-ai-agents-with-mcp-ch03-making-intelligent-application-agentic-mcp-clients.md
   - data/raw/papers/2026-11-08-ai-agents-with-mcp-ch04-mcp-clients-advanced-use-best-practices.md
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-tools-and-interoperability-with-mcp.md
 ---
 
 # MCP Protocol
@@ -199,6 +200,25 @@ Chapters 1 to 4 of an early-release book, AI Agents with MCP, cover the client s
 - **Transports and auth.** Always support stdio and add Streamable HTTP for remote use; transports that include authorisation must implement OAuth 2.1; do not pass all environment variables to a stdio server.
 - **Ecosystem counts** (over 350 official servers and under 650 community servers listed, over 4,800 specification-repo stars; self-reported) are as of writing in 2025 and have dated.
 
+## Protocol details from Google's whitepaper
+
+From [[Agent Tools and Interoperability with MCP (Google Whitepaper)]] (November 2025, describing the 2025-06-18 specification; read from an unofficial mirror copy).
+
+- **Roles and messages.** The host creates clients and enforces policy, each client holds the connection to one server, and messages are JSON-RPC 2.0 requests, results, errors and one-way notifications.
+- **Tool definition fields.** `name`, optional `title`, `description`, `inputSchema`, optional `outputSchema` and optional `annotations`. The paper advises always writing `title` and `description` and treating both schemas as required.
+- **Annotations are hints.** `readOnlyHint` (default false), `destructiveHint` (default true), `idempotentHint` (default false) and `openWorldHint` (default true) are not guaranteed to be true; do not rely on them from an untrusted server.
+- **Results and errors.** Results are text, base64 image or audio, resource links or embedded resources, or a structured JSON object to validate against `outputSchema`. Protocol problems (unknown tool, invalid arguments) return JSON-RPC errors; failures inside the tool return a result with `isError: true`, whose text can tell the model what to do next.
+- **Client capabilities.** Servers may not use elicitation to request sensitive information, which the paper says cannot be enforced. Sampling requests carry a prompt-injection risk. Roots are limited to `file:` URIs and rely on server behaviour.
+- **Prompts.** The authors recommend using server-supplied Prompts "rarely, if at all" until the security model is stronger, because they let a third party inject instructions.
+
+Share of tracked public clients supporting each capability (modelcontextprotocol.io/clients as retrieved by the authors on 15 September 2025, 79 clients):
+
+| Tools | Resources | Prompts | Sampling | Roots | Elicitation |
+|---|---|---|---|---|---|
+| 99% | 34% | 32% | 10% | 5% | 4% |
+
+Security risks specific to the protocol: [[Dynamic Capability Injection]], [[Tool Shadowing]], [[Confused Deputy Problem]].
+
 ## Limits
 
 - The extraction notes that some figure numbering in chapter 2 is wrong (the sampling figure is cited as 2-3 but is 2-4), and that the chapter 3 text ends after the prompts example although its introduction promises more.
@@ -218,3 +238,5 @@ Chapters 1 to 4 of an early-release book, AI Agents with MCP, cover the client s
 - [[EvoOntology Self-Evolving Ontology Layer]] — related (an ontology served to a data agent through browse and resolve MCP tools)
 - [[TURA Tool-Augmented Unified Retrieval Agent]] — instance-of
 - [[Anthropic Academy Builder Learning Path]] — related (a course path that ends in building a custom MCP server)
+- [[Agent Tools and Interoperability with MCP (Google Whitepaper)]] — related
+- [[Dynamic Capability Injection]] — related

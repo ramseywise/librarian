@@ -53,3 +53,5 @@ A baseline B0 (output changes, nothing persists) and five levels, each adding a 
 - [[LADDER and TTRL Verified Variant Trees]] — related
 - [[Learned Skill and Action Libraries]] — related
 - [[Forgetting Reset for Discovery Teams]] — related
+- [[Agentic System Taxonomy (Levels 0-4)]] — related (self-evolution as the top level of a build-scoping scale)
+- [[Agent Gym]] — instance-of (an offline design for evolving a multi-agent system)

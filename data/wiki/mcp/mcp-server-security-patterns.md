@@ -106,3 +106,6 @@ exclusion rule fails open, and it fails silently.
 - [[proposal-with-base-hashes-stale-check]] — related
 - [[Path Guard Tested as a Rule over Many Spellings]] — related
 - [[The Checkpoint Store Is a Code-Execution Boundary]] — related
+- [[Confused Deputy Problem]] — related (why a server must check the user's permission, not only its own)
+- [[Dynamic Capability Injection]] — related
+- [[Agent Tools and Interoperability with MCP (Google Whitepaper)]] — related

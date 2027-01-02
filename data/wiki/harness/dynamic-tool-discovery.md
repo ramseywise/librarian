@@ -2,12 +2,13 @@
 title: Dynamic Tool Discovery
 tags: [llm, agents, mcp, pattern]
 summary: "Eagerly loading every tool schema can spend ~30% of a window before the first message — three lighter alternatives (retrieval pre-filter, proactive discovery via a tool_search meta-tool, skills as a greppable catalog) and the KV-cache rule for where a newly loaded schema goes."
-updated: 2026-12-18
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-llmops-database-context-engineering-for-product-6b3599e7.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness-engineering--notes--03-tool-design.md
   - data/raw/papers/2026-11-06-lumer-2025-tool-agent-retrieval.md
   - data/raw/papers/2026-11-07-learning-langchain-ch06-agent-architecture.md
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-tools-and-interoperability-with-mcp.md
 ---
 
 # Dynamic Tool Discovery
@@ -60,6 +61,10 @@ When tools belong to agents or MCP servers, retrieving tools alone drops what th
 
 - Recall@5 0.83 against 0.70 for MCP-Zero, 0.74 for ScaleMCP, 0.56 for a query-retrieval baseline and 0.20 for BM25; nDCG@5 0.46 against 0.41, 0.40, 0.32 and 0.14.
 - Across eight embedding models Recall@5 ran 0.80 to 0.87 against 0.65 to 0.74 for MCP-Zero; 39.13% of top-K items came from the agent corpus.
+
+## The Retrieval Index Is an Attack Surface
+
+Google's whitepaper on agent tools and MCP (November 2025, read from an unofficial mirror copy) proposes the same retrieve-then-load idea for MCP servers and adds a warning: whoever can write to the tool index can insert a malicious schema and get the model to call an unauthorised tool. It gives no example or measurement.
 
 ## Limits
 

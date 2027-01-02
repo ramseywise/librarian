@@ -16,6 +16,19 @@ updated: 2027-01-02
 
 *Entries waiting for human review. A resolved entry moves to Resolved Conflicts below.*
 
+## Conflict: Badge for the Building with the Claude API course — 2027-01-02
+
+**Claim A** (from `[[Anthropic Academy Builder Learning Path]]`, sourced from `data/raw/repos/claude-academy-courses/README.md`):
+> "Take the intermediate technical quizzes in the Building with the Claude API track to unlock the Tool Use / Structured Output Badge."
+
+**Claim B** (from new source `data/raw/web/2027-01-02-www-coursera-org-learn-building-with-the-claude-api-1da0e32a.md`, recorded in `[[Building With The Claude API Course]]`):
+> "No certificates, credentials, or reports are awarded in connection with this course."
+
+The README files the course under Claude Academy and Claim B is from the Coursera version, so the two may describe different platforms. No captured source shows a badge.
+
+**Status:** Unresolved
+**Impact:** Whether a learner on this path can expect a badge for week 2; [[Anthropic Academy Builder Learning Path]], [[Building With The Claude API Course]].
+
 ## Conflict: Does multi-agent work among copies of one model match a single agent? — 2026-11-08
 
 **Claim A** (from `[[Multi-Agent Topology Patterns]]`, sourced from `data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--05-topology-patterns.md`):
@@ -85,6 +98,71 @@ Both claims were already in the wiki. The contradiction surfaced on 2027-01-02 w
 
 **Status:** Unresolved
 **Impact:** Whether a reader is told to add cache breakpoints or to expect caching with no change to the request; [[Prefix Caching]], [[Cache-Stable Context Layout]], [[Anthropic Academy Builder Learning Path]].
+
+## Conflict: Can evaluation stop when an agent's outcome score is perfect? — 2027-01-02
+
+**Claim A** (from `[[Trajectory Over Outcome]]`, sourced from the page's listed sources):
+> "A good outcome doesn't validate the path that produced it. You can get the right answer from a lucky trajectory and have it fail next week on a query that looks identical."
+
+**Claim B** (from new source `data/raw/pdfs/google-kaggle-whitepaper-agent-quality.md`, p. 19, recorded in `[[Outside-In Agent Evaluation]]`):
+> "If the agent scores 100% at this stage, our work may be done. But in a complex system, it rarely will."
+
+Claim B is hedged, and the same whitepaper also states "The Trajectory is the Truth" and that efficiency cannot be measured without counting steps, so it disagrees with itself as well as with Claim A. Neither claim comes with a measurement.
+
+**Status:** Unresolved
+**Impact:** Whether passing runs need trajectory checks or only failing ones; [[Trajectory Over Outcome]], [[Outside-In Agent Evaluation]].
+
+## Conflict: Should the system prompt say which tool to use when? — 2027-01-02
+
+**Claim A** (from `[[Tool Definitions as Prompts]]`, sourced from `data/raw/repos/learn-ai-engineering/ai-engineering--01-prompt-engineering--notes--05-tools-and-function-calling.md`; `[[Tool Design as Harness Surface]]` records the same advice from Lakshmanan and Hapke, ch. 7):
+> "Reinforce routing in the system prompt (\"prefer the knowledge base before web search\") when tools are close in purpose."
+
+**Claim B** (from new source `data/raw/pdfs/google-kaggle-whitepaper-agent-tools-and-interoperability-with-mcp.md`, p. 17, recorded in `[[Tool Design as Harness Surface]]`):
+> "the model's instructions should describe actions, not specific tools" and "Don't repeat or re-state the tool instructions or documentation."
+
+Neither side reports a measurement. The two may be compatible if the routing rule is kept for overlapping tools and the paper assumes tools are well documented and distinct; neither source says so.
+
+**Status:** Unresolved
+**Impact:** Whether an agent's system prompt should name tools; [[Tool Definitions as Prompts]], [[Tool Design as Harness Surface]].
+
+## Conflict: Does a tool schema guarantee a correct function call? — 2027-01-02
+
+**Claim A** (from `[[Tool Design as Harness Surface]]`, section "Reported tool-use error rates (ZenML case studies)"):
+> Snorkel built a simulated commercial-insurance underwriting environment with ReAct agents on LangGraph and reports a 36% tool-use error rate for frontier models ...
+
+(The figure is Snorkel's own, self-reported.)
+
+**Claim B** (from new source `data/raw/pdfs/google-kaggle-whitepaper-introduction-to-agents.md`, recorded in `[[Introduction to Agents (Google Whitepaper)]]`):
+> "This schema lets the model generate the correct function call every time and interpret the API response."
+
+Claim B is a vendor design guide with no measurement; Claim A is one measured environment whose errors may include more than schema-level mistakes.
+
+**Status:** Unresolved
+**Impact:** Whether a builder can skip argument validation and tool-call evaluation once tools have schemas; [[Tool Design as Harness Surface]], [[Introduction to Agents (Google Whitepaper)]].
+
+## Conflict: Does ADK's `compaction_interval` count events or turns? — 2027-01-02
+
+**Claim A** (from `[[ADK Context Engineering]]` and `[[ADK Python API Reference]]`; which of each page's listed sources carries it was not traced):
+> `compaction_interval=20,   # summarize every N events (not messages)` (the API reference page has the same comment without "not messages")
+
+**Claim B** (from new source `data/raw/pdfs/google-kaggle-whitepaper-context-engineering-sessions-and-memory.md`, pages 25-26, read from a mirror copy):
+> "you can use ADK's EventsCompactionConfig to trigger LLM-based summarization after a configured number of turns" (its snippet sets `compaction_interval=5, overlap_size=1`).
+
+The paper does not define "turn". `overlap_size` in the same configuration carries the same question.
+
+**Status:** Unresolved
+**Impact:** How large a value to set: counting turns and counting events give different compaction frequencies. The ADK source or API documentation for `EventsCompactionConfig` would settle it.
+
+## Conflict: Claude Code system requirements and npm install — 2027-01-02
+
+**Claim A** (Anthropic docs, captured 2027-01-02, `data/raw/web/2027-01-02-code-claude-com-docs-en-setup-d66cd5ea.md`, recorded in `[[Claude Code Getting Started]]`):
+> Requires macOS 13.0+, Windows 10 1809+ or Windows Server 2019+, Ubuntu 20.04+, Debian 10+ or Alpine 3.19+; the page has an "Install with npm" section (`npm install -g @anthropic-ai/claude-code@latest`).
+
+**Claim B** (Builder.io guide, captured 2027-01-02, publication date not shown, `data/raw/web/2027-01-02-www-builder-io-blog-how-to-use-claude-code-791d490b.md`, recorded in `[[Claude Code Getting Started]]`):
+> "Claude Code runs on macOS (Intel and Apple Silicon), Linux (Ubuntu 22.04+, Debian 12+), and Windows 11 (natively or via WSL2, Windows Subsystem for Linux)." Of the npm command: "That method is no longer in the official docs".
+
+**Status:** Open
+**Impact:** Whether a beginner on Windows 10 or an older Linux release is told they can install, and whether npm is presented as a supported method.
 
 ---
 

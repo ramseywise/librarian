@@ -15,7 +15,7 @@ The snowflake model (also called distributed leadership or the Ganz model) is a 
 
 - **Shared purpose.** What the team exists to do and for which constituency. It should be clear, challenging, significant to members and measurable, and members should be able to say it. The handbook treats a compelling purpose as a response to injustice.
 - **Interdependent roles.** Everyone owns a piece of work that contributes to the larger goal, nobody works in a silo, and members differ in identity, experience and opinion.
-- **Explicit norms.** Agreed rules for meetings, communication, documents, decisions, commitments and behaviour between members, set early and revised as the team learns. The most important one is how violations get corrected, so that the rules stay real.
+- **Explicit norms.** Agreed rules for meetings, communication, documents, decisions, commitments and behaviour between members, set early and revised as the team learns. The most important one is how violations get corrected, so that the rules stay real. For one programme's written conduct rules with reporting routes, see [[DSSG Anti-Harassment Policy]].
 
 ## How the snowflake connects teams
 
@@ -60,3 +60,4 @@ A "test" is a real, bounded responsibility, such as running one phone bank, used
 - [[Five-Step Organizer Coaching]] — related (how leaders in each team are developed)
 - [[Organizing Strategy And Tactics]] — related (what the teams are organized to deliver)
 - [[Nonprofit Program And Volunteer Management With AI]] — related
+- [[DSSG Anti-Harassment Policy]] — related (an example written conduct policy)

@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestration Patterns
 tags: [frameworks, adk, langgraph, deep-agents, concept]
 summary: Multi-agent architecture patterns — supervisor/handoff/parallel swarm trade-offs, try-agent history for fallback routing, tool count budget, and the [client] ADK POC selection rationale.
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
   - data/raw/gdrive/2026-04-15-adk-overview-poc-architecture.md
   - data/raw/claude-docs/playground/docs/research/agentic-ai/orchestration-patterns.md
@@ -11,6 +11,7 @@ sources:
   - data/raw/claude-docs/playground/docs/archived/ts-copilot-plan.md
   - data/raw/claude-docs/playground/docs/plans/hardening.md
   - data/raw/repos/playground/.claude--docs--plans--hardening.md
+  - data/raw/pdfs/google-kaggle-whitepaper-introduction-to-agents.md
 ---
 
 # Multi-Agent Orchestration Patterns
@@ -94,6 +95,17 @@ Beyond the four [client] POC patterns, three general multi-agent topologies for 
 
 **Supervisor is the most common assistant pattern** — it maps cleanly to domain splitting (billing, analytics, support subagents).
 
+### Google's pattern names
+
+Google's [[Introduction to Agents (Google Whitepaper)]] (November 2025, read from a mirror copy), drawing on a Google Cloud architecture guide, names four:
+
+| Pattern | Shape | Use for |
+|---|---|---|
+| **Coordinator** | A manager splits the request, routes each part to a specialist and aggregates the answers | Dynamic or non-linear tasks |
+| **Sequential** | One agent's output is the next one's input | Linear workflows ([[ADK Workflow Agents]]) |
+| **Iterative refinement** | A generator agent produces, a critic agent checks against quality standards, in a loop | Quality and safety |
+| **Human-in-the-loop** | A deliberate pause for a person's approval before a significant action | High-stakes tasks ([[ADK HITL Patterns]]) |
+
 ## Try-Agent History (Fallback Routing)
 
 When a subagent can't handle a query, the supervisor should not re-route to the same agent. Track which agents have been tried:
@@ -165,3 +177,4 @@ This prevents schema drift as agents evolve independently.
 - [[Runtime Topology and Checkpointer Alignment]]
 - [[ADK Workflow Agents]]
 - [[Agentic Coordination Patterns Catalog]] — related
+- [[Code With Claude San Francisco 2026]] — related (lead agent and parallel subagents in Claude Managed Agents; self-reported)

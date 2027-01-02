@@ -2,13 +2,14 @@
 title: Context Engineering
 tags: [context, llm, agents, concept]
 summary: "The discipline of assembling the context window — a minimization problem, not a filling problem: find the smallest set of high-signal tokens that maximizes the likelihood of the desired outcome."
-updated: 2026-11-09
+updated: 2027-01-02
 sources:
   - data/raw/articles/2026-07-19-context-engineering-karpathy.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context--context-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context--README.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--context-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--02-context-engineering--README.md
+  - data/raw/pdfs/google-kaggle-whitepaper-context-engineering-sessions-and-memory.md
 ---
 
 # Context Engineering
@@ -66,6 +67,17 @@ context is lost.
 | Historical | Prior states, revisions, outputs | Grows monotonically |
 
 **Historical is the only type without a natural bound.** Compaction exists to bound it.
+
+## The Per-Turn Cycle
+
+Google's whitepaper "Context Engineering: Sessions, Memory" (November 2025; read from a mirror copy) sorts the payload into three groups: context that guides reasoning (system instructions, tool definitions, few-shot examples), evidential data (long-term memory, external knowledge, tool and sub-agent outputs, artifacts) and immediate conversational information (history, scratchpad, the user's prompt). It runs assembly as a cycle on every turn:
+
+1. **Fetch** memories, retrieved documents and recent events, using the query and metadata.
+2. **Prepare** the full prompt. This step blocks: the model cannot be called until it is done.
+3. **Invoke** the model and tools, appending outputs to the context.
+4. **Upload** new information to persistent storage, often in the background.
+
+The two stores behind the cycle are [[Agent Sessions]] (one conversation) and long-term memory ([[Memory Lifecycle]]).
 
 ## Topic Notes
 
@@ -142,3 +154,6 @@ added context source is added attack surface*. See [[Prompt Injection]] and
 - [[MemAgent and InfMem Bounded Memory Reading]] — instance-of (bounded reading)
 - [[FILCO Sentence-Level Context Filtering]] — related
 - [[DeepSeek-OCR Optical Context Compression]] — instance-of
+- [[Agent Sessions]] — related (part of)
+- [[Memory Placement in the Prompt]] — extends (where retrieved memory goes)
+- [[Google Whitepaper: Context Engineering, Sessions and Memory]] — instance-of

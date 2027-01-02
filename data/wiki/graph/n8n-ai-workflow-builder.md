@@ -2,7 +2,7 @@
 title: n8n AI Workflow Builder
 tags: [langgraph, infra, agents, reference]
 summary: "A shipped supervisor-pattern LangGraph with published operational constants — five specialist subgraphs, prompt-only specialization, per-node iteration bounds, and an agent never allowed to fill its own context with the artifact it is editing."
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--graph-engineering.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph-engineering--notes--08-governance-and-production.md
@@ -18,7 +18,7 @@ topology; this one gives the numbers.
 > The builder's code is in the n8n repository — check the constants there before relying on
 > them.
 
-The feature generates n8n workflows from a prompt. Architecture: LangGraph with a
+The feature generates [[n8n Workflow Automation]] workflows from a prompt. Architecture: LangGraph with a
 **supervisor routing to five specialist subgraphs**.
 
 ## Topology
@@ -104,3 +104,4 @@ a graph system you intend to **operate** rather than demo.
 - [[Context Compaction]] — instance-of (the 75% compact trigger)
 - [[Multi-Agent Topology Patterns]] — related (the general topology this builder ships as a supervisor)
 - [[Graph Governance and Attribution]] — extends
+- [[n8n Workflow Automation]] — related (the product this builder creates workflows for)

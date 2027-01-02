@@ -1,9 +1,11 @@
 ---
 title: ADK Python API Reference
-tags: [frameworks, adk, reference]
+tags: [frameworks, adk, reference, conflict]
 summary: Quick reference for the Google ADK Python SDK — agent types, tools, state, callbacks, plugins, artifacts, memory, context caching, and context compaction.
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
+  - data/raw/web/2027-01-02-docs-cloud-google-com-agent-builder-agent-development-kit-ov-9f518d9d.md
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-quality.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-cheatsheet/SKILL.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-cheatsheet/references/python.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-cheatsheet/references/docs-index.md
@@ -15,11 +17,24 @@ sources:
   - data/raw/claude-docs/playground/docs/frameworks/google-adk.md
   - data/raw/repos/playground/.claude--docs--frameworks--google-adk.md
   - data/raw/claude-docs/project-g/docs/frameworks/google-adk.md
+  - data/raw/pdfs/google-kaggle-whitepaper-context-engineering-sessions-and-memory.md
 ---
 
 # ADK Python API Reference
 
 Quick-reference for the Google ADK Python SDK. Covers everything from agent definitions through deployment-time services. For project scaffolding, see [[ADK Scaffold Patterns]]. For deployment, see [[ADK Deployment Patterns]].
+
+---
+
+## Google Cloud's Overview
+
+Google Cloud's ADK overview page (last updated 2026-12-23) describes ADK as an open-source framework to build, debug and deploy agents, available in Python, TypeScript, Go and Java. For TypeScript, see [[ADK JS TypeScript Patterns]].
+
+- It says ADK lets you build "reliable AI agents at enterprise scale" (self-reported, Google Cloud).
+- Orchestration is either predictable pipelines with [[ADK Workflow Agents]] or agent-coordinated dynamic routing, including multi-agent teams that collaborate and delegate.
+- The tool ecosystem integrates third-party applications and your own code.
+- Built-in and partner evaluation tools test execution trajectories.
+- Agents run locally or scale on "the agent runtime", Cloud Run or Google Kubernetes Engine.
 
 ---
 
@@ -387,6 +402,8 @@ app = App(
 )
 ```
 
+**Conflict:** Google's whitepaper on sessions and memory (read from a mirror copy) describes `EventsCompactionConfig` as triggering after a configured number of *turns*, not events. See `_conflicts.md`.
+
 See [[ADK Context Engineering]] for the 3-strategy pattern (A/B/C) and voice agent constraints.
 
 ---
@@ -431,6 +448,8 @@ app = App(name="my_app", root_agent=root_agent, plugins=[MyPlugin()])
 **Built-in plugins:** `ReflectAndRetryToolPlugin`, `BigQueryAgentAnalyticsPlugin`, `ContextFilterPlugin`, `GlobalInstructionPlugin`, `SaveFilesAsArtifactsPlugin`, `LoggingPlugin`, `DebugLoggingPlugin`, `MultimodalToolResultsPlugin`.
 
 **Safety guardrails:** use `before_model_callback` to filter input or `after_model_callback` to filter output. Return `None` to pass through, modified `LlmResponse` to block/replace.
+
+**Guardrails as one plugin:** Google's [[Agent Quality (Google Whitepaper)]] (read from an unofficial mirror copy) suggests a single `SafetyPlugin` class that runs a prompt-injection classifier in `before_model_callback` and a PII scanner in `after_model_callback`, so the guardrails can be reused and tested on their own, on top of the model's built-in safety settings (Google, self-reported).
 
 ---
 

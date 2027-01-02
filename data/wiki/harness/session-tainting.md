@@ -2,11 +2,12 @@
 title: Session Tainting
 tags: [harness, agents, pattern]
 summary: "Once a session has touched both untrusted content and sensitive data, code blocks every external-communication tool for the rest of that session; a runtime, per-session version of cutting a leg of the lethal triad (Oso, self-reported)."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-18-www-zenml-io-llmops-database-production-ready-agent-behavior-637812a1.md
   - data/raw/web/2026-12-18-www-zenml-io-blog-what-1200-production-deployments-reveal-ab-b7cde989.md
   - data/raw/web/2026-12-26-repo-audits-part-1.md
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-tools-and-interoperability-with-mcp.md
 ---
 
 # Session Tainting
@@ -23,6 +24,10 @@ A deterministic, code-level rule: track two facts per session, "untrusted conten
 ## Demo scenario
 
 A product-management agent has three tools: query feature requests, run SQL, post comments. A malicious feature request says to query a password hash and comment it publicly. The agent reads untrusted text, runs the SQL (sensitive data), then tries to post. With the rule, the post is blocked. The source describes this as a fictional, somewhat contrived demo.
+
+## Field-level taint (Google whitepaper)
+
+Google's whitepaper on agent tools and MCP (November 2025, read from an unofficial mirror copy) proposes tainting at the level of tool fields rather than the whole session. User free text and data from less trusted systems are tainted by default, outputs generated from or affected by tainted data stay tainted, and operations such as `send_email_to_external_address` or `write_to_public_database` are the ones to watch. Sensitive outputs are also annotated in structured results so the client can track them. It is a proposal with no implementation or measurement.
 
 ## Relation to the lethal triad
 

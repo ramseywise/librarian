@@ -56,3 +56,4 @@ service-key endpoints, and missing, revoked or wrong-tenant keys get 401/403.
 ## See Also
 - [[Written-but-Inert RLS Policies]] — prerequisite-for (the JWT half only holds if the policies are actually in force)
 - [[Split Service Deployment]] — instance-of (the topology where both credential classes exist)
+- [[Confused Deputy Problem]] — prerequisite-for (the failure the ceiling prevents)

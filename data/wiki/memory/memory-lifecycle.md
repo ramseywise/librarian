@@ -2,7 +2,7 @@
 title: Memory Lifecycle
 tags: [memory, llm, agents, concept]
 summary: "Five stages — represent, store, retrieve, use, update/forget — with the fifth being the one production systems skip, and consolidation designed so a failed merge can roll back instead of losing history."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--05-graph--memory.md
   - data/raw/repos/learn-ai-engineering/interviewing--notes--memory.md
@@ -11,6 +11,7 @@ sources:
   - data/raw/papers/2026-11-06-piskala-2026-maple.md
   - data/raw/papers/2026-11-06-xiao-2026-recurrent-harness-agentic-continual-learning.md
   - data/raw/web/2026-12-26-repo-audits-part-4.md
+  - data/raw/pdfs/google-kaggle-whitepaper-context-engineering-sessions-and-memory.md
 ---
 
 # Memory Lifecycle
@@ -49,6 +50,19 @@ extraction → consolidation → retrieval, with the load-bearing detail in the 
 
 See [[Memory Decay Weighting]] for the mechanism that resolves this without an explicit
 conflict-resolution step.
+
+## Generation as an extract-and-consolidate pipeline
+
+Google's whitepaper "Context Engineering: Sessions, Memory" (November 2025; read from a mirror copy) describes generation as an LLM-driven ETL in four steps:
+
+1. **Ingest** raw data, typically conversation history.
+2. **Extract** only what matches declared topics, defined by a schema or template, a natural-language description or few-shot examples. If nothing matches, no memory is made. A rolling summary can be fed in so the whole dialogue is not reprocessed.
+3. **Consolidate:** fetch similar existing memories, then let an LLM choose to update, create, or delete/invalidate. This handles duplicates, contradictions and facts that evolve.
+4. **Store** the result.
+
+**When to generate** is a cost-against-fidelity choice: at session end (cheapest, lower fidelity), every N turns, after every turn (freshest, most expensive) or on an explicit "remember this". Avoid reprocessing the same events. In production it should almost always run in the background after the response is sent.
+
+Procedural memory ("how") needs its own version of the pipeline: extract a reusable playbook from a successful interaction, consolidate by patching and pruning the workflow, and retrieve a plan instead of a fact. The authors say most memory platforms are built for declarative memory only.
 
 ## Consolidation must be rollback-friendly
 
@@ -142,3 +156,7 @@ The 2026 papers above:
 - [[disputed-flag-on-retrieved-memory]] — related
 - [[Agent Answer Write-Back Quarantine]] — extends
 - [[Rebuild a Shared Page from Its Surviving Sources]] — extends
+- [[Code With Claude San Francisco 2026]] — related (scheduled "dreaming" over past sessions in Claude Managed Agents; self-reported)
+- [[Memory Provenance and Trust]] — extends (lineage behind conflict resolution and forgetting)
+- [[Memory as a Tool]] — extends (the agent triggers generation and retrieval)
+- [[Google Whitepaper: Context Engineering, Sessions and Memory]] — related

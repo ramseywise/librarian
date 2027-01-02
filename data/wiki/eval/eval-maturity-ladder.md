@@ -142,3 +142,4 @@ orders checks *within* a run.
 - [[UNGATED Metric Convention]] — extends (how a metric is carried before it earns a threshold)
 - [[Q0–Q5 Quality Ladder]] — alternative-to (per-feature ladder with named owners)
 - [[Ablation Switches and Feature Debt]] — extends
+- [[Agent Quality (Google Whitepaper)]] — related (a vendor framework for the same build-out)

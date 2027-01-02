@@ -2,8 +2,9 @@
 title: Agent Trace Anatomy
 tags: [infra, eval, reference]
 summary: "A trace is one request as a tree of spans (invoke_agent, chat, execute_tool, retrieval) carrying inputs, outputs, tokens, latency and versions — complete when it answers six questions, standardized by OpenTelemetry GenAI conventions, and the shared raw material for offline evals, online scoring, cost attribution and new dataset rows."
-updated: 2026-11-19
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-quality.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--08-tracing-and-observability.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--notes--06-evaluating-agents.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--06-eval--README.md
@@ -91,7 +92,20 @@ consent.
 
 Iusztin and Labonne advise recording the whole prompt trace, with latency, tokens and cost for each step, tracing the critical functions (the rag and LLM-call functions) first and adding granularity later to avoid noise. They watch the model configuration, total tokens and step duration, and treat a sudden rise in average tokens as a sign of a bug. User feedback and LLM-judge scores are attached to the traces. The chapter reports no measurements from its Opik setup.
 
+## Intent and outcome, two kinds of metric (Google whitepaper)
+
+From Google's [[Agent Quality (Google Whitepaper)]] (read from an unofficial mirror copy):
+
+- **Log intent before an action and the outcome after.** This separates a failed attempt from a deliberate decision not to act.
+- **System metrics** are aggregated straight from span attributes: P50 and P99 latency, share of traces with an errored span, tokens and API cost per task, task completion rate, tool usage frequency.
+- **Quality metrics** need a judgment layer on top of the same data: correctness, trajectory adherence, safety, helpfulness.
+- **Separate dashboards:** an operational one for SRE and DevOps (example alert: P99 latency above 3 s for 5 minutes) and a quality one for product and data science (example alert: helpfulness score down 10% in 24 hours). Both thresholds are illustrations.
+- **Scrub PII** in the logging pipeline before long-term storage.
+
+Which traces to keep is on [[Dynamic Trace Sampling]].
+
 ## See Also
+- [[Dynamic Trace Sampling]] — related (which traces are kept)
 - [[Observability and Runtime Patterns]] — extends (backend choice and tracing setup)
 - [[Langfuse ADK Tracing Patterns]] — instance-of (a framework's span tree in one backend)
 - [[Observability & Evaluation Glossary]] — related (vocabulary)

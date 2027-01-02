@@ -31,3 +31,4 @@ The purpose is to stop agents acting on a belief nobody can trace.
 - [[Agent Memory Types]] — prerequisite-for
 - [[Memory Lifecycle]] — related (expiry and forgetting)
 - [[Agentic Coordination Patterns Catalog]] — prerequisite-for
+- [[Memory Provenance and Trust]] — related (the general form of per-entry provenance)

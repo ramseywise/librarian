@@ -2,8 +2,9 @@
 title: ADK Eval Guide
 tags: [frameworks, adk, eval, pattern]
 summary: ADK evaluation methodology — the eval-fix loop, 8 built-in criteria, evalset schema, tool trajectory gotchas, multimodal eval, user simulation, and Vertex AI managed pointwise/pairwise eval.
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-agent-quality.md
   - data/raw/repos/learn-ai-engineering/generative-ai--04-agentic-frameworks--notes--google-adk.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-eval-guide/SKILL.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-eval-guide/references/builtin-tools-eval.md
@@ -63,6 +64,12 @@ adk eval ./app my_evalset.json --eval_storage_uri gs://my-bucket/evals
 adk eval_set create <agent_path> <eval_set_id>
 adk eval_set add_eval_case <agent_path> <eval_set_id> --scenarios_file <path> --session_input_file <path>
 ```
+
+---
+
+## Building Eval Cases from the Web UI
+
+Google's [[Agent Quality (Google Whitepaper)]] (read from an unofficial mirror copy) describes this workflow (Google, self-reported): run `adk web`, interact with the agent, and on a response worth keeping open the Eval tab and choose "Add current session". The session is saved as an eval case in a `.test.json` file, with the response as the reference `final_response` and the sequence of tool calls as the expected trajectory, which `adk eval` or pytest then checks (exact match by default for the trajectory). The Trace tab shows the execution graph with each tool's arguments, for finding the step where a failing run left the expected path.
 
 ---
 

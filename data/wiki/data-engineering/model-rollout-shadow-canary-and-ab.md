@@ -2,8 +2,9 @@
 title: "Model Rollout: Shadow, Canary and A/B"
 tags: [data-engineering, ml-platform, pattern]
 summary: "A model that won the offline gate has won on old data; shadow shows disagreement before labels exist, canary routes a stable hashed share, and A/B is the only option when predictions change future data."
-updated: 2026-12-18
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-prototype-to-production.md
   - data/raw/repos/learn-ai-engineering/data-engineering--06-ml-platform--notes--03-batch-and-online-serving.md
   - data/raw/papers/2026-11-07-building-applications-with-ai-agents-ch10-monitoring-production.md
   - data/raw/papers/2026-11-08-ml-engineering-in-action-ch01-what-is-machine-learning-engineer.md
@@ -35,6 +36,19 @@ Flow: gate, shadow (both run, champion answers), canary (small share gets the ch
 
 Albada (*Building Applications with AI Agents*, O'Reilly 2025, chapter 10) applies both stages to agent versions. In shadow mode the new version runs beside production on the same inputs, linked by a shared request ID, without serving its outputs to users. A canary then serves 1 to 5% of traffic, tags metrics by version, alerts on regressions and rolls back immediately. These are the chapter's recommendations, not measured results.
 
+## Agent rollout patterns (Google)
+
+Google's *Prototype to Production* (November 2025, read from a mirror copy; [[AgentOps Lifecycle]]) lists four ways to avoid switching every user at once. The paper calls them proven but reports no measurements.
+
+| Pattern | Agent-specific note from the paper |
+|---|---|
+| Canary | Start at 1% of users, watch for prompt injections and unexpected tool use, then scale up or roll back |
+| Blue-green | Two identical production environments; switch traffic to the new one and switch back on trouble |
+| A/B test | Compare agent versions on business metrics, with internal or external users |
+| Feature flags | Deploy the code and release capabilities separately, to selected users first |
+
+All four rest on versioning every component: code, prompts, model endpoints, tool schemas, memory structures and evaluation datasets. Shadow mode is not among the four. On Google Cloud the paper suggests Cloud Load Balancing to manage traffic across versions (self-reported).
+
 ## A shadow-mode gate in production (ZenML survey)
 
 The [[ZenML LLMOps Database]] summary post describes a finance-automation company that runs its agents in shadow mode on real transactions before any live action (self-reported, relayed secondhand). The agent predicts what it would do; a separate LLM judge compares that prediction with what the human actually did; live actions are enabled only when shadow accuracy reaches a set threshold. So guardrails are exercised on real financial transactions with no money at risk. The post names no threshold value, sample size or judge error rate. This differs from the Albada version above in that the promotion test is agreement with a human decision, which also means the shadow stage is only as trustworthy as the humans it is compared with; see [[User Feedback Loops]] for the same company's reason for not treating user decisions as ground truth. The shadow stage here covers an agent taking actions, so the feedback-loop limit above does not apply while the agent's actions are not executed.
@@ -62,3 +76,4 @@ Limits: all data are simulated; the power calculation assumes normality and bala
 - [[Online Eval Sampling]] — related (what to score on the live traffic once a version is exposed)
 - [[ML Deployment Challenges: Interview Study and the Three Vs]] — related
 - [[ZenML LLMOps Database]] — related (source of the production shadow-mode account)
+- [[Evaluation-Gated Deployment]] — prerequisite-for (the gate an agent version passes before rollout)

@@ -8,15 +8,20 @@ sources:
   - data/raw/web/2027-01-02-academy-claude-com-tutorials-claude-for-nonprofits-in-action-7fec994e.md
   - data/raw/web/2027-01-02-academy-claude-com-use-cases-generate-an-ai-policy-13ab6fa7.md
   - data/raw/web/2027-01-02-claude-com-resources-webinars-claude-for-nonprofits-admin-gu-dbdc2fce.md
+  - data/raw/web/2027-01-02-page-techsoup-org-ai-for-nonprofits-fa363fa6.md
 ---
 
 # Nonprofit AI Use Policy
 
-An AI use policy says how an organization's existing confidentiality rules carry over to AI tools, what staff may do, and whom to ask. All the sources here come from one vendor, Anthropic (Claude Academy and claude.com), so the advice assumes Claude. The data facts it rests on are in [[Nonprofit Data Handling With AI]].
+An AI use policy says how an organization's existing confidentiality rules carry over to AI tools, what staff may do, and whom to ask. Apart from a short TechSoup hub page (see below), the sources here come from one vendor, Anthropic (Claude Academy and claude.com), so the detailed advice assumes Claude. The data facts it rests on are in [[Nonprofit Data Handling With AI]].
 
 ## Start short
 
 Anthropic's admin tutorial advises a one-page policy, treated as a living document. Start with the clearest need (one program team, one type of data, one connector) and add to it as staff bring use cases. Waiting for a comprehensive policy is how organizations stall. The tutorial says most organizations under 50 staff need no more than one page, and larger ones usually start from a template by NTEN (a nonprofit technology network).
+
+## A template from TechSoup
+
+TechSoup's AI for Nonprofits hub (captured 2027-01-02) puts the policy first: "Before your staff starts using AI tools, your organization needs a policy that governs how they're used." It offers a guide and a downloadable Word template (213 KB on that date), which it says can get you started "in under an hour" (TechSoup on its own resources, self-reported). Only the hub page was captured, so what the guide and template contain is not covered here.
 
 ## Drafting and signing
 
@@ -76,3 +81,5 @@ The tutorial sets a 90-day revisit, sooner if the vendor changes its data handli
 - [[Rolling Out AI Across A Nonprofit Team]] — related (rollout after signing)
 - [[AI Fluency For Nonprofits Course]] — related (staff training named in the policy)
 - [[Central AI Gateway and Use-Case Governance]] — related (governance attached to use cases, at company scale)
+- [[Granola AI Meeting Notes]] — related (a recording tool that raises consent questions)
+- [[Data Science Ethical Checklist]] — related (ethics questions for a data project, beyond tool use)

@@ -383,3 +383,5 @@ For Deep Agents, memory is surfaced through pluggable backends rather than direc
 - [[Self-Controlled Memory Framework]] — instance-of
 - [[RAISE Conversational Agent Memory]] — instance-of
 - [[Stateless Decision Memory (DPM)]] — instance-of
+- [[Memory as a Tool]] — related (the agent decides when to write and read)
+- [[Google Whitepaper: Context Engineering, Sessions and Memory]] — related (a second taxonomy: type, organisation, storage, scope)

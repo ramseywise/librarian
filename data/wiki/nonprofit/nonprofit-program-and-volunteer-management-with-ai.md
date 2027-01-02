@@ -61,5 +61,8 @@ Participant, volunteer and applicant records are personal data; apply [[Nonprofi
 - [[Nonprofit Finance And Strategy Scenarios With AI]] — related (theory of change and workflow planning)
 - [[Nonprofit Communications With AI]] — related (outward writing about the same programs)
 - [[Nonprofit Data Handling With AI]] — related (personal data in these workflows)
+- [[Granola AI Meeting Notes]] — related (capturing notes from program and volunteer meetings)
+- [[Google Apps Script Macros And Custom Functions]] — related (scripting in Google Sheets)
 - [[Dashboard Design: Paired Metrics and Context]] — related (what a program dashboard should show)
 - [[What Drives Sentiment: LIME, Per-Class Topics and Log-Odds]] — alternative-to (statistical methods for finding themes in feedback)
+- [[DSSG Anti-Harassment Policy]] — related (an example conduct policy covering participants and visitors)

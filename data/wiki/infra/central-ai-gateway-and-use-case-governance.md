@@ -5,6 +5,7 @@ summary: Revolut's account of governing AI per use case rather than per model an
 updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-18-press-airstreet-com-p-nikolay-donets-revolut-ca0d5406.md
+  - data/raw/pdfs/google-kaggle-whitepaper-introduction-to-agents.md
 ---
 
 # Central AI Gateway and Use-Case Governance
@@ -28,6 +29,13 @@ The organisation mirrors it: AI engineers are embedded in product teams with a f
 ## Mandatory human line
 
 Revolut states that no decision that can change someone's life is made by an AI system, and that this would not change "this year" even when an audience member argued AI judges can be safer than humans in healthcare (self-reported). Monitoring: every input and output stored, a panel of LLM judges (one for hallucination) on live traffic with 9 to 12 mandatory metrics, plus human sampling of chats and transcripts.
+
+## Gateway plus registry for agent fleets (Google)
+
+Google's [[Introduction to Agents (Google Whitepaper)]] (November 2025, a design guide with no measurements, read from a mirror copy) proposes a control plane against "agent sprawl" with two halves:
+
+- **Runtime gateway:** a mandatory entry point for all agentic traffic (user to agent, agent to tool over MCP, agent to agent over A2A, and direct model calls) that authenticates, authorizes, and emits common logs, metrics and traces.
+- **Central registry:** the gateway's source of truth, an "app store" of agents and tools. It supports reuse, gives administrators an inventory, and puts a lifecycle on each entry: security review before publication, versioning, and policies on which business units may use which agents.
 
 ## What argues against it
 

@@ -2,7 +2,7 @@
 title: Verification Loops
 tags: [llm, agents, eval, concept]
 summary: "Models stop at the first plausible solution and rate their own work generously — two distinct failures needing two distinct fixes: a forced verification pass, and an external evaluator that never generates — calibrated, thresholded per dimension, and bound by a written sprint contract."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/youtube/2026-12-15-aiengineer-warning-this-pull-request-contains-graphic-content-ab69e367-cleaned.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--03-harness--notes--05-verification-loops.md
@@ -359,3 +359,4 @@ One conference talk (Stephen Chin and Cassandra Chin, AI Engineer, 2026-12-15; a
 - [[Failing Command Before Hypotheses]] — related
 - [[Gate the Next Step on Repo State]] — extends
 - [[Approval Record with Guarded Override]] — extends
+- [[Code With Claude San Francisco 2026]] — instance-of (the Outcomes rubric and separate grader; self-reported)

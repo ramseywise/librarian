@@ -2,8 +2,9 @@
 title: ADK Deployment Patterns
 tags: [frameworks, adk, infra, pattern]
 summary: ADK deployment targets (Agent Engine vs Cloud Run vs GKE), CI/CD with WIF, service account architecture, event-driven triggers, and Terraform patterns.
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-prototype-to-production.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-deploy-guide/SKILL.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-deploy-guide/references/agent-engine.md
   - data/raw/claude-docs/project-g/.agents/skills/adk-deploy-guide/references/cloud-run.md
@@ -301,6 +302,17 @@ gcloud run services update-traffic SERVICE_NAME \
 
 ---
 
+## Google's whitepaper guidance (November 2025)
+
+From *Prototype to Production* (read from a mirror copy; [[AgentOps Lifecycle]]); statements about Google Cloud are self-reported.
+
+- **State:** keep the agent service stateless. Agent Engine has built-in durable Session and memory services; Cloud Run connects to databases such as AlloyDB or Cloud SQL.
+- **Traffic across versions:** deploy on Agent Engine or Cloud Run and use Cloud Load Balancing. The paper does not say how this applies to Agent Engine, which the Rollback section above records as having no revision-based rollback.
+- **Pipeline:** the Agent Starter Pack templates it cites use Cloud Build (PR checks, staging, deploy to production), and it describes their GitOps workflow as every deployment a git commit and every rollback a git revert. It puts the agent evaluation suite in the PR checks ([[Evaluation-Gated Deployment]]), which the three stages above do not list.
+- **Long-running work:** publish to Pub/Sub and process it in a triggered Cloud Run service.
+
+---
+
 ## Troubleshooting
 
 | Issue | Solution |
@@ -327,3 +339,5 @@ gcloud run services update-traffic SERVICE_NAME \
 - [[Observability and Runtime Patterns]]
 - [[Deployment Topology Ladder]] — prerequisite-for (audience-first topology selection precedes GCP target choice)
 - [[Cloud Service Deployment]] — related (Cloud Run as the long-running realization)
+- [[AgentOps Lifecycle]] — related (the platform-level lifecycle these targets serve)
+- [[Evaluation-Gated Deployment]] — prerequisite-for (what the pipeline must check before promotion)

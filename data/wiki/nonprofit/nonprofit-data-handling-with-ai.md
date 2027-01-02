@@ -12,7 +12,7 @@ sources:
 
 # Nonprofit Data Handling With AI
 
-The product facts below are Anthropic's statements about Claude's Team and Enterprise plans, captured 2027-01-02, with no independent confirmation here. Anthropic says its summary is not legal advice and that the organization's agreement governs where they differ. They do not describe personal accounts or other vendors' tools. The rules that turn them into staff guidance belong in a [[Nonprofit AI Use Policy]].
+The product facts below are Anthropic's statements about Claude's Team and Enterprise plans, captured 2027-01-02, with no independent confirmation here. Anthropic says its summary is not legal advice and that the organization's agreement governs where they differ. They do not describe personal accounts or other vendors' tools; for one meeting recorder from another vendor, see [[Granola AI Meeting Notes]]. The rules that turn them into staff guidance belong in a [[Nonprofit AI Use Policy]].
 
 ## Data categories
 
@@ -77,8 +77,13 @@ All of these are Anthropic's description of its settings (self-reported).
 
 The AI policy use case adds safeguards an organization must decide for itself: data retention and deletion protocols, donor data protections, beneficiary safeguards, and extra care with images of minors where relevant. It advises having legal counsel check the rules for the organization's jurisdiction.
 
+For questions about consent, opt-out and bias in data a project collects or models, see the [[Data Science Ethical Checklist]].
+
 ## See Also
+- [[Data Science Ethical Checklist]] — related (consent, privacy and bias questions for data projects)
 - [[Nonprofit AI Use Policy]] — extends (turns these facts into staff rules)
 - [[Nonprofit Fundraising Data Connectors]] — related (connectors that reach donor data)
 - [[Claude For Nonprofits Program]] — related (the vendor's nonprofit offer)
+- [[Gemini Notebook (NotebookLM)]] — related (a Google tool these facts do not cover)
 - [[PII Masking Approaches]] — related (removing identifiers in engineered pipelines)
+- [[Granola AI Meeting Notes]] — related (a tool that puts meeting audio and notes into another vendor's service)

@@ -2,7 +2,7 @@
 title: CI Guards That Cannot Fail
 tags: [infra, pattern]
 summary: "Several CI steps look like gates but cannot go red: a negated command in the middle of a shell block (bash -e ignores it), a gate step that names no check, a lint script run with --fix, a disabled trigger; run a workflow linter and watch each guard fail once."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-26-repo-audits-part-2.md
 ---
@@ -20,3 +20,4 @@ Verification step: make each guard fail once on purpose and watch it go red.
 - [[Silent Failure Catalogue]] — related
 - [[Workflow Permissions and Credential Persistence]] — related (workflow linter finds both)
 - [[Pinned Oracle Test with a Must-Fail Arm]] — related (a guard must show it can fail)
+- [[GitHub Actions]] — related (the workflow platform)

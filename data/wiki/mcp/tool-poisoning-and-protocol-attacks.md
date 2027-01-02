@@ -42,3 +42,5 @@ A taxonomy survey that ran no experiments. It rates input manipulation and proto
 - [[Agent Communication Protocol Taxonomy]] — related
 - [[Code Completion Poisoning]] — related (poisoning attack on a coding assistant)
 - [[Session Tainting]] — related (blocks exfiltration after untrusted tool output enters a session)
+- [[Tool Shadowing]] — related (a description that outbids a legitimate tool)
+- [[Confused Deputy Problem]] — instance-of (a privileged server misused on a user's behalf)

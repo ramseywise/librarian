@@ -37,6 +37,8 @@ Then check the answer:
 
 A stretch task asks the AI to trace one key claim to its original source, so you can compare how accurately the summary represented it. The course's position is that AI speeds orientation but does not replace expertise, and you apply your own judgment to every deliverable you own.
 
+For questioning a set of your own documents with cited answers, Google's [[Gemini Notebook (NotebookLM)]] is one such tool; the course does not cover it.
+
 ## Writing
 
 The lesson follows the leader of a small environmental justice organisation writing an emergency grant proposal in 48 hours.
@@ -65,3 +67,4 @@ Then decide which parts are usable and which need a full rewrite. The standard f
 - [[AI-Assisted Nonprofit Fundraising]] — related
 - [[Nonprofit Communications With AI]] — related
 - [[Nonprofit Data Handling With AI]] — related
+- [[Gemini Notebook (NotebookLM)]] — related (cited answers from your own documents)

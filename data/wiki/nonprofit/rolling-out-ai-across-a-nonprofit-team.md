@@ -113,4 +113,6 @@ Keep learning hands-on: one skills workshop per team where everyone builds a ski
 - [[Nonprofit Data Handling With AI]] — prerequisite-for
 - [[Nonprofit Workflow Augmentation]] — related (deciding which steps go to AI)
 - [[AI Fluency For Nonprofits Course]] — related (staff training)
+- [[Gemini Notebook (NotebookLM)]] — related (a Google document notebook; not part of this Claude runbook)
 - [[Loop Autonomy Ladder]] — related (the same earn-trust-then-hand-off rule for agent loops)
+- [[GitHub For Nonprofits Program]] — related (a separate discounted tool programme)

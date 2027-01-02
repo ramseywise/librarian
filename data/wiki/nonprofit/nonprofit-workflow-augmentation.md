@@ -39,7 +39,7 @@ The worked case is a development coordinator setting up AI-assisted email respon
 
 Before trusting AI with new analysis, run it on past data where you already know the correct results. Note where it misses context, add that to your description and document what works. If it reproduces the known results with that guidance, use it for similar tasks. You still check that results make sense. The lesson's example is a programme director at a veterans' services organisation; the steps are set out in [[Delegation-Diligence Loop]].
 
-People who are not comfortable with data can ask the AI to brainstorm approaches, write spreadsheet formulas or reformat messy data, asking for clarification until they understand the process. A lower-stakes exercise has you give it 10 to 20 of your own posts, subject lines or headlines, mixing strong and weak performers, then test the patterns it reports against your knowledge of the audience.
+People who are not comfortable with data can ask the AI to brainstorm approaches, write spreadsheet formulas or reformat messy data, asking for clarification until they understand the process. For scripting repetitive work in Google Sheets directly, see [[Google Apps Script Macros And Custom Functions]]. A lower-stakes exercise has you give it 10 to 20 of your own posts, subject lines or headlines, mixing strong and weak performers, then test the patterns it reports against your knowledge of the audience.
 
 ## Integrate without losing the human part
 
@@ -55,3 +55,5 @@ People who are not comfortable with data can ask the AI to brainstorm approaches
 - [[Nonprofit AI Use Policy]] — related
 - [[Nonprofit Data Handling With AI]] — related
 - [[Rolling Out AI Across A Nonprofit Team]] — related
+- [[n8n Workflow Automation]] — related (a tool for building automated workflows)
+- [[Google Apps Script Macros And Custom Functions]] — related (automating repetitive spreadsheet tasks)

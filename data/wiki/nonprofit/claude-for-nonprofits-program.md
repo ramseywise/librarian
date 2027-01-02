@@ -123,3 +123,5 @@ The vendor pages carry customer testimonials, for example IDinsight reporting su
 - [[AI Fluency For Nonprofits Course]] — related (the programme's free course)
 - [[Nonprofit Data Handling With AI]] — related (admin data questions)
 - [[Nonprofit AI Use Policy]] — related (what the policy-check skill reads)
+- [[Claude Code Getting Started]] — related (installing and first use of the Claude Code the plans include)
+- [[GitHub For Nonprofits Program]] — related (another vendor's nonprofit offer)

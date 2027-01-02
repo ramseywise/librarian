@@ -2,8 +2,9 @@
 title: Safeguards Architecture — Five Protection Layers
 tags: [infra, llm, pattern]
 summary: Five-layer runtime safety pipeline for production agents — input guardrails, routing confidence, retrieval quality (CRAG), post-generation grounding check, and escalation routing — each with distinct latency cost and failure mode.
-updated: 2026-11-10
+updated: 2027-01-02
 sources:
+  - data/raw/pdfs/google-kaggle-whitepaper-prototype-to-production.md
   - data/raw/claude-docs/playground/docs/support-agents/invocation-flow.md
   - data/raw/claude-docs/playground/docs/support-agents/safeguards-architecture.md
   - data/raw/claude-docs/project-g/docs/support-agents/invocation-flow.md
@@ -105,6 +106,16 @@ it. The two-phase design:
 The approval lives in session state across turns, not in the model's memory of the
 previous message.
 
+## Google's three layers of defence
+
+*Prototype to Production* (Google, November 2025, read from a mirror copy; [[AgentOps Lifecycle]]) cuts the problem differently, including policy and testing as layers alongside runtime checks:
+
+1. **Policy and system instructions:** desired and undesired behaviour written into the agent's instructions, its "constitution".
+2. **Guardrails and filtering:** input classifiers (it names the Perspective API), output safety filters for harmful content and PII (Vertex AI's, self-reported), and human-in-the-loop escalation that pauses high-risk or ambiguous actions.
+3. **Continuous assurance:** a full evaluation re-run on any change to the model or safety systems, dedicated responsible-AI tests (neutral point of view and parity evaluations) and manual and AI-driven red teaming.
+
+What to do when a layer is bypassed is in [[Agent Security Response: Contain, Triage, Resolve]].
+
 ## Latency Budget
 
 | Path segment | Typical cost |
@@ -146,3 +157,4 @@ Gaps: context caching (TS only), multi-language escalation (Python: 7 langs, TS:
 - [[Agent Security Risk Taxonomy]] — related (the risk classes these layers mitigate, and why mitigation distributes)
 - [[Prompted Reflection vs Graph-Gated CRAG]] — extends (in-flight reflection does not replace Layer 4 grounding)
 - [[The Augmentation Gate]] — instance-of (Layer 3, the retrieval quality gate)
+- [[Agent Security Response: Contain, Triage, Resolve]] — extends (incident handling when a layer is bypassed)

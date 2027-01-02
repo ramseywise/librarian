@@ -2,7 +2,7 @@
 title: Evaluating Prompts
 tags: [prompting, eval, concept]
 summary: Prompt-level evaluation — build the eval before the prompt; match test style to what changes (model, single prompt, composition); climb from a git-diffed example suite to an automated harness by solving sample sourcing and scoring independently; then A/B online with success and guardrail metrics fixed up front.
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/repos/learn-ai-engineering/ai-engineering--01-prompt-engineering--notes--09-evaluating-prompts.md
   - data/raw/repos/learn-ai-engineering/ai-engineering--01-prompt-engineering--notes--08-prompt-optimization.md
@@ -117,3 +117,4 @@ Phoenix and Taylor (*Prompt Engineering for Generative AI*, chapters 1, 3, 4 and
 - [[FormatSpread]] — related (format spread as a reporting practice)
 - [[Prompt Order Sensitivity and Entropy Probing]] — related
 - [[prompt-clauses-pinned-by-incident-tests]] — related
+- [[Building With The Claude API Course]] — related (module 2 teaches an eval workflow with model and code grading)

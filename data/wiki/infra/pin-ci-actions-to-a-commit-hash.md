@@ -2,7 +2,7 @@
 title: Pin CI Actions to a Commit Hash
 tags: [infra, pattern]
 summary: "A CI script fails the build when any uses line in a workflow is not a full commit hash (local actions exempt), so workflow actions cannot drift to a movable tag or branch."
-updated: 2026-12-26
+updated: 2027-01-02
 sources:
   - data/raw/web/2026-12-26-repo-audits-part-1.md
 ---
@@ -16,3 +16,4 @@ Why: `OneRedOak/claude-code-workflows` `security-review/security.yml:19` at `29a
 ## See Also
 - [[Fork Pull Requests Without Eval Secrets]] — related
 - [[Exposure-Tiered Dependency Triage]] — related
+- [[GitHub Actions]] — prerequisite-for
